@@ -20,7 +20,7 @@ marcasalao-marketing, na branch codex/hyperframes-creative-hf004.
    `git worktree list --porcelain`, `git status --short --branch` e
    `git log --oneline 75f8ca9..HEAD`. A base desta linha é 75f8ca9
    (HEAD de codex/hyperframes-core-migration); os commits da HF-004.1 são f956631,
-   2c15f57 e 296c130, seguidos dos commits documentais da HF-004.2. Se o remoto tiver
+   2c15f57 e 296c130, seguidos dos commits documentais da HF-004.2 (`c20fdae`, `c1bcc54`). Se o remoto tiver
    commits que você não conhece, leia-os antes de agir; não presuma que são seus.
 
 3. Leia, nesta ordem: docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md (documento mestre),

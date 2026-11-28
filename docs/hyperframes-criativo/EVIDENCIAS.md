@@ -160,4 +160,9 @@ foi executada. O que foi conferido nesta estação:
 - Inventário dos artefatos locais e recomendação de transferência na seção J de
   [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md).
 
+Os dois commits documentais desta rodada (`c20fdae`, `c1bcc54`) foram enviados por push
+normal para `codex/hyperframes-creative-hf004`; o HEAD local e remoto de fechamento passou
+a ser `c1bcc543b1bc90a36388dad13eed1da1b8c7c83d`, com árvore limpa e zero commits não
+publicados. A base técnica da campanha v4 permanece `296c130`.
+
 Isto prova o estado documental desta estação, não qualidade visual nem autorização comercial.

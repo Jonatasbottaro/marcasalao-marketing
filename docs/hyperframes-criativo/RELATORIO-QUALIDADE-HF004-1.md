@@ -5,6 +5,12 @@
 portátil. Validação técnica não equivale a aprovação visual, editorial, comercial ou
 autorização de publicação.
 
+> **Nota de atualização (HF-004.2, 28/11/2026):** o pacote final foi construído e o
+> veredito externo passou a `ok=true`; a estação foi fechada em rodada exclusivamente
+> documental, com três achados de revisão independente registrados sem correção em
+> [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md). Este relatório
+> permanece como veredito da HF-004.1, sem reescrita retroativa.
+
 ## 1. Identidade técnica
 
 | Item | Resultado |

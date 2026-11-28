@@ -13,7 +13,7 @@ retomada.
 |---|---|
 | Remoto | `https://github.com/Jonatasbottaro/marcasalao-marketing.git` (`origin`) |
 | Branch de trabalho | `codex/hyperframes-creative-hf004` |
-| HEAD local = HEAD remoto | `296c130aa0d227b18926d332eae6685a6e7fa7f0` |
+| HEAD local = HEAD remoto | `c1bcc543b1bc90a36388dad13eed1da1b8c7c83d` (fechamento documental HF-004.2; base técnica `296c130aa0d227b18926d332eae6685a6e7fa7f0`) |
 | Upstream | `origin/codex/hyperframes-creative-hf004` (sem divergência) |
 | Base da rodada HF-004.1 | `75f8ca9add3c9f41703f9444610514c3939efef0` |
 | Ancestralidade | `git merge-base` com `codex/hyperframes-core-migration` = `75f8ca9` |
@@ -27,7 +27,7 @@ Comandos para reconstituir o estado em qualquer estação (a raiz é a do checko
 ```bash
 ROOT="$(git rev-parse --show-toplevel)"
 git fetch origin --prune
-git rev-parse origin/codex/hyperframes-creative-hf004   # esperado: 296c130…
+git rev-parse origin/codex/hyperframes-creative-hf004   # esperado: c1bcc54… (ou mais recente)
 git log --oneline 75f8ca9..origin/codex/hyperframes-creative-hf004
 git worktree list --porcelain
 ```
@@ -238,7 +238,7 @@ correcto e commitá-lo. Não existe terceira opção silenciosa.
 |---|---|---|---|
 | checkout principal | `main` | `7f1c7ff` | **Tem trabalho de outra linha não commitado**: `M tools/render_local.py`, pastas `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/`, quatro arquivos em `04-legendas/` (NS-001 v2 Studio Bella), `.qoder/`, `skills-lock.json`. **Preservar**; nada disso foi tocado nesta rodada e nada foi incluído em commit documental. |
 | `.workspace/worktrees/hf001` | `codex/hyperframes-core-migration` | `75f8ca9` | intacta |
-| `.workspace/worktrees/hf004` | `codex/hyperframes-creative-hf004` | `296c130` | usada por esta entrega |
+| `.workspace/worktrees/hf004` | `codex/hyperframes-creative-hf004` | `c1bcc54` | usada por esta entrega |
 | `.workspace/worktrees/ns001v2` | `feat/ns001-studio-bella-v2` | `1efecbb` | intacta |
 | `.workspace/worktrees/op24` | `codex/operacao-resultado-24` | `2bb1414` | intacta |
 | `.workspace/worktrees/op26` | `codex/operacao-resultado-26` | `3cf2fdc` | intacta |
@@ -253,7 +253,7 @@ desta sessão. Servidores do Studio de outras sessões também foram preservados
 Prompt pronto em [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md). Versão mínima:
 
 > Trabalhe na branch `codex/hyperframes-creative-hf004` (remoto já em dia com
-> `296c130` + commits documentais da HF-004.2). Leia
+> `c1bcc54`, que traz os commits documentais da HF-004.2 sobre a base técnica `296c130`). Leia
 > `docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md` e depois
 > `docs/hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md`. Escopo inicial: revisar a
 > versão exata do Reel e dos cinco PNGs e reproduzir/refutar RIP-01 em sandbox. **Sem merge,
@@ -279,7 +279,7 @@ Prompt pronto em [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md). Versão m
 | 12 | Links relativos conferidos e caminhos citados existentes | ✅ |
 | 13 | Nenhum segredo, credencial ou configuração de dispositivo em arquivo versionado | ✅ |
 | 14 | Commits documentais seletivos, sem `git add .`, sem MP4/ZIP/cache | ✅ (nestes commits) |
-| 15 | Push normal (sem force) para a branch autorizada e SHA remoto conferido | ✅ após estes commits — ver relatório da sessão |
+| 15 | Push normal (sem force) para a branch autorizada e SHA remoto conferido | ✅ `296c130..c1bcc54`; local = remoto = `c1bcc543b1bc90a36388dad13eed1da1b8c7c83d`, zero commits não publicados |
 | 16 | Árvore de trabalho limpa após os commits | ✅ |
 | 17 | `main`, demais branches e demais worktrees intocadas | ✅ |
 | 18 | Nada publicado, agendado, implantado ou mesclado | ✅ |
