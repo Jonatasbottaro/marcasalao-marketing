@@ -18,13 +18,15 @@ Uso (a partir da raiz do checkout):
         [--still] [--output-dir <dir>] [--staging <dir>] [--attempt-id <id>] \
         [--fence-file <arquivo>] [--json]
 
-Sem --workdir, usa <raiz>/.workspace/tmp/hf001/<pedido>/<perfil>/.
+Sem --workdir, usa <raiz>/.workspace/tmp/<HYPERFRAMES_TASK>/<pedido>/<perfil>/.
+O padrao de HYPERFRAMES_TASK e hf001.
 Sem --out, grava <workdir>/video-<perfil>.mp4.
 """
 
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -38,6 +40,23 @@ import render_local
 
 ADAPTER_TIMEOUT_SECONDS = 900
 ADAPTER_ID = 'hyperframes'
+
+
+def task_tmp_dir(root):
+    task = os.environ.get('HYPERFRAMES_TASK') or 'hf001'
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', task) or '..' in task:
+        raise render_local.InputFileError('HYPERFRAMES_TASK deve ser um nome simples de tarefa')
+    tmp_base = os.path.realpath(os.path.join(root, '.workspace', 'tmp'))
+    if not render_local.contained(root, tmp_base):
+        raise render_local.InputFileError('diretorio temporario fora da raiz do projeto')
+    task_dir = os.path.join(tmp_base, task)
+    if os.path.islink(task_dir):
+        raise render_local.InputFileError('diretorio de tarefa e symlink')
+    os.makedirs(task_dir, exist_ok=True)
+    task_dir = os.path.realpath(task_dir)
+    if not render_local.contained(tmp_base, task_dir):
+        raise render_local.InputFileError('diretorio de tarefa fora de .workspace/tmp')
+    return task_dir
 
 
 def load_request(root, input_path):
@@ -81,8 +100,20 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     # FFmpeg portavel do projeto (por estacao): adiciona ao PATH do subprocess
     # para que o gate `check` do HyperFrames encontre ffmpeg/ffprobe.
     env = os.environ.copy()
-    ffmpeg_dir = os.path.join(root, '.workspace', 'tools', 'ffmpeg')
-    if os.path.isdir(ffmpeg_dir):
+    ffmpeg_dirs = [os.path.join(root, '.workspace', 'tools', 'ffmpeg')]
+    try:
+        listing = subprocess.check_output(
+            ['git', 'worktree', 'list', '--porcelain'], cwd=root,
+            text=True, encoding='utf-8', errors='replace')
+        first_line = listing.splitlines()[0] if listing.splitlines() else ''
+        if first_line.startswith('worktree '):
+            ffmpeg_dirs.append(os.path.join(os.path.realpath(first_line[len('worktree '):]),
+                                            '.workspace', 'tools', 'ffmpeg'))
+    except (OSError, subprocess.SubprocessError):
+        pass
+    ffmpeg_dir = next((candidate for candidate in ffmpeg_dirs
+                       if os.path.isdir(candidate)), None)
+    if ffmpeg_dir:
         env['PATH'] = ffmpeg_dir + os.pathsep + env.get('PATH', '')
     cmd = [
         'bash', wrapper,
@@ -92,6 +123,8 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
         '--workdir', workdir,
         '--quality', args.quality,
     ]
+    if getattr(args, 'native_project', None):
+        cmd.extend(['--native-project', args.native_project])
     if getattr(args, 'still', False):
         cmd.append('--still')
     if out_path:
@@ -270,6 +303,8 @@ def main(argv=None):
     parser.add_argument('--tenant', default=None, help='Tenant (padrao: id do ProjectManifest)')
     parser.add_argument('--quality', default='draft', choices=['draft', 'looks', 'delivery'])
     parser.add_argument('--workdir', default=None, help='Diretorio de trabalho do adaptador')
+    parser.add_argument('--native-project', default=None,
+                        help='Projeto HyperFrames nativo; preserva HTML, assets e sidecars sem recompor')
     parser.add_argument('--out', default=None, help='MP4 de saida')
     parser.add_argument('--skip-render', action='store_true', help='Compoe e roda o check sem renderizar')
     parser.add_argument('--still', action='store_true',
@@ -308,21 +343,42 @@ def main(argv=None):
             return 3
         profile = select_profile(verdict, args.profile)
         request_id = request.get('id', 'pedido')
-        workdir = os.path.realpath(args.workdir or os.path.join(
-            root, '.workspace', 'tmp', 'hf001', request_id, profile['profileId']))
-        if not render_local.contained(root, workdir):
-            raise render_local.InputFileError('workdir fora da raiz do projeto')
+        native_project = None
+        if args.native_project:
+            native_project = os.path.realpath(args.native_project)
+            if not render_local.contained(root, native_project) or not os.path.isdir(native_project):
+                raise render_local.InputFileError('projeto nativo ausente ou fora da raiz do projeto')
+            if args.workdir and os.path.realpath(args.workdir) != native_project:
+                raise render_local.InputFileError('--workdir deve ser o proprio projeto nativo')
+            workdir = native_project
+            safe_request = ''.join(c if c.isalnum() or c in '-_.' else '_' for c in str(request_id))
+            safe_profile = ''.join(c if c.isalnum() or c in '-_.' else '_' for c in profile['profileId'])
+            if safe_request in ('', '.', '..'):
+                safe_request = 'pedido'
+            if safe_profile in ('', '.', '..'):
+                safe_profile = 'perfil'
+            runtime_dir = os.path.realpath(os.path.join(
+                task_tmp_dir(root), 'native-profiles', safe_request, safe_profile))
+            if not render_local.contained(root, runtime_dir):
+                raise render_local.InputFileError('diretorio de perfil nativo fora da raiz do projeto')
+        else:
+            workdir = os.path.realpath(args.workdir or os.path.join(
+                task_tmp_dir(root), request_id, profile['profileId']))
+            if not render_local.contained(root, workdir):
+                raise render_local.InputFileError('workdir fora da raiz do projeto')
+            runtime_dir = workdir
         os.makedirs(workdir, exist_ok=True)
+        os.makedirs(runtime_dir, exist_ok=True)
         out_path = None
         if not args.skip_render:
             default_name = (f"still-{profile['profileId']}.png" if args.still
                             else f"video-{profile['profileId']}.mp4")
-            out_path = os.path.realpath(args.out or os.path.join(workdir, default_name))
+            out_path = os.path.realpath(args.out or os.path.join(runtime_dir, default_name))
             if args.still and not out_path.endswith('.png'):
                 raise render_local.InputFileError('saida --still deve ser um arquivo .png')
             if not render_local.contained(root, out_path):
                 raise render_local.InputFileError('saida fora da raiz do projeto')
-        profile_path = os.path.join(workdir, 'profile.compiled.json')
+        profile_path = os.path.join(runtime_dir, 'profile.compiled.json')
         with open(profile_path, 'w', encoding='utf-8', newline='\n') as handle:
             json.dump(profile, handle, ensure_ascii=False, indent=2)
             handle.write('\n')
@@ -337,13 +393,18 @@ def main(argv=None):
         print(f'Erro: entrada invalida ({type(exc).__name__})', file=sys.stderr)
         return 2
 
-    lines = [line for line in (res.stdout or '').strip().splitlines() if line.strip()]
+    output = (res.stdout or '').strip()
     verdict_json = None
-    if lines:
+    if output:
         try:
-            verdict_json = json.loads(lines[-1])
+            verdict_json = json.loads(output)
         except ValueError:
-            verdict_json = None
+            lines = [line for line in output.splitlines() if line.strip()]
+            if lines:
+                try:
+                    verdict_json = json.loads(lines[-1])
+                except ValueError:
+                    verdict_json = None
     if res.returncode != 0 or not verdict_json or not verdict_json.get('ok'):
         failure_code = (verdict_json or {}).get('failureCode', 'ADAPTER_FAILED')
         violations = (verdict_json or {}).get('violations') or []

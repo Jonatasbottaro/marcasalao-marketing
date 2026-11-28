@@ -43,7 +43,7 @@ def _create_color_video(path, color, duration_s=2.0, width=1280, height=720, fps
         '-i', f'color=c={color}:s={width}x{height}:r={fps}:d={duration_s}',
         '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-an', path,
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     if res.returncode != 0:
         raise RuntimeError(f'ffmpeg color video failed: {res.stderr}')
 
@@ -283,7 +283,7 @@ class TestStudioQueue(unittest.TestCase):
                 probe = subprocess.run(
                     [ffprobe, '-v', 'error', '-show_streams', '-of', 'json',
                      build_video._probe_path(v_abs)],
-                    capture_output=True, text=True, check=True,
+                    capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
                 )
                 streams = json.loads(probe.stdout)['streams']
                 v_streams = [s for s in streams if s.get('codec_type') == 'video']
@@ -535,6 +535,100 @@ class TestStudioQueue(unittest.TestCase):
         studio.queue.run_once()
         renewed = studio.queue.get_item(item_id)
         self.assertEqual(renewed['status'], 'completed', renewed.get('errorMessage'))
+
+    def test_08_native_project_snapshot_staging_divergence_retry_and_restart(self):
+        studio = self._make_studio(auto_start=False)
+        w1 = f'tq-native-{os.getpid()}'
+        self._seed_work(studio, w1, 'marca-salao')
+        native_abs = os.path.join(self.tmp_root, 'native')
+        os.makedirs(os.path.join(native_abs, 'compositions'), exist_ok=True)
+        index_abs = os.path.join(native_abs, 'index.html')
+        with open(index_abs, 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write('<div data-composition-id="native-queue-test" data-duration="1"></div>\n')
+        with open(os.path.join(native_abs, 'compositions', 'scene.html'), 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write('<template><div data-composition-id="native-queue-test"></div></template>\n')
+        native_rel = studio.rel(native_abs)
+        renderer = {'adapter': 'hyperframes', 'mode': 'native', 'nativeProject': native_rel}
+        studio.save_work({'workId': w1, 'renderer': renderer})
+
+        snap, _ = studio.queue._build_frozen_snapshot(w1, 'hyperframes', 'instagram-reels-video')
+        self.assertEqual(snap['renderer'], {'adapter': 'hyperframes', 'mode': 'native', 'nativeProject': native_rel})
+        self.assertEqual(snap['captionsMode'], 'clean')
+        self.assertEqual(snap['nativeProject']['path'], native_rel)
+        self.assertEqual(len(snap['nativeProject']['files']), 2)
+        staged = studio.queue._stage_frozen_native_project(snap, os.path.join(self.tmp_root, 'stage'))
+        staged_inventory = studio.native_project_inventory(studio.rel(staged))
+        self.assertEqual(staged_inventory['sha256'], snap['nativeProject']['sha256'])
+        self.assertNotEqual(os.path.realpath(staged), os.path.realpath(native_abs))
+
+        batch = studio.queue.enqueue_batch([
+            {'workId': w1, 'modality': 'hyperframes', 'profileId': 'instagram-reels-video'},
+        ])
+        item_id = batch['items'][0]['itemId']
+        with open(index_abs, 'a', encoding='utf-8', newline='\n') as handle:
+            handle.write('<!-- mutated after enqueue -->\n')
+        studio.queue.run_once()
+        failed = studio.queue.get_item(item_id)
+        self.assertEqual(failed['status'], 'failed')
+        self.assertEqual(failed['errorCode'], 'NATIVE_PROJECT_DIVERGENCE')
+        self.assertTrue(failed['canUseCurrent'])
+        with self.assertRaises(studio_queue.QueueConflictError) as ctx:
+            studio.queue.retry_item(item_id, use_current=False)
+        self.assertEqual(ctx.exception.code, 'NATIVE_PROJECT_DIVERGENCE')
+        self.assertTrue(ctx.exception.can_use_current)
+
+        renewed = studio.queue.retry_item(item_id, use_current=True)
+        self.assertEqual(renewed['status'], 'queued')
+        renewed_native = json.loads(renewed['snapshotJson'])['nativeProject'] if renewed.get('snapshotJson') else None
+        if renewed_native is None:
+            with studio.queue._db_lock:
+                conn = studio.queue._connect()
+                try:
+                    row = conn.execute('SELECT snapshot_json FROM queue_items WHERE item_id=?', (item_id,)).fetchone()
+                    renewed_native = json.loads(row['snapshot_json'])['nativeProject']
+                finally:
+                    conn.close()
+        self.assertNotEqual(renewed_native['sha256'], snap['nativeProject']['sha256'])
+
+        studio.close()
+        db_path = os.path.join(self.tmp_root, 'queue.sqlite')
+        studio2 = video_studio.Studio(ROOT, 0, auto_start_queue=False)
+        studio2.queue = studio_queue.StudioQueue(studio2, auto_start=False, db_path=db_path)
+        self.studios.append(studio2)
+        with open(index_abs, 'a', encoding='utf-8', newline='\n') as handle:
+            handle.write('<!-- mutated after restart -->\n')
+        studio2.queue.run_once()
+        failed_after_restart = studio2.queue.get_item(item_id)
+        self.assertEqual(failed_after_restart['status'], 'failed')
+        self.assertEqual(failed_after_restart['errorCode'], 'NATIVE_PROJECT_DIVERGENCE')
+
+    def test_09_native_project_hash_changes_draft_fingerprint(self):
+        studio = self._make_studio(auto_start=False)
+        w1 = f'tq-native-fp-{os.getpid()}'
+        opened = self._seed_work(studio, w1, 'marca-salao')
+        request = json.loads(json.dumps(opened['videoRequest']))
+        first, _ = studio_review.compute_draft_snapshot(
+            studio, 'hyperframes', request, None, None, profile_id='instagram-reels-video',
+            native_project_sha256='a' * 64,
+        )
+        second, payload = studio_review.compute_draft_snapshot(
+            studio, 'hyperframes', request, None, None, profile_id='instagram-reels-video',
+            native_project_sha256='b' * 64,
+        )
+        self.assertNotEqual(first, second)
+        self.assertEqual(payload['nativeProjectSha256'], 'b' * 64)
+
+    def test_10_generic_hyperframes_review_selects_current_draft(self):
+        studio = self._make_studio(auto_start=False)
+        w1 = f'tq-hf-review-{os.getpid()}'
+        self._seed_work(studio, w1, 'marca-salao')
+        studio.save_work({'workId': w1, 'renderer': {'adapter': 'hyperframes'}})
+
+        overview = studio.get_review_overview(w1)
+        piece = next(p for p in overview['pieces'] if p['pieceKey'] == 'hyperframes:instagram-reels-video')
+        self.assertTrue(piece['selectedInDraft'])
+        self.assertEqual(piece['status'], 'no_delivery')
+        self.assertFalse(any(p['pieceKey'] == 'video:instagram-reels-video' for p in overview['pieces']))
 
     def test_07_plan_batch_marks_invalid_preview_unavailable_and_isolates_modalities(self):
         """Contrato controlado: preview() retornando returncode != 0 sem excecao marca indisponivel."""

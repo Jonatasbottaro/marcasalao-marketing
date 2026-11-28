@@ -12,7 +12,7 @@ source "$SCRIPT_DIR/../config/env.sh"
 ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 
 REQUEST="$ROOT/tools/produce/examples/marca-salao-social-reel.video-request.json"
-RUN_DIR="$ROOT/.workspace/tmp/hf001/determinism/run-$$"
+RUN_DIR="$HF001_TMP/determinism/run-$$"
 mkdir -p "$RUN_DIR"
 
 echo "== midia sintetica do pedido =="

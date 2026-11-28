@@ -249,7 +249,7 @@ def _effective_carousel_slice(carousel_req, profile_id=None):
     return src
 
 
-def compute_draft_snapshot(studio, modality, video_req, carousel_req, motion_plan, profile_id=None):
+def compute_draft_snapshot(studio, modality, video_req, carousel_req, motion_plan, profile_id=None, native_project_sha256=None):
     if modality == 'carousel':
         req_slice = _effective_carousel_slice(carousel_req, profile_id=profile_id)
         media_items = (carousel_req or {}).get('media', [])
@@ -268,6 +268,8 @@ def compute_draft_snapshot(studio, modality, video_req, carousel_req, motion_pla
         }
         if modality == 'motion':
             payload['motionPlan'] = motion_plan if isinstance(motion_plan, dict) else {}
+    if native_project_sha256:
+        payload['nativeProjectSha256'] = native_project_sha256
     return canonical_sha256(payload), payload
 
 
@@ -400,6 +402,8 @@ def record_export_lineage(studio, job):
         modality = lineage['modality']
         req_snapshot = lineage['request']
         motion_snapshot = lineage.get('motionPlan')
+        native_snapshot = lineage.get('nativeProject')
+        renderer_snapshot = lineage.get('renderer')
         media_origins = lineage.get('mediaOrigins') or []
         out_dir_abs = studio.confine_workspace(job['outputDir'])
         fs = render_local.fs_path
@@ -517,7 +521,8 @@ def record_export_lineage(studio, job):
                     'artifacts': core_artifacts,
                 })
                 draft_fp, _ = compute_draft_snapshot(
-                    studio, modality, req_snapshot, None, motion_snapshot, profile_id=profile_id
+                    studio, modality, req_snapshot, None, motion_snapshot, profile_id=profile_id,
+                    native_project_sha256=native_snapshot.get('sha256') if isinstance(native_snapshot, dict) else None,
                 )
                 state['exportsSeq'] += 1
                 seq = state['exportsSeq']
@@ -540,6 +545,8 @@ def record_export_lineage(studio, job):
                     'requestSnapshot': req_snapshot,
                     'motionPlanSnapshot': motion_snapshot,
                     'mediaOrigins': media_origins,
+                    'nativeProject': native_snapshot,
+                    'renderer': renderer_snapshot,
                     'sourceCuts': manifest.get('sourceCuts') or [],
                     'framings': _extract_manifest_framings(manifest),
                     'artifacts': core_artifacts,
@@ -1104,12 +1111,15 @@ def build_review_overview(studio, work_id):
         pieces = []
 
         video_selected = list(video_req.get('profiles') or [])
+        renderer = work_doc.get('renderer') if isinstance(work_doc.get('renderer'), dict) else {}
+        hyperframes_selected = list(video_selected) if renderer.get('adapter') == 'hyperframes' else []
+        legacy_video_selected = [] if hyperframes_selected else video_selected
         video_delivered = [
             p.get('profileId')
             for p in (deliveries['video'].get('profiles') or [])
             if p.get('profileId')
         ]
-        video_profiles = list(dict.fromkeys(video_selected + video_delivered))
+        video_profiles = list(dict.fromkeys(legacy_video_selected + video_delivered))
         for pid in video_profiles:
             draft_fp, _ = compute_draft_snapshot(studio, 'video', video_req, None, None, profile_id=pid)
             pieces.append(_inspect_video_or_motion_piece(
@@ -1121,7 +1131,7 @@ def build_review_overview(studio, work_id):
                 deliveries['video'],
                 (state.get('pieces') or {}).get(f'video:{pid}'),
                 draft_fp,
-                pid in video_selected,
+                pid in legacy_video_selected,
                 video_req,
             ))
 
@@ -1176,10 +1186,17 @@ def build_review_overview(studio, work_id):
             for p in (deliveries['hyperframes'].get('profiles') or [])
             if p.get('profileId')
         ]
-        renderer = work_doc.get('renderer') if isinstance(work_doc.get('renderer'), dict) else {}
-        hf_selected = list(video_selected) if renderer.get('adapter') == 'hyperframes' else []
-        for pid in list(dict.fromkeys(hf_selected + hyperframes_delivered)):
-            draft_fp, _ = compute_draft_snapshot(studio, 'hyperframes', video_req, None, None, profile_id=pid)
+        native_project_sha256 = None
+        if renderer.get('nativeProject'):
+            try:
+                native_project_sha256 = studio.native_project_inventory(renderer['nativeProject'])['sha256']
+            except ValueError:
+                native_project_sha256 = None
+        for pid in list(dict.fromkeys(hyperframes_selected + hyperframes_delivered)):
+            draft_fp, _ = compute_draft_snapshot(
+                studio, 'hyperframes', video_req, None, None, profile_id=pid,
+                native_project_sha256=native_project_sha256,
+            )
             pieces.append(_inspect_video_or_motion_piece(
                 studio,
                 'hyperframes',
@@ -1189,7 +1206,7 @@ def build_review_overview(studio, work_id):
                 deliveries['hyperframes'],
                 (state.get('pieces') or {}).get(f'hyperframes:{pid}'),
                 draft_fp,
-                pid in hf_selected,
+                pid in hyperframes_selected,
                 video_req,
             ))
 

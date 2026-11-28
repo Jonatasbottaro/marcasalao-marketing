@@ -15,11 +15,76 @@ REQUEST="$ROOT/tools/produce/examples/marca-salao-social-reel.video-request.json
 # Workdir dentro do checkout sob teste (ROOT); HF001_TMP (env) continua valendo
 # para caches de npm/Chrome/temp do runtime. Diretorio unico por execucao: o
 # Chrome do render anterior pode ainda segurar o diretorio por instantes.
-RUN_DIR="$ROOT/.workspace/tmp/hf001/adapter-smoke/run-$$"
+RUN_DIR="$HF001_TMP/adapter-smoke/run-$$"
 mkdir -p "$RUN_DIR"
 
 echo "== midia sintetica do pedido =="
 python "$ROOT/tools/make_request_media.py" --input "$REQUEST" --root "$ROOT" >/dev/null
+
+echo "== projeto nativo: hash tecnicamente revisado e bloqueio apos alteracao =="
+NATIVE_PROJECT="$ROOT/renderers/hyperframes/compositions/marca-salao/reel-v4"
+python - "$NATIVE_PROJECT" "$RUN_DIR/native-profile.json" "$RUN_DIR/native-alterado" <<'PY'
+import json, shutil, sys
+from pathlib import Path
+project, profile_path, changed = map(Path, sys.argv[1:])
+profile = {
+    'status': 'compiled',
+    'caseId': 'native-policy-smoke',
+    'profileId': 'instagram-reels-video',
+    'composition': {'scenes': []},
+    'plan': {'geometry': {'width': 1080, 'height': 1920}, 'durationMs': 24000, 'beats': []},
+}
+profile_path.write_text(json.dumps(profile), encoding='utf-8')
+shutil.copytree(project, changed, ignore=shutil.ignore_patterns('.hyperframes'))
+with (changed / 'narration-pt-br.txt').open('a', encoding='utf-8') as handle:
+    handle.write('\nalteracao nao revisada\n')
+PY
+bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
+  --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
+  --workdir "$NATIVE_PROJECT" --native-project "$NATIVE_PROJECT" \
+  --skip-check --skip-render > "$RUN_DIR/native-veredito.json"
+set +e
+bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
+  --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
+  --workdir "$RUN_DIR/native-alterado" --native-project "$RUN_DIR/native-alterado" \
+  --skip-check --skip-render > "$RUN_DIR/native-alterado-veredito.json" 2>"$RUN_DIR/native-alterado-erro.txt"
+NATIVE_CHANGED_STATUS=$?
+set -e
+if [ "$NATIVE_CHANGED_STATUS" -ne 3 ]; then
+  echo "FAIL: projeto nativo alterado nao foi bloqueado com exit 3 (status=$NATIVE_CHANGED_STATUS)" >&2
+  exit 1
+fi
+python - "$RUN_DIR/native-alterado/index.html" <<'PY'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text(encoding='utf-8')
+path.write_text(text.replace('src="vendor/gsap.min.js"', "src='https://example.invalid/gsap.min.js'"), encoding='utf-8')
+PY
+set +e
+bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
+  --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
+  --workdir "$RUN_DIR/native-alterado" --native-project "$RUN_DIR/native-alterado" \
+  --skip-check --skip-render > "$RUN_DIR/native-remoto-veredito.json" 2>"$RUN_DIR/native-remoto-erro.txt"
+NATIVE_REMOTE_STATUS=$?
+set -e
+if [ "$NATIVE_REMOTE_STATUS" -ne 3 ]; then
+  echo "FAIL: dependencia remota nativa nao foi bloqueada com exit 3 (status=$NATIVE_REMOTE_STATUS)" >&2
+  exit 1
+fi
+python - "$RUN_DIR/native-veredito.json" "$RUN_DIR/native-alterado-veredito.json" "$RUN_DIR/native-remoto-veredito.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding='utf-8') as handle:
+    allowed = json.load(handle)
+with open(sys.argv[2], encoding='utf-8') as handle:
+    blocked = json.load(handle)
+with open(sys.argv[3], encoding='utf-8') as handle:
+    remote = json.load(handle)
+assert allowed.get('ok') is True, allowed
+assert blocked.get('failureCode') == 'NATIVE_PROJECT_HASH_NOT_ALLOWED', blocked
+assert remote.get('failureCode') == 'NATIVE_REMOTE_DEPENDENCY', remote
+print('PASS projeto nativo: hash allowlist aceito; alteracao e referencia remota bloqueadas')
+PY
 
 echo "== adaptador: compose + check + render draft =="
 python "$ROOT/tools/render_hyperframes.py" \

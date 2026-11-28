@@ -428,9 +428,13 @@ class StudioQueue:
             req_snapshot['profiles'] = profiles_list
 
             motion_snapshot = None
+            native_snapshot = None
             output_dir = wpaths['videoDeliveryDir']
             if modality == 'hyperframes':
                 output_dir = wpaths['hyperframesDeliveryDir']
+                renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {}
+                if renderer.get('adapter') == 'hyperframes' and renderer.get('nativeProject'):
+                    native_snapshot = self.studio.native_project_inventory(renderer['nativeProject'])
             if modality == 'motion':
                 if profile_id not in cat['motion']:
                     raise ValueError(f'Motion local disponivel apenas para perfis verticais 9:16 ({profile_id} e {pmeta.get("aspectRatio")})')
@@ -443,7 +447,8 @@ class StudioQueue:
                 output_dir = wpaths['motionDeliveryDir']
 
             draft_fp, _ = studio_review.compute_draft_snapshot(
-                self.studio, modality, req_snapshot, None, motion_snapshot, profile_id=profile_id
+                self.studio, modality, req_snapshot, None, motion_snapshot, profile_id=profile_id,
+                native_project_sha256=native_snapshot['sha256'] if native_snapshot else None,
             )
             media_origins = studio_review._hash_media_list(self.studio, req_snapshot.get('media', []))
 
@@ -483,6 +488,9 @@ class StudioQueue:
             if not tenant_id:
                 raise ValueError(f'trabalho {work_id} sem tenant resolvivel para render HyperFrames')
             snapshot['renderer'] = {'adapter': 'hyperframes'}
+            if native_snapshot:
+                snapshot['renderer'].update({'mode': 'native', 'nativeProject': native_snapshot['path']})
+                snapshot['nativeProject'] = native_snapshot
             snapshot['tenantId'] = tenant_id
         snapshot_sha = studio_review.canonical_sha256(snapshot)
         return snapshot, snapshot_sha
@@ -920,7 +928,7 @@ class StudioQueue:
     def _row_to_item_dict(self, row, attempts_by_item=None):
         snap = json.loads(row['snapshot_json'])
         attempts = list((attempts_by_item or {}).get(row['item_id'], []))
-        can_use_current = row['error_code'] in ('MEDIA_DIVERGENCE', 'PROJECT_DIVERGENCE', 'SNAPSHOT_UNAVAILABLE', 'SNAPSHOT_LEGACY')
+        can_use_current = row['error_code'] in ('MEDIA_DIVERGENCE', 'PROJECT_DIVERGENCE', 'NATIVE_PROJECT_DIVERGENCE', 'SNAPSHOT_UNAVAILABLE', 'SNAPSHOT_LEGACY')
         return {
             'itemId': row['item_id'],
             'batchId': row['batch_id'],
@@ -1160,6 +1168,19 @@ class StudioQueue:
                 can_use_current=True,
             )
 
+        native_snapshot = snapshot.get('nativeProject')
+        if native_snapshot is not None:
+            try:
+                current_native = self.studio.native_project_inventory(native_snapshot.get('path'))
+            except ValueError as exc:
+                raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', str(exc), can_use_current=True)
+            if current_native['sha256'] != native_snapshot.get('sha256'):
+                raise QueueConflictError(
+                    'NATIVE_PROJECT_DIVERGENCE',
+                    'Projeto HyperFrames nativo modificado desde o enfileiramento. Enfileire a versao atual.',
+                    can_use_current=True,
+                )
+
         cat = self._catalog_for_project(project_rel)
         if modality == 'carousel':
             if profile_id not in cat['carousel']:
@@ -1246,6 +1267,40 @@ class StudioQueue:
             if isinstance(item, dict) and item.get('path') in path_map:
                 item['path'] = path_map[item['path']]
         return req
+
+    def _stage_frozen_native_project(self, snapshot, staging_dir):
+        native = snapshot.get('nativeProject')
+        if not native:
+            return None
+        try:
+            current = self.studio.native_project_inventory(native.get('path'))
+        except ValueError as exc:
+            raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', str(exc), can_use_current=True)
+        if current['sha256'] != native.get('sha256'):
+            raise QueueConflictError(
+                'NATIVE_PROJECT_DIVERGENCE',
+                'Projeto nativo divergiu antes do isolamento. Enfileire a versao atual.',
+                can_use_current=True,
+            )
+        source = self.studio.confine(native['path'])
+        target = os.path.join(staging_dir, 'frozen', 'native-project')
+        os.makedirs(target, exist_ok=True)
+        for item in native.get('files') or []:
+            rel_path = item.get('path')
+            if not rel_path or os.path.isabs(rel_path) or '..' in rel_path.replace('\\', '/').split('/'):
+                raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', 'Inventario nativo contem caminho invalido.', can_use_current=True)
+            src = os.path.realpath(os.path.join(source, rel_path))
+            if not render_local.contained(source, src):
+                raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', f'Arquivo nativo escapa do projeto: {rel_path}', can_use_current=True)
+            dst = os.path.join(target, rel_path)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(render_local.fs_path(src), render_local.fs_path(dst))
+            if render_local.sha256_file(dst) != item.get('sha256'):
+                raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', f'Arquivo nativo divergiu durante a copia: {rel_path}', can_use_current=True)
+        staged = self.studio.native_project_inventory(self.studio.rel(target))
+        if staged['sha256'] != native['sha256']:
+            raise QueueConflictError('NATIVE_PROJECT_DIVERGENCE', 'Hash do projeto nativo isolado divergiu.', can_use_current=True)
+        return target
 
     def retry_item(self, item_id, use_current=False):
         now = now_iso()
@@ -1431,6 +1486,8 @@ class StudioQueue:
                 'request': snap.get('request'),
                 'motionPlan': snap.get('motionPlan'),
                 'mediaOrigins': snap.get('mediaOrigins') or [],
+                'nativeProject': snap.get('nativeProject'),
+                'renderer': snap.get('renderer'),
             },
         }
         res = studio_review.record_export_lineage(self.studio, lineage_job) or {}
@@ -1647,6 +1704,7 @@ class StudioQueue:
 
             try:
                 staged_request = self._stage_frozen_inputs(snap, staging_dir)
+                native_project_stage = self._stage_frozen_native_project(snap, staging_dir)
             except QueueConflictError as exc:
                 self._finish_failed_item(item_row, attempt_row, 'failed', exc.code, exc.message)
                 return
@@ -1680,6 +1738,8 @@ class StudioQueue:
                     cmd.append('--clean')
                 if item_row['modality'] == 'hyperframes' and snap.get('tenantId'):
                     cmd.extend(['--tenant', str(snap['tenantId'])])
+                if item_row['modality'] == 'hyperframes' and native_project_stage:
+                    cmd.extend(['--native-project', native_project_stage])
                 if item_row['modality'] == 'motion' and snap.get('motionPlan'):
                     plan_path = os.path.join(staging_dir, 'motion.plan.json')
                     with open(plan_path, 'w', encoding='utf-8', newline='\n') as handle:

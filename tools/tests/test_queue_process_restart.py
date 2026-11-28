@@ -66,7 +66,7 @@ def _create_color_video(path, color, duration_s=2.5, width=1280, height=720, fps
         '-i', f'color=c={color}:s={width}x{height}:r={fps}:d={duration_s}',
         '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-an', path,
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     if res.returncode != 0:
         raise RuntimeError(f'ffmpeg color video failed: {res.stderr}')
 
@@ -95,7 +95,7 @@ def _pid_alive(pid):
 def _kill_tree(pid):
     if os.name == 'nt':
         subprocess.run(['taskkill', '/PID', str(pid), '/T', '/F'],
-                       capture_output=True, text=True, timeout=30)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
     else:
         import signal
         try:
@@ -364,6 +364,48 @@ class TestQueueProcessRestart(unittest.TestCase):
         rev2 = _http_json(f'{self.base}/api/works/review?id={self.work_id}')
         piece2 = next(p for p in rev2['pieces'] if p['pieceKey'] == 'video:instagram-reels-video')
         self.assertEqual(piece2['versionsCount'], 1)
+
+
+    def test_03_native_project_snapshot_survives_process_restart(self):
+        import video_studio
+
+        self._start_server()
+        self._seed_work()
+        native_abs = os.path.join(self.tmp_root, 'native')
+        os.makedirs(native_abs, exist_ok=True)
+        index_abs = os.path.join(native_abs, 'index.html')
+        with open(index_abs, 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write('<div data-composition-id="native-restart-test" data-duration="1"></div>\n')
+        native_rel = os.path.relpath(native_abs, ROOT).replace(os.sep, '/')
+        self._post('/api/works/save', {
+            'workId': self.work_id,
+            'renderer': {'adapter': 'hyperframes', 'mode': 'native', 'nativeProject': native_rel},
+        })
+        batch = self._post('/api/queue/enqueue', {'items': [
+            {'workId': self.work_id, 'modality': 'hyperframes', 'profileId': 'instagram-reels-video'},
+        ]})
+        item_id = batch['batch']['items'][0]['itemId']
+        self._stop_server(kill_tree=True)
+        with open(index_abs, 'a', encoding='utf-8', newline='\n') as handle:
+            handle.write('<!-- changed while server was stopped -->\n')
+        self._start_server()
+
+        row = self._wait_item_status(item_id, ('failed', 'interrupted', 'queued', 'running'), timeout=30)
+        conn = self._db()
+        try:
+            frozen = json.loads(conn.execute(
+                'SELECT snapshot_json FROM queue_items WHERE item_id=?', (item_id,)
+            ).fetchone()['snapshot_json'])['nativeProject']
+        finally:
+            conn.close()
+        studio = video_studio.Studio(ROOT, 0, auto_start_queue=False)
+        try:
+            current = studio.native_project_inventory(native_rel)
+        finally:
+            studio.close()
+        self.assertEqual(frozen['path'], native_rel)
+        self.assertNotEqual(frozen['sha256'], current['sha256'])
+        self.assertTrue(row['status'] in ('failed', 'interrupted', 'queued', 'running'))
 
 
 if __name__ == '__main__':

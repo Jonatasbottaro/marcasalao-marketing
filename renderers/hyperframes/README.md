@@ -31,7 +31,8 @@ HyperFrames que ela passa a acionar.
 ## Portabilidade (AGENTS.md)
 
 `config/env.sh` confina, por processo, todos os caches e temporários em
-`<RAIZ>/.workspace/tmp/hf001/`:
+`<RAIZ>/.workspace/tmp/<HYPERFRAMES_TASK>/`. `HYPERFRAMES_TASK` aceita um nome
+simples de tarefa e usa `hf001` como padrão; HF-004 usa `HYPERFRAMES_TASK=hf004`:
 
 - `npm_config_cache`, `TEMP`/`TMP`/`TMPDIR`, `PUPPETEER_CACHE_DIR`, `XDG_CACHE_HOME`;
 - `HOME`/`USERPROFILE` redirecionados para o mesmo diretório (cobre `~/.cache/hyperframes`);
@@ -39,7 +40,7 @@ HyperFrames que ela passa a acionar.
 - `HYPERFRAMES_SKIP_SKILLS=1`: skills ficam versionadas em `.agents/skills/`, o `init`
   não consulta o GitHub.
 
-`<RAIZ>` é resolvido em tempo de execução via `git rev-parse --git-common-dir`
+`<RAIZ>` é resolvido em tempo de execução via `git rev-parse --show-toplevel`
 (funciona dentro de worktrees; não fixa caminho de máquina). `node_modules/` é local
 por estação, ignorado via `.git/info/exclude`.
 
@@ -48,6 +49,10 @@ por estação, ignorado via `.git/info/exclude`.
 ```bash
 # CLI global (doctor, browser, catalog, docs):
 bash renderers/hyperframes/scripts/hf.sh doctor --json
+
+# HF-004 isola caches, Chrome e perfis compilados na propria tarefa:
+HYPERFRAMES_TASK=hf004 bash renderers/hyperframes/scripts/hf-project.sh \
+  renderers/hyperframes/compositions/marca-salao/reel-v4 check --strict
 
 # Comandos dentro de um projeto de composição (lint/check/render/snapshot):
 bash renderers/hyperframes/scripts/hf-project.sh <dir-do-projeto> check
@@ -90,6 +95,42 @@ como opção para progresso fino da fila (F8); não há compromisso de adoção.
 Smoke do adaptador: `tests/adapter-smoke.sh` (positivo: render draft + ffprobe;
 negativo: claim proibida aborta antes do render).
 
+## Projeto nativo e Studio (HF-004.1)
+
+A campanha v4 usa projeto nativo editável em
+`compositions/marca-salao/reel-v4/`, com GSAP 3.15.0 e Arimo locais, 23 arquivos e
+hash nativo `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`.
+O Reel canônico técnico tem H.264 1080×1920, 30 fps, 24 s e zero áudio. Post 4:5 e
+quatro cards 1:1 são projetos independentes no mesmo diretório.
+
+O adaptador aceita `--workdir` e `--native-project`; neste modo valida inventário,
+imutabilidade, referências locais declaradas, `check`, render e `ffprobe`. O projeto
+nativo também precisa corresponder ao SHA-256 allowlistado em
+`tenants/marca-salao/guardrails.json`; a allowlist tem escopo `internal-draft` e não
+substitui aprovação visual, editorial ou comercial. A varredura estática cobre
+atributos HTML, `srcset`, CSS `url()`/`@import` e literais `fetch`/`import`; ela não
+prova ausência de toda construção dinâmica. O bloqueio efetivo de rede continua em
+`PRODUCER_RESTRICT_PAGE_NETWORK=1`.
+
+O Video Studio persiste `work.renderer`, mas o controle começa sem motor
+selecionado e não impõe HyperFrames. Na API, a omissão continua usando o padrão
+condicional do backend conforme a prontidão do tenant; uma escolha explícita
+HyperFrames nunca cai silenciosamente para FFmpeg se o tenant ficar indisponível.
+A fila congela request/projeto/mídia/inventário no enfileiramento,
+copia somente o snapshot para staging e detecta divergência. `retry_item` revalida
+o snapshot; `use_current=true` cria um novo snapshot. A exportação registra linhagem
+e invalida revisões quando o rascunho muda.
+
+No Studio, HyperFrames força `captionsMode=clean`: a API de artefato SRT ausente
+retorna HTTP 400 e a mídia retorna HTTP 404; narração usa `kind=narration`. O padrão
+global do Studio continua `burned` para o renderer legado. Vídeo com `motionPlan`
+permanece no renderer legado porque a ponte HyperFrames não aceita `--motion-plan`.
+
+Seis skills operacionais estão em `.agents/skills/`:
+`brand-visual-compliance`, `campaign-factory`, `creative-director`,
+`motion-quality-reviewer`, `registry-scout` e `storyboard-motion-director`.
+A descoberta oficial e os 12 checks estão registrados no pacote HF-004.1.
+
 ## VIDEO CLEAN (MKT-VIDEO-002)
 
 - Composições mudas: sem `<audio>`, vídeos `muted`, sem narração/TTS/música no editor.
@@ -104,7 +145,7 @@ negativo: claim proibida aborta antes do render).
 Evidência da instalação (27/11/2026): MP4 h264 1080×1920, 10.0 s, 0 streams de áudio,
 render local em 22.7 s (software gpu, capture screenshot), caches confinados.
 
-`tests/adapter-smoke.sh` — adaptador ponta a ponta (27/11/2026): pedido real de
-exemplo → composição → check → render draft → ffprobe (h264 1080×1920, 14.0 s,
-0 streams de áudio) + caso negativo de guardrails ("24h", "agenda sempre cheia"
-abortam antes do render com `GUARDRAILS_VIOLATION`).
+`tests/adapter-smoke.sh` — adaptador ponta a ponta: pedido real de exemplo →
+composição → check → render draft → ffprobe (h264 1080×1920, 14.0 s, 0 streams de
+áudio) + caso negativo de guardrails ("24h", "agenda sempre cheia") + projeto
+nativo allowlistado, alteração de hash e referência remota bloqueadas.

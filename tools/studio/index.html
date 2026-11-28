@@ -30,9 +30,17 @@
         <label class="work-renderer-toggle" title="Motor de renderização: HyperFrames (principal) ou FFmpeg (legado).">
           <span class="muted">Motor:</span>
           <select id="work-renderer-select" class="renderer-select">
-            <option value="hyperframes">HyperFrames — motor principal para novos trabalhos compatíveis</option>
-            <option value="ffmpeg">FFmpeg — legado e fallback explícito</option>
+            <option value="">Selecionar motor…</option>
+            <option value="hyperframes">HyperFrames — projetos nativos ou composições aprovadas</option>
+            <option value="ffmpeg">FFmpeg — motor legado</option>
           </select>
+        </label>
+        <label id="work-native-project-wrap" class="work-native-project-toggle" title="Projeto HyperFrames nativo versionado, preservado sem recomposição. Salve o trabalho para aplicar." hidden>
+          <span class="muted">Projeto nativo:</span>
+          <input id="work-native-project" class="native-project-input" list="work-native-project-options" type="text" placeholder="renderers/hyperframes/compositions/…" autocomplete="off">
+          <datalist id="work-native-project-options">
+            <option value="renderers/hyperframes/compositions/marca-salao/reel-v4"></option>
+          </datalist>
         </label>
         <span id="work-renderer-note" class="muted work-renderer-note"></span>
         <button id="btn-save-work" class="ok-btn">Salvar trabalho</button>

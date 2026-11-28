@@ -21,13 +21,14 @@
  * Exit codes: 0 ok; 2 uso; 3 entrada/guardrails; 4 check; 5 render/snapshot; 6 ffprobe.
  */
 
-import { readFileSync, existsSync, readdirSync, copyFileSync, rmSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { loadTenant, resolveVideoTokens, validateGuardrails } from './tenant.mjs'
+import { loadTenant, resolveVideoTokens, validateGuardrails, validateNativeProjectHash } from './tenant.mjs'
 import { composeProject } from './compose.mjs'
+import { hashNativeProject, prepareNativeProject } from './native-project.mjs'
 
 const RUNTIME_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HF_CLI = path.join(RUNTIME_DIR, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs')
@@ -43,6 +44,7 @@ function parseArgs(argv) {
         root: process.cwd(),
         tenant: null,
         workdir: null,
+        nativeProject: null,
         out: null,
         quality: 'draft',
         skipRender: false,
@@ -55,6 +57,7 @@ function parseArgs(argv) {
         else if (arg === '--root' && i + 1 < argv.length) args.root = argv[++i]
         else if (arg === '--tenant' && i + 1 < argv.length) args.tenant = argv[++i]
         else if (arg === '--workdir' && i + 1 < argv.length) args.workdir = argv[++i]
+        else if (arg === '--native-project' && i + 1 < argv.length) args.nativeProject = argv[++i]
         else if (arg === '--out' && i + 1 < argv.length) args.out = argv[++i]
         else if (arg === '--quality' && i + 1 < argv.length) args.quality = argv[++i]
         else if (arg === '--skip-render') args.skipRender = true
@@ -66,7 +69,7 @@ function parseArgs(argv) {
         }
     }
     if (!args.profileJson || !args.tenant || !args.workdir) {
-        process.stderr.write('uso: hf_adapter.mjs --profile-json <perfil.json> --root <raiz> --tenant <id> --workdir <dir> [--out <mp4|png>] [--quality draft|looks|delivery] [--skip-render] [--skip-check] [--still]\n')
+        process.stderr.write('uso: hf_adapter.mjs --profile-json <perfil.json> --root <raiz> --tenant <id> --workdir <dir> [--native-project <dir>] [--out <mp4|png>] [--quality draft|looks|delivery] [--skip-render] [--skip-check] [--still]\n')
         process.exit(2)
     }
     if (!['draft', 'looks', 'delivery'].includes(args.quality)) {
@@ -110,6 +113,31 @@ function runCommand(bin, args, cwd) {
 function tail(text, lines = 20) {
     const parts = String(text).trim().split(/\r?\n/)
     return parts.slice(-lines).join('\n')
+}
+
+function nativeMetadata(composed) {
+    if (!composed.nativeProject) return {}
+    return {
+        nativeProject: true,
+        nativeSlots: composed.nativeSlots,
+        motionSidecars: composed.motionSidecars,
+        projectHash: composed.projectHash,
+        projectFileCount: composed.projectFileCount,
+    }
+}
+
+function verifyNativeProjectUnchanged(composed) {
+    if (!composed.nativeProject) return
+    const current = hashNativeProject(composed.projectDir)
+    if (current.sha256 !== composed.projectHash) {
+        emit({
+            ok: false,
+            failureCode: 'NATIVE_PROJECT_MUTATED',
+            expectedHash: composed.projectHash,
+            actualHash: current.sha256,
+        }, 5)
+        process.exit(5)
+    }
 }
 
 function ffprobeStreams(outAbs) {
@@ -162,6 +190,17 @@ function ffprobeStill(pngAbs) {
 const args = parseArgs(process.argv.slice(2))
 const rootAbs = path.resolve(args.root)
 const workdirAbs = assertInsideRoot(rootAbs, args.workdir, 'workdir')
+const nativeProjectAbs = args.nativeProject
+    ? assertInsideRoot(rootAbs, args.nativeProject, 'native-project')
+    : null
+if (nativeProjectAbs && !existsSync(nativeProjectAbs)) {
+    emit({ ok: false, failureCode: 'NATIVE_PROJECT_MISSING', path: nativeProjectAbs }, 3)
+    process.exit(3)
+}
+if (nativeProjectAbs && realpathSync(nativeProjectAbs) !== realpathSync(workdirAbs)) {
+    emit({ ok: false, failureCode: 'NATIVE_WORKDIR_MISMATCH', nativeProject: nativeProjectAbs, workdir: workdirAbs }, 2)
+    process.exit(2)
+}
 const outAbs = args.out ? assertInsideRoot(rootAbs, args.out, 'out') : null
 
 let profile
@@ -211,9 +250,22 @@ if (violations.length > 0) {
 
 let composed
 try {
-    composed = composeProject({ profile, tokens, root: rootAbs, workdir: workdirAbs, still: args.still })
+    composed = nativeProjectAbs
+        ? prepareNativeProject({ projectDir: nativeProjectAbs, profilePlan: profile.plan })
+        : composeProject({ profile, tokens, root: rootAbs, workdir: workdirAbs, still: args.still })
 } catch (error) {
     emit({ ok: false, failureCode: String(error.message ?? error).split(':')[0], detail: String(error.message ?? error) }, 3)
+    process.exit(3)
+}
+
+if (composed.nativeProject && !validateNativeProjectHash(tenant, composed.projectHash)) {
+    emit({
+        ok: false,
+        failureCode: 'NATIVE_PROJECT_HASH_NOT_ALLOWED',
+        tenant: args.tenant,
+        projectHash: composed.projectHash,
+        detail: 'projeto nativo exige hash tecnicamente revisado na allowlist do tenant; alteracoes exigem nova revisao',
+    }, 3)
     process.exit(3)
 }
 
@@ -235,6 +287,7 @@ if (!args.skipCheck) {
 }
 
 if (args.skipRender) {
+    verifyNativeProjectUnchanged(composed)
     emit({
         ok: true,
         adapter: 'hyperframes',
@@ -242,12 +295,13 @@ if (args.skipRender) {
         profileId: profile.profileId,
         rendered: false,
         workdir: workdirAbs,
-        narrationFile: path.join(workdirAbs, 'narracao.txt'),
+        narrationFile: composed.narrationFile ?? path.join(workdirAbs, 'narracao.txt'),
         geometry: composed.geometry,
         totalSeconds: composed.totalSeconds,
         beats: composed.beats,
         quality: args.quality,
         still: args.still,
+        ...nativeMetadata(composed),
     }, 0)
     process.exit(0)
 }
@@ -302,6 +356,8 @@ if (args.still) {
         process.exit(6)
     }
     copyFileSync(captured, outAbs)
+    rmSync(snapDir, { recursive: true, force: true })
+    verifyNativeProjectUnchanged(composed)
     emit({
         ok: true,
         adapter: 'hyperframes',
@@ -315,8 +371,9 @@ if (args.still) {
         captureSeconds: composed.stillAtSeconds,
         quality: args.quality,
         workdir: workdirAbs,
-        narrationFile: path.join(workdirAbs, 'narracao.txt'),
+        narrationFile: composed.narrationFile ?? path.join(workdirAbs, 'narracao.txt'),
         beats: composed.beats,
+        ...nativeMetadata(composed),
     }, 0)
     process.exit(0)
 }
@@ -366,6 +423,7 @@ if (durationDelta > 0.5) {
     process.exit(6)
 }
 
+verifyNativeProjectUnchanged(composed)
 emit({
     ok: true,
     adapter: 'hyperframes',
@@ -381,7 +439,8 @@ emit({
     videoStreams: 1,
     quality: args.quality,
     workdir: workdirAbs,
-    narrationFile: path.join(workdirAbs, 'narracao.txt'),
+    narrationFile: composed.narrationFile ?? path.join(workdirAbs, 'narracao.txt'),
     beats: composed.beats,
+    ...nativeMetadata(composed),
 }, 0)
 process.exit(0)
