@@ -207,6 +207,12 @@ recomputado nesta sessão com `sha256sum`.
 
 Caminhos relativos a `<RAIZ>/.workspace/worktrees/hf004/.workspace/`:
 
+> Nesta estação o `git rev-parse --show-toplevel` do checkout de trabalho **é a própria
+> worktree** `…/.workspace/worktrees/hf004`, e é sob ela que `.workspace/` da tarefa existe
+> (`logs/hf004/`, `tmp/hf004/`, `archives/hyperframes-hf004/`). O `.workspace/` do checkout
+> principal **não** contém esses arquivos. Ao transferir, copiar para o mesmo caminho
+> relativo da worktree na estação de destino, não para a raiz principal.
+
 | Artefato | Caminho relativo | SHA-256 | Tamanho | Papel | Necessário à continuidade | Versionado | Reprodutível | Recomendar transferência |
 |---|---|---|---:|---|---|---|---|---|
 | ZIP final da campanha | `archives/hyperframes-hf004/hyperframes-hf004-1-campaign-v4-final.zip` | `8e62383e5365865bad452468f415be8cc02cff2b5ae53c1200dd7d61e526a61d` | 12.157.887 B | Entrega portátil testada (153 entradas, 15/15 itens) | Sim | Não | Sim (empacotador da rodada) | **Sim** |
