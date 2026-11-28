@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { loadTenant, resolveVideoTokens, validateGuardrails, validateNativeProjectHash } from './tenant.mjs'
 import { composeProject } from './compose.mjs'
 import { hashNativeProject, prepareNativeProject } from './native-project.mjs'
+import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
 const RUNTIME_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HF_CLI = path.join(RUNTIME_DIR, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs')
@@ -87,14 +88,21 @@ function parseArgs(argv) {
     return args
 }
 
-function assertInsideRoot(root, target, label) {
-    const rootAbs = path.resolve(root)
-    const targetAbs = path.resolve(target)
-    if (targetAbs !== rootAbs && !targetAbs.startsWith(rootAbs + path.sep)) {
-        emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: label, path: target }, 3)
+/** Confinamento fisico (RIP-01): symlink/junction nunca contornam a raiz logica. */
+function insideRoot(rootReal, target, label) {
+    try {
+        return assertInsideRealRoot(rootReal, target, label)
+    } catch (error) {
+        emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: label, path: target, detail: String(error.message ?? error) }, 3)
         process.exit(3)
     }
-    return targetAbs
+}
+
+/** O produtor le este mesmo conjunto de valores em resolveRestrictPageNetwork(). */
+const RESTRICT_ON = new Set(['true', '1', 'yes', 'on'])
+
+function networkRestricted() {
+    return RESTRICT_ON.has(String(process.env.PRODUCER_RESTRICT_PAGE_NETWORK ?? '').trim().toLowerCase())
 }
 
 function runCommand(bin, args, cwd) {
@@ -188,10 +196,20 @@ function ffprobeStill(pngAbs) {
 }
 
 const args = parseArgs(process.argv.slice(2))
-const rootAbs = path.resolve(args.root)
-const workdirAbs = assertInsideRoot(rootAbs, args.workdir, 'workdir')
+// RIP-02: falhar fechado quando o processo que abre o navegador nao esta com a
+// restricao de rede do produtor ativa. A variavel e lida pelo proprio CLI.
+if ((!args.skipCheck || !args.skipRender) && !networkRestricted()) {
+    emit({
+        ok: false,
+        failureCode: 'NETWORK_GUARD_DISABLED',
+        detail: 'PRODUCER_RESTRICT_PAGE_NETWORK deve estar true|1|yes|on para check/snapshot/render',
+    }, 3)
+    process.exit(3)
+}
+const rootAbs = realRoot(args.root)
+const workdirAbs = insideRoot(rootAbs, args.workdir, 'workdir')
 const nativeProjectAbs = args.nativeProject
-    ? assertInsideRoot(rootAbs, args.nativeProject, 'native-project')
+    ? insideRoot(rootAbs, args.nativeProject, 'native-project')
     : null
 if (nativeProjectAbs && !existsSync(nativeProjectAbs)) {
     emit({ ok: false, failureCode: 'NATIVE_PROJECT_MISSING', path: nativeProjectAbs }, 3)
@@ -201,7 +219,7 @@ if (nativeProjectAbs && realpathSync(nativeProjectAbs) !== realpathSync(workdirA
     emit({ ok: false, failureCode: 'NATIVE_WORKDIR_MISMATCH', nativeProject: nativeProjectAbs, workdir: workdirAbs }, 2)
     process.exit(2)
 }
-const outAbs = args.out ? assertInsideRoot(rootAbs, args.out, 'out') : null
+const outAbs = args.out ? insideRoot(rootAbs, args.out, 'out') : null
 
 let profile
 try {
@@ -309,7 +327,8 @@ if (args.skipRender) {
 // F10 — still: captura de quadro PNG pelo caminho oficial (hyperframes snapshot)
 // no instante de entradas concluidas; sem encode de video e sem checagem de duracao.
 if (args.still) {
-    const snapDir = path.join(workdirAbs, '.still-capture')
+    // Revalida no momento do uso: o diretorio pode ter sido trocado por link apos a checagem inicial.
+    const snapDir = insideRoot(rootAbs, path.join(workdirAbs, '.still-capture'), 'snapshot dir')
     rmSync(snapDir, { recursive: true, force: true })
     const snapshot = runCommand(HF_CLI, [
         'snapshot',
@@ -355,7 +374,8 @@ if (args.still) {
         }, 6)
         process.exit(6)
     }
-    copyFileSync(captured, outAbs)
+    const stillOut = insideRoot(rootAbs, outAbs, 'out')
+    copyFileSync(captured, stillOut)
     rmSync(snapDir, { recursive: true, force: true })
     verifyNativeProjectUnchanged(composed)
     emit({
@@ -365,7 +385,7 @@ if (args.still) {
         caseId: profile.caseId,
         profileId: profile.profileId,
         rendered: true,
-        outputPath: outAbs,
+        outputPath: stillOut,
         codec: 'png',
         geometry: { width: probe.width, height: probe.height },
         captureSeconds: composed.stillAtSeconds,
@@ -378,7 +398,8 @@ if (args.still) {
     process.exit(0)
 }
 
-const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', outAbs], workdirAbs)
+const videoOut = insideRoot(rootAbs, outAbs, 'out')
+const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', videoOut], workdirAbs)
 if (render.status !== 0) {
     emit({
         ok: false,
@@ -389,7 +410,7 @@ if (render.status !== 0) {
     process.exit(5)
 }
 
-const probe = ffprobeStreams(outAbs)
+const probe = ffprobeStreams(videoOut)
 if (!probe.ok) {
     emit({ ok: false, failureCode: probe.failureCode, detail: probe.detail }, 6)
     process.exit(6)
@@ -430,7 +451,7 @@ emit({
     caseId: profile.caseId,
     profileId: profile.profileId,
     rendered: true,
-    outputPath: outAbs,
+    outputPath: videoOut,
     codec: video.codec_name,
     geometry: { width: video.width, height: video.height },
     durationSeconds: probe.durationSeconds,

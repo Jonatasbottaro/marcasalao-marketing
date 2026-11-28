@@ -16,9 +16,11 @@
 // `hyperframes snapshot`).
 
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
 const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
 const VENDOR_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'vendor')
@@ -125,19 +127,30 @@ function treatmentFor(narrative) {
  * beatId -> {file, type, sourceStartSeconds}.
  */
 export function stageAssets(beats, root, workdir) {
-    const assetsDir = path.join(workdir, 'assets')
+    const rootReal = realRoot(root)
+    const workdirReal = assertInsideRealRoot(rootReal, workdir, 'workdir')
+    const assetsDir = assertInsideRealRoot(rootReal, path.join(workdirReal, 'assets'), 'assets')
     mkdirSync(assetsDir, { recursive: true })
-    const rootAbs = path.resolve(root)
     const staged = new Map()
     const usedFiles = new Map()
+    const usedNames = new Map()
     for (const beat of beats) {
         if (!beat.mediaPath) continue
-        const sourceAbs = path.resolve(rootAbs, beat.mediaPath)
-        if (sourceAbs !== rootAbs && !sourceAbs.startsWith(rootAbs + path.sep)) {
-            throw new Error(`ASSET_PATH_ESCAPE: midia fora da raiz: ${beat.mediaPath}`)
+        const beatId = String(beat.beatId ?? '')
+        if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(beatId) || beatId.includes('..')) {
+            throw new Error(`ASSET_BEAT_ID_INVALID: ${beat.beatId}`)
         }
-        const name = `${beat.beatId}${path.extname(beat.mediaPath) || ''}`
-        const target = path.join(assetsDir, name)
+        // RIP-01: resolucao fisica — symlink/junction nao contornam a raiz.
+        const sourceAbs = assertInsideRealRoot(rootReal, path.resolve(rootReal, beat.mediaPath), 'midia')
+        if (!existsSync(sourceAbs) || !statSync(sourceAbs).isFile()) {
+            throw new Error(`ASSET_MISSING: ${beat.mediaPath}`)
+        }
+        const name = `${beatId}${path.extname(beat.mediaPath) || ''}`
+        const target = assertInsideRealRoot(rootReal, path.join(assetsDir, name), 'asset staged')
+        if (usedNames.has(name) && usedNames.get(name) !== sourceAbs) {
+            throw new Error(`ASSET_NAME_COLLISION: ${name}`)
+        }
+        usedNames.set(name, sourceAbs)
         if (!usedFiles.has(sourceAbs)) {
             copyFileSync(sourceAbs, target)
             usedFiles.set(sourceAbs, name)
