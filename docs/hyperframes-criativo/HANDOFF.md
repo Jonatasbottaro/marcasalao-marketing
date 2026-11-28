@@ -3,6 +3,10 @@
 **Data:** 28/11/2026. Registro de estado da entrega técnica; não autoriza retomar
 comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
 
+> Este é o handoff técnico da **HF-004.1**. O fechamento da estação e a retomada em outra
+> IDE estão em [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md),
+> com o prompt pronto em [../contexto/PROMPT-RETOMADA-HF004.md](../contexto/PROMPT-RETOMADA-HF004.md).
+
 ## 1. Base e identidade
 
 | Item | Estado |
@@ -93,14 +97,23 @@ O pacote preliminar preservado foi construído e extraído em diretório isolado
   hashes, manifesto, 15 itens obrigatórios, geometria PNG, hash nativo, MP4 e
   `check` offline do Reel extraído — todos aprovados.
 
-O pacote final deve ser construído a partir do HEAD commitado e árvore limpa:
+O pacote final foi construído a partir do HEAD commitado (`296c130`) com árvore limpa e
+verificado em extração isolada:
 
-- ZIP final esperado: `<RAIZ>/.workspace/archives/hyperframes-hf004/hyperframes-hf004-1-campaign-v4-final.zip`.
-- Veredito externo esperado: `.workspace/logs/hf004/package-hf004-1-final-verification.json`.
+- ZIP final: `<RAIZ>/.workspace/archives/hyperframes-hf004/hyperframes-hf004-1-campaign-v4-final.zip`.
+- 153 entradas, **12.157.887 bytes**.
+- SHA-256 final:
+  `8e62383e5365865bad452468f415be8cc02cff2b5ae53c1200dd7d61e526a61d`.
+- Veredito externo: `.workspace/logs/hf004/package-hf004-1-final-verification.json`
+  (`ok=true`; 15 checagens; 15/15 itens obrigatórios; reel H.264 1080×1920 30 fps 24 s com
+  0 faixas de áudio; `source.treeDirty=false`; `check` offline do Reel extraído aprovado).
 
 **O hash preliminar não é o hash final.** O hash final e o veredito da versão exata
 ficam fora do ZIP, no relatório externo e na resposta final, para evitar
-autorreferência circular.
+autorreferência circular. Estes valores **não estão no GitHub**: `.workspace/` é ignorada
+e não sincroniza entre estações. O inventário com hash, tamanho e recomendação de
+transferência está em
+[../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) §J.
 
 ## 6. Pendências humanas e técnicas
 
@@ -109,7 +122,20 @@ autorreferência circular.
    legibilidade móvel, UI financeira, CTA, crop e identidade demonstrativa.
 3. Decisão Arial normativa × Arimo local como desvio temporário.
 4. Teste visual interativo do Studio quando houver viewport nativo visível.
-5. Conferir a reconstrução e verificação do ZIP final vinculadas ao HEAD commitado.
+5. Pacote final: **concluído nesta rodada** — ZIP do HEAD `296c130` verificado pelo
+   veredito externo descrito na seção 5.
+6. Três achados de revisão independente (RIP-01 alta, RIP-02 média, RIP-03 baixa),
+   **não reproduzidos e não corrigidos nesta IDE**: detalhes, linhas conferidas, correção
+   proposta e critérios de aceite em
+   [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md); no backlog são
+   B17/B18/B19.
+7. Licença por componente do registry e por asset não declarada no lock (B20); ausência de
+   licença declarada não é autorização comercial.
+8. Evidência das suítes em Ubuntu/GitHub Actions pendente (B21): a regressão de 75 testes
+   foi executada no Windows e o gate continua rascunho `workflow_dispatch`.
+9. Estratégia de integração entre `codex/hyperframes-core-migration` e
+   `codex/hyperframes-creative-hf004` e destas com a `main` é decisão do titular (B22);
+   nenhuma PR, rebase ou merge foi feito.
 
 Nenhum validador textual afirma compreender todos os pixels. Gates técnicos verdes
 não substituem aprovação humana; aprovação humana não corrige falha técnica.
@@ -119,8 +145,13 @@ não substituem aprovação humana; aprovação humana não corrige falha técni
 1. Conferir branch, HEAD, árvore, worktrees e commits da entrega.
 2. Ler [BACKLOG.md](BACKLOG.md), [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md) e
    [EVIDENCIAS.md](EVIDENCIAS.md).
-3. Solicitar revisão humana da versão exata antes de qualquer liberação comercial.
-4. Não publicar, agendar, fazer deploy ou merge sem autorização específica.
+3. Ler [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) antes de
+   mexer em `hf_adapter.mjs` ou `native-project.mjs`.
+4. Solicitar revisão humana da versão exata antes de qualquer liberação comercial.
+5. Para retomar em outra estação, começar por
+   [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md)
+   e pelo [prompt de retomada](../contexto/PROMPT-RETOMADA-HF004.md).
+6. Não publicar, agendar, fazer deploy ou merge sem autorização específica.
 
 ## 8. Contenção e portabilidade
 

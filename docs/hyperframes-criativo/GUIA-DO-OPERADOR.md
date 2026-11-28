@@ -132,14 +132,21 @@ durante o render, espere `NATIVE_PROJECT_MUTATED`.
   (`925fd444…3941e`) fica preservado como histórico. Aprovação humana continua pendente.
 - E2E nativo do Studio concluído com `ok=true`; interação visual por clique/captura
   permanece pendente por viewport nativo indisponível.
-- ZIP preliminar extraído e verificado com os 15 itens, zero áudio e check offline;
-  o ZIP final `hyperframes-hf004-1-campaign-v4-final.zip` deve ser gerado do HEAD
-  commitado e conferido pelo veredito externo `package-hf004-1-final-verification.json`.
+- ZIP final `hyperframes-hf004-1-campaign-v4-final.zip` construído do HEAD commitado
+  (`296c130`, árvore limpa) e conferido pelo veredito externo
+  `package-hf004-1-final-verification.json` (`ok=true`, 15 checagens, 15/15 itens,
+  SHA-256 `8e62383e…a61d`, 12.157.887 bytes, 153 entradas). O ZIP preliminar permanece
+  preservado como histórico. **Ambos vivem em `.workspace/` e não vão ao Git.**
 - Regressão ampla concluída com 75 testes, 0 falhas, 1 skip e exit code 0
-  (`regression-native-08.log`, `OK (skipped=1)`).
+  (`regression-native-08.log`, `OK (skipped=1)`) — **executada no Windows**; a evidência em
+  Ubuntu/GitHub Actions ainda não existe.
 - B11 resolvido: leitura de subprocesso com `encoding="utf-8", errors="replace"`;
   nenhum `UnicodeDecodeError` no log final.
 - Arimo como desvio temporário de Arial.
+- Três achados de revisão independente (RIP-01/RIP-02/RIP-03) registrados sem correção em
+  [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md); ao operar o
+  adaptador, lembrar que `assertInsideRoot()` não resolve symlink (RIP-01) e que a
+  varredura estática de referências não cobre JS dinâmico (RIP-02).
 
 Consultar [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md), [EVIDENCIAS.md](EVIDENCIAS.md) e
 [HANDOFF.md](HANDOFF.md). Nenhum comando deste guia autoriza publicar ou agendar.

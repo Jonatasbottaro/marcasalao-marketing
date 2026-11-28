@@ -17,7 +17,27 @@ rastreabilidade; P2 é evolução opcional.
 
 | ID | Pendência | Evidência | Critério de aceite |
 |---|---|---|---|
-| B10 | Pacote final e verificação de entrega | ZIP preliminar com 153 entradas passou em CRC, 15 itens, hashes, zero áudio e check offline; versão final `hyperframes-hf004-1-campaign-v4-final.zip` deve ser gerada do HEAD commitado | MP4, PNGs e narração separada verificados; hashes e linhagem no manifesto; veredito externo vinculado ao hash final |
+| B10 | Pacote final e verificação de entrega | **Concluído na HF-004.1**: `hyperframes-hf004-1-campaign-v4-final.zip` (12.157.887 bytes, 153 entradas, SHA-256 `8e62383e5365865bad452468f415be8cc02cff2b5ae53c1200dd7d61e526a61d`) construído do HEAD `296c130` com árvore limpa; veredito externo `package-hf004-1-final-verification.json` `ok=true` | MP4, PNGs e narração separada verificados; hashes e linhagem no manifesto; veredito externo vinculado ao hash final — atendido |
+
+## P0/P1 — Achados da revisão independente (HF-004.2)
+
+Detalhe completo, linhas conferidas, cenário de risco, correção proposta, testes e
+critério de aceite em [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md).
+**Nenhum foi reproduzido nem corrigido nesta IDE.**
+
+| ID | Achado | Severidade | Critério de aceite |
+|---|---|---|---|
+| B17 | RIP-01 — `assertInsideRoot()` sem `realpath` (escape por symlink/junction) | Alta | Reproduzir/refutar em sandbox, corrigir com ancestral real seguro, testes negativos, paridade Windows+Ubuntu, execução legítima em worktree preservada |
+| B18 | RIP-02 — varredura estática não cobre requisições montadas em runtime | Média | Comprovar que `PRODUCER_RESTRICT_PAGE_NETWORK=1` bloqueia os vetores; limite da varredura declarado; testes negativos com script inline |
+| B19 | RIP-03 — `data:`/`blob:` tratados como caminho local e rejeitados | Baixa | Política explícita por protocolo, aceite de recursos embutidos legítimos, bloqueio remoto mantido |
+
+## P1 — Licenças, CI e integração (registrados na HF-004.2)
+
+| ID | Pendência | Estado documentado | Critério de aceite |
+|---|---|---|---|
+| B20 | Licença por componente do registry e por asset | O lock não guarda licença, versão semântica, commit nem autor por item ([REGISTRY-E-COMPONENTES.md](REGISTRY-E-COMPONENTES.md) §2); a Apache-2.0 do runtime **não** se estende aos itens | Metadado de licença resgatado por item **ou** marcação explícita de "não utilizável comercialmente". Ausência de licença declarada não é autorização |
+| B21 | Evidência multiplataforma das suítes HyperFrames | A regressão de 75 testes (exit 0, 1 skip de symlink por privilégio) foi executada **no Windows**; `hyperframes-validation.yml` continua rascunho `workflow_dispatch` | Execução em Ubuntu/GitHub Actions com resultado registrado, separando o que é específico de Windows do que é plataforma neutra |
+| B22 | Estratégia de integração das branches | `codex/hyperframes-creative-hf004` tem merge-base `75f8ca9` com `codex/hyperframes-core-migration`; nenhuma PR formal, rebase ou merge foi feito | Decisão do titular sobre ordem de PRs e escopo de merge; **esta rodada não resolve dependência com merge** |
 
 ## Concluídos na HF-004.1
 
@@ -42,10 +62,17 @@ rastreabilidade; P2 é evolução opcional.
 
 ## Ordem sugerida
 
-1. B06/B05/B04: revisar tipografia, PNGs e frames; colher aprovação humana.
-2. B10: conferir a tentativa preliminar preservada e o pacote final vinculado ao HEAD,
-   com hashes, linhagem, extração isolada e veredito externo.
-3. Commit/push normal da branch somente no fluxo autorizado; nenhum merge, publicação ou deploy.
+1. B06/B05/B04: revisar tipografia, PNGs e frames; colher aprovação humana da versão exata.
+2. B17: reproduzir ou refutar o achado de alta severidade em sandbox antes de qualquer
+   correção; depois B18 e B19 na mesma revisão de `native-project.mjs`/`hf_adapter.mjs`.
+3. B20: licenças por item do registry (bloqueia uso comercial, não o rascunho interno).
+4. B21: evidência das suítes em Ubuntu/Actions quando houver autorização; B22 é decisão do
+   titular sobre PRs e ordem de integração.
+5. Commit/push normal da branch somente no fluxo autorizado; nenhum merge, publicação ou deploy.
+
+B10 está fechado: o pacote final foi construído do HEAD commitado e o veredito externo
+confere os 15 itens, os hashes, a geometria e a ausência de áudio. Reempacotar só se a
+versão mudar.
 
 Não usar B04 como atalho: aprovação humana não corrige falha técnica. Não usar gate
 verde como substituto de B04: aprovação comercial não torna uma regressão vermelha verde.

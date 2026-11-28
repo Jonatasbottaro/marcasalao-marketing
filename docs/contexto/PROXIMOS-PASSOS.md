@@ -1,5 +1,33 @@
 # Próximos passos
 
+## HF-004.2 — retomada em outra estação (28/11/2026)
+
+Branch `codex/hyperframes-creative-hf004` (HEAD documental desta rodada), worktree
+`<RAIZ>/.workspace/worktrees/hf004`; continua **sem merge, publicação, agendamento ou
+deploy**. Handoff completo em
+[CONTINUIDADE-HF004-OUTRA-IDE.md](CONTINUIDADE-HF004-OUTRA-IDE.md) e prompt pronto em
+[PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md). Os três achados da revisão
+independente estão detalhados em
+[../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md).
+
+1. **Transferir os artefatos locais necessários:** ZIPs, MP4s, contact sheets e logs
+   vivem em `.workspace/`, que não sincroniza com o GitHub. Lista com hashes na §J do
+   documento de continuidade.
+2. **RIP-01 (B17, alta):** reproduzir ou refutar em sandbox o escape por
+   symlink/junction de `assertInsideRoot()` **antes** de corrigir; depois testes
+   negativos e paridade Windows + Ubuntu, preservando a execução legítima em worktree.
+3. **RIP-02 (B18, média) e RIP-03 (B19, baixa):** comprobar a proteção real de rede em
+   runtime e a política por protocolo para `data:`/`blob:`.
+4. **B20 — licenças:** resgatar a licença por componente e por asset do registry, ou
+   marcar explicitamente "não utilizável comercialmente".
+5. **B21 — evidência multiplataforma:** rodar as suítes HyperFrames em Ubuntu/GitHub
+   Actions; a regressão de 75 testes existente foi executada no Windows.
+6. **B22 — integração:** decisão do titular sobre ordem de PRs e escopo de merge entre
+   `codex/hyperframes-core-migration` (`75f8ca9`), `codex/hyperframes-creative-hf004` e
+   `main`.
+7. **Aprovação humana da versão exata:** Reel `058c8827…f7dff`, os cinco PNGs,
+   decisão Arial/Arimo e interação visual do Studio quando houver viewport nativo.
+
 ## HF-004.1 — fechamento humano e portabilidade (28/11/2026)
 
 Branch `codex/hyperframes-creative-hf004`, worktree
@@ -16,10 +44,9 @@ Estado técnico e evidências em
    falhas reais.
 4. **Studio:** repetir o teste visual interativo quando houver viewport nativo visível;
    estrutura, console, rede e E2E backend já passaram.
-5. **Pacote final:** preservar o ZIP preliminar e gerar o
-   `hyperframes-hf004-1-campaign-v4-final.zip` do HEAD commitado, extraindo em
-   isolamento; o SHA-256 e o veredito da versão exata ficam em
-   `package-hf004-1-final-verification.json`.
+5. **Pacote final (concluído):** o `hyperframes-hf004-1-campaign-v4-final.zip` foi gerado
+   do HEAD commitado com árvore limpa e extraído em isolamento; SHA-256 e veredito da
+   versão exata estão em `package-hf004-1-final-verification.json` (`ok=true`).
 6. **Git:** conferir commits seletivos e push normal da branch; isso não autoriza merge
    na `main` nem alteração das demais worktrees.
 
