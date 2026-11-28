@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ms-v4-agendamentos" data-composition-duration="8">
+  <head><meta charset="UTF-8" /><title>Marca Salão — Agendamentos</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ms-v4-agendamentos" data-duration="8" data-fps="30">
+        <style>
+          *, *::before, *::after { box-sizing: border-box; }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            isolation: isolate;
+            color: #f5f7fa;
+            font-family: inherit;
+            background:
+              radial-gradient(circle at 84% 30%, rgba(40,180,99,.1), transparent 30%),
+              radial-gradient(circle at 12% 78%, rgba(79,140,255,.12), transparent 36%),
+              #121620;
+          }
+          .ap-header, .ap-footer { position: absolute; z-index: 5; left: 120px; right: 120px; display: flex; align-items: center; justify-content: space-between; }
+          .ap-header { top: 140px; }
+          .ap-brand { display: flex; align-items: center; gap: 18px; }
+          .ap-mark { width: 34px; height: 34px; border-radius: 9px; background: #f5c107; box-shadow: inset 0 0 0 8px #121620; }
+          .ap-brand-text { font-size: 28px; font-weight: 800; letter-spacing: .1em; }
+          .ap-badge { padding: 10px 16px; border: 1px solid rgba(245,193,7,.46); border-radius: 999px; color: #f5c107; font-size: 28px; font-weight: 800; letter-spacing: .03em; }
+          .ap-phase { position: absolute; inset: 0; }
+          .ap-phase-b { opacity: 0; }
+          .ap-content { position: absolute; top: 300px; left: 140px; width: 800px; }
+          .ap-index { color: #f5c107; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .14em; }
+          .ap-line-mask { overflow: hidden; padding: 8px 0 12px; }
+          .ap-line { display: block; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -.058em; }
+          .ap-line.accent { color: #4f8cff; }
+          .ap-line.green { color: #28b463; }
+          .ap-subline { margin-top: 18px; color: #b4c0d2; font-size: 30px; font-weight: 700; }
+          .ap-window {
+            position: absolute;
+            left: 120px;
+            width: 840px;
+            overflow: hidden;
+            border: 1px solid rgba(181,192,210,.28);
+            border-radius: 30px;
+            background: #f8fbfa;
+            box-shadow: 0 42px 100px rgba(0,0,0,.46);
+          }
+          .ap-window-a { top: 660px; height: 580px; }
+          .ap-window-b { top: 760px; height: 460px; background: #f8fbfa; }
+          .ap-chrome { position: absolute; inset: 0 0 auto 0; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 28px; background: #e8f0ed; border-bottom: 1px solid #d2dfdb; }
+          .ap-dot { width: 12px; height: 12px; border-radius: 50%; background: #b5c4c0; }
+          .ap-dot:first-child { background: #4f8cff; }
+          .ap-dot.green:first-child { background: #28b463; }
+          .ap-address { margin-left: 18px; color: #334a44; font-family: "Marca Salão Sans"; font-size: 18px; }
+          .ap-service-screen { position: absolute; left: 0; top: 72px; width: 100%; height: 340px; overflow: hidden; }
+          .ap-camera-a { position: absolute; inset: -2%; }
+          .ap-service { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+          .ap-time-strip { position: absolute; left: 60px; right: 60px; top: 410px; height: 98px; display: grid; place-items: center; border: 1px solid #c9d8ff; border-radius: 18px; background: #edf3ff; }
+          .ap-time { display: block; width: 700px; height: auto; }
+          .ap-tags { position: absolute; left: 60px; top: 524px; display: flex; gap: 12px; }
+          .ap-tag { padding: 9px 16px; border-radius: 999px; background: #e6f4ec; color: #16703d; font-size: 28px; font-weight: 800; letter-spacing: .02em; }
+          .ap-status-stage { position: absolute; inset: 72px 0 0; overflow: hidden; }
+          .ap-camera-b { position: absolute; inset: 0; }
+          .ap-status-card { position: absolute; left: 60px; right: 60px; top: 84px; height: 168px; display: grid; place-items: center; border-radius: 22px; background: #f2f8f5; }
+          .ap-status { display: block; width: 580px; height: auto; }
+          .ap-status-focus { position: absolute; left: 350px; top: 68px; width: 242px; height: 114px; border: 4px solid #28b463; border-radius: 999px; box-shadow: 0 0 0 14px rgba(40,180,99,.12); opacity: 0; }
+          .ap-status-note { position: absolute; left: 120px; right: 300px; top: 310px; color: #b4c0d2; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .03em; }
+          .ap-status-note b { display: block; margin-top: 8px; color: #28b463; }
+          .ap-footer { bottom: 300px; color: #8e9db4; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .04em; }
+          .ap-footer b { color: #f5c107; }
+        </style>
+
+        <header class="ap-header" data-layout-allow-safe-zone>
+          <div class="ap-brand"><span class="ap-mark"></span><span class="ap-brand-text">MARCA SALÃO</span></div>
+          <span class="ap-badge">AGENDAMENTO ONLINE</span>
+        </header>
+
+        <section class="ap-phase" id="ap-phase-a" data-layout-allow-overflow aria-label="Detalhes do agendamento">
+          <main class="ap-content">
+            <div class="ap-index" data-layout-allow-safe-zone>03 · AGENDAMENTOS</div>
+            <div class="ap-line-mask" data-layout-allow-overflow><div class="ap-line" id="ap-line-a1">Cada detalhe.</div></div>
+            <div class="ap-line-mask" data-layout-allow-overflow><div class="ap-line accent" id="ap-line-a2">Tudo conectado.</div></div>
+            <div class="ap-subline" id="ap-subline-a">Serviço, profissional e horário conectados.</div>
+          </main>
+          <div class="ap-window ap-window-a" id="ap-window-a">
+            <div class="ap-chrome"><span class="ap-dot"></span><span class="ap-dot"></span><span class="ap-dot"></span><span class="ap-address" data-layout-ignore>Meu Salão · Detalhes do agendamento</span></div>
+            <div class="ap-service-screen">
+              <div class="ap-camera-a" id="ap-camera-a" data-layout-allow-overflow><img class="ap-service" src="assets/appointment-service-safe.jpg" alt="Serviço e profissional de um agendamento fictício" /></div>
+            </div>
+            <div class="ap-time-strip"><img class="ap-time" src="assets/time-slot-final.jpg" alt="Horário do agendamento demonstrativo" /></div>
+            <div class="ap-tags"><span class="ap-tag">SERVIÇO</span><span class="ap-tag">PROFISSIONAL</span><span class="ap-tag">HORÁRIO</span></div>
+          </div>
+        </section>
+
+        <section class="ap-phase" id="ap-phase-b" data-layout-allow-overflow aria-label="Status do agendamento">
+          <main class="ap-content">
+            <div class="ap-index">04 · STATUS</div>
+            <div class="ap-line-mask" data-layout-allow-overflow><div class="ap-line" id="ap-line-b1">O status,</div></div>
+            <div class="ap-line-mask" data-layout-allow-overflow><div class="ap-line green" id="ap-line-b2">sempre à vista.</div></div>
+            <div class="ap-subline" id="ap-subline-b">Acompanhe o atendimento pela agenda.</div>
+          </main>
+          <div class="ap-window ap-window-b" id="ap-window-b">
+            <div class="ap-chrome green"><span class="ap-dot green"></span><span class="ap-dot"></span><span class="ap-dot"></span><span class="ap-address" data-layout-ignore>Meu Salão · Status do agendamento</span></div>
+            <div class="ap-status-stage">
+              <div class="ap-camera-b" id="ap-camera-b" data-layout-allow-overflow><div class="ap-status-card"><img class="ap-status" src="assets/appointment-status-final.jpg" alt="Agendamento fictício com status Confirmado" /></div></div>
+              <div class="ap-status-focus" id="ap-status-focus"></div>
+              <div class="ap-status-note"><span>STATUS DO ATENDIMENTO</span><b>CONFIRMADO</b></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="ap-footer" data-layout-allow-safe-zone><span>STUDIO BELLA · DADOS FICTÍCIOS</span><span><b>04</b> / 05</span></footer>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#ap-line-a1", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .68, ease: "power3.out" }, .06);
+            tl.fromTo("#ap-line-a2", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .72, ease: "power3.out" }, .2);
+            tl.fromTo("#ap-subline-a", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .54, ease: "power3.out" }, .52);
+            tl.fromTo("#ap-window-a", { y: 72, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .82, ease: "power3.out" }, .28);
+            tl.fromTo("#ap-camera-a", { scale: 1.02, xPercent: 0 }, { scale: 1.1, xPercent: -1.6, duration: 3.1, ease: "sine.inOut" }, .42);
+            tl.fromTo(".ap-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .48, stagger: .1, ease: "power3.out" }, 1.35);
+            tl.to("#ap-phase-a", { opacity: 0, y: -140, duration: .32, ease: "power2.in" }, 3.85);
+            tl.fromTo("#ap-phase-b", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: .52, ease: "power3.out" }, 4.17);
+            tl.fromTo("#ap-line-b1", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: "power3.out" }, 4.35);
+            tl.fromTo("#ap-line-b2", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .74, ease: "power3.out" }, 4.5);
+            tl.fromTo("#ap-subline-b", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .58, ease: "power3.out" }, 4.86);
+            tl.fromTo("#ap-window-b", { y: 28, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .82, ease: "power3.out" }, 4.48);
+            tl.fromTo("#ap-camera-b", { scale: 1.01, x: 0 }, { scale: 1.08, x: -12, duration: 2.65, ease: "sine.inOut" }, 4.75);
+            tl.fromTo("#ap-status-focus", { opacity: 0, scale: 1.24 }, { opacity: 1, scale: 1, duration: .72, ease: "back.out(1.4)" }, 5.72);
+            tl.fromTo(".ap-status-note", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .58, ease: "power3.out" }, 5.95);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ms-v4-agendamentos"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

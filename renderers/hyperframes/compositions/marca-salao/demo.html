@@ -1,0 +1,117 @@
+<!--
+  Demonstration scene — Marca Salão HF-004
+  Captura em tela cheia com scrim de legibilidade e zoom lento
+-->
+<div
+  id="demo"
+  class="clip"
+  data-start="4"
+  data-duration="8"
+  data-track-index="0"
+  data-composition-id="demo"
+  data-composition-variables='[
+    { "id": "mediaFile", "type": "string", "role": "content", "label": "Media File", "default": "assets/demo.jpg" },
+    { "id": "badge", "type": "string", "role": "content", "label": "Badge", "default": "AGENDAMENTO ONLINE" },
+    { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Agenda da semana" },
+    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "A semana inteira em uma só tela." },
+    { "id": "zoomStart", "type": "number", "role": "style", "label": "Zoom Start", "default": 1.00 },
+    { "id": "zoomEnd", "type": "number", "role": "style", "label": "Zoom End", "default": 1.06 }
+  ]'
+>
+  <style>
+    .hf-demo-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-position: 50% 50%;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .hf-demo-scrim {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 34px;
+      background: linear-gradient(180deg, #121620 0%, #121620 93%, #121620 96%, transparent 100%);
+    }
+    .hf-demo-headline {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #F5F7FA;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 48px;
+      line-height: 1.15;
+    }
+    .hf-demo-subline {
+      position: absolute;
+      top: 65%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #B4C0D2;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+  </style>
+
+  <!-- Background media -->
+  <div id="demo-media" class="hf-demo-scene"
+    style="background-image: url('assets/demo.jpg');"></div>
+
+  <!-- Scrim de legibilidade -->
+  <div class="hf-demo-scrim"></div>
+
+  <!-- Headline -->
+  <h2 class="hf-demo-headline" id="headlineEl">Agenda da semana</h2>
+
+  <!-- Subline -->
+  <p class="hf-demo-subline" id="sublineEl">A semana inteira em uma só tela.</p>
+
+  <!-- Badge opcional -->
+  <div class="hf-hook-badge" style="position: absolute; top: 30px; left: 50%; transform: translateX(-50%);">
+    AGENDAMENTO ONLINE
+  </div>
+
+  <script>
+    (function() {
+      var vars = window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+      var root = document.getElementById('demo');
+
+      // Zoom animation
+      var startZoom = vars.zoomStart || 1.00;
+      var endZoom = vars.zoomEnd || 1.06;
+
+      root.style.transformOrigin = '50% 50%';
+      root.style.setProperty('--hf-zoom-progress', startZoom);
+
+      // Apply media file if provided
+      if (vars.mediaFile) {
+        var mediaEl = document.getElementById('demo-media');
+        mediaEl.style.backgroundImage = "url('" + vars.mediaFile + "')";
+      }
+
+      // Apply text overrides
+      if (vars.headline) {
+        document.getElementById('headlineEl').textContent = vars.headline;
+      }
+      if (vars.subline) {
+        document.getElementById('sublineEl').textContent = vars.subline;
+      }
+      if (vars.badge) {
+        document.querySelector('.hf-hook-badge').textContent = vars.badge;
+      }
+    })();
+  </script>
+
+  <!-- Timeline integration:
+  tl.fromTo('#demo', { '--hf-zoom-progress': startZoom }, { '--hf-zoom-progress': endZoom }, duration=8, ease='none');
+  tl.to('#demo .hf-demo-scrim', { opacity: 0.93 }, duration=0.5, ease: 'power2.in', 8);
+  -->
+</div>

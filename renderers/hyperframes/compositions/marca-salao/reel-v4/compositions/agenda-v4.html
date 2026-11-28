@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ms-v4-agenda" data-composition-duration="4">
+  <head><meta charset="UTF-8" /><title>Marca Salão — Agenda</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ms-v4-agenda" data-duration="4" data-fps="30">
+        <style>
+          *, *::before, *::after { box-sizing: border-box; }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            isolation: isolate;
+            color: #f5f7fa;
+            font-family: inherit;
+            background:
+              linear-gradient(122deg, rgba(79,140,255,.11), transparent 48%),
+              radial-gradient(circle at 88% 88%, rgba(40,180,99,.12), transparent 35%),
+              #121620;
+          }
+          .ag-rail { position: absolute; left: 120px; top: 220px; width: 4px; height: 250px; background: rgba(181,192,210,.16); }
+          .ag-rail::after { content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 108px; background: #f5c107; }
+          .ag-header, .ag-footer { position: absolute; left: 120px; right: 120px; display: flex; align-items: center; justify-content: space-between; }
+          .ag-header { top: 140px; }
+          .ag-brand { display: flex; align-items: center; gap: 18px; }
+          .ag-mark { width: 34px; height: 34px; border-radius: 9px; background: #f5c107; box-shadow: inset 0 0 0 8px #121620; }
+          .ag-brand-text { font-size: 28px; font-weight: 800; letter-spacing: .1em; }
+          .ag-badge { padding: 10px 16px; border: 1px solid rgba(245,193,7,.46); border-radius: 999px; color: #f5c107; font-size: 28px; font-weight: 800; letter-spacing: .03em; }
+          .ag-content { position: absolute; top: 300px; left: 140px; width: 800px; }
+          .ag-index { color: #f5c107; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .14em; }
+          .ag-line-mask { overflow: hidden; padding: 8px 0 12px; }
+          .ag-line { display: block; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -.058em; }
+          .ag-line.accent { color: #4f8cff; }
+          .ag-subline { margin-top: 18px; color: #b4c0d2; font-size: 30px; font-weight: 700; }
+          .ag-window {
+            position: absolute;
+            left: 120px;
+            top: 660px;
+            width: 840px;
+            height: 570px;
+            overflow: hidden;
+            border: 1px solid rgba(181,192,210,.28);
+            border-radius: 30px;
+            background: #f8fbfa;
+            box-shadow: 0 42px 100px rgba(0,0,0,.46);
+          }
+          .ag-chrome { position: absolute; inset: 0 0 auto 0; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 28px; background: #e8f0ed; border-bottom: 1px solid #d2dfdb; }
+          .ag-dot { width: 12px; height: 12px; border-radius: 50%; background: #b5c4c0; }
+          .ag-dot:first-child { background: #4f8cff; }
+          .ag-address { margin-left: 18px; color: #334a44; font-family: "Marca Salão Sans"; font-size: 18px; }
+          .ag-screen { position: absolute; left: 0; top: 72px; width: 100%; height: 498px; overflow: hidden; background: #f8fbfa; }
+          .ag-camera { position: absolute; inset: -3%; }
+          .ag-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+          .ag-focus {
+            position: absolute;
+            left: 60%;
+            top: 79%;
+            width: 184px;
+            height: 68px;
+            border: 4px solid #4f8cff;
+            border-radius: 999px;
+            box-shadow: 0 0 0 12px rgba(79,140,255,.12), 0 12px 32px rgba(79,140,255,.24);
+            opacity: 0;
+          }
+          .ag-focus-pulse { position: absolute; left: 69%; top: 79%; width: 184px; height: 68px; border: 2px solid rgba(79,140,255,.62); border-radius: 999px; opacity: 0; }
+          .ag-footer { bottom: 300px; color: #8e9db4; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .04em; }
+          .ag-footer b { color: #f5c107; }
+        </style>
+
+        <div class="ag-rail"></div>
+        <header class="ag-header" data-layout-allow-safe-zone>
+          <div class="ag-brand"><span class="ag-mark"></span><span class="ag-brand-text">MARCA SALÃO</span></div>
+          <span class="ag-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <main class="ag-content">
+          <div class="ag-index" id="ag-index">01 · CONTEXTO</div>
+          <div class="ag-line-mask" data-layout-allow-overflow><div class="ag-line" id="ag-line-a">A semana inteira.</div></div>
+          <div class="ag-line-mask" data-layout-allow-overflow><div class="ag-line accent" id="ag-line-b">Em uma só tela.</div></div>
+          <div class="ag-subline" id="ag-subline">Período, profissional e status conectados.</div>
+        </main>
+        <section class="ag-window" id="ag-window" aria-label="Agenda semanal demonstrativa Studio Bella">
+          <div class="ag-chrome"><span class="ag-dot"></span><span class="ag-dot"></span><span class="ag-dot"></span><span class="ag-address" data-layout-ignore>Meu Salão · Agenda</span></div>
+          <div class="ag-screen">
+            <div class="ag-camera" id="ag-camera" data-layout-allow-overflow><img class="ag-image" src="assets/agenda-week-safe.jpg" alt="Cabeçalho e controles da agenda semanal do Studio Bella" /></div>
+            <div class="ag-focus" id="ag-focus"></div>
+            <div class="ag-focus-pulse" id="ag-focus-pulse"></div>
+          </div>
+        </section>
+        <footer class="ag-footer" data-layout-allow-safe-zone><span>STUDIO BELLA · DADOS FICTÍCIOS</span><span><b>02</b> / 05</span></footer>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#ag-index", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: .42, ease: "power3.out" }, 0);
+            tl.fromTo("#ag-line-a", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .72, ease: "power3.out" }, .06);
+            tl.fromTo("#ag-line-b", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .76, ease: "power3.out" }, .2);
+            tl.fromTo("#ag-subline", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .58, ease: "power3.out" }, .52);
+            tl.fromTo("#ag-window", { y: 76, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .86, ease: "power3.out" }, .28);
+            tl.fromTo("#ag-camera", { xPercent: 1.8, scale: 1.055 }, { xPercent: -1.2, scale: 1.0, duration: 3.15, ease: "sine.inOut" }, .38);
+            tl.fromTo("#ag-focus", { opacity: 0, scale: 1.32 }, { opacity: 1, scale: 1, duration: .72, ease: "back.out(1.45)" }, 1.65);
+            tl.fromTo("#ag-focus-pulse", { opacity: .8, scale: .86 }, { opacity: 0, scale: 1.34, duration: 1.05, ease: "power2.out" }, 1.72);
+            tl.fromTo(".ag-rail", { scaleY: 0, transformOrigin: "top center" }, { scaleY: 1, duration: .9, ease: "power3.out" }, .1);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ms-v4-agenda"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="square" id="registry-proof-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1080px; overflow: hidden; background: #121620; }
+      .hf-proof {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 48px;
+        background: #121620;
+        padding: 80px;
+      }
+      /* typewriter (registry) */
+      .hf-catalog-typewriter {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font: 800 64px/1 monospace;
+        letter-spacing: -0.04em;
+      }
+      .hf-catalog-typewriter span {
+        display: inline-block;
+        max-width: calc(var(--hf-type-progress, 1) * 100%);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .hf-catalog-typewriter i {
+        display: var(--hf-caret-display, block);
+        width: var(--hf-caret-width, 3px);
+        height: 64px;
+        border-radius: 999px;
+        background: var(--hf-type-color, #F5C107);
+        opacity: var(--hf-caret-opacity, 1);
+      }
+      /* ui-focus-zoom (registry) ring */
+      .hf-focus-ring {
+        width: 320px;
+        height: 320px;
+        border-radius: 24px;
+        border: 6px solid #4F8CFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #F5F7FA;
+        font-family: Arial;
+        font-weight: bold;
+        font-size: 40px;
+        background: rgba(79,140,255,0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="registry-proof"
+      class="clip"
+      data-composition-id="registry-proof"
+      data-start="0"
+      data-duration="4"
+      data-track-index="0"
+      data-width="1080"
+      data-height="1080"
+      style="position: absolute; inset: 0;"
+    >
+      <div class="hf-proof">
+        <!-- typewriter registry component (markup+CSS inline) -->
+        <div class="hf-catalog-typewriter" id="tw">
+          <span id="twText">Agenda organizada</span><i></i>
+        </div>
+        <!-- ui-focus-zoom registry component (focus ring) -->
+        <div class="hf-focus-ring" id="focusRing">Foco</div>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          // typewriter: reveal + caret blink (registry recipe)
+          tl.fromTo('#tw', { '--hf-type-progress': 0 }, { '--hf-type-progress': 1, duration: 1.2, ease: 'steps(28)' }, 0);
+          tl.to('#tw i', { '--hf-caret-opacity': 0.2, duration: 0.24, repeat: 7, yoyo: true, ease: 'none' }, 0.2);
+          // ui-focus-zoom: ring scale-in (registry recipe)
+          tl.fromTo('#focusRing', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.6)' }, 0.6);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['registry-proof'] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

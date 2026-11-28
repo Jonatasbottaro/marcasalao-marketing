@@ -1,0 +1,11 @@
+{
+  "duration": 4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hk-line-a", "bySec": 1.4 },
+    { "kind": "before", "a": "#hk-line-a", "b": "#hk-window" },
+    { "kind": "before", "a": "#hk-window", "b": ".hk-proof" },
+    { "kind": "appearsBy", "selector": "#hk-line-b", "bySec": 1.7 },
+    { "kind": "staysInFrame", "selector": "#hk-window" },
+    { "kind": "staysInFrame", "selector": ".hk-proof" }
+  ]
+}

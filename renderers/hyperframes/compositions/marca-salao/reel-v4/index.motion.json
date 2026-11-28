@@ -1,0 +1,18 @@
+{
+  "duration": 24,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hk-line-a", "bySec": 1.4 },
+    { "kind": "before", "a": "#hk-line-a", "b": "#ag-line-a" },
+    { "kind": "before", "a": "#ag-line-a", "b": "#hr-line-a" },
+    { "kind": "before", "a": "#hr-line-a", "b": "#ap-line-a1" },
+    { "kind": "before", "a": "#ap-line-a1", "b": "#ap-line-b1" },
+    { "kind": "before", "a": "#ap-line-b1", "b": "#ct-wordmark" },
+    { "kind": "appearsBy", "selector": "#ct-wordmark", "bySec": 21.4 },
+    { "kind": "staysInFrame", "selector": "#hk-window" },
+    { "kind": "staysInFrame", "selector": "#ag-window" },
+    { "kind": "staysInFrame", "selector": "#hr-window" },
+    { "kind": "staysInFrame", "selector": "#ap-window-a" },
+    { "kind": "staysInFrame", "selector": "#ap-window-b" },
+    { "kind": "staysInFrame", "selector": ".ct-content" }
+  ]
+}

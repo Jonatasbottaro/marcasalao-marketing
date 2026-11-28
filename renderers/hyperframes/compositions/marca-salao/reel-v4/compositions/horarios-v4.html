@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ms-v4-horarios" data-composition-duration="4">
+  <head><meta charset="UTF-8" /><title>Marca Salão — Horários</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ms-v4-horarios" data-duration="4" data-fps="30">
+        <style>
+          *, *::before, *::after { box-sizing: border-box; }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            isolation: isolate;
+            color: #f5f7fa;
+            font-family: inherit;
+            background:
+              radial-gradient(circle at 24% 32%, rgba(245,193,7,.11), transparent 32%),
+              radial-gradient(circle at 84% 74%, rgba(79,140,255,.14), transparent 38%),
+              #121620;
+          }
+          .hr-glow { position: absolute; left: 250px; top: 840px; width: 580px; height: 580px; border-radius: 50%; background: radial-gradient(circle, rgba(79,140,255,.19), transparent 68%); opacity: 0; }
+          .hr-header, .hr-footer { position: absolute; left: 120px; right: 120px; display: flex; align-items: center; justify-content: space-between; }
+          .hr-header { top: 140px; }
+          .hr-brand { display: flex; align-items: center; gap: 18px; }
+          .hr-mark { width: 34px; height: 34px; border-radius: 9px; background: #f5c107; box-shadow: inset 0 0 0 8px #121620; }
+          .hr-brand-text { font-size: 28px; font-weight: 800; letter-spacing: .1em; }
+          .hr-badge { padding: 10px 16px; border: 1px solid rgba(245,193,7,.46); border-radius: 999px; color: #f5c107; font-size: 28px; font-weight: 800; letter-spacing: .03em; }
+          .hr-content { position: absolute; top: 300px; left: 140px; width: 800px; }
+          .hr-index { color: #f5c107; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .14em; }
+          .hr-line-mask { overflow: hidden; padding: 8px 0 12px; }
+          .hr-line { display: block; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+          .hr-line.accent { color: #f5c107; }
+          .hr-subline { margin-top: 18px; color: #b4c0d2; font-size: 30px; font-weight: 700; }
+          .hr-window {
+            position: absolute;
+            left: 120px;
+            top: 660px;
+            width: 840px;
+            height: 560px;
+            overflow: hidden;
+            border: 1px solid rgba(181,192,210,.28);
+            border-radius: 30px;
+            background: #172032;
+            box-shadow: 0 42px 100px rgba(0,0,0,.46);
+          }
+          .hr-chrome { position: absolute; inset: 0 0 auto 0; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 28px; background: #202b40; border-bottom: 1px solid #33415b; }
+          .hr-dot { width: 12px; height: 12px; border-radius: 50%; background: #62718a; }
+          .hr-dot:first-child { background: #f5c107; }
+          .hr-address { margin-left: 18px; color: #b4c0d2; font-family: "Marca Salão Sans"; font-size: 18px; }
+          .hr-stage { position: absolute; inset: 72px 0 0; overflow: hidden; }
+          .hr-camera { position: absolute; inset: 0; }
+          .hr-time-card {
+            position: absolute;
+            left: 60px;
+            right: 60px;
+            top: 88px;
+            height: 132px;
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(79,140,255,.46);
+            border-radius: 22px;
+            background: #edf3ff;
+            box-shadow: 0 18px 40px rgba(0,0,0,.2);
+          }
+          .hr-time { display: block; width: 720px; height: auto; }
+          .hr-focus { position: absolute; left: 60px; right: 60px; top: 72px; height: 164px; border: 4px solid #4f8cff; border-radius: 30px; box-shadow: 0 0 0 14px rgba(79,140,255,.12); opacity: 0; }
+          .hr-scale { position: absolute; left: 120px; right: 300px; top: 302px; height: 104px; }
+          .hr-scale-line { position: absolute; left: 0; right: 0; top: 24px; height: 2px; background: rgba(181,192,210,.3); transform-origin: left center; }
+          .hr-tick { position: absolute; top: 12px; width: 26px; height: 26px; border: 3px solid #121620; border-radius: 50%; background: #4f8cff; box-shadow: 0 0 0 2px #4f8cff; }
+          .hr-tick:nth-child(2) { left: 0; }
+          .hr-tick:nth-child(3) { left: 33%; }
+          .hr-tick:nth-child(4) { left: 66%; }
+          .hr-tick:nth-child(5) { right: 0; background: #f5c107; box-shadow: 0 0 0 2px #f5c107; }
+          .hr-scale-labels { position: absolute; left: 0; right: 0; top: 54px; display: flex; justify-content: space-between; color: #b4c0d2; font-family: "Marca Salão Sans"; font-size: 28px; }
+          .hr-caption { position: absolute; left: 120px; top: 416px; color: #8e9db4; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .04em; }
+          .hr-footer { bottom: 300px; color: #8e9db4; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .04em; }
+          .hr-footer b { color: #f5c107; }
+        </style>
+
+        <div class="hr-glow" id="hr-glow"></div>
+        <header class="hr-header" data-layout-allow-safe-zone>
+          <div class="hr-brand"><span class="hr-mark"></span><span class="hr-brand-text">MARCA SALÃO</span></div>
+          <span class="hr-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <main class="hr-content">
+          <div class="hr-index" id="hr-index">02 · HORÁRIOS</div>
+          <div class="hr-line-mask" data-layout-allow-overflow><div class="hr-line" id="hr-line-a">Cada horário</div></div>
+          <div class="hr-line-mask" data-layout-allow-overflow><div class="hr-line accent" id="hr-line-b">no lugar certo.</div></div>
+          <div class="hr-subline" id="hr-subline">A leitura do dia sem perder o contexto.</div>
+        </main>
+        <section class="hr-window" id="hr-window" aria-label="Destaque de horário demonstrativo">
+          <div class="hr-chrome"><span class="hr-dot"></span><span class="hr-dot"></span><span class="hr-dot"></span><span class="hr-address" data-layout-ignore>Meu Salão · Agenda do dia</span></div>
+          <div class="hr-stage">
+            <div class="hr-camera" id="hr-camera" data-layout-allow-overflow>
+              <div class="hr-time-card"><img class="hr-time" src="assets/time-slot-final.jpg" alt="Horário demonstrativo das 9 às 12h30" /></div>
+            </div>
+            <div class="hr-focus" id="hr-focus" data-layout-allow-overflow></div>
+            <div class="hr-scale" aria-hidden="true">
+              <div class="hr-scale-line" id="hr-scale-line"></div>
+              <span class="hr-tick"></span><span class="hr-tick"></span><span class="hr-tick"></span><span class="hr-tick"></span>
+              <div class="hr-scale-labels"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:30</span></div>
+            </div>
+            <div class="hr-caption">DEMONSTRAÇÃO · 09:00–12:30</div>
+          </div>
+        </section>
+        <footer class="hr-footer" data-layout-allow-safe-zone><span>STUDIO BELLA · DADOS FICTÍCIOS</span><span><b>03</b> / 05</span></footer>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#hr-index", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: .42, ease: "power3.out" }, 0);
+            tl.fromTo("#hr-line-a", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: "power3.out" }, .06);
+            tl.fromTo("#hr-line-b", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .74, ease: "power3.out" }, .2);
+            tl.fromTo("#hr-subline", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .56, ease: "power3.out" }, .5);
+            tl.fromTo("#hr-window", { y: 78, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .82, ease: "power3.out" }, .26);
+            tl.fromTo("#hr-glow", { opacity: 0, scale: .72 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power2.out" }, .1);
+            tl.fromTo("#hr-camera", { scale: 1.02, x: 0, y: 0 }, { scale: 1.14, x: -18, y: -4, duration: 2.85, ease: "sine.inOut" }, .45);
+            tl.fromTo("#hr-focus", { opacity: 0, scale: 1.28 }, { opacity: 1, scale: 1, duration: .7, ease: "back.out(1.4)" }, 1.62);
+            tl.fromTo("#hr-scale-line", { scaleX: 0 }, { scaleX: 1, duration: .85, ease: "power3.out" }, 1.35);
+            tl.fromTo(".hr-tick", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .42, stagger: .1, ease: "back.out(1.7)" }, 1.48);
+            tl.fromTo(".hr-scale-labels, .hr-caption", { opacity: 0 }, { opacity: 1, duration: .55, ease: "power2.out" }, 1.8);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ms-v4-horarios"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="post-4-5-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: #121620;
+      }
+      .hf-post-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: #121620;
+        padding: 80px;
+      }
+      .hf-post-badge {
+        background: #F5C107;
+        color: #121620;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 18px;
+        letter-spacing: 0.06em;
+        margin-bottom: 36px;
+        opacity: 0;
+      }
+      .hf-post-headline {
+        color: #F5F7FA;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 84px;
+        line-height: 1.1;
+        max-width: 90%;
+        margin-bottom: 24px;
+        opacity: 0;
+      }
+      .hf-post-subline {
+        color: #B4C0D2;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 42px;
+        line-height: 1.3;
+        max-width: 85%;
+        opacity: 0;
+      }
+      .hf-post-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 12px;
+        background: #F5C107;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="post-4-5"
+      class="clip"
+      data-composition-id="post-4-5"
+      data-start="0"
+      data-duration="4"
+      data-track-index="0"
+      data-width="1080"
+      data-height="1350"
+      data-composition-variables='[
+        { "id": "badge", "type": "string", "role": "content", "label": "Badge", "default": "AGENDAMENTO ONLINE" },
+        { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Sua agenda, mais organizada." },
+        { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "Veja o dia do seu salão com clareza." }
+      ]'
+      style="position: absolute; inset: 0;"
+    >
+      <div class="hf-post-bar" id="barEl"></div>
+      <div class="hf-post-card">
+        <div class="hf-post-badge" id="badgeEl">AGENDAMENTO ONLINE</div>
+        <h1 class="hf-post-headline" id="headlineEl">Sua agenda, mais organizada.</h1>
+        <p class="hf-post-subline" id="sublineEl">Veja o dia do seu salão com clareza.</p>
+      </div>
+
+      <script>
+        (function () {
+          var vars = window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+          if (vars.badge) document.getElementById('badgeEl').textContent = vars.badge;
+          if (vars.headline) document.getElementById('headlineEl').textContent = vars.headline;
+          if (vars.subline) document.getElementById('sublineEl').textContent = vars.subline;
+
+          var tl = gsap.timeline({ paused: true });
+          tl.fromTo('#barEl', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.out' }, 0);
+          tl.fromTo('#badgeEl', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.2);
+          tl.fromTo('#headlineEl', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.35);
+          tl.fromTo('#sublineEl', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.55);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['post-4-5'] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

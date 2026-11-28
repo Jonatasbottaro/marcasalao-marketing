@@ -1,0 +1,10 @@
+{
+  "duration": 4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#ag-line-a", "bySec": 1.2 },
+    { "kind": "before", "a": "#ag-line-a", "b": "#ag-window" },
+    { "kind": "before", "a": "#ag-window", "b": "#ag-focus" },
+    { "kind": "appearsBy", "selector": "#ag-focus", "bySec": 2.6 },
+    { "kind": "staysInFrame", "selector": "#ag-window" }
+  ]
+}

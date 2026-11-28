@@ -1,0 +1,111 @@
+<!--
+  Agendamentos scene — Marca Salão HF-004
+  Lista de agendamentos com headlines dinâmicos
+-->
+<div
+  id="agendamentos"
+  class="clip"
+  data-start="12"
+  data-duration="4"
+  data-track-index="0"
+  data-composition-id="agendamentos"
+  data-composition-variables='[
+    { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Agendamentos completos" },
+    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "Serviço, profissional e horário em um só lugar." }
+  ]'
+>
+  <style>
+    .hf-agendamentos-scene {
+      position: absolute;
+      inset: 0;
+      background: #121620;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+    }
+    .hf-agendamentos-headline {
+      color: #F5F7FA;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 48px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    .hf-agendamentos-subline {
+      color: #B4C0D2;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .hf-agendamentos-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hf-agendamentos-item {
+      background: rgba(79, 140, 255, 0.1);
+      border-left: 4px solid #4F8CFF;
+      padding: 16px 24px;
+      text-align: left;
+      min-width: 240px;
+    }
+    .hf-agendamentos-item strong {
+      display: block;
+      color: #F5F7FA;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .hf-agendamentos-item span {
+      color: #B4C0D2;
+      font-size: 14px;
+    }
+  </style>
+
+  <div class="hf-agendamentos-scene">
+    <h2 class="hf-agendamentos-headline" id="headlineEl">Agendamentos completos</h2>
+    <p class="hf-agendamentos-subline" id="sublineEl">Serviço, profissional e horário em um só lugar.</p>
+    <div class="hf-agendamentos-list">
+      <div class="hf-agendamentos-item">
+        <strong>Ana Beatriz</strong>
+        <span>09:00 · Prof. Maria</span>
+      </div>
+      <div class="hf-agendamentos-item">
+        <strong>João Silva</strong>
+        <span>10:30 · Prof. Carlos</span>
+      </div>
+      <div class="hf-agendamentos-item">
+        <strong>Pedro Costa</strong>
+        <span>14:00 · Prof. Ana</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var vars = window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+      if (vars.headline) {
+        document.getElementById('headlineEl').textContent = vars.headline;
+      }
+      if (vars.subline) {
+        document.getElementById('sublineEl').textContent = vars.subline;
+      }
+    })();
+  </script>
+
+  <!-- Timeline integration:
+  tl.to('#agendamentos .hf-agendamentos-headline', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0);
+  tl.to('#agendamentos .hf-agendamentos-subline', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.1);
+  -->
+</div>

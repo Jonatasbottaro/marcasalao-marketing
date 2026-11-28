@@ -67,10 +67,16 @@
       ]
     }
   },
+  "hyperframes": {
+    "nativeProjectScope": "internal-draft",
+    "nativeProjectSha256Allowlist": [
+      "db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4"
+    ]
+  },
   "audioPolicy": {
     "allowAudioTrack": false,
     "requireExternalNarration": true,
-    "requireSrt": true,
+    "requireSrt": false,
     "ffmpegFlag": "-an"
   }
 }
