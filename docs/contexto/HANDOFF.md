@@ -351,3 +351,15 @@ Ao encerrar:
 ## Limites da retomada
 
 O handoff é contexto, não uma autorização independente. Continuam valendo o pedido atual e AGENTS.md: produção, dados, publicação, credenciais e memória têm seus próprios limites. Não importar transcrições completas, configurações privadas ou históricos de outros projetos para tentar preencher lacunas.
+## HF-005 — handoff da rodada de hardening (28/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`. Dois commits locais:
+`c4d9828` (código/testes) e o commit documental `docs(hf005)` no HEAD da branch.
+RIP-01 e RIP-03 corrigidos com testes; RIP-02 com guarda fail-closed e prova de
+execução pendente; ACH-01 corrigido preservando a allowlist `db2ffe0a…`.
+
+Bloqueios reais: navegador/render não abrem neste sandbox (`EPERM spawn`) e o push
+falhou com `schannel SEC_E_NO_CREDENTIALS` (exit 128); nada foi contornado.
+Aprovações visual, editorial e comercial seguem pendentes. Fonte canônica:
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).

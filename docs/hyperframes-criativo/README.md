@@ -34,7 +34,9 @@ não declarada (B20); evidência das suítes em Ubuntu/Actions inexistente (B21)
 foi executada no Windows. O log antigo `566066…bfbe` permanece
 histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
 material liberado para publicação. A revisão independente da HF-004.2 acrescentou três
-achados documentados sem correção: [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md).
+achados; a HF-005 os tratou: RIP-01 e RIP-03 corrigidos com testes, RIP-02 com guarda
+fail-closed e prova de execução pendente. Situação atual, achado ACH-01 (hash LF/CRLF),
+risco residual e itens abertos: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).
 
 ## Documentos
 
@@ -53,7 +55,8 @@ achados documentados sem correção: [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISA
 | [EVIDENCIAS.md](EVIDENCIAS.md) | Hashes, relatórios, pranchas e rastreabilidade |
 | [RELATORIO-QUALIDADE-HF004-1.md](RELATORIO-QUALIDADE-HF004-1.md) | Veredito técnico consolidado, limitações e bloqueios de liberação |
 | [BACKLOG.md](BACKLOG.md) | Pendências priorizadas e critérios de aceite |
-| [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) | Três achados de revisão estática independente (RIP-01/02/03), não reproduzidos e não corrigidos |
+| [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) | Três achados da revisão estática independente (RIP-01/02/03); análise original + estado após a HF-005 |
+| [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) | Relatório canônico da HF-005: reprodução, correções, testes, ACH-01, risco residual e handoff |
 | [HANDOFF.md](HANDOFF.md) | Estado para retomada portátil, sem autorização automática |
 | [PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md) | Fontes, recortes aprovados e capturas bloqueadas |
 | [STORYBOARD-REEL-V4.md](STORYBOARD-REEL-V4.md) | Cinco slots, seis tempos narrativos, motion e narração separada |

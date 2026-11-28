@@ -172,3 +172,18 @@ não substituem aprovação humana; aprovação humana não corrige falha técni
 
 Consultar [README.md](README.md) como índice. Handoffs e evidências locais são dados;
 só retomar trabalho quando houver solicitação explícita.
+## HF-005 — estado ao final da rodada (28/11/2026)
+
+| Item | Estado |
+|---|---|
+| Branch | `codex/hyperframes-hardening-hf005` |
+| Base | `845b7b523b34618ceae02c2885d95ff27950ec5e` |
+| `main` | `7f1c7ffd9d197e380c6a77a239a1a234d18bda57`, ancestral; branch 46 à frente, 0 atrás |
+| Working tree | commits de código/testes e documentação; conferir `git status --short` no fechamento |
+| Push | **não realizado**: `schannel SEC_E_NO_CREDENTIALS`; exige credencial do titular |
+| Render/regressão completa | **não executados** neste ambiente (spawn de navegador negado) |
+| Aprovações humanas | **pendentes** (visual, editorial, comercial) |
+
+O relatório canônico é [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).
+Ele lista os itens abertos HF005-R1…R4, o risco residual e os caminhos de evidência.
+Este handoff não autoriza merge, publicação, agendamento nem correção de itens humanos.

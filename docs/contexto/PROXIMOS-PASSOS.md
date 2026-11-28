@@ -1,5 +1,21 @@
 # Próximos passos
 
+## HF-005 — retomada imediata (28/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Estado e achados:
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
+
+1. **HF005-R1/R2 (P0):** em estação sem restrição de sandbox, rodar `check`, `snapshot`,
+   `render` e a suíte ampla; provar os vetores de rede da seção 6.3 com servidor local e
+   controle positivo; registrar logs. Nada disso foi executado aqui.
+2. **HF005-R3 (P0):** obter credencial e enviar a branch por push normal; conferir HEAD
+   local = remoto. O push falhou por `schannel SEC_E_NO_CREDENTIALS`.
+3. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
+4. **P1:** verificar licença comercial do GSAP/HyperFrames e decidir Arial → Arimo (B06).
+5. Não integrar à `main`, não publicar, não agendar e não refazer o ZIP sem mudança de
+   artefato.
+
 ## HF-004.2 — retomada em outra estação (28/11/2026)
 
 Branch `codex/hyperframes-creative-hf004` (HEAD documental desta rodada), worktree

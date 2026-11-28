@@ -150,3 +150,19 @@ durante o render, espere `NATIVE_PROJECT_MUTATED`.
 
 Consultar [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md), [EVIDENCIAS.md](EVIDENCIAS.md) e
 [HANDOFF.md](HANDOFF.md). Nenhum comando deste guia autoriza publicar ou agendar.
+## HF-005 — operação após o hardening (28/11/2026)
+
+- O adaptador agora **falha fechado** sem `PRODUCER_RESTRICT_PAGE_NETWORK` em
+  `true|1|yes|on`. O wrapper `config/env.sh` já exporta `1`; ao chamar `node
+  hf_adapter.mjs` direto, exporte a variável ou receba `NETWORK_GUARD_DISABLED` (exit 3).
+- `workdir`, `native-project` e `out` são conferidos pelo caminho **físico**. Junction ou
+  symlink apontando para fora da raiz é recusado com `PATH_ESCAPE` (exit 3), mesmo que o
+  caminho textual pareça interno. Não contorne criando link; use caminho real.
+- O hash do projeto nativo agora é estável entre checkout LF e CRLF e continua
+  `db2ffe0a…d1c4` para o Reel v4; se ele divergir, o projeto foi alterado, não o sistema de
+  arquivos.
+- Se o render falhar com `spawn EPERM` ou o navegador não abrir, o ambiente está
+  restringindo processos; registre o bloqueio e rode em estação sem essa restrição. Não
+  desligue a checagem de rede para "resolver".
+
+Detalhes e risco residual: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

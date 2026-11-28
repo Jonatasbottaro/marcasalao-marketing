@@ -1,5 +1,22 @@
 # Estado atual do projeto
 
+## HF-005 — hardening do adaptador, correções finais e regressão (28/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5` (mesma de
+`origin/codex/hyperframes-creative-hf004`), `main` `7f1c7ff` como ancestral. **Não
+integrada à `main`; sem merge, publicação ou deploy.** Runtime HyperFrames 0.9.103.
+
+Entregue nesta rodada: correção completa do RIP-01 (contenção por caminho físico,
+incluindo junction no Windows), correção completa do RIP-03 (política de `data:`/`blob:`/
+protocolos), guarda fail-closed de rede no adaptador (RIP-02) e correção do hash nativo
+instável entre LF/CRLF (ACH-01), preservando a allowlist `db2ffe0a…`. A suíte de segurança
+tem 15 testes, 15 aprovados. A regressão de `check`/`snapshot`/`render` e a prova de
+execução de rede ficaram bloqueadas pelo sandbox desta estação (`spawn EPERM`); o push
+ficou bloqueado por credencial (`schannel SEC_E_NO_CREDENTIALS`).
+
+Fonte completa: [../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
+
 ## HF-004.1 — HyperFrames Creative Engine e campanha v4 (28/11/2026)
 
 Branch `codex/hyperframes-creative-hf004`, worktree

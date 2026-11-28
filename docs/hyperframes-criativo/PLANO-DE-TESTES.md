@@ -59,3 +59,15 @@ quando observado na execução do agente ou explicitamente presente em log concr
 O warning `film_silent` é compatível com VIDEO CLEAN. Não adicionar áudio para
 remover o aviso. B11 foi resolvido: a regressão final não contém `UnicodeDecodeError`;
 a leitura de subprocesso usa `encoding="utf-8", errors="replace"`.
+## 4. HF-005 — testes de segurança e hash (28/11/2026)
+
+| ID | Teste | Resultado | Evidência |
+|---|---|---|---|
+| S01 | RIP-01: caminho interno, traversal, absoluto, junction, link interno, `stageAssets` | **15/15 no arquivo**, 7 casos RIP-01 | `renderers/hyperframes/tests/security.test.mjs`; `.workspace/logs/hf005/rip01-*.log` |
+| S02 | RIP-03: data URI, blob por contexto, protocolos, query/traversal, `file:`, ausente | **PASSOU** | mesmo arquivo, 6 casos |
+| S03 | ACH-01: hash nativo igual em LF e CRLF; bytes de mídia/JS significativos | **PASSOU** | mesmo arquivo, 2 casos |
+| S04 | Guarda de caminho ponta a ponta no adaptador | **PASSOU**: `PATH_ESCAPE` exit 3 para `workdir` e `out` via junction; caminho interno segue | `.workspace/logs/hf005/rip01-adapter-guard.log` |
+| S05 | Regressão de `check`/`snapshot`/`render` e suíte ampla | **PENDENTE** | sandbox nega spawn de navegador; rodar em estação sem restrição |
+
+Execução direta: `node renderers/hyperframes/tests/security.test.mjs` (o runner
+`node --test` falha com `EPERM spawn` neste sandbox). Não há teste desativado.

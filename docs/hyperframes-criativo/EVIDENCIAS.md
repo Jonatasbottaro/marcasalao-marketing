@@ -166,3 +166,15 @@ a ser `c1bcc543b1bc90a36388dad13eed1da1b8c7c83d`, com árvore limpa e zero commi
 publicados. A base técnica da campanha v4 permanece `296c130`.
 
 Isto prova o estado documental desta estação, não qualidade visual nem autorização comercial.
+## HF-005 — evidências de hardening (28/11/2026)
+
+| Evidência | Caminho | O que prova |
+|---|---|---|
+| Reprodução RIP-01 | `.workspace/logs/hf005/rip01-repro.log` | checagem lexical e `realpath` não nativo aceitam junction; helper novo reprova; cópia cria arquivo fora da raiz lógica |
+| Guarda ponta a ponta | `.workspace/logs/hf005/rip01-adapter-guard.log` | adaptador emite `PATH_ESCAPE` (exit 3) para `workdir`/`out` via junction e aceita caminho interno |
+| Validação nativa | `.workspace/logs/hf005/native-project-validation.log` | projeto canônico com 23 arquivos, 24 s, hash histórico `db2ffe0a…d1c4` após normalização de EOL |
+| Suíte de segurança | `renderers/hyperframes/tests/security.test.mjs` | 15 testes: RIP-01 (7), RIP-03 (6), ACH-01 (2); 0 falhas |
+| Bloqueio de ambiente | seção 4 do relatório | `spawn EPERM` para runner/Chromium; sem MP4/PNG novo; push sem credencial |
+
+Não há novo MP4, PNG ou ZIP da HF-005. O MP4 reconciliado e o ZIP `8e62383e…` continuam
+sendo artefatos históricos da HF-004.1, não resultados desta rodada.

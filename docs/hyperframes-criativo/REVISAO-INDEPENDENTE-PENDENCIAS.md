@@ -4,7 +4,14 @@
 `codex/hyperframes-creative-hf004` (HEAD `296c130aa0d227b18926d332eae6685a6e7fa7f0`), feita
 por um segundo agente, por inspeção estática.
 
-**Status global dos três achados:** **NÃO REPRODUZIDOS E NÃO CORRIGIDOS nesta estação.**
+**Status global dos três achados (atualizado na HF-005, 28/11/2026):** **RIP-01 e RIP-03
+reproduzidos/corrigidos com testes; RIP-02 corrigido parcialmente (guarda fail-closed) e
+sem prova de execução de navegador nesta estação.** O relatório canônico é
+[HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md). O texto abaixo preserva a
+análise original da HF-004.2 como histórico; onde houver divergência, prevalece o relatório
+HF-005.
+
+**Status original (HF-004.2):** **NÃO REPRODUZIDOS E NÃO CORRIGIDOS nesta estação.**
 Nenhum exploit foi executado, nenhum teste negativo foi escrito e nenhum código foi
 alterado. As linhas citadas foram conferidas por leitura do arquivo no commit acima; a
 descrição do risco é analítica. Esta página é a fonte canônica dos três itens: backlog,
@@ -14,9 +21,9 @@ próximos passos e handoff apenas referenciam este documento, sem copiar o texto
 
 | ID | Severidade | Arquivo | Linhas conferidas | Estado |
 |---|---|---|---|---|
-| RIP-01 | Alta | `renderers/hyperframes/adapter/hf_adapter.mjs` | 90–98 (função), 192/194/204 (chamadas), 313/358–359 (escritas) | PENDENTE — não reproduzido |
-| RIP-02 | Média | `renderers/hyperframes/adapter/native-project.mjs` | 79–120 | PENDENTE — verificação e testes |
-| RIP-03 | Baixa | `renderers/hyperframes/adapter/native-project.mjs` | 62–64 (`isRemoteReference`), 66–76 (`validateReference`) | PENDENTE — correção e testes |
+| RIP-01 | Alta | `renderers/hyperframes/adapter/hf_adapter.mjs` | 90–98 (função), 192/194/204 (chamadas), 313/358–359 (escritas) | CORRIGIDO na HF-005 (reproduzido; 7 testes) |
+| RIP-02 | Média | `renderers/hyperframes/adapter/native-project.mjs` | 79–120 | CORRIGIDO PARCIALMENTE na HF-005 (guarda fail-closed; prova de execução pendente) |
+| RIP-03 | Baixa | `renderers/hyperframes/adapter/native-project.mjs` | 62–64 (`isRemoteReference`), 66–76 (`validateReference`) | CORRIGIDO na HF-005 (6 testes) |
 
 ---
 
@@ -93,3 +100,12 @@ próximos passos e handoff apenas referenciam este documento, sem copiar o texto
    apontam para esta página como fonte única dos detalhes.
 4. **Revisão independente não significa revisão de segurança formal:** nenhuma
    varredura automatizada de segurança, pentest ou auditoria externa foi executada.
+## Atualização HF-005 — o que mudou
+
+| Achado | Correção aplicada | Teste | Limite |
+|---|---|---|---|
+| RIP-01 | `paths.mjs` com `realpathSync.native`, ancestral existente mais próximo e comparação por componente; adaptador e `stageAssets` revalidam no uso | 7 casos em `tests/security.test.mjs` | — |
+| RIP-02 | `NETWORK_GUARD_DISABLED` (exit 3) quando `check`/`snapshot`/`render` rodam sem `PRODUCER_RESTRICT_PAGE_NETWORK=true|1|yes|on` | não automatizado | bloqueio de navegador no sandbox; prova de execução pendente |
+| RIP-03 | classificação explícita de `data:`/`blob:`/`file:`/protocolos e contexto executável | 6 casos | — |
+
+Detalhes, reprodução antes/depois e risco residual: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

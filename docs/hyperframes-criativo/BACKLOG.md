@@ -76,3 +76,17 @@ versão mudar.
 
 Não usar B04 como atalho: aprovação humana não corrige falha técnica. Não usar gate
 verde como substituto de B04: aprovação comercial não torna uma regressão vermelha verde.
+## HF-005 — atualização de itens (28/11/2026)
+
+| ID | Novo estado | Referência |
+|---|---|---|
+| B17 | **CORRIGIDO** (RIP-01; reprodução com junction e 7 testes) | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) §5 |
+| B18 | **CORRIGIDO PARCIALMENTE**: guarda fail-closed no adaptador; prova de execução de rede **PENDENTE** (sandbox sem navegador) | §6 |
+| B19 | **CORRIGIDO** (política de protocolos; 6 testes) | §7 |
+| B23 (novo) | Hash nativo instável entre LF/CRLF: **CORRIGIDO**, allowlist `db2ffe0a…` preservada | §8 |
+| B21 | Ubuntu/Actions e render completo continuam **PENDENTES** nesta estação | §13 |
+| B22 | Integração/PR: `main` é ancestral, branch 46 à frente; nenhuma integração feita | §14 |
+| B20 | Licenças: Arimo verificada; GSAP e HyperFrames `LICENSE_UNVERIFIED` | §11 |
+
+Itens novos de fechamento: HF005-R1 (prova de rede), HF005-R2 (regressão completa),
+HF005-R3 (push/credencial) e HF005-R4 (aprovações humanas), com critérios no relatório §14.1.
