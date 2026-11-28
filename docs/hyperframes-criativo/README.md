@@ -29,9 +29,12 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 
 **Bloqueios:** aprovação estética, editorial e comercial humana; validação humana de
 legibilidade móvel; decisão Arial/Arimo; interação por clique/captura no navegador do
-Studio, bloqueada por viewport nativo indisponível. O log antigo `566066…bfbe` permanece
+Studio, bloqueada por viewport nativo indisponível; licença por item do registry ainda
+não declarada (B20); evidência das suítes em Ubuntu/Actions inexistente (B21) — a regressão
+foi executada no Windows. O log antigo `566066…bfbe` permanece
 histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
-material liberado para publicação.
+material liberado para publicação. A revisão independente da HF-004.2 acrescentou três
+achados documentados sem correção: [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md).
 
 ## Documentos
 
@@ -50,6 +53,7 @@ material liberado para publicação.
 | [EVIDENCIAS.md](EVIDENCIAS.md) | Hashes, relatórios, pranchas e rastreabilidade |
 | [RELATORIO-QUALIDADE-HF004-1.md](RELATORIO-QUALIDADE-HF004-1.md) | Veredito técnico consolidado, limitações e bloqueios de liberação |
 | [BACKLOG.md](BACKLOG.md) | Pendências priorizadas e critérios de aceite |
+| [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) | Três achados de revisão estática independente (RIP-01/02/03), não reproduzidos e não corrigidos |
 | [HANDOFF.md](HANDOFF.md) | Estado para retomada portátil, sem autorização automática |
 | [PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md) | Fontes, recortes aprovados e capturas bloqueadas |
 | [STORYBOARD-REEL-V4.md](STORYBOARD-REEL-V4.md) | Cinco slots, seis tempos narrativos, motion e narração separada |

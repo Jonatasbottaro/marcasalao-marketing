@@ -14,6 +14,14 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   Engine, projeto Reel v4, Studio nativo, seis skills, templates, testes e pacote de
   revisão — ver [hyperframes-criativo/README.md](hyperframes-criativo/README.md) e
   [hyperframes-criativo/HANDOFF.md](hyperframes-criativo/HANDOFF.md).
+- **Adendo HF-004.2 (28/11/2026, mesma branch):** rodada **documental** de fechamento da
+  estação — cronologia HF-001 → HF-004.2, três achados de revisão independente sem
+  correção (RIP-01/02/03), pendências B17–B22 e handoff portátil:
+  [migracao-hyperframes/CRONOLOGIA-OPERACOES.md](migracao-hyperframes/CRONOLOGIA-OPERACOES.md),
+  [hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md),
+  [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e
+  [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md). Sem merge,
+  deploy, publicação ou alteração de código de aplicação.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).
@@ -36,7 +44,7 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 5. [contexto/HANDOFF.md](contexto/HANDOFF.md) — resumo da última tarefa relevante e próxima
    ação segura.
 6. O guia canônico do assunto da tarefa (seção 3 abaixo).
-7. [WORKFLOW.md](../WORKFLOW.md) — fluxo editorial de marketing e regra de vídeo sem áudio.
+7. [WORKFLOW.md](../WORKFLOW.md) — fluxo editorial de marketing e política VIDEO CLEAN (MKT-VIDEO-002).
 
 Antes de implementar qualquer coisa: confira branch, HEAD completo, `git status`, worktrees e
 sessões concorrentes; `origin/main` local pode estar desatualizado (fetch/pull exigem
@@ -61,7 +69,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Assunto | Fonte canônica | Observação |
 | --- | --- | --- |
 | Regras de operação e autorização | [AGENTS.md](../AGENTS.md) | Prevalece sobre qualquer guia; IDEs carregam automaticamente |
-| Fluxo de marketing e vídeo sem áudio | [WORKFLOW.md](../WORKFLOW.md) | Regra essencial; detalhes de produção nos guias abaixo |
+| Fluxo de marketing e política VIDEO CLEAN | [WORKFLOW.md](../WORKFLOW.md) | Regra essencial; detalhes de produção nos guias abaixo |
 | Estado técnico / integração / pendências | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) | Único lugar para "o que está na main" |
 | Backlog e critérios de aceite | [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) | Propostas nunca como implementação |
 | CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | 5 workflows reais + checklist de PR |
@@ -80,6 +88,9 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Motor audiovisual principal (vigente) | [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) | HyperFrames como motor principal; fábrica preservada como orquestração; FFmpeg fallback; sem fallback silencioso |
 | Migração HyperFrames (HF-001) | [migracao-hyperframes/README.md](migracao-hyperframes/README.md) | Inventários, matriz, arquitetura-alvo, contratos, runbook, rollback e evidências da migração |
 | Creative Engine e campanha v4 (HF-004.1) | [hyperframes-criativo/README.md](hyperframes-criativo/README.md) | Direção criativa, projeto nativo, Studio, skills, registry, testes, backlog e handoff |
+| Cronologia das operações HyperFrames (HF-001 → HF-004.2) | [migracao-hyperframes/CRONOLOGIA-OPERACOES.md](migracao-hyperframes/CRONOLOGIA-OPERACOES.md) | Objetivo, entregas, evidências, commits, bloqueios e encadeamento por rodada |
+| Achados da revisão independente (HF-004.2) | [hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) | RIP-01/02/03: linhas conferidas, risco, correção proposta e critérios de aceite — **não reproduzidos nem corrigidos** |
+| Retomada da HF-004 em outra IDE (HF-004.2) | [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md) | Handoff mestre (arquitetura, testes, pendências, artefatos locais) e prompt pronto de retomada |
 | Planejamento R001/TEMPORAL | [planejamento/](planejamento/) | Especificações; partes implementadas, partes em revisão |
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e por estação; guards fail-closed |

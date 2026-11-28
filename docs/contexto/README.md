@@ -12,7 +12,7 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 3. [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md): ordem sugerida de trabalho e critérios de conclusão.
 4. [HANDOFF.md](HANDOFF.md): procedimento para conferir a situação real e retomar uma tarefa.
 5. [platform/README.md](../../platform/README.md): arquitetura, contratos, comandos e limites do núcleo.
-6. [WORKFLOW.md](../../WORKFLOW.md): fluxo de produção e regra de vídeo sem áudio.
+6. [WORKFLOW.md](../../WORKFLOW.md): fluxo de produção e política VIDEO CLEAN (MKT-VIDEO-002).
 7. [orchestration/temporal/README.md](../../orchestration/temporal/README.md): piloto TEMPORAL-01, comandos, evidência medida e limitações.
 
 ## Qual fonte consultar
@@ -30,6 +30,9 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 | Estado do piloto de orquestração | orchestration/temporal/README.md e docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md |
 | Motor audiovisual e migração HyperFrames (HF-001) | [../migracao-hyperframes/README.md](../migracao-hyperframes/README.md) e [../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) |
 | Creative Engine, campanha v4, skills, templates e testes HF-004.1 | [../hyperframes-criativo/README.md](../hyperframes-criativo/README.md), [HANDOFF](../hyperframes-criativo/HANDOFF.md) e [PLANO-DE-TESTES](../hyperframes-criativo/PLANO-DE-TESTES.md) |
+| Retomar a HF-004 em outra IDE ou estação | [CONTINUIDADE-HF004-OUTRA-IDE.md](CONTINUIDADE-HF004-OUTRA-IDE.md) (handoff mestre, §J lista os artefatos locais) e [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md) |
+| Achados da revisão independente da HF-004.2 (RIP-01/02/03) | [../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) e [../hyperframes-criativo/BACKLOG.md](../hyperframes-criativo/BACKLOG.md) (B17–B22) |
+| Sequência das operações HF-001 → HF-004.2 | [../migracao-hyperframes/CRONOLOGIA-OPERACOES.md](../migracao-hyperframes/CRONOLOGIA-OPERACOES.md) |
 | Próxima tarefa | PROXIMOS-PASSOS.md, confrontado com as branches existentes |
 | Publicações e rascunhos atuais | Estado remoto real, consultado quando a tarefa envolver conteúdo |
 

@@ -71,7 +71,7 @@ iniciais rejeitados não são evidência de uso autorizado.
 | `.workspace/logs/hf004/stills-final-02/` | Cinco checks e cinco snapshots aprovados; exit 0; sem fetch HTTP/Google Fonts | Não substitui aceite visual humano |
 | `.workspace/logs/hf004/media-treatment-audit/summary.json` | Apply, persistência e clear em cópia isolada; PSNR/SSIM e integridade do canônico | Não é tratamento aplicado à campanha final |
 | `.workspace/logs/hf004/regression-native-08.log` | 75 testes, 0 falhas, 1 skip de symlink; `OK (skipped=1)`, exit code 0 | B11 resolvido: nenhum `UnicodeDecodeError`; leitura de subprocesso com `errors="replace"` |
-| `.workspace/logs/hf004/package-hf004-1-final-verification.json` | Veredito externo esperado do ZIP final: CRC, paths, hashes, 15 itens, PNG, MP4, conteúdo e check offline | Não embute o próprio hash do ZIP; deve ficar vinculado ao arquivo `hyperframes-hf004-1-campaign-v4-final.zip` gerado do HEAD commitado |
+| `.workspace/logs/hf004/package-hf004-1-final-verification.json` | Veredito externo **executado e aprovado** do ZIP final: `ok=true`, 15 checagens (CRC, paths, hashes, 15 itens, PNG, MP4, manifesto, conteúdo, check offline do Reel extraído), SHA-256 `8e62383e…a61d`, 12.157.887 bytes, 153 entradas, `source.head=296c130`, `source.treeDirty=false` | Não embute o próprio hash do ZIP; o hash e o veredito ficam fora do arquivo `hyperframes-hf004-1-campaign-v4-final.zip`. **Evidência local: `.workspace/` não vai ao Git nem sincroniza** |
 
 O relatório `check-v4-strict-transitions.json` é histórico: contém log textual antes do
 JSON, refere-se a `.workspace/tmp/hf004/reel-v4-project` e registra fetching de Inter.
@@ -138,4 +138,26 @@ Aprovação estética, editorial e comercial: **PENDENTE**. Publicação/agendam
 **BLOQUEADO**. Regressão ampla do Studio: **VERDE** (75 testes, 0 falhas, 1 skip,
 `OK (skipped=1)`). B11 resolvido. Permanecem pendentes a aprovação humana, a decisão
 Arial/Arimo e a interação visual do Studio em navegador. O ZIP é aceito somente quando
-o relatório externo de verificação estiver `ok=true` para o hash final.
+o relatório externo de verificação estiver `ok=true` para o hash final — condição
+atendida: o veredito do ZIP final está `ok=true` (seção 3).
+
+## 7. Aditivo HF-004.2 — fechamento da estação (28/11/2026)
+
+Rodada **documental**: nenhum render, nenhuma regravação de mídia e nenhuma suíte longa
+foi executada. O que foi conferido nesta estação:
+
+- `git status --short` vazio, branch `codex/hyperframes-creative-hf004`, HEAD local e remoto
+  `296c130…`, `git merge-base` com `codex/hyperframes-core-migration` = `75f8ca9`, seis
+  worktrees listadas e intocadas, `main` em `7f1c7ff…` com trabalho não commitado de outra
+  linha **preservado**.
+- Hashes recomputados com `sha256sum` antes de registrados: ZIP final `8e62383e…a61d`,
+  ZIP preliminar `c2f2b508…c362f2`, ZIP da HF-004 `0397cf64…0a01b4c`, Reel reconciliado
+  `058c8827…b6fa7dff`, MP4 anterior `925fd444…a563941e`, log da regressão e veredito do ZIP.
+- Linhas dos três achados conferidas por leitura de código (somente leitura) em
+  `renderers/hyperframes/adapter/hf_adapter.mjs` e `native-project.mjs`, registradas em
+  [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md). **Nenhum achado
+  foi reproduzido, corrigido ou validado por teste.**
+- Inventário dos artefatos locais e recomendação de transferência na seção J de
+  [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md).
+
+Isto prova o estado documental desta estação, não qualidade visual nem autorização comercial.

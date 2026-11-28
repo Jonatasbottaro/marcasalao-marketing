@@ -31,13 +31,47 @@ mantido em HyperFrames/`@hyperframes/producer` 0.9.103. Fonte completa:
   da fonte normativa Arial.
 - ZIP preliminar com 153 entradas passou em CRC, 15 itens obrigatórios, hashes,
   manifesto, geometria PNG, zero áudio e check offline após extração isolada. O ZIP
-  final `hyperframes-hf004-1-campaign-v4-final.zip` deve ser gerado do HEAD commitado
-  e árvore limpa; hash e veredito ficam fora do ZIP em
-  `package-hf004-1-final-verification.json`.
+  final `hyperframes-hf004-1-campaign-v4-final.zip` foi gerado do HEAD commitado com
+  árvore limpa: 12.157.887 bytes, 153 entradas, SHA-256
+  `8e62383e5365865bad452468f415be8cc02cff2b5ae53c1200dd7d61e526a61d`. Hash e veredito
+  ficam fora do ZIP em `package-hf004-1-final-verification.json` (`ok=true`, 15 checagens,
+  `source.head=296c130`, `source.treeDirty=false`).
 - **Classificação: PARCIAL — rascunho interno.** Aprovações visual, editorial e
   comercial continuam `false`. Interface visual interativa do Studio permanece sem
   clique/captura por `NATIVE_BROWSER_VIEWPORT_UNAVAILABLE`; estrutura, console e rede
   foram verificados. Nada foi publicado, agendado, implantado ou mesclado.
+
+## HF-004.2 — fechamento documental da estação (28/11/2026)
+
+Rodada **exclusivamente documental** na mesma branch
+(`codex/hyperframes-creative-hf004`, worktree `<RAIZ>/.workspace/worktrees/hf004`),
+aberta em HEAD `296c130aa0d227b18926d332eae6685a6e7fa7f0` com árvore limpa e upstream em
+sincronia. Nenhum render, suíte longa, alteração de código, merge, publicação ou deploy
+foi executado.
+
+- **Cronologia consolidada** das operações HF-001 → HF-004.2 em
+  [../migracao-hyperframes/CRONOLOGIA-OPERACOES.md](../migracao-hyperframes/CRONOLOGIA-OPERACOES.md),
+  por referência aos documentos canônicos; a HF-004 não produziu commit próprio — o
+  trabalho foi commitado na HF-004.1 (`f956631`, `2c15f57`, `296c130`).
+- **Revisão independente (somente estática, de leitura)** registrou três achados **não
+  reproduzidos e não corrigidos**: RIP-01 (alta, `assertInsideRoot()` sem `realpath` em
+  `renderers/hyperframes/adapter/hf_adapter.mjs:90-98`), RIP-02 (média, varredura estática
+  de `native-project.mjs:79-120`) e RIP-03 (baixa, `data:`/`blob:` em
+  `native-project.mjs:62-76`). Fonte canônica:
+  [../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md);
+  no backlog entraram como B17/B18/B19.
+- **Pendências novas** registradas como B20 (licença por item do registry — ausência de
+  licença declarada não é autorização comercial), B21 (a regressão de 75 testes foi
+  executada **no Windows**; não há evidência Ubuntu/GitHub Actions) e B22 (estratégia de
+  integração das branches; nenhuma PR, rebase ou merge foi feito).
+- **Portabilidade:** inventário dos artefatos locais (ZIPs, MP4s, logs, evidências) com
+  SHA-256 recomputado e recomendação de transferência em
+  [CONTINUIDADE-HF004-OUTRA-IDE.md](CONTINUIDADE-HF004-OUTRA-IDE.md) §J — `.workspace/`
+  não vai ao Git nem sincroniza. Prompt pronto para a próxima estação em
+  [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md).
+- **Dependência de branch confirmada:** `git merge-base` com
+  `codex/hyperframes-core-migration` = `75f8ca9`; a branch criativa depende da branch de
+  migração e esta rodada não resolve essa dependência.
 
 ## HF-003.6/HF-003.7 — fechamento técnico e pacote visual revalidado (28/11/2026)
 

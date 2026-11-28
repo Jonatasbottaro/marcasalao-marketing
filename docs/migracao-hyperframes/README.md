@@ -8,6 +8,10 @@ orquestração, inteligência editorial e governança.
 - Runtime instalado: [renderers/hyperframes/](../../renderers/hyperframes/README.md)
 - Branch técnica: `codex/hyperframes-core-migration` (base: `main` + commits da
   `codex/operacao-resultado-26`, que incluem `frame.md` e o fix VIDEO CLEAN do Studio)
+- Estado das rodadas: [CRONOLOGIA-OPERACOES.md](CRONOLOGIA-OPERACOES.md) — HF-001 a
+  HF-003.7 nesta branch (`75f8ca9`); HF-004 e HF-004.1 na branch
+  `codex/hyperframes-creative-hf004` (`296c130`); HF-004.2 é o fechamento documental
+  registrado lá. **Nenhuma dessas branches foi integrada à `main`.**
 
 ## Índice
 
@@ -24,6 +28,7 @@ orquestração, inteligência editorial e governança.
 | [RUNBOOK-OPERACIONAL.md](RUNBOOK-OPERACIONAL.md) | Operação diária do novo motor |
 | [ATUALIZACOES-E-ROLLBACK.md](ATUALIZACOES-E-ROLLBACK.md) | Política de atualização e reversão |
 | [EVIDENCIAS.md](EVIDENCIAS.md) | Registro de evidências por fase |
+| [CRONOLOGIA-OPERACOES.md](CRONOLOGIA-OPERACOES.md) | Sequência HF-001 → HF-004.2: objetivo, entregas, evidências, commits, bloqueios e encadeamento por rodada |
 | [RELATORIO-MASTER.md](RELATORIO-MASTER.md) | Relatório master A–AD da operação (status por fase + evidências) |
 
 ## Estado em uma linha

@@ -23,7 +23,7 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `README.md` | Apresentação e entrada | propria | vigente (contagens corrigidas nesta consolidação) | `docs/README.md` | atualizado: resumo + links; tabela de campanhas corrigida; matriz de formatos mantida com nota de data |
 | `AGENTS.md` | Contrato operacional dos agentes | propria | vigente | — | atualizado (rodada de alinhamento): caminhos de servidor substituídos por referências portáteis versionadas + nota de runtime; referências a `docs/README.md` e governança na continuidade técnica |
 | `CLAUDE.md` | Entrada de IDE alternativa | propria | vigente (espelho enxuto) | `AGENTS.md` | atualizado: encaminha às mesmas fontes; diretiva `EGM artifact directory: .workspace/tmp/egm` preservada |
-| `WORKFLOW.md` | Fluxo de marketing + vídeo sem áudio | propria | vigente | `docs/README.md` §3 | atualizado: fluxo atual ponta a ponta em 6 passos + caminho manual legado rebaixado; links canônicos |
+| `WORKFLOW.md` | Fluxo de marketing + política VIDEO CLEAN (MKT-VIDEO-002) | propria | vigente | `docs/README.md` §3 | atualizado: fluxo atual ponta a ponta em 6 passos + caminho manual legado rebaixado; links canônicos |
 | `contexto_projeto.md` | Devlog acumulativo de sessões | historico | histórico (topo desatualizado) | `docs/contexto/ESTADO-ATUAL.md` | banner de classificação; conteúdo preservado |
 | `contexto_projeto_6.md` | Consolidação v6 pós-Etapa 13.1 | historico | histórico (snapshot de `642f570`) | `docs/contexto/ESTADO-ATUAL.md` | banner de snapshot com base/data; números preservados como medição daquela base |
 
@@ -173,3 +173,24 @@ Documentos criados/atualizados na branch `codex/hyperframes-creative-hf004`, wor
 Evidências locais, MP4, ZIP, staging, extração e caches permanecem em `.workspace/` e
 não são inventariados como documentação versionada. Nenhum resultado técnico equivale
 a aprovação visual, editorial ou comercial.
+
+## 11. Adendo — fechamento documental HF-004.2 (28/11/2026)
+
+Rodada **exclusivamente documental** na branch `codex/hyperframes-creative-hf004`
+(worktree `<RAIZ>/.workspace/worktrees/hf004`): nenhum render, suíte longa, alteração de
+código de aplicação, merge, publicação ou deploy. Entrada:
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md` | RIP-01/RIP-02/RIP-03: linhas conferidas, risco, correção proposta, testes e aceite | propria | **novo/vigente na branch** | fonte canônica dos achados; **não reproduzidos nem corrigidos**; backlog B17–B19 |
+| `docs/migracao-hyperframes/CRONOLOGIA-OPERACOES.md` | Sequência HF-001 → HF-004.2 por rodada | propria | **novo/vigente na branch** | consolidado **por referência** aos documentos canônicos, sem duplicar evidências |
+| `docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md` | Handoff mestre da estação (§A–§L + checklist de 18 itens) | propria | **novo/vigente na branch** | §J inventaria artefatos locais com SHA-256 recomputado e recomendação de transferência |
+| `docs/contexto/PROMPT-RETOMADA-HF004.md` | Prompt pronto para outra IDE/agente | propria | **novo/vigente na branch** | inclui a lista de artefatos que precisam de transferência explícita |
+| `docs/hyperframes-criativo/{README,BACKLOG,HANDOFF,GUIA-DO-OPERADOR,EVIDENCIAS}.md` | Consolidação, pendências e evidências | propria | vigente + histórico preservado | pacotes/hashes atualizados para o estado executado; rounds anteriores preservados como histórico |
+| `docs/contexto/{README,ESTADO-ATUAL,PROXIMOS-PASSOS}.md` | Índice, estado e próximos passos | propria | vigente | seção HF-004.2 aditiva; links dos quatro documentos novos |
+| `docs/README.md` | Entrada central | propria | vigente | adendo HF-004.2 e três linhas de fonte canônica |
+| `docs/guia-operacional-titular.md`, `docs/arquitetura-fabrica.md` | Regra de vídeo | propria | correção de exatidão | rótulo legado "vídeo sem áudio" com legenda queimada alinhado à **VIDEO CLEAN (MKT-VIDEO-002)**; caminho legado descrito como histórico |
+
+Hashes, ZIPs, MP4s, logs e contact sheets citados permanecem em `.workspace/` e **não
+estão no GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações.
