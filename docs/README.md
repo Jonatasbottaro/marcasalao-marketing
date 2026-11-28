@@ -10,6 +10,10 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 - **Adendo HF-001 (27/11/2026, branch `codex/hyperframes-core-migration`):** migração do
   motor audiovisual para HyperFrames — ver [migracao-hyperframes/](migracao-hyperframes/README.md)
   e [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md).
+- **Adendo HF-004.1 (28/11/2026, branch `codex/hyperframes-creative-hf004`):** Creative
+  Engine, projeto Reel v4, Studio nativo, seis skills, templates, testes e pacote de
+  revisão — ver [hyperframes-criativo/README.md](hyperframes-criativo/README.md) e
+  [hyperframes-criativo/HANDOFF.md](hyperframes-criativo/HANDOFF.md).
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).
@@ -75,6 +79,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Identidades de marca (vigente) | [decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md](decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md) | Marca Salão comercial / Meu Salão experiência+PWA / Studio Bella demonstração; não renomear o PWA |
 | Motor audiovisual principal (vigente) | [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) | HyperFrames como motor principal; fábrica preservada como orquestração; FFmpeg fallback; sem fallback silencioso |
 | Migração HyperFrames (HF-001) | [migracao-hyperframes/README.md](migracao-hyperframes/README.md) | Inventários, matriz, arquitetura-alvo, contratos, runbook, rollback e evidências da migração |
+| Creative Engine e campanha v4 (HF-004.1) | [hyperframes-criativo/README.md](hyperframes-criativo/README.md) | Direção criativa, projeto nativo, Studio, skills, registry, testes, backlog e handoff |
 | Planejamento R001/TEMPORAL | [planejamento/](planejamento/) | Especificações; partes implementadas, partes em revisão |
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e por estação; guards fail-closed |

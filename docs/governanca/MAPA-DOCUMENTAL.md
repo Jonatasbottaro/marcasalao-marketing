@@ -148,3 +148,28 @@ commits da `codex/operacao-resultado-26`). Entrada: [../migracao-hyperframes/REA
 
 Nenhum documento existente foi movido ou reescrito; contradições receberam nota datada
 sem apagar o registro original (política de [DOCUMENTACAO.md](DOCUMENTACAO.md)).
+
+## 10. Adendo — HyperFrames Creative Engine HF-004.1 (28/11/2026)
+
+Documentos criados/atualizados na branch `codex/hyperframes-creative-hf004`, worktree
+`<RAIZ>/.workspace/worktrees/hf004`. Entrada:
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+| Caminho | Finalidade | Categoria | Situação | Ação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/` | Direção criativa, design de motion, storyboard, guardrails, registry, skills, templates, plano de testes, evidências, qualidade, backlog, guia e handoff HF-004.1 | propria | **novo/vigente na branch** | criado/atualizado; classificação PARCIAL por aprovação humana pendente |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF,README}.md` | Estado e continuidade HF-004.1 | propria | vigente + histórico preservado | seções aditivas com branch, hashes, testes e pendências |
+| `docs/README.md` | Entrada central | propria | vigente | adendo e fonte canônica HF-004.1 |
+| `renderers/hyperframes/compositions/marca-salao/reel-v4/` | Projeto nativo editável da campanha v4 | propria | vigente na branch | 23 arquivos; hash nativo `db2ffe0a…d1c4`; caches `.hyperframes/` não versionados |
+| `renderers/hyperframes/compositions/marca-salao/{post-4-5,card-1,card-2,card-3,card-4}.html` | Projetos editáveis dos stills | propria | vigente na branch | oclusão e fallback de fonte corrigidos |
+| `renderers/hyperframes/compositions/components/` | Componentes registry consumidos/experimentais | terceiros/propria | vigente na branch | consumo real separado de instalação; licenças registry não inferidas |
+| `.agents/skills/{brand-visual-compliance,campaign-factory,creative-director,motion-quality-reviewer,registry-scout,storyboard-motion-director}/` | Skills operacionais HF-004.1 | propria | vigente na branch | seis skills e espelhos; verificação 12/12 |
+| `renderers/hyperframes/deliverables/` | PNGs de post/carrossel | gerado | vigente na branch | cinco PNGs pequenos versionados; MP4 de saída permanece local |
+| `renderers/hyperframes/TEMPLATE.md`, `hyperframes.lock.json` | Template e lock de runtime/registry | propria | vigente na branch | versões fixadas; sem upgrade do HyperFrames |
+| `renderers/hyperframes/{adapter,scripts,tests}/` | Composer, adaptador nativo, wrappers e provas | propria | vigente na branch | integração, isolamento e regressões |
+| `tools/{render_hyperframes.py,video_studio.py,studio_queue.py,studio_review.py}` e `tools/studio/` | Ponte e Studio nativo | propria | vigente na branch | inventário, snapshot, divergência, linhagem e contratos clean |
+| `tenants/marca-salao/guardrails.json` | Regras textuais/visuais do tenant | propria | vigente na branch | endurecido sem afrouxar claims proibidos |
+
+Evidências locais, MP4, ZIP, staging, extração e caches permanecem em `.workspace/` e
+não são inventariados como documentação versionada. Nenhum resultado técnico equivale
+a aprovação visual, editorial ou comercial.

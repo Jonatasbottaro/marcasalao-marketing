@@ -29,6 +29,7 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 | Regras de manutenção documental | [../governanca/DOCUMENTACAO.md](../governanca/DOCUMENTACAO.md) |
 | Estado do piloto de orquestração | orchestration/temporal/README.md e docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md |
 | Motor audiovisual e migração HyperFrames (HF-001) | [../migracao-hyperframes/README.md](../migracao-hyperframes/README.md) e [../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) |
+| Creative Engine, campanha v4, skills, templates e testes HF-004.1 | [../hyperframes-criativo/README.md](../hyperframes-criativo/README.md), [HANDOFF](../hyperframes-criativo/HANDOFF.md) e [PLANO-DE-TESTES](../hyperframes-criativo/PLANO-DE-TESTES.md) |
 | Próxima tarefa | PROXIMOS-PASSOS.md, confrontado com as branches existentes |
 | Publicações e rascunhos atuais | Estado remoto real, consultado quando a tarefa envolver conteúdo |
 

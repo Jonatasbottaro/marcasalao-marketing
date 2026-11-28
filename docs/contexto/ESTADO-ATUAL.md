@@ -1,5 +1,44 @@
 # Estado atual do projeto
 
+## HF-004.1 — HyperFrames Creative Engine e campanha v4 (28/11/2026)
+
+Branch `codex/hyperframes-creative-hf004`, worktree
+`<RAIZ>/.workspace/worktrees/hf004`, base desta rodada
+`75f8ca9add3c9f41703f9444610514c3939efef0`; **não integrada à main**. Runtime
+mantido em HyperFrames/`@hyperframes/producer` 0.9.103. Fonte completa:
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+- Reel v4 editável em
+  `renderers/hyperframes/compositions/marca-salao/reel-v4/`: hash nativo
+  `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`, 23 arquivos.
+- MP4 canônico técnico `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff`:
+  H.264, 1080×1920, 30 fps, 24 s, zero áudio. Comparação entre renders v4: PSNR médio
+  64,576685 dB, SSIM All 0,999800; dez pares inspecionados.
+- Cinco stills finais offline: post 1080×1350 e quatro cards 1080×1080. A oclusão de
+  número/barra e o fetch externo provocado pelo fallback Arial foram corrigidos;
+  `check` e `snapshot` passaram e os PNGs foram inspecionados. Hashes canônicos no
+  [handoff HF-004.1](../hyperframes-criativo/HANDOFF.md).
+- Studio nativo: inventário SHA-256, snapshot congelado, staging, divergência,
+  persistência, linhagem e retry implementados. E2E `studio-native-e2e-05.json`
+  aprovado: render, narração 200, SRT 400/404, ZIP sem SRT, reinício e invalidação
+  de revisão após mutação.
+- Regressão ampla final: **75 testes, 0 falhas, 1 skip** de symlink por privilégio
+  Windows, exit code 0 (`regression-native-08.log`, `OK (skipped=1)`). B11 resolvido:
+  leitura de subprocesso com `encoding="utf-8", errors="replace"`; nenhum
+  `UnicodeDecodeError` no log final.
+- Seis skills operacionais, prova registry executável/renderizada e consumo real de
+  `typewriter`/`inline-highlight` concluídos. Arimo local permanece desvio temporário
+  da fonte normativa Arial.
+- ZIP preliminar com 153 entradas passou em CRC, 15 itens obrigatórios, hashes,
+  manifesto, geometria PNG, zero áudio e check offline após extração isolada. O ZIP
+  final `hyperframes-hf004-1-campaign-v4-final.zip` deve ser gerado do HEAD commitado
+  e árvore limpa; hash e veredito ficam fora do ZIP em
+  `package-hf004-1-final-verification.json`.
+- **Classificação: PARCIAL — rascunho interno.** Aprovações visual, editorial e
+  comercial continuam `false`. Interface visual interativa do Studio permanece sem
+  clique/captura por `NATIVE_BROWSER_VIEWPORT_UNAVAILABLE`; estrutura, console e rede
+  foram verificados. Nada foi publicado, agendado, implantado ou mesclado.
+
 ## HF-003.6/HF-003.7 — fechamento técnico e pacote visual revalidado (28/11/2026)
 
 Branch `codex/hyperframes-core-migration`, worktree `<RAIZ>/.workspace/worktrees/hf001`,

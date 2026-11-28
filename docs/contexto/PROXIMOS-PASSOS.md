@@ -1,5 +1,28 @@
 # Próximos passos
 
+## HF-004.1 — fechamento humano e portabilidade (28/11/2026)
+
+Branch `codex/hyperframes-creative-hf004`, worktree
+`<RAIZ>/.workspace/worktrees/hf004`; **sem merge, publicação, agendamento ou deploy**.
+Estado técnico e evidências em
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+1. **Revisão humana da versão exata:** Reel `058c8827…f7dff`, cinco PNGs finais,
+   transição 16 s, legibilidade móvel, UI financeira, CTA, crop e identidade. Gates
+   técnicos verdes não substituem as aprovações visual/editorial/commercial, hoje `false`.
+2. **Tipografia:** decidir Arial normativa ou exceção humana explícita para Arimo local.
+3. **B11 (resolvido):** leitura de subprocesso com `encoding="utf-8", errors="replace"`;
+   regressão final sem `UnicodeDecodeError`. Manter a leitura robusta sem mascarar
+   falhas reais.
+4. **Studio:** repetir o teste visual interativo quando houver viewport nativo visível;
+   estrutura, console, rede e E2E backend já passaram.
+5. **Pacote final:** preservar o ZIP preliminar e gerar o
+   `hyperframes-hf004-1-campaign-v4-final.zip` do HEAD commitado, extraindo em
+   isolamento; o SHA-256 e o veredito da versão exata ficam em
+   `package-hf004-1-final-verification.json`.
+6. **Git:** conferir commits seletivos e push normal da branch; isso não autoriza merge
+   na `main` nem alteração das demais worktrees.
+
 ## HF-003.6/HF-003.7 — revisão do pacote definitivo (28/11/2026)
 
 Branch `codex/hyperframes-core-migration`, worktree `<RAIZ>/.workspace/worktrees/hf001`;

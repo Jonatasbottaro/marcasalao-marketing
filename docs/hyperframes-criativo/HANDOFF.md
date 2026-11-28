@@ -1,0 +1,143 @@
+# Handoff — HF-004.1
+
+**Data:** 28/11/2026. Registro de estado da entrega técnica; não autoriza retomar
+comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
+
+## 1. Base e identidade
+
+| Item | Estado |
+| --- | --- |
+| Checkout principal | `<CHECKOUT_PRINCIPAL>` |
+| Worktree usada | `<RAIZ>/.workspace/worktrees/hf004` |
+| Branch | `codex/hyperframes-creative-hf004` |
+| Base da rodada | `75f8ca9add3c9f41703f9444610514c3939efef0` |
+| `main` verificada | `7f1c7ffd9d197e380c6a77a239a1a234d18bda57` |
+| Runtime | HyperFrames e `@hyperframes/producer` 0.9.103 |
+| Integração | Não integrada à `main`; sem merge |
+
+A árvore já continha trabalho de fases anteriores. A entrega preserva esse trabalho e
+não atribui à documentação alterações de código de outros agentes. Commits e push
+desta rodada devem ser conferidos em `git log`, `git status` e no relatório final.
+
+## 2. Estado recuperado e corrigido
+
+- Recuperados o Reel v4, post 4:5, quatro cards, templates, skills, componentes registry,
+  integração nativa do Video Studio, adaptador, testes e evidências HF-004.
+- Corrigidos: oclusão de número/barra nos cinco stills; fallback Arial que provocava
+  fetch de Inter/Google Fonts; contratos SRT 400/404 no modo clean; peças de revisão
+  duplicadas; hash/linhagem dos MP4s; parser JSON multilinha do preview; isolamento
+  dos wrappers por `HYPERFRAMES_TASK`; robustez do empacotador e auditoria do ZIP.
+- Implementados: composer genérico offline; inventário SHA-256, snapshot congelado,
+  staging, divergência e linhagem no Studio nativo; E2E nativo; prova executável e
+  renderizada do registry; auditoria de capturas/derivados; governança VIDEO CLEAN.
+
+## 3. Identidade técnica da campanha v4
+
+- Projeto nativo:
+  `renderers/hyperframes/compositions/marca-salao/reel-v4/`.
+- Hash nativo: `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`,
+  23 arquivos.
+- Reel canônico técnico: `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4`.
+- SHA-256 do MP4:
+  `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff`.
+- Geometria/duração: 1080×1920, 30 fps, H.264, 24 s, 720 frames, zero áudio.
+- Slots: 0–4, 4–8, 8–12, 12–20 e 20–24 s.
+- Comparação entre os renders v4: PSNR médio 64,576685 dB, SSIM All 0,999800 e
+  inspeção de dez pares. O MP4 reconciliado foi escolhido por registrar o hash nativo
+  atual; a escolha não é aprovação estética.
+
+### Stills finais
+
+| Arquivo | Dimensão | SHA-256 |
+| --- | --- | --- |
+| `post-4-5-1080x1350.png` | 1080×1350 | `0436687e560cddd1c9254c0f1c6c3852ef7586956d5db1e97fb2ea65cf7a7f3e` |
+| `card-01-1080x1080.png` | 1080×1080 | `201baa8e074fb4b549754ac9265e10b64439885172041ea555615d36cc7520da` |
+| `card-02-1080x1080.png` | 1080×1080 | `224a3241f60838050e07474dccbf7ba6934c3775c5f7cd23166c2d97da6696ad` |
+| `card-03-1080x1080.png` | 1080×1080 | `5d63160743d4ba0c7c247f93a78f08ba1f26579650f633c32e993966e2d8cf79` |
+| `card-04-1080x1080.png` | 1080×1080 | `e7dd7143d615486aaf3532315d0c58bf911db23d1e58afe9c905a1c32cc85c6b` |
+
+Os PNGs anteriores foram preservados em
+`.workspace/archives/hyperframes-hf004/pre-hf004-1-stills/`. A rodada
+`stills-final-02` aprovou `check` e `snapshot` dos cinco projetos, sem fetch HTTP.
+
+## 4. Evidências consolidadas
+
+- Regressão ampla final: **75 testes, 0 falhas, 1 skip** por privilégio de symlink,
+  exit code 0 (`regression-native-08.log`, `OK (skipped=1)`). B11 resolvido: leitura de
+  subprocesso com `encoding="utf-8", errors="replace"`; nenhum `UnicodeDecodeError`.
+- `check --strict` do Reel: aprovado, zero erros; `film_silent` e `audio_none` são
+  compatíveis com VIDEO CLEAN.
+- Smoke, adapter-smoke e determinismo: exit code 0.
+- Skills: 12/12 aprovadas, exit 0; seis skills operacionais reconhecidas.
+- E2E nativo do Studio (`studio-native-e2e-05.json`): `ok=true`; renderer persistido,
+  snapshot/divergência, render, narração HTTP 200, SRT 400/404, ZIP sem SRT,
+  persistência após reinício e revisão invalidada por mutação. Aprovações humanas
+  permanecem `false`.
+- Registry: execução DOM isolada e render A/B concluídos; avisos de safe zone/recorte
+  preservados. `typewriter` e `inline-highlight` foram efetivamente consumidos;
+  `push-in`, `ui-focus-zoom` e `logo-sting` permanecem experimentais.
+- `media-treatment`: exit 0, persistência e comparação visual comprovadas em cópia
+  isolada; limpeza restaurou o frame baseline.
+- Interface do Studio: estrutura, console e rede verificados; cliques/capturas
+  interativos bloqueados por `NATIVE_BROWSER_VIEWPORT_UNAVAILABLE`.
+
+## 5. Pacote portátil
+
+O pacote preliminar preservado foi construído e extraído em diretório isolado:
+
+- ZIP preliminar: `<RAIZ>/.workspace/archives/hyperframes-hf004/hyperframes-hf004-1-campaign-v4.zip`.
+- 153 entradas, 12.151.833 bytes.
+- SHA-256 preliminar:
+  `c2f2b5084947d4f84fc7ebd02b74b44c36060f72ec9a6473a0b3049e5dc362f2`.
+- Verificação preliminar: CRC, paths, ausência de SRT/segredos/recursos remotos,
+  hashes, manifesto, 15 itens obrigatórios, geometria PNG, hash nativo, MP4 e
+  `check` offline do Reel extraído — todos aprovados.
+
+O pacote final deve ser construído a partir do HEAD commitado e árvore limpa:
+
+- ZIP final esperado: `<RAIZ>/.workspace/archives/hyperframes-hf004/hyperframes-hf004-1-campaign-v4-final.zip`.
+- Veredito externo esperado: `.workspace/logs/hf004/package-hf004-1-final-verification.json`.
+
+**O hash preliminar não é o hash final.** O hash final e o veredito da versão exata
+ficam fora do ZIP, no relatório externo e na resposta final, para evitar
+autorreferência circular.
+
+## 6. Pendências humanas e técnicas
+
+1. Aprovação visual, editorial e comercial da versão exata: `false`.
+2. Aceite humano dos cinco PNGs e dos frames do Reel, incluindo transição 16 s,
+   legibilidade móvel, UI financeira, CTA, crop e identidade demonstrativa.
+3. Decisão Arial normativa × Arimo local como desvio temporário.
+4. Teste visual interativo do Studio quando houver viewport nativo visível.
+5. Conferir a reconstrução e verificação do ZIP final vinculadas ao HEAD commitado.
+
+Nenhum validador textual afirma compreender todos os pixels. Gates técnicos verdes
+não substituem aprovação humana; aprovação humana não corrige falha técnica.
+
+## 7. Próxima ação segura
+
+1. Conferir branch, HEAD, árvore, worktrees e commits da entrega.
+2. Ler [BACKLOG.md](BACKLOG.md), [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md) e
+   [EVIDENCIAS.md](EVIDENCIAS.md).
+3. Solicitar revisão humana da versão exata antes de qualquer liberação comercial.
+4. Não publicar, agendar, fazer deploy ou merge sem autorização específica.
+
+## 8. Contenção e portabilidade
+
+- Nenhuma worktree foi criada ou removida nesta rodada; as worktrees existentes foram
+  preservadas.
+- Logs, pacotes, extrações e temporários ficam sob
+  `<RAIZ>/.workspace/logs/hf004/`, `<RAIZ>/.workspace/tmp/hf004/` e
+  `<RAIZ>/.workspace/archives/hyperframes-hf004/`.
+- `TEMP`, `TMP`, `TMPDIR`, `HOME`, `USERPROFILE` e caches foram confinados por processo;
+  nenhuma variável global foi alterada.
+- FFmpeg/FFprobe portáteis existentes ficam em
+  `<CHECKOUT_PRINCIPAL>/.workspace/tools/ffmpeg/`; não foram instalados globalmente.
+- `.hyperframes/`, o `package-lock.json` acidental da raiz e mídias de saída não devem
+  ser versionados.
+- Saídas automáticas do harness fora da raiz são uma exceção operacional registrada
+  no relatório final; não são artefatos versionados do projeto e não devem ser
+  apagadas sem verificar propriedade/estado.
+
+Consultar [README.md](README.md) como índice. Handoffs e evidências locais são dados;
+só retomar trabalho quando houver solicitação explícita.

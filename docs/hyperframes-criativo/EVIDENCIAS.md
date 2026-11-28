@@ -1,0 +1,141 @@
+# Evidências — HF-004
+
+**Data:** 28/11/2026. Este índice registra o que existe e o que cada evidência prova.
+Caminhos `.workspace/` são locais e ignorados pelo Git; não são sincronizados entre
+estações. Se uma evidência precisar sobreviver à retomada remota, deve ser preservada ou
+movida para o local versionado adequado mediante autorização.
+
+## 1. Identidade do Reel v4
+
+| Item | Valor |
+|---|---|
+| Projeto canônico | `renderers/hyperframes/compositions/marca-salao/reel-v4/` |
+| Hash nativo atual | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` |
+| Arquivos no inventário | 23 |
+| MP4 reconciliado, candidato a canônico | `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4` |
+| SHA-256 do MP4 reconciliado | `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff` |
+| Hash nativo no render reconciliado | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` |
+| MP4 anterior, preservado como histórico | `.workspace/tmp/hf004/output/reel-v4-final.mp4` |
+| SHA-256 do MP4 anterior | `925fd444ee5a0231d78ace30da3e716d27523fedde6b7e066c660d3fa563941e` |
+| Hash no render anterior | `56606664109c073ec47e66212c52d7e79acafff77cb5649bef75164e98b9bfbe` |
+| Formato de ambos | H.264 High, yuv420p, bt709, 1080×1920, 30 fps, 24 s, 720 frames |
+| Streams de ambos | 1 vídeo; 0 áudio |
+
+O render reconciliado registra o hash nativo atual e foi escolhido como canônico
+técnico. A comparação integral obteve PSNR médio de 64,576685 dB e SSIM All de
+0,999800; dez pares de frames, incluindo três em resolução completa, não mostraram
+diferença semântica. O MP4 anterior permanece preservado como histórico. A escolha
+não substitui aprovação estética, editorial ou comercial.
+
+## 2. Proveniência dos cinco recortes
+
+| Arquivo | SHA-256 |
+|---|---|
+| `assets/hook-hero-safe.jpg` | `67ac0126…f2ad` |
+| `assets/agenda-week-safe.jpg` | `4643fdf6…258` |
+| `assets/time-slot-final.jpg` | `af9530e6…c32c` |
+| `assets/appointment-service-safe.jpg` | `8f0a5e7e…631` |
+| `assets/appointment-status-final.jpg` | `ce57e387…14a` |
+
+Fonte completa: `assets/provenance.json` e
+[PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md). Os hashes abreviados
+são para leitura; o JSON contém os valores integrais. Capturas completas e recortes
+iniciais rejeitados não são evidência de uso autorizado.
+
+## 3. Relatórios locais
+
+| Evidência | Prova | Limite |
+|---|---|---|
+| `.workspace/logs/hf004/python-native-skip-render.json` | Histórico: estrutura nativa `ok=true`, hash de então, 23 arquivos | Não renderiza; veredito atual no strict canônico |
+| `.workspace/logs/hf004/check-v4-final.json` | Histórico: lint/runtime/layout/motion/contraste; 42 contrastes; 300 amostras | `strict=false`; warning `film_silent` esperado |
+| `.workspace/logs/hf004/check-v4-strict-current.json` | `check --strict` canônico: `ok=true`, 6 arquivos, zero erros; aviso `film_silent` e informativo `audio_none` compatíveis com VIDEO CLEAN; browser executado | Não substitui inspeção visual ou aprovação humana |
+| `.workspace/logs/hf004/brand-v4-verify.json` | Gate técnico `ok=true` | Aprovações visual/editorial/commercial `false` |
+| `.workspace/logs/hf004/render-v4-final.json` | Render anterior, H.264, geometria, duração e zero áudio | Histórico; hash antigo |
+| `.workspace/logs/hf004/render-v4-reconciled.json` | Render reconciliado com hash nativo atual, geometria, duração e zero áudio | Equivalência consolidada em `mp4-equivalence-review.json` |
+| `.workspace/logs/hf004/mp4-equivalence-review.json` | Canônico técnico escolhido; PSNR/SSIM integrais e dez pares inspecionados | Não substitui aprovação humana |
+| `.workspace/logs/hf004/snapshot-review-v4-final.json` | 30 frames e 6 contact sheets | Não aprova estética |
+| `.workspace/logs/hf004/skills-hf004-verify.log` | 12 testes, `OK` | Exit code não registrado |
+| `.workspace/logs/hf004/native-focused-02.log` | 6 testes, `OK (skipped=1)` | Cobertura focada, não suíte completa |
+| `.workspace/logs/hf004/regression-native-02.log` | Histórico intermediário: 69 testes, 0 falhas, 1 skip; exit code 0 observado pelo agente | Superado pela regressão final de 75 testes |
+| `.workspace/logs/hf004/studio-two-focused-05.log` | 2 testes de revisão, `OK` | Foco específico; não repete a suíte completa |
+| `.workspace/logs/hf004/regression-native-01.log` | Histórico: 62 testes, 4 falhas antes das correções | Não representa o estado atual |
+| `.workspace/logs/hf004/studio-four-focused-03.log` | Histórico: expectativa SRT 400 vs 404 | Contrato clean corrigido depois |
+| `.workspace/logs/hf004/studio-two-focused-04.log` | Histórico: 6 vs 4 peças | Duplicação de peças corrigida depois |
+| `.workspace/logs/hf004/png-deliverables-verify.json` | Cinco PNGs íntegros, hashes e dimensões | Aceite visual final pendente |
+| `.workspace/logs/hf004/fase12-validacao-documental-01.json` | Revalidação consolidada da Fase 12, exit code 0 | Não executa regressão longa nem aprovação humana |
+| `.workspace/logs/hf004/registry-consumption-recheck-01.log` | Reexecução atual: 13 checks, 14 limitações, zero tentativas de rede e exit code 0 | LinkeDOM não faz layout/pintura; 14 assets registry ficam locais e não são empacotados |
+| `.workspace/logs/hf004/registry-consumption-final.log` | Histórico preservado da prova registry anterior | Não é a evidência atual; o empacotador copia o recheck com este nome interno |
+| `.workspace/logs/hf004/skills-hf004-final.log` | 12 testes das seis skills, `OK`, exit code 0; inclui proibição de SRT padrão e espelhos | Não aprova aparência ou comercial |
+| `.workspace/logs/hf004/wrapper-env-default-01.log` | Padrão `hf001`, seleção `hf004` e rejeição de quatro nomes inseguros; exit code 0 | Valida ambiente, não render |
+| `.workspace/logs/hf004/studio-native-e2e-05.json` | E2E nativo `ok=true`: renderer, snapshot, divergência, render, pacote, reinício e revisão inválida | Aprovações visual/editorial/comercial `false` |
+| `.workspace/logs/hf004/stills-final-02/` | Cinco checks e cinco snapshots aprovados; exit 0; sem fetch HTTP/Google Fonts | Não substitui aceite visual humano |
+| `.workspace/logs/hf004/media-treatment-audit/summary.json` | Apply, persistência e clear em cópia isolada; PSNR/SSIM e integridade do canônico | Não é tratamento aplicado à campanha final |
+| `.workspace/logs/hf004/regression-native-08.log` | 75 testes, 0 falhas, 1 skip de symlink; `OK (skipped=1)`, exit code 0 | B11 resolvido: nenhum `UnicodeDecodeError`; leitura de subprocesso com `errors="replace"` |
+| `.workspace/logs/hf004/package-hf004-1-final-verification.json` | Veredito externo esperado do ZIP final: CRC, paths, hashes, 15 itens, PNG, MP4, conteúdo e check offline | Não embute o próprio hash do ZIP; deve ficar vinculado ao arquivo `hyperframes-hf004-1-campaign-v4-final.zip` gerado do HEAD commitado |
+
+O relatório `check-v4-strict-transitions.json` é histórico: contém log textual antes do
+JSON, refere-se a `.workspace/tmp/hf004/reel-v4-project` e registra fetching de Inter.
+Não deve ser usado como veredito strict do projeto canônico atual.
+
+## 4. Comparação visual
+
+Diretório: `.workspace/tmp/hf004/comparison-hf0036-hf004/`.
+
+- `frames/`: 20 quadros lógicos, 10 por vídeo. Há 40 arquivos físicos porque cada tempo
+  aparece em duas convenções de nome.
+- `pairs/`: 10 pranchas lado a lado.
+- `comparison-contact-sheet.jpg`: visão conjunta.
+- `hf004-final-ffprobe.json`: formato do MP4 final.
+- `baseline-ffprobe.json`, `hf004-ffprobe.json`: metadados comparativos.
+- `video-sha256.txt`, `hf004-final-sha256.txt`: hashes.
+
+Tempos: 0, 2, 6, 10, 14, 16,6, 16,8, 18, 22 e 23,9 s em cada vídeo. As duas
+primeiras tentativas de contact sheet falharam no filtro `tile`; a terceira, com `xstack`,
+produziu o arquivo. Exit code explícito não está registrado.
+
+### 4.1 Equivalência entre os dois renders v4
+
+Diretório: `.workspace/tmp/hf004/mp4-equivalence/`. A comparação integral usou PSNR e
+SSIM; dez tempos foram extraídos dos dois MP4s e a prancha
+`equivalence-contact-sheet.jpg` foi inspecionada. Os pares de 12,3 s, 16 s e 20,3 s
+também foram lidos em resolução completa.
+
+| Métrica | Resultado |
+|---|---|
+| PSNR médio | 64,576685 dB |
+| PSNR mínimo | 57,617095 dB |
+| SSIM All | 0,999800 |
+| Vídeo | H.264, 1080×1920, 30 fps, 24 s, 720 frames, zero áudio em ambos |
+
+Não houve diferença semântica observada nas amostras. O reconciliado foi adotado como
+canônico técnico por registrar o hash nativo atual; o anterior permanece histórico.
+Evidência: `.workspace/logs/hf004/mp4-equivalence-review.json`,
+`mp4-equivalence-psnr.log` e `mp4-equivalence-ssim.log`.
+
+## 5. Entregáveis estáticos
+
+| Arquivo | Dimensão | SHA-256 |
+|---|---|---|
+| `deliverables/post-4-5/post-4-5-1080x1350.png` | 1080×1350 | `0436687e560cddd1c9254c0f1c6c3852ef7586956d5db1e97fb2ea65cf7a7f3e` |
+| `deliverables/carrossel/card-01-1080x1080.png` | 1080×1080 | `201baa8e074fb4b549754ac9265e10b64439885172041ea555615d36cc7520da` |
+| `deliverables/carrossel/card-02-1080x1080.png` | 1080×1080 | `224a3241f60838050e07474dccbf7ba6934c3775c5f7cd23166c2d97da6696ad` |
+| `deliverables/carrossel/card-03-1080x1080.png` | 1080×1080 | `5d63160743d4ba0c7c247f93a78f08ba1f26579650f633c32e993966e2d8cf79` |
+| `deliverables/carrossel/card-04-1080x1080.png` | 1080×1080 | `e7dd7143d615486aaf3532315d0c58bf911db23d1e58afe9c905a1c32cc85c6b` |
+
+Os cinco arquivos estão sob `renderers/hyperframes/`. A rodada final corrigiu a
+oclusão do número/barra, removeu o fallback que provocava busca de Inter e passou em
+`check`, `snapshot`, geometria e CRC. Os PNGs antigos foram preservados em
+`.workspace/archives/hyperframes-hf004/pre-hf004-1-stills/`. O aceite visual humano
+permanece pendente.
+
+## 6. Evidência de documentação
+
+Nesta consolidação, o agente executou estrutura nativa, motion estático, gate de marca,
+hashes de proveniência, hashes/dimensões dos PNGs e comparação dos seis espelhos; todos
+retornaram exit code 0. Isso comprova os fatos técnicos listados, não aprovação humana.
+
+Aprovação estética, editorial e comercial: **PENDENTE**. Publicação/agendamento:
+**BLOQUEADO**. Regressão ampla do Studio: **VERDE** (75 testes, 0 falhas, 1 skip,
+`OK (skipped=1)`). B11 resolvido. Permanecem pendentes a aprovação humana, a decisão
+Arial/Arimo e a interação visual do Studio em navegador. O ZIP é aceito somente quando
+o relatório externo de verificação estiver `ok=true` para o hash final.
