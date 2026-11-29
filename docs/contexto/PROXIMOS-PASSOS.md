@@ -14,7 +14,7 @@ Branch `codex/hyperframes-hardening-hf005` no worktree
 3. **B26 — CONCLUÍDO:** cena 4 e cena 1 corrigidas e conferidas nos frames do MP4 final;
    artefato atual em `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`.
 4. **B25 — CONCLUÍDO:** fixtures em `.workspace/tmp`, sem mutar arquivos canônicos.
-5. **HF005-R3 — push:** COMMIT_PUSH_PENDING.
+5. **HF005-R3 — push — CONCLUÍDO:** 4 commits técnicos + commit documental de status enviados sem force; HEAD local = remoto (conferir `git log -1`).
 6. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
 7. **B21:** Ubuntu/GitHub Actions **não executado** nesta estação; não declarar paridade.
 8. Não integrar à `main`, não publicar, não agendar e não substituir o MP4 HF-004.1.

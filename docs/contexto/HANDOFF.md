@@ -20,6 +20,7 @@
   SHA-256 `8e11253f…bcd3`, 6 entradas, sem SRT; player e `verificacao.json` inclusos.
 - **B25:** fixtures em `.workspace/tmp`; suíte não altera arquivos canônicos.
 - **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 aprovados em 399,9 s (`hf0052-suite-final.log`).
+- **Push:** 4 commits seletivos + commit documental de status na `origin/codex/hyperframes-hardening-hf005`, sem force; local = remoto (conferir `git log -1`).
 - **Pendências:** aprovações humana/editorial/comercial, Ubuntu/CI (B21), Arial/Arimo (B06).
 
 ## HF-004.1 — entrega técnica da Creative Engine e campanha v4 (28/11/2026)
