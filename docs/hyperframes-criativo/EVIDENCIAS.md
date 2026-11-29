@@ -263,6 +263,7 @@ editorial e comercial continua **PENDENTE**.
 | Hashes | verificação do agente | MP4 `0f006ef5…f9b0a6` (5.286.851 bytes); ZIP `8e11253f…bcd3` (5.753.733 bytes); composição `cc36aeab…c9c3`, 23 arquivos |
 | CI | não há run | sem `gh`, token ou PR; workflow na branch, não na padrão; Windows/Ubuntu **NÃO EXECUTADOS** |
 | Cache | auditoria de `%USERPROFILE%\.cache` | 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; B29 bloqueado |
+| Push HF-005.5 | `.workspace/logs/hf005/hf0055-push.log` | `16e6221..3ecb3ba`, `PUSH_EXIT=0`, sem force; HEAD local = origin |
 
 Os logs `hf0055-*` são locais e não versionados. A inspeção do YAML não substitui o parser
 do GitHub Actions nem a execução real. A aprovação visual, editorial e comercial continua

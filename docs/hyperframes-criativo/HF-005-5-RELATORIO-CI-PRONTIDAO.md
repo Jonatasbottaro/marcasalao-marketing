@@ -14,7 +14,7 @@ relatório é a fonte canônica dos resultados da HF-005.5.
 
 | Item | Resultado |
 |---|---|
-| Git | `HEAD` local = `origin` = `16e6221`; árvore limpa; `main` é ancestral, 0 commits atrás; 69 commits à frente |
+| Git | `HEAD` de auditoria `16e6221`; árvore limpa no início; `main` é ancestral, 0 commits atrás; 69 commits à frente; após o commit documental, push normal e local = `origin` |
 | Workflow HyperFrames | Estrutura coerente por inspeção, runtime e versões corretos; **só `workflow_dispatch`** e arquivo ausente de `origin/main`; **não executável** nesta configuração |
 | Linux/Ubuntu | **NÃO EXECUTADO**: WSL não instalado, sem distro, Docker ou Podman; Node 22 e Python 3.12 também ausentes. Nada foi instalado |
 | Windows | Guarda **5/5**; Chrome 158.0.8127.89 iniciado com sandbox; wrapper 0.9.103; precedência de `HYPERFRAMES_BROWSER_PATH` confirmada |
@@ -189,6 +189,15 @@ e critérios humanos, está em [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md
 Resumo: três PRs staged (HF-001 → HF-004 → HF-005), base `main`, merge commit, sem
 squash; o PR C usa o HEAD final desta branch. Alternativa cumulativa de 69 commits é
 possível, mas pior para revisão e rollback. **Nenhuma PR foi aberta.**
+
+### 9.1 Push
+
+O commit documental `3ecb3ba` foi enviado com push normal, sem force, para
+`origin/codex/hyperframes-hardening-hf005`; o retorno foi
+`16e6221..3ecb3ba` e `PUSH_EXIT=0`. O log está em
+`.workspace/logs/hf005/hf0055-push.log`. A primeira tentativa falhou no sandbox ao
+executar o credential helper (`couldn't create signal pipe`, exit 128) e **não enviou
+nada**; a repetição com acesso amplo concluiu. `HEAD` local = `origin` após o push.
 
 ## 10. Pendências e próximo passo autorizado
 

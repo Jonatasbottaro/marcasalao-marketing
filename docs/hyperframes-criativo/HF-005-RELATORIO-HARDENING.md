@@ -962,9 +962,10 @@ abertura de PR ou ativação de gatilho. Relatório dedicado:
 [HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md). Proposta:
 [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md).
 
-- **Git:** HEAD `16e6221` = `origin`; árvore limpa; `main` `7f1c7ff` é ancestral; 69
-  commits à frente (38+8+23), 540 arquivos, 75.101 inserções, 3.911 remoções; sem conflito
-  simulado. Worktrees preservadas.
+- **Git:** HEAD de auditoria `16e6221`, árvore limpa no início; `main` `7f1c7ff` é
+  ancestral; 69 commits à frente (38+8+23), 540 arquivos, 75.101 inserções, 3.911 remoções;
+  sem conflito simulado. Push normal ao final; HEAD local = `origin` (conferir `git log -1`).
+  Worktrees preservadas.
 - **Workflow:** só `workflow_dispatch`; arquivo ausente de `origin/main`; dispatch
   impossível. Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg e `contents: read`
   conferidos por inspeção; **sem parser/Actions**, então o YAML não foi “validado” por
@@ -983,4 +984,5 @@ abertura de PR ou ativação de gatilho. Relatório dedicado:
 - **PR:** três PRs staged A/B/C recomendados; alternativa cumulativa de 69 commits;
   rollback por revert do merge, na ordem inversa. **Nenhuma PR aberta.**
 - **Cache/storage:** 324.418.224 + 750.651.223 bytes, sem escrita nova; **B29** bloqueado.
+- **Push:** normal, sem force, `16e6221..3ecb3ba`; HEAD local = origin após o push.
 - **Integração NÃO CONCLUÍDA.**

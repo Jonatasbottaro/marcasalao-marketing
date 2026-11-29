@@ -4,6 +4,8 @@
 aberta, nenhum merge foi executado e nenhum gatilho de CI foi ativado**. A abertura e a
 ativação dependem de autorização específica do titular. **Branch de trabalho:**
 `codex/hyperframes-hardening-hf005`. **Worktree:** `<RAIZ>/.workspace/worktrees/hf005`.
+**HEAD de auditoria:** `16e6221`; o commit documental foi enviado com push normal
+(`16e6221..3ecb3ba`, sem force) e **HEAD local = origin** (conferir `git log -1`).
 
 ## 1. Cabeçalho proposto
 

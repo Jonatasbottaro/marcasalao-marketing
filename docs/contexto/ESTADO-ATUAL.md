@@ -34,6 +34,9 @@ deploy, publicação, agendamento, PR, force push ou ativação de gatilho.**
   staged A/B/C recomendados, com alternativa cumulativa e rollback por revert do merge.
   **Nenhuma PR aberta.**
 - **Cache:** 324.418.224 + 750.651.223 bytes, sem escrita nova; **B29** segue bloqueado.
+- **Push:** normal, sem force, após o commit documental; HEAD local = `origin` (conferir
+  `git log -1`). O push inicial foi bloqueado pelo sandbox no credential helper e repetido
+  com acesso amplo; nada foi enviado na primeira tentativa.
 - **Aprovações visual/editorial/comercial e decisão Arial/Arimo continuam PENDENTES.**
 - **Integração NÃO CONCLUÍDA.**
 

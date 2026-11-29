@@ -7,6 +7,9 @@ Branch `codex/hyperframes-hardening-hf005` no worktree
 [../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
 proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
 
+**Push já concluído:** normal, sem force, `16e6221..3ecb3ba`; HEAD local = origin. Isso
+não autoriza merge nem abertura de PR.
+
 1. **Autorizar (ou recusar) a abertura do PR C** e, se for a via staged, dos PRs A/B.
    Nenhuma PR foi aberta.
 2. **Autorizar a ativação de `pull_request`** e/ou um `workflow_dispatch`. O workflow
