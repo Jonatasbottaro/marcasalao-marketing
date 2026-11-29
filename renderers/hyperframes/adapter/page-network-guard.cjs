@@ -4,5 +4,8 @@
 const { installPuppeteerGuard } = require('./page-network-guard.mjs')
 
 const imported = require('puppeteer-core')
-const puppeteer = imported.default ?? imported
-installPuppeteerGuard(puppeteer)
+// O namespace CJS tem Page/CdpPage; o default (usado por import default no
+// engine) tem launch. Os dois precisam ser envolvidos, senao o page.goto fica
+// sem registro de porta ou o launch fica sem proxy.
+installPuppeteerGuard(imported)
+if (imported.default && imported.default !== imported) installPuppeteerGuard(imported.default)

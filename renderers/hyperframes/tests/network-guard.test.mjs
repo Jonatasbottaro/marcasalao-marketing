@@ -8,22 +8,46 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { ensureDenyProxy, guardChromeArgs } from '../adapter/page-network-guard.mjs'
+import { allowLoopbackOrigin, createDenyProxy, ensureDenyProxy, guardChromeArgs, installPuppeteerGuard } from '../adapter/page-network-guard.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RUNTIME = path.resolve(HERE, '..')
 const PRELOAD = path.join(RUNTIME, 'adapter', 'page-network-guard.cjs').replace(/\\/g, '/')
 
-test('RIP-02: flags tornam o proxy a saida unica e fecham UDP/QUIC/DNS', () => {
+function listen(server) {
+    return new Promise((resolve, reject) => {
+        server.once('error', reject)
+        server.listen(0, '127.0.0.1', () => resolve(server.address().port))
+    })
+}
+
+function close(server) {
+    return new Promise((resolve) => { server.close(() => resolve()) })
+}
+
+function proxyRequest(proxy, url, method = 'GET') {
+    return new Promise((resolve, reject) => {
+        const req = http.request({ host: '127.0.0.1', port: proxy.server.address().port, method, path: url, headers: { host: new URL(url).host } }, (res) => {
+            const chunks = []
+            res.on('data', (chunk) => chunks.push(chunk))
+            res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(chunks).toString('utf8'), headers: res.headers }))
+        })
+        req.on('error', reject)
+        req.end()
+    })
+}
+
+test('RIP-02: flags removem o bypass de loopback e fecham UDP/QUIC/DNS', () => {
     const args = guardChromeArgs('http://127.0.0.1:9999')
     assert.ok(args.includes('--proxy-server=http://127.0.0.1:9999'))
-    assert.ok(args.includes('--proxy-bypass-list=localhost;127.0.0.1;[::1]'))
+    assert.ok(args.includes('--proxy-bypass-list=<-loopback>'))
+    assert.ok(!args.some((arg) => arg.includes('localhost;127.0.0.1')))
     assert.ok(args.includes('--disable-quic'))
     assert.ok(args.includes('--dns-prefetch-disable'))
     assert.ok(args.includes('--force-webrtc-ip-handling-policy=disable_non_proxied_udp'))
 })
 
-test('RIP-02: proxy nega HTTP absoluto e tunel CONNECT', async (t) => {
+test('RIP-02: proxy nega HTTP absoluto e tunel CONNECT externos', async (t) => {
     const proxy = await ensureDenyProxy()
     t.after(() => proxy.close())
     const status = await new Promise((resolve, reject) => {
@@ -47,6 +71,43 @@ test('RIP-02: proxy nega HTTP absoluto e tunel CONNECT', async (t) => {
     assert.match(tunnel, /403/)
 })
 
+test('RIP-02: loopback autorizado em A; B e externo negados sem receber requisicao', async (t) => {
+    let bHits = 0
+    const a = http.createServer((req, res) => {
+        if (req.url === '/redirect') {
+            res.writeHead(302, { location: `http://127.0.0.1:${b.address().port}/probe` })
+            res.end()
+            return
+        }
+        res.writeHead(200, { 'content-type': 'text/plain' })
+        res.end('A')
+    })
+    const b = http.createServer((req, res) => { bHits += 1; res.end('B') })
+    const portA = await listen(a)
+    const portB = await listen(b)
+    const policy = { allowedPorts: new Set() }
+    assert.equal(allowLoopbackOrigin(`http://localhost:${portA}`, policy), portA)
+    assert.equal(allowLoopbackOrigin('http://example.com:80', policy), null)
+    const proxy = await createDenyProxy(policy)
+    t.after(async () => { await proxy.close(); await close(a); await close(b) })
+
+    const allowed = await proxyRequest(proxy, `http://localhost:${portA}/control`)
+    assert.equal(allowed.status, 200)
+    assert.equal(allowed.body, 'A')
+
+    const denied = await proxyRequest(proxy, `http://127.0.0.1:${portB}/probe`)
+    assert.equal(denied.status, 403)
+    assert.equal(bHits, 0, 'servidor B nao pode receber a requisicao')
+
+    const redirect = await proxyRequest(proxy, `http://localhost:${portA}/redirect`)
+    assert.equal(redirect.status, 302)
+    assert.match(String(redirect.headers.location), new RegExp(`:${portB}/probe$`))
+    assert.equal((await proxyRequest(proxy, `http://127.0.0.1:${portB}/probe`)).status, 403)
+
+    const external = await proxyRequest(proxy, 'http://192.0.2.1/fora')
+    assert.equal(external.status, 403)
+})
+
 test('RIP-02: preload cobre import() dinamico do engine e marca o puppeteer', () => {
     const result = spawnSync(process.execPath, ['-e', "import('puppeteer-core').then(p=>{console.log(String(p.default.__hfNetworkGuard));process.exit(p.default.__hfNetworkGuard?0:3)}).catch(e=>{console.error(e);process.exit(4)})"], {
         cwd: RUNTIME,
@@ -55,4 +116,32 @@ test('RIP-02: preload cobre import() dinamico do engine e marca o puppeteer', ()
     })
     assert.equal(result.status, 0, result.stderr || result.stdout)
     assert.equal(result.stdout.trim(), 'true')
+})
+test('RIP-02: cada navegador mantem o proprio guard (probe e render nao se misturam)', async () => {
+    // Uma instancia nova isola o estado global do modulo ja importado no topo.
+    const fresh = await import('../adapter/page-network-guard.mjs?multi-browser')
+    class FakePage {
+        async goto(url) { this.lastUrl = url }
+    }
+    const fake = {
+        Page: FakePage,
+        CdpPage: FakePage,
+        launch: async () => ({
+            newPage: async () => new FakePage(),
+            pages: async () => [],
+            close: async () => {},
+        }),
+    }
+    fresh.installPuppeteerGuard(fake)
+    const first = await fake.launch({ args: [] })
+    const firstPage = await first.newPage()
+    const second = await fake.launch({ args: [] })
+    const secondPage = await second.newPage()
+    assert.ok(firstPage.__hfNetworkGuard, 'pagina do primeiro navegador recebe guard')
+    assert.ok(secondPage.__hfNetworkGuard, 'pagina do segundo navegador recebe guard')
+    assert.notEqual(firstPage.__hfNetworkGuard, secondPage.__hfNetworkGuard, 'guards nao podem ser globais')
+    await firstPage.goto('http://127.0.0.1:65530/')
+    assert.equal(firstPage.lastUrl, 'http://127.0.0.1:65530/')
+    await first.close()
+    await second.close()
 })
