@@ -180,7 +180,7 @@ só retomar trabalho quando houver solicitação explícita.
 | Base | `845b7b523b34618ceae02c2885d95ff27950ec5e` |
 | `main` | `7f1c7ffd9d197e380c6a77a239a1a234d18bda57`, ancestral; branch 46 à frente, 0 atrás |
 | Working tree | commits de código/testes e documentação; conferir `git status --short` no fechamento |
-| Push | **não realizado**: TLS OpenSSL funciona, mas a credencial armazenada retorna HTTP 401; exige reautenticação do titular (relatório §15.2) |
+| Push | **realizado**: branch publicada e rastreando a origin após reautenticação; SHA local = remoto, sem force (relatório §15.2) |
 | Render/regressão completa | **não executados** neste ambiente (spawn de navegador negado) |
 | Aprovações humanas | **pendentes** (visual, editorial, comercial) |
 

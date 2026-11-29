@@ -183,7 +183,8 @@ Isto prova o estado documental desta estação, não qualidade visual nem autori
 | Regressão `--fast` | `.workspace/logs/hf005/regression-fast-2.log` | 433 testes, 0 falhas de asserção, 226 erros ambientais de `tempfile`/chmod, 1 skip, exit 1 |
 | Suíte do tenant | `.workspace/logs/hf005/tenant-suite.log` | 10/10, exit 0, após corrigir `uniqueItems` |
 | Segurança | `.workspace/logs/hf005/security-rerun.log` | 15/15, 0 falhas, 0 skips |
-| Push | diagnóstico no relatório §15.2 | TLS OpenSSL OK; credencial armazenada recusada com HTTP 401; helper bloqueado por pipe nomeado |
+| Push (fase bloqueada) | diagnóstico no relatório §15.2 | TLS OpenSSL OK; credencial recusada com HTTP 401; helper bloqueado por pipe nomeado |
+| Push (desfecho) | `.workspace/logs/hf005/push-hf005-2.log` | exit 0; branch remota criada; tracking configurado; sem force push |
 | Licenças | relatório §15.5 | GSAP “No Charge” e HyperFrames Apache-2.0 verificadas em fontes oficiais |
 
 Não há novo MP4, PNG ou ZIP da HF-005. O MP4 reconciliado e o ZIP `8e62383e…` continuam

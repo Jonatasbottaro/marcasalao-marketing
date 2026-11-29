@@ -36,7 +36,7 @@ foi alterado. Logs e fixtures desta rodada vivem em `.workspace/logs/hf005/` e
 | Revisão visual, editorial e comercial da campanha v4 | — | **PENDENTE** (aprovações humanas) |
 | Regressão de render (`check`/`snapshot`/`render`) | — | **NÃO EXECUTADA** neste ambiente; `spawn EPERM` confirmado também com Chrome do sistema (§15.6) |
 | Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.1**: 433 testes, 1 falha pré-existente corrigida (§15.4), 226 erros ambientais de `tempfile`/sandbox, 1 skip |
-| Push da branch | — | **BLOQUEADO**: TLS funciona com OpenSSL, mas a credencial armazenada é recusada com HTTP 401 (§15.2) |
+| Push da branch | — | **REALIZADO na HF-005.1**: branch publicada e rastreando a origin; diagnóstico e desfecho em §15.2 |
 
 Resultado dos testes automatizados criados nesta rodada: **15 passaram, 0 falharam**,
 executados diretamente com `node renderers/hyperframes/tests/security.test.mjs`.
@@ -58,7 +58,7 @@ executados diretamente com `node renderers/hyperframes/tests/security.test.mjs`.
 | `npm ci` no worktree | bloqueado | `EPERM spawn` do sandbox de arquivos/processos do harness (stdio por pipe) | `node_modules` foi copiado do worktree `hf004` (mesmo runtime 0.9.103), sem rede |
 | `node --test` | bloqueado | mesmo `EPERM spawn` do runner | testes foram executados como script ESM direto, sem runner |
 | `hyperframes check` / `snapshot` / `render` | bloqueado | o CLI abre Chromium e usa stdio por pipe; o sandbox nega o spawn | nenhum MP4/PNG novo nesta estação; RIP-02 e VIDEO CLEAN ficam sem prova de execução |
-| `git fetch origin --prune` / `git push` | bloqueado | `schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e)` | branch commitada localmente; envio exige credencial do titular |
+| `git fetch origin --prune` / `git push` | bloqueado (histórico) | `schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e)` | na HF-005 o envio exigia credencial; **resolvido na HF-005.1**, push concluído (§15.2) |
 
 Um shim de harness (`.workspace/tmp/hf005/shim/spawn-file-stdio.cjs`) foi tentado para
 substituir stdio por arquivos. Ele fez o Chromium iniciar, mas o processo de setup do
@@ -333,29 +333,30 @@ Os commits são seletivos e não incluem `.workspace/`, fixtures, logs, MP4, PNG
 - Artefatos locais: `.workspace/logs/hf005/` e `.workspace/tmp/hf005/` (ignorados).
 - Nenhum arquivo criado fora de `<RAIZ>`.
 - Nenhuma worktree removida, nenhuma branch apagada, nenhum merge.
-- Push tentado com `git push origin HEAD:refs/heads/codex/hyperframes-hardening-hf005`:
-  exit 128, `schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e)`.
-  Na HF-005.1 o transporte foi isolado do problema: com `http.sslBackend=openssl` o TLS
-  funciona, mas a credencial armazenada é recusada pelo GitHub com **HTTP 401** nas duas
-  formas de usuário (`Jonatasbottaro` e `x-access-token`). O helper do Git também não
-  executa neste sandbox (o `sh.exe` do Git for Windows morre com `couldn't create signal
-  pipe, Win32 error 5`). Nenhuma verificação TLS foi enfraquecida, nenhum token foi gravado
-  no repositório ou na URL do remote e nenhum force push foi tentado. Diagnóstico completo
-  em §15.2. Os dois commits permanecem locais.
-- Próximo passo bloqueante: credencial para push e estação sem restrição de sandbox para
-  HF005-R1/R2; depois, revisão humana.
+- Push: a primeira tentativa falhou com `schannel SEC_E_NO_CREDENTIALS` e a credencial
+  armazenada chegou a ser recusada com HTTP 401; após reautenticação, `git push -u origin
+  codex/hyperframes-hardening-hf005` saiu **0** e a branch passou a rastrear a origin (sem
+  force push, sem token gravado). `git ls-remote` confirmou o SHA do HEAD. Diagnóstico e
+  desfecho em §15.2.
+- Próximo passo bloqueante: estação sem restrição de sandbox para HF005-R1/R2; depois,
+  revisão humana.
 
 ## 15. HF-005.1 — desbloqueio Git, regressão e licenças (28/11/2026)
 
 ### 15.1 Estado Git
 
 A worktree foi preservada; nenhum reset, clean, rebase, merge ou force push foi executado.
-Os commits `c4d9828` (código/testes) e `b4be86d` (documentação) continuam no HEAD
-histórico da branch e não existem no remoto. A branch não tem upstream próprio: o
-`git branch -vv` mostra `[origin/codex/hyperframes-creative-hf004: ahead 2]` antes dos
-commits desta rodada. `origin/codex/hyperframes-hardening-hf005` **não existe**.
+Os commits `c4d9828` (código/testes) e `b4be86d` (documentação) foram preservados. A branch
+não tinha upstream próprio (`[origin/codex/hyperframes-creative-hf004: ahead 2]`) e
+`origin/codex/hyperframes-hardening-hf005` não existia. Ao fim da HF-005.1 a branch foi
+publicada e passou a rastrear `origin/codex/hyperframes-hardening-hf005`; no fechamento,
+`git status` mostra a árvore limpa e `git ls-remote` confirma o mesmo SHA do HEAD local.
 
 ### 15.2 Diagnóstico do push (schannel, helper e token)
+
+A tabela registra a fase **bloqueada**. Depois da reautenticação do titular, o helper passou
+a devolver credencial válida, o GitHub aceitou a autenticação e o push foi concluído; o
+desfecho está no fim desta seção.
 
 | Camada | Resultado observado | Conclusão |
 |---|---|---|
@@ -374,10 +375,11 @@ sem desligar verificação TLS. Nenhum token foi impresso, gravado em arquivo do
 ou incorporado à URL do remote; o único log que continha o cabeçalho de autorização foi
 apagado. Nenhum `force push` foi tentado.
 
-**Ação humana necessária:** reautenticar no GitHub pelo fluxo oficial (Git Credential
-Manager em terminal normal ou `gh auth login`) e então repetir
-`git push -u origin codex/hyperframes-hardening-hf005`. Alternativa: fornecer à estação um
-token válido com permissão de escrita no repositório, sem enviá-lo pelo chat.
+**Desfecho:** após a reautenticação, `git push -u origin codex/hyperframes-hardening-hf005`
+(OpenSSL, cabeçalho em memória, sem gravar token) saiu **0**, criou a branch remota e
+configurou o tracking. `git ls-remote` confirmou o SHA `e3ae061` no momento da verificação;
+os commits documentais seguintes foram enviados em fast-forward normal. Nenhum force push
+foi usado.
 
 ### 15.3 Regressão executada nesta estação
 
@@ -438,6 +440,7 @@ aberto; a análise de código da seção 6 não foi promovida a prova de execuç
 | Conteúdo | Commit |
 |---|---|
 | Correção de `uniqueItems` em `tools/tenant_validator.py` | `fb077fd` |
-| Atualização documental da HF-005.1 | commit imediatamente seguinte a `fb077fd` |
+| Atualização documental da HF-005.1 | `e3ae061` (e o ajuste de push logo após) |
+| Push da branch | exit 0; `origin/codex/hyperframes-hardening-hf005` = HEAD local |
 
 Nenhum arquivo temporário, log, token ou artefato de render foi incluído.

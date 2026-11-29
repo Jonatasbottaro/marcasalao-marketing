@@ -85,7 +85,7 @@ verde como substituto de B04: aprovação comercial não torna uma regressão ve
 | B19 | **CORRIGIDO** (política de protocolos; 6 testes) | §7 |
 | B23 (novo) | Hash nativo instável entre LF/CRLF: **CORRIGIDO**, allowlist `db2ffe0a…` preservada | §8 |
 | B21 | Ubuntu/Actions e render completo continuam **PENDENTES** nesta estação | §13 |
-| B22 | Integração/PR: `main` é ancestral, branch 46 à frente; nenhuma integração feita | §14 |
+| B22 | Integração/PR: push realizado (branch rastreando a origin); `main` é ancestral e **nenhuma integração/PR foi aberto** | §14 e §15 |
 | B20 | Licenças: Arimo (OFL 1.1), GSAP (“No Charge”, texto oficial) e HyperFrames (Apache-2.0) **verificadas**; parecer jurídico não emitido | §11 e §15.5 |
 | B24 (novo) | Validador de schema ignorava `uniqueItems`: allowlist duplicada era aceita; **CORRIGIDO** com teste existente | §15.4 |
 | B25 (novo) | Suíte `--fast` grava `calendario-editorial.json` (`requireSrt: false`) e regenera `05-review-portal/*`; efeito colateral **revertido** nesta rodada, teste a isolar | §15.3 |

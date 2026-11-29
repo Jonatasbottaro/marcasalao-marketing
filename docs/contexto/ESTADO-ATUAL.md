@@ -13,10 +13,11 @@ protocolos), guarda fail-closed de rede no adaptador (RIP-02) e correção do ha
 instável entre LF/CRLF (ACH-01), preservando a allowlist `db2ffe0a…`. A suíte de segurança
 tem 15 testes, 15 aprovados. A regressão de `check`/`snapshot`/`render` e a prova de
 execução de rede ficaram bloqueadas pelo sandbox desta estação (`spawn EPERM`); o push
-ficou bloqueado porque a credencial armazenada retorna HTTP 401 (o Schannel foi isolado com
-OpenSSL, sem desligar TLS). Na continuação HF-005.1 a suíte `--fast` rodou com 433 testes,
-0 falhas de asserção, 226 erros ambientais de `tempfile`/chmod e 1 skip; o validador de
-schema passou a respeitar `uniqueItems` (falha pré-existente, §15.4 do relatório).
+chegou a ser bloqueado por credencial (HTTP 401; Schannel isolado com OpenSSL, sem desligar
+TLS) e foi **concluído após reautenticação**: a branch rastreia a origin e o SHA local é igual
+ao remoto. Na continuação HF-005.1 a suíte `--fast` rodou com 433 testes, 0 falhas de
+asserção, 226 erros ambientais de `tempfile`/chmod e 1 skip; o validador de schema passou a
+respeitar `uniqueItems` (falha pré-existente, §15.4 do relatório).
 
 Fonte completa: [../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
 
