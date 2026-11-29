@@ -40,6 +40,11 @@ merge commit e o mesmo gate técnico. Isso mantém o diff revisável (38 + 8 + 2
 HEAD de auditoria, mais os commits documentais) e permite rollback independente. O PR C só deve ser aberto depois de A e B estarem na
 `main`; nesse momento o diff de C é apenas a camada HF-005, não a pilha inteira.
 
+**Limite da estratégia:** o workflow HyperFrames está na camada C; os PRs A/B **não**
+executam esse workflow. O gate HyperFrames só passa a valer no PR C (ou depois que o
+workflow chegar à `main`). Para exigi-lo desde A/B, seria necessário um commit/PR só de CI
+na base antes de A — não proposto, pois anteciparia a camada C e ampliaria o escopo.
+
 **Alternativa:** uma única PR cumulativa — 69 commits, 540 arquivos e 75.101 inserções
 (3.911 remoções) no HEAD de auditoria, mais os commits documentais — contra `main`. É tecnicamente possível porque não há conflito simulado,
 mas reduz a qualidade de revisão e amplia o rollback. Se o titular preferir essa via, o
