@@ -47,7 +47,11 @@ const VERSIONED_PLANS: readonly { file: string; profileId: string; ruleContext?:
 ]
 
 /** Perfis que a allowlist tecnica precisa cobrir, alem do preset legado da pilot. */
-const REQUIRED_ALLOWLIST = VERSIONED_PLANS.map((plan) => plan.profileId)
+const REQUIRED_ALLOWLIST = [
+    ...VERSIONED_PLANS.map((plan) => plan.profileId),
+    'instagram-feed-image-portrait',
+    'facebook-feed-image-portrait',
+]
 
 /** Executa a CLI de plano e devolve o processo inteiro: stdout, stderr e exit. */
 function runPlanCli(profileId: string, ruleContext?: string): { status: number | null; stdout: string; stderr: string } {
