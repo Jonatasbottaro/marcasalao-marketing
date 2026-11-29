@@ -1,14 +1,18 @@
-name: Validar motor HyperFrames (rascunho)
+name: Validar motor HyperFrames
 
-# Gate HyperFrames da HF-001 (F14) — PROPOSTA EM RASCUNHO: dispara somente por
-# workflow_dispatch (execucao manual). Nao roda em push/PR e nao altera nenhum
-# workflow ativo; promover o trigger para push/PR (caminhos renderers/hyperframes,
-# tools/render_hyperframes*, tenants/*/frame.md) e decisao do titular no momento
-# da integracao (PR C/D). O gate nao publica, nao faz deploy, nao usa segredos e
-# nao toca servicos pagos: render local com o runtime pinado 0.9.103.
+# Gate HyperFrames da HF-001 (F14): pull_request para a revisao formal e
+# workflow_dispatch para execucao manual. O gate nao publica, nao faz deploy,
+# nao usa segredos e nao toca servicos pagos: render local com o runtime pinado
+# 0.9.103. A matriz Windows/Ubuntu valida o mesmo HEAD; a concorrencia cancela
+# execucoes superadas do mesmo PR.
 
 on:
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: hyperframes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -17,6 +21,7 @@ jobs:
   hyperframes:
     name: ${{ matrix.os }} · HyperFrames 0.9.103
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     env:
       PYTHONUTF8: '1'
     strategy:
@@ -64,6 +69,15 @@ jobs:
           test -f node_modules/hyperframes/bin/hyperframes.mjs
           test -f node_modules/@hyperframes/producer/package.json
 
+      - name: Contratos Python (schemas e tenants)
+        run: python -m unittest tools.tests.test_tenant_contracts -v
+
+      - name: Guarda de rede (RIP-02)
+        run: node --test renderers/hyperframes/tests/network-guard.test.mjs
+
+      - name: Confinamento de caminhos e referencias (RIP-01/RIP-03)
+        run: node --test renderers/hyperframes/tests/security.test.mjs
+
       # A ponte Node (tools/render_bridge.mjs) importa de platform/dist/src:
       # compilar a platform antes de qualquer smoke/proof do motor HyperFrames.
       # A suíte da platform em si e gate do platform-validation.yml, fora daqui.
@@ -75,16 +89,45 @@ jobs:
           test -f dist/src/compile-video-request.js
           test -f dist/src/validate-carousel-request.js
 
+      - name: Contratos Node da platform (corpus de contratos)
+        working-directory: platform
+        run: npm run test:contracts
+
       # Os tres smokes confinam caches npm/Chrome/TEMP em .workspace/tmp/hf001/
       # via config/env.sh e gravam saidas de prova dentro da raiz do checkout.
-      - name: Smoke de instalacao (init -> check -> render draft -> ffprobe)
+      - name: Smoke de instalacao (init -> check -> render draft -> ffprobe; VIDEO CLEAN 1 video/0 audio)
         run: bash renderers/hyperframes/tests/smoke.sh
 
-      - name: Smoke do adaptador (compose -> check -> render + guardrails negativo)
+      - name: Smoke do adaptador (compose -> check -> render + guardrails negativo; VIDEO CLEAN)
         run: bash renderers/hyperframes/tests/adapter-smoke.sh
 
       - name: Determinismo (dois renders independentes, arquivo + frames-chave)
         run: bash renderers/hyperframes/tests/determinism.sh
+
+      - name: VIDEO CLEAN (fonte sem audio/trilha/SRT e narracao TXT separada)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          root = Path('renderers/hyperframes/compositions/marca-salao/reel-v4')
+          forbidden = ('<audio', '<track', 'kind="captions"', '.srt', '.vtt')
+          problems = []
+          for page in sorted(root.rglob('*.html')):
+              text = page.read_text(encoding='utf-8').lower()
+              for token in forbidden:
+                  if token in text:
+                      problems.append(f'{page}: referencia proibida {token}')
+          narration = root / 'narration-pt-br.txt'
+          if not narration.is_file() or not narration.read_text(encoding='utf-8').strip():
+              problems.append('narration-pt-br.txt ausente ou vazio')
+          if problems:
+              print('VIDEO CLEAN: falhas encontradas:')
+              for problem in problems:
+                  print(' -', problem)
+              sys.exit(1)
+          print('VIDEO CLEAN: sem audio/trilha/SRT no HTML e narracao TXT separada presente')
+          PY
 
       # Stills (F10): pedidos versionados do piloto, entrega transacional PNG.
       - name: Prova de stills com os pedidos versionados do piloto (post 4:5 + carrossel 1:1)
@@ -118,7 +161,7 @@ jobs:
         run: |
           python tools/ci_hyperframes_queue_proof.py --port 8813
 
-      # Invariante de midia (mesma regra do gate legado): nenhum .mp4/.png de
+      # Invariante de midia (mesma regra do gate legado): nenhum .mp4/.wav de
       # prova fora de .workspace/.
       - name: Nenhuma midia de prova fora de .workspace/
         run: |
