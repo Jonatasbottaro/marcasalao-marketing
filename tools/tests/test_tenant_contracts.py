@@ -171,7 +171,7 @@ class TenantContractsTest(unittest.TestCase):
         self.assertEqual(tenant_validator.validate_guardrails_contract(guardrails, REPO_ROOT), [])
         self.assertEqual(
             guardrails["hyperframes"]["nativeProjectSha256Allowlist"],
-            ["db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4"],
+            ["cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3"],
         )
 
         without_policy = copy.deepcopy(guardrails)

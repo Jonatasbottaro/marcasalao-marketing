@@ -43,19 +43,19 @@
             background: #f8fbfa;
             box-shadow: 0 42px 100px rgba(0,0,0,.46);
           }
-          .ap-window-a { top: 660px; height: 580px; }
+          .ap-window-a { top: 660px; height: 637px; }
           .ap-window-b { top: 760px; height: 460px; background: #f8fbfa; }
           .ap-chrome { position: absolute; inset: 0 0 auto 0; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 28px; background: #e8f0ed; border-bottom: 1px solid #d2dfdb; }
           .ap-dot { width: 12px; height: 12px; border-radius: 50%; background: #b5c4c0; }
           .ap-dot:first-child { background: #4f8cff; }
           .ap-dot.green:first-child { background: #28b463; }
           .ap-address { margin-left: 18px; color: #334a44; font-family: "Marca Salão Sans"; font-size: 18px; }
-          .ap-service-screen { position: absolute; left: 0; top: 72px; width: 100%; height: 340px; overflow: hidden; }
-          .ap-camera-a { position: absolute; inset: -2%; }
+          .ap-service-screen { position: absolute; left: 0; top: 72px; width: 100%; height: 397px; overflow: hidden; }
+          .ap-camera-a { position: absolute; inset: 0; transform-origin: 0 50%; }
           .ap-service { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-          .ap-time-strip { position: absolute; left: 60px; right: 60px; top: 410px; height: 98px; display: grid; place-items: center; border: 1px solid #c9d8ff; border-radius: 18px; background: #edf3ff; }
+          .ap-time-strip { position: absolute; left: 60px; right: 60px; top: 469px; height: 72px; display: grid; place-items: center; border: 1px solid #c9d8ff; border-radius: 18px; background: #edf3ff; }
           .ap-time { display: block; width: 700px; height: auto; }
-          .ap-tags { position: absolute; left: 60px; top: 524px; display: flex; gap: 12px; }
+          .ap-tags { position: absolute; left: 60px; top: 542px; display: flex; gap: 12px; }
           .ap-tag { padding: 9px 16px; border-radius: 999px; background: #e6f4ec; color: #16703d; font-size: 28px; font-weight: 800; letter-spacing: .02em; }
           .ap-status-stage { position: absolute; inset: 72px 0 0; overflow: hidden; }
           .ap-camera-b { position: absolute; inset: 0; }
@@ -117,8 +117,8 @@
             tl.fromTo("#ap-line-a2", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .72, ease: "power3.out" }, .2);
             tl.fromTo("#ap-subline-a", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .54, ease: "power3.out" }, .52);
             tl.fromTo("#ap-window-a", { y: 72, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .82, ease: "power3.out" }, .28);
-            tl.fromTo("#ap-camera-a", { scale: 1.02, xPercent: 0 }, { scale: 1.1, xPercent: -1.6, duration: 3.1, ease: "sine.inOut" }, .42);
-            tl.fromTo(".ap-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .48, stagger: .1, ease: "power3.out" }, 1.35);
+            tl.fromTo("#ap-camera-a", { scale: 1, xPercent: 0 }, { scale: 1.03, xPercent: -.4, duration: 3.1, ease: "sine.inOut" }, .42);
+            tl.fromTo(".ap-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .48, stagger: .1, ease: "power3.out" }, 1.35);
             tl.to("#ap-phase-a", { opacity: 0, y: -140, duration: .32, ease: "power2.in" }, 3.85);
             tl.fromTo("#ap-phase-b", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: .52, ease: "power3.out" }, 4.17);
             tl.fromTo("#ap-line-b1", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: "power3.out" }, 4.35);
