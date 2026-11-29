@@ -101,7 +101,11 @@ def build(output, variant):
             raise SystemExit(f"vendor copy mismatch: {name}")
 
     gsap_hash = sha256(output / "vendor" / "gsap.min.js")
-    if gsap_hash != "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc":
+    gsap_hashes = {
+        "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc",
+        "c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c",
+    }
+    if gsap_hash not in gsap_hashes:
         raise SystemExit("GSAP hash mismatch")
 
     values = VARIANTS[variant]

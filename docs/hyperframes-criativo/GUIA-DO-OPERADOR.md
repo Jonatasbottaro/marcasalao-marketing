@@ -35,8 +35,9 @@ aprovação automática.
 2. Selecione HyperFrames explicitamente no controle Motor; não há escolha implícita.
 3. Informe `renderers/hyperframes/compositions/marca-salao/reel-v4` como caminho relativo.
 4. Salve `work.renderer`; a escolha deve persistir sem fallback silencioso.
-5. Confira que o projeto tem `index.html`, 23 arquivos no inventário e hash
-   `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`.
+5. Confira que o projeto tem `index.html`, 23 arquivos no inventário e um dos
+   hashes revisados: `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`
+   (checkout CRLF) ou `cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888` (LF).
 6. O hash precisa constar da allowlist técnica `internal-draft` do tenant. Alterar
    qualquer byte exige nova revisão técnica e atualização da allowlist; isso não
    equivale a aprovação visual, editorial ou comercial.

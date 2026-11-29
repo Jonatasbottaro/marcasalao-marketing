@@ -22,7 +22,13 @@ import { fileURLToPath } from 'node:url'
 
 import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
-const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
+// O blob versionado usa LF (hash c3a03a...) e o checkout Windows usa CRLF
+// (hash 4408f4...). Os dois representam o mesmo vendor e sao aceitos; nenhuma
+// outra variacao de bytes passa.
+const GSAP_SHA256 = new Set([
+    '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc',
+    'c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c',
+])
 const VENDOR_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'vendor')
 const RUNTIME_FILES = [
     'gsap.min.js',
@@ -39,7 +45,7 @@ function stageRuntimeVendor(workdir) {
         if (!existsSync(source)) throw new Error(`HF_VENDOR_MISSING: ${name}`)
         if (name === 'gsap.min.js') {
             const hash = createHash('sha256').update(readFileSync(source)).digest('hex')
-            if (hash !== GSAP_SHA256) throw new Error('HF_GSAP_HASH_MISMATCH')
+            if (!GSAP_SHA256.has(hash)) throw new Error('HF_GSAP_HASH_MISMATCH')
         }
         copyFileSync(source, path.join(vendorDir, name))
     }

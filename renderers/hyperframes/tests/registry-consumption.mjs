@@ -11,7 +11,12 @@ const COMPONENTS = "compositions/components/";
 const MARCA = "compositions/marca-salao/";
 const REEL = `${MARCA}reel-v4/`;
 const GSAP_FILE = `${MARCA}vendor/gsap.min.js`;
-const GSAP_SHA256 = "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc";
+// O blob versionado usa LF (c3a03a...) e o checkout Windows usa CRLF
+// (4408f4...). Os dois representam o mesmo vendor fixado.
+const GSAP_SHA256 = [
+  "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc",
+  "c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c",
+];
 const gsapSource = readFileSync(resolve(HF_ROOT, GSAP_FILE), "utf8");
 
 let passed = 0;
@@ -336,7 +341,7 @@ function proveProvenance() {
   assert.equal(hyperframesPackage.license, "Apache-2.0");
   assert.equal(linkedomPackage.version, packageLock.packages["node_modules/linkedom"].version);
   assert.equal(linkedomPackage.license, "ISC");
-  assert.equal(sha256(gsapSource), GSAP_SHA256);
+  assert.ok(GSAP_SHA256.includes(sha256(gsapSource)), 'GSAP vendor fora dos hashes fixados');
   const gsapExecutableUrls = remoteReferences(
     gsapSource.replace(/\/\*[\s\S]*?\*\//g, ""),
   );
@@ -719,9 +724,8 @@ function proveCanonicalReelHook() {
   for (const file of reelFiles) assert.deepEqual(remoteReferences(read(file)), [], file);
   const reelIndex = read(`${REEL}index.html`);
   assert.ok(reelIndex.includes('data-composition-src="compositions/hook-v4.html"'));
-  assert.equal(
-    sha256(read(`${REEL}vendor/gsap.min.js`)),
-    GSAP_SHA256,
+  assert.ok(
+    GSAP_SHA256.includes(sha256(read(`${REEL}vendor/gsap.min.js`))),
     "Reel v4 deveria usar o mesmo GSAP local fixado",
   );
 

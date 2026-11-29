@@ -5,7 +5,13 @@ import { fileURLToPath } from 'node:url'
 
 import { isContained, realRoot } from './paths.mjs'
 
-const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
+// O blob versionado usa LF (hash c3a03a...) e o checkout Windows usa CRLF
+// (hash 4408f4...). Os dois representam o mesmo vendor e sao aceitos; nenhuma
+// outra variacao de bytes passa.
+const GSAP_SHA256 = new Set([
+    '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc',
+    'c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c',
+])
 
 function contained(root, target, label) {
     const rootReal = realRoot(root)
@@ -249,7 +255,7 @@ export function prepareNativeProject({ projectDir, profilePlan }) {
     if (!existsSync(gsapFile)) throw new Error('NATIVE_GSAP_MISSING')
     contained(root, gsapFile, 'GSAP vendor')
     const gsapHash = createHash('sha256').update(readFileSync(gsapFile)).digest('hex')
-    if (gsapHash !== GSAP_SHA256) throw new Error('NATIVE_GSAP_HASH_MISMATCH')
+    if (!GSAP_SHA256.has(gsapHash)) throw new Error('NATIVE_GSAP_HASH_MISMATCH')
 
     const slotTags = [...indexHtml.matchAll(/<(?:div|main|section)\b(?=[^>]*\bdata-composition-src\s*=)[^>]*>/gi)]
     if (slotTags.length === 0) throw new Error('NATIVE_SLOTS_MISSING')

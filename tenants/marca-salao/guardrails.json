@@ -70,7 +70,8 @@
   "hyperframes": {
     "nativeProjectScope": "internal-draft",
     "nativeProjectSha256Allowlist": [
-      "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3"
+      "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3",
+      "cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888"
     ]
   },
   "audioPolicy": {
