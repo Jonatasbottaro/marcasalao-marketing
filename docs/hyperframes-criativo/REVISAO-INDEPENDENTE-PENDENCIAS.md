@@ -4,11 +4,11 @@
 `codex/hyperframes-creative-hf004` (HEAD `296c130aa0d227b18926d332eae6685a6e7fa7f0`), feita
 por um segundo agente, por inspeção estática.
 
-**Status global dos três achados (atualizado na HF-005.1, 28/11/2026):** **RIP-01 e RIP-03
-reproduzidos/corrigidos com testes; RIP-02 corrigido parcialmente (guarda fail-closed) e
-sem prova de execução de navegador nesta estação.** A HF-005.1 confirmou o bloqueio de
-navegador (`spawn EPERM` também com Chrome do sistema) e corrigiu um defeito adjacente do
-validador de schema (`uniqueItems`); ver §15 do relatório. O relatório canônico é
+**Status global dos três achados (atualizado na HF-005.2, 29/11/2026):** **RIP-01 e RIP-03
+reproduzidos/corrigidos com testes; RIP-02 corrigido e provado em execução no projeto nativo
+e no gerado (guarda fail-closed, proxy local de negação e preload no `puppeteer-core`).**
+Permanecem como limites declarados o loopback/serviços locais e o CLI direto, que não
+instala a guarda; ver §16.4 do relatório. O relatório canônico é
 [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md). O texto abaixo preserva a
 análise original da HF-004.2 como histórico; onde houver divergência, prevalece o relatório
 HF-005.

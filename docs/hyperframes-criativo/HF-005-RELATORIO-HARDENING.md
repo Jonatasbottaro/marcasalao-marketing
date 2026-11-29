@@ -692,7 +692,7 @@ multiplataforma.
 | `abf4909` | Normalização LF dos documentos atualizados |
 | `a548121` | Restauração do conteúdo exato da cena 4 para preservar o hash `cc36aeab…c9c3` |
 
-O HEAD final é o commit documental que contém esta tabela (conferir `git log -1`). O push
+O HEAD final é o último commit documental desta rodada (conferir `git log -1`). O push
 normal foi aceito em etapas: `e8207da..0919171` com os quatro commits técnicos e, em
 seguida, os commits documentais e o ajuste de hash. O HEAD local e o remoto são o mesmo
 SHA; não houve force, merge, rebase, reset ou limpeza destrutiva. A `main` não foi alterada.
