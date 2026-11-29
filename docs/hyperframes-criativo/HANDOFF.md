@@ -33,7 +33,7 @@ comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
   `8e11253fbdc44acf122e4e8bea5990e95fc03fa76e144ad8a2222b6e4d89bcd3`;
   contém MP4, narração TXT, player, pôster e `verificacao.json`, sem SRT.
 - **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 em 399,9 s (`hf0052-suite-final.log`).
-- **Push:** 4 commits seletivos + commit documental de status na origin, sem force; HEAD local = remoto (conferir `git log -1`).
+- **Push:** commits seletivos e documentais na origin, sem force; HEAD local = remoto (conferir `git log -1`).
 - **Pendências:** aprovações visual/editorial/comercial (B04), Ubuntu/CI (B21), decisão
   Arial/Arimo (B06) e portabilidade dos artefatos de `.workspace/`.
 

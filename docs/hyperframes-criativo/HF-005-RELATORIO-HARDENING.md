@@ -36,7 +36,7 @@ foi alterado. Logs e fixtures desta rodada vivem em `.workspace/logs/hf005/` e
 | Revisão visual, editorial e comercial da campanha v4 | — | **B26 CORRIGIDO na HF-005.2**: cena 4 sem recorte e cena 1 com sublinhado abaixo dos descendentes; aprovações visuais/editoriais/comerciais seguem **PENDENTES** |
 | Regressão de render (`check`/`snapshot`/`render`) | — | **EXECUTADA na HF-005.2** com aprovação de acesso amplo: `check` 0 erros, MP4 real 1080×1920/30 fps/H.264/24 s/sem áudio e ZIP verificado (§16.6/§16.7); no sandbox padrão continua `spawn EPERM` |
 | Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.2**: 486 testes, 0 falhas, 0 erros, 1 skip, exit 0, 485/486 em 399,9 s (§16.5); os 226 erros ambientais anteriores não se repetiram com o isolamento B25 |
-| Push da branch | — | **REALIZADO na HF-005.2**: 4 commits seletivos + commit documental de status enviados sem force; HEAD local = remoto (conferir `git log -1`; §16.9) |
+| Push da branch | — | **REALIZADO na HF-005.2**: commits seletivos e commits documentais de fechamento enviados sem force; HEAD local = remoto (conferir `git log -1`; §16.9) |
 
 Resultado dos testes automatizados criados nas duas rodadas: **18 passaram, 0 falharam** —
 15 da HF-005 (`security.test.mjs`) e 3 da HF-005.2 (`network-guard.test.mjs`). A suíte
@@ -689,7 +689,7 @@ multiplataforma.
 | `760d8efffe3b385f2227fe14da76c29400ab3618` | Isolamento B25 de calendário, portal, dashboard e publicação |
 | `0919171b90dda11798a65d72e4d3a34aecde9983` | Relatório §16, estado, handoffs, backlog, plano, evidências e READMEs |
 
-O push normal foi aceito em duas etapas: `e8207da..0919171` com os quatro commits
-técnicos e, em seguida, o commit documental de status. O HEAD local e o remoto são o
-mesmo SHA (conferir `git log -1`); não houve force, merge, rebase, reset ou limpeza
-destrutiva. A `main` não foi alterada.
+O push normal foi aceito em etapas: `e8207da..0919171` com os quatro commits técnicos e,
+em seguida, os commits documentais de fechamento. O HEAD local e o remoto são o mesmo SHA
+(conferir `git log -1`); não houve force, merge, rebase, reset ou limpeza destrutiva. A
+`main` não foi alterada.

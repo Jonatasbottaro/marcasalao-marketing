@@ -21,7 +21,7 @@ Branch `codex/hyperframes-hardening-hf005`, worktree
 - **B25 corrigido:** calendário, portal e dashboard usam fixtures em `.workspace/tmp`;
   a suíte não altera `tenants/`, `schemas/`, `04-legendas/` nem `05-review-portal/`.
 - **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip (symlink Windows), exit 0; 485/486 em 399,9 s. Ubuntu/Actions **não executado** nesta estação.
-- **Push:** 4 commits seletivos + commit documental de status enviados sem force; HEAD local = remoto (conferir `git log -1`).
+- **Push:** commits seletivos e documentais enviados sem force; HEAD local = remoto (conferir `git log -1`).
 - **Aprovações visual, editorial e comercial continuam PENDENTES.**
 
 ## HF-005 (histórico) — hardening do adaptador, correções finais e regressão (28/11/2026)
