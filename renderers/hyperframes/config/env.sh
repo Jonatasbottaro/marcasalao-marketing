@@ -3,9 +3,9 @@
 # os fluxos anteriores. <RAIZ> e o checkout ATIVO resolvido por git rev-parse.
 # --show-toplevel. Nao fixa caminho de maquina.
 #
-# ATENCAO: sobrescreve HOME/USERPROFILE do processo. Sourcing este arquivo em uma
-# shell interativa pode quebrar o git de commits (identidade em ~/.gitconfig).
-# Use sempre pelo wrapper scripts/hf.sh, que isola o processo.
+# Nao sobrescreve HOME/USERPROFILE. O Chrome 158 trava quando o perfil do
+# Windows e redirecionado para .workspace; os caches do HyperFrames/Puppeteer
+# ficam confinados por HYPERFRAMES_CACHE_DIR, TEMP/TMP e XDG_CACHE_HOME.
 
 HF001_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
 if [ -z "$HF001_ROOT" ]; then
@@ -67,7 +67,7 @@ if [ ! -d "$HF001_FFMPEG_DIR" ]; then
   fi
 fi
 
-mkdir -p "$HF001_TMP/npm-cache" "$HF001_TMP/temp" "$HF001_TMP/puppeteer" "$HF001_TMP/xdg-cache" "$HF001_TMP/home"
+mkdir -p "$HF001_TMP/npm-cache" "$HF001_TMP/temp" "$HF001_TMP/puppeteer" "$HF001_TMP/xdg-cache" "$HF001_TMP/hyperframes-cache"
 
 export npm_config_cache="$HF001_TMP/npm-cache"
 export TEMP="$HF001_TMP/temp"
@@ -76,10 +76,11 @@ export TMPDIR="$HF001_TMP/temp"
 export PUPPETEER_CACHE_DIR="$HF001_TMP/puppeteer"
 export XDG_CACHE_HOME="$HF001_TMP/xdg-cache"
 export HYPERFRAMES_FONT_CACHE_DIR="$HF001_TMP/font-cache"
+export HYPERFRAMES_CACHE_DIR="$HF001_TMP/hyperframes-cache"
 export PRODUCER_RESTRICT_PAGE_NETWORK=1
-# Redireciona os.homedir() do processo (caches tipo ~/.hyperframes) para dentro da raiz.
-export USERPROFILE="$HF001_TMP/home"
-export HOME="$HF001_TMP/home"
+# HOME/USERPROFILE nao sao redirecionados: o Chrome 158 trava na inicializacao
+# quando o perfil do Windows aponta para .workspace. O cache do HyperFrames fica
+# confinado por HYPERFRAMES_CACHE_DIR e o perfil do Puppeteer por TEMP/TMP.
 
 # FFmpeg portavel: adiciona ao PATH quando presente (resolucao acima).
 # Em CI (Ubuntu) o FFmpeg do sistema entra pelo PATH normal.
