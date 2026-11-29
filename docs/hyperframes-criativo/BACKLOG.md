@@ -92,3 +92,16 @@ verde como substituto de B04: aprovação comercial não torna uma regressão ve
 | B26 (novo) | **CORRIGIDO**: cena 4 restaura o mockup completo (Cliente, Serviço, Profissional/Mariana Silva, horário) e chips dentro da área segura; cena 1 move o sublinhado para baixo dos descendentes. `check` 0 erros/0 avisos; frames do MP4 final inspecionados; novo hash `cc36aeab…c9c3` aprovado tecnicamente, sem herdar aprovação anterior | §16.2/§16.3 |
 
 Itens de fechamento na HF-005.2: HF005-R1 (prova de rede) **RESOLVIDO**; HF005-R2 (regressão completa) **RESOLVIDO**; HF005-R3 (push/credencial) **RESOLVIDO** (local = remoto); HF005-R4 (aprovações humanas) **PENDENTE**. B21 (Ubuntu/CI) segue sem execução real.
+
+## HF-005.3 — atualização de itens (29/11/2026)
+
+| ID | Novo estado | Referência |
+|---|---|---|
+| B27 (novo) | **RIP-02 residual corrigido e provado**: guard por navegador/página, porta loopback exata, `CONNECT`/WS externos negados e preload fail-closed. Testes 5/5; laboratório real com B em `bHitCount=0`; `check` do adaptador no projeto nativo `ok=true`. **Risco residual:** CLI direta fora do wrapper/adaptador continua sem guarda; cobertura universal **BLOQUEADA** | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) §17.2–§17.4 e §17.9 |
+| B28 (novo) | **BLOQUEADO**: ciclo completo de exportação do Video Studio falha no Chrome com `2147483651`; reproduzido com e sem guarda, também com Chrome 155 explícito. Não é regressão da guarda; falta Chrome/captura estável | §17.6 |
+| B21 | Ubuntu/Actions continuam **PENDENTES**: dispatch manual bloqueado por ausência de `gh`, `GITHUB_TOKEN`/`GH_TOKEN` e senha; nenhum run Windows/Ubuntu desta rodada | §17.8 |
+| B22 | Integração/PR: branch apenas local/remota, sem merge nem PR aberto; decisão do titular pendente | §17.11 |
+| B26 | Continua **CORRIGIDO** na HF-005.2; hash nativo `cc36aeab…c9c3` preservado sem edição nesta rodada | §17.1 |
+
+A HF-005.3 não fecha B21 nem B28. O fechamento de B27 é limitado ao wrapper/adaptador; a
+CLI direta não foi declarada coberta.

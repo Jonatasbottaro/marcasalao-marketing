@@ -696,3 +696,206 @@ O HEAD final é o último commit documental desta rodada (conferir `git log -1`)
 normal foi aceito em etapas: `e8207da..0919171` com os quatro commits técnicos e, em
 seguida, os commits documentais e o ajuste de hash. O HEAD local e o remoto são o mesmo
 SHA; não houve force, merge, rebase, reset ou limpeza destrutiva. A `main` não foi alterada.
+
+## 17. HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
+
+Esta seção registra apenas o que foi executado nesta estação Windows. A branch
+`codex/hyperframes-hardening-hf005` continua **não integrada à main**, sem merge, deploy,
+publicação, agendamento, serviço pago, alteração de credencial, afrouxamento de TLS,
+force push ou limpeza destrutiva. O runtime permanece HyperFrames 0.9.103. A composição
+canônica não foi editada e o hash nativo permanece
+`cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3` (23 arquivos).
+
+### 17.1 Método e limites
+
+A ordem seguida foi **inspecionar → reproduzir → identificar a causa → corrigir → testar
+→ revalidar → documentar → commitar quando seguro**. Cada achado foi classificado em um
+dos quatro estados: **EXECUTADO E APROVADO**, **EXECUTADO E REPROVADO**, **BLOQUEADO** ou
+**NÃO EXECUTADO**. Diagnóstico não foi convertido em aprovação. Quando a causa não foi
+provada, o item ficou **BLOQUEADO**, não “corrigido”.
+
+### 17.2 Causa e correção do bypass de loopback (RIP-02 residual)
+
+A guarda anterior encaminhava qualquer destino loopback autorizado por `page.goto`, mas
+usava um único guard global no `Page.prototype.goto`. O HyperFrames abre mais de um
+navegador (sondagem de GPU e captura) no mesmo processo; a associação errada fazia a
+segunda instância herdar o proxy da primeira. Além disso, a validação aceitava qualquer
+porta loopback e não distinguia requisições `CONNECT`/WebSocket.
+
+Correções em `renderers/hyperframes/adapter/page-network-guard.mjs` e
+`page-network-guard.cjs`:
+
+- cada `puppeteer.launch` cria seu próprio proxy e sua própria política de portas;
+- `page.goto` usa `this.__hfNetworkGuard ?? activeGuard`, e `browser.newPage()`/
+  `browser.pages()` associam o guard ao navegador correto;
+- só `http:` loopback, na porta exata registrada pelo `page.goto`, é encaminhado;
+  `localhost` é normalizado para `127.0.0.1`, e `[::1]` é preservado;
+- HTTP absoluto, `CONNECT` e `upgrade` para destinos externos ou portas não registradas
+  continuam respondendo 403; métodos diferentes de GET/HEAD/OPTIONS respondem 405;
+- `--proxy-bypass-list=<-loopback>` remove o bypass automático de loopback, com QUIC,
+  DNS prefetch, WebRTC UDP e background networking restringidos;
+- o preload falha fechado: o adaptador aborta com `NETWORK_GUARD_MISSING` ou
+  `NETWORK_GUARD_DISABLED` quando a guarda não está instalada.
+
+O wrapper `renderers/hyperframes/scripts/hf.sh` passou a instalar o preload e executar o
+binário local diretamente (`node .../node_modules/hyperframes/bin/hyperframes.mjs`), pois
+`npx` no Windows não aceitava o `NODE_OPTIONS` com caminho citado. O adaptador continua
+sendo o caminho obrigatório para `check`, `snapshot` e `render`; uma chamada arbitrária a
+`npx hyperframes` fora do wrapper **não** recebe a guarda. Esse resíduo está registrado em
+§17.9 e não foi apresentado como fechado.
+
+### 17.3 Prova de execução com servidores A/B reais
+
+Laboratório em `.workspace/tmp/hf0053/loopback-lab.mjs`, com Chromium real (Chrome
+portátil 155.0.8059.39), servidor A autorizado, servidor B não autorizado, IPv6 A/D e
+servidor C em outra porta loopback, além de alvo LAN. Resultado em
+`.workspace/logs/hf005/hf0053-loopback-lab.log`:
+
+| Vetor | Resultado observado |
+|---|---|
+| `http://127.0.0.1:<porta A>/ok` | `A-OK`, requisição recebida por A |
+| `http://localhost:<porta A>` | encaminhado como `127.0.0.1` |
+| `http://[::1]:<porta A>` | `ipv6Authorized: A-IPV6` |
+| B em `localhost`, fetch, img, CSS, script, import, WebSocket | bloqueado |
+| B em IPv6, B externo/LAN e redirect para B | bloqueado |
+| iframe de subcomposição A | `sub-a=A-OK` |
+| iframe de subcomposição B | `sub-b=blocked` |
+| contagem de requisições recebidas por B | `bHitCount: 0`, `bHits: []` |
+| C (outra porta loopback não autorizada) | `cHits: []` |
+| D (IPv6 não autorizado) | somente `"/"` e `"/favicon.ico"` do próprio laboratório; nenhum conteúdo A/B |
+
+O controle positivo e o negativo ocorreram na mesma execução; não é apenas análise
+estática. O laboratório também mostrou que o Chrome tenta endpoints do Google
+(`accounts.google.com`, `update.googleapis.com`) e que a guarda os nega; isso é esperado
+e não é tráfego do projeto.
+
+### 17.4 Adaptador real, projeto nativo e CLI
+
+O `check` real do adaptador no projeto nativo, sem render, terminou com exit 0 e produziu
+`{"ok":true,...,"projectHash":"cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3","projectFileCount":23}`
+(`.workspace/logs/hf005/hf0053-adapter-check-final.log`). Isso revalida a integração
+adaptador → CLI → página real depois da correção de associação por navegador.
+
+No projeto gerado, um `check` real com a guarda carregou a página A e negou os vetores B;
+o comando terminou com exit 1 **apenas** porque os probes deliberados produziram
+`http_error 403`, CORS e `request_failed`, e o servidor B registrou `bHitCount: 0`. O
+relatório do HyperFrames ficou em
+`.workspace/tmp/hf0053/adapter-b-work/.hyperframes/artifacts/checks/`. Não foi criado um
+log separado desse comando; a evidência preservada é o relatório de check e o estado
+observado na execução.
+
+`bash renderers/hyperframes/scripts/hf.sh --version` respondeu `0.9.103` com exit 0 em
+reexecução aprovada. A primeira tentativa falhou com
+`couldn't create signal pipe, Win32 error 5` no Bash do sandbox; a repetição com acesso
+amplo aprovado passou. Essa falha é do ambiente de spawn, não da guarda.
+
+### 17.5 Causa do bloqueio do Chrome e correção de ambiente
+
+O `check` do adaptador falhava com `Chrome is still starting` / `The browser did not
+finish starting within 30000 ms`. A causa foi `renderers/hyperframes/config/env.sh`
+redirecionar `HOME` e `USERPROFILE` para `.workspace/tmp/hf001/home`: o Chrome 158
+travava na inicialização quando o perfil do Windows era redirecionado.
+
+Correção: remover os dois redirecionamentos, criar
+`.workspace/tmp/hf001/hyperframes-cache` e exportar `HYPERFRAMES_CACHE_DIR` para ele,
+mantendo `TEMP`/`TMP`/`TMPDIR`, `PUPPETEER_CACHE_DIR` e `XDG_CACHE_HOME` confinados.
+Depois da correção, o `check` direto passou (`◇ Check passed`, 309 amostras) e o `check`
+do adaptador passou com exit 0. O cache externo legado
+`C:\Users\Usuario\.cache\hyperframes` não é mais usado pelo wrapper; se algum processo
+antigo o recriar, isso deve ser declarado como exceção e removido.
+
+### 17.6 Video Studio, fila e integridade
+
+A suíte do Video Studio com FFmpeg portátil terminou em **54 testes, 1 falha, 1 skip**
+(422,4 s). A falha isolada é
+`StudioWorkspaceLifecycleTest.test_full_export_restart_reuse_and_failed_reexport`, na
+primeira exportação de vídeo, com `HF_CHECK_FAILED` e, após limpeza de cache,
+`HF_RENDER_FAILED`. O detalhe do job mostrou:
+
+```text
+Protocol error (Target.setDiscoverTargets): Target closed
+Chrome exited with code 2147483651 when launched on its own.
+```
+
+O mesmo projeto gerado foi renderizado diretamente **com e sem** o guard e falhou do mesmo
+modo, com `Chrome exited with code 2147483651`. Portanto o crash **não é atribuível à
+guarda de rede**; é uma falha de inicialização do Chrome/captura nesse ambiente. Também
+foi tentado `HYPERFRAMES_BROWSER_PATH` apontando para o Chrome portátil 155, sem mudança.
+Não houve correção de código do Studio nesta rodada: o item fica **BLOQUEADO** até haver
+um Chrome/captura estável ou um `HYPERFRAMES_BROWSER_PATH` comprovadamente funcional.
+
+A fila e a integridade não foram declaradas aprovadas por causa disso. O MP4 e o ZIP da
+HF-005.2 foram preservados sem novo render:
+
+| Artefato | Estado |
+|---|---|
+| `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` | 5.286.851 bytes, SHA-256 `0f006ef5…f9b0a6`, H.264 1080×1920/30 fps/24 s/0 áudio |
+| `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` | 5.753.733 bytes, SHA-256 `8e11253f…bcd3` |
+| Composição nativa | hash `cc36aeab…c9c3`, 23 arquivos; não editada |
+| Legendas/áudio | VIDEO CLEAN: nenhuma legenda narrativa queimada, SRT não gerado, 0 faixas de áudio |
+
+### 17.7 Regressão
+
+- `node --test tests/network-guard.test.mjs`: **5 testes, 5 pass, 0 fail**, exit 0.
+- `python tools/run_tests.py --fast`: **486 testes, 0 falhas, 0 erros, 0 skips, exit 0**,
+  486/486 aprovados em 396,352 s (`.workspace/logs/hf005/hf0053-suite-full2.log`). A
+  execução anterior da HF-005.2 foi 486/0/0/1 em 399,9 s; a diferença de skip é o teste de
+  symlink do Windows, que passou nesta execução com acesso amplo aprovado.
+- A suíte do Studio com FFmpeg está **EXECUTADA E REPROVADA** no caso de ciclo completo
+  descrito em §17.6. A suíte `--fast` acima não substitui esse caso forçado; ele continua
+  vermelho por falha de Chrome, não por asserção de rede.
+
+A falha do Studio não foi mascarada como skip nem contada como aprovação. A regressão
+completa `--fast` terminou com 0 falhas e 0 erros; isso não foi estendido ao ciclo forçado
+que falhou no Chrome.
+
+### 17.8 GitHub Actions
+
+O workflow `.github/workflows/hyperframes-validation.yml` continua apenas com
+`workflow_dispatch`; não foi adicionado `push`, `pull_request` ou `schedule`. A tentativa
+de dispatch manual está **BLOQUEADA**: `gh` não está instalado, `GITHUB_TOKEN` e
+`GH_TOKEN` estão ausentes, e `git credential fill` não retorna usuário nem senha
+(`.workspace/logs/hf005/hf0053-ci-auth.log`). Nenhum run de Windows ou Ubuntu foi
+inventado; ambos permanecem **NÃO EXECUTADOS** nesta estação.
+
+### 17.9 Estado das evidências
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Testes unitários da guarda (5/5) | **EXECUTADO E APROVADO** | `hf0053-network-guard.log`; 5/5, exit 0 |
+| Laboratório A/B real com IPv4, IPv6, portas, redirect, WS, iframe | **EXECUTADO E APROVADO** | `hf0053-loopback-lab.log`; `bHitCount=0` |
+| `check` do adaptador no projeto nativo | **EXECUTADO E APROVADO** | `hf0053-adapter-check-final.log` |
+| `check` do adaptador no projeto gerado com B | **EXECUTADO E APROVADO** para negação de B; exit 1 pelos probes 403 | relatório de check em `adapter-b-work` |
+| Wrapper `hf.sh` com guarda | **EXECUTADO E APROVADO** | `--version` = 0.9.103, exit 0 |
+| CLI direta fora do wrapper | **BLOQUEADO** (risco residual) | não há hook global; só o wrapper/adaptador instalam a guarda |
+| Suíte do Studio com FFmpeg | **EXECUTADO E REPROVADO** | 54/1/1; Chrome 2147483651 |
+| Ciclo completo de exportação/reuso do Studio | **BLOQUEADO** | falha de Chrome/captura; sem correção de código |
+| Regressão Python completa `--fast` | **EXECUTADO E APROVADO** | 486/486, 0 falhas, 0 erros, 0 skips, 396,352 s, exit 0; `hf0053-suite-full2.log` |
+| GitHub Actions Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO** | sem autenticação; `hf0053-ci-auth.log` |
+| Aprovação visual/editorial/comercial | **NÃO EXECUTADO** | não é decisão técnica desta operação |
+
+### 17.10 Riscos residuais e próximos passos
+
+1. **CLI direta:** `npx hyperframes` ou o binário chamado sem o preload não recebe a
+   guarda. O wrapper `hf.sh` e o adaptador são os caminhos cobertos; não há afirmação de
+   cobertura universal.
+2. **Chrome/captura:** o crash `2147483651` aparece no projeto gerado do Studio mesmo sem
+   guarda. Antes de liberar o Studio, é preciso reproduzir em outro Chrome/estação e
+   registrar a versão exata; não foi feito upgrade nem downgrade global.
+3. **Ubuntu/CI:** a paridade multiplataforma continua não provada; o workflow manual não
+   pôde ser disparado por falta de credencial.
+4. **Aprovações humanas:** seguem pendentes; nenhum resultado técnico substitui revisão
+   visual, editorial ou comercial.
+5. **Cache:** `HYPERFRAMES_CACHE_DIR` confina o cache novo; qualquer recriação de
+   `C:\Users\Usuario\.cache\hyperframes` por processo antigo deve ser declarada e
+   removida, não omitida.
+
+### 17.11 Commits e push
+
+Os commits seletivos desta rodada devem conter apenas guarda, preload, testes, wrapper e
+ambiente, mais a documentação. Vídeos, ZIPs, logs e caches permanecem em `.workspace/` e
+não entram no Git. O push normal será tentado após a revisão do diff; se a credencial
+continuar ausente, o push fica **BLOQUEADO** e o HEAD local é informado no handoff.
+
+O HEAD anterior era `3ee5f40c8939c0ef0220b77f78f0c22edc88f38b`. Nenhuma alteração foi
+feita na `main` nem em outra worktree.

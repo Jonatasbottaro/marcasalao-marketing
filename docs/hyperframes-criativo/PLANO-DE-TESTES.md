@@ -97,3 +97,27 @@ bloqueando Chromium e `tempfile`. A aprovação não vale para execuções futur
 O ZIP H52-09 é um pacote **interno de revisão** em `.workspace/tmp/hf005/`, não um
 pacote aprovado no Studio, e não vai ao Git. O `check --strict` não foi usado porque a
 versão 0.9.103 não implementa a flag; não houve alegação de "strict" nesta rodada.
+
+## 6. HF-005.3 — RIP-02 residual, laboratório real e auditoria noturna (29/11/2026)
+
+| ID | Teste | Resultado | Evidência |
+|---|---|---|---|
+| H53-01 | Flags do Chrome removem bypass de loopback e fecham QUIC/DNS/WebRTC | **PASSOU** | `network-guard.test.mjs`, teste 1 |
+| H53-02 | HTTP absoluto e `CONNECT` externos negados | **PASSOU** | teste 2; 403 |
+| H53-03 | Porta A autorizada, B e externo negados sem hit | **PASSOU** | teste 3; `bHits=0` |
+| H53-04 | Preload cobre `import()` dinâmico do engine | **PASSOU** | teste 4 |
+| H53-05 | Cada navegador mantém o próprio guard | **PASSOU** | teste 5; `p1.guard !== p2.guard` |
+| H53-06 | Laboratório Chromium real A/B com IPv4, `localhost`, `[::1]`, portas, redirect, WS, iframe e subcomposição | **PASSOU**: `bHitCount=0`, `cHits=[]`, A/sub-A carregados | `.workspace/logs/hf005/hf0053-loopback-lab.log` |
+| H53-07 | `check` do adaptador no projeto nativo após a correção | **PASSOU**: exit 0, `ok=true`, hash `cc36aeab…c9c3`, 23 arquivos | `hf0053-adapter-check-final.log` |
+| H53-08 | `check` do projeto gerado com vetores B | **PASSOU** para negação; exit 1 apenas pelos probes 403 | `adapter-b-work/.hyperframes/artifacts/checks/` |
+| H53-09 | Wrapper `hf.sh` instala a guarda e executa a CLI | **PASSOU**: `0.9.103`, exit 0 | execução do agente |
+| H53-10 | CLI direta `npx hyperframes` fora do wrapper | **BLOQUEADO / risco residual**: sem hook global | não é cobertura universal |
+| H53-11 | Suíte do Video Studio com FFmpeg | **REPROVADO**: 54 testes, 1 falha, 1 skip; Chrome `2147483651` no ciclo completo | `hf0053-video-studio-final.log` |
+| H53-12 | Render do projeto gerado com guarda e sem guarda | **REPROVADO NOS DOIS**: mesma falha de Chrome; não é regressão da guarda | `hf0053-generated-render-guard.log`; `…-noguard.log` |
+| H53-13 | Regressão Python completa `--fast` | **PASSOU**: 486 testes, 0 falhas, 0 erros, 0 skips, 486/486, exit 0, 396,352 s | `.workspace/logs/hf005/hf0053-suite-full2.log` |
+| H53-14 | GitHub Actions Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: sem `gh`, token ou senha | `hf0053-ci-auth.log` |
+| H53-15 | Aprovações visual/editorial/comercial | **NÃO EXECUTADO** | não é decisão técnica |
+
+A falha H53-11/H53-12 é de inicialização do Chrome, não de asserção de rede: o mesmo
+projeto gerado falhou com e sem o preload da guarda. Por isso ela não foi registrada como
+regressão da guarda, mas também não foi declarada resolvida.

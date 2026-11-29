@@ -1,5 +1,39 @@
 # Estado atual do projeto
 
+## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`; HEAD de partida
+`3ee5f40c8939c0ef0220b77f78f0c22edc88f38b`; `main` intocada. **Sem merge, deploy,
+publicação, agendamento, serviço pago ou alteração de credencial.** Runtime 0.9.103.
+
+- **RIP-02 residual:** cada `puppeteer.launch` agora tem proxy e allowlist próprios;
+  `page.goto` associa o guard ao navegador correto; só HTTP loopback na porta exata é
+  encaminhado; `CONNECT`/WebSocket/HTTP externo e portas não registradas continuam 403.
+  Testes `network-guard.test.mjs`: **5/5, 0 fail**, exit 0.
+- **Prova real A/B:** Chromium real com A autorizado e B não autorizado; IPv4, `localhost`,
+  `[::1]`, portas alternativas, redirect, fetch/img/CSS/script/import/WS/iframe e
+  subcomposição. B recebeu **zero** requisições (`bHitCount: 0`); C e D não entregaram
+  conteúdo A/B. Log: `.workspace/logs/hf005/hf0053-loopback-lab.log`.
+- **Adaptador:** `check` real no projeto nativo passou com `ok=true` e hash
+  `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3` (23 arquivos);
+  `check` do projeto gerado carregou A e negou B, com exit 1 apenas pelos probes 403.
+- **Ambiente:** `config/env.sh` deixou de redirecionar `HOME`/`USERPROFILE` (Chrome 158
+  travava) e confinou `HYPERFRAMES_CACHE_DIR` em `.workspace`. `scripts/hf.sh` executa o
+  binário local com o preload da guarda; `--version` = `0.9.103`, exit 0.
+- **Resíduo:** chamada arbitrária a `npx hyperframes` fora do wrapper/adaptador continua
+  sem guarda; registrado como **BLOQUEADO**, não como cobertura universal.
+- **Video Studio:** suíte com FFmpeg **54 testes, 1 falha, 1 skip**; o ciclo completo falha
+  com `Chrome exited with code 2147483651`. O mesmo projeto gerado falhou **com e sem**
+  guarda, então não é regressão da guarda; item **BLOQUEADO** até Chrome/captura estável.
+- **MP4/ZIP:** HF-005.2 preservados sem novo render; composição nativa não editada.
+- **GitHub Actions:** workflow só `workflow_dispatch`; dispatch **BLOQUEADO** por ausência
+  de `gh`, token e senha. Windows/Ubuntu **NÃO EXECUTADOS** nesta estação.
+- **Regressão completa:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em
+  396,352 s, exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2
+  foi 486/0/0/1; o skip de symlink passou com acesso amplo nesta execução.
+- **Aprovações visual, editorial e comercial continuam PENDENTES.**
+
 ## HF-005.2 — correção visual, rede e regressão final (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005`, worktree

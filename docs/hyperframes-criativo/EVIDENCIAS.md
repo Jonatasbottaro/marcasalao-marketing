@@ -204,3 +204,22 @@ Isto prova o estado documental desta estação, não qualidade visual nem autori
 O MP4 `reel-v4-hf0051.mp4` é evidência técnica da HF-005.1 e permanece em `.workspace/`
 (não versionado). O MP4 reconciliado e o ZIP `8e62383e…` continuam sendo artefatos
 históricos da HF-004.1, não resultados desta rodada.
+
+## 8. HF-005.3 — evidência de hardening residual (29/11/2026)
+
+| Evidência | Caminho | O que prova |
+|---|---|---|
+| Testes da guarda | `.workspace/logs/hf005/hf0053-network-guard.log` | 5 testes, 5 pass, 0 fail; exit 0 |
+| Laboratório A/B real | `.workspace/logs/hf005/hf0053-loopback-lab.log` | A/IPv4/IPv6/redirect/iframe/WS; B com `bHitCount: 0`; C e D sem conteúdo A/B |
+| `check` nativo do adaptador | `.workspace/logs/hf005/hf0053-adapter-check-final.log` | `ok=true`, hash `cc36aeab…c9c3`, 23 arquivos, sem render |
+| `check` do projeto gerado com B | `.workspace/tmp/hf0053/adapter-b-work/.hyperframes/artifacts/checks/` | página A carregada; B negado; exit 1 apenas pelos probes 403 |
+| Wrapper `hf.sh` | execução `--version` | `0.9.103`, exit 0, com preload da guarda |
+| Suíte do Studio com FFmpeg | `.workspace/logs/hf005/hf0053-video-studio-final.log` | 54 testes, 1 falha, 1 skip; falha de Chrome `2147483651` no ciclo completo |
+| Render isolado do projeto gerado | `.workspace/logs/hf005/hf0053-generated-render-guard.log` e `…-noguard.log` | falha idêntica **com e sem** guarda; não atribuível à rede |
+| Autenticação de CI | `.workspace/logs/hf005/hf0053-ci-auth.log` | `gh` ausente, sem tokens, sem senha; dispatch bloqueado |
+| Regressão completa | `.workspace/logs/hf005/hf0053-suite-full2.log` | **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 396,352 s, exit 0 |
+
+O laboratório e o `check` do adaptador foram executados em Chromium real. O teste do
+Studio falhou no Chrome antes de capturar o primeiro frame; a falha foi reproduzida sem a
+guarda, então **não** foi registrada como regressão da guarda. A aprovação visual,
+editorial e comercial continua **NÃO EXECUTADA**.

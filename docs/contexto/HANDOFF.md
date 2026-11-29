@@ -1,5 +1,33 @@
 # Handoff: retomar o projeto
 
+## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, HEAD de partida `3ee5f40`; `main` intocada;
+  **sem merge, deploy ou publicação**.
+- **RIP-02:** guard por navegador/página, porta loopback exata, `CONNECT`/WS externos
+  negados, preload fail-closed. Testes 5/5, exit 0. Prova real A/B com B recebendo zero
+  requisições, incluindo IPv4, `localhost`, `[::1]`, redirect, iframe e subcomposição.
+- **Adaptador/CLI:** `check` nativo passou com hash `cc36aeab…c9c3` (23 arquivos);
+  `scripts/hf.sh --version` = 0.9.103. `npx hyperframes` fora do wrapper continua sem
+  guarda — risco residual documentado, **BLOQUEADO**.
+- **Ambiente:** removido redirecionamento de `HOME`/`USERPROFILE` que travava o Chrome
+  158; `HYPERFRAMES_CACHE_DIR` confinado em `.workspace`.
+- **Video Studio:** 54 testes, 1 falha, 1 skip; ciclo completo falha com Chrome
+  `2147483651`, reproduzido com e sem guarda. **BLOQUEADO**; não é regressão da guarda.
+- **Artefatos:** MP4 `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` (5.286.851 bytes,
+  SHA-256 `0f006ef5…f9b0a6`, 1080×1920/30 fps/24 s/0 áudio) e ZIP
+  `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) preservados;
+  nenhum render novo, composição nativa intocada.
+- **CI:** workflow apenas `workflow_dispatch`; dispatch bloqueado por falta de `gh`,
+  token e senha. Windows/Ubuntu **NÃO EXECUTADOS**.
+- **Regressão `--fast`:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 396,352 s,
+  exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2 foi
+  486/0/0/1 em 399,9 s. O caso forçado completo do Studio continua vermelho por Chrome
+  (`2147483651`), conforme acima; a suíte `--fast` não o substitui.
+- **Pendências:** aprovações humana/editorial/comercial, Chrome/captura do Studio,
+  Ubuntu/CI e decisão Arial/Arimo.
+
 ## HF-005.2 — correção visual, RIP-02 e regressão final (29/11/2026)
 
 - **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
