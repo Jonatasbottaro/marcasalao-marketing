@@ -26,7 +26,7 @@ GSAP por CDN e blocos 3–6 como pendentes.
 | Chrome headless | **EM USO** | `check-v4-final.json`: `browserSkipped=false` |
 | Composições aninhadas | **EM USO** | Host com cinco slots e cinco subcomposições HTML |
 | Sidecars `.motion.json` | **EM USO** | Um do host e cinco de cena; validação estática executada com exit code 0 |
-| Hash nativo determinístico | **EM USO** | `db2ffe0a…d1c4`, 23 arquivos; `.hyperframes/` excluído |
+| Hash nativo determinístico | **EM USO** | `cc36aeab…c9c3`, 23 arquivos; `.hyperframes/` excluído |
 | `--native-project` | **EM USO** | Adaptador e Studio validam caminho relativo, inventário e imutabilidade |
 | GSAP vendor local | **EM USO** | `vendor/gsap.min.js`; SHA-256 exigido `4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc` |
 | Dependências remotas em projeto nativo | **BLOQUEADO** | `native-project.mjs` rejeita URLs e assets ausentes |

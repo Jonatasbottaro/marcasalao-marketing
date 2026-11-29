@@ -1,24 +1,23 @@
 # Próximos passos
 
-## HF-005 — retomada imediata (28/11/2026)
+## HF-005.2 — retomada imediata (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005` no worktree
 `<RAIZ>/.workspace/worktrees/hf005`. Estado e achados:
-[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md), §16.
 
-1. **HF005-R1 parcial / R2 aberto:** `check` e `render` do Reel v4 foram executados com
-   aprovação de acesso amplo por operação (§15.8); a suíte `--fast` rodou com 226 erros
-   ambientais de `tempfile`. Faltam: `snapshot`, prova de rede da seção 6.3 com servidor
-   local e controle positivo, regressão em Ubuntu e correção do P1 visual da cena 4 (B26).
-   O sandbox padrão continua negando o navegador.
-2. **HF005-R3 — CONCLUÍDO:** após reautenticação, o push normal publicou a branch e o SHA
-   local é igual ao remoto (`origin/codex/hyperframes-hardening-hf005`), sem force. Restam
-   R1/R2 e as aprovações humanas.
-3. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
-4. **P1:** licenças GSAP/HyperFrames verificadas (relatório §15.5); resta decidir
-   Arial → Arimo (B06) e, se houver distribuição externa, obter parecer humano.
-5. Não integrar à `main`, não publicar, não agendar e não refazer o ZIP sem mudança de
-   artefato.
+1. **HF005-R1 (RIP-02) — CONCLUÍDO:** matriz de rede executada no projeto nativo e no
+   gerado; controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/iframe/
+   beacon bloqueados, `forbiddenHits=[]`. O adaptador é o caminho protegido; o CLI direto
+   não instala a guarda. Risco residual: loopback/serviços locais permanecem alcançáveis.
+2. **HF005-R2 (regressão) — CONCLUÍDO:** 486 testes, 0 falhas, 0 erros, 1 skip, 485/486, exit 0; sem mutação de arquivos canônicos.
+3. **B26 — CONCLUÍDO:** cena 4 e cena 1 corrigidas e conferidas nos frames do MP4 final;
+   artefato atual em `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`.
+4. **B25 — CONCLUÍDO:** fixtures em `.workspace/tmp`, sem mutar arquivos canônicos.
+5. **HF005-R3 — push:** COMMIT_PUSH_PENDING.
+6. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
+7. **B21:** Ubuntu/GitHub Actions **não executado** nesta estação; não declarar paridade.
+8. Não integrar à `main`, não publicar, não agendar e não substituir o MP4 HF-004.1.
 
 ## HF-004.2 — retomada em outra estação (28/11/2026)
 

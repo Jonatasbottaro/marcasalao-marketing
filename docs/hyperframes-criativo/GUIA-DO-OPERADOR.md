@@ -36,7 +36,7 @@ aprovação automática.
 3. Informe `renderers/hyperframes/compositions/marca-salao/reel-v4` como caminho relativo.
 4. Salve `work.renderer`; a escolha deve persistir sem fallback silencioso.
 5. Confira que o projeto tem `index.html`, 23 arquivos no inventário e hash
-   `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`.
+   `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`.
 6. O hash precisa constar da allowlist técnica `internal-draft` do tenant. Alterar
    qualquer byte exige nova revisão técnica e atualização da allowlist; isso não
    equivale a aprovação visual, editorial ou comercial.
@@ -159,7 +159,7 @@ Consultar [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md), [EVIDENCIAS.md](EVIDENCIAS.m
   symlink apontando para fora da raiz é recusado com `PATH_ESCAPE` (exit 3), mesmo que o
   caminho textual pareça interno. Não contorne criando link; use caminho real.
 - O hash do projeto nativo agora é estável entre checkout LF e CRLF e continua
-  `db2ffe0a…d1c4` para o Reel v4; se ele divergir, o projeto foi alterado, não o sistema de
+  `cc36aeab…c9c3` para o Reel v4; se ele divergir, o projeto foi alterado, não o sistema de
   arquivos.
 - Se o render falhar com `spawn EPERM` ou o navegador não abrir, o ambiente está
   restringindo processos; registre o bloqueio e rode em estação sem essa restrição. Não

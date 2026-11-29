@@ -1,6 +1,6 @@
 # Backlog — HF-004
 
-**Data:** 28/11/2026. Itens são ordens de trabalho, não autorização automática de
+**Data:** 29/11/2026. Itens são ordens de trabalho, não autorização automática de
 publicação, commit ou push. Prioridade P0 bloqueia liberação; P1 bloqueia robustez ou
 rastreabilidade; P2 é evolução opcional.
 
@@ -76,20 +76,19 @@ versão mudar.
 
 Não usar B04 como atalho: aprovação humana não corrige falha técnica. Não usar gate
 verde como substituto de B04: aprovação comercial não torna uma regressão vermelha verde.
-## HF-005 — atualização de itens (28/11/2026)
+## HF-005.2 — atualização de itens (29/11/2026)
 
 | ID | Novo estado | Referência |
 |---|---|---|
 | B17 | **CORRIGIDO** (RIP-01; reprodução com junction e 7 testes) | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) §5 |
-| B18 | **CORRIGIDO PARCIALMENTE**: guarda fail-closed no adaptador; prova de execução de rede **PENDENTE** (sandbox sem navegador) | §6 |
+| B18 | **CORRIGIDO E PROVADO**: guarda fail-closed no adaptador + proxy de negação; matriz executada no projeto nativo e no gerado, com controle positivo 200 e todos os vetores externos bloqueados; `forbiddenHits=[]`. Risco residual: loopback e serviços locais permanecem alcançáveis por desenho | §6 e §16.4 |
 | B19 | **CORRIGIDO** (política de protocolos; 6 testes) | §7 |
-| B23 (novo) | Hash nativo instável entre LF/CRLF: **CORRIGIDO**, allowlist `db2ffe0a…` preservada | §8 |
+| B23 (novo) | Hash nativo instável entre LF/CRLF: **CORRIGIDO**; a allowlist foi atualizada para o hash revisado `cc36aeab…c9c3` depois das correções visuais da HF-005.2 | §8/§16.6 |
 | B21 | Ubuntu/Actions continuam **PENDENTES** nesta estação; render real do Reel v4 **EXECUTADO** na HF-005.1 | §13 e §15.8 |
 | B22 | Integração/PR: push realizado (branch rastreando a origin); `main` é ancestral e **nenhuma integração/PR foi aberto** | §14 e §15 |
 | B20 | Licenças: Arimo (OFL 1.1), GSAP (“No Charge”, texto oficial) e HyperFrames (Apache-2.0) **verificadas**; parecer jurídico não emitido | §11 e §15.5 |
 | B24 (novo) | Validador de schema ignorava `uniqueItems`: allowlist duplicada era aceita; **CORRIGIDO** com teste existente | §15.4 |
-| B25 (novo) | Suíte `--fast` grava `calendario-editorial.json` (`requireSrt: false`) e regenera `05-review-portal/*`; efeito colateral **revertido** nesta rodada, teste a isolar | §15.3 |
-| B26 (novo) | Reel v4, cena 4: mockup cortado à esquerda ("Cliente"/"Mechas" e ícones) — P1; cena 1: sublinhado cruza descendentes — P2 | §15.8; corrigir antes de peça final; mudança exige novo hash/revisão |
+| B25 (novo) | **CORRIGIDO**: calendário, portal e dashboard usam cópias/fixtures em `.workspace/tmp` (`mkdtemp`), sem mutar `tenants/`, `schemas/`, `04-legendas/` ou `05-review-portal/`; `git status` limpo após a suíte | §16.5 |
+| B26 (novo) | **CORRIGIDO**: cena 4 restaura o mockup completo (Cliente, Serviço, Profissional/Mariana Silva, horário) e chips dentro da área segura; cena 1 move o sublinhado para baixo dos descendentes. `check` 0 erros/0 avisos; frames do MP4 final inspecionados; novo hash `cc36aeab…c9c3` aprovado tecnicamente, sem herdar aprovação anterior | §16.2/§16.3 |
 
-Itens novos de fechamento: HF005-R1 (prova de rede), HF005-R2 (regressão completa),
-HF005-R3 (push/credencial) e HF005-R4 (aprovações humanas), com critérios no relatório §14.1.
+Itens de fechamento na HF-005.2: HF005-R1 (prova de rede) **RESOLVIDO**; HF005-R2 (regressão completa) **RESOLVIDO**; HF005-R3 (push/credencial) **PENDENTE nesta rodada**; HF005-R4 (aprovações humanas) **PENDENTE**. B21 (Ubuntu/CI) segue sem execução real.

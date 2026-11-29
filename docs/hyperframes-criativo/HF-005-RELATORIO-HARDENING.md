@@ -1,6 +1,6 @@
 # HF-005 — Relatório de hardening, correções finais e regressão
 
-**Data:** 28/11/2026. **Branch:** `codex/hyperframes-hardening-hf005`. **Base:**
+**Data:** 29/11/2026 (HF-005.2; HF-005.1 em 28/11/2026). **Branch:** `codex/hyperframes-hardening-hf005`. **Base:**
 `codex/hyperframes-creative-hf004` @ `845b7b523b34618ceae02c2885d95ff27950ec5e`.
 **Escopo:** HF-001 → HF-004.2, runtime HyperFrames 0.9.103. **Natureza:** execução
 autônoma autorizada pelo titular; sem merge, sem deploy, sem publicação e sem tocar a `main`.
@@ -30,16 +30,17 @@ foi alterado. Logs e fixtures desta rodada vivem em `.workspace/logs/hf005/` e
 | Achado | Severidade | Estado nesta rodada |
 |---|---|---|
 | RIP-01 / B17 — contenção de caminhos por comparação lexical | Alta | **REPRODUZIDO E CORRIGIDO**; 7 testes |
-| RIP-02 / B18 — validação de rede insuficiente para URLs dinâmicas | Média/Alta | **CORREÇÃO PARCIAL**: guarda fail-closed no adaptador e política de rede provada por leitura do runtime; prova de execução (navegador) **NÃO OBTIDA** neste ambiente |
+| RIP-02 / B18 — validação de rede insuficiente para URLs dinâmicas | Média/Alta | **CORRIGIDO E PROVADO na HF-005.2**: guarda fail-closed no adaptador, proxy local de negação e preload no `puppeteer-core`; matriz executada no projeto nativo e no gerado (§16.4) |
 | RIP-03 / B19 — `data:`/`blob:`/protocolos sem política explícita | Baixa | **CORRIGIDO**; 6 testes |
-| ACH-01 — hash nativo dependia de fim de linha (LF × CRLF) | Alta (portabilidade/integração) | **REPRODUZIDO E CORRIGIDO**; allowlist histórica preservada; 2 testes |
-| Revisão visual, editorial e comercial da campanha v4 | — | **PARCIAL**: stills reais revisados; achado P1 de recorte na cena 4; aprovações visuais/editoriais/comerciais seguem **PENDENTES** |
-| Regressão de render (`check`/`snapshot`/`render`) | — | **EXECUTADA na HF-005.1** com aprovação de acesso amplo: `check` 0 erros e MP4 real 1080×1920/30 fps/H.264/24 s/sem áudio (§15.8); no sandbox padrão continua `spawn EPERM` |
-| Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.1**: 433 testes, 1 falha pré-existente corrigida (§15.4), 226 erros ambientais de `tempfile`/sandbox, 1 skip |
-| Push da branch | — | **REALIZADO na HF-005.1**: branch publicada e rastreando a origin; diagnóstico e desfecho em §15.2 |
+| ACH-01 — hash nativo dependia de fim de linha (LF × CRLF) | Alta (portabilidade/integração) | **REPRODUZIDO E CORRIGIDO**; allowlist atualizada para o hash revisado `cc36aeab…c9c3` após as cenas da HF-005.2; 2 testes |
+| Revisão visual, editorial e comercial da campanha v4 | — | **B26 CORRIGIDO na HF-005.2**: cena 4 sem recorte e cena 1 com sublinhado abaixo dos descendentes; aprovações visuais/editoriais/comerciais seguem **PENDENTES** |
+| Regressão de render (`check`/`snapshot`/`render`) | — | **EXECUTADA na HF-005.2** com aprovação de acesso amplo: `check` 0 erros, MP4 real 1080×1920/30 fps/H.264/24 s/sem áudio e ZIP verificado (§16.6/§16.7); no sandbox padrão continua `spawn EPERM` |
+| Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.2**: 486 testes, 0 falhas, 0 erros, 1 skip, exit 0, 485/486 em 399,9 s (§16.5); os 226 erros ambientais anteriores não se repetiram com o isolamento B25 |
+| Push da branch | — | **PENDENTE nesta rodada**: commits locais seletivos prontos; push normal só após a validação final e sem force (§16.9) |
 
-Resultado dos testes automatizados criados nesta rodada: **15 passaram, 0 falharam**,
-executados diretamente com `node renderers/hyperframes/tests/security.test.mjs`.
+Resultado dos testes automatizados criados nas duas rodadas: **18 passaram, 0 falharam** —
+15 da HF-005 (`security.test.mjs`) e 3 da HF-005.2 (`network-guard.test.mjs`). A suíte
+Python completa fechou em 486 testes, 0 falhas, 0 erros e 1 skip (§16.5).
 
 ## 3. Método e regra de evidência
 
@@ -505,3 +506,179 @@ Não há legendas narrativas queimadas. O roteiro está em
 `04-legendas/hf-piloto-001-narracao-reel.txt` (5 cenas, 24 s) e **não** foi gerado SRT,
 conforme a política VIDEO CLEAN. O P1 visual está registrado como B26 e impede tratar o
 vídeo como peça final, mas não invalida a prova técnica de render.
+
+## 16. HF-005.2 — correção visual, segurança de rede e regressão final (29/11/2026)
+
+Esta continuação fecha os achados visuais da HF-005.1, obtém a prova de execução do
+RIP-02, isola os testes que mutavam arquivos versionados e revalida o artefato. Ela
+**não** integra a branch à `main`, não publica, não agenda e não substitui os artefatos
+HF-004.1. As aprovações visual, editorial e comercial continuam humanas e pendentes.
+
+### 16.1 Estado de partida e método
+
+| Item | Valor |
+|---|---|
+| Branch | `codex/hyperframes-hardening-hf005` |
+| Worktree | `<RAIZ>/.workspace/worktrees/hf005` |
+| HEAD de partida | `e8207dac7b30bf0ba73566c9afad273f093a845d` |
+| Base | `845b7b523b34618ceae02c2885d95ff27950ec5e` |
+| Runtime | HyperFrames 0.9.103; Node v26.13.1; Python 3.15 |
+| Execução | aprovação de acesso amplo **por operação**; sandbox padrão mantido |
+
+O sandbox padrão continua negando o `spawn` do Chromium/Puppeteer e tornando
+inacessíveis diretórios criados por `tempfile.mkdtemp` no Windows. Cada comando que
+precisou de navegador, proxy ou `tempfile` recebeu aprovação específica; nenhuma política
+global foi alterada. O `check --strict` **não existe** na versão 0.9.103: foi usado
+`check` sem a flag, e este relatório não alega "strict".
+
+### 16.2 Cena 4 — recorte de labels e valores (B26/P1)
+
+O mockup de agendamentos estava deslocado e com altura insuficiente: o screenshot era
+cortado à esquerda e embaixo, escondendo "Cliente", "Mechas e iluminação" e parte do
+valor/horário. A correção não reduziu o conteúdo; restaurou o screenshot inteiro e
+compactou os elementos abaixo dele:
+
+| Elemento | Ajuste final |
+|---|---|
+| `.ap-service-screen` | `top:72px`, largura total, `height:397px`, `overflow:hidden` |
+| `.ap-time-strip` | `top:469px`, `height:72px` |
+| `.ap-tags` | `top:542px` |
+| Câmera | `#ap-camera-a` com `transform-origin:0 50%` e zoom de 1,03 sem deslocar o card |
+| Entrada dos chips | `y:10`, stagger 0,1 s |
+
+O frame de 15,5 s do MP4 final mostra **Cliente**, **Serviço**, **Profissional/Mariana
+Silva**, o horário e os três chips dentro da área segura. O `check` final nos instantes
+1,5/2/12/13/13,69/14/15/15,5/16/19 s e transições retornou `ok=true`, 0 erros e 0 avisos
+(`hf0052-check-final-all.log`).
+
+### 16.3 Cena 1 — sublinhado sobre descendentes (B26/P2)
+
+O `::after` do destaque ficava dentro da caixa de linha e cruzava o "g" de "organizada".
+A correção separou o traço do texto:
+
+- `.hk-highlight` mantém apenas `position:relative`, `display:inline-block`, `z-index:0`;
+- `.hk-highlight::after` usa `bottom:-20px`, `height:12px`, `border-radius:2px`,
+  `transform:scaleX(var(--hf-highlight-scale,0))` e origem à esquerda;
+- `#hk-line-b-mask` recebeu `padding-bottom:30px` para o traço não ser clipado;
+- o markup e a animação 0→1 em 1,35 s não mudaram.
+
+O frame de 2,0 s confirma o sublinhado abaixo dos descendentes, sem tocar as letras.
+
+### 16.4 RIP-02 — prova de execução, não análise estática
+
+A prova usa duas camadas independentes no caminho oficial do adaptador:
+
+1. **Proxy de negação local** iniciado antes do Chromium, com `--proxy-server`,
+   `--disable-quic`, `--dns-prefetch-disable`,
+   `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` e
+   `--disable-background-networking`; bypass somente para `localhost`, `127.0.0.1` e
+   `[::1]`. Requisições HTTP absolutas e túneis `CONNECT` para fora recebem 403.
+2. **Preload Node fail-closed** (`NODE_OPTIONS=--require .../page-network-guard.cjs`) que
+   instala a guarda no objeto real de `puppeteer-core`. Se o preload não carregar, o
+   adaptador aborta com `NETWORK_GUARD_MISSING` em vez de renderizar sem guarda.
+
+O harness sobe um sink HTTP na LAN (`192.168.100.6`), prova que ele é alcançável por
+controle direto (200) e injeta, numa cópia do projeto, vetores reais de `fetch`, XHR,
+CSS `url()`, `<img>`, `import()` dinâmico, redirect, WebSocket, `<script>`, `<iframe>` e
+`navigator.sendBeacon`. Resultado no projeto **nativo**:
+
+| Vetor | Resultado |
+|---|---|
+| Controle positivo (sink alcançável) | 200 |
+| `fetch` / XHR | bloqueado |
+| CSS / imagem / script / iframe | bloqueado |
+| `import()` dinâmico | bloqueado |
+| Redirect | bloqueado |
+| WebSocket | bloqueado |
+| `sendBeacon` | API enfileira, requisição bloqueada; sink sem hit |
+| `forbiddenHits` | `[]` |
+
+O mesmo resultado foi obtido no **projeto gerado** pelo adaptador a partir de um beat
+(`hf0052-network-generated.log`). O `sendBeacon` retorna `true` por contrato da API, mas
+o proxy impede a saída e o sink não registra o pedido; por isso a evidência é "bloqueado",
+não "API retornou false". Os logs mostram `[hf-network-guard] bloqueado:` para o host do
+sink e `forbiddenHits: []`.
+
+**Limites declarados:** o bypass de loopback é intencional para o servidor local e os
+assets; portanto, SSRF para outro serviço na mesma máquina continua possível por desenho.
+O CLI direto (`hyperframes check/snapshot/render`) **não** instala a guarda; a proteção
+vale para o adaptador oficial e para o Studio que o usa. A guarda não substitui CSP,
+revisão de conteúdo ou allowlist de assets.
+
+### 16.5 Regressão Python e isolamento B25
+
+Os 226 erros da execução anterior eram `PermissionError` de `tempfile.mkdtemp`/`chmod`
+causados pelo ACL do sandbox, não asserções. Com acesso amplo por operação, a suíte
+executa em ambiente normal. Nenhuma asserção foi enfraquecida, nenhum erro foi contado
+como aprovação e nenhum teste foi desativado.
+
+B25 foi corrigido por isolamento, não por `skip`:
+
+- `test_campaign_calendar.py` copia `tenants/`, `schemas/` e
+  `04-legendas/pacotes-publicacao/` para `.workspace/tmp/hf-calendar-*` e remove ao final;
+- `test_review_dashboard.py` usa `.workspace/tmp/test-portal-build-<pid>`,
+  `test-portal-serve-<pid>` e `--output-dir` temporário;
+- `test_publish_pack.py` resolve a raiz considerando o worktree;
+- `review_dashboard.py` recebe `portal_dir` explícito e contém a escrita via
+  `render_local.contained` (`SAIDA_FORA_DA_RAIZ`).
+
+Resultado final: **486 testes, 0 falhas, 0 erros, 1 skip, exit 0**, 485/486 aprovados em
+399,9 s (`hf0052-suite-final.log`). O único skip é o caso de symlink por privilégio do
+Windows, já registrado. Depois da suíte, `git status --short` mostrou apenas as edições
+intencionais desta rodada; `05-review-portal/`, `04-legendas/` e `schemas/` ficaram com
+zero alterações, e `tenants/` tinha somente a allowlist revisada.
+
+### 16.6 Hash nativo, allowlist e artefato final
+
+As edições de cena mudam legitimamente o hash do projeto nativo. O hash final é
+`cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`, 23 arquivos. A
+allowlist do tenant e o teste de contrato foram atualizados após revisão técnica desta
+versão; **a aprovação anterior não foi transportada** e o escopo continua `internal-draft`.
+
+O render final foi feito pelo adaptador com `--quality delivery`, FFmpeg/FFprobe
+portáteis e `TMP`/`TEMP` dentro de `.workspace`.
+
+| Propriedade | Valor |
+|---|---|
+| Arquivo | `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` |
+| Bytes | 5.286.851 |
+| SHA-256 | `0f006ef52f5556509f37f404c78ae4cdb1fdd6807707b8b15d76e3e8c0f9b0a6` |
+| Codec | H.264 (`h264`), `yuv420p` |
+| Resolução | 1080 × 1920 |
+| FPS | 30/1 |
+| Duração | 24,000 s |
+| Faixas | 1 vídeo, **0 áudio** |
+| Legendas | nenhuma narrativa queimada; SRT não gerado |
+
+O MP4 HF-005.1 (`reel-v4-hf0051.mp4`) e o MP4 HF-004.1 foram preservados; o novo
+arquivo tem outro nome e não sobrescreve nenhum artefato anterior.
+
+### 16.7 Pacote interno de revisão
+
+Foi gerado um ZIP **interno** em `.workspace/tmp/hf005/`, fora do Git, com MP4, narração
+TXT, `player.html`, pôster de 15,5 s e `verificacao.json`. Sem SRT por padrão.
+
+| Item | Valor |
+|---|---|
+| ZIP | `hf0052-reel-v4-delivery.zip` |
+| Bytes | 5.753.733 |
+| Entradas | 6 |
+| SHA-256 | `8e11253fbdc44acf122e4e8bea5990e95fc03fa76e144ad8a2222b6e4d89bcd3` |
+| Extração isolada | `zip-check`: hash do MP4 confere; 0 SRT; ffprobe 1080×1920/24 s/0 áudio |
+
+Esse pacote **não** é uma aprovação do Studio nem uma campanha liberada; é material de
+revisão técnica. O ZIP do Studio, com manifesto e aprovação editorial, não foi gerado
+porque não há aprovação humana.
+
+### 16.8 Ubuntu/CI
+
+**NÃO EXECUTADO** nesta estação. O workflow `hyperframes-validation.yml` continua
+`workflow_dispatch`; não foi disparado e não houve execução em GitHub Actions. A
+regressão desta rodada é Windows. B21 permanece aberto; não há afirmação de paridade
+multiplataforma.
+
+### 16.9 Commits e push
+
+Os commits seletivos desta rodada e o push normal são registrados após a validação final;
+não há merge, force, rebase, reset ou limpeza destrutiva. O push só é declarado concluído
+se o SHA local for igual ao remoto.

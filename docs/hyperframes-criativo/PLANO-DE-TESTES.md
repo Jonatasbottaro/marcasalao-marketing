@@ -9,7 +9,7 @@ quando observado na execução do agente ou explicitamente presente em log concr
 | ID | Teste / critério | Resultado | Exit code | Evidência |
 |---|---|---|---|---|
 | T01 | Estrutura nativa: 1080×1920, 24 s, cinco beats, sidecars e narração | **PASSOU** | 0, execução do agente | `python-native-skip-render.json`; saída de `prepareNativeProject()` |
-| T02 | Hash nativo determinístico, 23 arquivos, `.hyperframes/` excluído | **PASSOU** | 0, execução do agente | `db2ffe0a…d1c4`; inventário nativo |
+| T02 | Hash nativo determinístico, 23 arquivos, `.hyperframes/` excluído | **PASSOU** | 0, execução do agente | `cc36aeab…c9c3` na HF-005.2 (histórico `db2ffe0a…d1c4`); inventário nativo |
 | T03 | Referências locais, GSAP com hash fixo, sem URL remota/symlink | **PASSOU** | 0, execução do agente | `prepareNativeProject()` e inventário |
 | T04 | Slots contíguos, geometria e IDs únicos | **PASSOU** | 0, execução do agente | host + `index.motion.json` |
 | T05 | Motion estático: seletores, `appearsBy`, `before`, `staysInFrame`, seekability | **PASSOU** | 0, execução do agente | `check-motion.py` |
@@ -73,3 +73,27 @@ a leitura de subprocesso usa `encoding="utf-8", errors="replace"`.
 Execução direta: `node renderers/hyperframes/tests/security.test.mjs` (o runner
 `node --test` falha com `EPERM spawn` neste sandbox). Não há teste desativado. Os 226
 erros de `--fast` são `PermissionError` de `tempfile`/chmod no sandbox, não asserções.
+
+## 5. HF-005.2 — correção visual, rede e regressão (29/11/2026)
+
+Execução com aprovação de acesso amplo **por operação**; o sandbox padrão continua
+bloqueando Chromium e `tempfile`. A aprovação não vale para execuções futuras.
+
+| ID | Teste | Resultado | Evidência |
+|---|---|---|---|
+| H52-01 | `check` nos instantes 1,5/2/12/13/13,69/14/15/15,5/16/19 s e transições | **PASSOU**: 0 erros, 0 avisos | `hf0052-check-final-all.log`; `--strict` não existe em 0.9.103 |
+| H52-02 | Cena 4 sem recorte de Cliente/Serviço/Profissional/horário | **PASSOU na inspeção do agente**: frame 15,5 s do MP4 final | `.workspace/tmp/hf0052/review-6/at-15.5.png` |
+| H52-03 | Cena 1 com sublinhado abaixo dos descendentes | **PASSOU na inspeção do agente**: frame 2,0 s do MP4 final | `.workspace/tmp/hf0052/review-6/at-2.0.png` |
+| H52-04 | RIP-02 no projeto nativo: controle 200; fetch/XHR/CSS/img/script/import/redirect/WS/iframe/beacon | **PASSOU**: 10 vetores bloqueados, `forbiddenHits=[]` | `hf0052-network-matrix3.log` |
+| H52-05 | RIP-02 no projeto gerado pelo adaptador | **PASSOU**: mesmos vetores bloqueados, `forbiddenHits=[]` | `hf0052-network-generated.log` |
+| H52-06 | Testes unitários do proxy/preload | **PASSOU**: 3/3, exit 0 | `hf0052-network-guard-tests.log` |
+| H52-07 | `check` do adaptador com allowlist revisada | **PASSOU**: exit 0, hash `cc36aeab…c9c3` | `hf0052-adapter-check4.log` |
+| H52-08 | Render final via adaptador | **PASSOU**: H.264, 1080×1920, 30 fps, 24 s, 1 vídeo/0 áudio | `hf0052-adapter-render5.log`; MP4 5.286.851 bytes |
+| H52-09 | ZIP interno: 6 entradas, extração isolada, hash do MP4 e zero SRT | **PASSOU** | ZIP 5.753.733 bytes, SHA-256 `8e11253f…bcd3`; extração em `.workspace/tmp/hf005/zip-check` |
+| H52-10 | Regressão Python `--fast` após isolamento B25 | **PASSOU**: 486 testes, 0 falhas, 0 erros, 1 skip, 485/486, exit 0 | `hf0052-suite-final.log` (399,9 s) |
+| H52-11 | Ubuntu/GitHub Actions | **NÃO EXECUTADO** nesta estação | B21 permanece aberto |
+| H52-12 | Aprovações visual/editorial/comercial | **PENDENTE** | Gate técnico não substitui revisão humana |
+
+O ZIP H52-09 é um pacote **interno de revisão** em `.workspace/tmp/hf005/`, não um
+pacote aprovado no Studio, e não vai ao Git. O `check --strict` não foi usado porque a
+versão 0.9.103 não implementa a flag; não houve alegação de "strict" nesta rodada.

@@ -99,7 +99,7 @@ negativo: claim proibida aborta antes do render).
 
 A campanha v4 usa projeto nativo editável em
 `compositions/marca-salao/reel-v4/`, com GSAP 3.15.0 e Arimo locais, 23 arquivos e
-hash nativo `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`.
+hash nativo `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`.
 O Reel canônico técnico tem H.264 1080×1920, 30 fps, 24 s e zero áudio. Post 4:5 e
 quatro cards 1:1 são projetos independentes no mesmo diretório.
 
@@ -109,8 +109,10 @@ nativo também precisa corresponder ao SHA-256 allowlistado em
 `tenants/marca-salao/guardrails.json`; a allowlist tem escopo `internal-draft` e não
 substitui aprovação visual, editorial ou comercial. A varredura estática cobre
 atributos HTML, `srcset`, CSS `url()`/`@import` e literais `fetch`/`import`; ela não
-prova ausência de toda construção dinâmica. O bloqueio efetivo de rede continua em
-`PRODUCER_RESTRICT_PAGE_NETWORK=1`.
+prova ausência de toda construção dinâmica. O bloqueio efetivo de rede é aplicado pelo adaptador oficial com
+`PRODUCER_RESTRICT_PAGE_NETWORK=1`, proxy de negação local e preload Node
+(`adapter/page-network-guard.mjs`/`.cjs`). O CLI direto do HyperFrames **não** instala
+essa guarda; use o adaptador para `check`, `snapshot` e `render`.
 
 O Video Studio persiste `work.renderer`, mas o controle começa sem motor
 selecionado e não impõe HyperFrames. Na API, a omissão continua usando o padrão

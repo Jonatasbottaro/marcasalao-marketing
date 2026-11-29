@@ -12,9 +12,11 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 |---|---|
 | Projeto canônico | [`renderers/hyperframes/compositions/marca-salao/reel-v4`](../../renderers/hyperframes/compositions/marca-salao/reel-v4/index.html) |
 | Geometria e duração | 1080×1920, 24,0 s, 30 fps, H.264, zero áudio |
-| Hash nativo atual | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` — 23 arquivos |
-| MP4 canônico técnico | `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4` |
-| SHA-256 do MP4 canônico | `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff` |
+| Hash nativo atual (HF-005.2) | `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3` — 23 arquivos |
+| MP4 HF-005.2 (atual) | `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` — 5.286.851 bytes; SHA-256 `0f006ef52f5556509f37f404c78ae4cdb1fdd6807707b8b15d76e3e8c0f9b0a6` |
+| ZIP HF-005.2 (interno) | `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` — 5.753.733 bytes; SHA-256 `8e11253fbdc44acf122e4e8bea5990e95fc03fa76e144ad8a2222b6e4d89bcd3` |
+| MP4 HF-004.1 preservado | `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4` (não substituído) |
+| SHA-256 do MP4 HF-004.1 | `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff` |
 | Equivalência com o MP4 anterior | PSNR médio 64,576685 dB; SSIM All 0,999800; 10 pares inspecionados |
 | MP4 anterior preservado | `.workspace/tmp/hf004/output/reel-v4-final.mp4`; SHA-256 `925fd444ee5a0231d78ace30da3e716d27523fedde6b7e066c660d3fa563941e` |
 | Slots | hook 0–4; agenda 4–8; horários 8–12; agendamentos 12–20; CTA 20–24 |
@@ -22,7 +24,7 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 | Comparação HF-003.6 × HF-004 | 20 frames, 10 pranchas lado a lado e contact sheet em `.workspace/tmp/hf004/comparison-hf0036-hf004/` |
 | Post e cards | Post 4:5 e quatro cards 1:1 em `renderers/hyperframes/deliverables/`; cinco checks e snapshots finais aprovados, sem fetch externo |
 | Regressão | `regression-native-08.log`: 75 testes, 0 falhas, 1 skip; exit code 0 |
-| Check strict canônico | `check-v4-strict-current.json`: `ok=true`, zero erros; `film_silent` e `audio_none` esperados em VIDEO CLEAN |
+| Check atual | HyperFrames 0.9.103 **não implementa `check --strict`**; `check` sem a flag em HF-005.2: `ok=true`, 0 erros, 0 avisos, incluindo instantes e transições |
 | Registry | Prova executável com 13 checks e 14 limitações; variantes A/B renderizadas com 0 áudio e mudanças medidas por PSNR/SSIM |
 | Studio nativo | E2E 05 aprovado: persistência, snapshot, divergência, render, pacote, reinício e revisão inválida após mutação |
 | Pacote | ZIP final `hyperframes-hf004-1-campaign-v4-final.zip` gerado a partir do HEAD commitado; hash e veredito da versão exata ficam externos ao ZIP em `package-hf004-1-final-verification.json` |
@@ -35,8 +37,8 @@ foi executada no Windows. O log antigo `566066…bfbe` permanece
 histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
 material liberado para publicação. A revisão independente da HF-004.2 acrescentou três
 achados; a HF-005 os tratou: RIP-01 e RIP-03 corrigidos com testes, RIP-02 com guarda
-fail-closed e prova de execução pendente. Situação atual, achado ACH-01 (hash LF/CRLF),
-risco residual e itens abertos: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).
+fail-closed e prova de execução no projeto nativo e no gerado (§16.4 do relatório). Situação
+atual, achado ACH-01 (hash LF/CRLF), risco residual e itens abertos: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).
 
 ## Documentos
 

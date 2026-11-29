@@ -1,5 +1,27 @@
 # Handoff: retomar o projeto
 
+## HF-005.2 — correção visual, RIP-02 e regressão final (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`; `main` `7f1c7ff` é ancestral;
+  **não integrada à main, sem merge, deploy ou publicação**.
+- **Visual:** cena 4 restaura Cliente, Serviço, Profissional/Mariana Silva e horário,
+  com faixa e chips na área segura; cena 1 move o sublinhado abaixo dos descendentes.
+  `check` 0 erros/0 avisos e frames do MP4 final inspecionados.
+- **RIP-02:** prova de execução no projeto nativo e no gerado, com proxy de negação e
+  preload Node; controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/
+  iframe/beacon bloqueados. O adaptador é obrigatório para a guarda; o CLI direto não a
+  instala. Loopback permanece alcançável por desenho.
+- **Hash nativo:** `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`,
+  23 arquivos; allowlist revisada tecnicamente, sem aprovação anterior herdada.
+- **MP4:** `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`, 5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`, H.264 1080×1920/30 fps/24 s/0 áudio. O MP4 HF-004.1 foi preservado.
+- **Pacote interno:** `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip`, 5.753.733 bytes,
+  SHA-256 `8e11253f…bcd3`, 6 entradas, sem SRT; player e `verificacao.json` inclusos.
+- **B25:** fixtures em `.workspace/tmp`; suíte não altera arquivos canônicos.
+- **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 aprovados em 399,9 s (`hf0052-suite-final.log`).
+- **Pendências:** aprovações humana/editorial/comercial, Ubuntu/CI (B21), Arial/Arimo (B06).
+
 ## HF-004.1 — entrega técnica da Creative Engine e campanha v4 (28/11/2026)
 
 - **Branch/base:** `codex/hyperframes-creative-hf004`, worktree

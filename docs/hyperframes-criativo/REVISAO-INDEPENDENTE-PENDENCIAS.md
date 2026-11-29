@@ -24,7 +24,7 @@ próximos passos e handoff apenas referenciam este documento, sem copiar o texto
 | ID | Severidade | Arquivo | Linhas conferidas | Estado |
 |---|---|---|---|---|
 | RIP-01 | Alta | `renderers/hyperframes/adapter/hf_adapter.mjs` | 90–98 (função), 192/194/204 (chamadas), 313/358–359 (escritas) | CORRIGIDO na HF-005 (reproduzido; 7 testes) |
-| RIP-02 | Média | `renderers/hyperframes/adapter/native-project.mjs` | 79–120 | CORRIGIDO PARCIALMENTE na HF-005 (guarda fail-closed; prova de execução pendente) |
+| RIP-02 | Média | `renderers/hyperframes/adapter/native-project.mjs` | 79–120 | CORRIGIDO E PROVADO na HF-005.2 (guarda fail-closed + proxy de negação; matriz executada no projeto nativo e no gerado) |
 | RIP-03 | Baixa | `renderers/hyperframes/adapter/native-project.mjs` | 62–64 (`isRemoteReference`), 66–76 (`validateReference`) | CORRIGIDO na HF-005 (6 testes) |
 
 ---
@@ -107,7 +107,7 @@ próximos passos e handoff apenas referenciam este documento, sem copiar o texto
 | Achado | Correção aplicada | Teste | Limite |
 |---|---|---|---|
 | RIP-01 | `paths.mjs` com `realpathSync.native`, ancestral existente mais próximo e comparação por componente; adaptador e `stageAssets` revalidam no uso | 7 casos em `tests/security.test.mjs` | — |
-| RIP-02 | `NETWORK_GUARD_DISABLED` (exit 3) quando `check`/`snapshot`/`render` rodam sem `PRODUCER_RESTRICT_PAGE_NETWORK=true|1|yes|on` | não automatizado | bloqueio de navegador no sandbox; prova de execução pendente |
+| RIP-02 | guarda fail-closed no adaptador + proxy local de negação + preload no `puppeteer-core`; sem a guarda, `check`/`snapshot`/`render` abortam com `NETWORK_GUARD_MISSING`/`NETWORK_GUARD_DISABLED` | `tests/network-guard.test.mjs` (3) e matriz de execução nativa/gerada | loopback e serviços locais seguem alcançáveis por desenho; CLI direto não instala a guarda |
 | RIP-03 | classificação explícita de `data:`/`blob:`/`file:`/protocolos e contexto executável | 6 casos | — |
 
 Detalhes, reprodução antes/depois e risco residual: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

@@ -1,6 +1,29 @@
 # Estado atual do projeto
 
-## HF-005 — hardening do adaptador, correções finais e regressão (28/11/2026)
+## HF-005.2 — correção visual, rede e regressão final (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`; base `845b7b5`; `main` `7f1c7ff` é ancestral.
+**Não integrada à main; sem merge, deploy ou publicação.** Runtime HyperFrames 0.9.103.
+
+- **Cena 4 corrigida:** o mockup de agendamentos voltou a exibir Cliente, Serviço,
+  Profissional/Mariana Silva e horário; faixa e chips foram reposicionados dentro da área
+  segura. **Cena 1 corrigida:** o sublinhado amarelo fica abaixo dos descendentes.
+- **RIP-02 provado em execução:** proxy de negação + preload Node; projeto nativo e gerado
+  com controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/iframe/beacon
+  bloqueados, `forbiddenHits=[]`. O CLI direto não instala a guarda; o adaptador, sim.
+- **Hash nativo atual:** `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`
+  (23 arquivos), revisado tecnicamente nesta rodada; a aprovação anterior não foi herdada.
+- **Artefato final:** `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`, 5.286.851 bytes,
+  SHA-256 `0f006ef5…f9b0a6`, H.264 1080×1920/30 fps/24 s/0 áudio. O MP4 HF-004.1 foi
+  preservado, não substituído. ZIP interno de 6 entradas: 5.753.733 bytes,
+  SHA-256 `8e11253f…bcd3`.
+- **B25 corrigido:** calendário, portal e dashboard usam fixtures em `.workspace/tmp`;
+  a suíte não altera `tenants/`, `schemas/`, `04-legendas/` nem `05-review-portal/`.
+- **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip (symlink Windows), exit 0; 485/486 em 399,9 s. Ubuntu/Actions **não executado** nesta estação.
+- **Aprovações visual, editorial e comercial continuam PENDENTES.**
+
+## HF-005 (histórico) — hardening do adaptador, correções finais e regressão (28/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005`, worktree
 `<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5` (mesma de

@@ -10,11 +10,15 @@ movida para o local versionado adequado mediante autorização.
 | Item | Valor |
 |---|---|
 | Projeto canônico | `renderers/hyperframes/compositions/marca-salao/reel-v4/` |
-| Hash nativo atual | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` |
+| Hash nativo atual (HF-005.2) | `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3` |
 | Arquivos no inventário | 23 |
 | MP4 reconciliado, candidato a canônico | `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4` |
 | SHA-256 do MP4 reconciliado | `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff` |
-| Hash nativo no render reconciliado | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` |
+| Hash nativo no render HF-004.1 (histórico) | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` |
+| MP4 atual HF-005.2 | `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` — 5.286.851 bytes |
+| SHA-256 do MP4 HF-005.2 | `0f006ef52f5556509f37f404c78ae4cdb1fdd6807707b8b15d76e3e8c0f9b0a6` |
+| ZIP interno HF-005.2 | `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` — 5.753.733 bytes, 6 entradas |
+| SHA-256 do ZIP HF-005.2 | `8e11253fbdc44acf122e4e8bea5990e95fc03fa76e144ad8a2222b6e4d89bcd3` |
 | MP4 anterior, preservado como histórico | `.workspace/tmp/hf004/output/reel-v4-final.mp4` |
 | SHA-256 do MP4 anterior | `925fd444ee5a0231d78ace30da3e716d27523fedde6b7e066c660d3fa563941e` |
 | Hash no render anterior | `56606664109c073ec47e66212c52d7e79acafff77cb5649bef75164e98b9bfbe` |
@@ -71,6 +75,13 @@ iniciais rejeitados não são evidência de uso autorizado.
 | `.workspace/logs/hf004/stills-final-02/` | Cinco checks e cinco snapshots aprovados; exit 0; sem fetch HTTP/Google Fonts | Não substitui aceite visual humano |
 | `.workspace/logs/hf004/media-treatment-audit/summary.json` | Apply, persistência e clear em cópia isolada; PSNR/SSIM e integridade do canônico | Não é tratamento aplicado à campanha final |
 | `.workspace/logs/hf004/regression-native-08.log` | 75 testes, 0 falhas, 1 skip de symlink; `OK (skipped=1)`, exit code 0 | B11 resolvido: nenhum `UnicodeDecodeError`; leitura de subprocesso com `errors="replace"` |
+| `.workspace/logs/hf005/hf0052-network-matrix3.log` | RIP-02 no projeto nativo: controle positivo 200; `fetch`/XHR/CSS/img/script/import/redirect/WS/iframe/beacon bloqueados; `forbiddenHits=[]` | Projeto de teste com URLs injetadas; não é o projeto canônico |
+| `.workspace/logs/hf005/hf0052-network-generated.log` | Mesma matriz no projeto gerado pelo adaptador; todos os vetores bloqueados, sem hits | Projeto gerado de um beat, não a campanha completa |
+| `.workspace/logs/hf005/hf0052-network-guard-tests.log` | 3 testes unitários do proxy/preload: 3 pass, 0 fail | Não cobre todo o navegador sozinho; a matriz acima cobre |
+| `.workspace/logs/hf005/hf0052-check-final-all.log` | `check` 0.9.103 nos instantes 1,5–19 s e transições: 0 erros, 0 avisos | `--strict` não existe em 0.9.103; não foi inventado |
+| `.workspace/logs/hf005/hf0052-adapter-render5.log` | Render final via adaptador, hash nativo `cc36aeab…c9c3`, 1080×1920, 24 s, 1 vídeo/0 áudio | Log local, não versionado |
+| `.workspace/logs/hf005/hf0052-suite-final.log` | Suíte Python `--fast` final (resultado na seção HF-005.2) | Executada com acesso amplo por operação; sandbox padrão bloqueia `tempfile` |
+| `.workspace/tmp/hf0052/review-6/` | Frames do MP4 final: 2,0 s (cena 1) e 13,4/15,5/23,75 s (cena 4/endcard) | Revisão do agente; aprovação humana pendente |
 | `.workspace/logs/hf004/package-hf004-1-final-verification.json` | Veredito externo **executado e aprovado** do ZIP final: `ok=true`, 15 checagens (CRC, paths, hashes, 15 itens, PNG, MP4, manifesto, conteúdo, check offline do Reel extraído), SHA-256 `8e62383e…a61d`, 12.157.887 bytes, 153 entradas, `source.head=296c130`, `source.treeDirty=false` | Não embute o próprio hash do ZIP; o hash e o veredito ficam fora do arquivo `hyperframes-hf004-1-campaign-v4-final.zip`. **Evidência local: `.workspace/` não vai ao Git nem sincroniza** |
 
 O relatório `check-v4-strict-transitions.json` é histórico: contém log textual antes do
