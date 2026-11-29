@@ -82,6 +82,37 @@ export PRODUCER_RESTRICT_PAGE_NETWORK=1
 # quando o perfil do Windows aponta para .workspace. O cache do HyperFrames fica
 # confinado por HYPERFRAMES_CACHE_DIR e o perfil do Puppeteer por TEMP/TMP.
 
+# O chrome-headless-shell 158.0.8127.88 baixado pelo HyperFrames aborta no
+# Windows com STATUS_BREAKPOINT (2147483651 / 0x80000003) quando o sandbox do
+# Chrome esta ativo. O Chrome completo instalado inicia com sandbox e e a
+# escolha segura; nao desativamos o sandbox silenciosamente. Um caminho
+# explicito em HYPERFRAMES_BROWSER_PATH sempre tem precedencia.
+if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
+  case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*)
+      HF001_CHROME_CANDIDATES=(
+        "/c/Program Files/Google/Chrome/Application/chrome.exe"
+        "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe"
+      )
+      if [ -n "${LOCALAPPDATA:-}" ] && command -v cygpath >/dev/null 2>&1; then
+        HF001_CHROME_CANDIDATES+=("$(cygpath -u "$LOCALAPPDATA")/Google/Chrome/Application/chrome.exe")
+      fi
+      if command -v cygpath >/dev/null 2>&1; then
+        for HF001_CHROME in "${HF001_CHROME_CANDIDATES[@]}"; do
+          if [ -f "$HF001_CHROME" ]; then
+            export HYPERFRAMES_BROWSER_PATH="$(cygpath -m "$HF001_CHROME")"
+            break
+          fi
+        done
+      fi
+      unset HF001_CHROME HF001_CHROME_CANDIDATES
+      if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
+        echo "AVISO: Chrome completo nao encontrado; o chrome-headless-shell 158 pode abortar no Windows. Defina HYPERFRAMES_BROWSER_PATH." >&2
+      fi
+      ;;
+  esac
+fi
+
 # FFmpeg portavel: adiciona ao PATH quando presente (resolucao acima).
 # Em CI (Ubuntu) o FFmpeg do sistema entra pelo PATH normal.
 export HF001_FFMPEG_DIR
