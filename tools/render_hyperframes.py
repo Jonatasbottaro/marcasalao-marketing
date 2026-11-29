@@ -153,6 +153,10 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
         _diag(f'PY_SPAWN_OSERROR {type(exc).__name__}: {exc}')
         raise
     _diag(f'PY_ADAPTER_RETURNED rc={res.returncode} stdout_len={len(res.stdout or "")} stderr_len={len(res.stderr or "")}')
+    if res.stdout:
+        _diag('PY_ADAPTER_STDOUT ' + (res.stdout or '')[:600].replace('\n', '\\n'))
+    if res.stderr:
+        _diag('PY_ADAPTER_STDERR ' + (res.stderr or '')[:600].replace('\n', '\\n'))
     return res
 
 
