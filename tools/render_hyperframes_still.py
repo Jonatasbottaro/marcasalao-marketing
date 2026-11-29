@@ -108,8 +108,10 @@ def run_adapter_still(root, profile_path, workdir, out_path, tenant):
     wrapper = os.path.join(root, 'renderers', 'hyperframes', 'scripts', 'hf-adapter.sh')
     if not os.path.isfile(wrapper):
         raise render_local.InputFileError('wrapper do adaptador ausente: renderers/hyperframes/scripts/hf-adapter.sh')
+    # C1 (HF-005.9): resolve Git bash explicito (evita WSL System32/bash.exe no Windows).
+    bash_exe = render_hyperframes._resolve_bash()
     cmd = [
-        'bash', rel(root, wrapper),
+        bash_exe, rel(root, wrapper),
         '--profile-json', profile_path,
         '--root', root,
         '--tenant', tenant,
