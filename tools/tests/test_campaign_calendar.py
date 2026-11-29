@@ -23,7 +23,9 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 from unittest import mock
 from urllib.parse import parse_qs, urlparse
@@ -37,9 +39,6 @@ import tenant_validator
 
 START_DATE = "2026-11-23"
 WEEKS = 7
-CALENDAR_JSON = os.path.join(REPO_ROOT, "04-legendas", "calendario-editorial.json")
-CALENDAR_MD = os.path.join(REPO_ROOT, "04-legendas", "calendario-editorial.md")
-UTM_CSV = os.path.join(REPO_ROOT, "04-legendas", "matriz-utm-consolidada.csv")
 
 EXPECTED_CAMPAIGNS = {
     ("clinica-vital", "camp-clinica-vital-002"),
@@ -177,16 +176,47 @@ class SimulateCapacityTest(unittest.TestCase):
 class CampaignCalendarTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.result = campaign_calendar.generate_calendar(
-            START_DATE, weeks=WEEKS, root=REPO_ROOT
+        # Gera em uma raiz temporaria isolada (B25): nunca regrava os arquivos
+        # versionados de 04-legendas/. Apenas tenants/ e pacotes-publicacao/,
+        # que sao entradas somente-leitura, sao copiados para a fixture.
+        tmp_base = os.path.join(REPO_ROOT, ".workspace", "tmp")
+        os.makedirs(tmp_base, exist_ok=True)
+        cls._tmp = tempfile.mkdtemp(prefix="hf-calendar-", dir=tmp_base)
+        cls.root = cls._tmp
+        shutil.copytree(
+            os.path.join(REPO_ROOT, "tenants"), os.path.join(cls.root, "tenants")
         )
-        with open(CALENDAR_JSON, "r", encoding="utf-8") as handle:
+        shutil.copytree(
+            os.path.join(REPO_ROOT, "schemas"), os.path.join(cls.root, "schemas")
+        )
+        os.makedirs(os.path.join(cls.root, "04-legendas"), exist_ok=True)
+        shutil.copytree(
+            os.path.join(REPO_ROOT, "04-legendas", "pacotes-publicacao"),
+            os.path.join(cls.root, "04-legendas", "pacotes-publicacao"),
+        )
+        cls.calendar_json = os.path.join(
+            cls.root, "04-legendas", "calendario-editorial.json"
+        )
+        cls.calendar_md = os.path.join(
+            cls.root, "04-legendas", "calendario-editorial.md"
+        )
+        cls.utm_csv = os.path.join(
+            cls.root, "04-legendas", "matriz-utm-consolidada.csv"
+        )
+        cls.result = campaign_calendar.generate_calendar(
+            START_DATE, weeks=WEEKS, root=cls.root
+        )
+        with open(cls.calendar_json, "r", encoding="utf-8") as handle:
             cls.calendar = json.load(handle)
-        with open(CALENDAR_MD, "r", encoding="utf-8") as handle:
+        with open(cls.calendar_md, "r", encoding="utf-8") as handle:
             cls.md = handle.read()
-        with open(UTM_CSV, "r", encoding="utf-8", newline="") as handle:
+        with open(cls.utm_csv, "r", encoding="utf-8", newline="") as handle:
             cls.csv_text = handle.read()
         cls.slots = cls.calendar["slots"]
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _slot_datetime(self, slot: dict) -> datetime.datetime:
         hour, minute = slot["janelaHorarioBrt"].split("-")[0].split(":")
@@ -346,7 +376,7 @@ class CampaignCalendarTest(unittest.TestCase):
             tenant_id = slot["tenantId"]
             if tenant_id not in guardrails_by_tenant:
                 ctx = tenant_validator.load_and_validate_tenant(
-                    tenant_id, root=REPO_ROOT, strict=True
+                    tenant_id, root=self.root, strict=True
                 )
                 guardrails_by_tenant[tenant_id] = ctx["guardrails"]
             with self.subTest(slot=slot["slotId"]):
@@ -423,7 +453,7 @@ class CampaignCalendarTest(unittest.TestCase):
                 ):
                     with self.assertRaises(campaign_calendar.CampaignCalendarError) as ctx:
                         campaign_calendar.build_editorial_calendar(
-                            START_DATE, weeks=WEEKS, root=REPO_ROOT
+                            START_DATE, weeks=WEEKS, root=self.root
                         )
                 self.assertIn("GUARDRAIL_VIOLACAO", str(ctx.exception))
 
@@ -433,15 +463,15 @@ class CampaignCalendarTest(unittest.TestCase):
     # ------------------------------------------------------------------
     def test_10_cli_exit_codes(self) -> None:
         rc = campaign_calendar.main(
-            ["--start-date", START_DATE, "--weeks", "7", "--json", "--root", REPO_ROOT]
+            ["--start-date", START_DATE, "--weeks", "7", "--json", "--root", self.root]
         )
         self.assertEqual(rc, 0)
         rc_invalid = campaign_calendar.main(
-            ["--start-date", "2026-13-45", "--weeks", "4", "--json", "--root", REPO_ROOT]
+            ["--start-date", "2026-13-45", "--weeks", "4", "--json", "--root", self.root]
         )
         self.assertEqual(rc_invalid, 2)
         rc_weeks = campaign_calendar.main(
-            ["--start-date", START_DATE, "--weeks", "2", "--json", "--root", REPO_ROOT]
+            ["--start-date", START_DATE, "--weeks", "2", "--json", "--root", self.root]
         )
         self.assertEqual(rc_weeks, 1)
 
@@ -537,17 +567,17 @@ class CampaignCalendarTest(unittest.TestCase):
     # ------------------------------------------------------------------
     def test_14_idempotent_regeneration(self) -> None:
         before = {
-            "json": open(CALENDAR_JSON, "r", encoding="utf-8", newline="").read(),
-            "md": open(CALENDAR_MD, "r", encoding="utf-8", newline="").read(),
-            "csv": open(UTM_CSV, "r", encoding="utf-8", newline="").read(),
+            "json": open(self.calendar_json, "r", encoding="utf-8", newline="").read(),
+            "md": open(self.calendar_md, "r", encoding="utf-8", newline="").read(),
+            "csv": open(self.utm_csv, "r", encoding="utf-8", newline="").read(),
         }
         result = campaign_calendar.generate_calendar(
-            START_DATE, weeks=WEEKS, root=REPO_ROOT
+            START_DATE, weeks=WEEKS, root=self.root
         )
         after = {
-            "json": open(CALENDAR_JSON, "r", encoding="utf-8", newline="").read(),
-            "md": open(CALENDAR_MD, "r", encoding="utf-8", newline="").read(),
-            "csv": open(UTM_CSV, "r", encoding="utf-8", newline="").read(),
+            "json": open(self.calendar_json, "r", encoding="utf-8", newline="").read(),
+            "md": open(self.calendar_md, "r", encoding="utf-8", newline="").read(),
+            "csv": open(self.utm_csv, "r", encoding="utf-8", newline="").read(),
         }
         self.assertEqual(before, after)
         for kind in ("json", "md", "csv"):

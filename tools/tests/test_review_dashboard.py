@@ -333,27 +333,36 @@ class HelpersTest(unittest.TestCase):
 
 
 class BuildPortalTest(unittest.TestCase):
-    """Build consolidado sobre a raiz real da worktree."""
+    """Build consolidado em diretorio temporario isolado (B25)."""
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.summary = review_dashboard.build_portal(root=REPO_ROOT)
+        cls.out_rel = f".workspace/tmp/test-portal-build-{os.getpid()}"
+        cls.portal_dir = os.path.join(REPO_ROOT, *cls.out_rel.split("/"))
+        shutil.rmtree(cls.portal_dir, ignore_errors=True)
+        cls.summary = review_dashboard.build_portal(
+            root=REPO_ROOT, output_dir=cls.out_rel
+        )
         with open(
-            render_local.fs_path(os.path.join(PORTAL_DIR, "portal-data.json")),
+            render_local.fs_path(os.path.join(cls.portal_dir, "portal-data.json")),
             "r",
             encoding="utf-8",
         ) as handle:
             cls.data = json.load(handle)
 
+    @classmethod
+    def tearDownClass(cls) -> None:
+        shutil.rmtree(cls.portal_dir, ignore_errors=True)
+
     def test_04_generates_portal_files(self) -> None:
         for filename in ("index.html", "portal-data.json", "README.md"):
-            abs_path = os.path.join(PORTAL_DIR, filename)
+            abs_path = os.path.join(self.portal_dir, filename)
             self.assertTrue(os.path.isfile(render_local.fs_path(abs_path)), filename)
             info = self.summary["files"][filename]
             self.assertEqual(info["sha256"], _sha256_abs(abs_path))
             self.assertEqual(info["bytes"], os.path.getsize(render_local.fs_path(abs_path)))
         self.assertTrue(self.summary["ok"])
-        self.assertEqual(self.summary["outputDir"], "05-review-portal")
+        self.assertEqual(self.summary["outputDir"], self.out_rel)
 
     def test_05_totals_five_tenants_fourteen_campaigns(self) -> None:
         self.assertEqual(self.summary["totalTenants"], 5)
@@ -428,13 +437,13 @@ class BuildPortalTest(unittest.TestCase):
 
     def test_08_no_path_leakage_outside_root(self) -> None:
         with open(
-            render_local.fs_path(os.path.join(PORTAL_DIR, "portal-data.json")),
+            render_local.fs_path(os.path.join(self.portal_dir, "portal-data.json")),
             "r",
             encoding="utf-8",
         ) as handle:
             bruto = handle.read()
         with open(
-            render_local.fs_path(os.path.join(PORTAL_DIR, "index.html")),
+            render_local.fs_path(os.path.join(self.portal_dir, "index.html")),
             "r",
             encoding="utf-8",
         ) as handle:
@@ -455,7 +464,7 @@ class BuildPortalTest(unittest.TestCase):
                     # Worktrees compartilham o .workspace/ do checkout principal
                     # (invariante 5): referencias a relatorios locais por ".."
                     # sao legitimas. Vazamento real seria resolver fora de <RAIZ>.
-                    resolvido = os.path.realpath(os.path.join(PORTAL_DIR, valor))
+                    resolvido = os.path.realpath(os.path.join(self.portal_dir, valor))
                     self.assertTrue(
                         resolvido.startswith(base_compartilhada + os.sep)
                         or resolvido.startswith(base_local + os.sep),
@@ -467,13 +476,13 @@ class BuildPortalTest(unittest.TestCase):
             filename: self.summary["files"][filename]["sha256"]
             for filename in ("index.html", "portal-data.json", "README.md")
         }
-        resumo2 = review_dashboard.build_portal(root=REPO_ROOT)
+        resumo2 = review_dashboard.build_portal(root=REPO_ROOT, output_dir=self.out_rel)
         for filename, sha in antes.items():
             self.assertEqual(resumo2["files"][filename]["sha256"], sha, filename)
 
     def test_10_index_html_ui_markers(self) -> None:
         with open(
-            render_local.fs_path(os.path.join(PORTAL_DIR, "index.html")),
+            render_local.fs_path(os.path.join(self.portal_dir, "index.html")),
             "r",
             encoding="utf-8",
         ) as handle:
@@ -527,7 +536,7 @@ class BuildPortalTest(unittest.TestCase):
 
     def test_13_readme_documents_usage(self) -> None:
         with open(
-            render_local.fs_path(os.path.join(PORTAL_DIR, "README.md")),
+            render_local.fs_path(os.path.join(self.portal_dir, "README.md")),
             "r",
             encoding="utf-8",
         ) as handle:
@@ -840,12 +849,17 @@ class ServeFakeRootTest(unittest.TestCase):
 
 
 class ServeRealRootTest(unittest.TestCase):
-    """Servidor HTTP sobre a raiz real da worktree, em porta efemera."""
+    """Servidor HTTP sobre um portal isolado da worktree, em porta efemera."""
 
     @classmethod
     def setUpClass(cls) -> None:
-        review_dashboard.build_portal(root=REPO_ROOT)
-        cls.server = review_dashboard.make_server(root=REPO_ROOT, port=0)
+        cls.out_rel = f".workspace/tmp/test-portal-serve-{os.getpid()}"
+        cls.portal_dir = os.path.join(REPO_ROOT, *cls.out_rel.split("/"))
+        shutil.rmtree(cls.portal_dir, ignore_errors=True)
+        review_dashboard.build_portal(root=REPO_ROOT, output_dir=cls.out_rel)
+        cls.server = review_dashboard.make_server(
+            root=REPO_ROOT, port=0, portal_dir=cls.out_rel
+        )
         cls.port = cls.server.server_address[1]
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
@@ -855,6 +869,7 @@ class ServeRealRootTest(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
         cls.thread.join(timeout=5)
+        shutil.rmtree(cls.portal_dir, ignore_errors=True)
 
     def test_23_serves_real_portal(self) -> None:
         status, body, _ = _http_get(self.port, "/")
@@ -897,13 +912,19 @@ class CliTest(unittest.TestCase):
         )
 
     def test_24_build_json_exit_zero(self) -> None:
-        saida = self._run_cli("--build", "--json", "--root", REPO_ROOT)
+        out_rel = f".workspace/tmp/test-portal-cli-{os.getpid()}"
+        out_abs = os.path.join(REPO_ROOT, *out_rel.split("/"))
+        shutil.rmtree(out_abs, ignore_errors=True)
+        saida = self._run_cli(
+            "--build", "--json", "--output-dir", out_rel, "--root", REPO_ROOT
+        )
         self.assertEqual(saida.returncode, 0, saida.stderr)
         resumo = json.loads(saida.stdout)
         self.assertTrue(resumo["ok"])
         self.assertEqual(resumo["totalTenants"], 5)
         self.assertEqual(resumo["totalCampaigns"], 14)
         self.assertEqual(len(resumo["files"]), 3)
+        shutil.rmtree(out_abs, ignore_errors=True)
 
     def test_25_requires_exactly_one_mode(self) -> None:
         saida = self._run_cli("--root", REPO_ROOT)
@@ -933,5 +954,4 @@ class CliTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
 
