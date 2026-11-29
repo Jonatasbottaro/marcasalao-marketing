@@ -156,6 +156,10 @@ class MultiFormatTestBase(StudioTestBase):
         status, data = self.request('POST', '/api/works/create', {
             'id': work_id, 'name': 'Trabalho multiformato', 'project': project_rel or PROJECT_REL,
             'template': 'blank', 'overwrite': True,
+            # Estes testes cobrem a matriz multiformato do motor FFmpeg. O
+            # adaptador HyperFrames tem suite dedicada e trata um perfil nativo
+            # por projeto; fixar FFmpeg aqui mantem o alvo do teste explicito.
+            'renderer': {'adapter': 'ffmpeg'},
         })
         self.assertEqual(status, 200, data)
         return data
