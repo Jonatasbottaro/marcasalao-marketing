@@ -42,6 +42,22 @@ function emit(payload, exitCode) {
     process.exitCode = exitCode
 }
 
+// C1 (HF-005.7): um throw nao tratado (síncrono ou rejeicao de promessa) antes de
+// qualquer emit() deixava o wrapper Python sem veredito (adapterVerdict null) e com
+// stderr vazio no Windows. Aqui garantimos um veredito estruturado com o codigo
+// causal preservado (nao um ADAPTER_FAILED generico): o detail carrega a mensagem e
+// o fim do stack, sem segredos. Os codigos de falha especificos (2..6) seguem nos
+// pontos de emit() existentes e nao chegam aqui.
+function reportUncaught(label, error) {
+    const message = String((error && error.message) || error)
+    const stack = String((error && error.stack) || '')
+    const detail = (message + (stack ? '\n' + stack.split('\n').slice(0, 6).join('\n') : '')).slice(-4000)
+    emit({ ok: false, failureCode: 'ADAPTER_FAILED', error: `${label}: ${message}`, detail }, 1)
+    process.exit(1)
+}
+process.on('uncaughtException', (error) => reportUncaught('excecao nao tratada', error))
+process.on('unhandledRejection', (error) => reportUncaught('rejeicao nao tratada', error))
+
 function parseArgs(argv) {
     const args = {
         profileJson: null,
