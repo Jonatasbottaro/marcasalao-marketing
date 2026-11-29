@@ -135,8 +135,9 @@ do titular.
 
 ## 8. Cache e armazenamento
 
-Os caches novos da tarefa ficam em `.workspace/tmp/hf0054/` (`hyperframes-cache` com
-303.829.235 bytes no fechamento). Os caches legados **preexistentes** fora da raiz
+Os caches novos da tarefa ficavam em `.workspace/tmp/hf0054/` (`hyperframes-cache` com
+303.829.235 bytes no fechamento) e foram removidos na limpeza final; os logs de evidência
+foram preservados. Os caches legados **preexistentes** fora da raiz
 continuam:
 
 - `%USERPROFILE%\.cache\hyperframes`: 324.418.224 bytes, 2.068 arquivos.
