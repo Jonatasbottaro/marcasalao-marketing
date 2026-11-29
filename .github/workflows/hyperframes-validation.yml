@@ -69,6 +69,19 @@ jobs:
           test -f node_modules/hyperframes/bin/hyperframes.mjs
           test -f node_modules/@hyperframes/producer/package.json
 
+      # No Ubuntu nao ha Chrome completo; o shell headless evita o crash do
+      # Chrome de sistema (Target closed) observado no primeiro run. No Windows
+      # o shell 158 aborta com sandbox, entao o passo e exclusivo de Linux.
+      - name: Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)
+        if: runner.os == 'Linux'
+        working-directory: renderers/hyperframes
+        run: |
+          ./node_modules/.bin/browsers install chrome-headless-shell@158.0.8127.88 --path "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser"
+          BROWSER="$(find "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser" -type f -name chrome-headless-shell | head -1)"
+          test -n "$BROWSER"
+          test -x "$BROWSER"
+          echo "HYPERFRAMES_BROWSER_PATH=$BROWSER" >> "$GITHUB_ENV"
+
       - name: Contratos Python (schemas e tenants)
         run: python -m unittest tools.tests.test_tenant_contracts -v
 
