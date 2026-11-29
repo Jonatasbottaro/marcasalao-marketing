@@ -66,7 +66,9 @@ jobs:
       - name: Setup Node (ponte TypeScript)
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          # C1 (HF-005.8): Node 22 + Chrome 158 no Windows quebra o launch standalone
+          # do `hyperframes check` (STATUS_BREAKPOINT 0x80000003); Node 24 passa.
+          node-version: '24'
           cache: npm
           cache-dependency-path: platform/package-lock.json
 
