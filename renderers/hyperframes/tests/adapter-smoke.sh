@@ -39,10 +39,14 @@ shutil.copytree(project, changed, ignore=shutil.ignore_patterns('.hyperframes'))
 with (changed / 'narration-pt-br.txt').open('a', encoding='utf-8') as handle:
     handle.write('\nalteracao nao revisada\n')
 PY
-bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
+if ! bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
   --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
   --workdir "$NATIVE_PROJECT" --native-project "$NATIVE_PROJECT" \
-  --skip-check --skip-render > "$RUN_DIR/native-veredito.json"
+  --skip-check --skip-render > "$RUN_DIR/native-veredito.json"; then
+  echo "FAIL: projeto nativo base falhou; veredito abaixo" >&2
+  cat "$RUN_DIR/native-veredito.json" >&2 || true
+  exit 1
+fi
 set +e
 bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
   --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
