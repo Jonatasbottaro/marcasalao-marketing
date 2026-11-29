@@ -264,8 +264,21 @@ def gate_unit_tests(root: str, full: bool = False, smoke: bool = False) -> dict:
         result["totalModules"] = len(payload.get("modules") or [])
         result["archivesGuard"] = payload.get("archivesGuard")
     if not ok:
-        tail = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
-        raise GateError("TESTES_FALHARAM", f"run_tests.py {group} reprovou", tail)
+        # Prioriza os nomes reais dos testes que falharam (failureNames por grupo),
+        # que o run_tests.py --json carrega em results[].failureNames. O tail cego
+        # das ultimas linhas apanhava apenas o fim do array de modulos render e
+        # escondia a causa raiz (B1 do HF-005.7). Cai no tail so quando o payload
+        # nao traz failureNames (ex.: worker sem resultado).
+        details: list[str] = []
+        if payload is not None:
+            for grp in payload.get("results") or []:
+                names = grp.get("failureNames") or []
+                if names:
+                    details.append(f"[{grp.get('group', '?')}] {len(names)} falha(s):")
+                    details.extend(f"  - {name}" for name in names)
+        if not details:
+            details = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
+        raise GateError("TESTES_FALHARAM", f"run_tests.py {group} reprovou", details)
     return result
 
 
