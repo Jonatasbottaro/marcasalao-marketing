@@ -116,12 +116,12 @@ STUDIO_ROUTE_PUBLIC = '/booking/'
 STUDIO_ROUTE_MANAGER = '/gestor/'
 STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
 <style>
-#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}
 #studio-tenant-bar label{display:block;margin:4px 0}
-#studio-tenant-bar select{width:100%;background:#0b0f14;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px}
+#studio-tenant-bar select{width:100%;background:#0b0f14;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px;pointer-events:auto}
 #studio-tenant-bar .studio-muted{color:#8b949e}
 #studio-tenant-bar .studio-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;border:1px solid #30363d}
-#studio-tenant-bar button{margin-top:6px;background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer}
+#studio-tenant-bar button{margin-top:6px;background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;pointer-events:auto}
 #studio-tenant-alert{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:10000;display:none;max-width:78vw;background:#3d1214;border:1px solid #f85149;color:#ffdcdc;border-radius:8px;padding:10px 14px;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 </style>
 <div id="studio-tenant-bar">
