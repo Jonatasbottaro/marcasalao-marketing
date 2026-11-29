@@ -92,6 +92,24 @@ jobs:
           command -v node
           command -v python
 
+      # A suite da platform exercita o adaptador HyperFrames (multiformato e
+      # Video Studio). Sem o runtime e o navegador headless, esses testes
+      # falham no primeiro render; instalar aqui mantem a prova real e sem
+      # skips, no mesmo contrato do gate dedicado do motor.
+      - name: Instalar runtime HyperFrames para os testes de integracao
+        working-directory: renderers/hyperframes
+        run: npm ci
+
+      - name: Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)
+        if: runner.os == 'Linux'
+        working-directory: renderers/hyperframes
+        run: |
+          ./node_modules/.bin/browsers install chrome-headless-shell@158.0.8127.88 --path "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser"
+          BROWSER="$(find "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser" -type f -name chrome-headless-shell | head -1)"
+          test -n "$BROWSER"
+          test -x "$BROWSER"
+          echo "HYPERFRAMES_BROWSER_PATH=$BROWSER" >> "$GITHUB_ENV"
+
       - name: Instalar e compilar a ponte TypeScript
         working-directory: platform
         run: |
