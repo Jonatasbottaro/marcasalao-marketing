@@ -87,13 +87,17 @@ print('PASS projeto nativo: hash allowlist aceito; alteracao e referencia remota
 PY
 
 echo "== adaptador: compose + check + render draft =="
-python "$ROOT/tools/render_hyperframes.py" \
+if ! python "$ROOT/tools/render_hyperframes.py" \
   --input "$REQUEST" \
   --root "$ROOT" \
   --profile instagram-reels-video \
   --quality draft \
   --workdir "$RUN_DIR/composicao" \
-  --out "$RUN_DIR/video.mp4" > "$RUN_DIR/veredito.json"
+  --out "$RUN_DIR/video.mp4" > "$RUN_DIR/veredito.json"; then
+  echo "FAIL: ponte do adaptador falhou; veredito abaixo" >&2
+  cat "$RUN_DIR/veredito.json" >&2 || true
+  exit 1
+fi
 python - "$RUN_DIR/veredito.json" <<'PY'
 import json, sys
 with open(sys.argv[1], encoding='utf-8') as handle:

@@ -7,4 +7,30 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=../config/env.sh
 source "$SCRIPT_DIR/../config/env.sh"
-exec node "$SCRIPT_DIR/../adapter/hf_adapter.mjs" "$@"
+
+# No Windows, o Node e um processo nativo e nao resolve o PATH estilo MSYS
+# (/c/...). Localiza o FFmpeg que o bash enxerga e o entrega ao Node tambem na
+# forma Windows, sem reescrever o PATH inteiro. No Ubuntu o cygpath nao existe
+# e o PATH do runner ja e nativo.
+HF_FFMPEG_NODE_DIR="${HF001_FFMPEG_DIR:-}"
+if [ -z "$HF_FFMPEG_NODE_DIR" ] || [ ! -d "$HF_FFMPEG_NODE_DIR" ]; then
+  HF_FFMPEG_BIN="$(command -v ffmpeg || true)"
+  if [ -n "$HF_FFMPEG_BIN" ]; then
+    HF_FFMPEG_NODE_DIR="$(dirname "$HF_FFMPEG_BIN")"
+  fi
+fi
+HF_NODE_BIN="$(command -v node || true)"
+if [ -n "$HF_FFMPEG_NODE_DIR" ] && [ -d "$HF_FFMPEG_NODE_DIR" ] && command -v cygpath >/dev/null 2>&1; then
+  if HF_FFMPEG_WIN="$(cygpath -w "$HF_FFMPEG_NODE_DIR" 2>/dev/null)"; then
+    export PATH="$HF_FFMPEG_WIN;$PATH"
+    # O CLI recusa binarios dentro do projeto no PATH por politica de confianca;
+    # o caminho explicito e o contrato suportado para o FFmpeg portavel local.
+    if [ -f "$HF_FFMPEG_NODE_DIR/ffmpeg.exe" ]; then
+      export HYPERFRAMES_FFMPEG_PATH="$(cygpath -w "$HF_FFMPEG_NODE_DIR/ffmpeg.exe")"
+    fi
+    if [ -f "$HF_FFMPEG_NODE_DIR/ffprobe.exe" ]; then
+      export HYPERFRAMES_FFPROBE_PATH="$(cygpath -w "$HF_FFMPEG_NODE_DIR/ffprobe.exe")"
+    fi
+  fi
+fi
+exec "${HF_NODE_BIN:-node}" "$SCRIPT_DIR/../adapter/hf_adapter.mjs" "$@"
