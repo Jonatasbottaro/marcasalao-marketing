@@ -131,12 +131,28 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
         cmd.extend(['--out', out_path])
     if args.skip_render:
         cmd.append('--skip-render')
+
+    def _diag(marker):
+        target = os.environ.get('HF005_DIAG')
+        if not target:
+            return
+        try:
+            with open(target, 'a', encoding='utf-8') as handle:
+                handle.write(f'{marker}\n')
+        except OSError:
+            pass
+
+    _diag(f'PY_RUN_ADAPTER wrapper={wrapper} exists={os.path.isfile(wrapper)}')
     try:
         res = subprocess.run(cmd, capture_output=True, text=True,
                              encoding='utf-8', errors='replace',
                              timeout=ADAPTER_TIMEOUT_SECONDS, env=env)
     except subprocess.TimeoutExpired:
         raise produce_video.build_video.DeliveryError('adaptador excedeu o tempo limite')
+    except OSError as exc:
+        _diag(f'PY_SPAWN_OSERROR {type(exc).__name__}: {exc}')
+        raise
+    _diag(f'PY_ADAPTER_RETURNED rc={res.returncode} stdout_len={len(res.stdout or "")} stderr_len={len(res.stderr or "")}')
     return res
 
 
