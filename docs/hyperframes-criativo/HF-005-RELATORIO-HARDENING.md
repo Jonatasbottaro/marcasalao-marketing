@@ -688,8 +688,11 @@ multiplataforma.
 | `be733b1c84323c7bfe6c18cfb34f0cb164d7ed52` | Guarda de rede RIP-02, preload, adaptador e 3 testes |
 | `760d8efffe3b385f2227fe14da76c29400ab3618` | Isolamento B25 de calendário, portal, dashboard e publicação |
 | `0919171b90dda11798a65d72e4d3a34aecde9983` | Relatório §16, estado, handoffs, backlog, plano, evidências e READMEs |
+| `42d34e0` | Registro do push e fechamento R1/R2/R3 |
+| `abf4909` | Normalização LF dos documentos atualizados |
+| `a548121` | Restauração do conteúdo exato da cena 4 para preservar o hash `cc36aeab…c9c3` |
 
-O push normal foi aceito em etapas: `e8207da..0919171` com os quatro commits técnicos e,
-em seguida, os commits documentais de fechamento. O HEAD local e o remoto são o mesmo SHA
-(conferir `git log -1`); não houve force, merge, rebase, reset ou limpeza destrutiva. A
-`main` não foi alterada.
+O HEAD final é o commit documental que contém esta tabela (conferir `git log -1`). O push
+normal foi aceito em etapas: `e8207da..0919171` com os quatro commits técnicos e, em
+seguida, os commits documentais e o ajuste de hash. O HEAD local e o remoto são o mesmo
+SHA; não houve force, merge, rebase, reset ou limpeza destrutiva. A `main` não foi alterada.
