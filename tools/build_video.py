@@ -151,16 +151,30 @@ def probe_media(path, timeout=None):
     em segundos, uma sondagem travada vira falha controlada e curta.
     """
     ffprobe = get_ffprobe()
-    try:
-        res = subprocess.run(
-            [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", _probe_path(path)],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        raise DeliveryError(f"ffprobe excedeu o tempo limite ao inspecionar: {os.path.basename(str(path))}")
-    if res.returncode != 0:
-        raise DeliveryError(f"ffprobe falhou ao inspecionar o artefato: {os.path.basename(str(path))}")
-    return json.loads(res.stdout)
+    # O prefixo `\\?\` socorre o ffprobe portavel 4.0.2 em caminhos longos, mas
+    # pode fazer o ffprobe 6.1 do sistema (usado no CI) falhar na mesma entrada.
+    # Tenta primeiro o caminho canonico; se falhar e o prefixo foi aplicado,
+    # repete sem ele. Em Linux nada muda (prefixo nunca e aplicado).
+    candidates = [_probe_path(path)]
+    plain = str(path)
+    if candidates[0] != plain:
+        candidates.append(plain)
+    last_err = ''
+    for candidate in candidates:
+        try:
+            res = subprocess.run(
+                [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", candidate],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            raise DeliveryError(f"ffprobe excedeu o tempo limite ao inspecionar: {os.path.basename(str(path))}")
+        if res.returncode == 0:
+            return json.loads(res.stdout)
+        last_err = (res.stderr or '').strip()
+    raise DeliveryError(
+        f"ffprobe falhou ao inspecionar o artefato: {os.path.basename(str(path))}"
+        + (f" ({last_err[-200:]})" if last_err else "")
+    )
 
 
 def validate_mp4(path, width, height, fps, duration, duration_tolerance=0.2, timeout=None):
