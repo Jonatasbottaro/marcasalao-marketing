@@ -21,7 +21,7 @@
  * Exit codes: 0 ok; 2 uso; 3 entrada/guardrails; 4 check; 5 render/snapshot; 6 ffprobe.
  */
 
-import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync, writeSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,7 +38,11 @@ const HF_CLI = path.join(RUNTIME_DIR, 'node_modules', 'hyperframes', 'bin', 'hyp
 const NETWORK_GUARD_PRELOAD = path.join(RUNTIME_DIR, 'adapter', 'page-network-guard.cjs')
 
 function emit(payload, exitCode) {
-    process.stdout.write(JSON.stringify(payload) + '\n')
+    // C1 (HF-005.7): escrita sincrona no fd 1. process.stdout.write e assincrono e,
+    // em pipes do Windows, o buffer podia nao ser drenado antes de process.exit(),
+    // deixando o wrapper Python sem veredito (adapterVerdict null) justamente no
+    // caminho de erro nao tratado (exit 1). writeSync garante a entrega antes do exit.
+    writeSync(1, JSON.stringify(payload) + '\n')
     process.exitCode = exitCode
 }
 
