@@ -164,5 +164,9 @@ Consultar [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md), [EVIDENCIAS.md](EVIDENCIAS.m
 - Se o render falhar com `spawn EPERM` ou o navegador não abrir, o ambiente está
   restringindo processos; registre o bloqueio e rode em estação sem essa restrição. Não
   desligue a checagem de rede para "resolver".
+- Para enviar a branch, autentique com Git Credential Manager ou `gh auth login`. Se o Git
+  falhar com `SEC_E_NO_CREDENTIALS`, use `git -c http.sslBackend=openssl ...` (não desligue
+  `http.sslVerify`). Se o servidor responder 401, a credencial está inválida: reautentique;
+  não force push. Diagnóstico completo no relatório §15.2.
 
 Detalhes e risco residual: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

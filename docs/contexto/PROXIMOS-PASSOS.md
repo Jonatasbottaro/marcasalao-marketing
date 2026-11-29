@@ -9,10 +9,12 @@ Branch `codex/hyperframes-hardening-hf005` no worktree
 1. **HF005-R1/R2 (P0):** em estação sem restrição de sandbox, rodar `check`, `snapshot`,
    `render` e a suíte ampla; provar os vetores de rede da seção 6.3 com servidor local e
    controle positivo; registrar logs. Nada disso foi executado aqui.
-2. **HF005-R3 (P0):** obter credencial e enviar a branch por push normal; conferir HEAD
-   local = remoto. O push falhou por `schannel SEC_E_NO_CREDENTIALS`.
+2. **HF005-R3 (P0):** reautenticar no GitHub pelo fluxo oficial (Git Credential Manager ou
+   `gh auth login`) e repetir o push normal. O TLS funciona com `http.sslBackend=openssl`,
+   mas a credencial armazenada é recusada com HTTP 401; ver relatório §15.2.
 3. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
-4. **P1:** verificar licença comercial do GSAP/HyperFrames e decidir Arial → Arimo (B06).
+4. **P1:** licenças GSAP/HyperFrames verificadas (relatório §15.5); resta decidir
+   Arial → Arimo (B06) e, se houver distribuição externa, obter parecer humano.
 5. Não integrar à `main`, não publicar, não agendar e não refazer o ZIP sem mudança de
    artefato.
 
