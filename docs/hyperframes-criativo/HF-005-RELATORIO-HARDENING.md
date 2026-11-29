@@ -33,8 +33,8 @@ foi alterado. Logs e fixtures desta rodada vivem em `.workspace/logs/hf005/` e
 | RIP-02 / B18 — validação de rede insuficiente para URLs dinâmicas | Média/Alta | **CORREÇÃO PARCIAL**: guarda fail-closed no adaptador e política de rede provada por leitura do runtime; prova de execução (navegador) **NÃO OBTIDA** neste ambiente |
 | RIP-03 / B19 — `data:`/`blob:`/protocolos sem política explícita | Baixa | **CORRIGIDO**; 6 testes |
 | ACH-01 — hash nativo dependia de fim de linha (LF × CRLF) | Alta (portabilidade/integração) | **REPRODUZIDO E CORRIGIDO**; allowlist histórica preservada; 2 testes |
-| Revisão visual, editorial e comercial da campanha v4 | — | **PENDENTE** (aprovações humanas) |
-| Regressão de render (`check`/`snapshot`/`render`) | — | **NÃO EXECUTADA** neste ambiente; `spawn EPERM` confirmado também com Chrome do sistema (§15.6) |
+| Revisão visual, editorial e comercial da campanha v4 | — | **PARCIAL**: stills reais revisados; achado P1 de recorte na cena 4; aprovações visuais/editoriais/comerciais seguem **PENDENTES** |
+| Regressão de render (`check`/`snapshot`/`render`) | — | **EXECUTADA na HF-005.1** com aprovação de acesso amplo: `check` 0 erros e MP4 real 1080×1920/30 fps/H.264/24 s/sem áudio (§15.8); no sandbox padrão continua `spawn EPERM` |
 | Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.1**: 433 testes, 1 falha pré-existente corrigida (§15.4), 226 erros ambientais de `tempfile`/sandbox, 1 skip |
 | Push da branch | — | **REALIZADO na HF-005.1**: branch publicada e rastreando a origin; diagnóstico e desfecho em §15.2 |
 
@@ -287,11 +287,22 @@ humana**; nenhuma identidade de marca foi alterada nesta rodada.
 
 ## 12. Revisão visual da campanha v4
 
-**Não executada nesta sessão.** Não há stills do vídeo v4 neste worktree; os PNGs
-disponíveis em `renderers/hyperframes/deliverables/` são cards estáticos de outra peça.
-Sem render não há quadros novos para revisar, e a aprovação visual não pode ser inferida
-de documento. As três aprovações humanas (visual, editorial e comercial) permanecem
-**PENDENTES**, como exige o escopo.
+Na HF-005.1 o render real foi obtido (§15.8) e sete quadros foram extraídos e inspecionados
+(1 s, 2 s, 6 s, 10 s, 14 s, 16 s, 20 s, 22,5 s e 23,5 s). A composição é legível no geral,
+mas há um **defeito P1**: na cena 4 (12–16 s), o mockup de "Detalhes do agendamento" está
+deslocado para a esquerda e o conteúdo interno é cortado pela borda do card — "Cliente"
+aparece como "liente", "Mechas" como "echas" e os ícones de serviço/profissional ficam
+parcialmente fora do quadro. Também há um **P2 tipográfico**: na cena 1 o sublinhado
+amarelo cruza os descendentes de "mais organizada.".
+
+Os quadros de fronteira (4 s, 8 s, 20 s) mostram só o chrome e o fundo; nos pontos médios
+as cenas estão completas, então isso é o intervalo de entrada da cena, não perda de
+conteúdo. Não há legenda narrativa queimada, o TXT de narração está em
+`04-legendas/hf-piloto-001-narracao-reel.txt` e não foi gerado SRT, conforme VIDEO CLEAN.
+
+As três aprovações humanas (visual, editorial e comercial) permanecem **PENDENTES**; a
+revisão acima é técnica e não substitui aprovação. O defeito P1 deve ser corrigido antes
+de qualquer uso do vídeo como peça final (B26).
 
 ## 13. Portabilidade, CI e desempenho
 
@@ -427,13 +438,20 @@ Licença é questão jurídica: esta auditoria registra o texto aplicável e as 
 emite parecer**. Antes de distribuição comercial fora do uso de marketing, recomenda-se
 verificação humana (HF005-R6/B20).
 
-### 15.6 O que continua bloqueado
+### 15.6 Limite de ambiente e como o render foi desbloqueado
 
-`hyperframes check` executou o lint e falhou em `check_runtime_failure: spawn EPERM` ao abrir
-o Chrome; o mesmo ocorre com `PUPPETEER_EXECUTABLE_PATH` apontando para o Chrome do sistema.
-O sandbox nega o `spawn` com pipes usado pelo Puppeteer, então **não há** `snapshot`, MP4,
-prova de comportamento de rede (RIP-02) nem revisão visual nesta estação. RIP-02 permanece
-aberto; a análise de código da seção 6 não foi promovida a prova de execução.
+No sandbox padrão, `hyperframes check` falha em `check_runtime_failure: spawn EPERM` ao abrir
+o Chrome — inclusive com `PUPPETEER_EXECUTABLE_PATH` apontando para o Chrome do sistema —
+porque o sandbox nega o `spawn` com pipes usado pelo Puppeteer. O mesmo bloqueio atinge
+`snapshot` e `render`.
+
+Com **aprovação explícita de acesso amplo, concedida por operação nesta sessão**, o Chromium
+iniciou e o `check` passou (0 erros, aviso esperado `film_silent`). O render real também
+foi concluído (§15.8). Essa aprovação não alterou a política padrão do ambiente, não
+desligou TLS nem a guarda de rede e não vale para execuções futuras: cada nova execução
+volta a exigir aprovação. A prova de execução de RIP-02 continua **NÃO OBTIDA**, porque a
+composição não faz requisições de rede; a análise de código da seção 6 segue sem promoção
+a prova de runtime.
 
 ### 15.7 Commits desta continuação
 
@@ -442,5 +460,48 @@ aberto; a análise de código da seção 6 não foi promovida a prova de execuç
 | Correção de `uniqueItems` em `tools/tenant_validator.py` | `fb077fd` |
 | Atualização documental da HF-005.1 | `e3ae061` (e o ajuste de push logo após) |
 | Push da branch | exit 0; `origin/codex/hyperframes-hardening-hf005` = HEAD local |
+| Registro do render real e dos achados visuais | commit documental imediatamente após `5779f36` |
 
 Nenhum arquivo temporário, log, token ou artefato de render foi incluído.
+
+### 15.8 Render real do Reel v4 e revisão de quadros
+
+O `check` e o `render` rodaram dentro de
+`renderers/hyperframes/compositions/marca-salao/reel-v4`, com o binário local do
+HyperFrames 0.9.103, `PRODUCER_RESTRICT_PAGE_NETWORK=1`, `HYPERFRAMES_FFMPEG_PATH` e
+`HYPERFRAMES_FFPROBE_PATH` apontando para o FFmpeg portátil de `.workspace/tools/ffmpeg`.
+Para não gravar fora da raiz, `TMP`/`TEMP` foram redirecionados para
+`.workspace/tmp/hf005/render-tmp`. A primeira tentativa, antes desse redirecionamento,
+usou o `%TEMP%` padrão do HyperFrames (`hf-render-*`) e falhou ao abrir a saída; os
+diretórios efêmeros não permanecem no disco (verificado após a execução).
+
+Saída: `.workspace/tmp/hf005/output/reel-v4-hf0051.mp4` (5.305.597 bytes), log em
+`.workspace/logs/hf005/hf-render-hf0051.log`. `ffprobe`:
+
+| Propriedade | Valor |
+|---|---|
+| Codec | H.264 (`h264`), `yuv420p` |
+| Resolução | 1080 × 1920 |
+| Taxa de quadros | 30/1 |
+| Duração | 24,000 s |
+| Faixas | **1 vídeo, 0 áudio** |
+| Bitrate | 1.768.532 bit/s |
+
+O hash do projeto nativo foi reconferido depois do render:
+`db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`, 23 arquivos —
+idêntico à allowlist; os artefatos `.hyperframes/` não entram no inventário.
+
+Stills extraídos em `.workspace/tmp/hf005/review/` (não versionados). Achados:
+
+| Tempo | Cena | Observação |
+|---|---|---|
+| 2 s | 1 | Composição completa; sublinhado amarelo cruza os descendentes de "mais organizada." (**P2**) |
+| 6 s | 2 | Card de agenda legível; conteúdo interno termina na borda do card (esperado) |
+| 10 s | 3 | Timeline e faixa 09:00–12:30 legíveis |
+| 14 s / 16 s | 4 | **P1**: mockup deslocado à esquerda; "Cliente", "Mechas e iluminação" e ícones cortados |
+| 22,5 s / 23,5 s | 5 | Endcard legível, contraste e hierarquia adequados |
+
+Não há legendas narrativas queimadas. O roteiro está em
+`04-legendas/hf-piloto-001-narracao-reel.txt` (5 cenas, 24 s) e **não** foi gerado SRT,
+conforme a política VIDEO CLEAN. O P1 visual está registrado como B26 e impede tratar o
+vídeo como peça final, mas não invalida a prova técnica de render.

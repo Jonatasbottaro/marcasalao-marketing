@@ -181,7 +181,7 @@ só retomar trabalho quando houver solicitação explícita.
 | `main` | `7f1c7ffd9d197e380c6a77a239a1a234d18bda57`, ancestral; branch 46 à frente, 0 atrás |
 | Working tree | commits de código/testes e documentação; conferir `git status --short` no fechamento |
 | Push | **realizado**: branch publicada e rastreando a origin após reautenticação; SHA local = remoto, sem force (relatório §15.2) |
-| Render/regressão completa | **não executados** neste ambiente (spawn de navegador negado) |
+| Render/regressão completa | **check e render do Reel v4 executados** com aprovação de acesso amplo (§15.8); P1 visual na cena 4; PENDENTE: snapshot de rede (RIP-02) e Ubuntu |
 | Aprovações humanas | **pendentes** (visual, editorial, comercial) |
 
 O relatório canônico é [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

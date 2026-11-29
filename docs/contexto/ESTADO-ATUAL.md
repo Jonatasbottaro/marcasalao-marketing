@@ -11,8 +11,10 @@ Entregue nesta rodada: correção completa do RIP-01 (contenção por caminho f�
 incluindo junction no Windows), correção completa do RIP-03 (política de `data:`/`blob:`/
 protocolos), guarda fail-closed de rede no adaptador (RIP-02) e correção do hash nativo
 instável entre LF/CRLF (ACH-01), preservando a allowlist `db2ffe0a…`. A suíte de segurança
-tem 15 testes, 15 aprovados. A regressão de `check`/`snapshot`/`render` e a prova de
-execução de rede ficaram bloqueadas pelo sandbox desta estação (`spawn EPERM`); o push
+tem 15 testes, 15 aprovados. No sandbox padrão, `check`/`snapshot`/`render` continuam
+bloqueados (`spawn EPERM`); com **aprovação de acesso amplo por operação** o `check` passou e
+o Reel v4 foi renderizado de verdade (H.264, 1080×1920, 30 fps, 24 s, zero áudio), com P1
+visual na cena 4 (§15.8 do relatório). A prova de execução de RIP-02 segue não obtida. O push
 chegou a ser bloqueado por credencial (HTTP 401; Schannel isolado com OpenSSL, sem desligar
 TLS) e foi **concluído após reautenticação**: a branch rastreia a origin e o SHA local é igual
 ao remoto. Na continuação HF-005.1 a suíte `--fast` rodou com 433 testes, 0 falhas de

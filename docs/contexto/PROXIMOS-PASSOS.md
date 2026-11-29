@@ -6,9 +6,11 @@ Branch `codex/hyperframes-hardening-hf005` no worktree
 `<RAIZ>/.workspace/worktrees/hf005`. Estado e achados:
 [../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
 
-1. **HF005-R1/R2 (P0):** em estação sem restrição de sandbox, rodar `check`, `snapshot`,
-   `render` e a suíte ampla; provar os vetores de rede da seção 6.3 com servidor local e
-   controle positivo; registrar logs. Nada disso foi executado aqui.
+1. **HF005-R1 parcial / R2 aberto:** `check` e `render` do Reel v4 foram executados com
+   aprovação de acesso amplo por operação (§15.8); a suíte `--fast` rodou com 226 erros
+   ambientais de `tempfile`. Faltam: `snapshot`, prova de rede da seção 6.3 com servidor
+   local e controle positivo, regressão em Ubuntu e correção do P1 visual da cena 4 (B26).
+   O sandbox padrão continua negando o navegador.
 2. **HF005-R3 — CONCLUÍDO:** após reautenticação, o push normal publicou a branch e o SHA
    local é igual ao remoto (`origin/codex/hyperframes-hardening-hf005`), sem force. Restam
    R1/R2 e as aprovações humanas.

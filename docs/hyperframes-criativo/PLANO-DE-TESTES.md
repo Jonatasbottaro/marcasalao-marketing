@@ -67,7 +67,7 @@ a leitura de subprocesso usa `encoding="utf-8", errors="replace"`.
 | S02 | RIP-03: data URI, blob por contexto, protocolos, query/traversal, `file:`, ausente | **PASSOU** | mesmo arquivo, 6 casos |
 | S03 | ACH-01: hash nativo igual em LF e CRLF; bytes de mídia/JS significativos | **PASSOU** | mesmo arquivo, 2 casos |
 | S04 | Guarda de caminho ponta a ponta no adaptador | **PASSOU**: `PATH_ESCAPE` exit 3 para `workdir` e `out` via junction; caminho interno segue | `.workspace/logs/hf005/rip01-adapter-guard.log` |
-| S05 | Regressão de `check`/`snapshot`/`render` e suíte ampla | **PARCIAL (HF-005.1)**: suíte `--fast` 433 testes, 0 falhas de asserção, 226 erros ambientais, 1 skip; `check` ainda falha com `spawn EPERM` | `.workspace/logs/hf005/regression-fast-2.log`; `.workspace/logs/hf005/hf-check2.log` |
+| S05 | Regressão de `check`/`snapshot`/`render` e suíte ampla | **PARCIAL (HF-005.1)**: suíte `--fast` 433 testes, 0 falhas de asserção, 226 erros ambientais, 1 skip; `check` **PASSOU** e render real **CONCLUÍDO** com aprovação de acesso amplo (MP4 1080×1920/30 fps/H.264/24 s/0 áudio); P1 visual na cena 4 | `.workspace/logs/hf005/regression-fast-2.log`; `.workspace/logs/hf005/hf-check-escalated.log`; `.workspace/logs/hf005/hf-render-hf0051.log` |
 | S06 | Validador de schema rejeita duplicata em `nativeProjectSha256Allowlist` | **PASSOU**: `uniqueItems` implementado; 10/10 do módulo de contratos | `.workspace/logs/hf005/tenant-suite.log` |
 
 Execução direta: `node renderers/hyperframes/tests/security.test.mjs` (o runner

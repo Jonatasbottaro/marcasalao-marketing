@@ -186,6 +186,10 @@ Isto prova o estado documental desta estação, não qualidade visual nem autori
 | Push (fase bloqueada) | diagnóstico no relatório §15.2 | TLS OpenSSL OK; credencial recusada com HTTP 401; helper bloqueado por pipe nomeado |
 | Push (desfecho) | `.workspace/logs/hf005/push-hf005-2.log` | exit 0; branch remota criada; tracking configurado; sem force push |
 | Licenças | relatório §15.5 | GSAP “No Charge” e HyperFrames Apache-2.0 verificadas em fontes oficiais |
+| Render real (check) | `.workspace/logs/hf005/hf-check-escalated.log` | 0 erros de layout/motion, 42/42 contrastes AA, aviso esperado `film_silent` |
+| Render real (MP4) | `.workspace/logs/hf005/hf-render-hf0051.log`; MP4 em `.workspace/tmp/hf005/output/reel-v4-hf0051.mp4` | H.264, 1080×1920, 30 fps, 24 s, 1 faixa de vídeo e 0 de áudio; hash nativo inalterado |
+| Revisão visual | `.workspace/tmp/hf005/review/still-*.png` / `mid-*.png` | cenas 1–3 e endcard legíveis; **P1** na cena 4 (mockup cortado à esquerda); **P2** no sublinhado da cena 1 |
 
-Não há novo MP4, PNG ou ZIP da HF-005. O MP4 reconciliado e o ZIP `8e62383e…` continuam
-sendo artefatos históricos da HF-004.1, não resultados desta rodada.
+O MP4 `reel-v4-hf0051.mp4` é evidência técnica da HF-005.1 e permanece em `.workspace/`
+(não versionado). O MP4 reconciliado e o ZIP `8e62383e…` continuam sendo artefatos
+históricos da HF-004.1, não resultados desta rodada.

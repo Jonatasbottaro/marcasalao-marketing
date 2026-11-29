@@ -84,11 +84,12 @@ verde como substituto de B04: aprovação comercial não torna uma regressão ve
 | B18 | **CORRIGIDO PARCIALMENTE**: guarda fail-closed no adaptador; prova de execução de rede **PENDENTE** (sandbox sem navegador) | §6 |
 | B19 | **CORRIGIDO** (política de protocolos; 6 testes) | §7 |
 | B23 (novo) | Hash nativo instável entre LF/CRLF: **CORRIGIDO**, allowlist `db2ffe0a…` preservada | §8 |
-| B21 | Ubuntu/Actions e render completo continuam **PENDENTES** nesta estação | §13 |
+| B21 | Ubuntu/Actions continuam **PENDENTES** nesta estação; render real do Reel v4 **EXECUTADO** na HF-005.1 | §13 e §15.8 |
 | B22 | Integração/PR: push realizado (branch rastreando a origin); `main` é ancestral e **nenhuma integração/PR foi aberto** | §14 e §15 |
 | B20 | Licenças: Arimo (OFL 1.1), GSAP (“No Charge”, texto oficial) e HyperFrames (Apache-2.0) **verificadas**; parecer jurídico não emitido | §11 e §15.5 |
 | B24 (novo) | Validador de schema ignorava `uniqueItems`: allowlist duplicada era aceita; **CORRIGIDO** com teste existente | §15.4 |
 | B25 (novo) | Suíte `--fast` grava `calendario-editorial.json` (`requireSrt: false`) e regenera `05-review-portal/*`; efeito colateral **revertido** nesta rodada, teste a isolar | §15.3 |
+| B26 (novo) | Reel v4, cena 4: mockup cortado à esquerda ("Cliente"/"Mechas" e ícones) — P1; cena 1: sublinhado cruza descendentes — P2 | §15.8; corrigir antes de peça final; mudança exige novo hash/revisão |
 
 Itens novos de fechamento: HF005-R1 (prova de rede), HF005-R2 (regressão completa),
 HF005-R3 (push/credencial) e HF005-R4 (aprovações humanas), com critérios no relatório §14.1.
