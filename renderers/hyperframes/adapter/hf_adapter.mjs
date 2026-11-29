@@ -33,6 +33,9 @@ import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
 const RUNTIME_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HF_CLI = path.join(RUNTIME_DIR, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs')
+// RIP-02: preload que confina o Chromium a um proxy local negando todo destino
+// fora de loopback. PRODUCER_RESTRICT_PAGE_NETWORK sozinho nao bloqueia DNS publico.
+const NETWORK_GUARD_PRELOAD = path.join(RUNTIME_DIR, 'adapter', 'page-network-guard.cjs')
 
 function emit(payload, exitCode) {
     process.stdout.write(JSON.stringify(payload) + '\n')
@@ -108,8 +111,12 @@ function networkRestricted() {
 function runCommand(bin, args, cwd) {
     // Windows: shims de node_modules/.bin nao sao executaveis; o CLI e um modulo
     // ESM do proprio pacote, entao o spawn e sempre [node, cli.mjs, ...args].
-    const argv = bin === HF_CLI ? [process.execPath, bin, ...args] : [bin, ...args]
-    const result = spawnSync(argv[0], argv.slice(1), { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+    const isCli = bin === HF_CLI
+    const argv = isCli ? [process.execPath, bin, ...args] : [bin, ...args]
+    const env = isCli
+        ? { ...process.env, NODE_OPTIONS: [process.env.NODE_OPTIONS, '--require', JSON.stringify(NETWORK_GUARD_PRELOAD.replace(/\\/g, '/'))].filter(Boolean).join(' ') }
+        : process.env
+    const result = spawnSync(argv[0], argv.slice(1), { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, env })
     return {
         status: result.status,
         stdout: result.stdout ?? '',
@@ -198,6 +205,10 @@ function ffprobeStill(pngAbs) {
 const args = parseArgs(process.argv.slice(2))
 // RIP-02: falhar fechado quando o processo que abre o navegador nao esta com a
 // restricao de rede do produtor ativa. A variavel e lida pelo proprio CLI.
+if ((!args.skipCheck || !args.skipRender) && !existsSync(NETWORK_GUARD_PRELOAD)) {
+    emit({ ok: false, failureCode: 'NETWORK_GUARD_MISSING', path: NETWORK_GUARD_PRELOAD }, 3)
+    process.exit(3)
+}
 if ((!args.skipCheck || !args.skipRender) && !networkRestricted()) {
     emit({
         ok: false,
@@ -298,7 +309,7 @@ if (!args.skipCheck) {
             ok: false,
             failureCode: 'HF_CHECK_FAILED',
             exitCode: check.status,
-            detail: tail(check.stderr || check.stdout, 40),
+            detail: [check.error, tail(check.stderr || check.stdout, 40)].filter(Boolean).join('\n') || 'check sem stderr',
         }, 4)
         process.exit(4)
     }
