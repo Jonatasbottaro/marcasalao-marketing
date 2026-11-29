@@ -1,5 +1,36 @@
 # Estado atual do projeto
 
+## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`; runtime 0.9.103; `main` intocada. **Sem merge,
+deploy, publicação, agendamento, PR ou force push.**
+
+- **B28 corrigido:** o `chrome-headless-shell` 158.0.8127.88 aborta no Windows com
+  `2147483651` (`0x80000003`) quando o sandbox está ativo. O Chrome completo instalado
+  158.0.8127.89 funciona com os mesmos argumentos. `config/env.sh` passou a preferir o
+  Chrome do sistema no Windows, preservando `HYPERFRAMES_BROWSER_PATH` explícito e sem
+  desativar o sandbox. Detalhe: [HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+- **Studio:** exportação única `completed`; o teste que falhava passou em **150,252 s**
+  (1 teste, `OK`). Log: `.workspace/logs/hf005/hf0054-studio-fixed.log`.
+- **Guarda:** 5/5 testes; novas asserções de registro, isolamento, exposição e teardown.
+  Laboratório real manteve B com **zero** requisições. Log:
+  `.workspace/logs/hf005/hf0054-loopback-lab.log`.
+- **Regressão `--fast`:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em
+  **398,024 s**, exit 0. Log: `.workspace/logs/hf005/hf0054-suite-full.log`.
+- **CI:** workflow só `workflow_dispatch` e ainda ausente da branch padrão; sem `gh`,
+  token ou PR autorizado. Windows/Ubuntu **NÃO EXECUTADOS**; não há paridade declarada.
+- **Cache externo:** legado de 324.418.224 bytes (`hyperframes`) e 750.651.223 bytes
+  (`puppeteer`) permanece fora da raiz; **BLOQUEIO B29** declarado. Nenhuma escrita nova
+  foi observada após as execuções desta rodada; o cache novo fica em `.workspace`.
+- **Push:** normal, sem force, após os commits seletivos; HEAD local = origin
+  (`git log -1`).
+- **Preservados:** MP4 `0f006ef5…f9b0a6` (5.286.851 bytes), ZIP `8e11253f…bcd3`
+  (5.753.733 bytes) e composição nativa `cc36aeab…c9c3` (23 arquivos).
+- **Aprovações visual, editorial e comercial continuam PENDENTES.**
+- **CLI direta:** `npx hyperframes` fora do wrapper/adaptador continua sem guarda;
+  cobertura universal **BLOQUEADA**, sem nova alegação.
+
 ## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005`, worktree
@@ -23,12 +54,14 @@ publicação, agendamento, serviço pago ou alteração de credencial.** Runtime
   binário local com o preload da guarda; `--version` = `0.9.103`, exit 0.
 - **Resíduo:** chamada arbitrária a `npx hyperframes` fora do wrapper/adaptador continua
   sem guarda; registrado como **BLOQUEADO**, não como cobertura universal.
-- **Video Studio:** suíte com FFmpeg **54 testes, 1 falha, 1 skip**; o ciclo completo falha
-  com `Chrome exited with code 2147483651`. O mesmo projeto gerado falhou **com e sem**
-  guarda, então não é regressão da guarda; item **BLOQUEADO** até Chrome/captura estável.
+- **Video Studio:** suíte com FFmpeg **54 testes, 1 falha, 1 skip**; o ciclo completo
+  falhava com `Chrome exited with code 2147483651`. O mesmo projeto gerado falhou **com e
+  sem** guarda, então não era regressão da guarda. **RESOLVIDO na HF-005.4** pela
+  preferência pelo Chrome completo do sistema; ver a seção superior.
 - **MP4/ZIP:** HF-005.2 preservados sem novo render; composição nativa não editada.
 - **GitHub Actions:** workflow só `workflow_dispatch`; dispatch **BLOQUEADO** por ausência
-  de `gh`, token e senha. Windows/Ubuntu **NÃO EXECUTADOS** nesta estação.
+  de `gh`, token e senha, e por o workflow ainda não existir na branch padrão.
+  Windows/Ubuntu **NÃO EXECUTADOS** nesta estação.
 - **Regressão completa:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em
   396,352 s, exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2
   foi 486/0/0/1; o skip de symlink passou com acesso amplo nesta execução.
@@ -36,10 +69,10 @@ publicação, agendamento, serviço pago ou alteração de credencial.** Runtime
   `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO** de
   armazenamento declarado, não removidos por serem compartilhados. O cache novo fica em
   `.workspace` via `HYPERFRAMES_CACHE_DIR`.
-- **Push:** tentado sem force após os commits `c9c27ef`, `690f0df` e `b11d41c`;
-  **BLOQUEADO** por credencial (`SEC_E_NO_CREDENTIALS`, exit 128,
-  `.workspace/logs/hf005/hf0053-push.log`). Branch local à frente da origin; HEAD final
-  conferir com `git log -1`.
+- **Push:** tentado sem force após os commits `c9c27ef`, `690f0df` e `b11d41c`; ficou
+  **BLOQUEADO** por credencial (`SEC_E_NO_CREDENTIALS`, exit 128) naquela rodada.
+  **RESOLVIDO na HF-005.4**: push normal com backend OpenSSL, sem force; HEAD local =
+  origin (`git log -1`). Log histórico: `.workspace/logs/hf005/hf0053-push.log`.
 - **Aprovações visual, editorial e comercial continuam PENDENTES.**
 
 ## HF-005.2 — correção visual, rede e regressão final (29/11/2026)

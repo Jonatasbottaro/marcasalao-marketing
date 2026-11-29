@@ -194,3 +194,25 @@ código de aplicação, merge, publicação ou deploy. Entrada:
 
 Hashes, ZIPs, MP4s, logs e contact sheets citados permanecem em `.workspace/` e **não
 estão no GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações.
+
+## 12. Adendo — HF-005.4: desbloqueio final e prontidão (29/11/2026)
+
+Rodada na branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Entrada:
+[../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md` | Causa raiz do Chrome, correção, testes, CI, cache e push da HF-005.4 | propria | **novo/vigente na branch** | fonte canônica da rodada; aponta limites e bloqueios |
+| `docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md` | Relatório canônico HF-005, agora com §18 | propria | vigente | §18 resume a HF-005.4 e referencia o relatório dedicado |
+| `docs/contexto/{ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Estado, retomada e prioridades | propria | vigente | seção HF-005.4 aditiva; itens resolvidos da HF-005.3 marcados como históricos |
+| `docs/hyperframes-criativo/{README,BACKLOG,PLANO-DE-TESTES,EVIDENCIAS}.md` | Índice, pendências, matriz e evidências | propria | vigente | B28 corrigido, B21/B29 bloqueados, regressão 486/486 e novos logs |
+| `docs/contexto/README.md`, `docs/governanca/MAPA-DOCUMENTAL.md` | Índices e mapa documental | propria | vigente | links e seção de fechamento da HF-005.4 |
+
+A seção 11 permanece **histórica**: a frase "não reproduzidos nem corrigidos" descreve a
+HF-004.2, não o estado atual. Na HF-005, RIP-01/RIP-03 foram corrigidos com testes e RIP-02
+foi provado em execução; a HF-005.4 corrigiu o Chrome do Studio e revalidou a guarda.
+
+Evidências, MP4, ZIP, logs e caches citados permanecem em `.workspace/` e **não estão no
+GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações. Os caches
+legados fora da raiz são um bloqueio de armazenamento declarado (B29).

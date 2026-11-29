@@ -98,7 +98,7 @@ Itens de fechamento na HF-005.2: HF005-R1 (prova de rede) **RESOLVIDO**; HF005-R
 | ID | Novo estado | Referência |
 |---|---|---|
 | B27 (novo) | **RIP-02 residual corrigido e provado**: guard por navegador/página, porta loopback exata, `CONNECT`/WS externos negados e preload fail-closed. Testes 5/5; laboratório real com B em `bHitCount=0`; `check` do adaptador no projeto nativo `ok=true`. **Risco residual:** CLI direta fora do wrapper/adaptador continua sem guarda; cobertura universal **BLOQUEADA** | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) §17.2–§17.4 e §17.9 |
-| B28 (novo) | **BLOQUEADO**: ciclo completo de exportação do Video Studio falha no Chrome com `2147483651`; reproduzido com e sem guarda, também com Chrome 155 explícito. Não é regressão da guarda; falta Chrome/captura estável | §17.6 |
+| B28 (novo) | **BLOQUEADO na HF-005.3; CORRIGIDO na HF-005.4**: o ciclo completo falhava no Chrome com `2147483651`; a causa era o shell 158 com sandbox, não a guarda. Ver a seção HF-005.4 | §17.6 / HF-005.4 §2–§4 |
 | B21 | Ubuntu/Actions continuam **PENDENTES**: dispatch manual bloqueado por ausência de `gh`, `GITHUB_TOKEN`/`GH_TOKEN` e senha; nenhum run Windows/Ubuntu desta rodada | §17.8 |
 | B22 | Integração/PR: branch apenas local/remota, sem merge nem PR aberto; decisão do titular pendente | §17.11 |
 | B26 | Continua **CORRIGIDO** na HF-005.2; hash nativo `cc36aeab…c9c3` preservado sem edição nesta rodada | §17.1 |
@@ -109,3 +109,17 @@ CLI direta não foi declarada coberta.
 | ID | Novo estado | Referência |
 |---|---|---|
 | B29 (novo) | **BLOQUEADO**: caches globais legados fora da raiz (`~/.cache/hyperframes`, 324 MB; `~/.cache/puppeteer`, 751 MB). Não removidos por serem compartilhados; remoção exige autorização e confirmação de ausência de processos ativos | §17.10 |
+
+## HF-005.4 — atualização de itens (29/11/2026)
+
+| ID | Novo estado | Referência |
+|---|---|---|
+| B28 | **CORRIGIDO**: o `chrome-headless-shell` 158.0.8127.88 aborta no Windows com sandbox (`2147483651`); o Chrome completo 158.0.8127.89 funciona. `config/env.sh` prefere o Chrome do sistema no Windows, mantendo precedência de `HYPERFRAMES_BROWSER_PATH` e o sandbox ativo. Exportação única e teste de ciclo do Studio passaram (150,252 s) | [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) §2–§4 |
+| B27 | **REVALIDADO**: 5/5 testes, com registro, isolamento, exposição e teardown; laboratório real com B em zero requisições. O CLI direto continua sem guarda e a cobertura universal permanece **BLOQUEADA**; não há nova alegação | §5 |
+| B21 | **BLOQUEADO ESTRUTURALMENTE**: workflow só `workflow_dispatch`, ainda ausente da branch padrão; sem `gh`, token ou PR autorizado. Nenhum run Windows/Ubuntu; não declarar paridade | §7 |
+| B22 | Integração/PR continua decisão do titular; **não** foi aberta PR nem feito merge | §9 |
+| B29 | **BLOQUEADO**: caches legados externos (324.418.224 + 750.651.223 bytes) preservados; nenhuma escrita nova observada. Remoção exige autorização e confirmação de ausência de processos ativos | §8 |
+| B04/B05/B06 | Aprovações visual/editorial/comercial e decisão Arial/Arimo continuam **PENDENTES** | §10 |
+
+A HF-005.4 fecha B28, mas **não** fecha B21, B22, B29 nem as aprovações humanas. A CLI
+direta sem guarda permanece um limite declarado, não uma cobertura universal.

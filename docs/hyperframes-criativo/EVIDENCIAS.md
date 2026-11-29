@@ -224,3 +224,26 @@ O laboratório e o `check` do adaptador foram executados em Chromium real. O tes
 Studio falhou no Chrome antes de capturar o primeiro frame; a falha foi reproduzida sem a
 guarda, então **não** foi registrada como regressão da guarda. A aprovação visual,
 editorial e comercial continua **NÃO EXECUTADA**.
+
+**Atualização HF-005.4:** a falha do Studio foi diagnosticada como aborto do
+`chrome-headless-shell` 158 com sandbox e **resolvida** pela preferência pelo Chrome
+completo do sistema; as evidências da correção estão na §9.
+
+## 9. HF-005.4 — evidência do desbloqueio (29/11/2026)
+
+| Evidência | Caminho | O que prova |
+|---|---|---|
+| Matriz de inicialização do Chrome | `.workspace/logs/hf005/shell-matrix/`; `.workspace/logs/hf005/hf0054-shell-exact.log` | 18 variantes; shell 158.0.8127.88 só inicia com `--no-sandbox`; Chrome completo 158.0.8127.89 inicia com sandbox |
+| Exportação única com Chrome do sistema | `.workspace/logs/hf005/hf0054-single-studio-system.log` | `status=completed`, exit 0, sem `--no-sandbox` |
+| Exportação única com detecção automática | `.workspace/logs/hf005/hf0054-single-studio-auto.log` | `status=completed`, exit 0, exercitando o `env.sh` |
+| Teste de ciclo do Studio | `.workspace/logs/hf005/hf0054-studio-fixed.log` | 1 teste, `OK`, 150,252 s; antes era `failed` |
+| Guarda reforçada | `.workspace/logs/hf005/hf0054-network-guard-strengthened.log` | 5 testes, 5 pass, 0 fail; registro, isolamento, exposição e teardown |
+| Laboratório A/B real | `.workspace/logs/hf005/hf0054-loopback-lab.log` | B com `bHitCount: 0`; redirect/iframe/WS/beacon/import bloqueados |
+| Regressão completa | `.workspace/logs/hf005/hf0054-suite-full.log` | 486 testes, 0 falhas, 0 erros, 0 skips, 486/486 em 398,024 s, exit 0 |
+| Hashes preservados | verificação do agente | MP4 `0f006ef5…f9b0a6`; ZIP `8e11253f…bcd3`; composição `cc36aeab…c9c3`, 23 arquivos |
+| CI | não há run | workflow só `workflow_dispatch`, ausente da branch padrão; sem `gh`/token/PR; Windows/Ubuntu não executados |
+| Push | `git log -1` / `git status --short --branch` | push normal, sem force; HEAD local = origin |
+
+Os hashes e tamanhos foram recomputados nesta rodada; os artefatos não foram regravados. A
+correção não desativou o sandbox nem alterou o runtime HyperFrames. A aprovação visual,
+editorial e comercial continua **PENDENTE**.

@@ -1,5 +1,29 @@
 # Handoff: retomar o projeto
 
+## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; `main` intocada; **sem merge, deploy, publicação,
+  agendamento, PR ou force push**.
+- **Estado:** B28 **CORRIGIDO**; o Chrome completo do sistema é preferido no Windows e o
+  Studio voltou a completar exportação. Detalhe em
+  [../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+- **Testes:** teste de ciclo do Studio que falhava passou em 150,252 s; guarda 5/5; suíte
+  `--fast` **486/486, 0 falhas, 0 erros, 0 skips**, 398,024 s, exit 0.
+- **CI:** workflow só `workflow_dispatch`, ainda ausente da branch padrão; sem `gh`, token
+  ou PR autorizado. Windows/Ubuntu **NÃO EXECUTADOS**; não declarar paridade.
+- **Artefatos:** MP4 `reel-v4-hf0052.mp4` (5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`), ZIP `hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) e composição
+  nativa `cc36aeab…c9c3` (23 arquivos) preservados sem novo render.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324.418.224 bytes) e
+  `%USERPROFILE%\.cache\puppeteer` (750.651.223 bytes) são legados fora da raiz;
+  **BLOQUEIO B29** declarado, não removidos por serem compartilhados. Nenhuma escrita nova
+  observada nesta rodada; o cache novo fica em `.workspace`.
+- **Push:** normal, sem force, após os commits seletivos; HEAD local = origin
+  (`git log -1`).
+- **Pendências:** aprovações visual/editorial/comercial, CI Ubuntu/Windows, decisão
+  Arial/Arimo e remoção autorizada dos caches legados.
+
 ## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
 
 - **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
@@ -13,27 +37,29 @@
   guarda — risco residual documentado, **BLOQUEADO**.
 - **Ambiente:** removido redirecionamento de `HOME`/`USERPROFILE` que travava o Chrome
   158; `HYPERFRAMES_CACHE_DIR` confinado em `.workspace`.
-- **Video Studio:** 54 testes, 1 falha, 1 skip; ciclo completo falha com Chrome
-  `2147483651`, reproduzido com e sem guarda. **BLOQUEADO**; não é regressão da guarda.
+- **Video Studio:** 54 testes, 1 falha, 1 skip; ciclo completo falhava com Chrome
+  `2147483651`, reproduzido com e sem guarda. **RESOLVIDO na HF-005.4** pela preferência
+  pelo Chrome completo do sistema.
 - **Artefatos:** MP4 `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` (5.286.851 bytes,
   SHA-256 `0f006ef5…f9b0a6`, 1080×1920/30 fps/24 s/0 áudio) e ZIP
   `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) preservados;
   nenhum render novo, composição nativa intocada.
 - **CI:** workflow apenas `workflow_dispatch`; dispatch bloqueado por falta de `gh`,
-  token e senha. Windows/Ubuntu **NÃO EXECUTADOS**.
+  token e senha e por o workflow ainda não existir na branch padrão.
+  Windows/Ubuntu **NÃO EXECUTADOS**.
 - **Regressão `--fast`:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 396,352 s,
   exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2 foi
-  486/0/0/1 em 399,9 s. O caso forçado completo do Studio continua vermelho por Chrome
-  (`2147483651`), conforme acima; a suíte `--fast` não o substitui.
+  486/0/0/1 em 399,9 s. O caso forçado completo do Studio continuava vermelho por Chrome
+  (`2147483651`) **naquela rodada**; foi resolvido na HF-005.4, conforme acima.
 - **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324 MB) e
   `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO**
   declarado, não removidos por serem compartilhados. O cache novo é confinado por
   `HYPERFRAMES_CACHE_DIR`.
-- **Push:** tentado após `c9c27ef`, `690f0df` e `b11d41c`; **BLOQUEADO** por credencial
-  (`SEC_E_NO_CREDENTIALS`, exit 128, `.workspace/logs/hf005/hf0053-push.log`). Branch local
-  à frente da origin; HEAD final conferir com `git log -1`.
-- **Pendências:** aprovações humana/editorial/comercial, Chrome/captura do Studio,
-  Ubuntu/CI e decisão Arial/Arimo.
+- **Push:** tentado após `c9c27ef`, `690f0df` e `b11d41c`; ficou **BLOQUEADO** por
+  credencial (`SEC_E_NO_CREDENTIALS`, exit 128) naquela rodada. **RESOLVIDO na HF-005.4**
+  com push normal, sem force; HEAD local = origin (`git log -1`).
+- **Pendências:** aprovações humana/editorial/comercial, viewport interativo do Studio,
+  Ubuntu/CI e decisão Arial/Arimo. A exportação do Studio foi desbloqueada na HF-005.4.
 
 ## HF-005.2 — correção visual, RIP-02 e regressão final (29/11/2026)
 

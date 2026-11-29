@@ -35,7 +35,8 @@ foi alterado. Logs e fixtures desta rodada vivem em `.workspace/logs/hf005/` e
 | ACH-01 — hash nativo dependia de fim de linha (LF × CRLF) | Alta (portabilidade/integração) | **REPRODUZIDO E CORRIGIDO**; allowlist atualizada para o hash revisado `cc36aeab…c9c3` após as cenas da HF-005.2; 2 testes |
 | Revisão visual, editorial e comercial da campanha v4 | — | **B26 CORRIGIDO na HF-005.2**: cena 4 sem recorte e cena 1 com sublinhado abaixo dos descendentes; aprovações visuais/editoriais/comerciais seguem **PENDENTES** |
 | Regressão de render (`check`/`snapshot`/`render`) | — | **EXECUTADA na HF-005.2** com aprovação de acesso amplo: `check` 0 erros, MP4 real 1080×1920/30 fps/H.264/24 s/sem áudio e ZIP verificado (§16.6/§16.7); no sandbox padrão continua `spawn EPERM` |
-| Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.2**: 486 testes, 0 falhas, 0 erros, 1 skip, exit 0, 485/486 em 399,9 s (§16.5); os 226 erros ambientais anteriores não se repetiram com o isolamento B25 |
+| Suíte `--fast` (Python) | — | **EXECUTADA na HF-005.2**: 486 testes, 0 falhas, 0 erros, 1 skip, exit 0, 485/486 em 399,9 s (§16.5); os 226 erros ambientais anteriores não se repetiram com o isolamento B25; **repetida na HF-005.4**: 486/486, 0 skips, 398,024 s (§18) |
+| B28 — Chrome/Studio | Alta | **CORRIGIDO na HF-005.4**: Chrome completo do sistema no Windows; exportação e ciclo do Studio concluídos (§18) |
 | Push da branch | — | **REALIZADO na HF-005.2**: commits seletivos e commits documentais de fechamento enviados sem force; HEAD local = remoto (conferir `git log -1`; §16.9) |
 
 Resultado dos testes automatizados criados nas duas rodadas: **18 passaram, 0 falharam** —
@@ -824,6 +825,11 @@ foi tentado `HYPERFRAMES_BROWSER_PATH` apontando para o Chrome portátil 155, se
 Não houve correção de código do Studio nesta rodada: o item fica **BLOQUEADO** até haver
 um Chrome/captura estável ou um `HYPERFRAMES_BROWSER_PATH` comprovadamente funcional.
 
+**Atualização HF-005.4:** este diagnóstico foi confirmado e o item foi resolvido. O
+`chrome-headless-shell` 158.0.8127.88 aborta com sandbox; o Chrome completo 158.0.8127.89
+funciona. `config/env.sh` passou a preferi-lo no Windows, sem desativar o sandbox. A
+exportação e o teste de ciclo completo passaram (§18).
+
 A fila e a integridade não foram declaradas aprovadas por causa disso. O MP4 e o ZIP da
 HF-005.2 foram preservados sem novo render:
 
@@ -875,6 +881,10 @@ inventado; ambos permanecem **NÃO EXECUTADOS** nesta estação.
 | Push da branch | **BLOQUEADO** | exit 128, `SEC_E_NO_CREDENTIALS`; `hf0053-push.log` |
 | Aprovação visual/editorial/comercial | **NÃO EXECUTADO** | não é decisão técnica desta operação |
 
+Esta tabela é o retrato da **HF-005.3**. Na HF-005.4, o Studio e o push foram
+**resolvidos**; GitHub Actions e aprovações humanas continuam bloqueados/pendentes. Estado
+atual: §18 e [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
 ### 17.10 Riscos residuais e próximos passos
 
 1. **CLI direta:** `npx hyperframes` ou o binário chamado sem o preload não recebe a
@@ -921,3 +931,25 @@ origin em 3 commits** (`3ee5f40..b11d41c`), sem force, merge, rebase ou reset. O
 conferir com `git log -1`. O HEAD anterior à rodada era
 `3ee5f40c8939c0ef0220b77f78f0c22edc88f38b`. Nenhuma alteração foi feita na `main` nem em
 outra worktree.
+
+## 18. HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
+
+A HF-005.4 corrigiu a falha real que mantinha o Studio bloqueado e fechou a pendência de
+push, sem merge nem publicação. Relatório dedicado, com causa raiz, matriz, correção,
+segurança, CI e cache: [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
+- **B28 corrigido:** o `chrome-headless-shell` 158.0.8127.88 baixado pelo runtime aborta no
+  Windows com sandbox ativo (`2147483651` / `0x80000003`). O Chrome completo instalado
+  `158.0.8127.89` inicia e renderiza com os mesmos argumentos. `config/env.sh` passou a
+  preferir o Chrome do sistema no Windows, mantendo `HYPERFRAMES_BROWSER_PATH` explícito
+  com precedência e **sem** desativar o sandbox.
+- **Studio:** exportação única e o teste de ciclo completo passaram; o teste antes vermelho
+  fechou `OK` em 150,252 s. O `check` e o projeto nativo não foram alterados.
+- **Guarda:** 5/5 testes, agora com asserções de registro, isolamento, exposição e teardown;
+  laboratório real manteve B com zero requisições.
+- **Regressão:** suíte `--fast` completa aprovada: **486 testes, 0 falhas, 0 erros,
+  0 skips**, 486/486 em 398,024 s, exit 0.
+- **CI:** continua **NÃO EXECUTADO**; o workflow só `workflow_dispatch` não está na branch
+  padrão, e não houve PR/merge nem credencial autorizada.
+- **Cache:** caches legados externos permanecem (B29); nenhuma escrita nova foi observada.
+- **Push:** normal, sem force, depois dos commits seletivos desta rodada.

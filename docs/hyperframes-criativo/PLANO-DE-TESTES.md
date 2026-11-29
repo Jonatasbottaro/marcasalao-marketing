@@ -122,3 +122,28 @@ versão 0.9.103 não implementa a flag; não houve alegação de "strict" nesta 
 A falha H53-11/H53-12 é de inicialização do Chrome, não de asserção de rede: o mesmo
 projeto gerado falhou com e sem o preload da guarda. Por isso ela não foi registrada como
 regressão da guarda, mas também não foi declarada resolvida.
+
+**Atualização HF-005.4:** a falha H53-11/H53-12 foi reproduzida como aborto do
+`chrome-headless-shell` 158 com sandbox e **resolvida** pela preferência pelo Chrome
+completo do sistema; ver §7. H53-16 (push) também foi resolvido. Nenhum teste foi
+enfraquecido para obter o verde.
+
+## 7. Matriz HF-005.4 — desbloqueio do Chrome e fechamento (29/11/2026)
+
+| ID | Teste / critério | Resultado | Evidência |
+|---|---|---|---|
+| H54-01 | Matriz de argumentos do Chrome: 18 variantes, sandbox on/off, shell × Chrome completo | **PASSOU**: shell 158.0.8127.88 aborta com sandbox; só `--no-sandbox` o inicia; Chrome 158.0.8127.89 funciona com sandbox | `.workspace/logs/hf005/shell-matrix/`; `hf0054-shell-exact.log` |
+| H54-02 | Exportação única do Studio com Chrome do sistema forçado | **PASSOU**: `status=completed`, exit 0 | `.workspace/logs/hf005/hf0054-single-studio-system.log` |
+| H54-03 | Exportação única com detecção automática do `env.sh` | **PASSOU**: `status=completed`, exit 0 | `.workspace/logs/hf005/hf0054-single-studio-auto.log` |
+| H54-04 | Teste de ciclo completo que falhava (`test_full_export_restart_reuse_and_failed_reexport`) | **PASSOU**: 1 teste, `OK`, 150,252 s | `.workspace/logs/hf005/hf0054-studio-fixed.log` |
+| H54-05 | Guarda: 5 testes, com registro, isolamento, exposição e teardown | **PASSOU**: 5/5, exit 0 | `.workspace/logs/hf005/hf0054-network-guard-strengthened.log` |
+| H54-06 | Laboratório real A/B: IPv4, `localhost`, `[::1]`, redirect, fetch, img, CSS, script, import, WS, beacon, iframe | **PASSOU**: B com `bHitCount: 0`; todos os vetores externos bloqueados | `.workspace/logs/hf005/hf0054-loopback-lab.log` |
+| H54-07 | Regressão Python completa `--fast` após a correção | **PASSOU**: 486 testes, 0 falhas, 0 erros, 0 skips, 486/486 em 398,024 s, exit 0 | `.workspace/logs/hf005/hf0054-suite-full.log` |
+| H54-08 | GitHub Actions Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: workflow só `workflow_dispatch`, ausente da branch padrão; sem `gh`, token ou PR autorizado | não há run; `hf0053-ci-auth.log` é histórico |
+| H54-09 | Hashes dos artefatos preservados e da composição | **PASSOU**: MP4 `0f006ef5…f9b0a6`, ZIP `8e11253f…bcd3`, composição `cc36aeab…c9c3` (23 arquivos) | verificação do agente nesta rodada |
+| H54-10 | Aprovações visual/editorial/comercial | **PENDENTE** | não é decisão técnica |
+| H54-11 | Push normal, sem force | **PASSOU** após os commits desta rodada; HEAD local = origin | `git log -1` / `git status --short --branch` |
+
+A correção do Chrome não relaxou o sandbox: a alternativa `HYPERFRAMES_CHROME_SANDBOX=0`
+foi explicitamente rejeitada. A CLI direta continua fora da guarda, e a suíte verde não
+substitui as aprovações humanas.

@@ -1,5 +1,24 @@
 # Próximos passos
 
+## HF-005.4 — retomada imediata (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Estado e evidências:
+[../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
+1. **B28 — CONCLUÍDO:** o Chrome completo do sistema é preferido no Windows; exportação
+   única e teste de ciclo do Studio passaram. Não reativar `--no-sandbox` para contornar
+   falhas futuras sem novo diagnóstico.
+2. **B27 — REVALIDADO:** guarda 5/5 e prova real com B em zero requisições. O CLI direto
+   continua sem guarda; não declarar cobertura universal.
+3. **Regressão — CONCLUÍDA:** 486/486, 0 falhas, 0 erros, 0 skips, 398,024 s, exit 0.
+4. **CI — BLOQUEADO:** workflow só `workflow_dispatch`, ausente da branch padrão; sem
+   `gh`/token e sem autorização para PR. Não promover gatilho por conta própria.
+5. **B29 — BLOQUEADO:** caches legados fora da raiz; remoção exige autorização e ausência
+   de processos ativos.
+6. **B04/B05/B06 — PENDENTES:** aprovações visual/editorial/comercial e decisão Arial/Arimo.
+7. Não integrar à `main`, não publicar, não agendar e não alterar o MP4/ZIP preservados.
+
 ## HF-005.2 — retomada imediata (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005` no worktree

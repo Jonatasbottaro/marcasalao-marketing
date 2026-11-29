@@ -22,6 +22,11 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e
   [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md). Sem merge,
   deploy, publicação ou alteração de código de aplicação.
+- **Adendo HF-005.4 (29/11/2026, branch `codex/hyperframes-hardening-hf005`):**
+  desbloqueio do Chrome/Studio no Windows, guarda de rede revalidada, regressão 486/486,
+  CI ainda bloqueado e push normal — ver
+  [hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+  Sem merge, deploy ou publicação; aprovações humanas pendentes.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).
@@ -90,6 +95,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Creative Engine e campanha v4 (HF-004.1) | [hyperframes-criativo/README.md](hyperframes-criativo/README.md) | Direção criativa, projeto nativo, Studio, skills, registry, testes, backlog e handoff |
 | Cronologia das operações HyperFrames (HF-001 → HF-004.2) | [migracao-hyperframes/CRONOLOGIA-OPERACOES.md](migracao-hyperframes/CRONOLOGIA-OPERACOES.md) | Objetivo, entregas, evidências, commits, bloqueios e encadeamento por rodada |
 | Hardening e correções finais (HF-005) | [hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](hyperframes-criativo/HF-005-RELATORIO-HARDENING.md) | RIP-01/02/03 e ACH-01: reprodução, correção, testes, risco residual, itens abertos e handoff |
+| Desbloqueio final e prontidão (HF-005.4) | [hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md) | Chrome/Studio, guarda revalidada, regressão 486/486, CI estruturalmente bloqueado, cache externo e push |
 | Achados da revisão independente (HF-004.2) | [hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) | Análise original RIP-01/02/03 + estado após a HF-005 (RIP-01/03 corrigidos; RIP-02 parcial) |
 | Retomada da HF-004 em outra IDE (HF-004.2) | [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md) | Handoff mestre (arquitetura, testes, pendências, artefatos locais) e prompt pronto de retomada |
 | Planejamento R001/TEMPORAL | [planejamento/](planejamento/) | Especificações; partes implementadas, partes em revisão |
