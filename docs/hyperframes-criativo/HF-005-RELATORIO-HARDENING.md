@@ -779,10 +779,10 @@ adaptador → CLI → página real depois da correção de associação por nave
 No projeto gerado, um `check` real com a guarda carregou a página A e negou os vetores B;
 o comando terminou com exit 1 **apenas** porque os probes deliberados produziram
 `http_error 403`, CORS e `request_failed`, e o servidor B registrou `bHitCount: 0`. O
-relatório do HyperFrames ficou em
-`.workspace/tmp/hf0053/adapter-b-work/.hyperframes/artifacts/checks/`. Não foi criado um
-log separado desse comando; a evidência preservada é o relatório de check e o estado
-observado na execução.
+relatório do HyperFrames foi preservado em
+`.workspace/logs/hf005/hf0053-adapter-b-check/check.json`. Não foi criado um log separado
+desse comando; a evidência preservada é o relatório de check e o estado observado na
+execução.
 
 `bash renderers/hyperframes/scripts/hf.sh --version` respondeu `0.9.103` com exit 0 em
 reexecução aprovada. A primeira tentativa falhou com
@@ -801,7 +801,7 @@ Correção: remover os dois redirecionamentos, criar
 mantendo `TEMP`/`TMP`/`TMPDIR`, `PUPPETEER_CACHE_DIR` e `XDG_CACHE_HOME` confinados.
 Depois da correção, o `check` direto passou (`◇ Check passed`, 309 amostras) e o `check`
 do adaptador passou com exit 0. O cache externo legado
-`C:\Users\Usuario\.cache\hyperframes` não é mais usado pelo wrapper; se algum processo
+`%USERPROFILE%\.cache\hyperframes` não é mais usado pelo wrapper; se algum processo
 antigo o recriar, isso deve ser declarado como exceção e removido.
 
 ### 17.6 Video Studio, fila e integridade
@@ -865,13 +865,14 @@ inventado; ambos permanecem **NÃO EXECUTADOS** nesta estação.
 | Testes unitários da guarda (5/5) | **EXECUTADO E APROVADO** | `hf0053-network-guard.log`; 5/5, exit 0 |
 | Laboratório A/B real com IPv4, IPv6, portas, redirect, WS, iframe | **EXECUTADO E APROVADO** | `hf0053-loopback-lab.log`; `bHitCount=0` |
 | `check` do adaptador no projeto nativo | **EXECUTADO E APROVADO** | `hf0053-adapter-check-final.log` |
-| `check` do adaptador no projeto gerado com B | **EXECUTADO E APROVADO** para negação de B; exit 1 pelos probes 403 | relatório de check em `adapter-b-work` |
+| `check` do adaptador no projeto gerado com B | **EXECUTADO E APROVADO** para negação de B; exit 1 pelos probes 403 | `hf0053-adapter-b-check/check.json` |
 | Wrapper `hf.sh` com guarda | **EXECUTADO E APROVADO** | `--version` = 0.9.103, exit 0 |
 | CLI direta fora do wrapper | **BLOQUEADO** (risco residual) | não há hook global; só o wrapper/adaptador instalam a guarda |
 | Suíte do Studio com FFmpeg | **EXECUTADO E REPROVADO** | 54/1/1; Chrome 2147483651 |
 | Ciclo completo de exportação/reuso do Studio | **BLOQUEADO** | falha de Chrome/captura; sem correção de código |
 | Regressão Python completa `--fast` | **EXECUTADO E APROVADO** | 486/486, 0 falhas, 0 erros, 0 skips, 396,352 s, exit 0; `hf0053-suite-full2.log` |
 | GitHub Actions Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO** | sem autenticação; `hf0053-ci-auth.log` |
+| Push da branch | **BLOQUEADO** | exit 128, `SEC_E_NO_CREDENTIALS`; `hf0053-push.log` |
 | Aprovação visual/editorial/comercial | **NÃO EXECUTADO** | não é decisão técnica desta operação |
 
 ### 17.10 Riscos residuais e próximos passos
@@ -886,16 +887,37 @@ inventado; ambos permanecem **NÃO EXECUTADOS** nesta estação.
    pôde ser disparado por falta de credencial.
 4. **Aprovações humanas:** seguem pendentes; nenhum resultado técnico substitui revisão
    visual, editorial ou comercial.
-5. **Cache:** `HYPERFRAMES_CACHE_DIR` confina o cache novo; qualquer recriação de
-   `C:\Users\Usuario\.cache\hyperframes` por processo antigo deve ser declarada e
-   removida, não omitida.
+5. **Caches globais legados fora da raiz:** existem
+   `%USERPROFILE%\.cache\hyperframes` (324.418.224 bytes) e
+   `%USERPROFILE%\.cache\puppeteer` (750.651.223 bytes), criados por execuções
+   anteriores/ferramentas globais. Eles **não** foram removidos nesta rodada por serem
+   compartilhados com outras worktrees e sessões; ficam declarados como **BLOQUEIO** de
+   armazenamento. `HYPERFRAMES_CACHE_DIR` confina o cache novo em `.workspace`, mas não
+   apaga o legado. Qualquer remoção exige autorização do titular e confirmação de que não
+   há processo ativo usando esses caches.
 
 ### 17.11 Commits e push
 
-Os commits seletivos desta rodada devem conter apenas guarda, preload, testes, wrapper e
+Os commits seletivos desta rodada contêm apenas guarda, preload, testes, wrapper e
 ambiente, mais a documentação. Vídeos, ZIPs, logs e caches permanecem em `.workspace/` e
-não entram no Git. O push normal será tentado após a revisão do diff; se a credencial
-continuar ausente, o push fica **BLOQUEADO** e o HEAD local é informado no handoff.
+não entram no Git.
 
-O HEAD anterior era `3ee5f40c8939c0ef0220b77f78f0c22edc88f38b`. Nenhuma alteração foi
-feita na `main` nem em outra worktree.
+| Commit | Conteúdo |
+|---|---|
+| `c9c27ef` | guard por navegador/página, porta exata, testes 5/5 |
+| `690f0df` | cache confinado e wrapper `hf.sh` com preload |
+| `b11d41c` | relatório §17, estado, handoff, backlog, evidências e plano |
+
+O push normal foi tentado depois desses commits e falhou com exit 128:
+
+```text
+fatal: unable to access 'https://github.com/Jonatasbottaro/marcasalao-marketing.git/':
+schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e)
+```
+
+O log está em `.workspace/logs/hf005/hf0053-push.log`. A branch ficou **à frente da
+origin em 3 commits** (`3ee5f40..b11d41c`), sem force, merge, rebase ou reset. O push fica
+**BLOQUEADO** por credencial; o commit documental que registra este fato é o HEAD final a
+conferir com `git log -1`. O HEAD anterior à rodada era
+`3ee5f40c8939c0ef0220b77f78f0c22edc88f38b`. Nenhuma alteração foi feita na `main` nem em
+outra worktree.

@@ -32,6 +32,14 @@ publicação, agendamento, serviço pago ou alteração de credencial.** Runtime
 - **Regressão completa:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em
   396,352 s, exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2
   foi 486/0/0/1; o skip de symlink passou com acesso amplo nesta execução.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324 MB) e
+  `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO** de
+  armazenamento declarado, não removidos por serem compartilhados. O cache novo fica em
+  `.workspace` via `HYPERFRAMES_CACHE_DIR`.
+- **Push:** tentado sem force após os commits `c9c27ef`, `690f0df` e `b11d41c`;
+  **BLOQUEADO** por credencial (`SEC_E_NO_CREDENTIALS`, exit 128,
+  `.workspace/logs/hf005/hf0053-push.log`). Branch local à frente da origin; HEAD final
+  conferir com `git log -1`.
 - **Aprovações visual, editorial e comercial continuam PENDENTES.**
 
 ## HF-005.2 — correção visual, rede e regressão final (29/11/2026)

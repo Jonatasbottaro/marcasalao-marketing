@@ -109,7 +109,7 @@ versão 0.9.103 não implementa a flag; não houve alegação de "strict" nesta 
 | H53-05 | Cada navegador mantém o próprio guard | **PASSOU** | teste 5; `p1.guard !== p2.guard` |
 | H53-06 | Laboratório Chromium real A/B com IPv4, `localhost`, `[::1]`, portas, redirect, WS, iframe e subcomposição | **PASSOU**: `bHitCount=0`, `cHits=[]`, A/sub-A carregados | `.workspace/logs/hf005/hf0053-loopback-lab.log` |
 | H53-07 | `check` do adaptador no projeto nativo após a correção | **PASSOU**: exit 0, `ok=true`, hash `cc36aeab…c9c3`, 23 arquivos | `hf0053-adapter-check-final.log` |
-| H53-08 | `check` do projeto gerado com vetores B | **PASSOU** para negação; exit 1 apenas pelos probes 403 | `adapter-b-work/.hyperframes/artifacts/checks/` |
+| H53-08 | `check` do projeto gerado com vetores B | **PASSOU** para negação; exit 1 apenas pelos probes 403 | `.workspace/logs/hf005/hf0053-adapter-b-check/check.json` |
 | H53-09 | Wrapper `hf.sh` instala a guarda e executa a CLI | **PASSOU**: `0.9.103`, exit 0 | execução do agente |
 | H53-10 | CLI direta `npx hyperframes` fora do wrapper | **BLOQUEADO / risco residual**: sem hook global | não é cobertura universal |
 | H53-11 | Suíte do Video Studio com FFmpeg | **REPROVADO**: 54 testes, 1 falha, 1 skip; Chrome `2147483651` no ciclo completo | `hf0053-video-studio-final.log` |
@@ -117,6 +117,7 @@ versão 0.9.103 não implementa a flag; não houve alegação de "strict" nesta 
 | H53-13 | Regressão Python completa `--fast` | **PASSOU**: 486 testes, 0 falhas, 0 erros, 0 skips, 486/486, exit 0, 396,352 s | `.workspace/logs/hf005/hf0053-suite-full2.log` |
 | H53-14 | GitHub Actions Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: sem `gh`, token ou senha | `hf0053-ci-auth.log` |
 | H53-15 | Aprovações visual/editorial/comercial | **NÃO EXECUTADO** | não é decisão técnica |
+| H53-16 | Push normal da branch | **BLOQUEADO**: exit 128, `SEC_E_NO_CREDENTIALS`; sem force | `.workspace/logs/hf005/hf0053-push.log` |
 
 A falha H53-11/H53-12 é de inicialização do Chrome, não de asserção de rede: o mesmo
 projeto gerado falhou com e sem o preload da guarda. Por isso ela não foi registrada como

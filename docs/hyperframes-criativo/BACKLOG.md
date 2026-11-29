@@ -105,3 +105,7 @@ Itens de fechamento na HF-005.2: HF005-R1 (prova de rede) **RESOLVIDO**; HF005-R
 
 A HF-005.3 não fecha B21 nem B28. O fechamento de B27 é limitado ao wrapper/adaptador; a
 CLI direta não foi declarada coberta.
+
+| ID | Novo estado | Referência |
+|---|---|---|
+| B29 (novo) | **BLOQUEADO**: caches globais legados fora da raiz (`~/.cache/hyperframes`, 324 MB; `~/.cache/puppeteer`, 751 MB). Não removidos por serem compartilhados; remoção exige autorização e confirmação de ausência de processos ativos | §17.10 |

@@ -25,6 +25,13 @@
   exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2 foi
   486/0/0/1 em 399,9 s. O caso forçado completo do Studio continua vermelho por Chrome
   (`2147483651`), conforme acima; a suíte `--fast` não o substitui.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324 MB) e
+  `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO**
+  declarado, não removidos por serem compartilhados. O cache novo é confinado por
+  `HYPERFRAMES_CACHE_DIR`.
+- **Push:** tentado após `c9c27ef`, `690f0df` e `b11d41c`; **BLOQUEADO** por credencial
+  (`SEC_E_NO_CREDENTIALS`, exit 128, `.workspace/logs/hf005/hf0053-push.log`). Branch local
+  à frente da origin; HEAD final conferir com `git log -1`.
 - **Pendências:** aprovações humana/editorial/comercial, Chrome/captura do Studio,
   Ubuntu/CI e decisão Arial/Arimo.
 
