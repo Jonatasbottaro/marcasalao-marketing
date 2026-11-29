@@ -422,7 +422,7 @@ def main(argv=None):
         if diag_path and os.path.isfile(diag_path):
             try:
                 with open(diag_path, encoding='utf-8', errors='replace') as handle:
-                    diag_tail = handle.read().strip()[-2000:]
+                    diag_tail = handle.read().strip()[-8000:]
             except OSError:
                 diag_tail = None
         print(json.dumps({
