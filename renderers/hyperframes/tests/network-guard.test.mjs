@@ -91,6 +91,9 @@ test('RIP-02: loopback autorizado em A; B e externo negados sem receber requisic
     const proxy = await createDenyProxy(policy)
     t.after(async () => { await proxy.close(); await close(a); await close(b) })
 
+    assert.equal(proxy.server.address().address, '127.0.0.1', 'proxy nao pode escutar fora do loopback')
+    assert.deepEqual([...policy.allowedPorts], [portA], 'somente A foi registrado')
+
     const allowed = await proxyRequest(proxy, `http://localhost:${portA}/control`)
     assert.equal(allowed.status, 200)
     assert.equal(allowed.body, 'A')
@@ -140,8 +143,19 @@ test('RIP-02: cada navegador mantem o proprio guard (probe e render nao se mistu
     assert.ok(firstPage.__hfNetworkGuard, 'pagina do primeiro navegador recebe guard')
     assert.ok(secondPage.__hfNetworkGuard, 'pagina do segundo navegador recebe guard')
     assert.notEqual(firstPage.__hfNetworkGuard, secondPage.__hfNetworkGuard, 'guards nao podem ser globais')
+    const firstGuard = firstPage.__hfNetworkGuard
+    const secondGuard = secondPage.__hfNetworkGuard
+    assert.equal(firstGuard.proxy.server.address().address, '127.0.0.1', 'proxy do primeiro navegador e loopback')
+    assert.equal(secondGuard.proxy.server.address().address, '127.0.0.1', 'proxy do segundo navegador e loopback')
+    await firstPage.goto('http://example.com/fora')
+    assert.equal(firstGuard.proxy.policy.allowedPorts.size, 0, 'goto externo nao registra porta')
     await firstPage.goto('http://127.0.0.1:65530/')
     assert.equal(firstPage.lastUrl, 'http://127.0.0.1:65530/')
+    assert.deepEqual([...firstGuard.proxy.policy.allowedPorts], [65530], 'goto loopback registra apenas a porta exata')
+    assert.equal(secondGuard.proxy.policy.allowedPorts.size, 0, 'goto do primeiro navegador nao autoriza o segundo')
     await first.close()
+    assert.equal(firstGuard.proxy.server.listening, false, 'fechar o primeiro navegador encerra o proprio proxy')
+    assert.equal(secondGuard.proxy.server.listening, true, 'fechar o primeiro navegador nao derruba o segundo')
     await second.close()
+    assert.equal(secondGuard.proxy.server.listening, false, 'fechar o segundo navegador encerra o proprio proxy')
 })
