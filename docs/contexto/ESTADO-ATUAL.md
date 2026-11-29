@@ -1,5 +1,42 @@
 # Estado atual do projeto
 
+## HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`; HEAD de auditoria
+`16e62214bd09cd84b81a994c6ea18f60c2ff2919`; `main` `7f1c7ff` intocada. **Sem merge,
+deploy, publicação, agendamento, PR, force push ou ativação de gatilho.**
+
+- **Git:** HEAD local = `origin`; árvore limpa; `main` é ancestral (0 atrás); 69 commits
+  à frente (HF-001 38, HF-004 8, HF-005 23); 540 arquivos, 75.101 inserções, 3.911
+  remoções; `git merge-tree` sem conflitos. Worktrees preservadas.
+- **Workflow:** `.github/workflows/hyperframes-validation.yml` só tem
+  `workflow_dispatch`, está ausente de `origin/main` e **não pode ser disparado** nesta
+  configuração. Estrutura, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg e permissões
+  `contents: read` conferidos por inspeção; parser/Actions não executado.
+- **Lacunas de CI:** sem `pull_request`, sem `timeout-minutes`, sem passo dedicado da
+  matriz `network-guard.test.mjs`; comentário do invariante fala `.mp4/.png`, código
+  verifica `.mp4/.wav`. Proposta mínima: `pull_request:` + `workflow_dispatch:`, sem
+  filtro inicial de paths; não aplicada.
+- **Linux:** **NÃO EXECUTADO**. WSL não instalado, sem distro, Docker ou Podman; Node 22 e
+  Python 3.12 ausentes. Nada foi instalado; o teste de ramo Linux simulado não é validação
+  Ubuntu.
+- **Windows:** guarda 5/5, Chrome completo 158.0.8127.89 com sandbox, wrapper 0.9.103 e
+  precedência de `HYPERFRAMES_BROWSER_PATH` confirmados. Logs em
+  `.workspace/logs/hf005/hf0055-*.log`.
+- **Baseline:** 486/486 preservado por evidência da HF-005.4 (398,024 s); sem alteração de
+  código, a suíte completa não foi reexecutada.
+- **Segurança:** guarda cobre wrapper/adaptador; CLI direta continua sem guarda; loopback
+  por porta registrada; sem segredos e com permissão de leitura. Nenhuma cobertura universal
+  ou paridade Linux declarada.
+- **PR:** proposta em
+  [HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md); três PRs
+  staged A/B/C recomendados, com alternativa cumulativa e rollback por revert do merge.
+  **Nenhuma PR aberta.**
+- **Cache:** 324.418.224 + 750.651.223 bytes, sem escrita nova; **B29** segue bloqueado.
+- **Aprovações visual/editorial/comercial e decisão Arial/Arimo continuam PENDENTES.**
+- **Integração NÃO CONCLUÍDA.**
+
 ## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005`, worktree

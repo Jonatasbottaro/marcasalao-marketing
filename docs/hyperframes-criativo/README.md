@@ -26,7 +26,8 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 | Regressão HF-004 | `regression-native-08.log`: 75 testes, 0 falhas, 1 skip; exit code 0 |
 | Regressão HF-005.4 | **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 398,024 s, exit 0 (`.workspace/logs/hf005/hf0054-suite-full.log`) |
 | Chrome/Studio (HF-005.4) | **DESBLOQUEADO**: Chrome completo do sistema no Windows; exportação única e teste de ciclo `completed`; ver [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) |
-| CI Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: workflow só `workflow_dispatch`, ausente da branch padrão; sem `gh`, token ou PR autorizado |
+| CI Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: workflow só `workflow_dispatch`, ausente da branch padrão; sem `gh`, token ou PR autorizado. Auditoria e proposta de gatilho na HF-005.5 (ver abaixo) |
+| CI readiness (HF-005.5) | **AUDITADO, NÃO EXECUTADO**: faltam `pull_request`, timeout explícito e passo dedicado da guarda; Linux indisponível (WSL ausente). Proposta em [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) |
 | Check atual | HyperFrames 0.9.103 **não implementa `check --strict`**; `check` sem a flag em HF-005.2: `ok=true`, 0 erros, 0 avisos, incluindo instantes e transições |
 | Registry | Prova executável com 13 checks e 14 limitações; variantes A/B renderizadas com 0 áudio e mudanças medidas por PSNR/SSIM |
 | Studio nativo | E2E 05 aprovado: persistência, snapshot, divergência, render, pacote, reinício e revisão inválida após mutação |
@@ -64,6 +65,8 @@ atual, achado ACH-01 (hash LF/CRLF), risco residual e itens abertos: [HF-005-REL
 | [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) | Três achados da revisão estática independente (RIP-01/02/03); análise original + estado após a HF-005 |
 | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) | Relatório canônico da HF-005: reprodução, correções, testes, ACH-01, risco residual e handoff |
 | [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) | HF-005.4: causa raiz do Chrome, correção no Windows, validação, CI, cache e push |
+| [HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md) | HF-005.5: auditoria do workflow, bloqueio Linux/CI, validação Windows e prontidão de integração |
+| [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) | Proposta de PR A/B/C, gatilho de CI, dependências, rollback e pendências humanas; **não aberta** |
 | [HANDOFF.md](HANDOFF.md) | Estado para retomada portátil, sem autorização automática |
 | [PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md) | Fontes, recortes aprovados e capturas bloqueadas |
 | [STORYBOARD-REEL-V4.md](STORYBOARD-REEL-V4.md) | Cinco slots, seis tempos narrativos, motion e narração separada |

@@ -147,3 +147,27 @@ enfraquecido para obter o verde.
 A correção do Chrome não relaxou o sandbox: a alternativa `HYPERFRAMES_CHROME_SANDBOX=0`
 foi explicitamente rejeitada. A CLI direta continua fora da guarda, e a suíte verde não
 substitui as aprovações humanas.
+
+## 8. Matriz HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+| ID | Teste / critério | Resultado | Evidência |
+|---|---|---|---|
+| H55-01 | Recuperação do estado Git: branch, HEAD local/remoto, `main` ancestral, worktrees | **PASSOU**: HEAD = origin `16e6221`; árvore limpa; 69 commits à frente, 0 atrás | `git status` / `git rev-parse` |
+| H55-02 | Auditoria estrutural do workflow: gatilho, versões, permissões, passos, timeout e guarda | **PASSOU na inspeção**: Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg, `contents: read`; faltam PR/timeout/passo da guarda. **Sem parser/Actions** | `.github/workflows/hyperframes-validation.yml` |
+| H55-03 | Dispatch manual do workflow | **BLOQUEADO**: só `workflow_dispatch`, ausente de `origin/main`; sem `gh`/token/PR | não há run |
+| H55-04 | Execução em Ubuntu/Linux | **NÃO EXECUTADO**: WSL não instalado; sem distro, Docker ou Podman; Node 22/Python 3.12 ausentes | `wsl.exe --status`; nada instalado |
+| H55-05 | Guarda de rede após as mudanças documentais | **PASSOU**: 5/5, 0 fail, exit 0 | `.workspace/logs/hf005/hf0055-network-guard.log` |
+| H55-06 | Chrome completo com sandbox | **PASSOU**: 158.0.8127.89, headless `--dump-dom`, exit 0, sem `--no-sandbox` | `.workspace/logs/hf005/hf0055-chrome-sandbox.log` |
+| H55-07 | Wrapper e versão do runtime | **PASSOU**: `0.9.103`, exit 0 | `.workspace/logs/hf005/hf0055-hf-wrapper.log` |
+| H55-08 | Precedência `HYPERFRAMES_BROWSER_PATH` e ramo Linux simulado | **PASSOU no Windows simulado**: explícito prevalece; Linux deixa a variável UNSET | `.workspace/logs/hf005/hf0055-env-precedence.log` |
+| H55-09 | Baseline Python 486/486 | **PRESERVADO**: 486/486, 0 falhas, 0 erros, 0 skips, 398,024 s, exit 0 (HF-005.4) | `.workspace/logs/hf005/hf0054-suite-full.log` |
+| H55-10 | Hashes dos artefatos preservados | **PASSOU**: MP4 `0f006ef5…f9b0a6`; ZIP `8e11253f…bcd3`; composição `cc36aeab…c9c3`, 23 arquivos | verificação do agente |
+| H55-11 | Proposta de PR e rollback | **PASSOU como documento**: A/B/C, alternativa cumulativa, CI e rollback; **nenhuma PR aberta** | `HF-005-5-PROPOSTA-PR.md` |
+| H55-12 | CI Windows/Ubuntu | **NÃO EXECUTADO**: sem PR, workflow na branch padrão ou credencial | não há run |
+| H55-13 | Aprovações humanas e decisão Arial/Arimo | **PENDENTE** | não é decisão técnica |
+| H55-14 | Push normal, sem force, após os commits documentais | **PENDENTE no fechamento**; conferir HEAD local = origin | `git log -1` / `git status` |
+
+O teste H55-02 é inspeção, não validação do parser do GitHub Actions. H55-08 é simulação no
+Windows; **não** é execução Linux. H55-09 é evidência preservada da HF-005.4, não uma nova
+execução; não houve alteração de código que exigisse repetir a suíte. A CLI direta continua
+fora da guarda e a integração não está concluída.

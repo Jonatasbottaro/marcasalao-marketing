@@ -953,3 +953,34 @@ segurança, CI e cache: [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-D
   padrão, e não houve PR/merge nem credencial autorizada.
 - **Cache:** caches legados externos permanecem (B29); nenhuma escrita nova foi observada.
 - **Push:** normal, sem force, depois dos commits seletivos desta rodada.
+
+## 19. HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+A HF-005.5 não alterou código de produção. Auditou o workflow, tentou o ambiente Linux,
+revalidou o caminho Windows e preparou a decisão de PR, sem merge, deploy, publicação,
+abertura de PR ou ativação de gatilho. Relatório dedicado:
+[HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md). Proposta:
+[HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md).
+
+- **Git:** HEAD `16e6221` = `origin`; árvore limpa; `main` `7f1c7ff` é ancestral; 69
+  commits à frente (38+8+23), 540 arquivos, 75.101 inserções, 3.911 remoções; sem conflito
+  simulado. Worktrees preservadas.
+- **Workflow:** só `workflow_dispatch`; arquivo ausente de `origin/main`; dispatch
+  impossível. Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg e `contents: read`
+  conferidos por inspeção; **sem parser/Actions**, então o YAML não foi “validado” por
+  ferramenta. Faltam `pull_request`, timeout explícito e passo dedicado da guarda.
+- **Proposta mínima:** `pull_request:` + `workflow_dispatch:`, sem filtro inicial de
+  paths; `timeout-minutes: 45`; rodar `network-guard.test.mjs`; corrigir o comentário
+  `.mp4/.png` → `.mp4/.wav`. **Não aplicada.**
+- **Linux:** não executado; WSL não instalado, sem distro/Docker/Podman, Node 22 e Python
+  3.12 ausentes. Nada instalado; o ramo Linux simulado não é paridade.
+- **Windows:** guarda 5/5; Chrome completo 158.0.8127.89 com sandbox; wrapper 0.9.103;
+  precedência de `HYPERFRAMES_BROWSER_PATH` e ramo Linux simulado sem path Windows.
+- **Baseline:** 486/486 em 398,024 s preservado por evidência; sem alteração de código, a
+  suíte completa não foi repetida.
+- **Segurança:** CLI direta fora do wrapper/adaptador continua sem guarda; loopback é por
+  porta registrada; sem segredos no workflow; permissão de leitura. Sem cobertura universal.
+- **PR:** três PRs staged A/B/C recomendados; alternativa cumulativa de 69 commits;
+  rollback por revert do merge, na ordem inversa. **Nenhuma PR aberta.**
+- **Cache/storage:** 324.418.224 + 750.651.223 bytes, sem escrita nova; **B29** bloqueado.
+- **Integração NÃO CONCLUÍDA.**

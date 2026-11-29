@@ -1,5 +1,27 @@
 # Próximos passos
 
+## HF-005.5 — decisão humana antes de integrar (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Relatório:
+[../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
+proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+
+1. **Autorizar (ou recusar) a abertura do PR C** e, se for a via staged, dos PRs A/B.
+   Nenhuma PR foi aberta.
+2. **Autorizar a ativação de `pull_request`** e/ou um `workflow_dispatch`. O workflow
+   atual só tem dispatch e está ausente da branch padrão; a correção mínima está proposta,
+   não aplicada.
+3. **Executar CI Windows/Ubuntu** no HEAD final e vincular os logs; sem isso não há
+   prontidão de integração.
+4. **Aprovar visual/editorial/comercialmente** a versão exata; decidir Arial × Arimo e
+   revisar licenças para o uso pretendido.
+5. **Definir required checks/revisores** na proteção da `main` e autorizar o merge commit
+   (não squash), se aprovado.
+6. **Não** fazer merge, deploy, publicação, agendamento ou force push sem autorização.
+7. **B29:** remoção dos caches legados exige autorização e confirmação de ausência de
+   processos ativos; não remover por conta própria.
+
 ## HF-005.4 — retomada imediata (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005` no worktree

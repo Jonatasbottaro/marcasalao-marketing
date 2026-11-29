@@ -1,5 +1,30 @@
 # Handoff: retomar o projeto
 
+## HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; HEAD de auditoria `16e6221`; `main` `7f1c7ff`
+  intocada; **sem merge, PR, deploy, publicação ou force push**.
+- **Estado:** auditoria de CI e preparação de integração concluída; **integração não
+  concluída**. Relatório:
+  [../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
+  proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+- **Workflow:** só `workflow_dispatch`, ausente de `origin/main`; dispatch bloqueado. A
+  menor correção (`pull_request:` + `workflow_dispatch:`, sem paths) está documentada e
+  **não foi aplicada**.
+- **Testes:** guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103; precedência de
+  `HYPERFRAMES_BROWSER_PATH`. Baseline Python 486/486 preservado (HF-005.4, 398,024 s).
+- **Linux:** não executado; WSL ausente, sem Docker/Podman, Node 22 e Python 3.12 ausentes.
+  Nenhuma instalação. Não declarar paridade.
+- **Git:** HEAD local = `origin`; `main` ancestral; 69 commits (38+8+23); sem conflito
+  simulado. Worktrees `main`, `hf001`, `hf004`, `hf005`, `ns001v2`, `op24`, `op26`
+  preservadas.
+- **Artefatos:** MP4 `0f006ef5…f9b0a6` (5.286.851 bytes), ZIP `8e11253f…bcd3` e composição
+  `cc36aeab…c9c3` (23 arquivos) preservados.
+- **Cache:** 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; **B29** bloqueado.
+- **Pendências:** autorização de PR/gatilho, CI Windows/Ubuntu verde, aprovações humanas,
+  decisão Arial/Arimo e remoção autorizada dos caches.
+
 ## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
 
 - **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree

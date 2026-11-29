@@ -123,3 +123,18 @@ CLI direta não foi declarada coberta.
 
 A HF-005.4 fecha B28, mas **não** fecha B21, B22, B29 nem as aprovações humanas. A CLI
 direta sem guarda permanece um limite declarado, não uma cobertura universal.
+
+## HF-005.5 — atualização de itens (29/11/2026)
+
+| ID | Novo estado | Referência |
+|---|---|---|
+| B21 | **BLOQUEADO, com causa refinada**: workflow só `workflow_dispatch` e ausente de `origin/main`; WSL não instalado, sem Docker/Podman, Node 22/Python 3.12 ausentes. Nenhum run Windows/Ubuntu. O YAML foi inspecionado, não executado por parser/Actions; faltam `pull_request`, timeout e passo dedicado da guarda | [HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md) §3–§4 |
+| B22 | **PROPOSTA PRONTA, SEM PR**: três PRs staged A/B/C (38+8+23 commits), base `main`, merge commit; alternativa cumulativa e rollback documentados. Abertura depende de autorização | [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) |
+| B27 | **REVALIDADO**: guarda 5/5; Chrome do sistema com sandbox; wrapper 0.9.103; precedência de `HYPERFRAMES_BROWSER_PATH`. CLI direta continua fora da guarda; cobertura universal **BLOQUEADA** | §5 do relatório HF-005.5 |
+| B28 | **CORRIGIDO e preservado**: Chrome completo 158.0.8127.89 com sandbox; nenhuma mudança nesta rodada | HF-005.4 §2–§4 |
+| B29 | **BLOQUEADO**: 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; remoção exige autorização e ausência de processos ativos | §8 do relatório HF-005.5 |
+| B20 | **PENDENTE**: Arimo OFL 1.1, GSAP “No Charge” e HyperFrames Apache-2.0 verificados; licença por item do registry e parecer comercial continuam humanos; nenhuma nova dependência de runtime | §7 do relatório HF-005.5 |
+| B04/B05/B06 | **PENDENTES**: aprovações visual/editorial/comercial e decisão Arial/Arimo | §9 da proposta de PR |
+
+A HF-005.5 não fecha B21, B22, B29, B20 nem as aprovações humanas. Ela reduz a incerteza
+sobre o workflow e prepara a decisão, mas **não declara integração concluída**.

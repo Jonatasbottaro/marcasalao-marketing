@@ -7,6 +7,25 @@ comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
 > IDE estão em [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md),
 > com o prompt pronto em [../contexto/PROMPT-RETOMADA-HF004.md](../contexto/PROMPT-RETOMADA-HF004.md).
 
+## 0. HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+| Item | Estado |
+| --- | --- |
+| Worktree | `<RAIZ>/.workspace/worktrees/hf005` |
+| Branch | `codex/hyperframes-hardening-hf005` |
+| HEAD de auditoria | `16e62214bd09cd84b81a994c6ea18f60c2ff2919` |
+| Integração | **NÃO CONCLUÍDA**; nenhuma PR, merge, deploy ou publicação |
+| Workflow | só `workflow_dispatch`, ausente de `origin/main`; dispatch impossível |
+| Linux/CI | não executado; WSL/Docker/Podman ausentes; Node 22/Python 3.12 ausentes |
+| Windows | guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103 |
+| Baseline | 486/486 preservado (HF-005.4, 398,024 s) |
+| Cache | B29: 324.418.224 + 750.651.223 bytes, sem escrita nova |
+
+A proposta de PR (A/B/C, gatilho mínimo, rollback e pendências humanas) está em
+[HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md); o relatório, em
+[HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md). A abertura de PR
+e a ativação do gatilho dependem de autorização do titular.
+
 ## 0. HF-005.2 — estado mais recente (29/11/2026)
 
 | Item | Estado |

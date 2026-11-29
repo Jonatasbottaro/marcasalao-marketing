@@ -247,3 +247,23 @@ completo do sistema; as evidências da correção estão na §9.
 Os hashes e tamanhos foram recomputados nesta rodada; os artefatos não foram regravados. A
 correção não desativou o sandbox nem alterou o runtime HyperFrames. A aprovação visual,
 editorial e comercial continua **PENDENTE**.
+
+## 10. HF-005.5 — evidência de CI readiness (29/11/2026)
+
+| Evidência | Caminho | O que prova |
+|---|---|---|
+| Guarda de rede | `.workspace/logs/hf005/hf0055-network-guard.log` | 5 testes, 5 pass, 0 fail, exit 0; a matriz dedicada continua fora do workflow |
+| Chrome com sandbox | `.workspace/logs/hf005/hf0055-chrome-sandbox.log` | Google Chrome 158.0.8127.89, headless, `--dump-dom`, exit 0, sem `--no-sandbox` |
+| Wrapper oficial | `.workspace/logs/hf005/hf0055-hf-wrapper.log` | `hf.sh --version` = 0.9.103, exit 0 |
+| Precedência de ambiente | `.workspace/logs/hf005/hf0055-env-precedence.log` | autodetecção Windows; `HYPERFRAMES_BROWSER_PATH` explícito prevalece; ramo Linux simulado deixa a variável UNSET |
+| Estado Git | `git status --short --branch`; `git rev-parse` | HEAD local = origin; árvore limpa; `main` ancestral; 69 commits à frente |
+| Workflow | leitura do YAML | só `workflow_dispatch`; ausente de `origin/main`; sem timeout, sem passo dedicado da guarda, sem `pull_request` |
+| Linux | `wsl.exe --status`; `docker`/`podman` | WSL não instalado; sem distro/container; **nenhuma execução Linux** |
+| Baseline Python | `.workspace/logs/hf005/hf0054-suite-full.log` | 486/486, 0 falhas, 0 erros, 0 skips, 398,024 s; evidência preservada, não reexecutada |
+| Hashes | verificação do agente | MP4 `0f006ef5…f9b0a6` (5.286.851 bytes); ZIP `8e11253f…bcd3` (5.753.733 bytes); composição `cc36aeab…c9c3`, 23 arquivos |
+| CI | não há run | sem `gh`, token ou PR; workflow na branch, não na padrão; Windows/Ubuntu **NÃO EXECUTADOS** |
+| Cache | auditoria de `%USERPROFILE%\.cache` | 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; B29 bloqueado |
+
+Os logs `hf0055-*` são locais e não versionados. A inspeção do YAML não substitui o parser
+do GitHub Actions nem a execução real. A aprovação visual, editorial e comercial continua
+**PENDENTE** e a integração **NÃO CONCLUÍDA**.

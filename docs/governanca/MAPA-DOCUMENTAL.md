@@ -216,3 +216,24 @@ foi provado em execução; a HF-005.4 corrigiu o Chrome do Studio e revalidou a 
 Evidências, MP4, ZIP, logs e caches citados permanecem em `.workspace/` e **não estão no
 GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações. Os caches
 legados fora da raiz são um bloqueio de armazenamento declarado (B29).
+
+## 13. Adendo — HF-005.5: CI readiness e preparação de integração (29/11/2026)
+
+Rodada na branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Entradas:
+[../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md)
+e [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md` | Auditoria do workflow, Linux indisponível, validação Windows, cache e prontidão | propria | **novo/vigente na branch** | fonte canônica da HF-005.5; não declara CI verde |
+| `docs/hyperframes-criativo/HF-005-5-PROPOSTA-PR.md` | Título, base, estratégia A/B/C, gatilho, segurança, rollback e pendências | propria | **novo/vigente na branch** | proposta; **nenhuma PR aberta** |
+| `docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md` | Relatório canônico HF-005, agora com §19 | propria | vigente | §19 resume a HF-005.5 e referencia o relatório dedicado |
+| `docs/contexto/{ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Estado, retomada e prioridades | propria | vigente | seção HF-005.5 aditiva |
+| `docs/hyperframes-criativo/{README,BACKLOG,PLANO-DE-TESTES,EVIDENCIAS}.md` | Índice, pendências, matriz e evidências | propria | vigente | B21/B22/B29 atualizados; H55-01..14 |
+| `docs/governanca/CI-E-PRS.md` | Mapa de CI e PRs | propria | vigente | linha do workflow HyperFrames e §5; duplicação legada removida |
+| `docs/README.md`, `docs/contexto/README.md` | Índices | propria | vigente | adendo e fonte canônica HF-005.5 |
+
+A seção 12 permanece **histórica** para a HF-005.4. A HF-005.5 **não** executou CI, não
+abriu PR, não ativou gatilho, não fez merge e não declarou integração concluída. Evidências
+locais (logs, MP4, ZIP) continuam em `.workspace/` e não estão no GitHub.
