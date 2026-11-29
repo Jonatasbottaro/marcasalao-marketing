@@ -4,12 +4,25 @@
 #   bash renderers/hyperframes/scripts/hf-adapter.sh --profile-json <perfil.json> \
 #     --root <raiz> --tenant marca-salao --workdir <dir> --out <mp4> [opcoes]
 set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # HF-005.9 (C1): checkpoints de diagnostico gated por HF005_DIAG (arquivo). Escrita
 # sincrona (echo >>) para sobreviver a encerramento abrupto. Sem segredos.
 _hf005_diag() { if [ -n "${HF005_DIAG:-}" ]; then printf '%s %s\n' "$(date +%s%3N 2>/dev/null || date +%s)" "$1" >> "$HF005_DIAG" 2>/dev/null || true; fi; }
 _hf005_diag "WRAPPER_STARTED"
+
+# C1 (HF-005.9): BASH_SOURCE pode chegar como caminho Windows (D:\...) quando o
+# chamador e o render_hyperframes.py (os.path.realpath converte /d/... -> D:\...).
+# O cd do MSYS nao aceita caminho com backslash e a barra invertida; sob set -e o
+# script encerraria 1 antes de qualquer checkpoint. Normaliza para POSIX via cygpath.
+_hf005_src="${BASH_SOURCE[0]}"
+if command -v cygpath >/dev/null 2>&1; then
+  case "$_hf005_src" in
+    [A-Za-z]:[\\/]*|[\\/][\\/]*) _hf005_src="$(cygpath -u "$_hf005_src" 2>/dev/null || printf '%s' "$_hf005_src")" ;;
+  esac
+fi
+SCRIPT_DIR="$(cd "$(dirname "$_hf005_src")" && pwd)"
+_hf005_diag "SCRIPT_DIR_OK"
+
 # shellcheck source=../config/env.sh
 _hf005_diag "ENV_STARTED"
 source "$SCRIPT_DIR/../config/env.sh"
