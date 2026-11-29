@@ -93,10 +93,39 @@ def select_profile(verdict, profile_id):
     raise render_local.InputFileError('nenhum perfil compilado no veredito da ponte')
 
 
+def _resolve_bash():
+    """C1 (HF-005.9): no Windows o `bash` do PATH pode resolver para o WSL
+    (C:/Windows/System32/bash.exe), que sem distribuicao imprime aviso e retorna 1
+    sem executar o wrapper. Prefere o Git bash; so cai no `bash` do PATH se nao for
+    o WSL. No Linux/macOS usa `bash` do PATH."""
+    if os.name != 'nt':
+        return shutil.which('bash') or 'bash'
+    candidates = []
+    env_bash = os.environ.get('BASH')
+    if env_bash:
+        candidates.append(env_bash)
+    candidates.extend([
+        r'C:\Program Files\Git\bin\bash.exe',
+        r'C:\Program Files (x86)\Git\bin\bash.exe',
+    ])
+    for candidate in candidates:
+        if candidate and os.path.isfile(candidate):
+            return candidate
+    found = shutil.which('bash')
+    if found and 'system32' not in found.lower():
+        return found
+    for candidate in (r'C:\Program Files\Git\bin\bash.exe',
+                      r'C:\Program Files (x86)\Git\bin\bash.exe'):
+        if os.path.isfile(candidate):
+            return candidate
+    return found or 'bash'
+
+
 def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     wrapper = os.path.join(root, 'renderers', 'hyperframes', 'scripts', 'hf-adapter.sh')
     if not os.path.isfile(wrapper):
         raise render_local.InputFileError('wrapper do adaptador ausente: renderers/hyperframes/scripts/hf-adapter.sh')
+    bash_exe = _resolve_bash()
     # FFmpeg portavel do projeto (por estacao): adiciona ao PATH do subprocess
     # para que o gate `check` do HyperFrames encontre ffmpeg/ffprobe.
     env = os.environ.copy()
@@ -116,7 +145,7 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     if ffmpeg_dir:
         env['PATH'] = ffmpeg_dir + os.pathsep + env.get('PATH', '')
     cmd = [
-        'bash', wrapper,
+        bash_exe, wrapper,
         '--profile-json', profile_path,
         '--root', root,
         '--tenant', tenant,
