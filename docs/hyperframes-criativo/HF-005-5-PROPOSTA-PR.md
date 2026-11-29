@@ -33,21 +33,23 @@ A branch HF-005 é uma pilha já commitada, não uma branch isolada:
 |---|---|---|---|---|
 | A | `codex/hyperframes-core-migration` | 38 contra `main` | HF-001: motor HyperFrames, contratos, adaptador, runner e testes de base | Nenhuma; `main` é ancestral |
 | B | `codex/hyperframes-creative-hf004` | 8 contra A | HF-004: Creative Engine, campanha v4, skills, registry e templates | A integrado |
-| C | `codex/hyperframes-hardening-hf005` | 23 contra B | HF-005.1–HF-005.5: RIP-01/RIP-02, Chrome, Studio, CI e prontidão | A e B integrados |
+| C | `codex/hyperframes-hardening-hf005` | 23 contra B no HEAD de auditoria + commits documentais | HF-005.1–HF-005.5: RIP-01/RIP-02, Chrome, Studio, CI e prontidão | A e B integrados |
 
 **Recomendação:** três PRs sequenciais, cada um com base `main` no momento da abertura,
-merge commit e o mesmo gate técnico. Isso mantém o diff revisável (38 + 8 + 23 commits) e
-permite rollback independente. O PR C só deve ser aberto depois de A e B estarem na
+merge commit e o mesmo gate técnico. Isso mantém o diff revisável (38 + 8 + 23 commits no
+HEAD de auditoria, mais os commits documentais) e permite rollback independente. O PR C só deve ser aberto depois de A e B estarem na
 `main`; nesse momento o diff de C é apenas a camada HF-005, não a pilha inteira.
 
-**Alternativa:** uma única PR cumulativa de 69 commits, 540 arquivos e 75.101 inserções
-(3.911 remoções) contra `main`. É tecnicamente possível porque não há conflito simulado,
+**Alternativa:** uma única PR cumulativa — 69 commits, 540 arquivos e 75.101 inserções
+(3.911 remoções) no HEAD de auditoria, mais os commits documentais — contra `main`. É tecnicamente possível porque não há conflito simulado,
 mas reduz a qualidade de revisão e amplia o rollback. Se o titular preferir essa via, o
 título deve ser `HyperFrames — motor, campanha v4 e hardening (HF-001/004/005)` e a
 revisão deve ser feita por commit, não pelo diff agregado.
 
 A ordem A → B → C é obrigatória: C contém A e B; abrir C antes deles mistura as três
-camadas no mesmo diff. O `git merge-tree --write-tree HEAD origin/main` terminou com
+camadas no mesmo diff. Recalcular `git rev-list --count main..HEAD` e
+`git diff --shortstat main...HEAD` no HEAD final antes de abrir; os números acima são do
+HEAD de auditoria `16e6221`. O `git merge-tree --write-tree HEAD origin/main` terminou com
 exit 0, sem marcadores de conflito, mas isso não substitui a execução do CI.
 
 ## 3. Resumo técnico para o PR C

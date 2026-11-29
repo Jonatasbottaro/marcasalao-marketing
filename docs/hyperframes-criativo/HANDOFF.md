@@ -20,7 +20,7 @@ comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
 | Windows | guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103 |
 | Baseline | 486/486 preservado (HF-005.4, 398,024 s) |
 | Cache | B29: 324.418.224 + 750.651.223 bytes, sem escrita nova |
-| Push | normal, sem force, `16e6221..3ecb3ba`; HEAD local = origin |
+| Push | normal, sem force, em duas etapas; HEAD local = origin |
 
 A proposta de PR (A/B/C, gatilho mínimo, rollback e pendências humanas) está em
 [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md); o relatório, em

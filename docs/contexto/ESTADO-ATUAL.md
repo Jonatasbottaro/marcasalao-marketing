@@ -8,8 +8,9 @@ Branch `codex/hyperframes-hardening-hf005`, worktree
 deploy, publicação, agendamento, PR, force push ou ativação de gatilho.**
 
 - **Git:** HEAD local = `origin`; árvore limpa; `main` é ancestral (0 atrás); 69 commits
-  à frente (HF-001 38, HF-004 8, HF-005 23); 540 arquivos, 75.101 inserções, 3.911
-  remoções; `git merge-tree` sem conflitos. Worktrees preservadas.
+  à frente no HEAD de auditoria (HF-001 38, HF-004 8, HF-005 23, mais os commits
+  documentais); 540 arquivos, 75.101 inserções, 3.911 remoções na auditoria; `git
+  merge-tree` sem conflitos. Worktrees preservadas.
 - **Workflow:** `.github/workflows/hyperframes-validation.yml` só tem
   `workflow_dispatch`, está ausente de `origin/main` e **não pode ser disparado** nesta
   configuração. Estrutura, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg e permissões

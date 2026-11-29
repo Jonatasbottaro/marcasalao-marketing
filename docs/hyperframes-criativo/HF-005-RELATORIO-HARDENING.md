@@ -984,5 +984,5 @@ abertura de PR ou ativação de gatilho. Relatório dedicado:
 - **PR:** três PRs staged A/B/C recomendados; alternativa cumulativa de 69 commits;
   rollback por revert do merge, na ordem inversa. **Nenhuma PR aberta.**
 - **Cache/storage:** 324.418.224 + 750.651.223 bytes, sem escrita nova; **B29** bloqueado.
-- **Push:** normal, sem force, `16e6221..3ecb3ba`; HEAD local = origin após o push.
+- **Push:** normal, sem force, em etapas; HEAD local = origin após os pushes.
 - **Integração NÃO CONCLUÍDA.**

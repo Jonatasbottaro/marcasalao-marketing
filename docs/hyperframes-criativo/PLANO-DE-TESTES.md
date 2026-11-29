@@ -165,7 +165,7 @@ substitui as aprovações humanas.
 | H55-11 | Proposta de PR e rollback | **PASSOU como documento**: A/B/C, alternativa cumulativa, CI e rollback; **nenhuma PR aberta** | `HF-005-5-PROPOSTA-PR.md` |
 | H55-12 | CI Windows/Ubuntu | **NÃO EXECUTADO**: sem PR, workflow na branch padrão ou credencial | não há run |
 | H55-13 | Aprovações humanas e decisão Arial/Arimo | **PENDENTE** | não é decisão técnica |
-| H55-14 | Push normal, sem force, após os commits documentais | **PASSOU**: `16e6221..3ecb3ba`, `PUSH_EXIT=0`; HEAD local = origin após o push | `.workspace/logs/hf005/hf0055-push.log` |
+| H55-14 | Push normal, sem force, após os commits documentais | **PASSOU**: push normal em etapas, `PUSH_EXIT=0`; HEAD local = origin | `.workspace/logs/hf005/hf0055-push.log` |
 
 O teste H55-02 é inspeção, não validação do parser do GitHub Actions. H55-08 é simulação no
 Windows; **não** é execução Linux. H55-09 é evidência preservada da HF-005.4, não uma nova

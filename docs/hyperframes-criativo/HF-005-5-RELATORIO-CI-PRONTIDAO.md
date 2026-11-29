@@ -192,12 +192,13 @@ possível, mas pior para revisão e rollback. **Nenhuma PR foi aberta.**
 
 ### 9.1 Push
 
-O commit documental `3ecb3ba` foi enviado com push normal, sem force, para
+O primeiro commit documental `3ecb3ba` foi enviado com push normal, sem force, para
 `origin/codex/hyperframes-hardening-hf005`; o retorno foi
-`16e6221..3ecb3ba` e `PUSH_EXIT=0`. O log está em
+`16e6221..3ecb3ba` e `PUSH_EXIT=0`. O ajuste de registro foi enviado em seguida, também
+sem force (`3ecb3ba..7987480`). O log está em
 `.workspace/logs/hf005/hf0055-push.log`. A primeira tentativa falhou no sandbox ao
 executar o credential helper (`couldn't create signal pipe`, exit 128) e **não enviou
-nada**; a repetição com acesso amplo concluiu. `HEAD` local = `origin` após o push.
+nada**; a repetição com acesso amplo concluiu. `HEAD` local = `origin` após os pushes.
 
 ## 10. Pendências e próximo passo autorizado
 

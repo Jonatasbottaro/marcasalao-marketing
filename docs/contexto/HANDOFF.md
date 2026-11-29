@@ -16,11 +16,11 @@
   `HYPERFRAMES_BROWSER_PATH`. Baseline Python 486/486 preservado (HF-005.4, 398,024 s).
 - **Linux:** não executado; WSL ausente, sem Docker/Podman, Node 22 e Python 3.12 ausentes.
   Nenhuma instalação. Não declarar paridade.
-- **Git:** HEAD local = `origin`; `main` ancestral; 69 commits (38+8+23); sem conflito
-  simulado. Worktrees `main`, `hf001`, `hf004`, `hf005`, `ns001v2`, `op24`, `op26`
+- **Git:** HEAD local = `origin`; `main` ancestral; 69 commits no HEAD de auditoria
+  (38+8+23, mais os documentais); sem conflito simulado. Worktrees `main`, `hf001`, `hf004`, `hf005`, `ns001v2`, `op24`, `op26`
   preservadas.
-- **Push:** normal, sem force, após o commit documental (`16e6221..3ecb3ba`); HEAD local =
-  `origin` (conferir `git log -1`).
+- **Push:** normal, sem force, em etapas após os commits documentais; HEAD local = `origin`
+  (conferir `git log -1`).
 - **Artefatos:** MP4 `0f006ef5…f9b0a6` (5.286.851 bytes), ZIP `8e11253f…bcd3` e composição
   `cc36aeab…c9c3` (23 arquivos) preservados.
 - **Cache:** 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; **B29** bloqueado.
