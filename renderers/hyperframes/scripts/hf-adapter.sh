@@ -5,8 +5,15 @@
 #     --root <raiz> --tenant marca-salao --workdir <dir> --out <mp4> [opcoes]
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# HF-005.9 (C1): checkpoints de diagnostico gated por HF005_DIAG (arquivo). Escrita
+# sincrona (echo >>) para sobreviver a encerramento abrupto. Sem segredos.
+_hf005_diag() { if [ -n "${HF005_DIAG:-}" ]; then printf '%s %s\n' "$(date +%s%3N 2>/dev/null || date +%s)" "$1" >> "$HF005_DIAG" 2>/dev/null || true; fi; }
+_hf005_diag "WRAPPER_STARTED"
 # shellcheck source=../config/env.sh
+_hf005_diag "ENV_STARTED"
 source "$SCRIPT_DIR/../config/env.sh"
+_hf005_diag "ENV_COMPLETED"
 
 # No Windows, o Node e um processo nativo e nao resolve o PATH estilo MSYS
 # (/c/...). Localiza o FFmpeg que o bash enxerga e o entrega ao Node tambem na
@@ -20,6 +27,7 @@ if [ -z "$HF_FFMPEG_NODE_DIR" ] || [ ! -d "$HF_FFMPEG_NODE_DIR" ]; then
   fi
 fi
 HF_NODE_BIN="$(command -v node || true)"
+_hf005_diag "NODE_RESOLVED:${HF_NODE_BIN:-none}"
 if [ -n "$HF_FFMPEG_NODE_DIR" ] && [ -d "$HF_FFMPEG_NODE_DIR" ] && command -v cygpath >/dev/null 2>&1; then
   if HF_FFMPEG_WIN="$(cygpath -w "$HF_FFMPEG_NODE_DIR" 2>/dev/null)"; then
     export PATH="$HF_FFMPEG_WIN;$PATH"

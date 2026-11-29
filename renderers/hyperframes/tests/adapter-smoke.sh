@@ -17,6 +17,10 @@ REQUEST="$ROOT/tools/produce/examples/marca-salao-social-reel.video-request.json
 # Chrome do render anterior pode ainda segurar o diretorio por instantes.
 RUN_DIR="$HF001_TMP/adapter-smoke/run-$$"
 mkdir -p "$RUN_DIR"
+# HF-005.9 (C1): checkpoints de diagnostico do adaptador (gated por HF005_DIAG).
+# O wrapper Python anexa o conteudo ao veredito de falha, visivel no log do CI.
+export HF005_DIAG="$RUN_DIR/diag-checkpoints.log"
+: > "$HF005_DIAG"
 
 echo "== midia sintetica do pedido =="
 python "$ROOT/tools/make_request_media.py" --input "$REQUEST" --root "$ROOT" >/dev/null

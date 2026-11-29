@@ -21,7 +21,7 @@
  * Exit codes: 0 ok; 2 uso; 3 entrada/guardrails; 4 check; 5 render/snapshot; 6 ffprobe.
  */
 
-import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync, writeSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync, writeSync, appendFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,7 +43,20 @@ function emit(payload, exitCode) {
     // deixando o wrapper Python sem veredito (adapterVerdict null) justamente no
     // caminho de erro nao tratado (exit 1). writeSync garante a entrega antes do exit.
     writeSync(1, JSON.stringify(payload) + '\n')
+    diag('VERDICT_EMITTED:' + String(payload && payload.failureCode ? payload.failureCode : (payload && payload.ok ? 'ok' : '?')))
     process.exitCode = exitCode
+}
+
+// HF-005.9 (C1): checkpoints de diagnostico, estritamente gated por HF005_DIAG
+// (caminho de arquivo). Escrita sincrona (appendFileSync) para sobreviver a
+// encerramento abrupto (STATUS_BREAKPOINT) sem depender de stdout. Nao inclui
+// segredos: apenas nomes de etapa e codigos de status nao sensiveis.
+function diag(marker) {
+    const target = process.env.HF005_DIAG
+    if (!target) return
+    try {
+        appendFileSync(target, `${Date.now()} ${marker}\n`)
+    } catch { /* diagnostico nunca pode derrubar o fluxo */ }
 }
 
 // C1 (HF-005.7): um throw nao tratado (síncrono ou rejeicao de promessa) antes de
@@ -223,6 +236,8 @@ function ffprobeStill(pngAbs) {
 }
 
 const args = parseArgs(process.argv.slice(2))
+diag('ADAPTER_ENTRY')
+diag('ARGUMENTS_VALIDATED')
 // RIP-02: falhar fechado quando o processo que abre o navegador nao esta com a
 // restricao de rede do produtor ativa. A variavel e lida pelo proprio CLI.
 if ((!args.skipCheck || !args.skipRender) && !existsSync(NETWORK_GUARD_PRELOAD)) {
@@ -298,6 +313,7 @@ if (violations.length > 0) {
 }
 
 let composed
+diag('COMPOSE_STARTED')
 try {
     composed = nativeProjectAbs
         ? prepareNativeProject({ projectDir: nativeProjectAbs, profilePlan: profile.plan })
@@ -306,6 +322,7 @@ try {
     emit({ ok: false, failureCode: String(error.message ?? error).split(':')[0], detail: String(error.message ?? error) }, 3)
     process.exit(3)
 }
+diag('COMPOSE_COMPLETED')
 
 if (composed.nativeProject && !validateNativeProjectHash(tenant, composed.projectHash)) {
     emit({
@@ -323,7 +340,9 @@ if (!args.skipCheck) {
         emit({ ok: false, failureCode: 'HF_BINARY_MISSING', path: HF_CLI }, 4)
         process.exit(4)
     }
+    diag('CHECK_STARTED')
     const check = runCommand(HF_CLI, ['check'], workdirAbs)
+    diag('CHECK_COMPLETED:' + String(check.status))
     if (check.status !== 0) {
         emit({
             ok: false,
@@ -430,7 +449,9 @@ if (args.still) {
 }
 
 const videoOut = insideRoot(rootAbs, outAbs, 'out')
+diag('RENDER_STARTED')
 const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', videoOut], workdirAbs)
+diag('RENDER_COMPLETED:' + String(render.status))
 if (render.status !== 0) {
     emit({
         ok: false,

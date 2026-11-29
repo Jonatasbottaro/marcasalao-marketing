@@ -415,6 +415,16 @@ def main(argv=None):
             )
             if terms:
                 error_text += f'; violacoes: {terms}'
+        # HF-005.9 (C1): checkpoints de diagnostico (gated por HF005_DIAG) anexados
+        # ao veredito para visibilidade no log do CI sem upload de artefato.
+        diag_tail = None
+        diag_path = os.environ.get('HF005_DIAG')
+        if diag_path and os.path.isfile(diag_path):
+            try:
+                with open(diag_path, encoding='utf-8', errors='replace') as handle:
+                    diag_tail = handle.read().strip()[-2000:]
+            except OSError:
+                diag_tail = None
         print(json.dumps({
             'ok': False,
             'status': 'error',
@@ -429,6 +439,7 @@ def main(argv=None):
             'adapterExitCode': res.returncode,
             'adapterStderr': (res.stderr or '').strip()[-4000:],
             'adapterVerdict': verdict_json,
+            'diagCheckpoints': diag_tail,
         }, ensure_ascii=False, indent=2))
         return 1
 
