@@ -155,4 +155,3 @@ caminho HyperFrames é ferramenta explícita até ser validado visualmente (F13)
 sem troca silenciosa (MKT-VIDEO-003). A arte estática de feed gerada por IA
 (ComfyUI08 + guard de proveniência) permanece sistema separado e intocado
 (matriz #13).
-

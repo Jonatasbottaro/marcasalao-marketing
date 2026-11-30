@@ -112,7 +112,7 @@ def build_ass(width: int, height: int, styles: list[dict], events: list[dict]) -
 
 
 def _ass_filter_arg(ass_path: str) -> str:
-    """Argumento do filtro `ass=` no mesmo padrao do projeto (subtitles='...'): 
+    """Argumento do filtro `ass=` no mesmo padrao do projeto (subtitles='...'):
     barras invertidas viram '/', ':' e escapado e o valor fica entre aspas simples."""
     clean = ass_path.replace("\\", "/").replace(":", "\\:")
     return f"'{clean}'"
