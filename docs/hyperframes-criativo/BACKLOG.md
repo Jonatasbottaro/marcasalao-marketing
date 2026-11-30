@@ -143,7 +143,7 @@ sobre o workflow e prepara a decisão, mas **não declara integração concluíd
 
 | ID | Novo estado | Critério de aceite / referência |
 |---|---|---|
-| B21 | **EM VALIDAÇÃO REMOTA**: #36 `fc6e707` e #37 `4255504` têm render real em andamento; #38 tem merge local `fa6413b` aguardando push/checks finais | Todos os checks obrigatórios verdes por SHA; [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) §D–§F |
+| B21 | **EM VALIDAÇÃO REMOTA**: #36 `fc6e707` e #37 `4255504` têm render real em andamento; #38 tem HEAD local `ea09f7d` (merge `fa6413b` + docs) aguardando push/checks finais | Todos os checks obrigatórios verdes por SHA; [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) §D–§F |
 | B22 | **PRs #36/#37/#38 ABERTAS E DRAFT**; #36 e #37 atualizadas, #38 reconciliada por merge normal `fa6413b`; sete provas legadas verdes nas bases #36/#37 e no HEAD mesclado da #38 | CI verde do SHA de fechamento; merge na main continua decisão humana |
 | B30 (novo) | Regressões HF-005.9 **APROVADAS LOCALMENTE**: render 365/364/0/0/1 em 2948,205 s (2ª tentativa; 1ª interrompida por timeout); fast mesclada 494/493/0/0/1 | CI remoto dos SHAs finais continua critério distinto; JSON final com contagens, `failureNames` e exit 0 |
 | B31 (novo) | H.264 sintético **BLOQUEADO** após duas falhas do Chromium | MP4 real + FFprobe + duração + frames + detector de preto; não aceitar teste FFmpeg legado como substituto |

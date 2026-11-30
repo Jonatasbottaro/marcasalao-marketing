@@ -30,7 +30,8 @@ As correções foram consolidadas sem remover testes nem enfraquecer contratos:
   responsividade do Studio e `cwd=ROOT` nas provas com reinício. Commit causal:
   `f3aaa64e2b5067d9c24c48b8640f3b18e4a8c5c1`; UI: `ba146b8`; documentação: `754932c`;
   fechamento portátil anterior: `5929b27`; merge final com a #37:
-  `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`.
+  `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`; commit documental de fechamento:
+  `ea09f7d31ea9681a681916d034b77dd105e86022`.
 - **Regressão fast:** 494 testes, 493 aprovados, 1 skip, zero falhas e zero erros; exit 0
   antes do merge final e novamente no HEAD mesclado (385,355 s).
 - **Regressão render completa:** 365 testes, 364 aprovados, 1 skip, zero falhas e zero
@@ -59,14 +60,15 @@ O checkout principal foi preservado, com HEAD `7f1c7ffd9d197e380c6a77a239a1a234d
 |---|---|---|---|---|
 | #36 | `codex/hyperframes-core-migration` | `main` | `fc6e7078ef2fac6329cf57b6ba6203a9c204785a` | Sim |
 | #37 | `codex/hyperframes-creative-hf004` | #36 | `42555049cd21e732e6817d465eddb35576370981` | Sim |
-| #38 | `codex/hyperframes-hardening-hf005` | #37 | `fa6413b0c2b4b38600d83a1097602082e8b9e6d9` | Sim |
+| #38 | `codex/hyperframes-hardening-hf005` | #37 | `ea09f7d31ea9681a681916d034b77dd105e86022` | Sim |
 
 A cadeia `main → #36 → #37 → #38` está ancestralmente correta após a reconciliação final.
-O merge `fa6413b` incorporou `4255504` à #38 por merge normal, sem rebase ou force. Os
-merges anteriores `01ba948` e `5929b27` permanecem como histórico da mesma branch.
+O merge `fa6413b` incorporou `4255504` à #38 por merge normal, sem rebase ou force; o
+commit documental `ea09f7d` não altera código de produto nem de teste. Os merges
+anteriores `01ba948` e `5929b27` permanecem como histórico da mesma branch.
 
 Contagens observadas no fechamento: 52 commits em `main..#36`, 24 em `#36..#37` e
-68 em `#37..HEAD`; incluem merges/divergência e não representam commits únicos de feature.
+69 em `#37..HEAD`; incluem merges/divergência e não representam commits únicos de feature.
 Escopo dos diffs: 418 arquivos na #36, 148 na #37 e 62 na #38, incluindo documentação,
 testes e reconciliações.
 
@@ -193,9 +195,10 @@ CI do SHA final:
 
 ## F — PR #38
 
-SHA de fechamento local: `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`; Draft. Ele incorpora
-`4255504` por merge normal, sem rebase ou force. O SHA remoto anterior `5929b27` permanece
-como histórico até o push normal deste fechamento.
+SHA de fechamento local: `ea09f7d31ea9681a681916d034b77dd105e86022` (commit documental
+sobre o merge `fa6413b`, que incorpora `4255504` por merge normal, sem rebase ou force);
+Draft. O SHA remoto anterior `5929b27` permanece como histórico até o push normal deste
+fechamento.
 
 O SHA anterior `5929b27` tinha frontend e HyperFrames verdes
 (`46410687069`/`46410696602`, `46410696531`). No render real `46410687632`, o job Windows
@@ -379,7 +382,7 @@ Draft, mesclada na `main` ou auto-mesclada.
 
 | Classificação | Item |
 |---|---|
-| **PENDENTE DE CI** | Checks dos SHAs finais `fc6e707` (#36), `4255504` (#37) e `fa6413b` (#38) após push normal do fechamento |
+| **PENDENTE DE CI** | Checks dos SHAs finais `fc6e707` (#36), `4255504` (#37) e `ea09f7d` (#38) após push normal do fechamento |
 | **BLOQUEADO** | Prova H.264 sintética: Chromium fecha em `Target.setDiscoverTargets`; nenhuma terceira tentativa especulativa |
 | **BLOQUEADO** | Auditoria estrita de mídia: oito `MIDIA_ORFA` preexistentes; remoção exige decisão do titular |
 | **PENDENTE HUMANO** | Aprovação estética, editorial e comercial; decisão Arial/Arimo; aceite das capturas responsivas |

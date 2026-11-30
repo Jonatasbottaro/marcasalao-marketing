@@ -15,11 +15,12 @@ Trabalho em worktrees existentes sob `<RAIZ>/.workspace/worktrees/`. `main` perm
   efetivo, fixtures portáteis, persistência de renderer isolada e #36 incorporada por merge
   normal. Sete provas legadas verdes; frontend verde e render real em andamento no último
   snapshot.
-- **PR #38:** Draft; HEAD local `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`, merge normal que
-  incorpora `4255504`; remoto anterior `5929b27` até o push do fechamento. Sete provas HTTP
-  legadas revalidadas neste HEAD, todas exit 0. O SHA anterior falhou no CI Windows na
-  prova de cortes (`color_signature`); a divergência de pixel não foi reproduzida
-  localmente e não autoriza enfraquecer a asserção.
+- **PR #38:** Draft; HEAD local `ea09f7d31ea9681a681916d034b77dd105e86022` (commit
+  documental sobre o merge `fa6413b`, que incorpora `4255504`); remoto anterior `5929b27`
+  até o push do fechamento. Sete provas HTTP legadas revalidadas no merge `fa6413b`, todas
+  exit 0. O SHA anterior falhou no CI Windows na prova de cortes (`color_signature`); a
+  divergência de pixel não foi reproduzida localmente e não autoriza enfraquecer a
+  asserção.
 - **Regressões locais no fechamento:** render completa **PASSOU**: 365 testes, 364
   aprovados, 1 skip, zero falhas/erros, exit 0 em 2948,205 s. Fast mesclada **PASSOU**:
   494 testes, 493 aprovados, 1 skip, exit 0 em 385,355 s. A primeira tentativa de render

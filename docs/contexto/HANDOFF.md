@@ -4,9 +4,9 @@
 
 - **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 - **Git:** `main` intocada em `7f1c7ff`; #36 em `fc6e707`, #37 em `4255504`, #38 com
-  merge normal local `fa6413b` (incorpora `4255504`) e remoto anterior `5929b27` até o
-  push do fechamento; as três PRs Draft. Nenhuma worktree criada ou removida; alterações
-  de outras sessões preservadas.
+  HEAD local `ea09f7d` (commit documental sobre o merge `fa6413b`, que incorpora
+  `4255504`) e remoto anterior `5929b27` até o push do fechamento; as três PRs Draft.
+  Nenhuma worktree criada ou removida; alterações de outras sessões preservadas.
 - **Concluído local:** run `46344488611` diagnosticado (`IndentationError` na revisão/ZIP);
   correções #36/#37/#38; sete provas HTTP legadas verdes nas bases #36/#37 e no HEAD
   mesclado `fa6413b` da #38; regressão render completa 365 testes, 364 pass, 1 skip,
