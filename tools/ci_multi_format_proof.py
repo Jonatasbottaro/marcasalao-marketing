@@ -126,6 +126,7 @@ def main(argv=None):
         wk = call('/api/works/create', {
             'id': WORK_ID, 'name': 'CI multiformato', 'project': project_rel,
             'template': 'blank', 'overwrite': True,
+            'renderer': {'adapter': 'ffmpeg'},
         })
         paths = wk['work']['paths']
         call('/api/works/planning/save', {
