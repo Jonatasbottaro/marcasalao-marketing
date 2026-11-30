@@ -94,7 +94,8 @@ def verify_split_framing_pixels(video_path, profile_id, tmp_png, expect_reels='B
     if profile_id == 'instagram-reels-video':
         if p_left != expect_reels or p_right != expect_reels:
             raise AssertionError(
-                f'enquadramento errado para {profile_id}: esquerda={p_left}, direita={p_right}, esperado={expect_reels}'
+                f'enquadramento errado para {profile_id}: esquerda={p_left}, direita={p_right}, esperado={expect_reels} '
+                f'(t=0.75s fx=0.18/0.82 fy=0.50 video={video_path})'
             )
     elif profile_id == 'youtube-video-horizontal':
         if p_left != 'RED' or p_right != 'BLUE':

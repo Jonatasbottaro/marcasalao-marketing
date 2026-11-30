@@ -524,7 +524,7 @@ class RecordingCutsStudioTest(StudioTestBase):
 
         status, review = self.request('GET', f'/api/works/review?id={self.work_id}')
         piece = next(p for p in review['pieces'] if p['modality'] == 'video')
-        self.assertEqual(piece['status'], 'pending_review')
+        self.assertEqual(piece['status'], 'pending_review', f'piece video={piece}')
         status, decided = self.request('POST', '/api/works/review/decide', {
             'workId': self.work_id, 'targetType': 'piece', 'modality': 'video',
             'profileId': 'instagram-reels-video', 'decision': 'approved_for_local_delivery',
