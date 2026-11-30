@@ -33,11 +33,11 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   e [hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
   **Nenhuma PR aberta, nenhum gatilho ativado, integração não concluída.**
 - **Adendo HF-005.9 (30/11/2026, mesma branch):** diagnóstico do run `46344488611`,
-  correções causais das PRs #36/#37/#38, regressão fast, responsividade do Studio e
-  preparação da pilha — ver
+  correções causais das PRs #36/#37/#38, regressões fast e render completas aprovadas
+  localmente, responsividade do Studio e preparação da pilha — ver
   [hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
-  PRs #36–#38 existem e seguem Draft; CI dos SHAs finais pendente e regressão render
-  completa interrompida sem veredito pelo timeout do runner.
+  PRs #36–#38 existem e seguem Draft; CI dos SHAs finais pendente; H.264 sintético e
+  auditoria estrita de mídia bloqueados.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).

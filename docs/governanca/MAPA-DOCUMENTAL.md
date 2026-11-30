@@ -253,8 +253,8 @@ Rodada na pilha `main → #36 → #37 → #38`, com worktrees existentes sob
 | `docs/README.md`, `docs/contexto/README.md` | Índices centrais | propria | vigente | adendo e fonte canônica HF-005.9; contagem corrigida para seis workflows |
 | `.workspace/logs/hf005/**` | Logs, JSONs, capturas e checkpoints locais | evidência local | **não versionado** | não sincroniza; preservar/transferir somente com autorização |
 
-A HF-005.9 **não** integrou a pilha na main. #36–#38 seguem Draft; a regressão render
-completa está interrompida sem veredito por timeout e os checks finais permanecem
-pendentes. H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas
-automáticas do harness fora da raiz são exceção declarada, não autorização para novos
-artefatos externos.
+A HF-005.9 **não** integrou a pilha na main. #36–#38 seguem Draft; as regressões fast e
+render completas passaram localmente, mas os checks finais dos SHAs permanecem pendentes.
+H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas automáticas
+do harness fora da raiz são exceção declarada, não autorização para novos artefatos
+externos.

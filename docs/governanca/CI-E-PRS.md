@@ -184,7 +184,9 @@ do runner. A integração **não está concluída**.
   não declaram timeout/concorrência; `temporal-pilot-ci.yml` tem timeout de 15 min, mas
   não concorrência; `video-preview.yml` não declara permissões, timeout ou concorrência.
 - Nenhum workflow declara timeout por passo. A permissão efetiva de `video-preview.yml`
-  depende da configuração do repositório e não foi verificada.
+  depende do padrão do repositório, observado na HF-005.9 como `read`
+  (`github-actions-workflow-permissions.json`); a `main` não tem branch protection nem
+  rulesets (`github-main-branch-protection.json`, `github-rulesets.json`).
 - Actions são referenciadas por tags mutáveis; Playwright/Chromium e o download do Chrome
   headless não têm pin/checksum explícito. Não há lock Python versionado para Studio/
   adaptador nem `THIRD_PARTY_NOTICES` consolidado.

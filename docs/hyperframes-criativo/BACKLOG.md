@@ -143,12 +143,12 @@ sobre o workflow e prepara a decisão, mas **não declara integração concluíd
 
 | ID | Novo estado | Critério de aceite / referência |
 |---|---|---|
-| B21 | **EM VALIDAÇÃO REMOTA**, não mais bloqueado por ausência de gatilho: #36 `1112115` e #37 `7f25069` têm render real em andamento; #38 aguarda HEAD final | Todos os checks obrigatórios verdes por SHA; [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) §D–§F |
-| B22 | **PRs #36/#37/#38 ABERTAS E DRAFT**; #36 e #37 atualizadas, #38 reconciliada por merge normal `01ba948` e provas HTTP finais verdes | CI verde do SHA de fechamento; merge na main continua decisão humana |
-| B30 (novo) | Regressão render HF-005.9 **INTERROMPIDA SEM VEREDITO** por timeout de 1.800.000 ms; fast 494/493/0/0/1 aprovado | Retomar em janela adequada ou por faixas; JSON final com contagens, `failureNames` e exit 0 |
+| B21 | **EM VALIDAÇÃO REMOTA**: #36 `fc6e707` e #37 `4255504` têm render real em andamento; #38 tem merge local `fa6413b` aguardando push/checks finais | Todos os checks obrigatórios verdes por SHA; [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) §D–§F |
+| B22 | **PRs #36/#37/#38 ABERTAS E DRAFT**; #36 e #37 atualizadas, #38 reconciliada por merge normal `fa6413b`; sete provas legadas verdes nas bases #36/#37 e no HEAD mesclado da #38 | CI verde do SHA de fechamento; merge na main continua decisão humana |
+| B30 (novo) | Regressões HF-005.9 **APROVADAS LOCALMENTE**: render 365/364/0/0/1 em 2948,205 s (2ª tentativa; 1ª interrompida por timeout); fast mesclada 494/493/0/0/1 | CI remoto dos SHAs finais continua critério distinto; JSON final com contagens, `failureNames` e exit 0 |
 | B31 (novo) | H.264 sintético **BLOQUEADO** após duas falhas do Chromium | MP4 real + FFprobe + duração + frames + detector de preto; não aceitar teste FFmpeg legado como substituto |
 | B32 (novo) | Auditoria estrita **REPROVADA** por oito `MIDIA_ORFA` preexistentes | Decisão do titular para preservar/transferir/vincular; não excluir automaticamente |
-| B33 (novo) | Supply chain: tags mutáveis, Playwright sem pin, locks Python/notices ausentes e permissão efetiva de `video-preview.yml` não verificada | Pin/checksum, inventário de licenças e permissões revisados em rodada autorizada |
+| B33 (novo) | Supply chain: permissões efetivas observadas (workflow padrão em leitura; `main` sem branch protection/rulesets); tags mutáveis, Playwright sem pin, locks Python/notices ausentes | Pin/checksum, inventário de licenças, proteção da `main` e permissões revisados em rodada autorizada |
 | B34 (novo) | Responsividade do Studio **CORRIGIDA E TESTADA**: 9 páginas × 6 larguras, zero overflow | Manter medição e capturas; aceite estético humano continua pendente |
 | B04/B05/B06/B20 | **PENDENTES HUMANOS** | Aprovações da versão exata, Arial/Arimo e licenças por item |
 

@@ -280,14 +280,20 @@ do GitHub Actions nem a execução real. A aprovação visual, editorial e comer
 | Biblioteca no HEAD mesclado | `.workspace/logs/hf005/pr38-merged-media-library-3.log` | Exit 0 após correção de `cwd=ROOT`; ZIP SHA-256 `3d87baee…7128e` |
 | Multiformato | `.workspace/logs/hf005/pr36-multi-format-final.log` | Horizontal, vertical, carrossel 4:5, Motion, ZIP e reinício; ZIP SHA-256 `e022e658…ef91b1` |
 | Multiformato no HEAD mesclado | `.workspace/logs/hf005/pr38-merged-multi-format.log` | Exit 0; ZIP SHA-256 `00f04808…2c3a4`; vídeos sem áudio |
-| Regressão fast | `.workspace/logs/hf005/hf0059-final-fast.json` | 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0 |
-| Regressão render | `.workspace/logs/hf005/hf0059-final-render.*` | **Sem veredito**: interrompida pelo timeout de 1.800.000 ms; JSON/stderr vazios e exit ausente |
+| Regressão fast | `.workspace/logs/hf005/hf0059-final-fast.json` | 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0 (pré-merge) |
+| Regressão fast mesclada | `.workspace/logs/hf005/hf0059-final-merged-fast.json` | HEAD `fa6413b`: 494 testes, 493 aprovados, 1 skip, exit 0 em 385,355 s |
+| Regressão render (1ª tentativa) | `.workspace/logs/hf005/hf0059-final-render.*` | **Sem veredito**: interrompida pelo timeout de 1.800.000 ms; JSON/stderr vazios e exit ausente |
+| Regressão render (2ª tentativa) | `.workspace/logs/hf005/hf0059-final-render-2.json` | HEAD `5929b27`: 365 testes, 364 aprovados, 1 skip, zero falhas/erros, exit 0 em 2948,205 s |
+| Sete provas HTTP legadas | `.workspace/logs/hf005/legacy-proofs-final.json` e `pr38-final-legacy-proofs.json` | Bases #36/#37 verdes; HEAD mesclado `fa6413b` da #38: 7/7, exit 0 |
+| Falha CI Windows anterior | `.workspace/logs/hf005/pr38-old-render-failure-summary.json` e `run-46410687632-job-141820504538-failed.log` | SHA `5929b27`: `AssertionError` de cor na prova de cortes; CI FFmpeg 6.1 × local 9.1; causa de pixel não reproduzida localmente |
 | Responsividade | `.workspace/logs/hf005/ui-responsive/navigation-after.json` e `after-*.png` | 9 páginas × 6 larguras, zero overflow/erros; inspeção visual do agente |
 | H.264 sintético | `.workspace/logs/hf005/h264-proof{,-2}-render.*` e `*-diag.log` | Duas falhas idênticas do Chromium; não prova H.264 nem gera MP4 final |
 | Auditoria estrita | `.workspace/logs/hf005/hf005-release-audit.json` | `ok=false`: 8 mídias órfãs preexistentes e 84 avisos; nada excluído |
-| Metadados das PRs | `.workspace/logs/hf005/pr{36,37,38}-{meta,runs}-current.json` | Draft, SHAs e runs observados; snapshot temporal, não veredito final |
+| Permissões GitHub | `.workspace/logs/hf005/github-actions-permissions.json`, `github-actions-workflow-permissions.json`, `github-main-branch-protection.json`, `github-rulesets.json` | Actions habilitadas; permissão padrão de workflow em leitura; `main` sem proteção/rulesets |
+| Metadados das PRs | `.workspace/logs/hf005/pr{36,37,38}-check-runs-current.json` e `*-merged*.json` | Draft, SHAs e runs observados; snapshot temporal, não veredito final |
 | Relatório canônico | `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | Consolida A–K e limites; versionado nesta branch |
 
 Caminhos `.workspace/` são locais e não sincronizam. Saídas automáticas do harness em
-`C:/Users/Usuario/.qoder/tmp/.../tool-outputs/` e `AppData/Local/Temp/qoder-cli/...` são
-exceções declaradas; não são evidência versionada nem autorização de armazenamento externo.
+diretórios temporários do perfil do usuário (`.qoder/tmp/.../tool-outputs/` e
+`%LOCALAPPDATA%/Temp/qoder-cli/...`) são exceções declaradas; não são evidência versionada
+nem autorização de armazenamento externo.

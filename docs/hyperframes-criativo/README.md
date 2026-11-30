@@ -26,9 +26,9 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 | Regressão HF-004 | `regression-native-08.log`: 75 testes, 0 falhas, 1 skip; exit code 0 |
 | Regressão HF-005.4 | **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 398,024 s, exit 0 (`.workspace/logs/hf005/hf0054-suite-full.log`) |
 | Chrome/Studio (HF-005.4) | **DESBLOQUEADO**: Chrome completo do sistema no Windows; exportação única e teste de ciclo `completed`; ver [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) |
-| CI Windows/Ubuntu (HF-005.9) | **EM VALIDAÇÃO**: #36 `1112115` e #37 `7f25069` têm frontend/platform verdes e render real em andamento no último snapshot; #38 ainda no SHA remoto antigo. Runs e IDs no [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) |
+| CI Windows/Ubuntu (HF-005.9) | **EM VALIDAÇÃO**: #36 `fc6e707` e #37 `4255504` têm frontend/platform verdes e render real em andamento no último snapshot; #38 tem merge local `fa6413b` aguardando push/checks finais. Runs e IDs no [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) |
 | CI readiness (HF-005.5) | **HISTÓRICO**: a proposta de `pull_request`/timeout/guarda foi aplicada depois; o workflow atual tem gatilho de PR, timeout de 45 min e concorrência. A afirmação “não executado” descreve somente a HF-005.5 |
-| Regressão fast (HF-005.9) | **494 testes, 493 aprovados, 1 skip, zero falhas/erros**, exit 0; render completa interrompida sem veredito pelo timeout de 1.800.000 ms |
+| Regressões HF-005.9 | Fast mesclada: **494 testes, 493 aprovados, 1 skip**, exit 0 (385,355 s). Render completa: **365 testes, 364 aprovados, 1 skip**, exit 0 (2948,205 s); primeira tentativa interrompida por timeout, segunda concluiu |
 | Studio responsivo (HF-005.9) | Nove páginas × seis larguras, sem overflow documental nem erros de console/página; capturas críticas inspecionadas |
 | H.264 sintético (HF-005.9) | **BLOQUEADO** após duas tentativas com `Target.setDiscoverTargets: Target closed`; nenhum MP4 final |
 | Check atual | HyperFrames 0.9.103 **não implementa `check --strict`**; `check` sem a flag em HF-005.2: `ok=true`, 0 erros, 0 avisos, incluindo instantes e transições |
@@ -38,8 +38,9 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 
 **Bloqueios:** aprovação estética, editorial e comercial humana; validação humana de
 legibilidade móvel; decisão Arial/Arimo; licença por item do registry ainda não declarada
-(B20); CI dos SHAs finais e regressão render pendentes; H.264 sintético bloqueado pelo
-Chromium; oito mídias órfãs preexistentes na auditoria estrita. A limitação de viewport
+(B20); CI dos SHAs finais pendente; H.264 sintético bloqueado pelo
+Chromium; oito mídias órfãs preexistentes na auditoria estrita; `main` sem branch
+protection/rulesets. A limitação de viewport
 interativo registrada na HF-004.2 foi superada pela validação Playwright da HF-005.9 para
 navegação e responsividade; isso não equivale a aprovação humana. O log antigo `566066…bfbe` permanece
 histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
