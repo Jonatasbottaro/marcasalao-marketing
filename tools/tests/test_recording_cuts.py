@@ -365,6 +365,7 @@ class RecordingCutsStudioTest(StudioTestBase):
         status, data = self.request('POST', '/api/works/create', {
             'id': self.work_id, 'name': 'Trabalho de cortes', 'project': PROJECT_MS,
             'template': 'blank', 'overwrite': True,
+            'renderer': {'adapter': 'ffmpeg'},
         })
         self.assertEqual(status, 200, data)
         self.fixture = os.path.join(self.dir, 'gravacao-fixture.mp4')
