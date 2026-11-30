@@ -364,6 +364,7 @@ class RecordingCutsStudioTest(StudioTestBase):
         shutil.rmtree(render_local.fs_path(work_dir, force=True), ignore_errors=True)
         status, data = self.request('POST', '/api/works/create', {
             'id': self.work_id, 'name': 'Trabalho de cortes', 'project': PROJECT_MS,
+            'renderer': {'adapter': 'ffmpeg'},
             'template': 'blank', 'overwrite': True,
             'renderer': {'adapter': 'ffmpeg'},
         })

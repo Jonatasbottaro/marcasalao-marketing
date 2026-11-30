@@ -919,6 +919,8 @@ class StudioWorkspaceLifecycleTest(StudioTestBase):
             "name": "Trabalho Completo",
             "project": p_res["path"],
             "template": "blank",
+            "renderer": {"adapter": "ffmpeg"},
+            "captionsMode": "clean",
         })
         self.assertEqual(status, 200, created)
         paths = created["work"]["paths"]

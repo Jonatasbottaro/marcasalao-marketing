@@ -330,6 +330,7 @@ class SceneFramingAndPreviewStudioTest(StudioTestBase):
         proj_rel = p['project']['path']
         st, wk = self.request('POST', '/api/works/create', {
             'id': self.work_id, 'name': 'Trabalho Enquadramento', 'project': proj_rel,
+            'renderer': {'adapter': 'ffmpeg'},
             'template': 'blank', 'overwrite': True,
             'renderer': {'adapter': 'ffmpeg'},
         })
