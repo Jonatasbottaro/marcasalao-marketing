@@ -88,6 +88,7 @@ def main(argv=None):
             'id': WORK_ID, 'name': 'CI Biblioteca de Midia',
             'project': 'platform/examples/projects/marca-salao-social.project.json',
             'template': 'marca-salao',
+            'renderer': {'adapter': 'ffmpeg'},
         })
         assert wk['ok']
         paths = wk['work']['paths']
