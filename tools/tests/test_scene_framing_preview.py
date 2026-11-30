@@ -93,9 +93,19 @@ def verify_split_framing_pixels(video_path, profile_id, tmp_png, expect_reels='B
     p_right = classify_rgb(extract_pixel(video_path, 0.75, 0.82, 0.50, tmp_png))
     if profile_id == 'instagram-reels-video':
         if p_left != expect_reels or p_right != expect_reels:
+            # C3 (HF-005.9): amostra multi-timestamp para distinguir fade-in de quadro
+            # escuro persistente. Diagnostico; nao altera a expectativa.
+            samples = []
+            for t in (0.75, 1.5, 3.0, 4.0):
+                try:
+                    l = classify_rgb(extract_pixel(video_path, t, 0.18, 0.50, tmp_png))
+                    r = classify_rgb(extract_pixel(video_path, t, 0.82, 0.50, tmp_png))
+                    samples.append(f't={t}:L={l},R={r}')
+                except Exception as exc:  # noqa: BLE001
+                    samples.append(f't={t}:ERR={exc}')
             raise AssertionError(
                 f'enquadramento errado para {profile_id}: esquerda={p_left}, direita={p_right}, esperado={expect_reels} '
-                f'(t=0.75s fx=0.18/0.82 fy=0.50 video={video_path})'
+                f'(t=0.75s fx=0.18/0.82 fy=0.50 video={video_path}) [{"; ".join(samples)}]'
             )
     elif profile_id == 'youtube-video-horizontal':
         if p_left != 'RED' or p_right != 'BLUE':
