@@ -721,6 +721,7 @@ class StudioWorkspaceLifecycleTest(StudioTestBase):
             "name": "Trabalho Completo",
             "project": p_res["path"],
             "template": "blank",
+            "renderer": {"adapter": "ffmpeg"},
         })
         self.assertEqual(status, 200, created)
         paths = created["work"]["paths"]
@@ -952,6 +953,7 @@ class StudioReviewAndDeliveryPackageTest(StudioTestBase):
             "name": "Campanha Revisao Completa",
             "project": PROJECT_MS,
             "template": "blank",
+            "renderer": {"adapter": "ffmpeg"},
         })
         self.assertEqual(st, 200, created)
         paths = created["work"]["paths"]
@@ -1440,6 +1442,7 @@ class StudioPlanningAndLLMAdapterTest(StudioReviewAndDeliveryPackageTest):
             "name": f"Trabalho {wid}",
             "project": project,
             "template": template,
+            "renderer": {"adapter": "ffmpeg"},
         })
         self.assertEqual(st, 200, created)
         media_dir = created["work"]["paths"]["mediaDir"]
