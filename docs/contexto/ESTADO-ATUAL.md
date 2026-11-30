@@ -14,10 +14,11 @@ existentes sob `.workspace/worktrees/`. `main` permanece em `7f1c7ff` e intocada
 - **PR #37:** SHA publicado `7f25069710c3a070b98685ac04d51f2813e8544c`, Draft. `uniqueItems`
   efetivo, fixtures portáteis, persistência de renderer isolada e #36 incorporada por merge
   normal. Frontend verde; dois runs de render real em andamento no último snapshot.
-- **PR #38:** Draft; HEAD remoto antigo `2c062b26`; HEAD local `738a0ea` ainda sem a base
-  final da #37 e sem push. Commit causal `f3aaa64`: gate JSON estrito, checkpoints
-  confinados, correções C1/C2/C3 e fixtures FFmpeg/VIDEO CLEAN. Alterações editoriais da
-  HF-004 preservadas.
+- **PR #38:** Draft; HEAD remoto antigo `2c062b26`; base final da #37 incorporada por
+  merge normal `01ba948`. Commit causal `f3aaa64`: gate JSON estrito, checkpoints
+  confinados, correções C1/C2/C3 e fixtures FFmpeg/VIDEO CLEAN. UI e documentação
+  consolidadas; provas de biblioteca e multiformato revalidadas no HEAD mesclado com
+  `cwd=ROOT`, ambas exit 0; alterações editoriais da HF-004 preservadas.
 - **Regressão fast:** 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0
   (393.518 s). Regressão render completa **INTERROMPIDA SEM VEREDITO** pelo timeout de
   1.800.000 ms do runner; JSON/stderr vazios e arquivo de exit ausente.

@@ -277,7 +277,9 @@ do GitHub Actions nem a execução real. A aprovação visual, editorial e comer
 | Gate/diagnóstico | `.workspace/logs/hf005/hf005-diagnostic-focused.log` | 51 testes, 50 aprovados, 1 skip de symlink Windows |
 | Testes causais | `.workspace/logs/hf005/hf005-five-causal.log` | 9 testes, 8 aprovados, 1 skip |
 | Biblioteca de mídia | `.workspace/logs/hf005/pr36-media-library-final.log` | Prova HTTP completa; ZIP SHA-256 `745c4a96…564fd` |
+| Biblioteca no HEAD mesclado | `.workspace/logs/hf005/pr38-merged-media-library-3.log` | Exit 0 após correção de `cwd=ROOT`; ZIP SHA-256 `3d87baee…7128e` |
 | Multiformato | `.workspace/logs/hf005/pr36-multi-format-final.log` | Horizontal, vertical, carrossel 4:5, Motion, ZIP e reinício; ZIP SHA-256 `e022e658…ef91b1` |
+| Multiformato no HEAD mesclado | `.workspace/logs/hf005/pr38-merged-multi-format.log` | Exit 0; ZIP SHA-256 `00f04808…2c3a4`; vídeos sem áudio |
 | Regressão fast | `.workspace/logs/hf005/hf0059-final-fast.json` | 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0 |
 | Regressão render | `.workspace/logs/hf005/hf0059-final-render.*` | **Sem veredito**: interrompida pelo timeout de 1.800.000 ms; JSON/stderr vazios e exit ausente |
 | Responsividade | `.workspace/logs/hf005/ui-responsive/navigation-after.json` e `after-*.png` | 9 páginas × 6 larguras, zero overflow/erros; inspeção visual do agente |

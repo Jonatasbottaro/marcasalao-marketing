@@ -25,9 +25,10 @@ As correções foram consolidadadas sem remover testes nem enfraquecer contratos
   base #36 incorporada por merge normal. SHA publicado:
   `7f25069710c3a070b98685ac04d51f2813e8544c`.
 - **PR #38:** gate JSON estrito, checkpoints de diagnóstico confinados, fixtures FFmpeg/
-  VIDEO CLEAN explícitas, correção de revisão/fingerprints e detector de enquadramento.
-  Commit de consolidação: `f3aaa64e2b5067d9c24c48b8640f3b18e4a8c5c1`; merge com a #37:
-  `738a0eae8d12ff3c243fe446010e736b5e6926f8`.
+  VIDEO CLEAN explícitas, correção de revisão/fingerprints, detector de enquadramento e
+  responsividade do Studio. Commit de consolidação:
+  `f3aaa64e2b5067d9c24c48b8640f3b18e4a8c5c1`; UI: `ba146b8`; documentação: `754932c`;
+  merge com o HEAD final da #37: `01ba948`.
 - **Regressão fast:** 494 testes, 493 aprovados, 1 skip, zero falhas e zero erros; exit 0.
 - **Responsividade:** nove páginas do Studio verificadas em 320, 360, 390, 414, 768 e
   1440 px, sem overflow documental e sem erros de console/página. Capturas críticas
@@ -51,11 +52,10 @@ O checkout principal foi preservado, com HEAD `7f1c7ffd9d197e380c6a77a239a1a234d
 |---|---|---|---|---|
 | #36 | `codex/hyperframes-core-migration` | `main` | `111211573134c389d895649f052b328672462a3c` | Sim |
 | #37 | `codex/hyperframes-creative-hf004` | #36 | `7f25069710c3a070b98685ac04d51f2813e8544c` | Sim |
-| #38 | `codex/hyperframes-hardening-hf005` | #37 | local `738a0eae…`; remoto antigo `2c062b26…` | Sim |
+| #38 | `codex/hyperframes-hardening-hf005` | #37 | base mesclada `01ba948…`; fechamento local após esta tabela; remoto antigo `2c062b26…` | Sim |
 
-A cadeia `main → #36 → #37` está ancestralmente correta. Antes da reconciliação final,
-`738a0eae` continha a base anterior da #37 (`bfd7034`), mas não o HEAD `7f25069`.
-A atualização final da #38 deve incorporar `7f25069` por merge normal, sem rebase ou force.
+A cadeia `main → #36 → #37 → #38` está ancestralmente correta após a reconciliação final.
+O merge `01ba948` incorporou `7f25069` à #38 por merge normal, sem rebase ou force.
 
 Contagens observadas antes do merge final: 50 commits em `main..#36`, 21 em `#36..#37` e
 63 em `#37..HEAD`; incluem merges/divergência e não representam commits únicos de feature.
@@ -104,6 +104,12 @@ constitui falha de produto nem aprovação.
 - `.workspace/logs/hf005/pr36-media-library-final.log`: prova HTTP completa aprovada.
 - `.workspace/logs/hf005/pr36-multi-format-final.log`: vídeo horizontal/vertical,
   carrossel 4:5, Motion vertical, ZIP e reinício aprovados.
+- `.workspace/logs/hf005/pr38-merged-media-library-3.log`: prova completa revalidada no
+  HEAD mesclado, exit 0; ZIP de 85.644 bytes, SHA-256
+  `3d87baeeb77fddea05bc81f5718c4a2868672e620e2af174b59c82eeaab7128e`.
+- `.workspace/logs/hf005/pr38-merged-multi-format.log`: prova completa revalidada no HEAD
+  mesclado, exit 0; ZIP de 311.976 bytes, SHA-256
+  `00f0480857ba403be20dd66489913e9a142ba07d1332c2ccedda0026fbb2c3a4`.
 
 ## D — PR #36
 
@@ -159,8 +165,9 @@ CI do SHA final:
 
 ## F — PR #38
 
-SHA remoto observado: `2c062b26bcba03086ce8d8ae20ef8472e86df629`; Draft. O SHA local
-`738a0eae` ainda não representa o estado remoto até o push final.
+SHA remoto observado: `2c062b26bcba03086ce8d8ae20ef8472e86df629`; Draft. A base local
+mesclada é `01ba948`; o commit de fechamento portátil será registrado no Git e no corpo
+da PR após sua criação.
 
 O SHA remoto antigo tinha frontend, HyperFrames e platform verdes
 (`46355067874`, `46355067842`, `46355067762`). Dois runs de render real falharam
@@ -168,12 +175,15 @@ O SHA remoto antigo tinha frontend, HyperFrames e platform verdes
 `IndentationError`, não falha de H.264 nem de contrato de áudio.
 
 O HEAD local inclui as correções C1/C2/C3, gate estrito, fixtures portáteis, revisão,
-enquadramento e whitespace. A árvore de trabalho também contém correções responsivas do
-Studio ainda não commitadas neste snapshot.
+enquadramento, responsividade e whitespace. As provas HTTP foram revalidadas no
+HEAD mesclado. A primeira tentativa expôs dependência do diretório de invocação; a
+segunda chegou ao reinício e mostrou o mesmo problema no segundo subprocesso. Ambos os
+`Popen` das provas de biblioteca e multiformato agora fixam `cwd=ROOT`. As duas provas
+passaram por completo, inclusive ZIP, FFprobe sem áudio e recuperação após reinício.
 
-**Estado:** **PARCIALMENTE TESTADO — NÃO PRONTO PARA INTEGRAÇÃO**. Faltam commit/push do
-HEAD reconciliado, conclusão da regressão render em janela adequada e veredito dos checks
-obrigatórios do SHA final.
+**Estado:** **PARCIALMENTE TESTADO — NÃO PRONTO PARA INTEGRAÇÃO**. A regressão render
+completa continua sem veredito após timeout; os checks obrigatórios do SHA de fechamento
+da #38 ainda precisam ser observados.
 
 ## G — HyperFrames H.264
 
@@ -305,7 +315,8 @@ permanecem **PENDENTES DE DECISÃO/TRABALHO**, sem alteração especulativa nest
 ## J — Integração da pilha
 
 A ordem autorizada é `main ← #36 ← #37 ← #38`. A #36 e a #37 já foram atualizadas por push
-normal. A #38 deve receber a #37 por merge normal antes do push final.
+normal. A #38 incorporou o HEAD final da #37 por merge normal (`01ba948`) e concluiu as
+provas HTTP locais no estado reconciliado.
 
 Critérios para considerar a pilha tecnicamente pronta:
 
@@ -324,7 +335,7 @@ Draft, mesclada ou auto-mesclada.
 | Classificação | Item |
 |---|---|
 | **PENDENTE DE CI** | Runs de render real dos SHAs `1112115` (#36) e `7f25069` (#37); todos os checks do SHA final da #38 após reconciliação/push |
-| **PENDENTE TÉCNICO** | Regressão render completa interrompida por timeout; concluir em janela adequada ou por faixas autorizadas; commit/push do HEAD reconciliado |
+| **PENDENTE TÉCNICO** | Regressão render completa interrompida por timeout; concluir em janela adequada ou por faixas autorizadas; observar CI do SHA de fechamento da #38 |
 | **BLOQUEADO** | Prova H.264 sintética: Chromium fecha em `Target.setDiscoverTargets`; nenhuma terceira tentativa especulativa |
 | **BLOQUEADO** | Auditoria estrita de mídia: oito `MIDIA_ORFA` preexistentes; remoção exige decisão do titular |
 | **PENDENTE HUMANO** | Aprovação estética, editorial e comercial; decisão Arial/Arimo; aceite das capturas responsivas |

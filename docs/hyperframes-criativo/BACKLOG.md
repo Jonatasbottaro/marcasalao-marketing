@@ -144,7 +144,7 @@ sobre o workflow e prepara a decisão, mas **não declara integração concluíd
 | ID | Novo estado | Critério de aceite / referência |
 |---|---|---|
 | B21 | **EM VALIDAÇÃO REMOTA**, não mais bloqueado por ausência de gatilho: #36 `1112115` e #37 `7f25069` têm render real em andamento; #38 aguarda HEAD final | Todos os checks obrigatórios verdes por SHA; [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) §D–§F |
-| B22 | **PRs #36/#37/#38 ABERTAS E DRAFT**; #36 e #37 atualizadas, #38 local à frente do remoto | Reconciliação normal da #38, push e CI verde; merge na main continua decisão humana |
+| B22 | **PRs #36/#37/#38 ABERTAS E DRAFT**; #36 e #37 atualizadas, #38 reconciliada por merge normal `01ba948` e provas HTTP finais verdes | CI verde do SHA de fechamento; merge na main continua decisão humana |
 | B30 (novo) | Regressão render HF-005.9 **INTERROMPIDA SEM VEREDITO** por timeout de 1.800.000 ms; fast 494/493/0/0/1 aprovado | Retomar em janela adequada ou por faixas; JSON final com contagens, `failureNames` e exit 0 |
 | B31 (novo) | H.264 sintético **BLOQUEADO** após duas falhas do Chromium | MP4 real + FFprobe + duração + frames + detector de preto; não aceitar teste FFmpeg legado como substituto |
 | B32 (novo) | Auditoria estrita **REPROVADA** por oito `MIDIA_ORFA` preexistentes | Decisão do titular para preservar/transferir/vincular; não excluir automaticamente |

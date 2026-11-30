@@ -3,13 +3,13 @@
 ## HF-005.9 — operação noturna de estabilização (30/11/2026)
 
 - **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
-- **Git:** `main` intocada em `7f1c7ff`; #36 em `1112115`, #37 em `7f25069`, #38 local em
-  `738a0ea` e remoto antigo em `2c062b26`; as três PRs Draft. Nenhuma worktree criada ou
-  removida; alterações de outras sessões preservadas.
+- **Git:** `main` intocada em `7f1c7ff`; #36 em `1112115`, #37 em `7f25069`, #38 com
+  merge normal `01ba948` e remoto antigo em `2c062b26`; as três PRs Draft. Nenhuma
+  worktree criada ou removida; alterações de outras sessões preservadas.
 - **Concluído local:** run `46344488611` diagnosticado (`IndentationError` na revisão/ZIP);
-  correções #36/#37/#38; provas HTTP de mídia e multiformato; fast 494 testes, 493 pass,
-  1 skip; responsividade 9 páginas × 6 larguras sem overflow; auditoria de workflows,
-  dependências e licenças.
+  correções #36/#37/#38; provas HTTP de mídia e multiformato revalidadas no HEAD mesclado
+  com raiz explícita e reinício; fast 494 testes, 493 pass, 1 skip; responsividade 9 páginas
+  × 6 larguras sem overflow; auditoria de workflows, dependências e licenças.
 - **Pendente técnico:** regressão render interrompida sem veredito pelo timeout de
   1.800.000 ms; merge normal de `7f25069` na #38; commit/push da #38; checks obrigatórios
   dos SHAs finais; atualização final deste handoff com o novo SHA.

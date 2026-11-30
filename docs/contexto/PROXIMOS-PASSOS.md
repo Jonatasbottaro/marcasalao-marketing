@@ -7,9 +7,9 @@ Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hy
 1. **Retomar a regressão render** da HF-005.9 em janela adequada ou por faixas autorizadas.
    A execução completa foi interrompida pelo timeout de 1.800.000 ms, com JSON/stderr
    vazios e sem exit code; não há aprovação nem falha de produto inferida.
-2. **Reconciliar a #38** com `origin/codex/hyperframes-creative-hf004` (`7f25069`) por merge
-   normal, preservando UI/whitespace e alterações editoriais; revalidar as provas HTTP e
-   `git diff origin/main...HEAD --check`.
+2. **Fechar a #38 já reconciliada:** o merge normal `01ba948` incorporou `7f25069`.
+   Revalidar as provas HTTP e `git diff origin/main...HEAD --check`, commitar o ajuste de
+   portabilidade das provas e enviar sem force.
 3. **Commit/push normal da #38** e consultar todos os checks obrigatórios do SHA final,
    sem iniciar execução idêntica já em andamento.
 4. **Confirmar #36 (`1112115`) e #37 (`7f25069`)** quando os runs de render real terminarem;
