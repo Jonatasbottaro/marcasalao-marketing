@@ -2,6 +2,7 @@ import os
 import shutil
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -71,6 +72,20 @@ class ValidateMp4Test(unittest.TestCase):
                 build_video.validate_mp4(path, 1080, 1920, 30, 12.0)
         finally:
             os.remove(path)
+
+    def test_probe_media_repete_sem_prefixo_estendido_no_windows(self):
+        plain = r'C:\repo\video.mp4'
+        extended = r'\\?\C:\repo\video.mp4'
+        responses = [
+            mock.Mock(returncode=1, stdout='', stderr='prefixo nao suportado'),
+            mock.Mock(returncode=0, stdout='{"streams": []}', stderr=''),
+        ]
+        with mock.patch.object(build_video, 'get_ffprobe', return_value='ffprobe'), \
+             mock.patch.object(build_video, '_probe_path', return_value=extended), \
+             mock.patch.object(build_video.subprocess, 'run', side_effect=responses) as run:
+            result = build_video.probe_media(plain)
+        self.assertEqual(result, {'streams': []})
+        self.assertEqual([call.args[0][-1] for call in run.call_args_list], [extended, plain])
 
 
 class TransactionalExportTest(unittest.TestCase):
