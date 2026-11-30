@@ -28,6 +28,7 @@ import zipfile
 ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
+import build_video  # noqa: E402
 import image_adapters  # noqa: E402
 import render_local  # noqa: E402
 
@@ -44,7 +45,7 @@ def main(argv=None):
     hdrs = {'Content-Type': 'application/json', 'Origin': base}
     proc = subprocess.Popen(
         [sys.executable, os.path.join(ROOT, 'tools', 'video_studio.py'), '--port', str(args.port)],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
     def call(path, body=None):
@@ -87,6 +88,7 @@ def main(argv=None):
             'id': WORK_ID, 'name': 'CI Biblioteca de Midia',
             'project': 'platform/examples/projects/marca-salao-social.project.json',
             'template': 'marca-salao',
+            'renderer': {'adapter': 'ffmpeg'},
         })
         assert wk['ok']
         paths = wk['work']['paths']
@@ -203,9 +205,7 @@ def main(argv=None):
 
         # 9. FFprobe: zero faixas de audio
         mp4 = os.path.join(ROOT, manifest['artifacts']['video']['path'])
-        probe = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', render_local.fs_path(mp4)],
-                               capture_output=True, text=True, timeout=60)
-        streams = json.loads(probe.stdout)['streams']
+        streams = build_video.probe_media(render_local.fs_path(mp4), timeout=60)['streams']
         assert not any(s['codec_type'] == 'audio' for s in streams), streams
 
         # 10. Revisao localizada: trocar imagem de card afeta so o carrossel
@@ -274,7 +274,7 @@ def main(argv=None):
         proc.wait(timeout=30)
         proc = subprocess.Popen(
             [sys.executable, os.path.join(ROOT, 'tools', 'video_studio.py'), '--port', str(args.port)],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         wait_ready()
         lib2 = call('/api/works/media-library?id=' + WORK_ID)

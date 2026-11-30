@@ -455,6 +455,7 @@ jobs:
                   'name': 'CI Revisao Entrega ZIP',
                   'project': 'platform/examples/projects/marca-salao-social.project.json',
                   'template': 'marca-salao',
+                  'renderer': {'adapter': 'ffmpeg'},
               })
               paths = wk['work']['paths']
               wait_export({'workId': work_id, 'kind': 'video', 'profile': 'instagram-reels-video', 'request': wk['videoRequest'], 'outputDir': paths['videoDeliveryDir']})

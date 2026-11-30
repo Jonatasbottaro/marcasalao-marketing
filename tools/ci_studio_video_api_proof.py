@@ -355,7 +355,11 @@ def main(argv=None):
             })['path']
             pfiles.append(studio.confine(proj))
             projects[wid] = proj
-            post(f'{base}/api/works/create', {'id': wid, 'name': f'CI {wid}', 'project': proj, 'template': template})
+            created = post(f'{base}/api/works/create', {
+                'id': wid, 'name': f'CI {wid}', 'project': proj, 'template': template,
+                'renderer': {'adapter': 'ffmpeg'},
+            })
+            assert created['work']['renderer']['adapter'] == 'ffmpeg', created
             post(f'{base}/api/works/planning/save', {'workId': wid, 'ideaText': 'Ideia CI clipes', 'creative': {
                 'hookOptions': [{'id': 'hook-1', 'text': 'Hook CI', 'angle': 'dor'}],
                 'selectedHookId': 'hook-1', 'scriptSummary': 'Resumo CI.',

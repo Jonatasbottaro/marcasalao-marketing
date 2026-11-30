@@ -1,5 +1,241 @@
 # Estado atual do projeto
 
+## HF-003.6/HF-003.7 — fechamento técnico e pacote visual revalidado (28/11/2026)
+
+Branch `codex/hyperframes-core-migration`, worktree `<RAIZ>/.workspace/worktrees/hf001`,
+commit técnico `b7b86f6e21bcaa1d8fbc79bd107e56968039ac81`; **não integrada à main**.
+HyperFrames é preferencial para trabalho novo sem escolha explícita somente com
+tenant pronto (`frame.md` + `brand-kit.json` + `guardrails.json`); FFmpeg permanece
+default legado e fallback explícito. Nenhum tenant foi promovido ou alterado.
+
+- Prova complementar `tools/ci_hyperframes_concurrency_proof2.py` verde, exit 0:
+  dois lotes independentes com chaves diferentes, executor serial, 1 tentativa por
+  item, destinos/snapshots isolados, falha e cancelamento isolados.
+- Recuperação: tentativa combinada interrompida descartada como evidência; suítes
+  reexecutadas em primeiro plano com TEMP interno — fila **9/9**, mídia **44/44**,
+  templates **6/6**, todas exit 0.
+- ZIP definitivo em
+  `<RAIZ>/.workspace/worktrees/hf001/.workspace/archives/hyperframes-hf001/hf-piloto-001-revisao-visual-hf0036.zip`,
+  **6.380.951 bytes**, SHA-256
+  `b7b8d7102f21570a4ba041737df7447f98804ad7c8d661055d9ada82b4cc63d3`.
+  Revalidação: 29 entradas, 28 hashes, 23 referências internas, HTML aberto com
+  quatro vídeos carregados e sem rede externa; quatro MP4 h264 1080×1920 30 fps sem
+  áudio (24/47/24/19 s). Sem captura visual por viewport nativo indisponível e sem
+  aprovação estética.
+- Incidente de portabilidade: log externo de 69 bytes preservado internamente e
+  removido; dez saídas concluídas da sessão também preservadas/removidas. Sete
+  placeholders vazios e 255 temporários operacionais do harness Bash foram
+  inventariados e não removidos por propriedade/estado incertos. Exceção registrada
+  em `.workspace/logs/hf0036/incidente-portabilidade/resumo.json`; nenhuma
+  configuração global alterada.
+- Evidência canônica em
+  [../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md#hf-0036hf-0037--fechamento-técnico-pacote-visual-e-recuperação-segura-28112026).
+  Nada publicado, agendado ou enviado à `main`.
+
+## Operação Master HF-001 — HyperFrames como motor audiovisual principal (27/11/2026)
+
+Seção aditiva (branch `codex/hyperframes-core-migration`, worktree
+`.workspace/worktrees/hf001`; **não integrada à main**). Decisão canônica:
+[MKT-VIDEO-003](../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) — o
+HyperFrames passa a ser o motor principal de composição/renderização audiovisual;
+a fábrica existente permanece como orquestração + inteligência editorial + governança;
+o render FFmpeg local permanece como fallback operacional; fábrica legada
+(`preset_runner`/`factory_cli`) congelada. Documentação completa em
+[../migracao-hyperframes/README.md](../migracao-hyperframes/README.md).
+
+- **Instalado e verificado:** runtime HyperFrames **0.9.103 pinado** em
+  `renderers/hyperframes/` (commit `89ef85f`), com env de confinamento
+  (`config/env.sh` + wrappers `scripts/hf.sh`/`hf-project.sh`) que mantém caches
+  npm/Chrome/TEMP dentro de `<RAIZ>/.workspace/tmp/hf001/`. Smoke end-to-end verde:
+  init → check → render draft → `ffprobe` (h264, 1080×1920, ~10 s, **0 streams de
+  áudio** — VIDEO CLEAN). Chrome pinado (`chrome-headless-shell` 158.0.8127.88)
+  em cache local; FFmpeg portável do projeto no PATH via env; telemetry desabilitada.
+- **Skills:** 25 skills HyperFrames em `.agents/skills/` atualizadas ao upstream
+  `cfaefdc` pelo procedimento oficial (commit `5d4465c`), com `skills-lock.json` v2
+  (hashes por skill).
+- **Documentação:** inventários documental/funcional, matriz de migração (20
+  recursos com decisão/risco), arquitetura-alvo, contratos-e-adaptadores,
+  decisões-e-conflitos, plano, critérios de aceite, runbook, atualizações/rollback,
+  evidências e relatório master A–AD — 12 documentos em
+  `docs/migracao-hyperframes/`.
+- **Adaptador (F6, commit `d2442bc`):** `renderers/hyperframes/adapter/` +
+  `scripts/hf-adapter.sh` + `tools/render_hyperframes.py`; smoke verde com
+  pedido real → composição → check → render draft → ffprobe (1080×1920,
+  14,0 s, **0 streams de áudio**); guardrails negativo aborta antes do render.
+- **Studio e fila (F7/F8, commit `8ceb8d5`):** modalidade `hyperframes` aditiva na fila SQLite
+  (estados/recovery preservados), seleção explícita de motor por trabalho
+  (`renderer.adapter`), entrega em `deliveries/hyperframes/<perfil>/` com o
+  mesmo contrato de manifesto (`captionsMode: clean`), revisão/ZIP reutilizados,
+  prova HTTP `tools/ci_hyperframes_queue_proof.py` verde (positivo VIDEO CLEAN +
+  guardrails negativo sem fallback + recuperação `running`→`interrupted`→retry).
+  Sem fallback silencioso (MKT-VIDEO-003); trabalhos sem `renderer` seguem no
+  caminho FFmpeg legado.
+- **Templates nativos e stills (F9/F10):** biblioteca de templates dentro do
+  compositor (`adapter/compose.mjs`) selecionada pelo campo neutro do contrato
+  `narrativeFunction` (`hook`→card de marca centrado, `demonstration`→captura
+  como estrela com texto na base sobre scrim de legibilidade quase sólido
+  (WCAG AA no gate `check`), `cta`→convite centrado sem botão), com layout
+  genérico por geometria (1:1/4:5/9:16/16:9; `data-resolution` corrigido para
+  `square` no 1:1). Stills de post/card/carrossel via captura oficial
+  `hyperframes snapshot` (`hf_adapter.mjs --still` + ferramenta
+  `tools/render_hyperframes_still.py` sobre `CarouselRequest v1`, entrega
+  transacional no contrato do `produce_carousel`); função narrativa do still
+  decidida pela presença de captura (com mídia → `demonstration`; sem mídia →
+  card de marca `hook`/`cta`); PNGs 1080×1350 e 1080×1080
+  verificados por ffprobe; guardrails abortam card com claim proibida antes da
+  captura. `produce_carousel.py` (fallback) e ComfyUI08 (arte de feed) intactos.
+- **Campanha piloto HF-PILOTO-001 (F12, 27/11/2026):** primeira produção
+  completa pelo novo motor, tema organização da agenda e dos atendimentos, em
+  [02-reels-shorts/hf-piloto-001-organizacao-agenda/](../../02-reels-shorts/hf-piloto-001-organizacao-agenda/README.md)
+  (pedidos versionados + capturas Studio Bella em `fontes/` + direção de cenas;
+  narração em `04-legendas/hf-piloto-001-narracao-reel.txt`). Entregas reais
+  verificadas: post 4:5 (PNG 1080×1350), carrossel 1:1 de 4 cards (PNGs
+  1080×1080), reel 9:16 de 24 s (**h264 1080×1920, 0 streams de áudio**,
+  qualidade delivery, 6 beats hook/4×demonstration/cta). VIDEO CLEAN mantido;
+  guardrails verdes; **nada publicado ou aprovado** — material de revisão F13.
+- **Pacote de revisão F13 (27/11/2026):** montado em
+  `<RAIZ>/.workspace/tmp/hf-piloto-001/revisao/` (não versionado): `review.html`
+  portátil (post, carrossel, storyboard de 6 frames, player do reel, comparação
+  NS-001 v2 × HyperFrames (corrigido em HF-002: 47 s é Resultado 08, não Op24),
+  relatórios técnico/editorial/comparativo), peças
+  renderizadas, frames, MP4 v2 (47,0 s) × MP4 HF (24,0 s) e re-render
+  cronometrado (40,7 s, **byte-idêntico** — SHA-256 `572d1390…dcc74`, prova real
+  de determinismo). **Aprovação estética não declarada** (o agente não visualiza
+  as mídias): tipografia, qualidade de imagem, movimento, composição,
+  legibilidade mobile, contraste percebido, áreas seguras, fidelidade,
+  identidade e coerência seguem pendentes da revisão humana do titular.
+- **Testes e CI do motor (F14, 27/11/2026):** suítes HyperFrames verdes com
+  saída real — `smoke.sh` (h264 1080×1920, 10,0 s, 0 áudio), `adapter-smoke.sh`
+  (render 14,0 s + guardrails negativo) e **teste dedicado de determinismo**
+  `determinism.sh` (dois renders independentes byte-idênticos + frames-chave
+  2,0/7,0/13,0 s com hashes iguais; fecha a pendência do critério F6).
+  `run_tests.py --smoke` **415/416** e `npm test` platform **1009/1017**: as
+  duas únicas falhas são **pré-existentes/ambientais**, provadas (arquivos
+  byte-idênticos à base `3cf2fdc`; falha do platform introduzida pelo Op 24
+  `f01ed60`, ancestral do ponto de ramificação) — não são regressões do HF-001;
+  correção pertence à linha Op 24–26 (PR #35) e é dependência para CI verde dos
+  PRs C/D. **Novo gate proposto como rascunho:**
+  `.github/workflows/hyperframes-validation.yml` (somente `workflow_dispatch`;
+  nenhum workflow ativo alterado; três smokes + stills com pedidos versionados
+  do piloto + prova da fila + invariante de mídia; YAML validado por parse
+  real). Promoção do trigger é decisão do titular na integração.
+- **Segurança (F17, 27/11/2026):** varreduras com saída real — nenhum padrão de
+  segredo no código novo do HF-001, nos arquivos versionados do piloto nem nos
+  artefatos de entrega; nenhum comando/endpoint de nuvem no código novo (única
+  correspondência é a declaração `$schema` em `adapter/compose.mjs`); ZIPs de
+  entrega contêm somente MP4 + narração TXT; confinamento de caminhos
+  (`ASSET_PATH_ESCAPE`/`PATH_ESCAPE`) provado no F6; telemetria desabilitada.
+- **Entrega (F18, 27/11/2026):** operação encerrada na branch — 9 commits de
+  fase + commit de fechamento enviados ao remoto, **sem merge**. PRs A/B/C/D
+  mapeados por faixa de commits (A docs `3fca35a`; B fundação `89ef85f`+`5d4465c`;
+  C integração `d2442bc`+`8ceb8d5`; D produção `f06c355`+`eabb13c`+`19d8430`+
+  `51679c6`+fechamento); **bloqueio:** `gh` ausente (exit 127) — link manual
+  registrado no EVIDENCIAS F18. Relatório master A–AD versionado em
+  [../migracao-hyperframes/RELATORIO-MASTER.md](../migracao-hyperframes/RELATORIO-MASTER.md)
+  (30 seções, status por fase, evidências; pendências do titular na seção AC).
+- **Não implementado (decisão do titular, não da branch):** revisão humana do
+  pacote F13 (aceite/ajuste estético), criação formal dos PRs A/B/C/D em
+  rascunho, promoção do gate rascunho a push/PR e eventual merge.
+  A main não mudou; nada publicado.
+- **Pendências de integração:** reconciliar `skills-lock.json` v2 (branch) com o v1
+  não rastreado do checkout principal; atualizar `platform/README.md`
+  ("nenhum renderizador implementado") quando o adaptador existir.
+
+- **Continuidade HF-003.5 (28/11/2026):** três frentes entregues na mesma
+  branch, **sem merge**. (1) **Fila/concorrência:** nova prova
+  `tools/ci_hyperframes_concurrency_proof.py` verde — dois trabalhos submetidos
+  simultaneamente (mesma `idempotencyKey`) convergiram em um único lote
+  (`batch-b8d4644130`, 2/2 completed), lease de executor negada a rival, 1
+  tentativa por item, isolamento de destinos, cancelamento de pendente
+  (`CANCELLED_BY_USER`) e recusa de cancelamento de item `running`, manifesto
+  `hyperframes` sem SRT, snapshot com `renderer.adapter=hyperframes` e
+  `tenantId=marca-salao`; regressão `ci_hyperframes_queue_proof.py` e
+  `ci_studio_queue_proof.py` verdes (5/5); fila de produção preservada
+  (51 itens, 0 interrupted). (2) **Seletor visual:** controle **Motor**
+  (HyperFrames / FFmpeg (legado)) na barra do trabalho ativo do `tools/studio/`,
+  gravando por `/api/works/renderer/save`; nenhum trabalho antigo troca de motor
+  automaticamente. (3) **Exportação pela interface:** `Studio.start_export` passou
+  a honrar `renderer.adapter`; trabalho novo `hf005-interface-proof-v2` criado,
+  pré-visualizado, enfileirado, renderizado, aprovado e empacotado por controles
+  visuais — manifesto `hyperframes`, `captionsMode: clean`, MP4 **h264 1080×1920
+  30 fps 14,0 s, 0 streams de áudio** (ffprobe independente), sha
+  `c562d4668098ab0f…9573fd3`, ZIP de entrega gerado. Persistência conferida após
+  reinício do backend (PID 12332 → 14380). **Limitação:** navegador interno sem
+  viewport visível — teste estrutural por DOM/snapshot, **sem captura visual e sem
+  aprovação estética**. Evidência em
+  [../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md).
+## Operação Resultado 22 — correção do pipeline audiovisual (FFmpeg/CI Ubuntu) (27/11/2026)
+
+Seção aditiva. Os três testes de composição editorial
+(`tools/tests/test_editorial_compose_render.py`) falhavam no CI Ubuntu com
+"Filter not found" durante `-filter_complex`.
+
+- **Causa raiz comprovada:** o `FedericoCarboni/setup-ffmpeg@v2` instala no
+  Ubuntu o build `6.1-static` do johnvansickle, que **não inclui o filtro
+  `drawtext`** (regressão do build 6.1; o 6.0.1 do mesmo autor inclui,
+  verificado por inspeção do binário). O job Windows do CI usa `6.1-full`
+  (gyan) e o ambiente local usa `9.1-essentials` (gyan), ambos com drawtext —
+  por isso a falha só aparecia no Ubuntu. A mensagem do CI estava truncada pelo
+  limite de 400 caracteres de stderr no `run_ffmpeg`.
+- **Correção mínima (`tools/editorial_compose.py`):** detecção do filtro em
+  tempo de execução (`has_filter`, cache por binário) e construção compatível —
+  `drawtext` quando disponível (caminho Windows inalterado, saída byte-idêntica);
+  fallback por ASS/libass (`subtitles` + `fontsdir` com a fonte resolvida) em
+  builds sem drawtext, preservando tipografia, cor, posição e fade (diferenças
+  residuais: ~7 px no topo do texto pela âncora do libass e roundtrip RGB do
+  filtro). Diagnóstico do `run_ffmpeg` ampliado de 400 para 4000 caracteres.
+- **Testes:** `test_editorial_compose_render` 4/4 (inclui o novo
+  `test_fallback_ass_sem_drawtext`, que força o fallback em qualquer sistema);
+  suítes `test_editorial_compose`/`test_render_pipeline`/`test_render_local`/
+  `test_produce_video`: **112/112 OK, 0 falhas, 0 skips** (926 s,
+  REQUIRE_RENDER=1, ffmpeg local gyan 9.1).
+- **VIDEO CLEAN preservado:** MP4 sem faixa de áudio, h264/yuv420p, geometria e
+  duração corretas nos dois caminhos; manifesto, textos editoriais e NS-001
+  v2.8 intactos; renderização legada inalterada.
+- **Workflow:** `.github/workflows/local-render-validation.yml` inalterado —
+  gates preservados (REQUIRE_RENDER=1, sem skips); a falha era do build, não do
+  workflow.
+- **Pendente:** CI Ubuntu e Windows no novo SHA do PR #33; aprovação editorial
+  da v2.8; merge e publicação não autorizados.
+
+## Operação VIDEO CLEAN — padrão audiovisual + NS-001 v2.8 (26/11/2026)
+
+Seção aditiva. Decisão do titular de 26/11/2026 registrada em
+[../decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md](../decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md):
+**VIDEO CLEAN / narração separada** — sem legendas narrativas queimadas, sem SRT por
+padrão (somente por pedido expresso), narração TXT separada obrigatória, textos
+editoriais preservados, sem faixa reservada para legendas nas novas composições.
+Substitui a política "vídeo sem áudio" (legendas + SRT); campanhas antigas permanecem
+válidas e nada anterior foi excluído. Regras atualizadas em `AGENTS.md`, `WORKFLOW.md`
+e `docs/governanca/MAPA-DOCUMENTAL.md`.
+
+- **Implementação retrocompatível (branch `feat/ns001-studio-bella-v2`, PR #33 em
+  rascunho, sem merge):** opção `--clean` em `tools/render_local.py`,
+  `tools/render_pipeline.py` e `tools/produce_video.py` (default `False`). Contrato
+  TS VideoRequest v1 inalterado; caminho legado da fábrica
+  (`preset_runner`/`factory_cli`) inalterado; sem a flag, comportamento legado
+  idêntico. Manifesto/relatório ganham `captionsMode: "clean"`; `-an` preservado.
+- **NS-001 v2.8 (primeira aplicação):** `editorial-v28/campanha-v28.editorial.json`
+  sem `captionBand`, tipografia ampliada (hora 200 px, status 144 px), conteúdo até
+  y ≈ 1204 dentro das áreas seguras; fontes reutilizadas de `editorial-v27/fontes/`
+  (sem recaptura); cenas 3/4 byte-idênticas às artes aprovadas v2.4. Narração
+  versionada em `04-legendas/ns001_roteiro_001_v28_studio_bella_narracao.txt`;
+  **nenhum SRT v2.8 gerado**. Relatório em `editorial-v28/RELATORIO-FINAL.md`.
+- **Verificação objetiva:** 22 s, 1080×1920@30, yuv420p, 0 faixas de áudio; antiga
+  banda y 1500–1700 com 100% cor única de fundo nas 4 cenas; correlação conteúdo×fonte
+  ≥ 0,9977; OCR pt-BR recuperou os destaques; 0 violações de áreas seguras; 3 MP4
+  byte-idênticos (SHA-256 `8e2406f7…`).
+- **Testes:** CleanModeContractTest 6/6; E2E clean `test_20` OK (legado do mesmo caso
+  continua com SRT válido); TestVideoCleanV28 3/3; smoke 415/416 (única falha
+  ambiental pré-existente `test_publish_pack.test_08_resolve_workspace_root`).
+  Suíte render completa (test_render_pipeline, test_render_local, test_produce_video,
+  test_editorial_compose_render): **93/93 OK, 0 falhas, 0 skips** (960 s); evidência
+  local em `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/qc/testes-render.json`.
+- **Entrega local (não versionada):** `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/entrega/`
+  (3 MP4, narração TXT, review.html, qc/, ZIP). v2.7 preservada em
+  `<RAIZ>/.workspace/tmp/ns001-studio-bella-v27/entrega/`.
+- **Pendente:** aprovação editorial do titular; publicação e merge não autorizados.
+
 ## Operação Finalização do PR #29 — CI verde nos dois sistemas (24/11/2026)
 
 Seção aditiva; a estabilização do release está **concluída e verificada no CI**.

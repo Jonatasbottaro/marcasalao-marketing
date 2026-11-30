@@ -110,7 +110,9 @@ def main(argv=None):
         proj = make_project(wid, theme)
         created = post_json(f'{base}/api/works/create', {
             'id': wid, 'name': f'CI Templates {wid}', 'project': proj, 'template': tpl,
+            'renderer': {'adapter': 'ffmpeg'},
         })
+        assert created['work']['renderer']['adapter'] == 'ffmpeg', created
         clip_rel = f'.workspace/studio/works/{wid}/media/ci-clip.mp4'
         _create_color_video(studio.confine(clip_rel), color, duration_s=2.5)
         vreq = created['videoRequest']
@@ -279,7 +281,8 @@ def main(argv=None):
                 for card in manifest['cards']:
                     cabs = studio.confine_workspace(card['path'])
                     assert _sha256(cabs) == card['sha256']
-                    probe = subprocess.run([ffprobe, '-v', 'error', '-show_streams', '-of', 'json', cabs],
+                    probe = subprocess.run([ffprobe, '-v', 'error', '-show_streams', '-of', 'json',
+                                            build_video._probe_path(cabs)],
                                            capture_output=True, text=True, check=True)
                     st = json.loads(probe.stdout)['streams'][0]
                     assert (st['width'], st['height']) == (1080, 1350)
@@ -287,7 +290,8 @@ def main(argv=None):
                 v_art = manifest['artifacts']['video']
                 v_abs = studio.confine_workspace(v_art['path'])
                 assert _sha256(v_abs) == v_art['sha256']
-                probe = subprocess.run([ffprobe, '-v', 'error', '-show_streams', '-of', 'json', v_abs],
+                probe = subprocess.run([ffprobe, '-v', 'error', '-show_streams', '-of', 'json',
+                                        build_video._probe_path(v_abs)],
                                        capture_output=True, text=True, check=True)
                 streams = json.loads(probe.stdout)['streams']
                 assert len([s for s in streams if s.get('codec_type') == 'audio']) == 0

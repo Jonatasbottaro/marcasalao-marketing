@@ -116,12 +116,12 @@ STUDIO_ROUTE_PUBLIC = '/booking/'
 STUDIO_ROUTE_MANAGER = '/gestor/'
 STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
 <style>
-#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}
 #studio-tenant-bar label{display:block;margin:4px 0}
-#studio-tenant-bar select{width:100%;background:#0b0f14;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px}
+#studio-tenant-bar select{width:100%;background:#0b0f14;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px;pointer-events:auto}
 #studio-tenant-bar .studio-muted{color:#8b949e}
 #studio-tenant-bar .studio-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;border:1px solid #30363d}
-#studio-tenant-bar button{margin-top:6px;background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer}
+#studio-tenant-bar button{margin-top:6px;background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;pointer-events:auto}
 #studio-tenant-alert{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:10000;display:none;max-width:78vw;background:#3d1214;border:1px solid #f85149;color:#ffdcdc;border-radius:8px;padding:10px 14px;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 </style>
 <div id="studio-tenant-bar">
@@ -129,6 +129,7 @@ STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
   <label>Conta <select id="studio-tenant-select"></select></label>
   <div id="studio-tenant-brand" class="studio-muted">carregando…</div>
   <div id="studio-tenant-labels" class="studio-muted"></div>
+  <div id="studio-tenant-hf" class="studio-muted"></div>
   <button id="studio-tenant-recheck" type="button">Verificar pré-requisitos</button>
   <span id="studio-tenant-status" class="studio-muted"></span>
 </div>
@@ -139,10 +140,12 @@ STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
   var select=document.getElementById("studio-tenant-select");
   var brandEl=document.getElementById("studio-tenant-brand");
   var labelsEl=document.getElementById("studio-tenant-labels");
+  var hfEl=document.getElementById("studio-tenant-hf");
   var statusEl=document.getElementById("studio-tenant-status");
   var alertEl=document.getElementById("studio-tenant-alert");
   var bar=document.getElementById("studio-tenant-bar");
   var KEY="studio.tenantId";
+  var tenantsById={};
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function color(v){return /^#[0-9a-fA-F]{6}$/.test(String(v||""))?String(v):"#000000";}
   function showAlerts(pf){
@@ -167,6 +170,19 @@ STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
     labelsEl.textContent="Fonte: "+font+" · "+String(labels.customerLabel||"")+" · "+String(labels.itemUnitLabel||"");
     statusEl.textContent="";
   }
+  // Prontidao HyperFrames por tenant: o operador precisa saber, antes de criar o
+  // trabalho, se o tenant tem frame.md/brand-kit/guardrails (HF-003.6).
+  function applyHyperframes(t){
+    if(!hfEl){return;}
+    if(!t){hfEl.textContent="";return;}
+    if(t.hyperframesReady){
+      hfEl.textContent="Motor HyperFrames: pronto para este tenant";
+      hfEl.style.color="#8b949e";
+    }else{
+      hfEl.textContent="Motor HyperFrames: não configurado — "+(t.hyperframesReason||"faltam arquivos do tenant");
+      hfEl.style.color="#f6d37e";
+    }
+  }
   function selectTenant(id){
     var body={tenant_id:id};
     return fetch("/api/tenants/select",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
@@ -176,13 +192,23 @@ STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
   }
   fetch("/api/tenants").then(function(r){return r.json();}).then(function(d){
     var tenants=(d&&d.tenants)||[];
+    tenantsById={};
+    tenants.forEach(function(t){tenantsById[t.tenantId]=t;});
     select.innerHTML="";
-    tenants.forEach(function(t){var o=document.createElement("option");o.value=t.tenantId;o.textContent=t.brandName||t.tenantId;select.appendChild(o);});
+    tenants.forEach(function(t){
+      var o=document.createElement("option");
+      o.value=t.tenantId;
+      o.textContent=(t.brandName||t.tenantId)+(t.hyperframesReady?"":" — HyperFrames não configurado");
+      select.appendChild(o);
+    });
     var saved=localStorage.getItem(KEY)||"";
     var pick=tenants.some(function(t){return t.tenantId===saved;})?saved:(tenants[0]&&tenants[0].tenantId);
-    if(pick){select.value=pick;selectTenant(pick);}
+    if(pick){select.value=pick;applyHyperframes(tenantsById[pick]||null);selectTenant(pick);}
   }).catch(function(){brandEl.textContent="tenants indisponíveis";});
-  select.addEventListener("change",function(){selectTenant(select.value);});
+  select.addEventListener("change",function(){
+    applyHyperframes(tenantsById[select.value]||null);
+    selectTenant(select.value);
+  });
   document.getElementById("studio-tenant-recheck").addEventListener("click",function(){
     statusEl.textContent="verificando…";
     fetch("/api/works/preflight",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tenant_id:select.value})})
@@ -521,6 +547,52 @@ def _default_output_profiles_from_listing(listing):
     return video, carousel, motion
 
 
+# Modos de legenda por trabalho. 'burned' (legado) mantem legenda queimada + SRT;
+# 'clean' e o VIDEO CLEAN (MKT-VIDEO-002): MP4 sem legenda queimada e sem SRT,
+# roteiro de narracao TXT preservado. Aplica-se a video/motion, nunca a carrossel.
+VALID_CAPTIONS_MODES = ('burned', 'clean')
+
+
+def _normalize_captions_mode(value, default='burned'):
+    normalized = str(value or '').strip().lower()
+    return normalized if normalized in VALID_CAPTIONS_MODES else default
+
+
+# Selecao explicita de motor de render por trabalho (MKT-VIDEO-003):
+# 'ffmpeg' e o legado (produce_video); 'hyperframes' aciona o adaptador HF-001
+# na fila. Trabalho novo sem escolha explicita segue o motor preferencial da
+# decisao MKT-VIDEO-003 quando o tenant esta preparado; nunca ha fallback silencioso.
+VALID_RENDERER_ADAPTERS = ('ffmpeg', 'hyperframes')
+DEFAULT_RENDERER_ADAPTER = 'ffmpeg'
+PREFERRED_RENDERER_ADAPTER = 'hyperframes'
+
+
+def _normalize_renderer(value, default=DEFAULT_RENDERER_ADAPTER):
+    if isinstance(value, str):
+        adapter = value.strip().lower()
+    elif isinstance(value, dict):
+        adapter = str(value.get('adapter') or '').strip().lower()
+    else:
+        adapter = ''
+    return adapter if adapter in VALID_RENDERER_ADAPTERS else default
+
+
+def tenant_hyperframes_ready(root, tenant_id):
+    """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails)."""
+    tid = str(tenant_id or '').strip()
+    if not tid:
+        return False, 'nenhum tenant selecionado'
+    base = os.path.join(root, TENANTS_DIR, tid)
+    missing = [name for name in ('frame.md', 'brand-kit.json', 'guardrails.json')
+               if not os.path.isfile(render_local.fs_path(os.path.join(base, name)))]
+    if missing:
+        return False, (
+            f'tenant {tid} nao esta preparado para HyperFrames: '
+            f'faltam {", ".join(missing)}'
+        )
+    return True, None
+
+
 class Studio:
     """Estado e operacoes do painel, confinadas a raiz do projeto."""
 
@@ -635,6 +707,7 @@ class Studio:
                     kit = json.load(handle)
             except (OSError, ValueError):
                 continue
+            hyperframes_ready, hyperframes_reason = tenant_hyperframes_ready(self.root, tenant_id)
             rows.append({
                 'tenantId': tenant_id,
                 'brandName': kit.get('brandName') or tenant_id,
@@ -643,6 +716,8 @@ class Studio:
                 'domain': kit.get('domain') or '',
                 'defaultPreset': kit.get('defaultPreset'),
                 'fontFamily': (kit.get('typography') or {}).get('fontFamily'),
+                'hyperframesReady': hyperframes_ready,
+                'hyperframesReason': hyperframes_reason,
             })
         return rows
 
@@ -1299,13 +1374,15 @@ class Studio:
             'videoDeliveryDir': f'{base}/deliveries/video',
             'carouselDeliveryDir': f'{base}/deliveries/carousel',
             'motionDeliveryDir': f'{base}/deliveries/motion',
+            'hyperframesDeliveryDir': f'{base}/deliveries/hyperframes',
             'packageDeliveryDir': f'{base}/deliveries/package',
         }
 
-    def _delivery_badge_summary(self, video_dir, carousel_dir, motion_dir, work_id=None):
+    def _delivery_badge_summary(self, video_dir, carousel_dir, motion_dir, work_id=None, hyperframes_dir=None):
         v = self.read_delivery(video_dir)
         c = self.read_carousel_delivery(carousel_dir)
         m = self.read_delivery(motion_dir)
+        h = self.read_delivery(hyperframes_dir) if hyperframes_dir else {'profiles': [], 'index': {}}
         v_valid = sum(
             1 for p in (v.get('index') or {}).get('profiles', [])
             if p.get('lastValidDelivery')
@@ -1315,6 +1392,10 @@ class Studio:
             1 for p in (m.get('index') or {}).get('profiles', [])
             if p.get('lastValidDelivery')
         ) or len(m.get('profiles', []))
+        h_valid = sum(
+            1 for p in (h.get('index') or {}).get('profiles', [])
+            if p.get('lastValidDelivery')
+        ) or len(h.get('profiles', []))
         pkg_valid = False
         if work_id:
             try:
@@ -1325,10 +1406,12 @@ class Studio:
             'videoValidCount': v_valid,
             'carouselValid': c_valid,
             'motionValidCount': m_valid,
+            'hyperframesValidCount': h_valid,
             'packageValid': pkg_valid,
             'videoLastStatus': (v.get('lastExportStatus') or {}).get('status'),
             'carouselLastStatus': (c.get('lastExportStatus') or {}).get('status'),
             'motionLastStatus': (m.get('lastExportStatus') or {}).get('status'),
+            'hyperframesLastStatus': (h.get('lastExportStatus') or {}).get('status'),
         }
 
     def list_works(self):
@@ -1351,6 +1434,7 @@ class Studio:
                 paths.get('carouselDeliveryDir', f'.workspace/studio/works/{entry}/deliveries/carousel'),
                 paths.get('motionDeliveryDir', f'.workspace/studio/works/{entry}/deliveries/motion'),
                 work_id=work_id if KEBAB_CASE_RE.match(str(work_id)) else None,
+                hyperframes_dir=paths.get('hyperframesDeliveryDir', f'.workspace/studio/works/{entry}/deliveries/hyperframes'),
             )
             works.append(work)
         works.sort(key=lambda w: w.get('updatedAt', ''), reverse=True)
@@ -1678,6 +1762,14 @@ class Studio:
             }
 
         ts = now_iso()
+        # MKT-VIDEO-003: trabalho novo segue o motor preferencial quando o tenant
+        # esta preparado; escolha explicita do operador sempre prevalece.
+        requested_renderer = body.get('renderer')
+        if requested_renderer is None:
+            ready, _ = tenant_hyperframes_ready(self.root, tenant_id)
+            default_adapter = PREFERRED_RENDERER_ADAPTER if ready else DEFAULT_RENDERER_ADAPTER
+        else:
+            default_adapter = DEFAULT_RENDERER_ADAPTER
         work_doc = {
             'schemaVersion': 1,
             'id': work_id,
@@ -1686,6 +1778,8 @@ class Studio:
             'projectId': project_doc.get('id'),
             'tenantId': tenant_id,
             'autoPublish': False,
+            'captionsMode': _normalize_captions_mode(body.get('captionsMode')),
+            'renderer': {'adapter': _normalize_renderer(requested_renderer, default_adapter)},
             'brand': {
                 'brandName': brand['brandName'],
                 'monogram': brand['monogram'],
@@ -1723,6 +1817,7 @@ class Studio:
             'name': body.get('name') or f'Demonstracao guiada ({brand})',
             'project': project_rel,
             'template': brand,
+            'renderer': body.get('renderer'),
         })
 
     def open_work(self, work_id):
@@ -1746,12 +1841,17 @@ class Studio:
             'video': self.read_delivery(wpaths['videoDeliveryDir']),
             'carousel': self.read_carousel_delivery(wpaths['carouselDeliveryDir']),
             'motion': self.read_delivery(wpaths['motionDeliveryDir']),
+            'hyperframes': self.read_delivery(wpaths['hyperframesDeliveryDir']),
         }
         listing = self.list_profiles(work['project'])
         review = studio_review.build_review_overview(self, work_id)
         planning = studio_planning.build_planning_overview(self, work_id)
         package_delivery = delivery_package.read_package_delivery(self, work_id)
         media_library = studio_media.build_media_overview(self, work_id)
+        hyperframes_ready, hyperframes_reason = tenant_hyperframes_ready(
+            self.root, work_view.get('tenantId'))
+        work_view['hyperframesReady'] = hyperframes_ready
+        work_view['hyperframesReason'] = hyperframes_reason
         return {
             'work': work_view,
             'videoRequest': video_req,
@@ -1791,6 +1891,20 @@ class Studio:
             work['project'] = self.rel(proj_abs)
             work['projectId'] = pdoc.get('id')
 
+        if 'captionsMode' in body:
+            work['captionsMode'] = _normalize_captions_mode(
+                body.get('captionsMode'), work.get('captionsMode') or 'burned')
+
+        if 'renderer' in body:
+            current = (work.get('renderer') or {}).get('adapter') if isinstance(work.get('renderer'), dict) else None
+            requested = _normalize_renderer(body.get('renderer'), current or DEFAULT_RENDERER_ADAPTER)
+            if requested == 'hyperframes':
+                ready, reason = tenant_hyperframes_ready(
+                    self.root, work.get('tenantId') or self._resolve_tenant_id(work_id=work_id))
+                if not ready:
+                    raise ValueError(reason)
+            work['renderer'] = {'adapter': requested}
+
         if isinstance(body.get('videoRequest'), dict):
             vreq = dict(body['videoRequest'])
             vreq['project'] = work['project']
@@ -1808,6 +1922,86 @@ class Studio:
         work['updatedAt'] = now_iso()
         atomic_write_json(work_abs, work)
         return {'work': work}
+
+    # ---- motor HyperFrames (MKT-VIDEO-003 / HF-001 F7) ----
+    def save_work_renderer(self, body):
+        """Selecao explicita de motor de render do trabalho (sem fallback silencioso)."""
+        if not isinstance(body, dict):
+            raise ValueError('payload de renderer invalido')
+        work_id = (body.get('workId') or body.get('id') or '').strip()
+        if not work_id:
+            raise ValueError('informe workId')
+        adapter = _normalize_renderer(body.get('renderer'))
+        if adapter == 'hyperframes':
+            ok, reason = studio_queue.hyperframes_runtime_ready(self.root)
+            if not ok:
+                raise ValueError(reason)
+            work = self.open_work(work_id)
+            ok, reason = tenant_hyperframes_ready(
+                self.root, work.get('tenantId') or self._resolve_tenant_id(work_id=work_id))
+            if not ok:
+                raise ValueError(reason)
+        return self.save_work({'workId': work_id, 'renderer': {'adapter': adapter}})
+
+    def hyperframes_readiness(self):
+        ok, reason = studio_queue.hyperframes_runtime_ready(self.root)
+        version = None
+        pkg_path = os.path.join(self.root, 'renderers', 'hyperframes', 'node_modules', 'hyperframes', 'package.json')
+        if os.path.isfile(render_local.fs_path(pkg_path)):
+            try:
+                with open(render_local.fs_path(pkg_path), 'r', encoding='utf-8') as handle:
+                    version = json.load(handle).get('version')
+            except (OSError, ValueError):
+                version = None
+        return {
+            'ok': ok,
+            'reason': reason,
+            'version': version,
+            'adapter': 'hyperframes',
+        }
+
+    def hyperframes_preview(self, body):
+        """Compoe a composicao HyperFrames do rascunho e roda o check (sem render)."""
+        if not isinstance(body, dict):
+            raise ValueError('payload de previa HyperFrames invalido')
+        work_id = (body.get('workId') or '').strip()
+        profile_id = (body.get('profileId') or '').strip() or None
+        if not work_id:
+            raise ValueError('informe workId')
+        opened = self.open_work(work_id)
+        vreq = opened.get('videoRequest')
+        if not isinstance(vreq, dict) or not vreq.get('scenes'):
+            raise ValueError(f'trabalho {work_id} sem rascunho de video salvo com cenas')
+        tmp = self._write_temp_request(vreq)
+        run_dir = tempfile.mkdtemp(prefix='hf-preview-', dir=self.standalone_previews_dir)
+        cmd = [
+            sys.executable,
+            os.path.join(self.tools, 'render_hyperframes.py'),
+            '--input', tmp,
+            '--root', self.root,
+            '--workdir', run_dir,
+            '--skip-render',
+        ]
+        if profile_id:
+            cmd.extend(['--profile', profile_id])
+        try:
+            res = subprocess.run(
+                cmd, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                timeout=240)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError('previa HyperFrames excedeu o tempo limite (240s)')
+        lines = [line for line in (res.stdout or '').strip().splitlines() if line.strip()]
+        verdict = None
+        if lines:
+            try:
+                verdict = json.loads(lines[-1])
+            except ValueError:
+                verdict = None
+        return {
+            'returncode': res.returncode,
+            'verdict': verdict,
+            'stderr': (res.stderr or '').strip()[-4000:],
+        }
 
     # ---- conexoes de texto e imagem ----
     def get_connections(self):
@@ -1986,7 +2180,7 @@ class Studio:
             self._finalize_job(job)
 
     def start_export(self, request, output_dir_rel, profile=None, kind='video', motion_plan=None,
-                     work_id=None, tenant_id=None, overlay_plan=None):
+                     work_id=None, tenant_id=None, overlay_plan=None, captions_mode=None):
         if self.is_single_export_active(output_dir_rel, profile=profile) or self.queue.is_destination_active(output_dir_rel):
             raise ValueError('Destino em uso por uma exportacao ou item da fila em andamento. Aguarde a conclusao.')
         if work_id:
@@ -2027,13 +2221,23 @@ class Studio:
         out_rel = self.rel(output_abs)
         tmp = self._write_temp_request(request)
         plan_tmp = None
-        cmd = [sys.executable, os.path.join(self.tools, self._tool_for(kind)),
+        render_tool = self._tool_for(kind)
+        if kind == 'video' and work_id:
+            work_renderer = saved_work.get('renderer') if isinstance(saved_work.get('renderer'), dict) else {}
+            if work_renderer.get('adapter') == 'hyperframes':
+                render_tool = 'render_hyperframes.py'
+        cmd = [sys.executable, os.path.join(self.tools, render_tool),
                '--input', tmp, '--root', self.root, '--output-dir', output_abs, '--json']
         if profile:
             cmd.extend(['--profile', profile])
         if motion_plan is not None and kind == 'video':
             plan_tmp = self._write_temp_request(motion_plan)
             cmd.extend(['--motion-plan', plan_tmp])
+        effective_captions_mode = _normalize_captions_mode(captions_mode) if captions_mode else None
+        if effective_captions_mode is None and work_id:
+            effective_captions_mode = _normalize_captions_mode(saved_work.get('captionsMode') or 'burned')
+        if effective_captions_mode == 'clean' and kind != 'carousel':
+            cmd.append('--clean')
         job_id = uuid.uuid4().hex[:12]
         out_path = os.path.join(self.drafts_dir, f'job-{job_id}.out.json')
         err_path = os.path.join(self.drafts_dir, f'job-{job_id}.err.log')
@@ -3063,6 +3267,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                     work_id=query.get('workId', [None])[0],
                     batch_id=query.get('batchId', [None])[0],
                 )})
+            elif path == '/api/hyperframes/readiness':
+                self.send_json(200, {'ok': True, **studio.hyperframes_readiness()})
             elif path == '/api/queue/batch':
                 self.send_json(200, {'ok': True, 'batch': studio.queue.get_batch(query.get('id', [''])[0])})
             elif path == '/api/queue/batch/summary':
@@ -3256,6 +3462,10 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.create_demo_work(body)})
             elif path == '/api/works/save':
                 self.send_json(200, {'ok': True, **studio.save_work(body)})
+            elif path == '/api/works/renderer/save':
+                self.send_json(200, {'ok': True, **studio.save_work_renderer(body)})
+            elif path == '/api/works/hyperframes/preview':
+                self.send_json(200, {'ok': True, **studio.hyperframes_preview(body)})
             elif path == '/api/templates/save':
                 self.send_json(200, {'ok': True, **studio.save_template(body)})
             elif path == '/api/connections/save':
@@ -3365,6 +3575,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     work_id=body.get('workId'),
                     tenant_id=body.get('tenant_id') or body.get('tenantId'),
                     overlay_plan=body.get('textOverlayPlan') or body.get('overlayPlan'),
+                    captions_mode=body.get('captionsMode'),
                 )
                 self.send_json(200, {'ok': True, 'jobId': job_id})
             elif path == '/api/queue/plan':

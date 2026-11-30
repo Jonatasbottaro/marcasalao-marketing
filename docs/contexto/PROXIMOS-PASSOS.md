@@ -1,5 +1,107 @@
 # Próximos passos
 
+## HF-003.6/HF-003.7 — revisão do pacote definitivo (28/11/2026)
+
+Branch `codex/hyperframes-core-migration`, worktree `<RAIZ>/.workspace/worktrees/hf001`;
+**sem merge, publicação, agendamento ou deploy**.
+
+1. **Revisão estética do titular:** abrir o ZIP
+   `<RAIZ>/.workspace/worktrees/hf001/.workspace/archives/hyperframes-hf001/hf-piloto-001-revisao-visual-hf0036.zip`
+   e extrair em diretório isolado. SHA-256:
+   `b7b8d7102f21570a4ba041737df7447f98804ad7c8d661055d9ada82b4cc63d3`.
+   O pacote tem 29 entradas, 28 hashes verificados, 23 referências internas e os
+   quatro vídeos sem áudio; o reel piloto continua sendo o de **24 s**, não o demo
+   de 14 s. A captura visual automatizada não foi obtida por viewport indisponível;
+   a aprovação estética não foi declarada.
+2. **Decisão do titular:** aceitar ou solicitar ajustes específicos. Não regenerar
+   o pacote sem mudança aprovada.
+3. **PRs/gate/merge:** continuam pendentes de autorização própria; nada foi
+   integrado à `main`.
+4. **Exceção de portabilidade:** logs da tarefa foram preservados internamente,
+   mas placeholders vazios e temporários operacionais do harness Bash fora da raiz
+   não foram removidos por propriedade/estado incertos. Ver
+   `.workspace/logs/hf0036/incidente-portabilidade/resumo.json` antes de qualquer
+   limpeza adicional.
+
+## Operação Master HF-001 — migração HyperFrames (27/11/2026, CONCLUÍDA na branch)
+
+Branch `codex/hyperframes-core-migration` (worktree `.workspace/worktrees/hf001`),
+**sem merge**. **F0–F18 concluídas** (runtime 0.9.103 + skills + documentação +
+adaptador + Studio/fila + templates/stills + piloto HF-PILOTO-001 + pacote de
+revisão F13 + testes/determinismo + falhas herdadas provadas + gate rascunho +
+segurança F17 varrida + F18 entregue). Relatório master A–AD versionado em
+[../migracao-hyperframes/RELATORIO-MASTER.md](../migracao-hyperframes/RELATORIO-MASTER.md).
+Decisões restantes — **todas do titular** (seção AC do relatório):
+
+1. **F13 — revisão humana:** pacote portátil em
+   `<RAIZ>/.workspace/tmp/hf-piloto-001/revisao/review.html` (post, carrossel,
+   storyboard, player do reel, comparação NS-001 v2 × HyperFrames (corrigido
+   em HF-002: 47 s é Resultado 08, não Op24), relatórios).
+   **Nenhuma aprovação estética foi declarada** (o agente não visualiza as
+   mídias); a decisão de aceite/ajuste é do titular.
+2. **PRs A/B/C/D em rascunho:** mapeados por faixa de commits no EVIDENCIAS
+   F18; criação formal bloqueada por `gh` ausente (exit 127) — link manual:
+   `https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...codex/hyperframes-core-migration?expand=1`.
+   **Merge somente com autorização do titular.** Nota: o CI dos PRs carrega
+   duas falhas herdadas da base (platform `output-plan-examples` introduzida
+   pelo Op 24 `f01ed60`; smoke `test_08` ambiental de worktree) — correção
+   pertence à linha Op 24–26 (PR #35) ou autorização própria.
+3. **Gate rascunho:** decidir a promoção de
+   `.github/workflows/hyperframes-validation.yml` de `workflow_dispatch` para
+   push/PR (caminhos `renderers/hyperframes/**`, `tools/render_hyperframes*`,
+   `tenants/*/frame.md`) na integração.
+4. **Reconciliações pós-integração:** `skills-lock.json` v2 (branch) vs v1 não
+   rastreado do checkout principal; atualizar `platform/README.md`
+   ("nenhum renderizador implementado") quando o adaptador for integrado.
+
+## Operação HF-003.5 — continuidade (28/11/2026, concluída na branch)
+
+Branch `codex/hyperframes-core-migration` (worktree `.workspace/worktrees/hf001`),
+**sem merge**. Entregue: prova de concorrência dedicada
+(`tools/ci_hyperframes_concurrency_proof.py`), seletor visual **Motor**
+(HyperFrames / FFmpeg legado) no `tools/studio/`, `Studio.start_export` honrando o
+motor do trabalho, e exportação HyperFrames **comprovada pela interface**
+(trabalho `hf005-interface-proof-v2`: manifesto `hyperframes`, `captionsMode: clean`,
+h264 1080×1920 30 fps 14,0 s, **0 streams de áudio**, ZIP gerado). Persistência
+conferida após reinício do backend. Evidência em
+[../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md).
+
+1. **Revisão estética (titular):** segue pendente; o fluxo foi testado
+   estruturalmente, sem captura visual (`NATIVE_BROWSER_VIEWPORT_UNAVAILABLE`).
+2. **PRs e merge:** nada criado nesta etapa; aguardam autorização (ver seção
+   anterior, itens 2–4).
+3. **Trabalhos de demonstração** `hf005-interface-proof` (falha
+   `TENANT_FILES_MISSING`, tenant `clinica-vital`) e `hf005-interface-proof-v2`
+   (sucesso) ficam preservados como evidência; não são campanhas aprovadas.
+
+## Operação Resultado 22 — CI Ubuntu/Windows no novo SHA (27/11/2026)
+
+Correção do pipeline audiovisual (drawtext ausente no FFmpeg 6.1-static do CI
+Ubuntu) commitada na branch `feat/ns001-studio-bella-v2` (PR #33, rascunho).
+Pendências na ordem:
+
+1. **CI Ubuntu e Windows** no novo SHA: os três testes de composição editorial
+   e os gates obrigatórios precisam passar nos dois sistemas.
+2. **Revisão editorial da v2.8** pelo titular (player em
+   `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/entrega/review.html`).
+3. **Merge do PR #33** somente com autorização explícita do titular.
+4. **Publicação manual** somente após aprovação; áudio/narração gerados pelo
+   titular fora do editor a partir do TXT.
+
+## VIDEO CLEAN — revisão da v2.8 pelo titular (26/11/2026)
+
+Padrão audiovisual atualizado (MKT-VIDEO-002) e primeira aplicação entregue na
+branch `feat/ns001-studio-bella-v2` (PR #33, rascunho). Pendências na ordem:
+
+1. **Revisão editorial da v2.8** pelo titular: player em
+   `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/entrega/review.html`
+   (3 MP4, narração TXT, QC; sem SRT no modo clean).
+2. **Decisão de aprovação/ajuste** da campanha NS-001 v2.8.
+3. **Merge do PR #33** somente com autorização explícita do titular.
+4. **Publicação manual** somente após aprovação; áudio/narração gerados pelo
+   titular fora do editor a partir do TXT; legendas opcionais no CapCut/Canva
+   respeitando as áreas seguras.
+
 ## Etapa 1 — estabilização do release: CONCLUÍDA com CI verde (24/11/2026, branch `fix/release-check-portabilidade` @ `6b81d33`)
 
 **CI verde nos dois sistemas** (SHA `6b81d33`): runs [45387139303](https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45387139303) e [45387127507](https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45387127507) — Ubuntu e Windows `success`, 41 steps cada, render obrigatório e provas E2E incluídos. **Release local completo (com TypeScript): 9/9 gates ok, exit 0.** PR #29 segue em rascunho aguardando revisão/integração do titular.
@@ -32,7 +134,7 @@ Registro de continuidade para a próxima fase. **Não produzir nem publicar a ca
 - **Capturas reais e atualizadas do produto:** validar que as capturas usadas são reais e atuais.
 - **CTA e destino:** confirmar CTA por rede e destino (site oficial `https://marcasalao.com.br`; Facebook com URL completa na legenda; Instagram "link na bio" somente confirmado).
 - **Links com UTM:** conferir matriz UTM consolidada e URLs por canal.
-- **Narração e legendas separadas:** entregar texto de narração em `04-legendas/` (PT-BR, por cenas e tempos) e `.srt` correspondente; **política sem áudio** (vídeo mudio, `-an`, 0 faixas).
+- **Narração separada (VIDEO CLEAN, 26/11/2026):** entregar texto de narração em `04-legendas/` (PT-BR, por cenas e tempos); vídeo sem áudio (`-an`, 0 faixas) e **sem legendas queimadas/SRT por padrão** — `.srt` somente por pedido expresso ou campanha legada (decisão `docs/decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md`; opção `--clean` no caminho VideoRequest).
 - **Formatos Instagram, Facebook e YouTube:** conferir formatos e durações.
 - **Revisão editorial:** rodar `editorial_qa --strict` e revisão humana.
 - **Geração dos vídeos:** render real com FFmpeg/FFprobe (descoberta portátil) e inspeção de metadados.
