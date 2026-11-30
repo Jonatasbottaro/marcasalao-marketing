@@ -26,19 +26,22 @@ da Operação Master HF-004. A fonte normativa de marca continua em
 | Regressão HF-004 | `regression-native-08.log`: 75 testes, 0 falhas, 1 skip; exit code 0 |
 | Regressão HF-005.4 | **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 398,024 s, exit 0 (`.workspace/logs/hf005/hf0054-suite-full.log`) |
 | Chrome/Studio (HF-005.4) | **DESBLOQUEADO**: Chrome completo do sistema no Windows; exportação única e teste de ciclo `completed`; ver [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) |
-| CI Windows/Ubuntu | **NÃO EXECUTADO / BLOQUEADO**: workflow só `workflow_dispatch`, ausente da branch padrão; sem `gh`, token ou PR autorizado. Auditoria e proposta de gatilho na HF-005.5 (ver abaixo) |
-| CI readiness (HF-005.5) | **AUDITADO, NÃO EXECUTADO**: faltam `pull_request`, timeout explícito e passo dedicado da guarda; Linux indisponível (WSL ausente). Proposta em [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) |
+| CI Windows/Ubuntu (HF-005.9) | **EM VALIDAÇÃO**: #36 `1112115` e #37 `7f25069` têm frontend/platform verdes e render real em andamento no último snapshot; #38 ainda no SHA remoto antigo. Runs e IDs no [relatório HF-005.9](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) |
+| CI readiness (HF-005.5) | **HISTÓRICO**: a proposta de `pull_request`/timeout/guarda foi aplicada depois; o workflow atual tem gatilho de PR, timeout de 45 min e concorrência. A afirmação “não executado” descreve somente a HF-005.5 |
+| Regressão fast (HF-005.9) | **494 testes, 493 aprovados, 1 skip, zero falhas/erros**, exit 0; render completa interrompida sem veredito pelo timeout de 1.800.000 ms |
+| Studio responsivo (HF-005.9) | Nove páginas × seis larguras, sem overflow documental nem erros de console/página; capturas críticas inspecionadas |
+| H.264 sintético (HF-005.9) | **BLOQUEADO** após duas tentativas com `Target.setDiscoverTargets: Target closed`; nenhum MP4 final |
 | Check atual | HyperFrames 0.9.103 **não implementa `check --strict`**; `check` sem a flag em HF-005.2: `ok=true`, 0 erros, 0 avisos, incluindo instantes e transições |
 | Registry | Prova executável com 13 checks e 14 limitações; variantes A/B renderizadas com 0 áudio e mudanças medidas por PSNR/SSIM |
 | Studio nativo | E2E 05 aprovado: persistência, snapshot, divergência, render, pacote, reinício e revisão inválida após mutação |
 | Pacote | ZIP final `hyperframes-hf004-1-campaign-v4-final.zip` gerado a partir do HEAD commitado; hash e veredito da versão exata ficam externos ao ZIP em `package-hf004-1-final-verification.json` |
 
 **Bloqueios:** aprovação estética, editorial e comercial humana; validação humana de
-legibilidade móvel; decisão Arial/Arimo; interação por clique/captura no navegador do
-Studio, bloqueada por viewport nativo indisponível para clique/captura; licença por item
-do registry ainda não declarada (B20); evidência das suítes em Ubuntu/Actions inexistente
-(B21) — a regressão foi executada no Windows. O ciclo de **exportação** do Studio foi
-desbloqueado na HF-005.4; isso não equivale a viewport interativo nem aprovação humana. O log antigo `566066…bfbe` permanece
+legibilidade móvel; decisão Arial/Arimo; licença por item do registry ainda não declarada
+(B20); CI dos SHAs finais e regressão render pendentes; H.264 sintético bloqueado pelo
+Chromium; oito mídias órfãs preexistentes na auditoria estrita. A limitação de viewport
+interativo registrada na HF-004.2 foi superada pela validação Playwright da HF-005.9 para
+navegação e responsividade; isso não equivale a aprovação humana. O log antigo `566066…bfbe` permanece
 histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
 material liberado para publicação. A revisão independente da HF-004.2 acrescentou três
 achados; a HF-005 os tratou: RIP-01 e RIP-03 corrigidos com testes, RIP-02 com guarda
@@ -66,7 +69,8 @@ atual, achado ACH-01 (hash LF/CRLF), risco residual e itens abertos: [HF-005-REL
 | [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md) | Relatório canônico da HF-005: reprodução, correções, testes, ACH-01, risco residual e handoff |
 | [HF-005-4-RELATORIO-DESBLOQUEIO.md](HF-005-4-RELATORIO-DESBLOQUEIO.md) | HF-005.4: causa raiz do Chrome, correção no Windows, validação, CI, cache e push |
 | [HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md) | HF-005.5: auditoria do workflow, bloqueio Linux/CI, validação Windows e prontidão de integração |
-| [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) | Proposta de PR A/B/C, gatilho de CI, dependências, rollback e pendências humanas; **não aberta** |
+| [HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md) | Proposta histórica de PR A/B/C, gatilho de CI, dependências, rollback e pendências humanas |
+| [HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) | Diagnóstico do run causal, correções #36/#37/#38, regressão, H.264, segurança, integração e pendências humanas |
 | [HANDOFF.md](HANDOFF.md) | Estado para retomada portátil, sem autorização automática |
 | [PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md) | Fontes, recortes aprovados e capturas bloqueadas |
 | [STORYBOARD-REEL-V4.md](STORYBOARD-REEL-V4.md) | Cinco slots, seis tempos narrativos, motion e narração separada |

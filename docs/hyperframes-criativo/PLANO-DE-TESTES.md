@@ -171,3 +171,26 @@ O teste H55-02 é inspeção, não validação do parser do GitHub Actions. H55-
 Windows; **não** é execução Linux. H55-09 é evidência preservada da HF-005.4, não uma nova
 execução; não houve alteração de código que exigisse repetir a suíte. A CLI direta continua
 fora da guarda e a integração não está concluída.
+
+## 9. HF-005.9 — estabilização, regressão ampliada e PRs (30/11/2026)
+
+| ID | Teste / critério | Resultado | Evidência |
+|---|---|---|---|
+| H59-01 | Run `46344488611` e primeiro erro causal | **CONCLUÍDO**: `completed/failure`; `IndentationError` no passo 27 em Windows/Ubuntu | `run-46344488611.json`; log bruto preservado |
+| H59-02 | Gate JSON estrito e `failureNames` | **PASSOU** | `hf005-diagnostic-focused.log`: 51 testes, 50 pass, 1 skip |
+| H59-03 | Checkpoints `HF005_DIAG` confinados e symlink | **PASSOU COM SKIP** | mesmo log; skip de symlink por privilégio Windows |
+| H59-04 | Correções causais C1/C2/C3 e fixtures portáteis | **PASSOU** | `hf005-five-causal.log`: 9 testes, 8 pass, 1 skip |
+| H59-05 | Prova HTTP completa da biblioteca de mídia | **PASSOU** | `pr36-media-library-final.log`; ZIP 85.641 bytes |
+| H59-06 | Prova HTTP multiformato | **PASSOU** | `pr36-multi-format-final.log`; ZIP 311.967 bytes |
+| H59-07 | Regressão fast final | **PASSOU**: 494 testes, 493 pass, 1 skip, 0 falhas/erros | `hf0059-final-fast.json`; exit 0 |
+| H59-08 | Regressão render completa | **INTERROMPIDA SEM VEREDITO**: timeout de 1.800.000 ms | `hf0059-final-render.timeout`; JSON/stderr vazios e exit ausente |
+| H59-09 | Studio: 9 páginas × 6 larguras | **PASSOU**: zero overflow documental e zero erros de console/página | `ui-responsive/navigation-after.json`; capturas inspecionadas |
+| H59-10 | H.264 sintético pelo adaptador real | **BLOQUEADO** após duas tentativas: `Target.setDiscoverTargets: Target closed` | `h264-proof-render.*`; `h264-proof2-render.*` |
+| H59-11 | FFprobe/duração/frames/detector de preto H.264 | **NÃO EXECUTADO** | bloqueio ocorreu antes do MP4 final |
+| H59-12 | Auditoria estrita de mídia | **REPROVADO**: 8 `MIDIA_ORFA` preexistentes, 84 `MIDIA_AUSENTE` | `hf005-release-audit.json`; nada removido |
+| H59-13 | CI dos SHAs finais #36/#37/#38 | **PENDENTE** | #36 `1112115` e #37 `7f25069` com render em andamento; #38 ainda sem push final |
+| H59-14 | Aprovação estética/editorial/comercial | **PENDENTE HUMANO** | gate técnico não substitui aceite |
+
+A regressão fast cobre segurança, integridade, isolamento, recuperação e concorrência
+limitada, mas não substitui a faixa render nem a prova H.264. Nenhum teste foi removido ou
+enfraquecido para obter verde.

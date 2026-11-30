@@ -268,3 +268,24 @@ editorial e comercial continua **PENDENTE**.
 Os logs `hf0055-*` são locais e não versionados. A inspeção do YAML não substitui o parser
 do GitHub Actions nem a execução real. A aprovação visual, editorial e comercial continua
 **PENDENTE** e a integração **NÃO CONCLUÍDA**.
+
+## 11. HF-005.9 — evidências de estabilização e pilha (30/11/2026)
+
+| Evidência | Caminho | O que prova / limite |
+|---|---|---|
+| Run causal | `.workspace/logs/hf005/run-46344488611.json` e `run-46344488611-failed.log` | SHA `8b3557d8`, falha no passo 27 por `IndentationError`; log bruto preservado |
+| Gate/diagnóstico | `.workspace/logs/hf005/hf005-diagnostic-focused.log` | 51 testes, 50 aprovados, 1 skip de symlink Windows |
+| Testes causais | `.workspace/logs/hf005/hf005-five-causal.log` | 9 testes, 8 aprovados, 1 skip |
+| Biblioteca de mídia | `.workspace/logs/hf005/pr36-media-library-final.log` | Prova HTTP completa; ZIP SHA-256 `745c4a96…564fd` |
+| Multiformato | `.workspace/logs/hf005/pr36-multi-format-final.log` | Horizontal, vertical, carrossel 4:5, Motion, ZIP e reinício; ZIP SHA-256 `e022e658…ef91b1` |
+| Regressão fast | `.workspace/logs/hf005/hf0059-final-fast.json` | 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0 |
+| Regressão render | `.workspace/logs/hf005/hf0059-final-render.*` | **Sem veredito**: interrompida pelo timeout de 1.800.000 ms; JSON/stderr vazios e exit ausente |
+| Responsividade | `.workspace/logs/hf005/ui-responsive/navigation-after.json` e `after-*.png` | 9 páginas × 6 larguras, zero overflow/erros; inspeção visual do agente |
+| H.264 sintético | `.workspace/logs/hf005/h264-proof{,-2}-render.*` e `*-diag.log` | Duas falhas idênticas do Chromium; não prova H.264 nem gera MP4 final |
+| Auditoria estrita | `.workspace/logs/hf005/hf005-release-audit.json` | `ok=false`: 8 mídias órfãs preexistentes e 84 avisos; nada excluído |
+| Metadados das PRs | `.workspace/logs/hf005/pr{36,37,38}-{meta,runs}-current.json` | Draft, SHAs e runs observados; snapshot temporal, não veredito final |
+| Relatório canônico | `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | Consolida A–K e limites; versionado nesta branch |
+
+Caminhos `.workspace/` são locais e não sincronizam. Saídas automáticas do harness em
+`C:/Users/Usuario/.qoder/tmp/.../tool-outputs/` e `AppData/Local/Temp/qoder-cli/...` são
+exceções declaradas; não são evidência versionada nem autorização de armazenamento externo.

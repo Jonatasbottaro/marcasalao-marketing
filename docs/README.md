@@ -32,6 +32,12 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   [hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md)
   e [hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
   **Nenhuma PR aberta, nenhum gatilho ativado, integração não concluída.**
+- **Adendo HF-005.9 (30/11/2026, mesma branch):** diagnóstico do run `46344488611`,
+  correções causais das PRs #36/#37/#38, regressão fast, responsividade do Studio e
+  preparação da pilha — ver
+  [hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+  PRs #36–#38 existem e seguem Draft; CI dos SHAs finais pendente e regressão render
+  completa interrompida sem veredito pelo timeout do runner.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).
@@ -82,7 +88,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Fluxo de marketing e política VIDEO CLEAN | [WORKFLOW.md](../WORKFLOW.md) | Regra essencial; detalhes de produção nos guias abaixo |
 | Estado técnico / integração / pendências | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) | Único lugar para "o que está na main" |
 | Backlog e critérios de aceite | [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) | Propostas nunca como implementação |
-| CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | 5 workflows reais + checklist de PR |
+| CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | 6 workflows reais + checklist de PR |
 | Retomada entre sessões/estações | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens reconferidas na base deste índice |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
@@ -102,6 +108,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Hardening e correções finais (HF-005) | [hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](hyperframes-criativo/HF-005-RELATORIO-HARDENING.md) | RIP-01/02/03 e ACH-01: reprodução, correção, testes, risco residual, itens abertos e handoff |
 | Desbloqueio final e prontidão (HF-005.4) | [hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md) | Chrome/Studio, guarda revalidada, regressão 486/486, CI estruturalmente bloqueado, cache externo e push |
 | CI readiness e preparação de integração (HF-005.5) | [hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md) e [HF-005-5-PROPOSTA-PR.md](hyperframes-criativo/HF-005-5-PROPOSTA-PR.md) | Workflow auditado, Linux indisponível, validação Windows, PR A/B/C, gatilho proposto e rollback; nada integrado |
+| Diagnóstico, regressão e pilha de PRs (HF-005.9) | [hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) | Run causal, correções #36/#37/#38, testes locais, H.264 bloqueado, supply chain e pendências humanas |
 | Achados da revisão independente (HF-004.2) | [hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) | Análise original RIP-01/02/03 + estado após a HF-005 (RIP-01/03 corrigidos; RIP-02 parcial) |
 | Retomada da HF-004 em outra IDE (HF-004.2) | [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md) | Handoff mestre (arquitetura, testes, pendências, artefatos locais) e prompt pronto de retomada |
 | Planejamento R001/TEMPORAL | [planejamento/](planejamento/) | Especificações; partes implementadas, partes em revisão |

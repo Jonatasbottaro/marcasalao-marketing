@@ -1,5 +1,26 @@
 # Próximos passos
 
+## HF-005.9 — fechamento técnico da pilha (30/11/2026)
+
+Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+
+1. **Retomar a regressão render** da HF-005.9 em janela adequada ou por faixas autorizadas.
+   A execução completa foi interrompida pelo timeout de 1.800.000 ms, com JSON/stderr
+   vazios e sem exit code; não há aprovação nem falha de produto inferida.
+2. **Reconciliar a #38** com `origin/codex/hyperframes-creative-hf004` (`7f25069`) por merge
+   normal, preservando UI/whitespace e alterações editoriais; revalidar as provas HTTP e
+   `git diff origin/main...HEAD --check`.
+3. **Commit/push normal da #38** e consultar todos os checks obrigatórios do SHA final,
+   sem iniciar execução idêntica já em andamento.
+4. **Confirmar #36 (`1112115`) e #37 (`7f25069`)** quando os runs de render real terminarem;
+   correções locais verdes não substituem o CI remoto.
+5. **Manter H.264 sintético bloqueado** até haver evidência ambiental nova; não repetir
+   uma terceira tentativa especulativa nem declarar incompatibilidade.
+6. **Decidir humanamente** as oito mídias órfãs, permissões de `video-preview.yml`, pinning
+   de actions/Playwright, notices/locks e aprovações estética/editorial/comercial.
+7. **Não integrar:** merge na main, auto-merge, rebase, force push, deploy, publicação e
+   agendamento continuam fora do escopo.
+
 ## HF-005.5 — decisão humana antes de integrar (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005` no worktree

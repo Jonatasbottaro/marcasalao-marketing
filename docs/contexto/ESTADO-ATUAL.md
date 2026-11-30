@@ -1,5 +1,39 @@
 # Estado atual do projeto
 
+## HF-005.9 — diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
+
+Fonte canônica: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+Raiz: `C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`; trabalho em worktrees
+existentes sob `.workspace/worktrees/`. `main` permanece em `7f1c7ff` e intocada.
+
+- **Run causal:** `46344488611`, SHA `8b3557d8`, `completed/failure`; passo 27 de revisão/ZIP
+  falhou com `IndentationError` no Windows e Ubuntu; passos 28–37 pulados.
+- **PR #36:** SHA publicado `111211573134c389d895649f052b328672462a3c`, Draft. FFmpeg
+  explícito nas fixtures e FFprobe canônico; provas HTTP locais completas passaram.
+  Frontend/platform verdes; dois runs de render real ainda em andamento no último snapshot.
+- **PR #37:** SHA publicado `7f25069710c3a070b98685ac04d51f2813e8544c`, Draft. `uniqueItems`
+  efetivo, fixtures portáteis, persistência de renderer isolada e #36 incorporada por merge
+  normal. Frontend verde; dois runs de render real em andamento no último snapshot.
+- **PR #38:** Draft; HEAD remoto antigo `2c062b26`; HEAD local `738a0ea` ainda sem a base
+  final da #37 e sem push. Commit causal `f3aaa64`: gate JSON estrito, checkpoints
+  confinados, correções C1/C2/C3 e fixtures FFmpeg/VIDEO CLEAN. Alterações editoriais da
+  HF-004 preservadas.
+- **Regressão fast:** 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0
+  (393.518 s). Regressão render completa **INTERROMPIDA SEM VEREDITO** pelo timeout de
+  1.800.000 ms do runner; JSON/stderr vazios e arquivo de exit ausente.
+- **Studio responsivo:** nove páginas × seis larguras (320/360/390/414/768/1440), zero
+  overflow documental e zero erros de console/página; capturas críticas inspecionadas.
+- **H.264 sintético:** **BLOQUEADO** após duas tentativas com o Chromium fechando em
+  `Target.setDiscoverTargets`; MP4, FFprobe, duração e detector de frames não executados.
+- **Auditoria estrita de mídia:** reprovada por oito `MIDIA_ORFA` preexistentes; 84 warnings
+  `MIDIA_AUSENTE`. Nenhum arquivo removido.
+- **Supply chain:** nenhum `pull_request_target`; actions por tags mutáveis, Playwright sem
+  pin, ausência de lock Python/notices consolidados e permissões efetivas de
+  `video-preview.yml` não verificadas.
+- **Integração:** **NÃO CONCLUÍDA**. PRs #36–#38 seguem Draft; nenhum merge na main, rebase,
+  force push, deploy ou publicação. Aprovações visual/editorial/comercial e decisão
+  Arial/Arimo continuam humanas e pendentes.
+
 ## HF-005.5 — CI readiness e preparação de integração (29/11/2026)
 
 Branch `codex/hyperframes-hardening-hf005`, worktree

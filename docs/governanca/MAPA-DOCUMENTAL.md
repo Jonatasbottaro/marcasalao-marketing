@@ -237,3 +237,24 @@ e [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-0
 A seção 12 permanece **histórica** para a HF-005.4. A HF-005.5 **não** executou CI, não
 abriu PR, não ativou gatilho, não fez merge e não declarou integração concluída. Evidências
 locais (logs, MP4, ZIP) continuam em `.workspace/` e não estão no GitHub.
+
+## 14. Adendo — HF-005.9: diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
+
+Rodada na pilha `main → #36 → #37 → #38`, com worktrees existentes sob
+`<RAIZ>/.workspace/worktrees/`. Entrada canônica:
+[../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | Seções A–K: Git, C1/C2/C3, PRs, H.264, regressão, segurança e integração | propria | **novo/vigente na branch** | fonte canônica da rodada; não confunde teste local com CI |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md` | Estado atual, próximos passos e retomada | propria | vigente | seção HF-005.9 no topo; seções anteriores preservadas como histórico |
+| `docs/hyperframes-criativo/{README,PLANO-DE-TESTES,EVIDENCIAS,BACKLOG}.md` | Índice, matriz, evidências e pendências | propria | vigente | aditivos HF-005.9; estados obsoletos de CI/viewport qualificados |
+| `docs/governanca/CI-E-PRS.md` | Mapa real dos seis workflows e lacunas | propria | vigente | gatilho/timeout/concorrência atuais do HyperFrames; HF-005.5 mantida histórica |
+| `docs/README.md`, `docs/contexto/README.md` | Índices centrais | propria | vigente | adendo e fonte canônica HF-005.9; contagem corrigida para seis workflows |
+| `.workspace/logs/hf005/**` | Logs, JSONs, capturas e checkpoints locais | evidência local | **não versionado** | não sincroniza; preservar/transferir somente com autorização |
+
+A HF-005.9 **não** integrou a pilha na main. #36–#38 seguem Draft; a regressão render
+completa está interrompida sem veredito por timeout e os checks finais permanecem
+pendentes. H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas
+automáticas do harness fora da raiz são exceção declarada, não autorização para novos
+artefatos externos.
