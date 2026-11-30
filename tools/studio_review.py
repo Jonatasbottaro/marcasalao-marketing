@@ -561,7 +561,6 @@ def record_export_lineage(studio, job):
                 updated_keys.append(piece_key)
 
         _save_review_state(studio, wpaths, state)
-        print(f'[studio_review] record_export_lineage done: workId={work_id} modality={modality} updated={updated_keys}', file=sys.stderr)
         return {'workId': work_id, 'updatedPieces': updated_keys, 'versionIds': version_ids}
 
 

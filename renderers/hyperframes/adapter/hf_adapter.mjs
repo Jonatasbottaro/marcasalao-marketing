@@ -21,7 +21,7 @@
  * Exit codes: 0 ok; 2 uso; 3 entrada/guardrails; 4 check; 5 render/snapshot; 6 ffprobe.
  */
 
-import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync, writeSync, appendFileSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, lstatSync, rmSync, writeSync, appendFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,8 +43,35 @@ function emit(payload, exitCode) {
     // deixando o wrapper Python sem veredito (adapterVerdict null) justamente no
     // caminho de erro nao tratado (exit 1). writeSync garante a entrega antes do exit.
     writeSync(1, JSON.stringify(payload) + '\n')
-    diag('VERDICT_EMITTED:' + String(payload && payload.failureCode ? payload.failureCode : (payload && payload.ok ? 'ok' : '?')))
     process.exitCode = exitCode
+}
+
+let diagTarget = null
+
+function configureDiagnostic(root) {
+    const target = process.env.HF005_DIAG
+    if (!target) return
+    const workspace = assertInsideRealRoot(root, path.join(root, '.workspace'), 'diagnostico')
+    let resolved = path.resolve(target)
+    try {
+        resolved = realpathSync(resolved)
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        let targetExists = false
+        try {
+            lstatSync(resolved)
+            targetExists = true
+        } catch (statError) {
+            if (statError.code !== 'ENOENT') throw statError
+        }
+        if (targetExists) throw error
+        resolved = assertInsideRealRoot(workspace, resolved, 'diagnostico')
+    }
+    resolved = assertInsideRealRoot(workspace, resolved, 'diagnostico')
+    if (existsSync(resolved) && !lstatSync(resolved).isFile()) {
+        throw new Error('HF005_DIAG nao e um arquivo regular')
+    }
+    diagTarget = resolved
 }
 
 // HF-005.9 (C1): checkpoints de diagnostico, estritamente gated por HF005_DIAG
@@ -52,10 +79,9 @@ function emit(payload, exitCode) {
 // encerramento abrupto (STATUS_BREAKPOINT) sem depender de stdout. Nao inclui
 // segredos: apenas nomes de etapa e codigos de status nao sensiveis.
 function diag(marker) {
-    const target = process.env.HF005_DIAG
-    if (!target) return
+    if (!diagTarget) return
     try {
-        appendFileSync(target, `${Date.now()} ${marker}\n`)
+        appendFileSync(diagTarget, `${Date.now()} ${marker}\n`)
     } catch { /* diagnostico nunca pode derrubar o fluxo */ }
 }
 
@@ -236,6 +262,13 @@ function ffprobeStill(pngAbs) {
 }
 
 const args = parseArgs(process.argv.slice(2))
+const rootAbs = realRoot(args.root)
+try {
+    configureDiagnostic(rootAbs)
+} catch (error) {
+    emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: 'diagnostico', detail: String(error.message ?? error) }, 3)
+    process.exit(3)
+}
 diag('ADAPTER_ENTRY')
 diag('ARGUMENTS_VALIDATED')
 // RIP-02: falhar fechado quando o processo que abre o navegador nao esta com a
@@ -252,7 +285,6 @@ if ((!args.skipCheck || !args.skipRender) && !networkRestricted()) {
     }, 3)
     process.exit(3)
 }
-const rootAbs = realRoot(args.root)
 const workdirAbs = insideRoot(rootAbs, args.workdir, 'workdir')
 const nativeProjectAbs = args.nativeProject
     ? insideRoot(rootAbs, args.nativeProject, 'native-project')

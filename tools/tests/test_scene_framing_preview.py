@@ -96,7 +96,7 @@ def verify_split_framing_pixels(video_path, profile_id, tmp_png, expect_reels='B
             # C3 (HF-005.9): amostra multi-timestamp para distinguir fade-in de quadro
             # escuro persistente. Diagnostico; nao altera a expectativa.
             samples = []
-            for t in (0.75, 1.5, 3.0, 4.0):
+            for t in (1.5, 3.0, 4.0):
                 try:
                     l = classify_rgb(extract_pixel(video_path, t, 0.18, 0.50, tmp_png))
                     r = classify_rgb(extract_pixel(video_path, t, 0.82, 0.50, tmp_png))

@@ -254,7 +254,11 @@ def gate_unit_tests(root: str, full: bool = False, smoke: bool = False) -> dict:
             payload = json.loads(stdout)
         except ValueError:
             payload = None
-    ok = proc.returncode == 0 and (payload is None or payload.get("ok") is not False)
+    ok = (
+        proc.returncode == 0
+        and isinstance(payload, dict)
+        and payload.get("ok") is True
+    )
     result = {"ok": ok, "returncode": proc.returncode, "group": group}
     if payload is not None:
         result["tests"] = {

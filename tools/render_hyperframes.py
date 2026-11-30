@@ -121,10 +121,27 @@ def _resolve_bash():
     return found or 'bash'
 
 
+def diagnostic_path(root):
+    target = os.environ.get('HF005_DIAG')
+    if not target:
+        return None
+    if not os.path.isabs(target):
+        raise render_local.InputFileError('HF005_DIAG deve ser um caminho absoluto')
+    workspace = os.path.realpath(os.path.join(root, '.workspace'))
+    if not render_local.contained(root, workspace):
+        raise render_local.InputFileError('diretorio de diagnostico fora da raiz do projeto')
+    resolved = os.path.realpath(target)
+    if (not render_local.contained(workspace, resolved)
+            or (os.path.exists(resolved) and not os.path.isfile(resolved))):
+        raise render_local.InputFileError('HF005_DIAG deve ser um arquivo sob <raiz>/.workspace')
+    return resolved
+
+
 def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     wrapper = os.path.join(root, 'renderers', 'hyperframes', 'scripts', 'hf-adapter.sh')
     if not os.path.isfile(wrapper):
         raise render_local.InputFileError('wrapper do adaptador ausente: renderers/hyperframes/scripts/hf-adapter.sh')
+    diag_target = diagnostic_path(root)
     bash_exe = _resolve_bash()
     # FFmpeg portavel do projeto (por estacao): adiciona ao PATH do subprocess
     # para que o gate `check` do HyperFrames encontre ffmpeg/ffprobe.
@@ -161,17 +178,18 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     if args.skip_render:
         cmd.append('--skip-render')
 
+    env['HF005_DIAG'] = diag_target or ''
+
     def _diag(marker):
-        target = os.environ.get('HF005_DIAG')
-        if not target:
+        if not diag_target:
             return
         try:
-            with open(target, 'a', encoding='utf-8') as handle:
+            with open(diag_target, 'a', encoding='utf-8') as handle:
                 handle.write(f'{marker}\n')
         except OSError:
             pass
 
-    _diag(f'PY_RUN_ADAPTER wrapper={wrapper} exists={os.path.isfile(wrapper)}')
+    _diag('PY_RUN_ADAPTER wrapper_exists=True')
     try:
         res = subprocess.run(cmd, capture_output=True, text=True,
                              encoding='utf-8', errors='replace',
@@ -179,13 +197,9 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     except subprocess.TimeoutExpired:
         raise produce_video.build_video.DeliveryError('adaptador excedeu o tempo limite')
     except OSError as exc:
-        _diag(f'PY_SPAWN_OSERROR {type(exc).__name__}: {exc}')
+        _diag(f'PY_SPAWN_OSERROR {type(exc).__name__}')
         raise
     _diag(f'PY_ADAPTER_RETURNED rc={res.returncode} stdout_len={len(res.stdout or "")} stderr_len={len(res.stderr or "")}')
-    if res.stdout:
-        _diag('PY_ADAPTER_STDOUT ' + (res.stdout or '')[:600].replace('\n', '\\n'))
-    if res.stderr:
-        _diag('PY_ADAPTER_STDERR ' + (res.stderr or '')[:600].replace('\n', '\\n'))
     return res
 
 
@@ -467,7 +481,7 @@ def main(argv=None):
         # HF-005.9 (C1): checkpoints de diagnostico (gated por HF005_DIAG) anexados
         # ao veredito para visibilidade no log do CI sem upload de artefato.
         diag_tail = None
-        diag_path = os.environ.get('HF005_DIAG')
+        diag_path = diagnostic_path(root)
         if diag_path and os.path.isfile(diag_path):
             try:
                 with open(diag_path, encoding='utf-8', errors='replace') as handle:

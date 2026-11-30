@@ -76,6 +76,7 @@ FAST_MODULES = (
     "test_publish_bundler",
     "test_publish_pack",
     "test_release_audit",
+    "test_render_hyperframes",
     "test_review_dashboard",
     "test_run_tests",
     "test_srt_formatter",
