@@ -65,7 +65,7 @@ def main(argv=None):
     hdrs = {'Content-Type': 'application/json', 'Origin': base}
     proc = subprocess.Popen(
         [sys.executable, os.path.join(ROOT, 'tools', 'video_studio.py'), '--port', str(args.port)],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
     def call(path, body=None):
@@ -216,7 +216,7 @@ def main(argv=None):
         proc.wait(timeout=30)
         proc = subprocess.Popen(
             [sys.executable, os.path.join(ROOT, 'tools', 'video_studio.py'), '--port', str(args.port)],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         wait_ready()
         reopened = call('/api/works/open?id=' + WORK_ID)

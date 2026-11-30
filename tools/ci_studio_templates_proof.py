@@ -110,7 +110,9 @@ def main(argv=None):
         proj = make_project(wid, theme)
         created = post_json(f'{base}/api/works/create', {
             'id': wid, 'name': f'CI Templates {wid}', 'project': proj, 'template': tpl,
+            'renderer': {'adapter': 'ffmpeg'},
         })
+        assert created['work']['renderer']['adapter'] == 'ffmpeg', created
         clip_rel = f'.workspace/studio/works/{wid}/media/ci-clip.mp4'
         _create_color_video(studio.confine(clip_rel), color, duration_s=2.5)
         vreq = created['videoRequest']

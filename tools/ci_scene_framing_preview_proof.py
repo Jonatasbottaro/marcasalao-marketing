@@ -140,7 +140,7 @@ def main(argv=None):
     hdrs = {'Content-Type': 'application/json', 'Origin': base}
     proc = subprocess.Popen(
         [sys.executable, os.path.join(ROOT, 'tools', 'video_studio.py'), '--port', str(args.port)],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
     def call(path, body=None):
@@ -227,7 +227,9 @@ def main(argv=None):
         wk = call('/api/works/create', {
             'id': WORK_ID, 'name': 'CI enquadramento e previa',
             'project': proj['project']['path'], 'template': 'blank', 'overwrite': True,
+            'renderer': {'adapter': 'ffmpeg'},
         })
+        assert wk['work']['renderer']['adapter'] == 'ffmpeg', wk
         paths = wk['work']['paths']
 
         # Importa ambas as gravacoes em blocos pelo fluxo do Studio.
