@@ -468,12 +468,13 @@ jobs:
                       time.sleep(0.25)
               else:
                   raise RuntimeError('Studio 8798 nao ficou pronto')
-              wk = call('/api/works/create', {
-                  'id': work_id,
-                  'name': 'CI Revisao Entrega ZIP',
-                  'project': 'platform/examples/projects/marca-salao-social.project.json',
-                  'template': 'marca-salao',
-              })
+               wk = call('/api/works/create', {
+                   'id': work_id,
+                   'name': 'CI Revisao Entrega ZIP',
+                   'project': 'platform/examples/projects/marca-salao-social.project.json',
+                   'template': 'marca-salao',
+                   'renderer': {'adapter': 'ffmpeg'},
+               })
               paths = wk['work']['paths']
               wait_export({'workId': work_id, 'kind': 'video', 'profile': 'instagram-reels-video', 'request': wk['videoRequest'], 'outputDir': paths['videoDeliveryDir']})
               wait_export({'workId': work_id, 'kind': 'carousel', 'request': wk['carouselRequest'], 'outputDir': paths['carouselDeliveryDir']})
