@@ -188,7 +188,7 @@ fora da guarda e a integração não está concluída.
 | H59-10 | H.264 sintético pelo adaptador real | **BLOQUEADO** após duas tentativas: `Target.setDiscoverTargets: Target closed` | `h264-proof-render.*`; `h264-proof2-render.*` |
 | H59-11 | FFprobe/duração/frames/detector de preto H.264 | **NÃO EXECUTADO** | bloqueio ocorreu antes do MP4 final |
 | H59-12 | Auditoria estrita de mídia | **REPROVADO**: 8 `MIDIA_ORFA` preexistentes, 84 `MIDIA_AUSENTE` | `hf005-release-audit.json`; nada removido |
-| H59-13 | CI dos SHAs finais #36/#37/#38 | **PENDENTE** | #36 `fc6e707` e #37 `4255504` com render em andamento; #38 com HEAD local `ea09f7d` aguardando push/checks |
+| H59-13 | CI dos SHAs finais #36/#37/#38 | **PENDENTE** | #36 `fc6e707` e #37 `4255504` com render em andamento; #38 com merge de fechamento `fa6413b` + docs aguardando push/checks |
 | H59-14 | Aprovação estética/editorial/comercial | **PENDENTE HUMANO** | gate técnico não substitui aceite |
 | H59-15 | Sete provas HTTP legadas (cortes, enquadramento, fila, templates, API de vídeo, mídia, multiformato) | **PASSOU** nas bases #36/#37 e no HEAD mesclado `fa6413b` da #38 (7/7, exit 0) | `legacy-proofs-final.json`; `pr38-final-legacy-proofs.json` |
 | H59-16 | Permissões efetivas do GitHub Actions e proteção da `main` | **OBSERVADO**: workflow padrão em leitura; `main` sem branch protection/rulesets | `github-actions-workflow-permissions.json`; `github-main-branch-protection.json`; `github-rulesets.json` |

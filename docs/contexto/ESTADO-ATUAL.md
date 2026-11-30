@@ -15,9 +15,9 @@ Trabalho em worktrees existentes sob `<RAIZ>/.workspace/worktrees/`. `main` perm
   efetivo, fixtures portáteis, persistência de renderer isolada e #36 incorporada por merge
   normal. Sete provas legadas verdes; frontend verde e render real em andamento no último
   snapshot.
-- **PR #38:** Draft; HEAD local `ea09f7d31ea9681a681916d034b77dd105e86022` (commit
-  documental sobre o merge `fa6413b`, que incorpora `4255504`); remoto anterior `5929b27`
-  até o push do fechamento. Sete provas HTTP legadas revalidadas no merge `fa6413b`, todas
+- **PR #38:** Draft; merge de fechamento local `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`
+  (incorpora `4255504`) seguido de commits documentais; remoto anterior `5929b27` até o
+  push do fechamento. Sete provas HTTP legadas revalidadas no merge `fa6413b`, todas
   exit 0. O SHA anterior falhou no CI Windows na prova de cortes (`color_signature`); a
   divergência de pixel não foi reproduzida localmente e não autoriza enfraquecer a
   asserção.

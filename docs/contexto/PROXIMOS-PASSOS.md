@@ -4,9 +4,9 @@
 
 Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 
-1. **Push normal da #38** com o HEAD `ea09f7d` (fechamento documental sobre o merge
-   `fa6413b`, que incorpora `4255504`), sem force; depois consultar todos os checks
-   obrigatórios do SHA final, sem iniciar execução idêntica já em andamento.
+1. **Push normal da #38** com o merge de fechamento `fa6413b` (incorpora `4255504`) e os
+   commits documentais, sem force; depois consultar todos os checks obrigatórios do SHA
+   final publicado, sem iniciar execução idêntica já em andamento.
 2. **Confirmar #36 (`fc6e707`) e #37 (`4255504`)** quando os runs de render real terminarem;
    correções locais verdes não substituem o CI remoto.
 3. **Observar a prova de cortes no CI Windows da #38:** o SHA anterior `5929b27` falhou na
