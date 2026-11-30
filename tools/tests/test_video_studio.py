@@ -105,10 +105,27 @@ class StudioNativeProjectTest(unittest.TestCase):
         self.assertEqual(opened["work"]["renderer"], renderer)
         self.studio.save_work({"workId": self.work_id, "renderer": "hyperframes"})
         self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"], renderer)
-        self.studio.save_work_renderer({"workId": self.work_id, "renderer": renderer})
+        with mock.patch.object(video_studio.studio_queue, "hyperframes_runtime_ready", return_value=(True, "")):
+            self.studio.save_work_renderer({"workId": self.work_id, "renderer": renderer})
         self.studio.close()
         self.studio = video_studio.Studio(WORKTREE, 0, auto_start_queue=False)
         self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"], renderer)
+
+    def test_renderer_save_rejects_missing_hyperframes_runtime(self):
+        opened = self.studio.create_work({
+            "id": self.work_id, "name": "Runtime ausente", "project": PROJECT_MS,
+            "template": "blank", "renderer": {"adapter": "ffmpeg"},
+        })
+        self.assertEqual(opened["work"]["renderer"]["adapter"], "ffmpeg")
+        with mock.patch.object(
+            video_studio.studio_queue, "hyperframes_runtime_ready",
+            return_value=(False, "runtime HyperFrames ausente"),
+        ):
+            with self.assertRaisesRegex(ValueError, "runtime HyperFrames ausente"):
+                self.studio.save_work_renderer({
+                    "workId": self.work_id, "renderer": {"adapter": "hyperframes"},
+                })
+        self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"]["adapter"], "ffmpeg")
 
     def test_hyperframes_export_never_falls_back_when_tenant_is_not_ready(self):
         self.studio.create_work({
