@@ -291,6 +291,8 @@ do GitHub Actions nem a execução real. A aprovação visual, editorial e comer
 | Auditoria estrita | `.workspace/logs/hf005/hf005-release-audit.json` | `ok=false`: 8 mídias órfãs preexistentes e 84 avisos; nada excluído |
 | Permissões GitHub | `.workspace/logs/hf005/github-actions-permissions.json`, `github-actions-workflow-permissions.json`, `github-main-branch-protection.json`, `github-rulesets.json` | Actions habilitadas; permissão padrão de workflow em leitura; `main` sem proteção/rulesets |
 | Metadados das PRs | `.workspace/logs/hf005/pr{36,37,38}-check-runs-current.json` e `*-merged*.json` | Draft, SHAs e runs observados; snapshot temporal, não veredito final |
+| Push e corpo da #38 | `.workspace/logs/hf005/pr38-final-push.log` e `pr38-meta-final.json` | Push normal `5929b27..950da95`, exit 0; PR Draft, base #37, corpo atualizado via REST |
+| CI dos SHAs finais | `.workspace/logs/hf005/pr{36,37,38}-check-runs-completed.json` | #36 `fc6e707` 10/10, #37 `4255504` 6/6, #38 `950da95` 8/8 completed/success, incluindo render real Windows/Ubuntu (30/11/2026) |
 | Relatório canônico | `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | Consolida A–K e limites; versionado nesta branch |
 
 Caminhos `.workspace/` são locais e não sincronizam. Saídas automáticas do harness em

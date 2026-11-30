@@ -42,13 +42,17 @@ As correções foram consolidadas sem remover testes nem enfraquecer contratos:
   inspecionadas visualmente pelo agente.
 - **Bloqueios preservados:** a prova H.264 sintética falhou duas vezes no Chromium antes
   da renderização; a auditoria estrita de mídia continua reprovada por oito mídias órfãs
-  preexistentes; o CI dos SHAs finais ainda não terminou; a `main` não tem branch
-  protection nem rulesets, o que exige decisão humana antes de qualquer integração.
+  preexistentes; a `main` não tem branch protection nem rulesets, o que exige decisão
+  humana antes de qualquer integração.
+- **CI dos SHAs finais (30/11/2026):** #36 `fc6e707` 10/10 success; #37 `4255504` 6/6
+  success; #38 tip publicado `950da95` 8/8 success, incluindo o render real Windows com a
+  prova de cortes por cena. Snapshots `pr{36,37,38}-check-runs-completed.json`.
 
-**Conclusão:** a operação está **PARCIALMENTE CONCLUÍDA — TESTADA LOCALMENTE —
-BLOQUEADA EM ITENS ESPECÍFICOS**. Não está autorizada a declará-la pronta para integração
-até que todos os checks obrigatórios dos SHAs finais passem e as pendências humanas sejam
-decididas.
+**Conclusão:** a operação está **CONCLUÍDA TECNICAMENTE — TESTADA — CI VERDE NOS SHAS
+FINAIS PUBLICADOS — BLOQUEADA EM ITENS ESPECÍFICOS** (H.264 sintético, auditoria estrita
+de mídia). A integração na `main` não está autorizada: as três PRs seguem Draft e as
+pendências humanas (aprovações, proteção da `main`, pinning, licenças) permanecem
+abertas. O commit documental final de fechamento tem CI próprio em observação.
 
 ## B — Git e ancestralidade
 
@@ -130,6 +134,13 @@ O timeout inicial não constitui falha de produto nem aprovação.
 - `.workspace/logs/hf005/pr38-merged-multi-format.log`: prova completa revalidada no HEAD
   mesclado anterior, exit 0; ZIP de 311.976 bytes, SHA-256
   `00f0480857ba403be20dd66489913e9a142ba07d1332c2ccedda0026fbb2c3a4`.
+- `.workspace/logs/hf005/pr38-final-legacy-proofs.json`: sete provas HTTP revalidadas no
+  merge de fechamento `fa6413b`, 7/7 exit 0 (cortes por cena, enquadramento, fila,
+  templates, API de vídeo, biblioteca de mídia e multiformato), com logs
+  `pr38-final-ci_*_proof.log`/`.stderr.log`.
+- `.workspace/logs/hf005/pr38-final-push.log`: push normal `5929b27..950da95`, exit 0.
+- `.workspace/logs/hf005/pr38-meta-final.json`: PR #38 Draft, base
+  `codex/hyperframes-creative-hf004`, corpo atualizado via REST.
 - `.workspace/logs/hf005/pr38-old-render-failure-summary.json`: falha do SHA anterior
   `5929b27` no CI Windows, `AssertionError: instagram-reels-video` na prova de cortes;
   log bruto preservado. O merge final incorpora a seleção explícita de renderer e raiz.
@@ -163,12 +174,14 @@ CI do SHA final:
 
 - `46414600241` — frontend Astryx Windows/Ubuntu — **success**.
 - `46414600188` — platform Node 22/24 Windows/Ubuntu — **success**.
-- `46414600157` — render real: Ubuntu **success**; Windows **em andamento** no último
-  snapshot.
-- `46414588352` — render real Windows/Ubuntu — **em andamento** no último snapshot.
+- `46414600157` e `46414588352` — render real Windows/Ubuntu — **success** em ambos,
+  incluindo a prova de cortes por cena no Windows.
 
-**Estado:** correções locais e push concluídos; **PENDENTE DE CI**. Não iniciar run duplicado
-para o mesmo SHA.
+Snapshot final: `.workspace/logs/hf005/pr36-check-runs-now.json` — 10/10 check-runs
+completed, zero falhas (30/11/2026).
+
+**Estado:** **CONCLUÍDO — TESTADO — CI VERDE NO SHA FINAL**. Não iniciar run duplicado
+para o mesmo SHA. Integração segue pendente de aprovação humana.
 
 ## E — PR #37
 
@@ -189,17 +202,22 @@ SHA final observado: `42555049cd21e732e6817d465eddb35576370981`; Draft.
 CI do SHA final:
 
 - `46414625190` — frontend Astryx Windows/Ubuntu — **success**.
-- `46414611375` e `46414625195` — render real Windows/Ubuntu — **em andamento** no
-  último snapshot.
+- `46414611375` e `46414625195` — render real Windows/Ubuntu — **success** em ambos,
+  incluindo a prova de cortes por cena no Windows.
 
-**Estado:** correções e reconciliação concluídas; **PENDENTE DE CI**.
+Snapshot final: `.workspace/logs/hf005/pr37-check-runs-now.json` — 6/6 check-runs
+completed, zero falhas (30/11/2026).
+
+**Estado:** **CONCLUÍDO — TESTADO — CI VERDE NO SHA FINAL**. Integração segue pendente de
+aprovação humana.
 
 ## F — PR #38
 
-Merge de fechamento local: `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`, que incorpora
+Merge de fechamento: `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`, que incorpora
 `4255504` por merge normal, sem rebase ou force, seguido de commits documentais; Draft.
-O SHA remoto anterior `5929b27` permanece como histórico até o push normal deste
-fechamento; o SHA exato do tip publicado é registrado no corpo da PR e no handoff.
+Push normal concluído em 30/11/2026 (`5929b27..950da95`, log
+`.workspace/logs/hf005/pr38-final-push.log`); o SHA exato do tip publicado é registrado no
+corpo da PR e no handoff. O SHA anterior `5929b27` permanece como histórico.
 
 O SHA anterior `5929b27` tinha frontend e HyperFrames verdes
 (`46410687069`/`46410696602`, `46410696531`). No render real `46410687632`, o job Windows
@@ -217,9 +235,21 @@ HTTP legadas foram revalidadas no HEAD mesclado `fa6413b` e todas passaram (exit
 inclusive a prova de cortes que falhou no CI Windows do SHA anterior; isso é evidência
 local, não substitui o CI do SHA final.
 
-**Estado:** **TESTADO LOCALMENTE — NÃO PRONTO PARA INTEGRAÇÃO**. Os checks obrigatórios do
-SHA final da #38 ainda precisam ser observados após o push normal; o CI do SHA anterior
-não qualifica o HEAD atual.
+CI do tip publicado `950da956810cd723bea730d2fcae99331f6303da` (30/11/2026) — **8/8
+check-runs completed/success, zero falhas**:
+
+- `46421858322` — HyperFrames 0.9.103 Windows/Ubuntu — **success**.
+- `46421858190` — frontend Astryx Windows/Ubuntu — **success**.
+- `46421858098` e `46421848193` — render real Windows/Ubuntu — **success** em ambos,
+  incluindo a prova de cortes por cena no Windows que falhou no SHA anterior. A asserção
+  de cor não foi removida nem enfraquecida.
+
+Snapshot: `.workspace/logs/hf005/pr38-check-runs-completed.json`. O commit documental
+final que registra este resultado tem CI próprio, observado após o push normal (rodada 2
+do orçamento de CI).
+
+**Estado:** **CONCLUÍDO — TESTADO — CI VERDE NO SHA FINAL**. Integração na `main` segue
+**PENDENTE DE APROVAÇÃO HUMANA**; nenhuma PR saiu de Draft.
 
 ## G — HyperFrames H.264
 
@@ -257,6 +287,7 @@ especulativa. O diagnóstico exige ambiente Chromium estável ou evidência adic
 | Fast final | **PASSOU**: 494 testes, 493 aprovados, 1 skip, zero falhas/erros; 393,518 s antes do merge e 385,355 s no HEAD mesclado | `hf0059-final-fast.json`, `hf0059-final-merged-fast.json`, exit 0 |
 | Render completa | **PASSOU**: 365 testes, 364 aprovados, 1 skip, zero falhas/erros, 2948,205 s; primeira tentativa interrompida por timeout, segunda concluiu | `hf0059-final-render-2.json`, exit 0; `hf0059-final-render.timeout` histórico |
 | Sete provas HTTP legadas | **PASSOU nas bases #36 e #37 e no HEAD mesclado `fa6413b` da #38** (7/7, exit 0) | `legacy-proofs-final.json`; `pr38-final-legacy-proofs.json`; logs `pr36-*`/`pr37-*` e `pr38-final-*` |
+| CI dos SHAs finais | **PASSOU**: #36 `fc6e707` 10/10, #37 `4255504` 6/6, #38 `950da95` 8/8 completed/success, render real Windows/Ubuntu incluído | `pr{36,37,38}-check-runs-completed.json` |
 | Biblioteca de mídia HTTP | **PASSOU** | `pr36-media-library-final.log` |
 | Multiformato HTTP | **PASSOU** | `pr36-multi-format-final.log` |
 | Diagnóstico/runner | **PASSOU COM SKIP** | `hf005-diagnostic-focused.log` |
@@ -360,8 +391,8 @@ nesta rodada. As permissões efetivas foram observadas e registradas em §I.1.
 
 A ordem autorizada é `main ← #36 ← #37 ← #38`. A #36 e a #37 foram atualizadas por push
 normal. A #38 incorporou o HEAD final da #37 por merge normal (`fa6413b`); o push normal
-deste fechamento e a observação dos checks finais são registrados no corpo da PR e no
-handoff.
+do fechamento concluiu (`5929b27..950da95`) e os checks finais dos três SHAs publicados
+estão verdes. A integração em si permanece não autorizada.
 
 Critérios para considerar a pilha tecnicamente pronta:
 
@@ -369,7 +400,9 @@ Critérios para considerar a pilha tecnicamente pronta:
    (365/364/0/0/1).
 2. Prova H.264 sintética com MP4 e FFprobe, ou bloqueio documentado sem alegação de êxito —
    **BLOQUEIO DOCUMENTADO**, sem êxito.
-3. Todos os checks obrigatórios verdes no SHA final de cada PR — **PENDENTE**.
+3. Todos os checks obrigatórios verdes no SHA final de cada PR — **ATENDIDO** nos SHAs
+   publicados `fc6e707` (10/10), `4255504` (6/6) e `950da95` (8/8); o commit documental
+   final de fechamento tem CI próprio em observação após push normal.
 4. `git diff origin/main...HEAD --check` limpo no HEAD commitado — **ATENDIDO**.
 5. Nenhuma alteração de outra sessão perdida; nenhuma worktree externa criada —
    **ATENDIDO**, com exceções automáticas do harness declaradas em §K.1.
@@ -383,7 +416,7 @@ Draft, mesclada na `main` ou auto-mesclada.
 
 | Classificação | Item |
 |---|---|
-| **PENDENTE DE CI** | Checks dos SHAs finais `fc6e707` (#36), `4255504` (#37) e do tip publicado da #38 (merge `fa6413b` + commits documentais) após push normal do fechamento |
+| **CI VERDE** | Checks dos SHAs finais `fc6e707` (#36, 10/10), `4255504` (#37, 6/6) e `950da95` (#38, 8/8) completed/success em 30/11/2026; o commit documental final de fechamento tem CI próprio em observação |
 | **BLOQUEADO** | Prova H.264 sintética: Chromium fecha em `Target.setDiscoverTargets`; nenhuma terceira tentativa especulativa |
 | **BLOQUEADO** | Auditoria estrita de mídia: oito `MIDIA_ORFA` preexistentes; remoção exige decisão do titular |
 | **PENDENTE HUMANO** | Aprovação estética, editorial e comercial; decisão Arial/Arimo; aceite das capturas responsivas |

@@ -4,14 +4,15 @@
 
 Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 
-1. **Push normal da #38** com o merge de fechamento `fa6413b` (incorpora `4255504`) e os
-   commits documentais, sem force; depois consultar todos os checks obrigatórios do SHA
-   final publicado, sem iniciar execução idêntica já em andamento.
-2. **Confirmar #36 (`fc6e707`) e #37 (`4255504`)** quando os runs de render real terminarem;
-   correções locais verdes não substituem o CI remoto.
-3. **Observar a prova de cortes no CI Windows da #38:** o SHA anterior `5929b27` falhou na
-   asserção de cor; se o SHA final falhar novamente, diagnosticar o pixel real sem remover
-   ou enfraquecer o contrato.
+1. **Push normal da #38 concluído** (`5929b27..950da95`, sem force) e **CI do SHA final
+   verde** (8/8 check-runs success). O commit documental final de fechamento tem CI
+   próprio; observar até completion sem iniciar execução idêntica.
+2. **#36 (`fc6e707`) e #37 (`4255504`) confirmadas:** CI do SHA final verde (10/10 e 6/6
+   check-runs success, incluindo render real Windows/Ubuntu). Integração segue pendente de
+   aprovação humana.
+3. **Prova de cortes no CI Windows da #38: verde no SHA final.** O SHA anterior `5929b27`
+   havia falhado na asserção de cor; a correção (renderer FFmpeg explícito + `cwd=ROOT`)
+   passou sem remover ou enfraquecer o contrato.
 4. **Manter H.264 sintético bloqueado** até haver evidência ambiental nova; não repetir
    uma terceira tentativa especulativa nem declarar incompatibilidade.
 5. **Decidir humanamente** as oito mídias órfãs, proteção da `main`/required checks,

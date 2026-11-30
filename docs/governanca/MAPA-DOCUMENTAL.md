@@ -254,7 +254,8 @@ Rodada na pilha `main → #36 → #37 → #38`, com worktrees existentes sob
 | `.workspace/logs/hf005/**` | Logs, JSONs, capturas e checkpoints locais | evidência local | **não versionado** | não sincroniza; preservar/transferir somente com autorização |
 
 A HF-005.9 **não** integrou a pilha na main. #36–#38 seguem Draft; as regressões fast e
-render completas passaram localmente, mas os checks finais dos SHAs permanecem pendentes.
+render completas passaram localmente e o CI dos SHAs finais publicados está verde
+(10/10, 6/6, 8/8); o commit documental final de fechamento tem CI próprio em observação.
 H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas automáticas
 do harness fora da raiz são exceção declarada, não autorização para novos artefatos
 externos.

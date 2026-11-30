@@ -3,25 +3,25 @@
 ## HF-005.9 — operação noturna de estabilização (30/11/2026)
 
 - **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
-- **Git:** `main` intocada em `7f1c7ff`; #36 em `fc6e707`, #37 em `4255504`, #38 com
-  merge de fechamento local `fa6413b` (incorpora `4255504`) seguido de commits
-  documentais e remoto anterior `5929b27` até o push do fechamento; as três PRs Draft.
-  Nenhuma worktree criada ou removida; alterações de outras sessões preservadas.
+- **Git:** `main` intocada em `7f1c7ff`; #36 em `fc6e707` (CI 10/10 verde), #37 em
+  `4255504` (CI 6/6 verde), #38 com merge de fechamento `fa6413b` (incorpora `4255504`)
+  seguido de commits documentais; push normal concluído (`5929b27..950da95`, CI 8/8
+  verde); as três PRs Draft. Nenhuma worktree criada ou removida; alterações de outras
+  sessões preservadas.
 - **Concluído local:** run `46344488611` diagnosticado (`IndentationError` na revisão/ZIP);
   correções #36/#37/#38; sete provas HTTP legadas verdes nas bases #36/#37 e no HEAD
   mesclado `fa6413b` da #38; regressão render completa 365 testes, 364 pass, 1 skip,
   exit 0 (2948,205 s); fast mesclada 494 testes, 493 pass, 1 skip, exit 0 (385,355 s);
   responsividade 9 páginas × 6 larguras sem overflow; auditoria de workflows,
   dependências, licenças e permissões efetivas.
-- **Pendente técnico:** commit/push normal do fechamento da #38; checks obrigatórios dos
-  SHAs finais; atualização deste handoff com o SHA efetivamente enviado e o resultado do
-  CI.
+- **Pendente técnico:** CI do commit documental final de fechamento da #38 (os checks dos
+  SHAs técnicos publicados já estão verdes); limpeza de temporários e inventário final.
 - **Bloqueado:** H.264 sintético após duas falhas idênticas do Chromium; auditoria estrita
   com oito mídias órfãs preexistentes; exceções automáticas de saída do harness fora da
   raiz impedem confirmação integral de portabilidade.
-- **Próxima ação segura:** enviar o fechamento da #38 sem force e só então avaliar o CI;
-  se a prova de cortes falhar novamente no Windows, diagnosticar o pixel real sem
-  enfraquecer a asserção. Não presumir integração por regressão local verde.
+- **Próxima ação segura:** observar o CI do commit documental final até completion;
+  decisões humanas seguem pendentes. Não presumir integração por regressão local verde
+  nem por CI verde: as PRs seguem Draft e o merge exige autorização.
 - **Limites:** nenhum merge na main, auto-merge, rebase, force push, reset destrutivo,
   deploy, publicação, agendamento ou alteração de credenciais. Aprovações humanas seguem
   pendentes; este handoff não as substitui.

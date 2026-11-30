@@ -10,15 +10,17 @@ Trabalho em worktrees existentes sob `<RAIZ>/.workspace/worktrees/`. `main` perm
   falhou com `IndentationError` no Windows e Ubuntu; passos 28–37 pulados.
 - **PR #36:** SHA publicado `fc6e7078ef2fac6329cf57b6ba6203a9c204785a`, Draft. FFmpeg
   explícito nas fixtures, FFprobe canônico e raiz explícita nas provas HTTP; sete provas
-  legadas verdes. Frontend/platform verdes; render real em andamento no último snapshot.
+  legadas verdes. **CI do SHA final verde:** 10/10 check-runs success (frontend, platform e
+  render real Windows/Ubuntu).
 - **PR #37:** SHA publicado `42555049cd21e732e6817d465eddb35576370981`, Draft. `uniqueItems`
   efetivo, fixtures portáteis, persistência de renderer isolada e #36 incorporada por merge
-  normal. Sete provas legadas verdes; frontend verde e render real em andamento no último
-  snapshot.
-- **PR #38:** Draft; merge de fechamento local `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`
-  (incorpora `4255504`) seguido de commits documentais; remoto anterior `5929b27` até o
-  push do fechamento. Sete provas HTTP legadas revalidadas no merge `fa6413b`, todas
-  exit 0. O SHA anterior falhou no CI Windows na prova de cortes (`color_signature`); a
+  normal. Sete provas legadas verdes; **CI do SHA final verde:** 6/6 check-runs success
+  (frontend e render real Windows/Ubuntu).
+- **PR #38:** Draft; merge de fechamento `fa6413b0c2b4b38600d83a1097602082e8b9e6d9`
+  (incorpora `4255504`) seguido de commits documentais; push normal concluído
+  (`5929b27..950da95`). Sete provas HTTP legadas revalidadas no merge `fa6413b`, todas
+  exit 0. **CI do SHA final verde:** 8/8 check-runs success (HyperFrames, frontend e render
+  real Windows/Ubuntu, incluindo a prova de cortes). O SHA anterior falhou no CI Windows na prova de cortes (`color_signature`); a
   divergência de pixel não foi reproduzida localmente e não autoriza enfraquecer a
   asserção.
 - **Regressões locais no fechamento:** render completa **PASSOU**: 365 testes, 364

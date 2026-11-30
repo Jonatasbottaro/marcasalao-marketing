@@ -36,7 +36,8 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   correções causais das PRs #36/#37/#38, regressões fast e render completas aprovadas
   localmente, responsividade do Studio e preparação da pilha — ver
   [hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
-  PRs #36–#38 existem e seguem Draft; CI dos SHAs finais pendente; H.264 sintético e
+  PRs #36–#38 existem e seguem Draft; CI verde nos SHAs finais das três PRs (10/10, 6/6,
+  8/8); H.264 sintético e
   auditoria estrita de mídia bloqueados.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
