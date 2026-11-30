@@ -205,10 +205,7 @@ def main(argv=None):
 
         # 9. FFprobe: zero faixas de audio
         mp4 = os.path.join(ROOT, manifest['artifacts']['video']['path'])
-        probe = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json',
-                                build_video._probe_path(render_local.fs_path(mp4))],
-                               capture_output=True, text=True, timeout=60)
-        streams = json.loads(probe.stdout)['streams']
+        streams = build_video.probe_media(render_local.fs_path(mp4), timeout=60)['streams']
         assert not any(s['codec_type'] == 'audio' for s in streams), streams
 
         # 10. Revisao localizada: trocar imagem de card afeta so o carrossel
