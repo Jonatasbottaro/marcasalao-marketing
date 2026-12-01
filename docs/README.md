@@ -124,6 +124,9 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e por estação; guards fail-closed |
 | Auditorias e consolidações | [auditorias/](auditorias/) | Referência de problemas, não prova automática do estado |
+| Prontidão comercial da NS-001 | [auditorias/NS-001-PRONTIDAO-COMERCIAL.md](auditorias/NS-001-PRONTIDAO-COMERCIAL.md) | Bloqueadores B1–Bn da campanha antes de publicação; a classificação B2 foi retificada por [decisoes/MKT-BRAND-001](decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md) |
+| Arquitetura e duplicações (N-001) | [auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md) | Mapa de módulos e dependências, três motores, sete perguntas por duplicação, D1–D8 e propostas P1–P6; somente leitura |
+| Mídias órfãs e gates (N-001) | [auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md) | Por que o doctor marca 8 mídias como órfãs, cegueira de extensões, resultado do `release_audit` e inventário de mídia versionada |
 | Aceites e sessões passadas | [historico/](historico/), [../contexto_projeto.md](../contexto_projeto.md), [../.workspace/devlogs/](../.workspace/devlogs/) | **Histórico**: não alterar resultados retroativamente |
 | Contratos por tenant | [../tenants/](../tenants/) + [../schemas/](../schemas/) | Contratos, não documentação genérica |
 | Templates de produção | [../templates/CAMPAIGN_TEMPLATE.md](../templates/CAMPAIGN_TEMPLATE.md) | Estrutura de entrega; regras em AGENTS/WORKFLOW |

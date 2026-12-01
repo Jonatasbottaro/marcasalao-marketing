@@ -25,7 +25,12 @@ onde contradisserem esta, prevalece esta.
 5. **Licenças e componentes de terceiros (A-07):** inventário de GSAP, `@hyperframes/*`,
    FFmpeg e fontes Arial/Arimo, com `THIRD_PARTY_NOTICES` onde houver evidência.
 6. **Mídias órfãs (A-06):** oito ocorrências preexistentes classificadas, sem exclusão, até
-   decisão do titular.
+   decisão do titular. Causa e evidência escritas em
+   [../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md):
+   o gate só lê `02-reels-shorts/deliveries/<tenant>/<slug>/` e um pacote com manifesto próprio em
+   `.workspace/archives/` sempre lê como órfão; há ainda cegueira de extensões
+   (`tools/workspace_doctor.py:77`). Pendência do titular: reintegrar #1–#2 ao manifesto, arquivar
+   #3–#8 com autorização, e decidir a constante única de extensões (P3 da auditoria de arquitetura).
 7. **Paridade do validador de tenants (A-09):** o validador Python auxiliar precisa de teste que
    compare seu veredito com o Ajv/JSON Schema.
 8. **required checks (opção A):** só após existir job sempre-executado ou nomes de check
@@ -40,10 +45,14 @@ onde contradisserem esta, prevalece esta.
 
 ### Melhorias pós-v1
 
-- Duplicações de responsabilidade mapeadas em [../governanca/MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md)
-  e na auditoria desta operação: caminhos de render, promoção transacional e verificação de
-  VIDEO CLEAN em múltiplas fronteiras. Extrair só com proposta e testes; validação repetida em
-  fronteiras de confiança distintas pode ser intencional.
+- Duplicações de responsabilidade auditadas em
+  [../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md):
+  os três motores (HyperFrames / VideoRequest-FFmpeg / fábrica legada) convivem por decisão, e a
+  verificação de VIDEO CLEAN se repete em **sete fronteiras distintas** — repetição intencional, não
+  duplicação a fundir. O que exige proposta + testes de aceitação antes de mexer: `transactional_export`
+  sem rollback (P1), paridade Ajv × mini-validador (P2), constante única de extensões de mídia (P3),
+  inventário de entry points de render (P4) e `editorial_qa` lendo `captionsMode` (P5). Nada disso foi
+  alterado nesta operação.
 - Prova H.264 sintética (A-12): permanece **bloqueada** após duas falhas idênticas do Chromium;
   exige evidência ambiental nova, não uma terceira tentativa especulativa.
 

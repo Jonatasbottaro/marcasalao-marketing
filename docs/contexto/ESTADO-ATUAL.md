@@ -96,11 +96,32 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   `7f1c7ff` instruía legenda queimada + SRT obrigatório, exatamente o texto que a `main` já
   superou. Sincronizar por Git resolve; nada foi feito no checkout principal.
 
+### Auditorias próprias desta operação (N-001)
+
+- **Arquitetura e duplicações (A-10):**
+  [../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md)
+  traz o mapa de módulos com tamanhos medidos, as direções reais de dependência
+  (`render_local` importado por 48 módulos, `build_video` por 27; fronteira `platform/` ↔ `tools/`
+  é de **processo**, não de import) e a resposta às quatro duplicações históricas. Conclusões que
+  mudam a leitura anterior: **os três motores de render convivem por decisão** (o problema são seis
+  entry points ad-hoc sem portão, não a coexistência); **a verificação de VIDEO CLEAN não é tripla,
+  é um leque de sete fronteiras** e deve permanecer; a duplicação com risco real é
+  `build_video.transactional_export` (**`:222`**) não ter backup/rollback/lock onde
+  `render_local.promote_with_backup` (`:695`, lock em `:487`/`:60`) tem; e o mini-validador Python
+  **não duplica** o Ajv — valida objetos diferentes, com 15 keywords JSON Schema ausentes do corpo
+  (`tenant_validator.py:94-153`) que hoje nenhum dos dois schemas do repositório usa.
+- **Mídias órfãs e gates (A-06):**
+  [../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md)
+  prova por ffprobe e por leitura do gate que as oito mídias são artefatos locais de estação cuja
+  classificação é efeito do desenho do doctor (varre só `02-reels-shorts/deliveries/<tenant>/<slug>/`,
+  `workspace_doctor.py:69,:455`), com ponto cego de extensões (`:77`). Nenhum arquivo foi movido ou
+  apagado.
+
 **Pendências humanas vigentes (não resolvidas por esta operação):** A-03 destino/CTA da NS-001;
 A-07 Arial × Arimo e licenças; A-15 padrão `requireSrt` de tenant novo × VIDEO CLEAN;
+A-06 destino das oito mídias órfãs (reintegrar #1–#2, arquivar #3–#8 — só com autorização);
 aprovações estética/editorial/comercial das peças; decisão 7 da
-NS-001; configuração definitiva de required checks (opção A); remoção de caches legados (B29);
-destino das mídias órfãs.
+NS-001; configuração definitiva de required checks (opção A); remoção de caches legados (B29).
 
 ## HF-005.9 — diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
 
