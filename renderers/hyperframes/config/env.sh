@@ -3,9 +3,9 @@
 # os fluxos anteriores. <RAIZ> e o checkout ATIVO resolvido por git rev-parse.
 # --show-toplevel. Nao fixa caminho de maquina.
 #
-# ATENCAO: sobrescreve HOME/USERPROFILE do processo. Sourcing este arquivo em uma
-# shell interativa pode quebrar o git de commits (identidade em ~/.gitconfig).
-# Use sempre pelo wrapper scripts/hf.sh, que isola o processo.
+# Nao sobrescreve HOME/USERPROFILE. O Chrome 158 trava quando o perfil do
+# Windows e redirecionado para .workspace; os caches do HyperFrames/Puppeteer
+# ficam confinados por HYPERFRAMES_CACHE_DIR, TEMP/TMP e XDG_CACHE_HOME.
 
 HF001_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
 if [ -z "$HF001_ROOT" ]; then
@@ -67,7 +67,7 @@ if [ ! -d "$HF001_FFMPEG_DIR" ]; then
   fi
 fi
 
-mkdir -p "$HF001_TMP/npm-cache" "$HF001_TMP/temp" "$HF001_TMP/puppeteer" "$HF001_TMP/xdg-cache" "$HF001_TMP/home"
+mkdir -p "$HF001_TMP/npm-cache" "$HF001_TMP/temp" "$HF001_TMP/puppeteer" "$HF001_TMP/xdg-cache" "$HF001_TMP/hyperframes-cache"
 
 export npm_config_cache="$HF001_TMP/npm-cache"
 export TEMP="$HF001_TMP/temp"
@@ -76,10 +76,42 @@ export TMPDIR="$HF001_TMP/temp"
 export PUPPETEER_CACHE_DIR="$HF001_TMP/puppeteer"
 export XDG_CACHE_HOME="$HF001_TMP/xdg-cache"
 export HYPERFRAMES_FONT_CACHE_DIR="$HF001_TMP/font-cache"
+export HYPERFRAMES_CACHE_DIR="$HF001_TMP/hyperframes-cache"
 export PRODUCER_RESTRICT_PAGE_NETWORK=1
-# Redireciona os.homedir() do processo (caches tipo ~/.hyperframes) para dentro da raiz.
-export USERPROFILE="$HF001_TMP/home"
-export HOME="$HF001_TMP/home"
+# HOME/USERPROFILE nao sao redirecionados: o Chrome 158 trava na inicializacao
+# quando o perfil do Windows aponta para .workspace. O cache do HyperFrames fica
+# confinado por HYPERFRAMES_CACHE_DIR e o perfil do Puppeteer por TEMP/TMP.
+
+# O chrome-headless-shell 158.0.8127.88 baixado pelo HyperFrames aborta no
+# Windows com STATUS_BREAKPOINT (2147483651 / 0x80000003) quando o sandbox do
+# Chrome esta ativo. O Chrome completo instalado inicia com sandbox e e a
+# escolha segura; nao desativamos o sandbox silenciosamente. Um caminho
+# explicito em HYPERFRAMES_BROWSER_PATH sempre tem precedencia.
+if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
+  case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*)
+      HF001_CHROME_CANDIDATES=(
+        "/c/Program Files/Google/Chrome/Application/chrome.exe"
+        "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe"
+      )
+      if [ -n "${LOCALAPPDATA:-}" ] && command -v cygpath >/dev/null 2>&1; then
+        HF001_CHROME_CANDIDATES+=("$(cygpath -u "$LOCALAPPDATA")/Google/Chrome/Application/chrome.exe")
+      fi
+      if command -v cygpath >/dev/null 2>&1; then
+        for HF001_CHROME in "${HF001_CHROME_CANDIDATES[@]}"; do
+          if [ -f "$HF001_CHROME" ]; then
+            export HYPERFRAMES_BROWSER_PATH="$(cygpath -m "$HF001_CHROME")"
+            break
+          fi
+        done
+      fi
+      unset HF001_CHROME HF001_CHROME_CANDIDATES
+      if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
+        echo "AVISO: Chrome completo nao encontrado; o chrome-headless-shell 158 pode abortar no Windows. Defina HYPERFRAMES_BROWSER_PATH." >&2
+      fi
+      ;;
+  esac
+fi
 
 # FFmpeg portavel: adiciona ao PATH quando presente (resolucao acima).
 # Em CI (Ubuntu) o FFmpeg do sistema entra pelo PATH normal.

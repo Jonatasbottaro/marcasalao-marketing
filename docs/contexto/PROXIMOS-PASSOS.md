@@ -1,5 +1,89 @@
 # Próximos passos
 
+## HF-005.9 — fechamento técnico da pilha (30/11/2026)
+
+Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+
+1. **Push normal da #38 concluído** (`5929b27..950da95`, sem force) e **CI do SHA final
+   verde** (8/8 check-runs success). O commit documental final de fechamento tem CI
+   próprio; observar até completion sem iniciar execução idêntica.
+2. **#36 (`fc6e707`) e #37 (`4255504`) confirmadas:** CI do SHA final verde (10/10 e 6/6
+   check-runs success, incluindo render real Windows/Ubuntu). Integração segue pendente de
+   aprovação humana.
+3. **Prova de cortes no CI Windows da #38: verde no SHA final.** O SHA anterior `5929b27`
+   havia falhado na asserção de cor; a correção (renderer FFmpeg explícito + `cwd=ROOT`)
+   passou sem remover ou enfraquecer o contrato.
+4. **Manter H.264 sintético bloqueado** até haver evidência ambiental nova; não repetir
+   uma terceira tentativa especulativa nem declarar incompatibilidade.
+5. **Decidir humanamente** as oito mídias órfãs, proteção da `main`/required checks,
+   permissões de `video-preview.yml`, pinning de actions/Playwright, notices/locks e
+   aprovações estética/editorial/comercial.
+6. **Não integrar:** merge na main, auto-merge, rebase, force push, deploy, publicação e
+   agendamento continuam fora do escopo.
+
+## HF-005.5 — decisão humana antes de integrar (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Relatório:
+[../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
+proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+
+**Push já concluído:** normal, sem force, `16e6221..3ecb3ba`; HEAD local = origin. Isso
+não autoriza merge nem abertura de PR.
+
+1. **Autorizar (ou recusar) a abertura do PR C** e, se for a via staged, dos PRs A/B.
+   Nenhuma PR foi aberta.
+2. **Autorizar a ativação de `pull_request`** e/ou um `workflow_dispatch`. O workflow
+   atual só tem dispatch e está ausente da branch padrão; a correção mínima está proposta,
+   não aplicada.
+3. **Executar CI Windows/Ubuntu** no HEAD final e vincular os logs; sem isso não há
+   prontidão de integração.
+4. **Aprovar visual/editorial/comercialmente** a versão exata; decidir Arial × Arimo e
+   revisar licenças para o uso pretendido.
+5. **Definir required checks/revisores** na proteção da `main` e autorizar o merge commit
+   (não squash), se aprovado.
+6. **Não** fazer merge, deploy, publicação, agendamento ou force push sem autorização.
+7. **B29:** remoção dos caches legados exige autorização e confirmação de ausência de
+   processos ativos; não remover por conta própria.
+
+## HF-005.4 — retomada imediata (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Estado e evidências:
+[../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
+1. **B28 — CONCLUÍDO:** o Chrome completo do sistema é preferido no Windows; exportação
+   única e teste de ciclo do Studio passaram. Não reativar `--no-sandbox` para contornar
+   falhas futuras sem novo diagnóstico.
+2. **B27 — REVALIDADO:** guarda 5/5 e prova real com B em zero requisições. O CLI direto
+   continua sem guarda; não declarar cobertura universal.
+3. **Regressão — CONCLUÍDA:** 486/486, 0 falhas, 0 erros, 0 skips, 398,024 s, exit 0.
+4. **CI — BLOQUEADO:** workflow só `workflow_dispatch`, ausente da branch padrão; sem
+   `gh`/token e sem autorização para PR. Não promover gatilho por conta própria.
+5. **B29 — BLOQUEADO:** caches legados fora da raiz; remoção exige autorização e ausência
+   de processos ativos.
+6. **B04/B05/B06 — PENDENTES:** aprovações visual/editorial/comercial e decisão Arial/Arimo.
+7. Não integrar à `main`, não publicar, não agendar e não alterar o MP4/ZIP preservados.
+
+## HF-005.2 — retomada imediata (29/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005` no worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Estado e achados:
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md), §16.
+
+1. **HF005-R1 (RIP-02) — CONCLUÍDO:** matriz de rede executada no projeto nativo e no
+   gerado; controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/iframe/
+   beacon bloqueados, `forbiddenHits=[]`. O adaptador é o caminho protegido; o CLI direto
+   não instala a guarda. Risco residual: loopback/serviços locais permanecem alcançáveis.
+2. **HF005-R2 (regressão) — CONCLUÍDO:** 486 testes, 0 falhas, 0 erros, 1 skip, 485/486, exit 0; sem mutação de arquivos canônicos.
+3. **B26 — CONCLUÍDO:** cena 4 e cena 1 corrigidas e conferidas nos frames do MP4 final;
+   artefato atual em `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`.
+4. **B25 — CONCLUÍDO:** fixtures em `.workspace/tmp`, sem mutar arquivos canônicos.
+5. **HF005-R3 — push — CONCLUÍDO:** commits técnicos e documentais enviados sem force; HEAD local = remoto (conferir `git log -1`).
+6. **HF005-R4 (P0, humano):** aprovações visual, editorial e comercial da versão exata.
+7. **B21:** Ubuntu/GitHub Actions **não executado** nesta estação; não declarar paridade.
+8. Não integrar à `main`, não publicar, não agendar e não substituir o MP4 HF-004.1.
+
 ## HF-004.2 — retomada em outra estação (28/11/2026)
 
 Branch `codex/hyperframes-creative-hf004` (HEAD documental desta rodada), worktree

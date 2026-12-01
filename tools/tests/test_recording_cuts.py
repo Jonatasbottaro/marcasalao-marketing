@@ -364,7 +364,6 @@ class RecordingCutsStudioTest(StudioTestBase):
         shutil.rmtree(render_local.fs_path(work_dir, force=True), ignore_errors=True)
         status, data = self.request('POST', '/api/works/create', {
             'id': self.work_id, 'name': 'Trabalho de cortes', 'project': PROJECT_MS,
-            'renderer': {'adapter': 'ffmpeg'},
             'template': 'blank', 'overwrite': True,
             'renderer': {'adapter': 'ffmpeg'},
         })
@@ -526,7 +525,7 @@ class RecordingCutsStudioTest(StudioTestBase):
 
         status, review = self.request('GET', f'/api/works/review?id={self.work_id}')
         piece = next(p for p in review['pieces'] if p['modality'] == 'video')
-        self.assertEqual(piece['status'], 'pending_review')
+        self.assertEqual(piece['status'], 'pending_review', f'piece video={piece}')
         status, decided = self.request('POST', '/api/works/review/decide', {
             'workId': self.work_id, 'targetType': 'piece', 'modality': 'video',
             'profileId': 'instagram-reels-video', 'decision': 'approved_for_local_delivery',

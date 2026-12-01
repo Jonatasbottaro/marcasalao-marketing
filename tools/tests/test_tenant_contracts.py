@@ -169,9 +169,13 @@ class TenantContractsTest(unittest.TestCase):
     def test_05b_hyperframes_native_project_policy_is_validated(self) -> None:
         guardrails = self._load_json("tenants/marca-salao/guardrails.json")
         self.assertEqual(tenant_validator.validate_guardrails_contract(guardrails, REPO_ROOT), [])
+        # O mesmo commit tem hash LF (blob/CI) e CRLF (checkout Windows).
         self.assertEqual(
             guardrails["hyperframes"]["nativeProjectSha256Allowlist"],
-            ["db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4"],
+            [
+                "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3",
+                "cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888",
+            ],
         )
 
         without_policy = copy.deepcopy(guardrails)

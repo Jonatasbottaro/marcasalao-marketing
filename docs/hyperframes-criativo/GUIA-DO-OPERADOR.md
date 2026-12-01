@@ -35,8 +35,9 @@ aprovação automática.
 2. Selecione HyperFrames explicitamente no controle Motor; não há escolha implícita.
 3. Informe `renderers/hyperframes/compositions/marca-salao/reel-v4` como caminho relativo.
 4. Salve `work.renderer`; a escolha deve persistir sem fallback silencioso.
-5. Confira que o projeto tem `index.html`, 23 arquivos no inventário e hash
-   `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4`.
+5. Confira que o projeto tem `index.html`, 23 arquivos no inventário e um dos
+   hashes revisados: `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`
+   (checkout CRLF) ou `cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888` (LF).
 6. O hash precisa constar da allowlist técnica `internal-draft` do tenant. Alterar
    qualquer byte exige nova revisão técnica e atualização da allowlist; isso não
    equivale a aprovação visual, editorial ou comercial.
@@ -150,3 +151,23 @@ durante o render, espere `NATIVE_PROJECT_MUTATED`.
 
 Consultar [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md), [EVIDENCIAS.md](EVIDENCIAS.md) e
 [HANDOFF.md](HANDOFF.md). Nenhum comando deste guia autoriza publicar ou agendar.
+## HF-005 — operação após o hardening (28/11/2026)
+
+- O adaptador agora **falha fechado** sem `PRODUCER_RESTRICT_PAGE_NETWORK` em
+  `true|1|yes|on`. O wrapper `config/env.sh` já exporta `1`; ao chamar `node
+  hf_adapter.mjs` direto, exporte a variável ou receba `NETWORK_GUARD_DISABLED` (exit 3).
+- `workdir`, `native-project` e `out` são conferidos pelo caminho **físico**. Junction ou
+  symlink apontando para fora da raiz é recusado com `PATH_ESCAPE` (exit 3), mesmo que o
+  caminho textual pareça interno. Não contorne criando link; use caminho real.
+- O hash do projeto nativo agora é estável entre checkout LF e CRLF e continua
+  `cc36aeab…c9c3` para o Reel v4; se ele divergir, o projeto foi alterado, não o sistema de
+  arquivos.
+- Se o render falhar com `spawn EPERM` ou o navegador não abrir, o ambiente está
+  restringindo processos; registre o bloqueio e rode em estação sem essa restrição. Não
+  desligue a checagem de rede para "resolver".
+- Para enviar a branch, autentique com Git Credential Manager ou `gh auth login`. Se o Git
+  falhar com `SEC_E_NO_CREDENTIALS`, use `git -c http.sslBackend=openssl ...` (não desligue
+  `http.sslVerify`). Se o servidor responder 401, a credencial está inválida: reautentique;
+  não force push. Diagnóstico completo no relatório §15.2.
+
+Detalhes e risco residual: [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).

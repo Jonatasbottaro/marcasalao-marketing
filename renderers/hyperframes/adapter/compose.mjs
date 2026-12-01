@@ -16,11 +16,19 @@
 // `hyperframes snapshot`).
 
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
+import { assertInsideRealRoot, realRoot } from './paths.mjs'
+
+// O blob versionado usa LF (hash c3a03a...) e o checkout Windows usa CRLF
+// (hash 4408f4...). Os dois representam o mesmo vendor e sao aceitos; nenhuma
+// outra variacao de bytes passa.
+const GSAP_SHA256 = new Set([
+    '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc',
+    'c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c',
+])
 const VENDOR_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'vendor')
 const RUNTIME_FILES = [
     'gsap.min.js',
@@ -37,7 +45,7 @@ function stageRuntimeVendor(workdir) {
         if (!existsSync(source)) throw new Error(`HF_VENDOR_MISSING: ${name}`)
         if (name === 'gsap.min.js') {
             const hash = createHash('sha256').update(readFileSync(source)).digest('hex')
-            if (hash !== GSAP_SHA256) throw new Error('HF_GSAP_HASH_MISMATCH')
+            if (!GSAP_SHA256.has(hash)) throw new Error('HF_GSAP_HASH_MISMATCH')
         }
         copyFileSync(source, path.join(vendorDir, name))
     }
@@ -125,19 +133,30 @@ function treatmentFor(narrative) {
  * beatId -> {file, type, sourceStartSeconds}.
  */
 export function stageAssets(beats, root, workdir) {
-    const assetsDir = path.join(workdir, 'assets')
+    const rootReal = realRoot(root)
+    const workdirReal = assertInsideRealRoot(rootReal, workdir, 'workdir')
+    const assetsDir = assertInsideRealRoot(rootReal, path.join(workdirReal, 'assets'), 'assets')
     mkdirSync(assetsDir, { recursive: true })
-    const rootAbs = path.resolve(root)
     const staged = new Map()
     const usedFiles = new Map()
+    const usedNames = new Map()
     for (const beat of beats) {
         if (!beat.mediaPath) continue
-        const sourceAbs = path.resolve(rootAbs, beat.mediaPath)
-        if (sourceAbs !== rootAbs && !sourceAbs.startsWith(rootAbs + path.sep)) {
-            throw new Error(`ASSET_PATH_ESCAPE: midia fora da raiz: ${beat.mediaPath}`)
+        const beatId = String(beat.beatId ?? '')
+        if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(beatId) || beatId.includes('..')) {
+            throw new Error(`ASSET_BEAT_ID_INVALID: ${beat.beatId}`)
         }
-        const name = `${beat.beatId}${path.extname(beat.mediaPath) || ''}`
-        const target = path.join(assetsDir, name)
+        // RIP-01: resolucao fisica — symlink/junction nao contornam a raiz.
+        const sourceAbs = assertInsideRealRoot(rootReal, path.resolve(rootReal, beat.mediaPath), 'midia')
+        if (!existsSync(sourceAbs) || !statSync(sourceAbs).isFile()) {
+            throw new Error(`ASSET_MISSING: ${beat.mediaPath}`)
+        }
+        const name = `${beatId}${path.extname(beat.mediaPath) || ''}`
+        const target = assertInsideRealRoot(rootReal, path.join(assetsDir, name), 'asset staged')
+        if (usedNames.has(name) && usedNames.get(name) !== sourceAbs) {
+            throw new Error(`ASSET_NAME_COLLISION: ${name}`)
+        }
+        usedNames.set(name, sourceAbs)
         if (!usedFiles.has(sourceAbs)) {
             copyFileSync(sourceAbs, target)
             usedFiles.set(sourceAbs, name)

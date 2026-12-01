@@ -1,0 +1,88 @@
+import os
+import sys
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import render_hyperframes
+
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+class HyperframesDiagnosticTest(unittest.TestCase):
+    def setUp(self):
+        tmp_base = os.path.join(REPO_ROOT, '.workspace', 'tmp')
+        os.makedirs(tmp_base, exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(prefix='hf-diag-test-', dir=tmp_base)
+        self.root = self.temp.name
+        os.makedirs(os.path.join(self.root, '.workspace'))
+        self.env = mock.patch.dict(os.environ, {}, clear=False)
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.temp.cleanup()
+
+    def test_accepts_missing_file_inside_workspace(self):
+        target = os.path.join(self.root, '.workspace', 'logs', 'diag.log')
+        os.environ['HF005_DIAG'] = target
+        self.assertEqual(render_hyperframes.diagnostic_path(self.root), os.path.realpath(target))
+
+    def test_rejects_relative_outside_and_non_file_paths(self):
+        cases = [
+            'diag.log',
+            os.path.join(self.root, 'diag.log'),
+            os.path.join(self.root, '..', 'diag.log'),
+            os.path.join(self.root, '.workspace'),
+        ]
+        for target in cases:
+            with self.subTest(target=target):
+                os.environ['HF005_DIAG'] = target
+                with self.assertRaises(render_hyperframes.render_local.InputFileError):
+                    render_hyperframes.diagnostic_path(self.root)
+
+    @unittest.skipUnless(hasattr(os, 'symlink'), 'symlink indisponivel')
+    def test_rejects_symlink_escape(self):
+        outside = os.path.join(self.root, '..', os.path.basename(self.root) + '-outside.log')
+        link = os.path.join(self.root, '.workspace', 'diag.log')
+        try:
+            os.symlink(outside, link)
+        except OSError as exc:
+            self.skipTest(f'symlink nao permitido: {exc}')
+        os.environ['HF005_DIAG'] = link
+        with self.assertRaises(render_hyperframes.render_local.InputFileError):
+            render_hyperframes.diagnostic_path(self.root)
+
+    def test_run_adapter_rejects_unsafe_diagnostic_before_spawn(self):
+        os.environ['HF005_DIAG'] = os.path.join(REPO_ROOT, '..', 'hf005-diag-escape.log')
+        args = SimpleNamespace(quality='draft', native_project=None, still=False, skip_render=True)
+        with mock.patch.object(render_hyperframes.subprocess, 'run') as run:
+            with self.assertRaises(render_hyperframes.render_local.InputFileError):
+                render_hyperframes.run_adapter(
+                    REPO_ROOT, args, 'profile.json', self.root, None, 'marca-salao')
+        run.assert_not_called()
+
+    def test_checkpoints_do_not_duplicate_paths_or_adapter_stdout(self):
+        target = os.path.join(self.root, '.workspace', 'diag.log')
+        os.environ['HF005_DIAG'] = target
+        args = SimpleNamespace(quality='draft', native_project=None, still=False, skip_render=True)
+        result = SimpleNamespace(returncode=0, stdout='{"ok":true}', stderr='')
+        with mock.patch.object(render_hyperframes, '_resolve_bash', return_value='bash'), \
+             mock.patch.object(render_hyperframes.subprocess, 'check_output', return_value=''), \
+             mock.patch.object(render_hyperframes.subprocess, 'run', return_value=result):
+            render_hyperframes.run_adapter(
+                REPO_ROOT, args, 'profile.json', self.root, None, 'marca-salao')
+        with open(target, encoding='utf-8') as handle:
+            checkpoints = handle.read()
+        self.assertIn('PY_ADAPTER_RETURNED rc=0', checkpoints)
+        self.assertNotIn('PY_ADAPTER_STDOUT', checkpoints)
+        self.assertNotIn('wrapper=', checkpoints)
+        self.assertNotIn('{"ok":true}', checkpoints)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -21,7 +21,7 @@
  * Exit codes: 0 ok; 2 uso; 3 entrada/guardrails; 4 check; 5 render/snapshot; 6 ffprobe.
  */
 
-import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, rmSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, copyFileSync, realpathSync, lstatSync, rmSync, writeSync, appendFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,14 +29,77 @@ import { fileURLToPath } from 'node:url'
 import { loadTenant, resolveVideoTokens, validateGuardrails, validateNativeProjectHash } from './tenant.mjs'
 import { composeProject } from './compose.mjs'
 import { hashNativeProject, prepareNativeProject } from './native-project.mjs'
+import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
 const RUNTIME_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HF_CLI = path.join(RUNTIME_DIR, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs')
+// RIP-02: preload que confina o Chromium a um proxy local negando todo destino
+// fora de loopback. PRODUCER_RESTRICT_PAGE_NETWORK sozinho nao bloqueia DNS publico.
+const NETWORK_GUARD_PRELOAD = path.join(RUNTIME_DIR, 'adapter', 'page-network-guard.cjs')
 
 function emit(payload, exitCode) {
-    process.stdout.write(JSON.stringify(payload) + '\n')
+    // C1 (HF-005.7): escrita sincrona no fd 1. process.stdout.write e assincrono e,
+    // em pipes do Windows, o buffer podia nao ser drenado antes de process.exit(),
+    // deixando o wrapper Python sem veredito (adapterVerdict null) justamente no
+    // caminho de erro nao tratado (exit 1). writeSync garante a entrega antes do exit.
+    writeSync(1, JSON.stringify(payload) + '\n')
     process.exitCode = exitCode
 }
+
+let diagTarget = null
+
+function configureDiagnostic(root) {
+    const target = process.env.HF005_DIAG
+    if (!target) return
+    const workspace = assertInsideRealRoot(root, path.join(root, '.workspace'), 'diagnostico')
+    let resolved = path.resolve(target)
+    try {
+        resolved = realpathSync(resolved)
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+        let targetExists = false
+        try {
+            lstatSync(resolved)
+            targetExists = true
+        } catch (statError) {
+            if (statError.code !== 'ENOENT') throw statError
+        }
+        if (targetExists) throw error
+        resolved = assertInsideRealRoot(workspace, resolved, 'diagnostico')
+    }
+    resolved = assertInsideRealRoot(workspace, resolved, 'diagnostico')
+    if (existsSync(resolved) && !lstatSync(resolved).isFile()) {
+        throw new Error('HF005_DIAG nao e um arquivo regular')
+    }
+    diagTarget = resolved
+}
+
+// HF-005.9 (C1): checkpoints de diagnostico, estritamente gated por HF005_DIAG
+// (caminho de arquivo). Escrita sincrona (appendFileSync) para sobreviver a
+// encerramento abrupto (STATUS_BREAKPOINT) sem depender de stdout. Nao inclui
+// segredos: apenas nomes de etapa e codigos de status nao sensiveis.
+function diag(marker) {
+    if (!diagTarget) return
+    try {
+        appendFileSync(diagTarget, `${Date.now()} ${marker}\n`)
+    } catch { /* diagnostico nunca pode derrubar o fluxo */ }
+}
+
+// C1 (HF-005.7): um throw nao tratado (síncrono ou rejeicao de promessa) antes de
+// qualquer emit() deixava o wrapper Python sem veredito (adapterVerdict null) e com
+// stderr vazio no Windows. Aqui garantimos um veredito estruturado com o codigo
+// causal preservado (nao um ADAPTER_FAILED generico): o detail carrega a mensagem e
+// o fim do stack, sem segredos. Os codigos de falha especificos (2..6) seguem nos
+// pontos de emit() existentes e nao chegam aqui.
+function reportUncaught(label, error) {
+    const message = String((error && error.message) || error)
+    const stack = String((error && error.stack) || '')
+    const detail = (message + (stack ? '\n' + stack.split('\n').slice(0, 6).join('\n') : '')).slice(-4000)
+    emit({ ok: false, failureCode: 'ADAPTER_FAILED', error: `${label}: ${message}`, detail }, 1)
+    process.exit(1)
+}
+process.on('uncaughtException', (error) => reportUncaught('excecao nao tratada', error))
+process.on('unhandledRejection', (error) => reportUncaught('rejeicao nao tratada', error))
 
 function parseArgs(argv) {
     const args = {
@@ -87,21 +150,32 @@ function parseArgs(argv) {
     return args
 }
 
-function assertInsideRoot(root, target, label) {
-    const rootAbs = path.resolve(root)
-    const targetAbs = path.resolve(target)
-    if (targetAbs !== rootAbs && !targetAbs.startsWith(rootAbs + path.sep)) {
-        emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: label, path: target }, 3)
+/** Confinamento fisico (RIP-01): symlink/junction nunca contornam a raiz logica. */
+function insideRoot(rootReal, target, label) {
+    try {
+        return assertInsideRealRoot(rootReal, target, label)
+    } catch (error) {
+        emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: label, path: target, detail: String(error.message ?? error) }, 3)
         process.exit(3)
     }
-    return targetAbs
+}
+
+/** O produtor le este mesmo conjunto de valores em resolveRestrictPageNetwork(). */
+const RESTRICT_ON = new Set(['true', '1', 'yes', 'on'])
+
+function networkRestricted() {
+    return RESTRICT_ON.has(String(process.env.PRODUCER_RESTRICT_PAGE_NETWORK ?? '').trim().toLowerCase())
 }
 
 function runCommand(bin, args, cwd) {
     // Windows: shims de node_modules/.bin nao sao executaveis; o CLI e um modulo
     // ESM do proprio pacote, entao o spawn e sempre [node, cli.mjs, ...args].
-    const argv = bin === HF_CLI ? [process.execPath, bin, ...args] : [bin, ...args]
-    const result = spawnSync(argv[0], argv.slice(1), { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+    const isCli = bin === HF_CLI
+    const argv = isCli ? [process.execPath, bin, ...args] : [bin, ...args]
+    const env = isCli
+        ? { ...process.env, NODE_OPTIONS: [process.env.NODE_OPTIONS, '--require', JSON.stringify(NETWORK_GUARD_PRELOAD.replace(/\\/g, '/'))].filter(Boolean).join(' ') }
+        : process.env
+    const result = spawnSync(argv[0], argv.slice(1), { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, env })
     return {
         status: result.status,
         stdout: result.stdout ?? '',
@@ -188,10 +262,32 @@ function ffprobeStill(pngAbs) {
 }
 
 const args = parseArgs(process.argv.slice(2))
-const rootAbs = path.resolve(args.root)
-const workdirAbs = assertInsideRoot(rootAbs, args.workdir, 'workdir')
+const rootAbs = realRoot(args.root)
+try {
+    configureDiagnostic(rootAbs)
+} catch (error) {
+    emit({ ok: false, failureCode: 'PATH_ESCAPE', subject: 'diagnostico', detail: String(error.message ?? error) }, 3)
+    process.exit(3)
+}
+diag('ADAPTER_ENTRY')
+diag('ARGUMENTS_VALIDATED')
+// RIP-02: falhar fechado quando o processo que abre o navegador nao esta com a
+// restricao de rede do produtor ativa. A variavel e lida pelo proprio CLI.
+if ((!args.skipCheck || !args.skipRender) && !existsSync(NETWORK_GUARD_PRELOAD)) {
+    emit({ ok: false, failureCode: 'NETWORK_GUARD_MISSING', path: NETWORK_GUARD_PRELOAD }, 3)
+    process.exit(3)
+}
+if ((!args.skipCheck || !args.skipRender) && !networkRestricted()) {
+    emit({
+        ok: false,
+        failureCode: 'NETWORK_GUARD_DISABLED',
+        detail: 'PRODUCER_RESTRICT_PAGE_NETWORK deve estar true|1|yes|on para check/snapshot/render',
+    }, 3)
+    process.exit(3)
+}
+const workdirAbs = insideRoot(rootAbs, args.workdir, 'workdir')
 const nativeProjectAbs = args.nativeProject
-    ? assertInsideRoot(rootAbs, args.nativeProject, 'native-project')
+    ? insideRoot(rootAbs, args.nativeProject, 'native-project')
     : null
 if (nativeProjectAbs && !existsSync(nativeProjectAbs)) {
     emit({ ok: false, failureCode: 'NATIVE_PROJECT_MISSING', path: nativeProjectAbs }, 3)
@@ -201,7 +297,7 @@ if (nativeProjectAbs && realpathSync(nativeProjectAbs) !== realpathSync(workdirA
     emit({ ok: false, failureCode: 'NATIVE_WORKDIR_MISMATCH', nativeProject: nativeProjectAbs, workdir: workdirAbs }, 2)
     process.exit(2)
 }
-const outAbs = args.out ? assertInsideRoot(rootAbs, args.out, 'out') : null
+const outAbs = args.out ? insideRoot(rootAbs, args.out, 'out') : null
 
 let profile
 try {
@@ -249,6 +345,7 @@ if (violations.length > 0) {
 }
 
 let composed
+diag('COMPOSE_STARTED')
 try {
     composed = nativeProjectAbs
         ? prepareNativeProject({ projectDir: nativeProjectAbs, profilePlan: profile.plan })
@@ -257,6 +354,7 @@ try {
     emit({ ok: false, failureCode: String(error.message ?? error).split(':')[0], detail: String(error.message ?? error) }, 3)
     process.exit(3)
 }
+diag('COMPOSE_COMPLETED')
 
 if (composed.nativeProject && !validateNativeProjectHash(tenant, composed.projectHash)) {
     emit({
@@ -274,13 +372,15 @@ if (!args.skipCheck) {
         emit({ ok: false, failureCode: 'HF_BINARY_MISSING', path: HF_CLI }, 4)
         process.exit(4)
     }
+    diag('CHECK_STARTED')
     const check = runCommand(HF_CLI, ['check'], workdirAbs)
+    diag('CHECK_COMPLETED:' + String(check.status))
     if (check.status !== 0) {
         emit({
             ok: false,
             failureCode: 'HF_CHECK_FAILED',
             exitCode: check.status,
-            detail: tail(check.stderr || check.stdout, 40),
+            detail: [check.error, tail(check.stderr || check.stdout, 40)].filter(Boolean).join('\n') || 'check sem stderr',
         }, 4)
         process.exit(4)
     }
@@ -309,7 +409,8 @@ if (args.skipRender) {
 // F10 — still: captura de quadro PNG pelo caminho oficial (hyperframes snapshot)
 // no instante de entradas concluidas; sem encode de video e sem checagem de duracao.
 if (args.still) {
-    const snapDir = path.join(workdirAbs, '.still-capture')
+    // Revalida no momento do uso: o diretorio pode ter sido trocado por link apos a checagem inicial.
+    const snapDir = insideRoot(rootAbs, path.join(workdirAbs, '.still-capture'), 'snapshot dir')
     rmSync(snapDir, { recursive: true, force: true })
     const snapshot = runCommand(HF_CLI, [
         'snapshot',
@@ -355,7 +456,8 @@ if (args.still) {
         }, 6)
         process.exit(6)
     }
-    copyFileSync(captured, outAbs)
+    const stillOut = insideRoot(rootAbs, outAbs, 'out')
+    copyFileSync(captured, stillOut)
     rmSync(snapDir, { recursive: true, force: true })
     verifyNativeProjectUnchanged(composed)
     emit({
@@ -365,7 +467,7 @@ if (args.still) {
         caseId: profile.caseId,
         profileId: profile.profileId,
         rendered: true,
-        outputPath: outAbs,
+        outputPath: stillOut,
         codec: 'png',
         geometry: { width: probe.width, height: probe.height },
         captureSeconds: composed.stillAtSeconds,
@@ -378,7 +480,10 @@ if (args.still) {
     process.exit(0)
 }
 
-const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', outAbs], workdirAbs)
+const videoOut = insideRoot(rootAbs, outAbs, 'out')
+diag('RENDER_STARTED')
+const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', videoOut], workdirAbs)
+diag('RENDER_COMPLETED:' + String(render.status))
 if (render.status !== 0) {
     emit({
         ok: false,
@@ -389,7 +494,7 @@ if (render.status !== 0) {
     process.exit(5)
 }
 
-const probe = ffprobeStreams(outAbs)
+const probe = ffprobeStreams(videoOut)
 if (!probe.ok) {
     emit({ ok: false, failureCode: probe.failureCode, detail: probe.detail }, 6)
     process.exit(6)
@@ -430,7 +535,7 @@ emit({
     caseId: profile.caseId,
     profileId: profile.profileId,
     rendered: true,
-    outputPath: outAbs,
+    outputPath: videoOut,
     codec: video.codec_name,
     geometry: { width: video.width, height: video.height },
     durationSeconds: probe.durationSeconds,

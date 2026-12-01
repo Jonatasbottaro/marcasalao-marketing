@@ -123,11 +123,20 @@
             position: relative;
             display: inline-block;
             z-index: 0;
-            background-image: linear-gradient(#f5c107, #f5c107);
-            background-repeat: no-repeat;
-            background-position: left bottom;
-            background-size: calc(var(--hf-highlight-scale, 0) * 100%) .15em;
           }
+          .hk-highlight::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -20px;
+            height: 12px;
+            border-radius: 2px;
+            background: #f5c107;
+            transform: scaleX(var(--hf-highlight-scale, 0));
+            transform-origin: left center;
+          }
+          #hk-line-b-mask { padding-bottom: 30px; }
           .hk-subline {
             margin-top: 18px;
             color: #b4c0d2;
@@ -206,7 +215,7 @@
         <main class="hk-content">
           <div class="hk-kicker hf-catalog-typewriter" id="hk-typewriter"><span data-layout-ignore>Organização que aparece</span><i></i></div>
           <div class="hk-line-mask" data-layout-allow-overflow><div class="hk-line" id="hk-line-a">Sua agenda,</div></div>
-          <div class="hk-line-mask" data-layout-allow-overflow><div class="hk-line hk-highlight hf-inline-highlight" id="hk-line-b">mais organizada.</div></div>
+          <div class="hk-line-mask" id="hk-line-b-mask" data-layout-allow-overflow><div class="hk-line hk-highlight hf-inline-highlight" id="hk-line-b">mais organizada.</div></div>
           <div class="hk-subline" id="hk-subline">Veja o dia do seu salão com clareza.</div>
         </main>
         <section class="hk-window" id="hk-window" aria-label="Painel demonstrativo Studio Bella">

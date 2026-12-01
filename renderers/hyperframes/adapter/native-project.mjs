@@ -1,13 +1,22 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
+import { isContained, realRoot } from './paths.mjs'
+
+// O blob versionado usa LF (hash c3a03a...) e o checkout Windows usa CRLF
+// (hash 4408f4...). Os dois representam o mesmo vendor e sao aceitos; nenhuma
+// outra variacao de bytes passa.
+const GSAP_SHA256 = new Set([
+    '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc',
+    'c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c',
+])
 
 function contained(root, target, label) {
-    const rootReal = realpathSync(root)
-    const targetReal = realpathSync(target)
-    if (targetReal !== rootReal && !targetReal.startsWith(rootReal + path.sep)) {
+    const rootReal = realRoot(root)
+    const targetReal = realRoot(target)
+    if (!isContained(rootReal, targetReal)) {
         throw new Error(`NATIVE_PATH_ESCAPE: ${label} fora do projeto: ${target}`)
     }
     return targetReal
@@ -59,19 +68,82 @@ function projectFiles(root) {
     })
 }
 
-function isRemoteReference(ref) {
-    return /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(ref) && !/^(?:data|blob):/i.test(ref)
+// RIP-03: politica explicita por protocolo. Nao basta "nao ser http".
+const DATA_MIME_ALLOWED = /^data:(?:image\/(?:png|jpe?g|webp|gif)|font\/(?:woff2?|ttf|otf));/i
+const DATA_MAX_BYTES = 2 * 1024 * 1024
+const EXECUTABLE_TAGS = new Set(['script', 'iframe', 'object', 'embed'])
+
+/** Aceita data: so para midia/fonte embutida, com MIME allowlist e limite de tamanho. */
+function dataUriAllowed(value) {
+    if (!DATA_MIME_ALLOWED.test(value)) return false
+    const payload = value.slice(value.indexOf(',') + 1)
+    const bytes = value.includes(';base64,') ? Math.ceil(payload.length * 0.75) : payload.length
+    if (bytes > DATA_MAX_BYTES) return false
+    // SVG e documento ativo: recusa qualquer carga executavel no proprio conteudo.
+    if (/^data:image\/svg\+xml/i.test(value)) {
+        let decoded
+        try {
+            decoded = decodeURIComponent(payload)
+        } catch {
+            return false
+        }
+        if (/<script|javascript:|onload\s*=/i.test(decoded)) return false
+    }
+    return true
 }
 
-function validateReference(root, baseDir, rawRef, file) {
-    const ref = rawRef.trim().split(/[?#]/, 1)[0]
-    if (!ref || ref.startsWith('#')) return
-    if (isRemoteReference(ref)) {
-        throw new Error(`NATIVE_REMOTE_DEPENDENCY: ${rawRef} em ${path.relative(root, file)}`)
+export function classifyReference(rawRef) {
+    const value = String(rawRef ?? '').trim()
+    if (!value) return { kind: 'empty' }
+    if (value.startsWith('#')) return { kind: 'fragment' }
+    if (value.startsWith('//')) return { kind: 'remote' }
+    if (/^data:/i.test(value)) {
+        return dataUriAllowed(value) ? { kind: 'data' } : { kind: 'unsupported-data' }
     }
-    const target = path.resolve(baseDir, ref)
+    if (/^blob:/i.test(value)) return { kind: 'blob' }
+    const schemeMatch = value.match(/^([a-z][a-z0-9+.-]*):/i)
+    if (schemeMatch) {
+        const scheme = schemeMatch[1].toLowerCase()
+        if (scheme === 'http' || scheme === 'https') return { kind: 'remote' }
+        if (scheme === 'file') {
+            try {
+                return { kind: 'file', path: fileURLToPath(value) }
+            } catch {
+                return { kind: 'unsupported-protocol', scheme }
+            }
+        }
+        return { kind: 'unsupported-protocol', scheme }
+    }
+    return { kind: 'local' }
+}
+
+/**
+ * Valida uma referencia declarada. `executable` marca contextos em que o recurso
+ * vira codigo (script, iframe, import(), @import), onde blob: tambem e recusado.
+ */
+export function validateReference(root, baseDir, rawRef, file, context = {}) {
+    const where = path.relative(root, file)
+    const classified = classifyReference(rawRef)
+    if (classified.kind === 'empty' || classified.kind === 'fragment') return
+    if (classified.kind === 'data') return
+    if (classified.kind === 'blob') {
+        if (context.executable) throw new Error(`NATIVE_BLOB_EXECUTABLE_CONTEXT: ${rawRef} em ${where}`)
+        return
+    }
+    if (classified.kind === 'remote') {
+        throw new Error(`NATIVE_REMOTE_DEPENDENCY: ${rawRef} em ${where}`)
+    }
+    if (classified.kind === 'unsupported-data') {
+        throw new Error(`NATIVE_DATA_URI_REFUSED: ${where}`)
+    }
+    if (classified.kind === 'unsupported-protocol') {
+        throw new Error(`NATIVE_PROTOCOL_UNSUPPORTED: ${classified.scheme} em ${where}`)
+    }
+    const target = classified.kind === 'file'
+        ? classified.path
+        : path.resolve(baseDir, String(rawRef).trim().split(/[?#]/, 1)[0])
     if (!existsSync(target) || !statSync(target).isFile()) {
-        throw new Error(`NATIVE_ASSET_MISSING: ${rawRef} em ${path.relative(root, file)}`)
+        throw new Error(`NATIVE_ASSET_MISSING: ${rawRef} em ${where}`)
     }
     contained(root, target, 'asset')
 }
@@ -83,19 +155,22 @@ function validateLocalReferences(root, files) {
         const html = readFileSync(file, 'utf8')
         for (const tag of html.matchAll(/<[^>]+>/g)) {
             const attrs = attributes(tag[0])
+            const tagName = (tag[0].match(/^<\s*([a-zA-Z0-9-]+)/)?.[1] ?? '').toLowerCase()
+            const executable = EXECUTABLE_TAGS.has(tagName)
+                || (tagName === 'link' && String(attrs.rel ?? '').toLowerCase().includes('stylesheet'))
             for (const name of ['src', 'href', 'poster', 'data-composition-src']) {
-                if (attrs[name]) validateReference(root, root, attrs[name], file)
+                if (attrs[name]) validateReference(root, root, attrs[name], file, { executable })
             }
             for (const candidate of (attrs.srcset || '').split(',')) {
                 const ref = candidate.trim().split(/\s+/, 1)[0]
-                if (ref && !/^(?:data|blob):/i.test(ref)) validateReference(root, root, ref, file)
+                if (ref) validateReference(root, root, ref, file)
             }
         }
         for (const match of html.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
             validateReference(root, root, match[1], file)
         }
         for (const match of html.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/gi)) {
-            validateReference(root, root, match[1], file)
+            validateReference(root, root, match[1], file, { executable: true })
         }
     }
     for (const file of cssFiles) {
@@ -104,31 +179,45 @@ function validateLocalReferences(root, files) {
             validateReference(root, path.dirname(file), match[1], file)
         }
         for (const match of css.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/gi)) {
-            validateReference(root, path.dirname(file), match[1], file)
+            validateReference(root, path.dirname(file), match[1], file, { executable: true })
         }
     }
     for (const file of files.filter((item) => /\.(?:mjs|js)$/i.test(item) && !item.includes(`${path.sep}vendor${path.sep}`))) {
         const source = readFileSync(file, 'utf8')
         const patterns = [
-            /\bfetch\s*\(\s*["'`]([^"'`]+)["'`]/g,
-            /\bimport\s*\(\s*["'`]([^"'`]+)["'`]/g,
-            /\bimport\s+["'`]([^"'`]+)["'`]/g,
+            { regex: /\bfetch\s*\(\s*["'`]([^"'`]+)["'`]/g, executable: false },
+            { regex: /\bimport\s*\(\s*["'`]([^"'`]+)["'`]/g, executable: true },
+            { regex: /\bimport\s+["'`]([^"'`]+)["'`]/g, executable: true },
         ]
-        for (const pattern of patterns) {
-            for (const match of source.matchAll(pattern)) validateReference(root, path.dirname(file), match[1], file)
+        for (const { regex, executable } of patterns) {
+            for (const match of source.matchAll(regex)) {
+                validateReference(root, path.dirname(file), match[1], file, { executable })
+            }
         }
     }
 }
 
+// Hash precisa ser igual em checkout LF e CRLF (Linux/CI x Windows autocrlf=true).
+// Sem normalizacao, o mesmo commit gera hashes diferentes e a allowlist do tenant
+// rejeita um projeto intacto — ou aceita hashes especificos de uma estacao.
+// JS fica de fora: o gsap vendorizado tem CRLF proprio, revisado no hash historico.
+const TEXT_FILE = /\.(?:html?|css|json|txt|md|svg|xml|webmanifest)$/i
+
+function hashPayload(file) {
+    const buffer = readFileSync(file)
+    if (!TEXT_FILE.test(file) || !buffer.includes(13)) return buffer
+    return Buffer.from(buffer.toString('utf8').replaceAll('\r\n', '\n'), 'utf8')
+}
+
 export function hashNativeProject(projectDir) {
-    const root = realpathSync(projectDir)
+    const root = realRoot(projectDir)
     const hash = createHash('sha256')
     let fileCount = 0
     for (const file of projectFiles(root)) {
         const relative = path.relative(root, file).replaceAll('\\', '/')
         hash.update(relative)
         hash.update('\0')
-        hash.update(readFileSync(file))
+        hash.update(hashPayload(file))
         hash.update('\0')
         fileCount += 1
     }
@@ -136,7 +225,7 @@ export function hashNativeProject(projectDir) {
 }
 
 export function prepareNativeProject({ projectDir, profilePlan }) {
-    const root = realpathSync(projectDir)
+    const root = realRoot(projectDir)
     const indexFile = path.join(root, 'index.html')
     if (!existsSync(indexFile)) throw new Error('NATIVE_INDEX_MISSING')
     const indexHtml = readFileSync(indexFile, 'utf8')
@@ -166,7 +255,7 @@ export function prepareNativeProject({ projectDir, profilePlan }) {
     if (!existsSync(gsapFile)) throw new Error('NATIVE_GSAP_MISSING')
     contained(root, gsapFile, 'GSAP vendor')
     const gsapHash = createHash('sha256').update(readFileSync(gsapFile)).digest('hex')
-    if (gsapHash !== GSAP_SHA256) throw new Error('NATIVE_GSAP_HASH_MISMATCH')
+    if (!GSAP_SHA256.has(gsapHash)) throw new Error('NATIVE_GSAP_HASH_MISMATCH')
 
     const slotTags = [...indexHtml.matchAll(/<(?:div|main|section)\b(?=[^>]*\bdata-composition-src\s*=)[^>]*>/gi)]
     if (slotTags.length === 0) throw new Error('NATIVE_SLOTS_MISSING')
@@ -193,8 +282,11 @@ export function prepareNativeProject({ projectDir, profilePlan }) {
             throw new Error(`NATIVE_SLOT_GEOMETRY_MISMATCH: ${id}`)
         }
         const sourceRef = slot['data-composition-src']
-        if (isRemoteReference(sourceRef)) throw new Error(`NATIVE_REMOTE_DEPENDENCY: ${sourceRef}`)
-        const source = path.resolve(root, sourceRef)
+        const sourceClass = classifyReference(sourceRef)
+        if (sourceClass.kind !== 'local' && sourceClass.kind !== 'file') {
+            throw new Error(`NATIVE_SUBCOMPOSITION_REFERENCE_INVALID: ${sourceRef}`)
+        }
+        const source = sourceClass.kind === 'file' ? sourceClass.path : path.resolve(root, sourceRef)
         if (!existsSync(source)) throw new Error(`NATIVE_SUBCOMPOSITION_MISSING: ${id}`)
         contained(root, source, `subcomposição ${id}`)
         const subHtml = readFileSync(source, 'utf8')

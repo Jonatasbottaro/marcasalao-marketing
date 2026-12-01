@@ -1,5 +1,142 @@
 # Handoff: retomar o projeto
 
+## HF-005.9 — operação noturna de estabilização (30/11/2026)
+
+- **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+- **Git:** `main` intocada em `7f1c7ff`; #36 em `fc6e707` (CI 10/10 verde), #37 em
+  `4255504` (CI 6/6 verde), #38 com merge de fechamento `fa6413b` (incorpora `4255504`)
+  seguido de commits documentais; push normal concluído (`5929b27..950da95`, CI 8/8
+  verde); as três PRs Draft. Nenhuma worktree criada ou removida; alterações de outras
+  sessões preservadas.
+- **Concluído local:** run `46344488611` diagnosticado (`IndentationError` na revisão/ZIP);
+  correções #36/#37/#38; sete provas HTTP legadas verdes nas bases #36/#37 e no HEAD
+  mesclado `fa6413b` da #38; regressão render completa 365 testes, 364 pass, 1 skip,
+  exit 0 (2948,205 s); fast mesclada 494 testes, 493 pass, 1 skip, exit 0 (385,355 s);
+  responsividade 9 páginas × 6 larguras sem overflow; auditoria de workflows,
+  dependências, licenças e permissões efetivas.
+- **Pendente técnico:** CI do commit documental final de fechamento da #38 (os checks dos
+  SHAs técnicos publicados já estão verdes); limpeza de temporários e inventário final.
+- **Bloqueado:** H.264 sintético após duas falhas idênticas do Chromium; auditoria estrita
+  com oito mídias órfãs preexistentes; exceções automáticas de saída do harness fora da
+  raiz impedem confirmação integral de portabilidade.
+- **Próxima ação segura:** observar o CI do commit documental final até completion;
+  decisões humanas seguem pendentes. Não presumir integração por regressão local verde
+  nem por CI verde: as PRs seguem Draft e o merge exige autorização.
+- **Limites:** nenhum merge na main, auto-merge, rebase, force push, reset destrutivo,
+  deploy, publicação, agendamento ou alteração de credenciais. Aprovações humanas seguem
+  pendentes; este handoff não as substitui.
+
+## HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; HEAD de auditoria `16e6221`; `main` `7f1c7ff`
+  intocada; **sem merge, PR, deploy, publicação ou force push**.
+- **Estado:** auditoria de CI e preparação de integração concluída; **integração não
+  concluída**. Relatório:
+  [../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
+  proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+- **Workflow:** só `workflow_dispatch`, ausente de `origin/main`; dispatch bloqueado. A
+  menor correção (`pull_request:` + `workflow_dispatch:`, sem paths) está documentada e
+  **não foi aplicada**.
+- **Testes:** guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103; precedência de
+  `HYPERFRAMES_BROWSER_PATH`. Baseline Python 486/486 preservado (HF-005.4, 398,024 s).
+- **Linux:** não executado; WSL ausente, sem Docker/Podman, Node 22 e Python 3.12 ausentes.
+  Nenhuma instalação. Não declarar paridade.
+- **Git:** HEAD local = `origin`; `main` ancestral; 69 commits no HEAD de auditoria
+  (38+8+23, mais os documentais); sem conflito simulado. Worktrees `main`, `hf001`, `hf004`, `hf005`, `ns001v2`, `op24`, `op26`
+  preservadas.
+- **Push:** normal, sem force, em etapas após os commits documentais; HEAD local = `origin`
+  (conferir `git log -1`).
+- **Artefatos:** MP4 `0f006ef5…f9b0a6` (5.286.851 bytes), ZIP `8e11253f…bcd3` e composição
+  `cc36aeab…c9c3` (23 arquivos) preservados.
+- **Cache:** 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; **B29** bloqueado.
+- **Pendências:** autorização de PR/gatilho, CI Windows/Ubuntu verde, aprovações humanas,
+  decisão Arial/Arimo e remoção autorizada dos caches.
+
+## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; `main` intocada; **sem merge, deploy, publicação,
+  agendamento, PR ou force push**.
+- **Estado:** B28 **CORRIGIDO**; o Chrome completo do sistema é preferido no Windows e o
+  Studio voltou a completar exportação. Detalhe em
+  [../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+- **Testes:** teste de ciclo do Studio que falhava passou em 150,252 s; guarda 5/5; suíte
+  `--fast` **486/486, 0 falhas, 0 erros, 0 skips**, 398,024 s, exit 0.
+- **CI:** workflow só `workflow_dispatch`, ainda ausente da branch padrão; sem `gh`, token
+  ou PR autorizado. Windows/Ubuntu **NÃO EXECUTADOS**; não declarar paridade.
+- **Artefatos:** MP4 `reel-v4-hf0052.mp4` (5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`), ZIP `hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) e composição
+  nativa `cc36aeab…c9c3` (23 arquivos) preservados sem novo render.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324.418.224 bytes) e
+  `%USERPROFILE%\.cache\puppeteer` (750.651.223 bytes) são legados fora da raiz;
+  **BLOQUEIO B29** declarado, não removidos por serem compartilhados. Nenhuma escrita nova
+  observada nesta rodada; o cache novo fica em `.workspace`.
+- **Push:** normal, sem force, após os commits seletivos; HEAD local = origin
+  (`git log -1`).
+- **Pendências:** aprovações visual/editorial/comercial, CI Ubuntu/Windows, decisão
+  Arial/Arimo e remoção autorizada dos caches legados.
+
+## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, HEAD de partida `3ee5f40`; `main` intocada;
+  **sem merge, deploy ou publicação**.
+- **RIP-02:** guard por navegador/página, porta loopback exata, `CONNECT`/WS externos
+  negados, preload fail-closed. Testes 5/5, exit 0. Prova real A/B com B recebendo zero
+  requisições, incluindo IPv4, `localhost`, `[::1]`, redirect, iframe e subcomposição.
+- **Adaptador/CLI:** `check` nativo passou com hash `cc36aeab…c9c3` (23 arquivos);
+  `scripts/hf.sh --version` = 0.9.103. `npx hyperframes` fora do wrapper continua sem
+  guarda — risco residual documentado, **BLOQUEADO**.
+- **Ambiente:** removido redirecionamento de `HOME`/`USERPROFILE` que travava o Chrome
+  158; `HYPERFRAMES_CACHE_DIR` confinado em `.workspace`.
+- **Video Studio:** 54 testes, 1 falha, 1 skip; ciclo completo falhava com Chrome
+  `2147483651`, reproduzido com e sem guarda. **RESOLVIDO na HF-005.4** pela preferência
+  pelo Chrome completo do sistema.
+- **Artefatos:** MP4 `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` (5.286.851 bytes,
+  SHA-256 `0f006ef5…f9b0a6`, 1080×1920/30 fps/24 s/0 áudio) e ZIP
+  `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) preservados;
+  nenhum render novo, composição nativa intocada.
+- **CI:** workflow apenas `workflow_dispatch`; dispatch bloqueado por falta de `gh`,
+  token e senha e por o workflow ainda não existir na branch padrão.
+  Windows/Ubuntu **NÃO EXECUTADOS**.
+- **Regressão `--fast`:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 396,352 s,
+  exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2 foi
+  486/0/0/1 em 399,9 s. O caso forçado completo do Studio continuava vermelho por Chrome
+  (`2147483651`) **naquela rodada**; foi resolvido na HF-005.4, conforme acima.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324 MB) e
+  `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO**
+  declarado, não removidos por serem compartilhados. O cache novo é confinado por
+  `HYPERFRAMES_CACHE_DIR`.
+- **Push:** tentado após `c9c27ef`, `690f0df` e `b11d41c`; ficou **BLOQUEADO** por
+  credencial (`SEC_E_NO_CREDENTIALS`, exit 128) naquela rodada. **RESOLVIDO na HF-005.4**
+  com push normal, sem force; HEAD local = origin (`git log -1`).
+- **Pendências:** aprovações humana/editorial/comercial, viewport interativo do Studio,
+  Ubuntu/CI e decisão Arial/Arimo. A exportação do Studio foi desbloqueada na HF-005.4.
+
+## HF-005.2 — correção visual, RIP-02 e regressão final (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`; `main` `7f1c7ff` é ancestral;
+  **não integrada à main, sem merge, deploy ou publicação**.
+- **Visual:** cena 4 restaura Cliente, Serviço, Profissional/Mariana Silva e horário,
+  com faixa e chips na área segura; cena 1 move o sublinhado abaixo dos descendentes.
+  `check` 0 erros/0 avisos e frames do MP4 final inspecionados.
+- **RIP-02:** prova de execução no projeto nativo e no gerado, com proxy de negação e
+  preload Node; controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/
+  iframe/beacon bloqueados. O adaptador é obrigatório para a guarda; o CLI direto não a
+  instala. Loopback permanece alcançável por desenho.
+- **Hash nativo:** `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`,
+  23 arquivos; allowlist revisada tecnicamente, sem aprovação anterior herdada.
+- **MP4:** `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`, 5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`, H.264 1080×1920/30 fps/24 s/0 áudio. O MP4 HF-004.1 foi preservado.
+- **Pacote interno:** `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip`, 5.753.733 bytes,
+  SHA-256 `8e11253f…bcd3`, 6 entradas, sem SRT; player e `verificacao.json` inclusos.
+- **B25:** fixtures em `.workspace/tmp`; suíte não altera arquivos canônicos.
+- **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 aprovados em 399,9 s (`hf0052-suite-final.log`).
+- **Push:** commits seletivos e documentais na `origin/codex/hyperframes-hardening-hf005`, sem force; local = remoto (conferir `git log -1`).
+- **Pendências:** aprovações humana/editorial/comercial, Ubuntu/CI (B21), Arial/Arimo (B06).
+
 ## HF-004.1 — entrega técnica da Creative Engine e campanha v4 (28/11/2026)
 
 - **Branch/base:** `codex/hyperframes-creative-hf004`, worktree
@@ -351,3 +488,15 @@ Ao encerrar:
 ## Limites da retomada
 
 O handoff é contexto, não uma autorização independente. Continuam valendo o pedido atual e AGENTS.md: produção, dados, publicação, credenciais e memória têm seus próprios limites. Não importar transcrições completas, configurações privadas ou históricos de outros projetos para tentar preencher lacunas.
+## HF-005 — handoff da rodada de hardening (28/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`. Dois commits locais:
+`c4d9828` (código/testes) e o commit documental `docs(hf005)` no HEAD da branch.
+RIP-01 e RIP-03 corrigidos com testes; RIP-02 com guarda fail-closed e prova de
+execução pendente; ACH-01 corrigido preservando a allowlist `db2ffe0a…`.
+
+Bloqueios reais: navegador/render não abrem neste sandbox (`EPERM spawn`) e o push
+falhou com `schannel SEC_E_NO_CREDENTIALS` (exit 128); nada foi contornado.
+Aprovações visual, editorial e comercial seguem pendentes. Fonte canônica:
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).

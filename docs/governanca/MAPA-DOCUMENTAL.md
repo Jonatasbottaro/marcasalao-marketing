@@ -160,7 +160,7 @@ Documentos criados/atualizados na branch `codex/hyperframes-creative-hf004`, wor
 | `docs/hyperframes-criativo/` | Direção criativa, design de motion, storyboard, guardrails, registry, skills, templates, plano de testes, evidências, qualidade, backlog, guia e handoff HF-004.1 | propria | **novo/vigente na branch** | criado/atualizado; classificação PARCIAL por aprovação humana pendente |
 | `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF,README}.md` | Estado e continuidade HF-004.1 | propria | vigente + histórico preservado | seções aditivas com branch, hashes, testes e pendências |
 | `docs/README.md` | Entrada central | propria | vigente | adendo e fonte canônica HF-004.1 |
-| `renderers/hyperframes/compositions/marca-salao/reel-v4/` | Projeto nativo editável da campanha v4 | propria | vigente na branch | 23 arquivos; hash nativo `db2ffe0a…d1c4`; caches `.hyperframes/` não versionados |
+| `renderers/hyperframes/compositions/marca-salao/reel-v4/` | Projeto nativo editável da campanha v4 | propria | vigente na branch | 23 arquivos; hash nativo `cc36aeab…c9c3`; caches `.hyperframes/` não versionados |
 | `renderers/hyperframes/compositions/marca-salao/{post-4-5,card-1,card-2,card-3,card-4}.html` | Projetos editáveis dos stills | propria | vigente na branch | oclusão e fallback de fonte corrigidos |
 | `renderers/hyperframes/compositions/components/` | Componentes registry consumidos/experimentais | terceiros/propria | vigente na branch | consumo real separado de instalação; licenças registry não inferidas |
 | `.agents/skills/{brand-visual-compliance,campaign-factory,creative-director,motion-quality-reviewer,registry-scout,storyboard-motion-director}/` | Skills operacionais HF-004.1 | propria | vigente na branch | seis skills e espelhos; verificação 12/12 |
@@ -194,3 +194,68 @@ código de aplicação, merge, publicação ou deploy. Entrada:
 
 Hashes, ZIPs, MP4s, logs e contact sheets citados permanecem em `.workspace/` e **não
 estão no GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações.
+
+## 12. Adendo — HF-005.4: desbloqueio final e prontidão (29/11/2026)
+
+Rodada na branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Entrada:
+[../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md` | Causa raiz do Chrome, correção, testes, CI, cache e push da HF-005.4 | propria | **novo/vigente na branch** | fonte canônica da rodada; aponta limites e bloqueios |
+| `docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md` | Relatório canônico HF-005, agora com §18 | propria | vigente | §18 resume a HF-005.4 e referencia o relatório dedicado |
+| `docs/contexto/{ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Estado, retomada e prioridades | propria | vigente | seção HF-005.4 aditiva; itens resolvidos da HF-005.3 marcados como históricos |
+| `docs/hyperframes-criativo/{README,BACKLOG,PLANO-DE-TESTES,EVIDENCIAS}.md` | Índice, pendências, matriz e evidências | propria | vigente | B28 corrigido, B21/B29 bloqueados, regressão 486/486 e novos logs |
+| `docs/contexto/README.md`, `docs/governanca/MAPA-DOCUMENTAL.md` | Índices e mapa documental | propria | vigente | links e seção de fechamento da HF-005.4 |
+
+A seção 11 permanece **histórica**: a frase "não reproduzidos nem corrigidos" descreve a
+HF-004.2, não o estado atual. Na HF-005, RIP-01/RIP-03 foram corrigidos com testes e RIP-02
+foi provado em execução; a HF-005.4 corrigiu o Chrome do Studio e revalidou a guarda.
+
+Evidências, MP4, ZIP, logs e caches citados permanecem em `.workspace/` e **não estão no
+GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações. Os caches
+legados fora da raiz são um bloqueio de armazenamento declarado (B29).
+
+## 13. Adendo — HF-005.5: CI readiness e preparação de integração (29/11/2026)
+
+Rodada na branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`. Entradas:
+[../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md)
+e [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md` | Auditoria do workflow, Linux indisponível, validação Windows, cache e prontidão | propria | **novo/vigente na branch** | fonte canônica da HF-005.5; não declara CI verde |
+| `docs/hyperframes-criativo/HF-005-5-PROPOSTA-PR.md` | Título, base, estratégia A/B/C, gatilho, segurança, rollback e pendências | propria | **novo/vigente na branch** | proposta; **nenhuma PR aberta** |
+| `docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md` | Relatório canônico HF-005, agora com §19 | propria | vigente | §19 resume a HF-005.5 e referencia o relatório dedicado |
+| `docs/contexto/{ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Estado, retomada e prioridades | propria | vigente | seção HF-005.5 aditiva |
+| `docs/hyperframes-criativo/{README,BACKLOG,PLANO-DE-TESTES,EVIDENCIAS}.md` | Índice, pendências, matriz e evidências | propria | vigente | B21/B22/B29 atualizados; H55-01..14 |
+| `docs/governanca/CI-E-PRS.md` | Mapa de CI e PRs | propria | vigente | linha do workflow HyperFrames e §5; duplicação legada removida |
+| `docs/README.md`, `docs/contexto/README.md` | Índices | propria | vigente | adendo e fonte canônica HF-005.5 |
+
+A seção 12 permanece **histórica** para a HF-005.4. A HF-005.5 **não** executou CI, não
+abriu PR, não ativou gatilho, não fez merge e não declarou integração concluída. Evidências
+locais (logs, MP4, ZIP) continuam em `.workspace/` e não estão no GitHub.
+
+## 14. Adendo — HF-005.9: diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
+
+Rodada na pilha `main → #36 → #37 → #38`, com worktrees existentes sob
+`<RAIZ>/.workspace/worktrees/`. Entrada canônica:
+[../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | Seções A–K: Git, C1/C2/C3, PRs, H.264, regressão, segurança e integração | propria | **novo/vigente na branch** | fonte canônica da rodada; não confunde teste local com CI |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md` | Estado atual, próximos passos e retomada | propria | vigente | seção HF-005.9 no topo; seções anteriores preservadas como histórico |
+| `docs/hyperframes-criativo/{README,PLANO-DE-TESTES,EVIDENCIAS,BACKLOG}.md` | Índice, matriz, evidências e pendências | propria | vigente | aditivos HF-005.9; estados obsoletos de CI/viewport qualificados |
+| `docs/governanca/CI-E-PRS.md` | Mapa real dos seis workflows e lacunas | propria | vigente | gatilho/timeout/concorrência atuais do HyperFrames; HF-005.5 mantida histórica |
+| `docs/README.md`, `docs/contexto/README.md` | Índices centrais | propria | vigente | adendo e fonte canônica HF-005.9; contagem corrigida para seis workflows |
+| `.workspace/logs/hf005/**` | Logs, JSONs, capturas e checkpoints locais | evidência local | **não versionado** | não sincroniza; preservar/transferir somente com autorização |
+
+A HF-005.9 **não** integrou a pilha na main. #36–#38 seguem Draft; as regressões fast e
+render completas passaram localmente e o CI dos SHAs finais publicados está verde
+(10/10, 6/6, 8/8); o commit documental final de fechamento tem CI próprio em observação.
+H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas automáticas
+do harness fora da raiz são exceção declarada, não autorização para novos artefatos
+externos.

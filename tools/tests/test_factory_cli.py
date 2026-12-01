@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 import unittest
+from unittest import mock
 
 TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_ROOT = os.path.dirname(TOOLS_DIR)
@@ -20,6 +21,7 @@ if shutil.which("ffmpeg") is None:
         os.environ["PATH"] = _ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
 
 import factory_cli  # noqa: E402
+import release_audit  # noqa: E402
 import render_local  # noqa: E402
 import srt_validate  # noqa: E402
 import archives_guard  # noqa: E402
@@ -199,10 +201,23 @@ class FactoryCliTest(unittest.TestCase):
         self.assertNotEqual(rc_pipeline_sem_escopo, 0)
 
     def _run_pipeline(self, extra_args: list[str]) -> tuple[int, dict]:
-        with contextlib.redirect_stdout(io.StringIO()) as buf:
-            rc = factory_cli.main(
-                ["pipeline", *extra_args, "--skip-render", "--root", REPO_ROOT, "--json"]
-            )
+        audit = {
+            "ok": True,
+            "domains": [
+                {"id": domain, "status": "ok"}
+                for domain in (
+                    "contratos_tenants", "entregas_video", "pacotes_sociais",
+                    "derivados_multiformato", "calendario_utm", "portal_revisao",
+                    "higiene_git", "empacotamento_distribuicao",
+                )
+            ],
+            "summary": {},
+        }
+        with mock.patch.object(release_audit, "run_release_audit", return_value=audit):
+            with contextlib.redirect_stdout(io.StringIO()) as buf:
+                rc = factory_cli.main(
+                    ["pipeline", *extra_args, "--skip-render", "--root", REPO_ROOT, "--json"]
+                )
         return rc, json.loads(buf.getvalue())
 
     def test_05_pipeline_filtered_skip_render_reports_each_stage(self) -> None:

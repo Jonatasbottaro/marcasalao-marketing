@@ -299,9 +299,15 @@ class PublishPackTest(unittest.TestCase):
         # .workspace/archives (midia local nao versionada), ele deve existir;
         # sem acervo local a existencia nao e exigida (estado da maquina).
         real_ws = publish_pack.resolve_workspace_root(REPO_ROOT)
+        # Em worktree, o workspace compartilhado pertence ao checkout principal;
+        # fora de worktree, pertence ao proprio REPO_ROOT. A expectativa segue a
+        # resolucao documentada, em vez de assumir que REPO_ROOT e sempre a raiz
+        # do checkout principal.
+        main_root = publish_pack._main_checkout_root(os.path.realpath(REPO_ROOT))
+        expected_ws = os.path.join(main_root or REPO_ROOT, ".workspace")
         self.assertEqual(
             os.path.normcase(os.path.realpath(real_ws)),
-            os.path.normcase(os.path.realpath(os.path.join(REPO_ROOT, ".workspace"))),
+            os.path.normcase(os.path.realpath(expected_ws)),
         )
         if os.path.isdir(
             render_local.fs_path(os.path.join(real_ws, "archives"))

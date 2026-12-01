@@ -5,10 +5,17 @@ Base verificada: `main` @ `05ca7fa` e branch documental `7e3d710` (22/11/2026), 
 dos workflows e do código; **nada foi executado para produzir este mapa**. Política de
 manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Índice: [../README.md](../README.md).
 
+**Atualização HF-005.9 (30/11/2026):** o gate HyperFrames agora tem `pull_request` sem
+paths + `workflow_dispatch`, `contents: read`, concorrência por workflow/ref com
+`cancel-in-progress: true` e timeout de 45 min, com matriz Ubuntu/Windows. A descrição
+HF-005.5 de “somente dispatch/sem timeout” é histórica. Runs dos SHAs finais e pendências
+estão em [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+
 ## 1. Workflows reais em `.github/workflows/`
 
 | Workflow | Gatilhos (paths) | Jobs e comandos principais | Observações verificadas |
 | --- | --- | --- | --- |
+| `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na platform; smoke, adaptador, determinismo, stills, fila do Studio e invariante de mídia; `permissions: contents: read` | Timeout 45 min; concorrência por workflow/ref com `cancel-in-progress: true`; sem timeout por passo. Actions usam tags mutáveis. Auditoria e runs HF-005.9 |
 | `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
 | `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado; o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda os 51 módulos |
 | `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel |
@@ -130,13 +137,59 @@ manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Índice: [../README.md](../REA
 - `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
   `tools/devlog_sync.py`), exceção documentada à regra de que `.workspace/` não sincroniza;
   o restante de `.workspace/` é ignorado por `.git/info/exclude`, local por estação.
+
+## 5. HF-005.5 — auditoria do gate HyperFrames (29/11/2026)
+
+O workflow `hyperframes-validation.yml` está na branch
+`codex/hyperframes-hardening-hf005`, **não** em `origin/main`. A única forma de executá-lo
+hoje seria `workflow_dispatch`, mas o GitHub só oferece dispatch para workflow presente na
+branch padrão. Não há `gh`, token ou PR autorizada nesta estação; **nenhum run Windows ou
+Ubuntu foi produzido**.
+
+A inspeção estrutural confirma Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg, os
+smokes, o adaptador, o determinismo, os stills, a fila do Studio e `permissions: contents:
+read`. Não há parser YAML/Actions local; portanto a sintaxe não foi validada por
+ferramenta. O workflow **não** roda a matriz dedicada
+`renderers/hyperframes/tests/network-guard.test.mjs` como passo próprio, não declara
+`timeout-minutes` e o comentário do invariante de mídia fala `.mp4/.png` enquanto o código
+verifica `.mp4/.wav`.
+
+Menor alteração proposta, **não aplicada**:
+
+```yaml
+on:
+  pull_request:
+  workflow_dispatch:
+```
+
+Sem filtro de `paths` na primeira versão, para não criar falso verde em arquivos
+consumidos pelo gate. Recomenda-se `timeout-minutes: 45`, um passo dedicado da guarda e a
+correção do comentário. A ativação depende de autorização específica; a estratégia de PR e
+o rollback estão em
+[../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+O relatório completo é
+[../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md).
+
+**Limite:** a matriz Windows foi validada localmente (guarda 5/5, Chrome 158.0.8127.89 com
+sandbox, wrapper 0.9.103), mas isso não substitui Ubuntu/Actions nem o Node 22/Python 3.12
+do runner. A integração **não está concluída**.
+
 - Escopo misto de `capacityStatus` em `tools/executive_summary.py` (bloco `current` por
   tenant × `simulated` global) permanece como P2 no backlog da consolidação documental.
-- Os testes de `marcas/marcasalao/comfyui/{guard_tests,tests}/` não são cobertos por nenhum
-  workflow nem por nenhuma faixa do runner.
-- `video-preview.yml` não dispara em push (seção 1) e não declara `permissions:`.
-- Não há verificação documental automatizada no CI (proposta em
-  [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, pendente de decisão).
-- `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
-  `tools/devlog_sync.py`), exceção documentada à regra de que `.workspace/` não sincroniza;
-  o restante de `.workspace/` é ignorado por `.git/info/exclude`, local por estação.
+
+## 6. HF-005.9 — estado observado e lacunas remanescentes (30/11/2026)
+
+- Nenhum dos seis workflows usa `pull_request_target`.
+- `platform-validation.yml`, `studio-frontend-ci.yml` e `local-render-validation.yml`
+  não declaram timeout/concorrência; `temporal-pilot-ci.yml` tem timeout de 15 min, mas
+  não concorrência; `video-preview.yml` não declara permissões, timeout ou concorrência.
+- Nenhum workflow declara timeout por passo. A permissão efetiva de `video-preview.yml`
+  depende do padrão do repositório, observado na HF-005.9 como `read`
+  (`github-actions-workflow-permissions.json`); a `main` não tem branch protection nem
+  rulesets (`github-main-branch-protection.json`, `github-rulesets.json`).
+- Actions são referenciadas por tags mutáveis; Playwright/Chromium e o download do Chrome
+  headless não têm pin/checksum explícito. Não há lock Python versionado para Studio/
+  adaptador nem `THIRD_PARTY_NOTICES` consolidado.
+- O workflow HyperFrames já executa em PR; a alegação de bloqueio estrutural da HF-005.5
+  está superada. A prontidão depende do resultado dos SHAs finais, não da existência do
+  gatilho. A regressão local e o CI são evidências distintas.

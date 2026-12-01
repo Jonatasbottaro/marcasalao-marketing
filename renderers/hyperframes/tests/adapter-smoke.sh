@@ -17,6 +17,10 @@ REQUEST="$ROOT/tools/produce/examples/marca-salao-social-reel.video-request.json
 # Chrome do render anterior pode ainda segurar o diretorio por instantes.
 RUN_DIR="$HF001_TMP/adapter-smoke/run-$$"
 mkdir -p "$RUN_DIR"
+# HF-005.9 (C1): checkpoints de diagnostico do adaptador (gated por HF005_DIAG).
+# O wrapper Python anexa o conteudo ao veredito de falha, visivel no log do CI.
+export HF005_DIAG="$RUN_DIR/diag-checkpoints.log"
+: > "$HF005_DIAG"
 
 echo "== midia sintetica do pedido =="
 python "$ROOT/tools/make_request_media.py" --input "$REQUEST" --root "$ROOT" >/dev/null
@@ -39,10 +43,14 @@ shutil.copytree(project, changed, ignore=shutil.ignore_patterns('.hyperframes'))
 with (changed / 'narration-pt-br.txt').open('a', encoding='utf-8') as handle:
     handle.write('\nalteracao nao revisada\n')
 PY
-bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
+if ! bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
   --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
   --workdir "$NATIVE_PROJECT" --native-project "$NATIVE_PROJECT" \
-  --skip-check --skip-render > "$RUN_DIR/native-veredito.json"
+  --skip-check --skip-render > "$RUN_DIR/native-veredito.json"; then
+  echo "FAIL: projeto nativo base falhou; veredito abaixo" >&2
+  cat "$RUN_DIR/native-veredito.json" >&2 || true
+  exit 1
+fi
 set +e
 bash "$ROOT/renderers/hyperframes/scripts/hf-adapter.sh" \
   --profile-json "$RUN_DIR/native-profile.json" --root "$ROOT" --tenant marca-salao \
@@ -87,13 +95,17 @@ print('PASS projeto nativo: hash allowlist aceito; alteracao e referencia remota
 PY
 
 echo "== adaptador: compose + check + render draft =="
-python "$ROOT/tools/render_hyperframes.py" \
+if ! python "$ROOT/tools/render_hyperframes.py" \
   --input "$REQUEST" \
   --root "$ROOT" \
   --profile instagram-reels-video \
   --quality draft \
   --workdir "$RUN_DIR/composicao" \
-  --out "$RUN_DIR/video.mp4" > "$RUN_DIR/veredito.json"
+  --out "$RUN_DIR/video.mp4" > "$RUN_DIR/veredito.json"; then
+  echo "FAIL: ponte do adaptador falhou; veredito abaixo" >&2
+  cat "$RUN_DIR/veredito.json" >&2 || true
+  exit 1
+fi
 python - "$RUN_DIR/veredito.json" <<'PY'
 import json, sys
 with open(sys.argv[1], encoding='utf-8') as handle:

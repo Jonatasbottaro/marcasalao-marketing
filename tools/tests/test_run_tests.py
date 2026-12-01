@@ -398,6 +398,36 @@ class ReleaseCheckGateTest(unittest.TestCase):
                 release_check.gate_unit_tests(REPO_ROOT)
         self.assertEqual(ctx.exception.code, "TESTES_FALHARAM")
 
+    def test_22b_gate_surfacet_failure_names_do_payload(self) -> None:
+        # B1 do HF-005.7: o gate precisa expor os nomes reais dos testes que
+        # falharam (results[].failureNames), nao o tail cego do array de modulos.
+        payload = {
+            "ok": False, "failed": 1, "errors": 0,
+            "results": [
+                {"group": "fast", "ok": False, "failureNames": [
+                    "test_studio_queue.TestStudioQueue.test_06_legacy_pending",
+                ]},
+            ],
+        }
+        runner, _ = self._fake_run(payload, returncode=1)
+        with mock.patch.object(release_check, "_run", runner):
+            with self.assertRaises(release_check.GateError) as ctx:
+                release_check.gate_unit_tests(REPO_ROOT)
+        joined = "\n".join(ctx.exception.details)
+        self.assertIn("test_06_legacy_pending", joined)
+        self.assertIn("[fast]", joined)
+
+    def test_22c_gate_reprova_json_ausente_ou_invalido_com_exit_zero(self) -> None:
+        for stdout in ("", "{json-invalido", "{}"):
+            with self.subTest(stdout=stdout):
+                def runner(cmd, cwd=None, output=stdout):
+                    return subprocess.CompletedProcess(cmd, 0, output, "")
+
+                with mock.patch.object(release_check, "_run", runner):
+                    with self.assertRaises(release_check.GateError) as ctx:
+                        release_check.gate_unit_tests(REPO_ROOT)
+                self.assertEqual(ctx.exception.code, "TESTES_FALHARAM")
+
     def test_23_gate_registrado_na_orquestracao(self) -> None:
         ids = [gate_id for gate_id, _ in release_check.GATES]
         self.assertIn("unit_tests", ids)
@@ -448,9 +478,9 @@ class SmokePartitionTest(unittest.TestCase):
             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
         )
 
-    def test_31_fast_preserva_30_modulos_e_smoke_26(self) -> None:
-        self.assertEqual(len(self.partition["fast"]), 30, "retrocompat: fast deve ter 30 modulos")
-        self.assertEqual(len(self.partition["smoke"]), 26, "smoke deve ter 26 modulos")
+    def test_31_fast_preserva_31_modulos_e_smoke_27(self) -> None:
+        self.assertEqual(len(self.partition["fast"]), 31, "fast deve manter o modulo de diagnostico classificado")
+        self.assertEqual(len(self.partition["smoke"]), 27, "smoke deve ter 27 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

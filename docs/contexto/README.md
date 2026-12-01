@@ -32,6 +32,9 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 | Creative Engine, campanha v4, skills, templates e testes HF-004.1 | [../hyperframes-criativo/README.md](../hyperframes-criativo/README.md), [HANDOFF](../hyperframes-criativo/HANDOFF.md) e [PLANO-DE-TESTES](../hyperframes-criativo/PLANO-DE-TESTES.md) |
 | Retomar a HF-004 em outra IDE ou estação | [CONTINUIDADE-HF004-OUTRA-IDE.md](CONTINUIDADE-HF004-OUTRA-IDE.md) (handoff mestre, §J lista os artefatos locais) e [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md) |
 | Achados da revisão independente da HF-004.2 (RIP-01/02/03) | [../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](../hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) e [../hyperframes-criativo/BACKLOG.md](../hyperframes-criativo/BACKLOG.md) (B17–B22) |
+| HF-005.3/HF-005.4 — hardening, desbloqueio do Chrome e riscos | [../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md) e [../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md) |
+| HF-005.5 — CI readiness, bloqueio Linux e proposta de PR | [../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md) e [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md) |
+| HF-005.9 — diagnóstico de CI, regressão ampliada e pilha #36/#37/#38 | [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md) |
 | Sequência das operações HF-001 → HF-004.2 | [../migracao-hyperframes/CRONOLOGIA-OPERACOES.md](../migracao-hyperframes/CRONOLOGIA-OPERACOES.md) |
 | Próxima tarefa | PROXIMOS-PASSOS.md, confrontado com as branches existentes |
 | Publicações e rascunhos atuais | Estado remoto real, consultado quando a tarefa envolver conteúdo |

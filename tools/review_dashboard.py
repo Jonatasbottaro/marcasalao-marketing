@@ -1910,9 +1910,11 @@ class _PortalServer(http.server.ThreadingHTTPServer):
         archives_dir: str,
         portal_data: dict,
         approvals_store: str,
+        portal_dir_name: str = PORTAL_DIR_NAME,
     ) -> None:
         super().__init__(address, handler)
         self.portal_root = portal_root
+        self.portal_dir_name = portal_dir_name
         self.archives_dir = archives_dir
         self.portal_data = portal_data
         self.approvals_store = approvals_store
@@ -1979,14 +1981,14 @@ class _PortalHandler(http.server.BaseHTTPRequestHandler):
         root = self.server.portal_root
         if not segments or segments == ["index.html"]:
             self._servir_arquivo(
-                os.path.join(root, PORTAL_DIR_NAME, "index.html"),
+                os.path.join(root, self.server.portal_dir_name, "index.html"),
                 "text/html; charset=utf-8",
                 head_only,
             )
             return
         if segments == ["portal-data.json"] or segments == ["api", "data"]:
             self._servir_arquivo(
-                os.path.join(root, PORTAL_DIR_NAME, "portal-data.json"),
+                os.path.join(root, self.server.portal_dir_name, "portal-data.json"),
                 "application/json; charset=utf-8",
                 head_only,
             )
@@ -2234,13 +2236,22 @@ class _PortalHandler(http.server.BaseHTTPRequestHandler):
         sys.stderr.write("[portal] %s - %s\n" % (self.address_string(), fmt % args))
 
 
-def make_server(root: str = ".", port: int = 8765, host: str = "127.0.0.1") -> _PortalServer:
+def make_server(
+    root: str = ".",
+    port: int = 8765,
+    host: str = "127.0.0.1",
+    portal_dir: str | None = None,
+) -> _PortalServer:
     """Cria (sem bloquear) o servidor HTTP local do portal."""
     root_real = os.path.realpath(root)
     if not os.path.isdir(render_local.fs_path(root_real)):
         raise ReviewPortalError(f"RAIZ_INVALIDA: {root}")
-    indice = os.path.join(root_real, PORTAL_DIR_NAME, "index.html")
-    dados = os.path.join(root_real, PORTAL_DIR_NAME, "portal-data.json")
+    portal_dir_name = portal_dir or PORTAL_DIR_NAME
+    portal_abs = os.path.realpath(os.path.join(root_real, portal_dir_name))
+    if not render_local.contained(root_real, portal_abs):
+        raise ReviewPortalError(f"SAIDA_FORA_DA_RAIZ: {portal_dir_name}")
+    indice = os.path.join(portal_abs, "index.html")
+    dados = os.path.join(portal_abs, "portal-data.json")
     if not os.path.isfile(render_local.fs_path(indice)) or not os.path.isfile(
         render_local.fs_path(dados)
     ):
@@ -2257,7 +2268,13 @@ def make_server(root: str = ".", port: int = 8765, host: str = "127.0.0.1") -> _
     store = approvals_store_path(root_real)
     try:
         return _PortalServer(
-            (host, port), _PortalHandler, root_real, archives, portal_data, store
+            (host, port),
+            _PortalHandler,
+            root_real,
+            archives,
+            portal_data,
+            store,
+            portal_dir_name,
         )
     except OSError as exc:
         raise ReviewPortalError(f"PORTA_INDISPONIVEL: {host}:{port} ({exc})") from exc

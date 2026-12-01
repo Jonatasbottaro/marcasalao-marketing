@@ -67,8 +67,9 @@ licence-by-license. O teste não usa cache do catálogo para preencher a lacuna.
 
 ### 2.3 Dependências de execução
 
-- GSAP local: **3.15.0**, SHA-256
-  `4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc`.
+- GSAP local: **3.15.0**, SHA-256 `c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c`
+  no blob versionado (LF) ou `4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc`
+  no checkout Windows (CRLF). Os dois representam o mesmo vendor fixado.
   O cabeçalho declara a licença padrão GreenSock e contém URLs informativas; não são
   recursos carregados pela composição.
 - `linkedom` **0.18.15**, licença **ISC**, já presente no lock npm. É usado somente

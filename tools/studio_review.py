@@ -8,6 +8,7 @@ separacao entre legendas queimadas/SRT, roteiro de narracao e textos por canal.
 import hashlib
 import json
 import os
+import sys
 import tempfile
 import threading
 import uuid
@@ -392,8 +393,10 @@ def record_export_lineage(studio, job):
     work_id = job.get('workId')
     lineage = job.get('exportLineage')
     if not work_id or not isinstance(lineage, dict):
+        print(f'[studio_review] record_export_lineage skip: workId={work_id!r} lineage_type={type(lineage).__name__}', file=sys.stderr)
         return None
     if job.get('status') != 'completed':
+        print(f'[studio_review] record_export_lineage skip: status={job.get("status")!r} (not completed)', file=sys.stderr)
         return None
 
     with _STATE_LOCK:
@@ -485,10 +488,13 @@ def record_export_lineage(studio, job):
             ]
             if not completed_ids and job.get('profile'):
                 completed_ids = [job['profile']]
+            if not completed_ids:
+                print(f'[studio_review] record_export_lineage skip: no completed_ids (profiles={len((job.get("result") or {}).get("profiles") or [])})', file=sys.stderr)
             for profile_id in completed_ids:
                 manifest_abs = os.path.join(out_dir_abs, profile_id, 'delivery-manifest.json')
                 manifest = _read_json_safe(manifest_abs)
                 if not isinstance(manifest, dict):
+                    print(f'[studio_review] record_export_lineage skip: manifest not dict at {manifest_abs}', file=sys.stderr)
                     continue
                 piece_key = f'{modality}:{profile_id}'
                 piece_state = state['pieces'].setdefault(piece_key, {

@@ -183,10 +183,12 @@
           <input id="video-show-all-profiles" type="checkbox"> Mostrar perfis fora do recorte de Vídeo
         </label>
       </div>
-      <table id="profiles-table">
-        <thead><tr><th>Usar</th><th>Perfil</th><th>Destino</th><th>Resolução</th><th>FPS</th><th>Allowlist</th><th>Exportação local</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-scroll">
+        <table id="profiles-table">
+          <thead><tr><th>Usar</th><th>Perfil</th><th>Destino</th><th>Resolução</th><th>FPS</th><th>Allowlist</th><th>Exportação local</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
     <section id="sec-draft">
@@ -242,10 +244,12 @@
           <button id="btn-scan-media" class="secondary">Escanear pasta</button>
         </div>
       </details>
-      <table id="media-table">
-        <thead><tr><th>Id</th><th>Tipo</th><th>Caminho</th><th>Origem</th><th>Licença</th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-scroll">
+        <table id="media-table">
+          <thead><tr><th>Id</th><th>Tipo</th><th>Caminho</th><th>Origem</th><th>Licença</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
     <section id="sec-scenes">
@@ -410,7 +414,9 @@
           <button id="c-btn-scan-media" class="secondary">Escanear pasta</button>
         </div>
       </details>
-      <table id="c-media-table"><thead><tr><th>Id</th><th>Tipo</th><th>Caminho</th><th>Origem</th><th>Licença</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="table-scroll">
+        <table id="c-media-table"><thead><tr><th>Id</th><th>Tipo</th><th>Caminho</th><th>Origem</th><th>Licença</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
     </section>
 
     <section>
@@ -955,12 +961,14 @@
       </div>
       <p id="conn-store-banner" class="muted"></p>
       <p class="muted">Projetos sem seleção usam o legado (<code>STUDIO_LLM_*</code> / <code>llm-config.json</code> para texto e <code>GEMINI_API_KEY</code> para imagem). Chaves ficam no cofre da estação ou em variável de ambiente; o Studio guarda apenas referências.</p>
-      <table id="conn-table">
-        <thead>
-          <tr><th>Conexão</th><th>Provedor</th><th>Capacidades</th><th>Modelo / endpoint</th><th>Credencial</th><th>Último teste</th><th></th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-scroll">
+        <table id="conn-table">
+          <thead>
+            <tr><th>Conexão</th><th>Provedor</th><th>Capacidades</th><th>Modelo / endpoint</th><th>Credencial</th><th>Último teste</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
     <section>
       <h2>Seleção por projeto</h2>
@@ -993,12 +1001,14 @@
     <section>
       <h2>Histórico de chamadas</h2>
       <p class="muted">Custo, cota e saldo aparecem apenas quando o fornecedor informa esses dados para a conta/projeto.</p>
-      <table id="conn-history-table">
-        <thead>
-          <tr><th>Horário</th><th>Projeto</th><th>Conexão</th><th>Capacidade</th><th>Modelo</th><th>Resultado</th><th>Uso / custo</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-scroll">
+        <table id="conn-history-table">
+          <thead>
+            <tr><th>Horário</th><th>Projeto</th><th>Conexão</th><th>Capacidade</th><th>Modelo</th><th>Resultado</th><th>Uso / custo</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
   </div>
   </main>

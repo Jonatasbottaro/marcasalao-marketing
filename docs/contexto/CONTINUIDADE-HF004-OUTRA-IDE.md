@@ -292,3 +292,15 @@ Prompt pronto em [PROMPT-RETOMADA-HF004.md](PROMPT-RETOMADA-HF004.md). Versão m
 
 Liberação comercial continua **bloqueada** pela aprovação humana da versão exata; este
 checklist encerra a **estação de trabalho**, não a campanha.
+## HF-005 — continuação do hardening (28/11/2026)
+
+A continuação imediata não é mais a HF-004.2: é a **HF-005** na branch
+`codex/hyperframes-hardening-hf005`, worktree `<RAIZ>/.workspace/worktrees/hf005`,
+base `845b7b5`. O relatório canônico, com achados RIP-01/RIP-02/RIP-03, ACH-01, risco
+residual, itens abertos e handoff, está em
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).
+
+O checklist histórico desta página (seções A–L) descreve a estação HF-004.2 e permanece
+válido como registro; ele **não** autoriza merge, publicação ou deploy da HF-005. Os itens
+P0 atuais são HF005-R1/R2 (regressão e prova de rede em ambiente sem restrição), HF005-R3
+(push/credencial) e HF005-R4 (aprovações humanas).

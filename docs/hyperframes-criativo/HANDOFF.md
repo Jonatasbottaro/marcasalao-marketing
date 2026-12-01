@@ -1,11 +1,61 @@
-# Handoff — HF-004.1
+# Handoff — HF-005.2 (HF-004.1 preservado)
 
-**Data:** 28/11/2026. Registro de estado da entrega técnica; não autoriza retomar
+**Data:** 29/11/2026. Registro de estado da entrega técnica; não autoriza retomar
 comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
 
 > Este é o handoff técnico da **HF-004.1**. O fechamento da estação e a retomada em outra
 > IDE estão em [../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](../contexto/CONTINUIDADE-HF004-OUTRA-IDE.md),
 > com o prompt pronto em [../contexto/PROMPT-RETOMADA-HF004.md](../contexto/PROMPT-RETOMADA-HF004.md).
+
+## 0. HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+| Item | Estado |
+| --- | --- |
+| Worktree | `<RAIZ>/.workspace/worktrees/hf005` |
+| Branch | `codex/hyperframes-hardening-hf005` |
+| HEAD de auditoria | `16e62214bd09cd84b81a994c6ea18f60c2ff2919` |
+| Integração | **NÃO CONCLUÍDA**; nenhuma PR, merge, deploy ou publicação |
+| Workflow | só `workflow_dispatch`, ausente de `origin/main`; dispatch impossível |
+| Linux/CI | não executado; WSL/Docker/Podman ausentes; Node 22/Python 3.12 ausentes |
+| Windows | guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103 |
+| Baseline | 486/486 preservado (HF-005.4, 398,024 s) |
+| Cache | B29: 324.418.224 + 750.651.223 bytes, sem escrita nova |
+| Push | normal, sem force, em duas etapas; HEAD local = origin |
+
+A proposta de PR (A/B/C, gatilho mínimo, rollback e pendências humanas) está em
+[HF-005-5-PROPOSTA-PR.md](HF-005-5-PROPOSTA-PR.md); o relatório, em
+[HF-005-5-RELATORIO-CI-PRONTIDAO.md](HF-005-5-RELATORIO-CI-PRONTIDAO.md). A abertura de PR
+e a ativação do gatilho dependem de autorização do titular.
+
+## 0. HF-005.2 — estado mais recente (29/11/2026)
+
+| Item | Estado |
+| --- | --- |
+| Worktree | `<RAIZ>/.workspace/worktrees/hf005` |
+| Branch | `codex/hyperframes-hardening-hf005` |
+| HEAD de partida | `e8207dac7b30bf0ba73566c9afad273f093a845d` (antes dos commits desta rodada) |
+| Runtime | HyperFrames 0.9.103, Node v26.13.1, Python 3.15 |
+| Integração | **Não integrada à main; sem merge, deploy ou publicação** |
+
+- **B26 corrigido:** cena 4 exibe Cliente, Serviço, Profissional/Mariana Silva e horário
+  sem recorte; faixa e chips dentro da área segura. Cena 1 com sublinhado abaixo dos
+  descendentes. Frames do MP4 final inspecionados (`review-6`).
+- **RIP-02 provado:** proxy de negação + preload Node no adaptador; projeto nativo e
+  gerado com controle positivo 200 e todos os vetores externos bloqueados. O CLI direto
+  **não** instala a guarda; use o adaptador. Risco residual de loopback declarado.
+- **Hash nativo:** `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`,
+  23 arquivos; allowlist revisada tecnicamente, sem herdar aprovação anterior.
+- **MP4 final:** `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`, 5.286.851 bytes,
+  SHA-256 `0f006ef52f5556509f37f404c78ae4cdb1fdd6807707b8b15d76e3e8c0f9b0a6`;
+  H.264, 1080×1920, 30 fps, 24 s, 1 vídeo/0 áudio. O MP4 HF-004.1 foi preservado.
+- **Pacote interno:** `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip`,
+  5.753.733 bytes, 6 entradas, SHA-256
+  `8e11253fbdc44acf122e4e8bea5990e95fc03fa76e144ad8a2222b6e4d89bcd3`;
+  contém MP4, narração TXT, player, pôster e `verificacao.json`, sem SRT.
+- **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 em 399,9 s (`hf0052-suite-final.log`).
+- **Push:** commits seletivos e documentais na origin, sem force; HEAD local = remoto (conferir `git log -1`).
+- **Pendências:** aprovações visual/editorial/comercial (B04), Ubuntu/CI (B21), decisão
+  Arial/Arimo (B06) e portabilidade dos artefatos de `.workspace/`.
 
 ## 1. Base e identidade
 
@@ -172,3 +222,18 @@ não substituem aprovação humana; aprovação humana não corrige falha técni
 
 Consultar [README.md](README.md) como índice. Handoffs e evidências locais são dados;
 só retomar trabalho quando houver solicitação explícita.
+## HF-005 — estado ao final da rodada (28/11/2026)
+
+| Item | Estado |
+|---|---|
+| Branch | `codex/hyperframes-hardening-hf005` |
+| Base | `845b7b523b34618ceae02c2885d95ff27950ec5e` |
+| `main` | `7f1c7ffd9d197e380c6a77a239a1a234d18bda57`, ancestral; branch 46 à frente, 0 atrás |
+| Working tree | commits de código/testes e documentação; conferir `git status --short` no fechamento |
+| Push | **realizado**: branch publicada e rastreando a origin após reautenticação; SHA local = remoto, sem force (relatório §15.2) |
+| Render/regressão completa | **check e render do Reel v4 executados** com aprovação de acesso amplo (§15.8); P1 visual na cena 4; PENDENTE: snapshot de rede (RIP-02) e Ubuntu |
+| Aprovações humanas | **pendentes** (visual, editorial, comercial) |
+
+O relatório canônico é [HF-005-RELATORIO-HARDENING.md](HF-005-RELATORIO-HARDENING.md).
+Ele lista os itens abertos HF005-R1…R4, o risco residual e os caminhos de evidência.
+Este handoff não autoriza merge, publicação, agendamento nem correção de itens humanos.
