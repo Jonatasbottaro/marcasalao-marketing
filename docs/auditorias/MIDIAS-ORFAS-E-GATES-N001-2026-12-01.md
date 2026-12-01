@@ -7,12 +7,19 @@ Auditoria **somente leitura** da operação noturna N-001. Base: `origin/main` @
 **Nenhum arquivo foi movido, renomeado, copiado para fora da raiz ou excluído por esta
 auditoria.** As classificações abaixo são propostas para decisão do titular.
 
-- **Raiz real desta estação:** `C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`
-  (valor de `git rev-parse --show-toplevel` no checkout principal).
-- **Comandos executados:** `python tools/release_audit.py --strict --json`
-  (saída congelada em `<RAIZ>/.workspace/logs/n001/release_audit-worktree-f07c1c9a.json`,
-  exit **1**), `ffprobe` portátil sobre os dois MP4 citados e varredura de
-  `git ls-files` para o inventário de mídia versionada.
+- **Raiz real desta estação:** o valor de `git rev-parse --show-toplevel` no checkout principal
+  desta máquina em 01/12/2026 (caminho local, deliberadamente não gravado aqui). O que vale em
+  qualquer estação é a estrutura: `<RAIZ>/.workspace/archives/` e a worktree desta operação em
+  `<RAIZ>/.workspace/worktrees/n001`.
+- **Comandos executados:** `python tools/release_audit.py --strict --json` e a mesma execução sem
+  `--strict`, a partir da worktree e a partir do checkout principal (exit **1** nas três). Saídas
+  congeladas, locais e ignoradas pelo Git, em
+  `<RAIZ>/.workspace/logs/n001-cp08/release_audit.json` (worktree, sem `--strict`),
+  `release_audit_strict.json` (worktree, `--strict`) e `release_audit_mainroot.json` (checkout
+  principal, sem `--strict`): as três com `ok: false` e as mesmas contagens — **8 `MIDIA_ORFA` +
+  84 `MIDIA_AUSENTE`**. `release_audit_mainarchives.json` registra a tentativa malsucedida de
+  `--archives-dir` (o CLI não tem esse argumento), não um resultado. Também `ffprobe` portátil
+  sobre os dois MP4 citados e varredura de `git ls-files` para o inventário de mídia versionada.
 - **Descoberta estrutural que muda a leitura do gate:** o gate varre `.workspace/archives/`,
   que é **local por estação** e resolvido para a raiz do checkout **principal** mesmo quando o
   comando roda numa worktree (`tools/workspace_doctor.py:160` `_resolve_main_root` via
