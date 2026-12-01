@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Executa o adaptador HyperFrames (adapter/hf_adapter.mjs) com caches confinados
-# a <RAIZ>/.workspace/tmp/hf001 (HF-001, F6). Uso:
+# a <RAIZ>/.workspace/tmp/<tarefa>; HYPERFRAMES_TASK define a tarefa (padrao hf001). Uso:
 #   bash renderers/hyperframes/scripts/hf-adapter.sh --profile-json <perfil.json> \
 #     --root <raiz> --tenant marca-salao --workdir <dir> --out <mp4> [opcoes]
 set -euo pipefail

@@ -5,7 +5,7 @@ Manual prático para a operação **diária e semanal** da fábrica de conteúdo
 > **Regras de ouro (valem sempre)**
 >
 > 1. **Publicação é manual.** Nenhuma ferramenta deste repositório publica, agenda ou cria rascunho. Todo pacote nasce com `autoPublish: false`.
-> 2. **Vídeo sem áudio.** Tenants com política `-an` (`marca-salao`, `meu-salao`, `estudio-flow`, `clinica-vital`) entregam MP4 sem faixa de áudio, com legendas queimadas e sincronizadas. A locução é gerada **fora** do editor, a partir do `<slug>_narracao.txt`. Não insira música, efeitos ou narração no editor de vídeo.
+> 2. **VIDEO CLEAN (MKT-VIDEO-002, vigente desde 26/11/2026).** Tenants com política `-an` (`marca-salao`, `meu-salao`, `estudio-flow`, `clinica-vital`) entregam MP4 **sem faixa de áudio**, **sem legendas narrativas queimadas** e **sem `.srt` por padrão**; títulos, chips e CTA continuam permitidos como texto gráfico editorial. A locução é gerada **fora** do editor, a partir do `<slug>_narracao.txt` entregue separadamente. Não insira música, efeitos ou narração no editor de vídeo. O caminho legado de legenda queimada + SRT permanece documentado para trabalhos antigos, mas não é o padrão de entrega novo.
 > 3. **Aprovação antes do handoff.** Só entra no pacote diário o que você aprovou expressamente. Decisão `ajuste` nunca entra.
 > 4. **Não corrija post publicado.** Ajuste de legenda ou UTM vale para slots futuros; para texto já publicado, edite o post existente e valide. Não presuma que uma edição no Postiz sincroniza o histórico das redes.
 > 5. **Portabilidade.** Tudo fica dentro de `<RAIZ>`; auxiliares em `<RAIZ>/.workspace/`. Nunca copie pastas entre máquinas: o alinhamento é por Git.
@@ -282,5 +282,5 @@ Em todas as faixas os masters de `.workspace/archives/` são fotografados antes 
 - [Portal de revisão](../05-review-portal/README.md) — build, servidor, endpoints e schema de aprovações.
 - [Playbook de Analytics & UTM](analytics-utm-playbook.md) — eventos por nicho, GA4/Plausible/Umami e rotina semanal.
 - [Padrão de rastreio UTM](rastreio-utm.md) — convenções de parâmetros.
-- [Fluxo editorial e regra de vídeo sem áudio](../WORKFLOW.md).
+- [Fluxo editorial e política VIDEO CLEAN](../WORKFLOW.md).
 - [Regras do projeto](../AGENTS.md) — portabilidade, `.workspace/` e autorizações.

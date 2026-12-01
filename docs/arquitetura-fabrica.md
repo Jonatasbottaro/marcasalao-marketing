@@ -309,7 +309,7 @@ Três frentes integradas que fecham o ciclo semanal sem ampliar a superfície de
 
 ## 3. Regras operacionais e guardrails
 
-- **Vídeo sem áudio (regra do titular):** para Marca Salão (e tenants com `allowAudioTrack: false`), exportar **sem faixa de áudio** (`-an`), com legendas queimadas e sincronizadas, SRT e narração TXT separados para geração de áudio em ferramenta externa. Vídeos de demonstração/teste não são campanhas aprovadas.
+- **VIDEO CLEAN (MKT-VIDEO-002, vigente desde 26/11/2026):** para Marca Salão (e tenants com `allowAudioTrack: false`), exportar **sem faixa de áudio** (`-an`), **sem legendas narrativas queimadas** e **sem SRT por padrão**; a narração PT-BR é entregue em TXT separado, por cena e tempos, para geração de áudio em ferramenta externa. Títulos, chips, badges e CTA permanecem permitidos como texto gráfico editorial. O caminho legado de legenda queimada + SRT continua suportado para trabalhos antigos e é histórico, não o padrão de entrega novo. Vídeos de demonstração/teste não são campanhas aprovadas.
 - **Publicação sempre manual:** `autoPublish: false` é verificado pelo gate; nenhuma etapa publica, agenda ou cria rascunho por conta própria.
 - **Vídeo fora do Git, integridade no manifesto:** `*.mp4` é ignorado pelo `.gitignore`; o `manifest.json` preserva SHA-256, bytes, ffprobe e o comando reproduzível; a cópia local fica em `.workspace/archives/<slug>/` (não sincronizada entre estações).
 - **Portabilidade entre estações:** a raiz oficial é o checkout principal (`git rev-parse --show-toplevel`); tudo dentro de `<RAIZ>`, auxiliares em `<RAIZ>/.workspace/`, alinhamento exclusivamente por Git. Ver `AGENTS.md`.
@@ -481,7 +481,7 @@ As quatro faixas são **mutuamente exclusivas** na CLI; combinar duas retorna ex
 - [docs/analytics-utm-playbook.md](analytics-utm-playbook.md) — eventos por nicho, configuração em GA4/Plausible/Umami e rotina semanal de UTM.
 - [docs/guia-novo-nicho.md](guia-novo-nicho.md) — cadastrar um novo projeto/nicho em menos de 10 minutos.
 - [docs/contexto/README.md](contexto/README.md) — estado atual, próximos passos e handoff.
-- [WORKFLOW.md](../WORKFLOW.md) — fluxo editorial completo e regra de vídeo sem áudio.
+- [WORKFLOW.md](../WORKFLOW.md) — fluxo editorial completo e política VIDEO CLEAN (MKT-VIDEO-002).
 - [AGENTS.md](../AGENTS.md) — regras do projeto, portabilidade entre estações e uso de `.workspace/`.
 - [platform/README.md](../platform/README.md) — núcleo reutilizável (Studio, perfis de saída, provas HTTP).
 

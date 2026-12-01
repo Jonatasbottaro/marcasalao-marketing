@@ -166,6 +166,31 @@ class TenantContractsTest(unittest.TestCase):
             )
         )
 
+    def test_05b_hyperframes_native_project_policy_is_validated(self) -> None:
+        guardrails = self._load_json("tenants/marca-salao/guardrails.json")
+        self.assertEqual(tenant_validator.validate_guardrails_contract(guardrails, REPO_ROOT), [])
+        self.assertEqual(
+            guardrails["hyperframes"]["nativeProjectSha256Allowlist"],
+            ["db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4"],
+        )
+
+        without_policy = copy.deepcopy(guardrails)
+        del without_policy["hyperframes"]
+        self.assertEqual(tenant_validator.validate_guardrails_contract(without_policy, REPO_ROOT), [])
+
+        valid_hash = copy.deepcopy(guardrails)
+        valid_hash["hyperframes"]["nativeProjectSha256Allowlist"] = ["a" * 64]
+        self.assertEqual(tenant_validator.validate_guardrails_contract(valid_hash, REPO_ROOT), [])
+
+        for value in ("hash-invalido", "A" * 64):
+            invalid = copy.deepcopy(guardrails)
+            invalid["hyperframes"]["nativeProjectSha256Allowlist"] = [value]
+            self.assertTrue(tenant_validator.validate_guardrails_contract(invalid, REPO_ROOT))
+
+        duplicate = copy.deepcopy(guardrails)
+        duplicate["hyperframes"]["nativeProjectSha256Allowlist"] *= 2
+        self.assertTrue(tenant_validator.validate_guardrails_contract(duplicate, REPO_ROOT))
+
     def test_06_fixture_rejects_generic_or_e2e_placeholders(self) -> None:
         for bad_payload in (
             {"tenantId": "marca-salao", "cliente": "Lorem ipsum dolor"},

@@ -1,0 +1,73 @@
+# Documentação Criativa HyperFrames — Marca Salão Marketing (HF-004)
+
+Esta pasta registra a direção, os contratos visuais, os templates, os testes e o handoff
+da Operação Master HF-004. A fonte normativa de marca continua em
+[`tenants/marca-salao/frame.md`](../../tenants/marca-salao/frame.md),
+[`brand-kit.json`](../../tenants/marca-salao/brand-kit.json) e
+[`guardrails.json`](../../tenants/marca-salao/guardrails.json).
+
+## Estado atual
+
+| Item | Estado verificado |
+|---|---|
+| Projeto canônico | [`renderers/hyperframes/compositions/marca-salao/reel-v4`](../../renderers/hyperframes/compositions/marca-salao/reel-v4/index.html) |
+| Geometria e duração | 1080×1920, 24,0 s, 30 fps, H.264, zero áudio |
+| Hash nativo atual | `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` — 23 arquivos |
+| MP4 canônico técnico | `.workspace/tmp/hf004/output/reel-v4-final-reconciled.mp4` |
+| SHA-256 do MP4 canônico | `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff` |
+| Equivalência com o MP4 anterior | PSNR médio 64,576685 dB; SSIM All 0,999800; 10 pares inspecionados |
+| MP4 anterior preservado | `.workspace/tmp/hf004/output/reel-v4-final.mp4`; SHA-256 `925fd444ee5a0231d78ace30da3e716d27523fedde6b7e066c660d3fa563941e` |
+| Slots | hook 0–4; agenda 4–8; horários 8–12; agendamentos 12–20; CTA 20–24 |
+| Gate de marca | `ok=true`; aprovações visual, editorial e comercial humanas = `false` |
+| Comparação HF-003.6 × HF-004 | 20 frames, 10 pranchas lado a lado e contact sheet em `.workspace/tmp/hf004/comparison-hf0036-hf004/` |
+| Post e cards | Post 4:5 e quatro cards 1:1 em `renderers/hyperframes/deliverables/`; cinco checks e snapshots finais aprovados, sem fetch externo |
+| Regressão | `regression-native-08.log`: 75 testes, 0 falhas, 1 skip; exit code 0 |
+| Check strict canônico | `check-v4-strict-current.json`: `ok=true`, zero erros; `film_silent` e `audio_none` esperados em VIDEO CLEAN |
+| Registry | Prova executável com 13 checks e 14 limitações; variantes A/B renderizadas com 0 áudio e mudanças medidas por PSNR/SSIM |
+| Studio nativo | E2E 05 aprovado: persistência, snapshot, divergência, render, pacote, reinício e revisão inválida após mutação |
+| Pacote | ZIP final `hyperframes-hf004-1-campaign-v4-final.zip` gerado a partir do HEAD commitado; hash e veredito da versão exata ficam externos ao ZIP em `package-hf004-1-final-verification.json` |
+
+**Bloqueios:** aprovação estética, editorial e comercial humana; validação humana de
+legibilidade móvel; decisão Arial/Arimo; interação por clique/captura no navegador do
+Studio, bloqueada por viewport nativo indisponível; licença por item do registry ainda
+não declarada (B20); evidência das suítes em Ubuntu/Actions inexistente (B21) — a regressão
+foi executada no Windows. O log antigo `566066…bfbe` permanece
+histórico. O MP4 reconciliado é o canônico técnico, mas continua rascunho interno, não
+material liberado para publicação. A revisão independente da HF-004.2 acrescentou três
+achados documentados sem correção: [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md).
+
+## Documentos
+
+| Arquivo | Conteúdo |
+|---|---|
+| [INVENTARIO-RECURSOS.md](INVENTARIO-RECURSOS.md) | Capacidades verificadas, classificação, evidências e limites do runtime |
+| [REGISTRY-E-COMPONENTES.md](REGISTRY-E-COMPONENTES.md) | Execução real dos itens, consumo no Reel v4, proveniência e limitações |
+| [SKILLS-E-COMPATIBILIDADE.md](SKILLS-E-COMPATIBILIDADE.md) | Skills oficiais, seis skills próprias, espelhos e decisões de compatibilidade |
+| [DIRECAO-CRIATIVA.md](DIRECAO-CRIATIVA.md) | Direções A/B/C, seleção Premium SaaS + Product Motion e arco narrativo |
+| [DESIGN-SYSTEM-MOTION.md](DESIGN-SYSTEM-MOTION.md) | Tokens, tipografia, safe zones, câmera, transições e easing |
+| [TEMPLATES.md](TEMPLATES.md) | Contratos reutilizáveis, estrutura de cena e checklist de entrega |
+| [GUARDRAILS-VISUAIS.md](GUARDRAILS-VISUAIS.md) | Gate técnico, revisão humana, proveniência e testes negativos |
+| [PLANO-DE-TESTES.md](PLANO-DE-TESTES.md) | Matriz de testes, resultados, exit codes e casos pendentes |
+| [AVALIACAO-V3-V4.md](AVALIACAO-V3-V4.md) | Comparação visual por frames reais e escala 0–5 |
+| [GUIA-DO-OPERADOR.md](GUIA-DO-OPERADOR.md) | Jornada no Video Studio, projeto nativo, fila e entrega |
+| [EVIDENCIAS.md](EVIDENCIAS.md) | Hashes, relatórios, pranchas e rastreabilidade |
+| [RELATORIO-QUALIDADE-HF004-1.md](RELATORIO-QUALIDADE-HF004-1.md) | Veredito técnico consolidado, limitações e bloqueios de liberação |
+| [BACKLOG.md](BACKLOG.md) | Pendências priorizadas e critérios de aceite |
+| [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md) | Três achados de revisão estática independente (RIP-01/02/03), não reproduzidos e não corrigidos |
+| [HANDOFF.md](HANDOFF.md) | Estado para retomada portátil, sem autorização automática |
+| [PROVENIENCIA-MIDIAS-REEL-V4.md](PROVENIENCIA-MIDIAS-REEL-V4.md) | Fontes, recortes aprovados e capturas bloqueadas |
+| [STORYBOARD-REEL-V4.md](STORYBOARD-REEL-V4.md) | Cinco slots, seis tempos narrativos, motion e narração separada |
+
+`skills-proprias/` contém os espelhos documentais das seis skills operacionais em
+[`.agents/skills/`](../../.agents/skills). Os espelhos não substituem os scripts.
+
+O detalhamento dos componentes e blocks instalados está em
+[REGISTRY-E-COMPONENTES.md](REGISTRY-E-COMPONENTES.md). A presença no lock não implica
+integração; os estados FUNCIONAL/PARCIAL/EXPERIMENTAL/NÃO INTEGRADO são definidos lá.
+
+## Política de entrega
+
+VIDEO CLEAN / MKT-VIDEO-002: MP4 sem faixa de áudio, sem legendas narrativas queimadas e
+sem SRT por padrão. A narração PT-BR fica em TXT separado, por cena e tempos. Títulos,
+chips, badges e CTA são textos gráficos editoriais permitidos. Validação técnica não
+equivale a aprovação visual, editorial, comercial ou autorização de publicação.

@@ -17,6 +17,7 @@ import threading
 import time
 import unittest
 import zipfile
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -56,6 +57,203 @@ EXAMPLE_MS = "tools/produce/examples/marca-salao-social-reel.video-request.json"
 def read_json(path):
     with open(path, "r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+class StudioNativeProjectTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = os.path.join(TMP_BASE, f"native-{self._testMethodName}-{os.getpid()}")
+        shutil.rmtree(render_local.fs_path(self.dir, force=True), ignore_errors=True)
+        self.native_abs = os.path.join(self.dir, "native")
+        os.makedirs(os.path.join(self.native_abs, "assets"), exist_ok=True)
+        with open(os.path.join(self.native_abs, "index.html"), "w", encoding="utf-8", newline="\n") as handle:
+            handle.write('<div data-composition-id="native-test" data-duration="1"></div>\n')
+        with open(os.path.join(self.native_abs, "assets", "marker.txt"), "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("native-project-test\n")
+        self.native_rel = os.path.relpath(self.native_abs, WORKTREE).replace(os.sep, "/")
+        self.work_id = f"t-native-{os.getpid()}-{self._testMethodName.replace('_', '-')}"
+        self.studio = video_studio.Studio(WORKTREE, 0, auto_start_queue=False)
+
+    def tearDown(self):
+        self.studio.close()
+        shutil.rmtree(os.path.join(WORKTREE, ".workspace", "studio", "works", self.work_id), ignore_errors=True)
+        shutil.rmtree(render_local.fs_path(self.dir, force=True), ignore_errors=True)
+
+    def test_inventory_is_deterministic_and_ignores_hyperframes(self):
+        os.makedirs(os.path.join(self.native_abs, ".hyperframes"), exist_ok=True)
+        with open(os.path.join(self.native_abs, ".hyperframes", "ignored.txt"), "w", encoding="utf-8") as handle:
+            handle.write("ignored")
+        first = self.studio.native_project_inventory(self.native_rel)
+        self.assertEqual(first, self.studio.native_project_inventory(self.native_rel))
+        self.assertEqual([item["path"] for item in first["files"]], ["assets/marker.txt", "index.html"])
+        self.assertEqual(len(first["sha256"]), 64)
+        if shutil.which("node"):
+            proc = subprocess.run(
+                ["node", "--input-type=module", "-e",
+                 "import {hashNativeProject} from './renderers/hyperframes/adapter/native-project.mjs'; "
+                 f"console.log(hashNativeProject({self.native_abs!r}).sha256)"],
+                cwd=WORKTREE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.stdout.strip(), first["sha256"])
+
+    def test_renderer_persists_and_survives_adapter_string(self):
+        renderer = {"adapter": "hyperframes", "mode": "native", "nativeProject": self.native_rel}
+        opened = self.studio.create_work({
+            "id": self.work_id, "name": "Projeto nativo", "project": PROJECT_MS,
+            "template": "blank", "renderer": renderer,
+        })
+        self.assertEqual(opened["work"]["renderer"], renderer)
+        self.studio.save_work({"workId": self.work_id, "renderer": "hyperframes"})
+        self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"], renderer)
+        with mock.patch.object(video_studio.studio_queue, "hyperframes_runtime_ready", return_value=(True, "")):
+            self.studio.save_work_renderer({"workId": self.work_id, "renderer": renderer})
+        self.studio.close()
+        self.studio = video_studio.Studio(WORKTREE, 0, auto_start_queue=False)
+        self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"], renderer)
+
+    def test_renderer_save_rejects_missing_hyperframes_runtime(self):
+        opened = self.studio.create_work({
+            "id": self.work_id, "name": "Runtime ausente", "project": PROJECT_MS,
+            "template": "blank", "renderer": {"adapter": "ffmpeg"},
+        })
+        self.assertEqual(opened["work"]["renderer"]["adapter"], "ffmpeg")
+        with mock.patch.object(
+            video_studio.studio_queue, "hyperframes_runtime_ready",
+            return_value=(False, "runtime HyperFrames ausente"),
+        ):
+            with self.assertRaisesRegex(ValueError, "runtime HyperFrames ausente"):
+                self.studio.save_work_renderer({
+                    "workId": self.work_id, "renderer": {"adapter": "hyperframes"},
+                })
+        self.assertEqual(self.studio.open_work(self.work_id)["work"]["renderer"]["adapter"], "ffmpeg")
+
+    def test_hyperframes_export_never_falls_back_when_tenant_is_not_ready(self):
+        self.studio.create_work({
+            "id": self.work_id, "name": "Sem fallback", "project": PROJECT_MS,
+            "template": "blank", "renderer": {"adapter": "hyperframes"},
+        })
+        with mock.patch.object(self.studio, "preflight_for_work", return_value={"ok": True}), \
+             mock.patch.object(video_studio, "tenant_hyperframes_ready", return_value=(False, "tenant nao preparado")), \
+             mock.patch.object(video_studio.subprocess, "Popen") as popen:
+            with self.assertRaisesRegex(ValueError, "tenant nao preparado"):
+                self.studio.start_export(
+                    {"id": self.work_id + "-video", "scenes": [], "media": []},
+                    f".workspace/tmp/native-export-{os.getpid()}",
+                    kind="video", work_id=self.work_id,
+                )
+        popen.assert_not_called()
+
+    def test_direct_export_lineage_tracks_hyperframes_and_explicit_motion(self):
+        renderer = {"adapter": "hyperframes", "mode": "native", "nativeProject": self.native_rel}
+        opened = self.studio.create_work({
+            "id": self.work_id, "name": "Exportacao direta", "project": PROJECT_MS,
+            "template": "blank", "renderer": renderer,
+        })
+        paths = opened["work"]["paths"]
+        request = {
+            "id": self.work_id + "-video",
+            "project": PROJECT_MS,
+            "profiles": ["instagram-reels-video"],
+            "scenes": [],
+            "media": [],
+        }
+        motion_plan = {"schemaVersion": 1, "effects": []}
+        jobs = []
+
+        def launch(output_dir, plan=None):
+            with mock.patch.object(self.studio, "preflight_for_work", return_value={"ok": True}), \
+                 mock.patch.object(video_studio, "tenant_hyperframes_ready", return_value=(True, None)), \
+                 mock.patch.object(video_studio.subprocess, "Popen") as popen, \
+                 mock.patch.object(video_studio.threading, "Thread"):
+                popen.return_value.pid = 4242
+                job_id = self.studio.start_export(
+                    request, output_dir, profile="instagram-reels-video", kind="video",
+                    motion_plan=plan, work_id=self.work_id, captions_mode="clean",
+                )
+            job = self.studio.jobs[job_id]
+            jobs.append(job)
+            return job, popen.call_args.args[0]
+
+        try:
+            hf_job, hf_cmd = launch(paths["hyperframesDeliveryDir"])
+            motion_job, motion_cmd = launch(paths["motionDeliveryDir"], motion_plan)
+
+            self.assertEqual(hf_job["modality"], "hyperframes")
+            self.assertEqual(hf_job["outputDir"], paths["hyperframesDeliveryDir"])
+            hf_lineage = hf_job["exportLineage"]
+            self.assertEqual(hf_lineage["modality"], "hyperframes")
+            self.assertEqual(hf_lineage["renderer"], renderer)
+            self.assertEqual(hf_lineage["nativeProject"], self.studio.native_project_inventory(self.native_rel))
+            self.assertIsNone(hf_lineage["motionPlan"])
+            self.assertTrue(hf_cmd[1].endswith("render_hyperframes.py"))
+            self.assertIn("--clean", hf_cmd)
+            self.assertNotIn("--motion-plan", hf_cmd)
+            native_stage = hf_cmd[hf_cmd.index("--native-project") + 1]
+            self.assertEqual(
+                self.studio.native_project_inventory(self.studio.rel(native_stage))["sha256"],
+                hf_lineage["nativeProject"]["sha256"],
+            )
+
+            self.assertEqual(motion_job["modality"], "motion")
+            self.assertEqual(motion_job["outputDir"], paths["motionDeliveryDir"])
+            motion_lineage = motion_job["exportLineage"]
+            self.assertEqual(motion_lineage["modality"], "motion")
+            self.assertEqual(motion_lineage["renderer"], {"adapter": "ffmpeg"})
+            self.assertIsNone(motion_lineage["nativeProject"])
+            self.assertEqual(motion_lineage["motionPlan"]["requestId"], request["id"])
+            self.assertTrue(motion_cmd[1].endswith("produce_video.py"))
+            self.assertIn("--motion-plan", motion_cmd)
+            self.assertNotIn("--native-project", motion_cmd)
+        finally:
+            for job in jobs:
+                self.studio.jobs.pop(job["jobId"], None)
+                for key in ("out_handle", "err_handle"):
+                    handle = job.get(key)
+                    if handle:
+                        handle.close()
+                for key in ("tmp", "plan_tmp", "out", "err"):
+                    path = job.get(key)
+                    if path and os.path.exists(path):
+                        os.remove(path)
+                if job.get("nativeStageDir"):
+                    shutil.rmtree(job["nativeStageDir"], ignore_errors=True)
+
+    def test_hyperframes_preview_accepts_pretty_json(self):
+        renderer = {"adapter": "hyperframes", "mode": "native", "nativeProject": self.native_rel}
+        self.studio.create_work({
+            "id": self.work_id, "name": "Preview nativo", "project": PROJECT_MS,
+            "template": "blank", "renderer": renderer,
+        })
+        completed = subprocess.CompletedProcess(
+            [], 0, stdout=json.dumps({"ok": True, "nativeProject": True}, indent=2), stderr="")
+        with mock.patch.object(self.studio, "_write_temp_request", return_value=os.path.join(self.dir, "request.json")), \
+             mock.patch.object(video_studio.tempfile, "mkdtemp", return_value=self.dir), \
+             mock.patch.object(video_studio.subprocess, "run", return_value=completed) as run:
+            result = self.studio.hyperframes_preview({"workId": self.work_id, "profileId": "instagram-reels-video"})
+        self.assertEqual(result["returncode"], 0)
+        self.assertEqual(result["verdict"], {"ok": True, "nativeProject": True})
+        command = run.call_args.args[0]
+        self.assertIn("--native-project", command)
+        self.assertIn(self.native_rel, command)
+
+    def test_inventory_rejects_escape_absolute_and_symlink(self):
+        for value in ("../outside", os.path.abspath(self.native_abs), ".workspace/missing-native"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.studio.native_project_inventory(value)
+        target = os.path.join(self.dir, "outside.txt")
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write("outside")
+        link = os.path.join(self.native_abs, "escape.txt")
+        try:
+            os.symlink(target, link)
+        except OSError as exc:
+            self.skipTest(f"symlink indisponivel nesta estacao: {exc}")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            self.studio.native_project_inventory(self.native_rel)
+        dir_link = os.path.join(self.native_abs, "linked-dir")
+        os.symlink(self.dir, dir_link, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            self.studio.native_project_inventory(self.native_rel)
 
 
 class StudioTestBase(unittest.TestCase):
@@ -722,6 +920,7 @@ class StudioWorkspaceLifecycleTest(StudioTestBase):
             "project": p_res["path"],
             "template": "blank",
             "renderer": {"adapter": "ffmpeg"},
+            "captionsMode": "clean",
         })
         self.assertEqual(status, 200, created)
         paths = created["work"]["paths"]
@@ -763,9 +962,8 @@ class StudioWorkspaceLifecycleTest(StudioTestBase):
         st, _, mp4_blob = self._fetch_raw(f"/media?dir={paths['videoDeliveryDir']}&profile=youtube-shorts&kind=video")
         self.assertEqual(st, 200)
         self.assertGreater(len(mp4_blob), 1000)
-        st, _, srt_blob = self._fetch_raw(f"/media?dir={paths['videoDeliveryDir']}&profile=youtube-shorts&kind=srt")
-        self.assertEqual(st, 200)
-        self.assertGreater(len(srt_blob), 5)
+        status, _, _ = self._fetch_raw(f"/media?dir={paths['videoDeliveryDir']}&profile=youtube-shorts&kind=srt")
+        self.assertEqual(status, 404)
         st, _, txt_blob = self._fetch_raw(f"/media?dir={paths['videoDeliveryDir']}&profile=youtube-shorts&kind=narration")
         self.assertEqual(st, 200)
         self.assertGreater(len(txt_blob), 5)
@@ -954,6 +1152,7 @@ class StudioReviewAndDeliveryPackageTest(StudioTestBase):
             "project": PROJECT_MS,
             "template": "blank",
             "renderer": {"adapter": "ffmpeg"},
+            "captionsMode": "clean",
         })
         self.assertEqual(st, 200, created)
         paths = created["work"]["paths"]
@@ -991,13 +1190,19 @@ class StudioReviewAndDeliveryPackageTest(StudioTestBase):
         }, origin="http://evil.example")
         self.assertEqual(st_ori, 403)
 
-        # Inspecao de SRT e narracao separados
+        # VIDEO CLEAN: sem SRT; narracao permanece separada em TXT
         st, srt_doc = self.request(
             "GET",
             f"/api/works/artifact-text?id={wid}&modality=video&profile=youtube-shorts&kind=srt",
         )
-        self.assertEqual(st, 200, srt_doc)
-        self.assertIn("-->", srt_doc["content"])
+        self.assertEqual(st, 400, srt_doc)
+        self.assertIn("ausente no manifesto", srt_doc["error"])
+        st, nar_doc = self.request(
+            "GET",
+            f"/api/works/artifact-text?id={wid}&modality=video&profile=youtube-shorts&kind=narration",
+        )
+        self.assertEqual(st, 200, nar_doc)
+        self.assertGreater(len(nar_doc["content"].strip()), 5)
         st, nar_doc = self.request(
             "GET",
             f"/api/works/artifact-text?id={wid}&modality=motion&profile=instagram-reels-video&kind=narration",
@@ -1151,7 +1356,8 @@ class StudioReviewAndDeliveryPackageTest(StudioTestBase):
             # Video e Motion para instagram-reels-video em pastas separadas sem colisao
             self.assertTrue(any(n.startswith("video/instagram-reels-video/") and n.endswith(".mp4") for n in names))
             self.assertTrue(any(n.startswith("motion/instagram-reels-video/") and n.endswith(".mp4") for n in names))
-            self.assertTrue(any(n.startswith("video/youtube-shorts/") and n.endswith(".srt") for n in names))
+            self.assertTrue(any(n.startswith("video/youtube-shorts/") and n.endswith(".txt") for n in names))
+            self.assertFalse(any(n.startswith("video/youtube-shorts/") and n.endswith(".srt") for n in names))
             p_man = json.loads(zf.read("package-manifest.json").decode("utf-8"))
             self.assertEqual(set(p_man["modalities"]), {"video", "carousel", "motion"})
             car_entry = next(x for x in p_man["pieces"] if x["modality"] == "carousel")
@@ -1425,6 +1631,10 @@ class StudioPlanningAndLLMAdapterTest(StudioReviewAndDeliveryPackageTest):
                 os.remove(cfg_path)
 
         self.addCleanup(restore)
+        # Isolamento: cada teste parte do padrao desligado, sem herdar config
+        # habilitada de execucoes anteriores (mock morto causaria 503 espurio).
+        if os.path.isfile(cfg_path):
+            os.remove(cfg_path)
 
     def _cleanup_project(self, pid):
         pfile = os.path.join(STUDIO_ROOT, ".workspace", "studio", "projects", f"{pid}.project.json")

@@ -23,7 +23,7 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `README.md` | Apresentação e entrada | propria | vigente (contagens corrigidas nesta consolidação) | `docs/README.md` | atualizado: resumo + links; tabela de campanhas corrigida; matriz de formatos mantida com nota de data |
 | `AGENTS.md` | Contrato operacional dos agentes | propria | vigente | — | atualizado (rodada de alinhamento): caminhos de servidor substituídos por referências portáteis versionadas + nota de runtime; referências a `docs/README.md` e governança na continuidade técnica |
 | `CLAUDE.md` | Entrada de IDE alternativa | propria | vigente (espelho enxuto) | `AGENTS.md` | atualizado: encaminha às mesmas fontes; diretiva `EGM artifact directory: .workspace/tmp/egm` preservada |
-| `WORKFLOW.md` | Fluxo de marketing + vídeo sem áudio | propria | vigente | `docs/README.md` §3 | atualizado: fluxo atual ponta a ponta em 6 passos + caminho manual legado rebaixado; links canônicos |
+| `WORKFLOW.md` | Fluxo de marketing + política VIDEO CLEAN (MKT-VIDEO-002) | propria | vigente | `docs/README.md` §3 | atualizado: fluxo atual ponta a ponta em 6 passos + caminho manual legado rebaixado; links canônicos |
 | `contexto_projeto.md` | Devlog acumulativo de sessões | historico | histórico (topo desatualizado) | `docs/contexto/ESTADO-ATUAL.md` | banner de classificação; conteúdo preservado |
 | `contexto_projeto_6.md` | Consolidação v6 pós-Etapa 13.1 | historico | histórico (snapshot de `642f570`) | `docs/contexto/ESTADO-ATUAL.md` | banner de snapshot com base/data; números preservados como medição daquela base |
 
@@ -148,3 +148,49 @@ commits da `codex/operacao-resultado-26`). Entrada: [../migracao-hyperframes/REA
 
 Nenhum documento existente foi movido ou reescrito; contradições receberam nota datada
 sem apagar o registro original (política de [DOCUMENTACAO.md](DOCUMENTACAO.md)).
+
+## 10. Adendo — HyperFrames Creative Engine HF-004.1 (28/11/2026)
+
+Documentos criados/atualizados na branch `codex/hyperframes-creative-hf004`, worktree
+`<RAIZ>/.workspace/worktrees/hf004`. Entrada:
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+| Caminho | Finalidade | Categoria | Situação | Ação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/` | Direção criativa, design de motion, storyboard, guardrails, registry, skills, templates, plano de testes, evidências, qualidade, backlog, guia e handoff HF-004.1 | propria | **novo/vigente na branch** | criado/atualizado; classificação PARCIAL por aprovação humana pendente |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF,README}.md` | Estado e continuidade HF-004.1 | propria | vigente + histórico preservado | seções aditivas com branch, hashes, testes e pendências |
+| `docs/README.md` | Entrada central | propria | vigente | adendo e fonte canônica HF-004.1 |
+| `renderers/hyperframes/compositions/marca-salao/reel-v4/` | Projeto nativo editável da campanha v4 | propria | vigente na branch | 23 arquivos; hash nativo `db2ffe0a…d1c4`; caches `.hyperframes/` não versionados |
+| `renderers/hyperframes/compositions/marca-salao/{post-4-5,card-1,card-2,card-3,card-4}.html` | Projetos editáveis dos stills | propria | vigente na branch | oclusão e fallback de fonte corrigidos |
+| `renderers/hyperframes/compositions/components/` | Componentes registry consumidos/experimentais | terceiros/propria | vigente na branch | consumo real separado de instalação; licenças registry não inferidas |
+| `.agents/skills/{brand-visual-compliance,campaign-factory,creative-director,motion-quality-reviewer,registry-scout,storyboard-motion-director}/` | Skills operacionais HF-004.1 | propria | vigente na branch | seis skills e espelhos; verificação 12/12 |
+| `renderers/hyperframes/deliverables/` | PNGs de post/carrossel | gerado | vigente na branch | cinco PNGs pequenos versionados; MP4 de saída permanece local |
+| `renderers/hyperframes/TEMPLATE.md`, `hyperframes.lock.json` | Template e lock de runtime/registry | propria | vigente na branch | versões fixadas; sem upgrade do HyperFrames |
+| `renderers/hyperframes/{adapter,scripts,tests}/` | Composer, adaptador nativo, wrappers e provas | propria | vigente na branch | integração, isolamento e regressões |
+| `tools/{render_hyperframes.py,video_studio.py,studio_queue.py,studio_review.py}` e `tools/studio/` | Ponte e Studio nativo | propria | vigente na branch | inventário, snapshot, divergência, linhagem e contratos clean |
+| `tenants/marca-salao/guardrails.json` | Regras textuais/visuais do tenant | propria | vigente na branch | endurecido sem afrouxar claims proibidos |
+
+Evidências locais, MP4, ZIP, staging, extração e caches permanecem em `.workspace/` e
+não são inventariados como documentação versionada. Nenhum resultado técnico equivale
+a aprovação visual, editorial ou comercial.
+
+## 11. Adendo — fechamento documental HF-004.2 (28/11/2026)
+
+Rodada **exclusivamente documental** na branch `codex/hyperframes-creative-hf004`
+(worktree `<RAIZ>/.workspace/worktrees/hf004`): nenhum render, suíte longa, alteração de
+código de aplicação, merge, publicação ou deploy. Entrada:
+[../hyperframes-criativo/README.md](../hyperframes-criativo/README.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md` | RIP-01/RIP-02/RIP-03: linhas conferidas, risco, correção proposta, testes e aceite | propria | **novo/vigente na branch** | fonte canônica dos achados; **não reproduzidos nem corrigidos**; backlog B17–B19 |
+| `docs/migracao-hyperframes/CRONOLOGIA-OPERACOES.md` | Sequência HF-001 → HF-004.2 por rodada | propria | **novo/vigente na branch** | consolidado **por referência** aos documentos canônicos, sem duplicar evidências |
+| `docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md` | Handoff mestre da estação (§A–§L + checklist de 18 itens) | propria | **novo/vigente na branch** | §J inventaria artefatos locais com SHA-256 recomputado e recomendação de transferência |
+| `docs/contexto/PROMPT-RETOMADA-HF004.md` | Prompt pronto para outra IDE/agente | propria | **novo/vigente na branch** | inclui a lista de artefatos que precisam de transferência explícita |
+| `docs/hyperframes-criativo/{README,BACKLOG,HANDOFF,GUIA-DO-OPERADOR,EVIDENCIAS}.md` | Consolidação, pendências e evidências | propria | vigente + histórico preservado | pacotes/hashes atualizados para o estado executado; rounds anteriores preservados como histórico |
+| `docs/contexto/{README,ESTADO-ATUAL,PROXIMOS-PASSOS}.md` | Índice, estado e próximos passos | propria | vigente | seção HF-004.2 aditiva; links dos quatro documentos novos |
+| `docs/README.md` | Entrada central | propria | vigente | adendo HF-004.2 e três linhas de fonte canônica |
+| `docs/guia-operacional-titular.md`, `docs/arquitetura-fabrica.md` | Regra de vídeo | propria | correção de exatidão | rótulo legado "vídeo sem áudio" com legenda queimada alinhado à **VIDEO CLEAN (MKT-VIDEO-002)**; caminho legado descrito como histórico |
+
+Hashes, ZIPs, MP4s, logs e contact sheets citados permanecem em `.workspace/` e **não
+estão no GitHub**: `.workspace/` é ignorada pelo Git e não sincroniza entre estações.

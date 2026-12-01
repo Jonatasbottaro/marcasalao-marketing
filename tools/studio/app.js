@@ -330,8 +330,13 @@ function renderActiveWorkBar() {
   if (cleanEl) cleanEl.checked = currentWork.captionsMode === 'clean';
   const rendererEl = $('#work-renderer-select');
   if (rendererEl) {
-    const adapter = currentWork.renderer?.adapter || 'hyperframes';
+    const renderer = currentWork.renderer || {};
+    const adapter = renderer.adapter || '';
     rendererEl.value = adapter;
+    const nativeWrap = $('#work-native-project-wrap');
+    const nativeInput = $('#work-native-project');
+    if (nativeWrap) nativeWrap.hidden = adapter !== 'hyperframes';
+    if (nativeInput) nativeInput.value = renderer.nativeProject || '';
     const noteEl = $('#work-renderer-note');
     if (noteEl) {
       const tenantId = currentWork.tenantId || '';
@@ -340,11 +345,32 @@ function renderActiveWorkBar() {
         noteEl.textContent = `tenant ${tenantId} sem frame.md/brand-kit/guardrails — HyperFrames não pode renderizar`;
         noteEl.className = 'work-renderer-note warn';
       } else {
-        noteEl.textContent = `tenant ${tenantId}`;
+        noteEl.textContent = adapter === 'hyperframes' && renderer.nativeProject
+          ? `tenant ${tenantId} · projeto nativo versionado`
+          : `tenant ${tenantId}`;
         noteEl.className = 'muted work-renderer-note';
       }
     }
   }
+}
+
+function rendererConfigFromControls() {
+  const adapter = $('#work-renderer-select')?.value || '';
+  if (!adapter) return null;
+  if (adapter !== 'hyperframes') return { adapter };
+  const nativeProject = ($('#work-native-project')?.value || '').trim();
+  return nativeProject ? { adapter, mode: 'native', nativeProject } : { adapter };
+}
+
+function videoDeliveryDirForRenderer(renderer) {
+  if (!currentWork) return '';
+  return renderer?.adapter === 'hyperframes'
+    ? currentWork.paths.hyperframesDeliveryDir
+    : currentWork.paths.videoDeliveryDir;
+}
+
+function workSnapshot(videoRequest, carouselRequest, motionPlan, captionsMode, renderer) {
+  return JSON.stringify({ videoRequest, carouselRequest, motionPlan, captionsMode, renderer });
 }
 
 function updateWorkPathsPreview() {
@@ -368,12 +394,13 @@ function hasUnsavedWorkChanges() {
   if (!currentWork || !lastSavedWorkSnapshot) return false;
   syncDraftFields();
   syncCFields();
-  const currentSnap = JSON.stringify({
-    videoRequest: draft,
-    carouselRequest: cdraft,
-    motionPlan: mplan,
-    captionsMode: ($('#work-captions-clean')?.checked) ? 'clean' : 'burned',
-  });
+  const currentSnap = workSnapshot(
+    draft,
+    cdraft,
+    mplan,
+    ($('#work-captions-clean')?.checked) ? 'clean' : 'burned',
+    rendererConfigFromControls(),
+  );
   return currentSnap !== lastSavedWorkSnapshot;
 }
 
@@ -451,18 +478,21 @@ function applyOpenedWork(data) {
   cdraft = JSON.parse(JSON.stringify(data.carouselRequest));
   mreq = JSON.parse(JSON.stringify(data.videoRequest));
   mplan = JSON.parse(JSON.stringify(data.motionPlan));
-  lastSavedWorkSnapshot = JSON.stringify({
-    videoRequest: data.videoRequest,
-    carouselRequest: data.carouselRequest,
-    motionPlan: data.motionPlan,
-  });
+  lastSavedWorkSnapshot = workSnapshot(
+    data.videoRequest,
+    data.carouselRequest,
+    data.motionPlan,
+    currentWork.captionsMode === 'clean' ? 'clean' : 'burned',
+    currentWork.renderer || null,
+  );
 
   $('#project-select').value = draft.project || currentWork.project || '';
   $('#c-project-select').value = cdraft.project || currentWork.project || '';
   $('#draft-path').value = p.videoDraft;
   $('#media-folder').value = p.mediaDir;
-  $('#output-dir').value = p.videoDeliveryDir;
-  $('#delivery-dir').value = p.videoDeliveryDir;
+  const videoOutputDir = videoDeliveryDirForRenderer(currentWork.renderer);
+  $('#output-dir').value = videoOutputDir;
+  $('#delivery-dir').value = videoOutputDir;
 
   $('#c-draft-path').value = p.carouselDraft;
   $('#c-media-folder').value = p.mediaDir;
@@ -517,7 +547,9 @@ async function createWork() {
   if (!feedback) return;
   feedback.innerHTML = '';
   try {
-    const data = await post('/api/works/create', { id, name: name || id, project, template });
+    const data = await post('/api/works/create', {
+      id, name: name || id, project, template, renderer: rendererConfigFromControls(),
+    });
     applyOpenedWork(data);
     setMode('video');
     toast('Trabalho criado e aberto: ' + data.work.id);
@@ -545,21 +577,18 @@ async function saveWork(silent = false) {
   syncDraftFields();
   syncCFields();
   const captionsMode = ($('#work-captions-clean')?.checked) ? 'clean' : 'burned';
+  const renderer = rendererConfigFromControls();
   const payload = {
     workId: currentWork.id,
     videoRequest: draft,
     carouselRequest: cdraft,
     motionPlan: mplan,
     captionsMode,
+    renderer,
   };
   const data = await post('/api/works/save', payload);
   currentWork = data.work;
-  lastSavedWorkSnapshot = JSON.stringify({
-    videoRequest: draft,
-    carouselRequest: cdraft,
-    motionPlan: mplan,
-    captionsMode,
-  });
+  lastSavedWorkSnapshot = workSnapshot(draft, cdraft, mplan, captionsMode, renderer);
   if (!mStandaloneOverride) mreq = JSON.parse(JSON.stringify(draft));
   renderActiveWorkBar();
   if (!silent) toast('Trabalho salvo em disco com segurança.');
@@ -2955,19 +2984,38 @@ async function init() {
   $('#work-renderer-select')?.addEventListener('change', async (e) => {
     if (!currentWork) return;
     const adapter = e.target.value;
+    const renderer = rendererConfigFromControls();
     try {
       const data = await api('/api/works/renderer/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workId: currentWork.id, renderer: adapter }),
+        body: JSON.stringify({ workId: currentWork.id, renderer }),
       });
-      currentWork.renderer = data.work?.renderer || { adapter };
+      currentWork.renderer = data.work?.renderer || renderer;
+      const videoOutputDir = videoDeliveryDirForRenderer(currentWork.renderer);
+      $('#output-dir').value = videoOutputDir;
+      $('#delivery-dir').value = videoOutputDir;
+      lastSavedWorkSnapshot = workSnapshot(
+        data.videoRequest || draft,
+        data.carouselRequest || cdraft,
+        data.motionPlan || mplan,
+        currentWork.captionsMode === 'clean' ? 'clean' : 'burned',
+        currentWork.renderer,
+      );
+      renderActiveWorkBar();
       toast(`Motor de renderização: ${adapter}`);
     } catch (err) {
       toast(err.message);
-      const rendererEl = $('#work-renderer-select');
-      if (rendererEl) rendererEl.value = currentWork.renderer?.adapter || 'hyperframes';
+      renderActiveWorkBar();
     }
+  });
+
+  $('#work-native-project')?.addEventListener('input', () => {
+    const noteEl = $('#work-renderer-note');
+    if (!noteEl) return;
+    const value = ($('#work-native-project')?.value || '').trim();
+    noteEl.textContent = value ? 'Projeto nativo selecionado — salve o trabalho para aplicar.' : 'Compositor genérico — salve para aplicar.';
+    noteEl.className = 'work-renderer-note';
   });
 
   $('#btn-load-profiles').addEventListener('click', () => loadProfiles().catch((e) => toast(e.message)));

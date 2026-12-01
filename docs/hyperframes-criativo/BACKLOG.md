@@ -1,0 +1,78 @@
+# Backlog — HF-004
+
+**Data:** 28/11/2026. Itens são ordens de trabalho, não autorização automática de
+publicação, commit ou push. Prioridade P0 bloqueia liberação; P1 bloqueia robustez ou
+rastreabilidade; P2 é evolução opcional.
+
+## P0 — Bloqueios de entrega
+
+| ID | Pendência | Evidência | Critério de aceite |
+|---|---|---|---|
+| B02 | Reconcililiar testes de revisão/clean | **Concluído na HF-004.1**: contratos SRT 400/404 e peças 6/4 corrigidos; regressão ampla posterior verde | Manter os casos negativos legados e a ausência de SRT no modo clean |
+| B04 | Aprovação estética, editorial e comercial | `brand-v4-verify.json`: três aprovações `false` | Revisor/data/decisão registrados para a versão exata |
+| B05 | Validação final do post e quatro cards | Hashes/dimensões passaram; aceite final pendente | Revisão visual de conteúdo, crop, CTA, marca e resolução dos cinco PNGs |
+| B06 | Resolver desvio Arial → Arimo | Arimo local usado no v4; Arial bold normativa | Fonte normativa aplicada ou exceção humana explícita e registrada |
+
+## P1 — Robustez e rastreabilidade
+
+| ID | Pendência | Evidência | Critério de aceite |
+|---|---|---|---|
+| B10 | Pacote final e verificação de entrega | **Concluído na HF-004.1**: `hyperframes-hf004-1-campaign-v4-final.zip` (12.157.887 bytes, 153 entradas, SHA-256 `8e62383e5365865bad452468f415be8cc02cff2b5ae53c1200dd7d61e526a61d`) construído do HEAD `296c130` com árvore limpa; veredito externo `package-hf004-1-final-verification.json` `ok=true` | MP4, PNGs e narração separada verificados; hashes e linhagem no manifesto; veredito externo vinculado ao hash final — atendido |
+
+## P0/P1 — Achados da revisão independente (HF-004.2)
+
+Detalhe completo, linhas conferidas, cenário de risco, correção proposta, testes e
+critério de aceite em [REVISAO-INDEPENDENTE-PENDENCIAS.md](REVISAO-INDEPENDENTE-PENDENCIAS.md).
+**Nenhum foi reproduzido nem corrigido nesta IDE.**
+
+| ID | Achado | Severidade | Critério de aceite |
+|---|---|---|---|
+| B17 | RIP-01 — `assertInsideRoot()` sem `realpath` (escape por symlink/junction) | Alta | Reproduzir/refutar em sandbox, corrigir com ancestral real seguro, testes negativos, paridade Windows+Ubuntu, execução legítima em worktree preservada |
+| B18 | RIP-02 — varredura estática não cobre requisições montadas em runtime | Média | Comprovar que `PRODUCER_RESTRICT_PAGE_NETWORK=1` bloqueia os vetores; limite da varredura declarado; testes negativos com script inline |
+| B19 | RIP-03 — `data:`/`blob:` tratados como caminho local e rejeitados | Baixa | Política explícita por protocolo, aceite de recursos embutidos legítimos, bloqueio remoto mantido |
+
+## P1 — Licenças, CI e integração (registrados na HF-004.2)
+
+| ID | Pendência | Estado documentado | Critério de aceite |
+|---|---|---|---|
+| B20 | Licença por componente do registry e por asset | O lock não guarda licença, versão semântica, commit nem autor por item ([REGISTRY-E-COMPONENTES.md](REGISTRY-E-COMPONENTES.md) §2); a Apache-2.0 do runtime **não** se estende aos itens | Metadado de licença resgatado por item **ou** marcação explícita de "não utilizável comercialmente". Ausência de licença declarada não é autorização |
+| B21 | Evidência multiplataforma das suítes HyperFrames | A regressão de 75 testes (exit 0, 1 skip de symlink por privilégio) foi executada **no Windows**; `hyperframes-validation.yml` continua rascunho `workflow_dispatch` | Execução em Ubuntu/GitHub Actions com resultado registrado, separando o que é específico de Windows do que é plataforma neutra |
+| B22 | Estratégia de integração das branches | `codex/hyperframes-creative-hf004` tem merge-base `75f8ca9` com `codex/hyperframes-core-migration`; nenhuma PR formal, rebase ou merge foi feito | Decisão do titular sobre ordem de PRs e escopo de merge; **esta rodada não resolve dependência com merge** |
+
+## Concluídos na HF-004.1
+
+| ID | Resultado | Evidência |
+|---|---|---|
+| B01 | Regressão ampla aprovada: 75 testes, 0 falhas, 1 skip por privilégio de symlink; exit code 0 | `.workspace/logs/hf004/regression-native-08.log` |
+| B03 | Hash/linhagem reconciliados: MP4 canônico técnico `058c8827…f7dff`, PSNR 64,576685 dB e SSIM 0,999800 | `.workspace/logs/hf004/mp4-equivalence-review.json` |
+| B07 | `check --strict` do projeto canônico aprovado: zero erros; aviso `film_silent` e informativo `audio_none` esperados em VIDEO CLEAN | `.workspace/logs/hf004/check-v4-strict-current.json` |
+| B09 | Ficha completa e prova executável/renderizada dos itens registry consolidadas | `REGISTRY-E-COMPONENTES.md`; `registry-consumption-recheck-01.log`; provas A/B em `registry-render/` |
+| B12 | Testes legados preservados; VIDEO CLEAN não exige SRT e usa `kind=narration` | Regressão ampla e contratos de revisão/clean |
+| B08 | Wrappers aceitam `HYPERFRAMES_TASK` validado; padrão `hf001` preservado; nomes com caminho ou `..` rejeitados | `.workspace/logs/hf004/wrapper-env-default-01.log`, exit code 0 |
+| B11 | `UnicodeDecodeError` em threads resolvido: leitura de subprocesso com `encoding="utf-8", errors="replace"`; regressão final sem exceções de decodificação | `.workspace/logs/hf004/regression-native-08.log`, `OK (skipped=1)` |
+
+## P2 — Evoluções não bloqueantes
+
+| ID | Item | Condição para iniciar |
+|---|---|---|
+| B13 | Qualificar variáveis de composição e batch | Caso de uso aprovado e matriz de compatibilidade 0.9.103 |
+| B14 | Avaliar 3D, shaders, Lottie, WAAPI ou Anime.js | Prova controlada, sem dependência remota e com revisão de performance |
+| B15 | Admitir skill comunitária | Procedência, licença, segurança e compatibilidade VIDEO CLEAN revisadas |
+| B16 | Reduzir ambiguidade de nomes de demonstração | Decisão editorial sobre Studio Bella/Meu Salão nas telas, sem alterar a decisão de marca |
+
+## Ordem sugerida
+
+1. B06/B05/B04: revisar tipografia, PNGs e frames; colher aprovação humana da versão exata.
+2. B17: reproduzir ou refutar o achado de alta severidade em sandbox antes de qualquer
+   correção; depois B18 e B19 na mesma revisão de `native-project.mjs`/`hf_adapter.mjs`.
+3. B20: licenças por item do registry (bloqueia uso comercial, não o rascunho interno).
+4. B21: evidência das suítes em Ubuntu/Actions quando houver autorização; B22 é decisão do
+   titular sobre PRs e ordem de integração.
+5. Commit/push normal da branch somente no fluxo autorizado; nenhum merge, publicação ou deploy.
+
+B10 está fechado: o pacote final foi construído do HEAD commitado e o veredito externo
+confere os 15 itens, os hashes, a geometria e a ausência de áudio. Reempacotar só se a
+versão mudar.
+
+Não usar B04 como atalho: aprovação humana não corrige falha técnica. Não usar gate
+verde como substituto de B04: aprovação comercial não torna uma regressão vermelha verde.

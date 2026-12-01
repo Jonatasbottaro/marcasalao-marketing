@@ -332,6 +332,7 @@ class SceneFramingAndPreviewStudioTest(StudioTestBase):
             'id': self.work_id, 'name': 'Trabalho Enquadramento', 'project': proj_rel,
             'renderer': {'adapter': 'ffmpeg'},
             'template': 'blank', 'overwrite': True,
+            'renderer': {'adapter': 'ffmpeg'},
         })
         self.assertEqual(st, 200, wk)
         rec_rel = f'.workspace/studio/works/{self.work_id}/media/rec-split.mp4'

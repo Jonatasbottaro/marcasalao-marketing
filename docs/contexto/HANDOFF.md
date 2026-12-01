@@ -1,5 +1,35 @@
 # Handoff: retomar o projeto
 
+## HF-004.1 — entrega técnica da Creative Engine e campanha v4 (28/11/2026)
+
+- **Branch/base:** `codex/hyperframes-creative-hf004`, worktree
+  `<RAIZ>/.workspace/worktrees/hf004`, base `75f8ca9add3c9f41703f9444610514c3939efef0`;
+  **não integrada à main, sem merge**.
+- **Reel:** projeto nativo com hash
+  `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` e 23 arquivos;
+  MP4 canônico técnico `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff`,
+  H.264 1080×1920 30 fps, 24 s, zero áudio.
+- **Stills:** post 4:5 e quatro cards 1:1 regenerados offline após corrigir oclusão e
+  fetch de fontes; cinco checks/snapshots aprovados e PNGs inspecionados. Aceite humano
+  permanece pendente.
+- **Studio:** inventário, snapshot, staging, divergência, persistência e linhagem
+  implementados; E2E nativo `ok=true`, incluindo SRT 400/404, ZIP sem SRT e invalidação
+  de revisão após mutação. Cliques/capturas visuais seguem bloqueados por viewport
+  nativo indisponível.
+- **Testes:** 75 testes, 0 falhas, 1 skip de symlink por privilégio Windows, exit code 0
+  (`regression-native-08.log`, `OK (skipped=1)`). B11 resolvido: leitura de subprocesso
+  com `encoding="utf-8", errors="replace"`; nenhum `UnicodeDecodeError` no log final.
+  Smoke, adapter-smoke, determinismo, skills e registry verdes.
+- **Pacote:** ZIP preliminar de 153 entradas extraído e aprovado nos 15 itens, hashes,
+  CRC, zero áudio e check offline. ZIP final `hyperframes-hf004-1-campaign-v4-final.zip`
+  deve ser gerado do HEAD commitado; hash e veredito externos ao ZIP.
+- **Próxima ação segura:** titular revisar a versão exata e decidir aceite/ajustes;
+  depois decidir Arial/Arimo. Commits/push não autorizam merge,
+  publicação, agendamento ou deploy.
+- **Fonte completa:** [../hyperframes-criativo/HANDOFF.md](../hyperframes-criativo/HANDOFF.md),
+  [BACKLOG](../hyperframes-criativo/BACKLOG.md) e
+  [EVIDENCIAS](../hyperframes-criativo/EVIDENCIAS.md).
+
 ## HF-003.6/HF-003.7 — recuperação segura e revisão visual (28/11/2026)
 
 - **Branch/commit:** `codex/hyperframes-core-migration`, worktree

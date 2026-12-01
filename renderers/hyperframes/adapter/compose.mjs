@@ -15,11 +15,33 @@
 // (desliga o fade do ultimo beat; o PNG e capturado pelo orquestrador via
 // `hyperframes snapshot`).
 
-import { mkdirSync, copyFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const HYPERFRAMES_VERSION = '0.9.103'
-const GSAP_CDN = 'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js'
+const GSAP_SHA256 = '4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc'
+const VENDOR_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'vendor')
+const RUNTIME_FILES = [
+    'gsap.min.js',
+    'arimo-latin-400-normal.woff2',
+    'arimo-latin-700-normal.woff2',
+    'ARIMO-LICENSE.txt',
+]
+
+function stageRuntimeVendor(workdir) {
+    const vendorDir = path.join(workdir, 'vendor')
+    mkdirSync(vendorDir, { recursive: true })
+    for (const name of RUNTIME_FILES) {
+        const source = path.join(VENDOR_DIR, name)
+        if (!existsSync(source)) throw new Error(`HF_VENDOR_MISSING: ${name}`)
+        if (name === 'gsap.min.js') {
+            const hash = createHash('sha256').update(readFileSync(source)).digest('hex')
+            if (hash !== GSAP_SHA256) throw new Error('HF_GSAP_HASH_MISMATCH')
+        }
+        copyFileSync(source, path.join(vendorDir, name))
+    }
+}
 
 function escapeHtml(value) {
     return String(value ?? '')
@@ -308,6 +330,7 @@ export function composeProject({ profile, tokens, root, workdir, still = false }
     const narratives = narrativeByBeat(profile)
     const totalSeconds = seconds(plan.durationMs)
     mkdirSync(workdir, { recursive: true })
+    stageRuntimeVendor(workdir)
     const staged = stageAssets(beats, root, workdir)
 
     const mediaClips = beats.map((beat) => mediaClipHtml(beat, staged, geometry, beat.motionIntent)).filter(Boolean)
@@ -324,8 +347,20 @@ export function composeProject({ profile, tokens, root, workdir, still = false }
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=${geometry.width}, height=${geometry.height}" />
-    <script src="${GSAP_CDN}"></script>
+    <script src="vendor/gsap.min.js"></script>
     <style>
+      @font-face {
+        font-family: "Arial";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Arial";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: ${geometry.width}px;
@@ -367,11 +402,6 @@ ${timelineScript(beats, staged, geometry, narratives, { still })}
         name: `hf-adapter-${(profile.caseId ?? 'case').replace(/[^a-z0-9-]/g, '-')}`,
         private: true,
         type: 'module',
-        scripts: {
-            dev: `npx --yes hyperframes@${HYPERFRAMES_VERSION} preview`,
-            check: `npx --yes hyperframes@${HYPERFRAMES_VERSION} check`,
-            render: `npx --yes hyperframes@${HYPERFRAMES_VERSION} render`,
-        },
     }, null, 2) + '\n', 'utf8')
     writeFileSync(path.join(workdir, 'narracao.txt'), narrationText(profile, beats), 'utf8')
     const stillAtSeconds = still ? Math.min(1.2, totalSeconds * 0.75) : null

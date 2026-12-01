@@ -93,6 +93,25 @@ class StudioAstryxFrontendTests(unittest.TestCase):
         st_bad, _, _ = self._get('/static/frontend/../../index.html')
         self.assertEqual(st_bad, 404)
 
+    def test_native_project_selector_is_wired_and_persisted(self):
+        with open(os.path.join(self.repo_root, 'tools', 'studio', 'index.html'), encoding='utf-8') as handle:
+            html = handle.read()
+        with open(os.path.join(self.repo_root, 'tools', 'studio', 'app.js'), encoding='utf-8') as handle:
+            app = handle.read()
+        self.assertIn('id="work-native-project"', html)
+        self.assertIn('renderers/hyperframes/compositions/marca-salao/reel-v4', html)
+        self.assertIn('function rendererConfigFromControls()', app)
+        self.assertIn('<option value="">Selecionar motor…</option>', html)
+        self.assertIn("const adapter = $('#work-renderer-select')?.value || '';", app)
+        self.assertNotIn("?.value || 'hyperframes'", app)
+        self.assertIn('if (!adapter) return null;', app)
+        self.assertIn('renderer.nativeProject', app)
+        self.assertIn("body: JSON.stringify({ workId: currentWork.id, renderer })", app)
+        self.assertIn("$('#work-native-project')?.addEventListener('input'", app)
+        self.assertIn('function videoDeliveryDirForRenderer(renderer)', app)
+        self.assertIn('currentWork.paths.hyperframesDeliveryDir', app)
+        self.assertIn('const videoOutputDir = videoDeliveryDirForRenderer(currentWork.renderer);', app)
+
     def test_review_package_panel_invalidates_on_package_change(self):
         path = os.path.join(
             self.repo_root, 'tools', 'studio', 'frontend', 'src', 'components', 'ReviewPackagePanel.jsx'

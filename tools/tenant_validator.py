@@ -124,6 +124,13 @@ def validate_against_schema(data: Any, schema: dict, path: str = "$") -> list[st
             errors.append(f"{path}: quantidade {len(data)} < minimo {schema['minItems']}")
         if "maxItems" in schema and len(data) > int(schema["maxItems"]):
             errors.append(f"{path}: quantidade {len(data)} > maximo {schema['maxItems']}")
+        if schema.get("uniqueItems") is True:
+            seen: set[str] = set()
+            for idx, item in enumerate(data):
+                key = json.dumps(item, sort_keys=True, ensure_ascii=False, default=repr)
+                if key in seen:
+                    errors.append(f"{path}[{idx}]: item duplicado nao permitido (uniqueItems)")
+                seen.add(key)
         item_schema = schema.get("items")
         if isinstance(item_schema, dict):
             for idx, item in enumerate(data):

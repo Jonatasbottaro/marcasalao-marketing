@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="square" id="card-1-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1080px; overflow: hidden; background: #121620; }
+      .hf-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 72px;
+        background: #121620;
+      }
+      .hf-card-bar {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 12px;
+        background: #F5C107;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        z-index: 2;
+      }
+      .hf-card-num {
+        position: absolute;
+        top: 56px; right: 72px;
+        z-index: 2;
+        color: #4F8CFF;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 40px;
+        opacity: 0;
+      }
+      .hf-card-title {
+        color: #F5F7FA;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 72px;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        opacity: 0;
+      }
+      .hf-card-sub {
+        color: #B4C0D2;
+        font-family: "Marca Salão Sans";
+        font-weight: bold;
+        font-size: 38px;
+        line-height: 1.3;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="card-2"
+      class="clip"
+      data-composition-id="card-2"
+      data-start="0"
+      data-duration="3"
+      data-track-index="0"
+      data-width="1080"
+      data-height="1080"
+      data-composition-variables='[
+        { "id": "num", "type": "string", "role": "content", "label": "Numero", "default": "02" },
+        { "id": "title", "type": "string", "role": "content", "label": "Titulo", "default": "Horários do dia" },
+        { "id": "sub", "type": "string", "role": "content", "label": "Sub", "default": "Cada horário no lugar certo." }
+      ]'
+      style="position: absolute; inset: 0;"
+    >
+      <div class="hf-card-bar" id="barEl"></div>
+      <div class="hf-card-num" id="numEl">02</div>
+      <div class="hf-card">
+        <h1 class="hf-card-title" id="titleEl">Horários do dia</h1>
+        <p class="hf-card-sub" id="subEl">Cada horário no lugar certo.</p>
+      </div>
+      <script>
+        (function () {
+          var vars = window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables() : {};
+          if (vars.num) document.getElementById('numEl').textContent = vars.num;
+          if (vars.title) document.getElementById('titleEl').textContent = vars.title;
+          if (vars.sub) document.getElementById('subEl').textContent = vars.sub;
+          var tl = gsap.timeline({ paused: true });
+          tl.fromTo('#barEl', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.out' }, 0);
+          tl.fromTo('#numEl', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.2);
+          tl.fromTo('#titleEl', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.3);
+          tl.fromTo('#subEl', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.5);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['card-2'] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

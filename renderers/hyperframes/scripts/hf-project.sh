@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Executa a CLI HyperFrames (binario da instalacao central em renderers/hyperframes)
-# dentro de um projeto de composicao, com caches confinados a <RAIZ>/.workspace/tmp/hf001.
+# dentro de um projeto de composicao, com caches em <RAIZ>/.workspace/tmp/<tarefa>.
+# HYPERFRAMES_TASK define a tarefa (padrao hf001).
 # Uso: bash renderers/hyperframes/scripts/hf-project.sh <dir-do-projeto> <comandos...>
 #      ex.: bash renderers/hyperframes/scripts/hf-project.sh compositions/marca-salao/x check
 set -euo pipefail

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ms-v4-hook" data-composition-duration="4">
+  <head><meta charset="UTF-8" /><title>Marca Salão — Abertura</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ms-v4-hook" data-duration="4" data-fps="30">
+        <style>
+          *, *::before, *::after { box-sizing: border-box; }
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            isolation: isolate;
+            color: #f5f7fa;
+            font-family: inherit;
+            background:
+              radial-gradient(circle at 76% 38%, rgba(79,140,255,.17), transparent 34%),
+              radial-gradient(circle at 16% 76%, rgba(245,193,7,.09), transparent 32%),
+              #121620;
+          }
+          .hk-grid {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background-image:
+              linear-gradient(rgba(181,192,210,.14) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(181,192,210,.14) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(to bottom, transparent, black 22%, black 70%, transparent);
+          }
+          .hk-orbit {
+            position: absolute;
+            left: 708px;
+            top: 410px;
+            width: 430px;
+            height: 430px;
+            border: 2px solid rgba(79,140,255,.4);
+            border-radius: 50%;
+            opacity: 0;
+          }
+          .hk-orbit::before {
+            content: "";
+            position: absolute;
+            left: 42px;
+            top: 42px;
+            width: 342px;
+            height: 342px;
+            border: 1px solid rgba(245,193,7,.3);
+            border-radius: 50%;
+          }
+          .hk-orbit::after {
+            content: "";
+            position: absolute;
+            left: 194px;
+            top: -8px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f5c107;
+            box-shadow: 0 0 30px rgba(245,193,7,.7);
+          }
+          .hk-header, .hk-footer {
+            position: absolute;
+            left: 120px;
+            right: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+          .hk-header { top: 140px; }
+          .hk-brand { display: flex; align-items: center; gap: 18px; }
+          .hk-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #f5c107;
+            box-shadow: inset 0 0 0 8px #121620;
+          }
+          .hk-brand-text { font-size: 28px; font-weight: 800; letter-spacing: .1em; }
+          .hk-badge {
+            padding: 10px 16px;
+            border: 1px solid rgba(245,193,7,.46);
+            border-radius: 999px;
+            color: #f5c107;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: .03em;
+          }
+          .hk-content { position: absolute; top: 340px; left: 160px; width: 760px; }
+          .hk-kicker {
+            display: inline-flex;
+            align-items: center;
+            color: #f5c107;
+            font-family: "Marca Salão Sans";
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: .02em;
+          }
+          .hf-catalog-typewriter { display: inline-flex; align-items: center; gap: 5px; }
+          .hf-catalog-typewriter span {
+            display: inline-block;
+            max-width: calc(var(--hf-type-progress, 1) * 100%);
+            overflow: hidden;
+            white-space: nowrap;
+          }
+          .hf-catalog-typewriter i {
+            display: block;
+            width: 3px;
+            height: 28px;
+            border-radius: 99px;
+            background: var(--hf-type-color, #f5c107);
+            opacity: var(--hf-caret-opacity, 1);
+          }
+          .hk-line-mask { overflow: hidden; padding: 8px 0 14px; }
+          .hk-line {
+            display: block;
+            font-size: 100px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -.06em;
+          }
+          .hk-highlight {
+            position: relative;
+            display: inline-block;
+            z-index: 0;
+            background-image: linear-gradient(#f5c107, #f5c107);
+            background-repeat: no-repeat;
+            background-position: left bottom;
+            background-size: calc(var(--hf-highlight-scale, 0) * 100%) .15em;
+          }
+          .hk-subline {
+            margin-top: 18px;
+            color: #b4c0d2;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.25;
+          }
+          .hk-window {
+            position: absolute;
+            left: 120px;
+            top: 720px;
+            width: 840px;
+            height: 360px;
+            overflow: hidden;
+            border: 1px solid rgba(181,192,210,.24);
+            border-radius: 30px;
+            background: #f7fbfa;
+            box-shadow: 0 38px 90px rgba(0,0,0,.42), 0 0 0 12px rgba(255,255,255,.025);
+          }
+          .hk-camera { position: absolute; inset: 0; }
+          .hk-chrome {
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 28px;
+            background: #eaf1ef;
+            border-bottom: 1px solid #d4dfdc;
+          }
+          .hk-dot { width: 12px; height: 12px; border-radius: 50%; background: #b5c4c0; }
+          .hk-dot:first-child { background: #f5c107; }
+          .hk-address {
+            margin-left: 18px;
+            color: #334a44;
+            font-family: "Marca Salão Sans";
+            font-size: 18px;
+          }
+          .hk-hero {
+            position: absolute;
+            left: 0;
+            top: 70px;
+            width: 100%;
+            height: 290px;
+            object-fit: contain;
+            object-position: center;
+          }
+          .hk-proofs {
+            position: absolute;
+            left: 120px;
+            right: 300px;
+            top: 1120px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+          }
+          .hk-proof {
+            padding: 22px 20px;
+            border: 1px solid rgba(181,192,210,.18);
+            border-radius: 18px;
+            background: rgba(34,44,64,.58);
+          }
+          .hk-proof b { display: block; color: #f5c107; font-size: 28px; letter-spacing: .08em; }
+          .hk-proof span { display: block; margin-top: 8px; color: #f5f7fa; font-size: 28px; font-weight: 700; }
+          .hk-footer { bottom: 600px; color: #8e9db4; font-family: "Marca Salão Sans"; font-size: 28px; letter-spacing: .04em; }
+          .hk-footer b { color: #f5c107; font-weight: 700; }
+        </style>
+
+        <div class="hk-grid"></div>
+        <div class="hk-orbit" data-layout-allow-overflow></div>
+        <header class="hk-header" data-layout-allow-safe-zone>
+          <div class="hk-brand"><span class="hk-mark"></span><span class="hk-brand-text">MARCA SALÃO</span></div>
+          <span class="hk-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <main class="hk-content">
+          <div class="hk-kicker hf-catalog-typewriter" id="hk-typewriter"><span data-layout-ignore>Organização que aparece</span><i></i></div>
+          <div class="hk-line-mask" data-layout-allow-overflow><div class="hk-line" id="hk-line-a">Sua agenda,</div></div>
+          <div class="hk-line-mask" data-layout-allow-overflow><div class="hk-line hk-highlight hf-inline-highlight" id="hk-line-b">mais organizada.</div></div>
+          <div class="hk-subline" id="hk-subline">Veja o dia do seu salão com clareza.</div>
+        </main>
+        <section class="hk-window" id="hk-window" aria-label="Painel demonstrativo Studio Bella">
+          <div class="hk-camera" id="hk-camera" data-layout-allow-overflow>
+            <div class="hk-chrome"><span class="hk-dot"></span><span class="hk-dot"></span><span class="hk-dot"></span><span class="hk-address" data-layout-ignore>Meu Salão · Demonstração</span></div>
+            <img class="hk-hero" src="assets/hook-hero-safe.jpg" alt="Boas-vindas ao salão fictício Studio Bella" />
+          </div>
+        </section>
+        <div class="hk-proofs" aria-label="Recursos apresentados">
+          <div class="hk-proof"><b>01</b><span>Semana</span></div>
+          <div class="hk-proof"><b>02</b><span>Horários</span></div>
+          <div class="hk-proof"><b>03</b><span>Agenda</span></div>
+        </div>
+        <footer class="hk-footer" data-layout-allow-safe-zone><span>STUDIO BELLA · DADOS FICTÍCIOS</span><span><b>01</b> / 05</span></footer>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo(".hk-grid", { opacity: 0 }, { opacity: .16, duration: 1.1, ease: "power2.out" }, 0);
+            tl.fromTo(".hk-orbit", { opacity: 0, scale: .72, rotation: 18 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.4, ease: "power3.out" }, .15);
+            tl.fromTo("#hk-typewriter", { "--hf-type-progress": 0 }, { "--hf-type-progress": 1, duration: 1.25, ease: "steps(29)" }, .2);
+            tl.to("#hk-typewriter i", { "--hf-caret-opacity": .18, duration: .22, repeat: 7, yoyo: true, ease: "none" }, .25);
+            tl.fromTo("#hk-line-a", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .78, ease: "power3.out" }, .55);
+            tl.fromTo("#hk-line-b", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .82, ease: "power3.out" }, .72);
+            tl.fromTo("#hk-line-b", { "--hf-highlight-scale": 0 }, { "--hf-highlight-scale": 1, duration: .62, ease: "power3.out" }, 1.35);
+            tl.fromTo("#hk-subline", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .62, ease: "power3.out" }, 1.1);
+            tl.fromTo("#hk-window", { y: 72, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .9, ease: "power3.out" }, 1.05);
+            tl.fromTo("#hk-camera", { x: 0, scale: 1 }, { x: -10, scale: 1.065, duration: 2.35, ease: "sine.inOut" }, 1.45);
+            tl.fromTo(".hk-proof", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .1, ease: "power3.out" }, 2.05);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ms-v4-hook"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

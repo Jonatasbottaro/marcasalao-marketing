@@ -1,0 +1,84 @@
+<!--
+  CTA scene — Marca Salão HF-004
+  Card de marca com convite centrado, sem aparência de botão
+-->
+<div
+  id="cta"
+  class="clip"
+  data-start="16"
+  data-duration="4"
+  data-track-index="0"
+  data-composition-id="cta"
+  data-composition-variables='[
+    { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Conheça o Marca Salão" },
+    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "marcasalao.com.br" },
+    { "id": "bgColor", "type": "color", "role": "style", "label": "Background", "default": "#121620" },
+    { "id": "primaryColor", "type": "color", "role": "style", "label": "Primary", "default": "#F5C107" }
+  ]'
+>
+  <style>
+    .hf-cta-card {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 80%;
+      max-width: 800px;
+    }
+    .hf-cta-badge {
+      background: var(--primary-color, #F5C107);
+      color: #121620;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .hf-cta-headline {
+      color: #F5F7FA;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hf-cta-subline {
+      color: #B4C0D2;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+  </style>
+
+  <div class="hf-cta-card">
+    <div class="hf-cta-badge" id="badgeEl"></div>
+    <h2 class="hf-cta-headline" id="headlineEl"></h2>
+    <p class="hf-cta-subline" id="sublineEl"></p>
+  </div>
+
+  <script>
+    (function() {
+      var vars = window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+      var root = document.getElementById('cta');
+      root.style.setProperty('--bg-color', vars.bgColor || '#121620');
+      root.style.setProperty('--primary-color', vars.primaryColor || '#F5C107');
+
+      document.getElementById('badgeEl').textContent = vars.badge || 'MARCA SALÃO';
+      document.getElementById('headlineEl').textContent = vars.headline || 'Conheça o Marca Salão';
+      document.getElementById('sublineEl').textContent = vars.subline || 'marcasalao.com.br';
+    })();
+  </script>
+
+  <!-- Timeline integration:
+  tl.fromTo('#cta .hf-cta-badge', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0);
+  tl.fromTo('#cta .hf-cta-headline', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.08);
+  tl.fromTo('#cta .hf-cta-subline', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.18);
+  tl.to('#cta .hf-cta-badge, #cta .hf-cta-headline, #cta .hf-cta-subline', { opacity: 0, duration: 0.4, ease: 'power2.in' }, 3.5);
+  -->
+</div>

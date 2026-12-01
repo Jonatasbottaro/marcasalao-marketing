@@ -147,6 +147,12 @@ function normalizeText(value) {
         .replace(/[\u0300-\u036f]/g, '')
 }
 
+export function validateNativeProjectHash(tenant, projectHash) {
+    const policy = tenant.guardrails.hyperframes
+    const allowed = policy?.nativeProjectSha256Allowlist
+    return Array.isArray(allowed) && allowed.includes(projectHash)
+}
+
 /**
  * Valida textos do pedido contra as alegacoes proibidas do guardrails.json.
  * Varre caption (texto em tela), title (titulo sobreposto) e narration (roteiro

@@ -577,6 +577,17 @@ def _normalize_renderer(value, default=DEFAULT_RENDERER_ADAPTER):
     return adapter if adapter in VALID_RENDERER_ADAPTERS else default
 
 
+def _normalize_renderer_config(value, default=DEFAULT_RENDERER_ADAPTER):
+    adapter = _normalize_renderer(value, default)
+    native_project = value.get('nativeProject') if isinstance(value, dict) else None
+    if adapter != 'hyperframes' or not isinstance(native_project, str) or not native_project.strip():
+        return {'adapter': adapter}
+    native_project = native_project.strip().replace('\\', '/')
+    if os.path.isabs(native_project) or '..' in native_project.split('/'):
+        raise ValueError('projeto nativo deve ser um caminho relativo dentro da raiz')
+    return {'adapter': adapter, 'mode': 'native', 'nativeProject': native_project}
+
+
 def tenant_hyperframes_ready(root, tenant_id):
     """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails)."""
     tid = str(tenant_id or '').strip()
@@ -662,6 +673,56 @@ class Studio:
 
     def rel(self, path):
         return os.path.relpath(path, self.root).replace(os.sep, '/')
+
+    def validate_native_project(self, value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('informe o projeto nativo HyperFrames')
+        normalized = value.strip().replace('\\', '/')
+        if os.path.isabs(normalized) or '..' in normalized.split('/'):
+            raise ValueError('projeto nativo deve ser um caminho relativo dentro da raiz')
+        project_abs = self.confine(normalized)
+        if not os.path.isdir(render_local.fs_path(project_abs)):
+            raise ValueError(f'projeto nativo ausente: {normalized}')
+        if not os.path.isfile(render_local.fs_path(os.path.join(project_abs, 'index.html'))):
+            raise ValueError(f'projeto nativo sem index.html: {normalized}')
+        return self.rel(project_abs)
+
+    def native_project_inventory(self, value):
+        project_rel = self.validate_native_project(value)
+        project_abs = self.confine(project_rel)
+        files = []
+        for dirpath, dirnames, filenames in os.walk(project_abs):
+            kept_dirs = []
+            for name in dirnames:
+                candidate = os.path.join(dirpath, name)
+                if name == '.hyperframes':
+                    continue
+                if os.path.islink(candidate):
+                    raise ValueError(f'projeto nativo contem symlink: {self.rel(candidate)}')
+                kept_dirs.append(name)
+            dirnames[:] = sorted(kept_dirs)
+            for name in sorted(filenames):
+                abs_path = os.path.join(dirpath, name)
+                if os.path.islink(abs_path):
+                    raise ValueError(f'projeto nativo contem symlink: {self.rel(abs_path)}')
+                rel_path = os.path.relpath(abs_path, project_abs).replace(os.sep, '/')
+                files.append({
+                    'path': rel_path,
+                    'sha256': render_local.sha256_file(abs_path),
+                    'bytes': os.path.getsize(abs_path),
+                })
+        if not any(item['path'] == 'index.html' for item in files):
+            raise ValueError(f'projeto nativo sem index.html: {project_rel}')
+        files.sort(key=lambda item: item['path'])
+        digest = hashlib.sha256()
+        for item in files:
+            digest.update(item['path'].encode('utf-8'))
+            digest.update(b'\0')
+            with open(render_local.fs_path(os.path.join(project_abs, item['path'])), 'rb') as handle:
+                for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+                    digest.update(chunk)
+            digest.update(b'\0')
+        return {'path': project_rel, 'sha256': digest.hexdigest(), 'files': files}
 
     def host_ok(self, host_header):
         if not host_header:
@@ -1770,6 +1831,9 @@ class Studio:
             default_adapter = PREFERRED_RENDERER_ADAPTER if ready else DEFAULT_RENDERER_ADAPTER
         else:
             default_adapter = DEFAULT_RENDERER_ADAPTER
+        renderer_config = _normalize_renderer_config(requested_renderer, default_adapter)
+        if renderer_config.get('nativeProject'):
+            renderer_config['nativeProject'] = self.validate_native_project(renderer_config['nativeProject'])
         work_doc = {
             'schemaVersion': 1,
             'id': work_id,
@@ -1779,7 +1843,7 @@ class Studio:
             'tenantId': tenant_id,
             'autoPublish': False,
             'captionsMode': _normalize_captions_mode(body.get('captionsMode')),
-            'renderer': {'adapter': _normalize_renderer(requested_renderer, default_adapter)},
+            'renderer': renderer_config,
             'brand': {
                 'brandName': brand['brandName'],
                 'monogram': brand['monogram'],
@@ -1896,14 +1960,22 @@ class Studio:
                 body.get('captionsMode'), work.get('captionsMode') or 'burned')
 
         if 'renderer' in body:
-            current = (work.get('renderer') or {}).get('adapter') if isinstance(work.get('renderer'), dict) else None
-            requested = _normalize_renderer(body.get('renderer'), current or DEFAULT_RENDERER_ADAPTER)
+            current_renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {'adapter': DEFAULT_RENDERER_ADAPTER}
+            current = current_renderer.get('adapter') or DEFAULT_RENDERER_ADAPTER
+            requested_value = body.get('renderer')
+            if isinstance(requested_value, str) and _normalize_renderer(requested_value, current) == current:
+                renderer_config = dict(current_renderer)
+            else:
+                renderer_config = _normalize_renderer_config(requested_value, current)
+            requested = renderer_config['adapter']
             if requested == 'hyperframes':
                 ready, reason = tenant_hyperframes_ready(
                     self.root, work.get('tenantId') or self._resolve_tenant_id(work_id=work_id))
                 if not ready:
                     raise ValueError(reason)
-            work['renderer'] = {'adapter': requested}
+            if renderer_config.get('nativeProject'):
+                renderer_config['nativeProject'] = self.validate_native_project(renderer_config['nativeProject'])
+            work['renderer'] = renderer_config
 
         if isinstance(body.get('videoRequest'), dict):
             vreq = dict(body['videoRequest'])
@@ -1941,7 +2013,7 @@ class Studio:
                 self.root, work.get('tenantId') or self._resolve_tenant_id(work_id=work_id))
             if not ok:
                 raise ValueError(reason)
-        return self.save_work({'workId': work_id, 'renderer': {'adapter': adapter}})
+        return self.save_work({'workId': work_id, 'renderer': body.get('renderer')})
 
     def hyperframes_readiness(self):
         ok, reason = studio_queue.hyperframes_runtime_ready(self.root)
@@ -1974,14 +2046,21 @@ class Studio:
             raise ValueError(f'trabalho {work_id} sem rascunho de video salvo com cenas')
         tmp = self._write_temp_request(vreq)
         run_dir = tempfile.mkdtemp(prefix='hf-preview-', dir=self.standalone_previews_dir)
+        renderer = opened['work'].get('renderer') if isinstance(opened['work'].get('renderer'), dict) else {}
+        native_project = renderer.get('nativeProject') if renderer.get('adapter') == 'hyperframes' else None
+        tenant_id = opened['work'].get('tenantId') or self._resolve_tenant_id({}, work_id=work_id)
         cmd = [
             sys.executable,
             os.path.join(self.tools, 'render_hyperframes.py'),
             '--input', tmp,
             '--root', self.root,
-            '--workdir', run_dir,
+            '--tenant', tenant_id,
             '--skip-render',
         ]
+        if native_project:
+            cmd.extend(['--native-project', self.validate_native_project(native_project)])
+        else:
+            cmd.extend(['--workdir', run_dir])
         if profile_id:
             cmd.extend(['--profile', profile_id])
         try:
@@ -1990,13 +2069,17 @@ class Studio:
                 timeout=240)
         except subprocess.TimeoutExpired:
             raise RuntimeError('previa HyperFrames excedeu o tempo limite (240s)')
-        lines = [line for line in (res.stdout or '').strip().splitlines() if line.strip()]
+        output = (res.stdout or '').strip()
         verdict = None
-        if lines:
+        if output:
             try:
-                verdict = json.loads(lines[-1])
+                verdict = json.loads(output)
             except ValueError:
-                verdict = None
+                lines = output.splitlines()
+                try:
+                    verdict = json.loads(lines[-1])
+                except ValueError:
+                    verdict = None
         return {
             'returncode': res.returncode,
             'verdict': verdict,
@@ -2127,6 +2210,9 @@ class Studio:
                         os.remove(path)
                     except OSError:
                         pass
+            native_stage_dir = job.get('nativeStageDir')
+            if native_stage_dir and os.path.isdir(native_stage_dir):
+                shutil.rmtree(native_stage_dir, ignore_errors=True)
             status = 'completed' if code == 0 else 'failed'
             error_summary = None
             if status != 'completed':
@@ -2194,7 +2280,15 @@ class Studio:
                 strict_editorial=False)
         if not preflight['ok']:
             raise PreflightBlocked(preflight)
+        output_abs = self.confine_workspace(output_dir_rel)
+        out_rel = self.rel(output_abs)
         export_lineage = None
+        work_renderer = {}
+        modality = 'video'
+        native_snapshot = None
+        native_stage_dir = None
+        native_project_stage = None
+        resolved_tenant_id = None
         if work_id:
             save_payload = {'workId': work_id}
             if kind == 'carousel':
@@ -2204,30 +2298,59 @@ class Studio:
                 if motion_plan is not None:
                     save_payload['motionPlan'] = motion_plan
             saved_work = self.save_work(save_payload)['work']
+            if kind == 'carousel':
+                modality = 'carousel'
+            elif motion_plan is not None:
+                modality = 'motion'
+            elif kind == 'video':
+                work_renderer = saved_work.get('renderer') if isinstance(saved_work.get('renderer'), dict) else {}
+                if work_renderer.get('adapter') == 'hyperframes':
+                    modality = 'hyperframes'
+                    resolved_tenant_id = self._resolve_tenant_id({}, work_id=work_id)
+                    ready, reason = tenant_hyperframes_ready(self.root, resolved_tenant_id)
+                    if not ready:
+                        raise ValueError(reason)
+                    native_project = work_renderer.get('nativeProject')
+                    if native_project:
+                        native_snapshot = self.native_project_inventory(native_project)
+                        native_stage_dir = tempfile.mkdtemp(prefix='hf-native-', dir=self.drafts_dir)
+                        try:
+                            native_project_stage = self.queue._stage_frozen_native_project(
+                                {'nativeProject': native_snapshot}, native_stage_dir)
+                        except Exception:
+                            shutil.rmtree(native_stage_dir, ignore_errors=True)
+                            raise
             req_snapshot = json.loads(json.dumps(request))
             if isinstance(req_snapshot, dict):
                 req_snapshot['project'] = saved_work['project']
             plan_snapshot = json.loads(json.dumps(motion_plan)) if motion_plan is not None else None
             if isinstance(plan_snapshot, dict) and isinstance(req_snapshot, dict) and req_snapshot.get('id'):
                 plan_snapshot['requestId'] = req_snapshot['id']
+            renderer_snapshot = None
+            if modality == 'hyperframes':
+                renderer_snapshot = json.loads(json.dumps(work_renderer))
+            elif modality in ('video', 'motion'):
+                renderer_snapshot = {'adapter': 'ffmpeg'}
             export_lineage = {
-                'modality': 'carousel' if kind == 'carousel' else ('motion' if motion_plan is not None else 'video'),
+                'modality': modality,
                 'request': req_snapshot,
                 'motionPlan': plan_snapshot,
                 'mediaOrigins': studio_review._hash_media_list(self, (req_snapshot or {}).get('media', [])),
+                'nativeProject': native_snapshot,
+                'renderer': renderer_snapshot,
             }
 
-        output_abs = self.confine_workspace(output_dir_rel)
-        out_rel = self.rel(output_abs)
         tmp = self._write_temp_request(request)
         plan_tmp = None
         render_tool = self._tool_for(kind)
-        if kind == 'video' and work_id:
-            work_renderer = saved_work.get('renderer') if isinstance(saved_work.get('renderer'), dict) else {}
-            if work_renderer.get('adapter') == 'hyperframes':
-                render_tool = 'render_hyperframes.py'
+        if modality == 'hyperframes':
+            render_tool = 'render_hyperframes.py'
         cmd = [sys.executable, os.path.join(self.tools, render_tool),
                '--input', tmp, '--root', self.root, '--output-dir', output_abs, '--json']
+        if render_tool == 'render_hyperframes.py' and resolved_tenant_id:
+            cmd.extend(['--tenant', resolved_tenant_id])
+        if render_tool == 'render_hyperframes.py' and native_project_stage:
+            cmd.extend(['--native-project', native_project_stage])
         if profile:
             cmd.extend(['--profile', profile])
         if motion_plan is not None and kind == 'video':
@@ -2236,6 +2359,8 @@ class Studio:
         effective_captions_mode = _normalize_captions_mode(captions_mode) if captions_mode else None
         if effective_captions_mode is None and work_id:
             effective_captions_mode = _normalize_captions_mode(saved_work.get('captionsMode') or 'burned')
+        if modality == 'hyperframes':
+            effective_captions_mode = 'clean'
         if effective_captions_mode == 'clean' and kind != 'carousel':
             cmd.append('--clean')
         job_id = uuid.uuid4().hex[:12]
@@ -2243,14 +2368,25 @@ class Studio:
         err_path = os.path.join(self.drafts_dir, f'job-{job_id}.err.log')
         out_handle = open(out_path, 'w', encoding='utf-8')
         err_handle = open(err_path, 'w', encoding='utf-8')
-        proc = subprocess.Popen(
-            cmd, stdout=out_handle, stderr=err_handle, stdin=subprocess.DEVNULL, text=True,
-            encoding='utf-8', errors='replace',
-        )
+        try:
+            proc = subprocess.Popen(
+                cmd, stdout=out_handle, stderr=err_handle, stdin=subprocess.DEVNULL, text=True,
+                encoding='utf-8', errors='replace',
+            )
+        except Exception:
+            out_handle.close()
+            err_handle.close()
+            for path in (tmp, plan_tmp, out_path, err_path):
+                if path and os.path.exists(path):
+                    os.remove(path)
+            if native_stage_dir:
+                shutil.rmtree(native_stage_dir, ignore_errors=True)
+            raise
         started_at = now_iso()
         job = {
             'jobId': job_id, 'proc': proc, 'tmp': tmp, 'plan_tmp': plan_tmp,
-            'outputDir': out_rel, 'profile': profile, 'kind': kind, 'workId': work_id,
+            'outputDir': out_rel, 'profile': profile, 'kind': kind, 'modality': modality,
+            'workId': work_id, 'nativeStageDir': native_stage_dir,
             'exportLineage': export_lineage,
             'status': 'running', 'result': None, 'returncode': None,
             'out': out_path, 'err': err_path, 'out_handle': out_handle, 'err_handle': err_handle,

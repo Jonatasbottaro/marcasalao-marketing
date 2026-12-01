@@ -366,6 +366,7 @@ class RecordingCutsStudioTest(StudioTestBase):
             'id': self.work_id, 'name': 'Trabalho de cortes', 'project': PROJECT_MS,
             'renderer': {'adapter': 'ffmpeg'},
             'template': 'blank', 'overwrite': True,
+            'renderer': {'adapter': 'ffmpeg'},
         })
         self.assertEqual(status, 200, data)
         self.fixture = os.path.join(self.dir, 'gravacao-fixture.mp4')
