@@ -116,6 +116,18 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   classificação é efeito do desenho do doctor (varre só `02-reels-shorts/deliveries/<tenant>/<slug>/`,
   `workspace_doctor.py:69,:455`), com ponto cego de extensões (`:77`). Nenhum arquivo foi movido ou
   apagado.
+- **Terceiros, licenças e portabilidade (A-07/A-11/A-12):**
+  [../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md](../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md)
+  mede localmente, sem rede, o que está versionado: GSAP **3.15.0** sob Standard License em 4 cópias
+  idênticas (`4408f4ab…`) mais uma 5ª divergente fora da árvore de render; Arimo OFL 1.1 com
+  `ARIMO-LICENSE.txt` repetido em 3 pastas; histogramas dos 4 `package-lock.json` — LGPL apenas nos
+  binários opcionais `@img/sharp-libvips-*` e MPL apenas em `lightningcss`; `hyperframes 0.9.103` é
+  **Apache-2.0** no lock, mas **`@hyperframes/producer` não tem campo `license`** → UNCONFIRMED; FFmpeg
+  9.1 self-reportado GPL-3.0+ com **checksum não pinado** no bootstrap; e **22 dos 31** diretórios de
+  skills sem entrada no `skills-lock.json`. Achado novo de nomenclatura: `compose.mjs:372,378` registra
+  o Arimo sob o nome `"Arial"`, enquanto `compositions/marca-salao/card-1.html:9,15` usa
+  `"Marca Salão Sans"` — os 5 brand-kits declaram `"Arial"` em `brand-kit.json:34`. Nada foi alterado:
+  é decisão de marca, não técnica.
 
 ### Estado da estação e do ambiente (N-001, 01/12/2026)
 

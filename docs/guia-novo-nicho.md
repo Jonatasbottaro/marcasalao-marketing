@@ -15,9 +15,16 @@ Este guia mostra como adicionar um **4º, 5º ou N-ésimo projeto/nicho** na fá
 
 ## Pré-requisitos locais
 
-- Python 3.12+ (ou o ambiente em `.workspace/tools/venv/Scripts/python.exe`)
-- `ffmpeg` e `ffprobe` no `PATH` (ou em `.workspace/tools/ffmpeg/`)
+- **Python 3.12+** — o piso é o mesmo dos workflows de CI (`python-version: '3.12'`). Em venv do workspace:
+  `.workspace/tools/venv/Scripts/python.exe` no Windows, `.workspace/tools/venv/bin/python3` em POSIX.
+- **`ffmpeg` e `ffprobe`** no `PATH` ou em `<RAIZ>/.workspace/tools/ffmpeg/`. O instalador portátil
+  (`python tools/bootstrap_ffmpeg.py`) atende Windows; em POSIX, exponha pelo `PATH` — o script devolve
+  `unsupported_platform` e não tenta baixar.
+- **Node 22 ou 24** só se for rodar os gates TypeScript (`release_check` sem `--skip-ts`): as faixas
+  declaradas são `>=22 <25` (`platform/`, `orchestration/temporal/`). Cadastrar tenant é trabalho Python.
 - Todos os arquivos criados estritamente dentro da raiz do checkout (`<RAIZ>`).
+- Ambiente de estação nova ou worktree: seção "Runbook de ambiente" de
+  [guia-painel-video-studio.md](guia-painel-video-studio.md).
 
 ---
 

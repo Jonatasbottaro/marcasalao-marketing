@@ -30,8 +30,16 @@ onde contradisserem esta, prevalece esta.
    [../guia-painel-video-studio.md](../guia-painel-video-studio.md); contrato coberto por
    `tools/tests/test_studio_readiness.py` (12 casos, faixa `fast`). O que **não** foi feito:
    validação em Linux/macOS nesta estação (ver limitação declarada pela própria advisory).
-5. **Licenças e componentes de terceiros (A-07):** inventário de GSAP, `@hyperframes/*`,
-   FFmpeg e fontes Arial/Arimo, com `THIRD_PARTY_NOTICES` onde houver evidência.
+5. **Licenças e componentes de terceiros (A-07):** **inventário feito (01/12/2026)** em
+   [../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md](../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md)
+   — GSAP 3.15.0 (Standard License, 4 cópias idênticas + 1 divergente), Arimo OFL 1.1, FFmpeg 9.1
+   (GPL-3.0+ auto-declarada, checksum não pinado), histogramas dos 4 `package-lock.json` e o gap do
+   `skills-lock.json` (22 de 31 skills sem procedência registrada). **Nenhum `THIRD_PARTY_NOTICES` foi
+   criado**: ele leria como "clareamento aprovado", e três pontos seguem sem evidência local —
+   `@hyperframes/producer` sem campo `license` no lock, a licença do upstream `vtake-skills` (só há
+   `NOTICE.md` de atribuição) e a política sobre LGPL (`@img/sharp-libvips-*` opcionais) e MPL
+   (`lightningcss`). As 6 decisões numeradas do titular estão na §7 do inventário; a de nomenclatura
+   tipográfica (Arial × `"Marca Salão Sans"`) é a que trava a NS-001 comercialmente.
 6. **Mídias órfãs (A-06):** oito ocorrências preexistentes classificadas, sem exclusão, até
    decisão do titular. Causa e evidência escritas em
    [../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md):

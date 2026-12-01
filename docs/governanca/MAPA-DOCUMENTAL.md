@@ -8,9 +8,11 @@ canônica relacionada e ação desta consolidação. Política de manutenção:
 > **Nota de cobertura (01/12/2026, N-001).** O cabeçalho acima continua descrevendo a varredura de
 > 22/11/2026, que é o inventário original e não foi refeito por inteiro. A integração HyperFrames
 > (#36 `3235d838`, #37 `a9b49a43`, #38 `f07c1c9a`) e a operação N-001 acrescentaram documentos que
-> entram aqui **aditivamente**, sem reescrever as linhas históricas: os quatro documentos de
-> `docs/auditorias/` da seção 3 (incluindo `NS-001-PRONTIDAO-COMERCIAL.md`, que já existia mas **não
-> estava indexado**), `docs/decisoes/MKT-VIDEO-002`, `MKT-VIDEO-003`, `MKT-BRAND-001` e
+> entram aqui **aditivamente**, sem reescrever as linhas históricas: os documentos de
+> `docs/auditorias/` desta operação — `AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001`,
+> `MIDIAS-ORFAS-E-GATES-N001` e `INVENTARIO-TERCEIROS-E-LICENCAS-N001` (todos os três criados em
+> 01/12/2026), além de `NS-001-PRONTIDAO-COMERCIAL.md`, que já existia mas **não estava indexado** —,
+> `docs/decisoes/MKT-VIDEO-002`, `MKT-VIDEO-003`, `MKT-BRAND-001` e
 > `docs/governanca/CI-E-PRS.md` §7. Uma varredura completa da base `f07c1c9a` é pendência própria,
 > declarada em [../contexto/PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md); enquanto ela não é
 > feita, **este mapa é índice, não prova de completude**.
@@ -77,6 +79,7 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` | Auditoria de prontidão comercial da campanha | propria | vigente (retificada em B2 por MKT-BRAND-001) | `tenants/marcasalao/campaigns/` | **estava fora deste mapa**; indexado em N-001 |
 | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` | Mapa modular, três motores, duplicações D1–D8, propostas P1–P6 | propria | **novo/vigente na branch** (base `f07c1c9a`) | `tools/`, `platform/`, `renderers/hyperframes/` | criado em N-001; linhas conferidas por leitura, sem execução de testes nessa seção |
 | `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` | Causa das mídias órfãs, cegueira de extensões, resultado do release audit | propria | **novo/vigente na branch** (base `f07c1c9a`) | `tools/workspace_doctor.py`, `tools/release_audit.py` | criado em N-001; evidência local de estação, não estado do remoto |
+| `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` | Ativos vendorados com SHA-256, licenças dos 4 lockfiles, FFmpeg, gap de procedência das skills, Arial × Arimo, portabilidade residual | propria | **novo/vigente na branch** (base `f07c1c9a`) | `renderers/hyperframes/`, `*/package-lock.json`, `.agents/`, `tools/bootstrap_ffmpeg.py`, `tenants/*/brand-kit.json` | criado em N-001; medido localmente sem rede; onde falta evidência está `UNCONFIRMED` |
 
 ## 4. Dependências de caminho em código (não mover)
 
