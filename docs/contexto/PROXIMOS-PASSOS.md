@@ -14,8 +14,13 @@ onde contradisserem esta, prevalece esta.
 2. **Homologar a primeira campanha real ponta a ponta** no motor vigente (HyperFrames +
    VIDEO CLEAN), com QA, pacote de entrega e revisão humana. Nenhum piloto atual chegou a
    "campanha aprovada para publicação".
-3. **Resolver A-03 (destino e CTA da NS-001)** — decisão do titular, não técnica. Alternativas
-   e consequências em [../auditorias/](../auditorias/) e na seção NS-001 de ESTADO-ATUAL.md.
+3. **Resolver A-03 (destino e CTA da NS-001)** — decisão do titular, não técnica. As alternativas
+   **A–D com esforço, risco e impacto comercial** estão na §5 de
+   [../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md),
+   que também corrige a base de 26/11: hoje existe **PR #74 em rascunho** no `Salao02` (landing +
+   atribuição UTM + `registration_completed`), mas **a produção segue com `/conheca-a-agenda` 404** e a
+   home não cita "Marca Salão" — falta **revisão humana, merge e deploy**, não desenvolvimento. Antes de
+   publicar é preciso dizer **qual** NS-001 (fábrica 6/30,0 s ou revisão Studio Bella 7/47,0 s).
 
 ### Estabilização
 

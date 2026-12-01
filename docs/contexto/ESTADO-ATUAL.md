@@ -128,6 +128,20 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   o Arimo sob o nome `"Arial"`, enquanto `compositions/marca-salao/card-1.html:9,15` usa
   `"Marca Salão Sans"` — os 5 brand-kits declaram `"Arial"` em `brand-kit.json:34`. Nada foi alterado:
   é decisão de marca, não técnica.
+- **Pipeline operacional, multi-marca e NS-001 (CP-08):**
+  [../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md)
+  executa `factory_cli list`/`pipeline --all --skip-render` e `release_audit` nesta estação: 5 tenants e
+  14 campanhas passam nos 9 stages, com **10 entregas de 0 faixas de áudio e 4 com faixa silenciosa
+  `anullsrc`** (Multitrack Hub declara `allowAudioTrack: true`) — todos os 14 manifestos ainda exigem
+  `.srt`, a pendência **A-15**. O `release-gate` reprova **só por estado de estação**: 8 × `MIDIA_ORFA`
+  (as mídias de `operacao-resultado-23/24` do item A-06 acima) e 84 × `MIDIA_AUSENTE` (as cópias de
+  `.workspace/archives/` das campanhas não existem nesta máquina); o CI com o mesmo `--strict` passa
+  porque `_check_manifest_integrity` retorna vazio sem archives (`release_audit.py:602-607`). Achados
+  novos: existem **dois objetos NS-001** — a campanha da fábrica (6 cenas/30,0 s) e a peça de revisão
+  Studio Bella (7 cenas/47,0 s, que é a aprovada em 24/11) — e **`tools/script_to_subtitles.py` não tem
+  nenhum importador** no repositório. Estado do app re-medido pela API: **PR #74 em rascunho** com
+  landing + UTMs + `registration_completed`, **sem check-runs na head** e **não mesclado**; produção
+  ainda com `/conheca-a-agenda` **404** e a home sem nenhuma ocorrência visível de "Marca Salão".
 
 ### Estado da estação e do ambiente (N-001, 01/12/2026)
 
@@ -143,8 +157,13 @@ Medido por execução nesta máquina, não presumido:
   `skills-lock.json`, `.qoder/`). Um fast-forward aqui poderia sobrescrever isso, e a operação não tem
   autorização para tocar estado de outra sessão. A modificação em `render_local.py` é uma cadeia de
   legendas que acrescenta `scale=out_range=limited,format=yuv420p` depois do `subtitles` (observação de
-  outra sessão sobre o FFmpeg 9 remarcar o quadro como full-range) — **não** integrada, **não** testada
-  por esta operação. Decisão pendente do titular: integrar ou descartar antes de atualizar o principal.
+  outra sessão sobre o FFmpeg 9 remarcar o quadro como full-range). **Correção de 01/12/2026:** a cadeia
+  **já está integrada em `origin/main`** (`tools/render_local.py:638` e `:641`, com o mesmo comentário),
+  em forma mais geral — o remoto tem o ramo `if burn_captions:` e um `else` que aplica a mesma conversão
+  sem legenda. A edição local acrescenta linhas idênticas às do remoto sobre uma base 151 commits mais
+  antiga, ou seja: é **redundante em relação ao remoto**, não trabalho perdido. Esta operação não a
+  executou nem moveu nada. Decisão pendente do titular: ao atualizar o principal, descartar a edição
+  local conferindo antes se o diff da sessão restante não contém mais nada (hoje contém só isto).
 - **Ferramentas locais:** FFmpeg/FFprobe 9.1-essentials_build (gyan.dev) em
   `<RAIZ>/.workspace/tools/ffmpeg/`, compartilhados com as worktrees pela consulta à raiz principal;
   Python 3.15.2 e Node 26.13.1 ativos, enquanto o CI declara 3.12 e Node 22/24.

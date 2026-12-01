@@ -10,8 +10,10 @@ canônica relacionada e ação desta consolidação. Política de manutenção:
 > (#36 `3235d838`, #37 `a9b49a43`, #38 `f07c1c9a`) e a operação N-001 acrescentaram documentos que
 > entram aqui **aditivamente**, sem reescrever as linhas históricas: os documentos de
 > `docs/auditorias/` desta operação — `AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001`,
-> `MIDIAS-ORFAS-E-GATES-N001` e `INVENTARIO-TERCEIROS-E-LICENCAS-N001` (todos os três criados em
-> 01/12/2026), além de `NS-001-PRONTIDAO-COMERCIAL.md`, que já existia mas **não estava indexado** —,
+> `MIDIAS-ORFAS-E-GATES-N001`, `INVENTARIO-TERCEIROS-E-LICENCAS-N001` e
+> `PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001` (todos os quatro criados em
+> 01/12/2026), além de `NS-001-PRONTIDAO-COMERCIAL.md`, que já existia mas **não estava indexado** e
+> recebeu em 01/12/2026 uma nota de atualização de estado (não reescrita) —,
 > `docs/decisoes/MKT-VIDEO-002`, `MKT-VIDEO-003`, `MKT-BRAND-001` e
 > `docs/governanca/CI-E-PRS.md` §7. Uma varredura completa da base `f07c1c9a` é pendência própria,
 > declarada em [../contexto/PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md); enquanto ela não é
@@ -76,10 +78,11 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `docs/historico/README.md` + 13 aceites | Registros de sessão e aceite | historico | histórico | — | mantidos |
 | `docs/auditorias/AUDITORIA-PROJETO-2026-11-22.md` | Auditoria somente leitura | propria | vigente (referência de problemas) | código na base `01074c8` | trazido para esta base; não é prova automática |
 | `docs/auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md` | Relatório desta consolidação | propria | **novo** | — | criado |
-| `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` | Auditoria de prontidão comercial da campanha | propria | vigente (retificada em B2 por MKT-BRAND-001) | `tenants/marcasalao/campaigns/` | **estava fora deste mapa**; indexado em N-001 |
+| `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` | Auditoria de prontidão comercial da campanha | propria | vigente (retificada em B2 por MKT-BRAND-001; estado atualizado em 01/12/2026 por nota aditiva) | `tenants/marca-salao/campaigns/`, `02-reels-shorts/ns-001-reels-organizacao-agenda/` | **estava fora deste mapa**; indexado em N-001; B1/B3/B4 re-confirmados como pendência humana, não técnica |
 | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` | Mapa modular, três motores, duplicações D1–D8, propostas P1–P6 | propria | **novo/vigente na branch** (base `f07c1c9a`) | `tools/`, `platform/`, `renderers/hyperframes/` | criado em N-001; linhas conferidas por leitura, sem execução de testes nessa seção |
 | `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` | Causa das mídias órfãs, cegueira de extensões, resultado do release audit | propria | **novo/vigente na branch** (base `f07c1c9a`) | `tools/workspace_doctor.py`, `tools/release_audit.py` | criado em N-001; evidência local de estação, não estado do remoto |
 | `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` | Ativos vendorados com SHA-256, licenças dos 4 lockfiles, FFmpeg, gap de procedência das skills, Arial × Arimo, portabilidade residual | propria | **novo/vigente na branch** (base `f07c1c9a`) | `renderers/hyperframes/`, `*/package-lock.json`, `.agents/`, `tools/bootstrap_ffmpeg.py`, `tenants/*/brand-kit.json` | criado em N-001; medido localmente sem rede; onde falta evidência está `UNCONFIRMED` |
+| `docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md` | Matriz das 19 etapas do pipeline (implementada/integrada/testada/aprovação/evidência), verificação multi-marca dos 5 tenants e alternativas A–D da NS-001 | propria | **novo/vigente na branch** (base `f07c1c9a`) | `tools/factory_cli.py`, `tools/release_audit.py`, `02-reels-shorts/deliveries/`, `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` | criado em N-001; medido em Windows apenas, com `--skip-render`; estado do `Salao02` lido pela API em 01/12 e sujeito a mudança |
 
 ## 4. Dependências de caminho em código (não mover)
 
