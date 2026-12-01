@@ -2,10 +2,11 @@
 
 ## N-001 — operação noturna de consolidação e pré-finalização (01/12/2026)
 
-- **Fonte desta operação:** branch `codex/nightly-consolidation-20261130`, 9 commits sobre
-  `origin/main` @ `f07c1c9a`; worktree em `<RAIZ>/.workspace/worktrees/n001`. **PR em Draft** com o
-  corpo trazendo as evidências abaixo. `main` intocada; nenhum force-push, merge, deploy, publicação ou
-  remoção de arquivo foi feito.
+- **Fonte desta operação:** branch `codex/nightly-consolidation-20261130` sobre
+  `origin/main` @ `f07c1c9a`; worktree em `<RAIZ>/.workspace/worktrees/n001`. **PR em Draft #40**
+  (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40>) com o corpo trazendo as evidências
+  abaixo. Push normal da branch exclusiva (sem force); `main` intocada; nenhum merge, deploy,
+  publicação ou remoção de arquivo foi feito.
 - **Checkpoints concluídos:**
   | CP | Entrega | Onde |
   | --- | --- | --- |
@@ -17,6 +18,7 @@
   | CP-06 | Inventário de terceiros, licenças e portabilidade residual (A-07/A-11/A-12) | `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` |
   | CP-07 | Mídias órfãs e por que os gates reprovam na estação (A-06) | `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` |
   | CP-08 | Matriz das 19 etapas, verificação dos 5 tenants, alternativas A–D | `docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md` |
+  | CP-09 | Validação final no HEAD fechado + PR Draft publicado | bandas `--smoke` 28 módulos/438 casos (437 pass, 1 skip, 89,8 s) e `--fast` 32 módulos/506 casos (505 pass, 1 skip, 329,4 s), ambas `ok: true`, `failureNames: []`; `release_check --json` 4 gates ok e `workspace_doctor` reprovando por estado de estação; `--check` `ready: true`; PR #40 com 10 check-runs `in_progress` em Windows e Ubuntu no momento da abertura |
 - **Contrato de bandas verificado nesta branch:** smoke 28 / fast 32 / render 24 (união 56), contra
   27/31/24 (união 55) na `main`; fixado como contrato em `tools/tests/test_run_tests.py`.
 - **Diagnóstico de ambiente medido (não presumido):** Python 3.15.2 e Node 26.13.1 ativos, fora dos
