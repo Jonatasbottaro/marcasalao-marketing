@@ -1,5 +1,47 @@
 # Handoff: retomar o projeto
 
+## N-001 — operação noturna de consolidação e pré-finalização (01/12/2026)
+
+- **Fonte desta operação:** branch `codex/nightly-consolidation-20261130`, 9 commits sobre
+  `origin/main` @ `f07c1c9a`; worktree em `<RAIZ>/.workspace/worktrees/n001`. **PR em Draft** com o
+  corpo trazendo as evidências abaixo. `main` intocada; nenhum force-push, merge, deploy, publicação ou
+  remoção de arquivo foi feito.
+- **Checkpoints concluídos:**
+  | CP | Entrega | Onde |
+  | --- | --- | --- |
+  | CP-01 | CI pós-merge da `main` em `f07c1c9a` confirmado (4/4) | `docs/contexto/PROXIMOS-PASSOS.md` item 1 |
+  | CP-02 | Reconciliação documental da pilha HyperFrames (A-04/A-05) | commit `ec86211`, `docs/contexto/ESTADO-ATUAL.md` |
+  | CP-03 | Políticas ativas alinhadas a VIDEO CLEAN e identidade | commit `ccb9ecf`, `docs/decisoes/MKT-VIDEO-002/003`, `MKT-BRAND-001` |
+  | CP-04 | Auditoria de arquitetura, três motores e duplicações (A-10) | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` |
+  | CP-05 | Onboarding reproduzível + diagnóstico de ambiente em camadas (A-08) | `docs/guia-painel-video-studio.md` §"Runbook de ambiente"; `tools/video_studio.py` (`items`/`advisories`), `tools/render_local.py` (FFmpeg da raiz principal), 12 casos em `tools/tests/test_studio_readiness.py` |
+  | CP-06 | Inventário de terceiros, licenças e portabilidade residual (A-07/A-11/A-12) | `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` |
+  | CP-07 | Mídias órfãs e por que os gates reprovam na estação (A-06) | `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` |
+  | CP-08 | Matriz das 19 etapas, verificação dos 5 tenants, alternativas A–D | `docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md` |
+- **Contrato de bandas verificado nesta branch:** smoke 28 / fast 32 / render 24 (união 56), contra
+  27/31/24 (união 55) na `main`; fixado como contrato em `tools/tests/test_run_tests.py`.
+- **Diagnóstico de ambiente medido (não presumido):** Python 3.15.2 e Node 26.13.1 ativos, fora dos
+  pisos declarados (CI: 3.12 e Node 22/24); `renderers/hyperframes/node_modules` ausente em todos os
+  checkouts desta estação; FFmpeg/FFprobe 9.1-essentials_build na raiz principal, alcançados pela
+  worktree sem junction. O `--check` entrega `ready: true` com 2 avisos (`nodeEngines`,
+  `hyperframesRuntime`) — os avisos **não** bloqueiam, por desenho.
+- **Pendência humana concentrada (não executável por agente):** revisar/mergedeployar o **PR #74** do
+  `Salao02` (landing `/conheca-a-agenda`, allowlist de UTM, `registration_completed`; **0 check-runs**
+  na head `41dd4a08`); dizer **qual NS-001** é publicável (fábrica 6/30,0 s × revisão Studio Bella
+  7/47,0 s aprovada em 24/11); as 8 mídias órfãs (A-06); a constante única de extensões (P3); A-09
+  (paridade Python × Ajv); A-15 (`requireSrt` × VIDEO CLEAN); claims/depoimentos/e-mail da home
+  (M1/M2/M3); e as 3 decisões de nomenclatura UTM.
+- **Ferramentas sem teste:** `tools/script_to_subtitles.py` não tem nenhum importador no repositório;
+  `tools/commercial_text.py` só é exercitado indiretamente por `test_produce_v3` (banda `render`).
+  Nenhuma foi removida.
+- **Retomar com:** `git fetch origin --prune` → conferir se `origin/main` avançou sobre `f07c1c9a` →
+  `python tools/run_tests.py --fast --json` → `python tools/video_studio.py --check` (ou
+  `python tools/workspace_doctor.py --check --json`) → ler o índice `docs/README.md` e o item 3 de
+  `docs/contexto/PROXIMOS-PASSOS.md`.
+- **Evidências locais desta operação:** `<RAIZ>/.workspace/logs/n001-cp05/` (smoke/fast/check JSON),
+  `n001-cp06/` (varreduras de terceiros), `n001-cp08/` (fábrica, gates, HTML público) e
+  `n001-cp09/` (validação final). São **locais e ignoradas pelo Git**; tudo que precisa existir em
+  outra estação foi versionado nos documentos listados acima.
+
 ## HF-005.9 — operação noturna de estabilização (30/11/2026)
 
 - **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
