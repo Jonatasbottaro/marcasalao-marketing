@@ -1,6 +1,67 @@
 # Próximos passos
 
+Base deste índice: `origin/main` @ `f07c1c9a` (01/12/2026), pilha HyperFrames integrada.
+As seções datadas abaixo de 01/12 permanecem como registro da rodada em que foram escritas;
+onde contradisserem esta, prevalece esta.
+
+## N-001 — Fila consolidada pós-integração (01/12/2026)
+
+### Obrigatório antes da v1
+
+1. **Fechar o CI do push da `main` em `f07c1c9a`.** `windows-latest · render real` (run
+   `46555396315`) estava em execução na abertura desta operação. Se falhar, diagnosticar pela
+   comparação com `a9b49a43` (verde) antes de qualquer alteração.
+2. **Homologar a primeira campanha real ponta a ponta** no motor vigente (HyperFrames +
+   VIDEO CLEAN), com QA, pacote de entrega e revisão humana. Nenhum piloto atual chegou a
+   "campanha aprovada para publicação".
+3. **Resolver A-03 (destino e CTA da NS-001)** — decisão do titular, não técnica. Alternativas
+   e consequências em [../auditorias/](../auditorias/) e na seção NS-001 de ESTADO-ATUAL.md.
+
+### Estabilização
+
+4. **Onboarding reproduzível (A-08):** consolidar um único comando de diagnóstico/setup. Achado
+   concreto desta rodada: worktrees de nome longo estouram `MAX_PATH` no Windows e o
+   diagnóstico atual não informa isso. Ver §7 de [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md).
+5. **Licenças e componentes de terceiros (A-07):** inventário de GSAP, `@hyperframes/*`,
+   FFmpeg e fontes Arial/Arimo, com `THIRD_PARTY_NOTICES` onde houver evidência.
+6. **Mídias órfãs (A-06):** oito ocorrências preexistentes classificadas, sem exclusão, até
+   decisão do titular.
+7. **Paridade do validador de tenants (A-09):** o validador Python auxiliar precisa de teste que
+   compare seu veredito com o Ajv/JSON Schema.
+8. **required checks (opção A):** só após existir job sempre-executado ou nomes de check
+   estáveis; hoje a maioria dos workflows tem filtro de caminhos e travaria PRs documentais.
+
+### Melhorias pós-v1
+
+- Duplicações de responsabilidade mapeadas em [../governanca/MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md)
+  e na auditoria desta operação: caminhos de render, promoção transacional e verificação de
+  VIDEO CLEAN em múltiplas fronteiras. Extrair só com proposta e testes; validação repetida em
+  fronteiras de confiança distintas pode ser intencional.
+- Prova H.264 sintética (A-12): permanece **bloqueada** após duas falhas idênticas do Chromium;
+  exige evidência ambiental nova, não uma terceira tentativa especulativa.
+
+### Evoluções futuras (recomendar, não implementar)
+
+`AudioPlan`, Temporal de produção, worker dedicado de composição, `contentHash`/canonicalização,
+TEMPORAL-04. Nenhuma delas tem autorização aberta; a integração da pilha não as implica.
+
+### Bloqueios externos
+
+- Chromium/alvo do H.264 sintético; APIs pagas (proibidas nesta operação); acesso de leitura ao
+  destino real da NS-001 quando a sessão não está autenticada.
+
+### Decisões humanas pendentes
+
+Arial × Arimo · aprovação estética/editorial/comercial das peças v2 e v4 · destino da NS-001 ·
+configuração de required checks · remoção de caches legados (B29) · destino das mídias órfãs ·
+fusão ou arquivamento das PRs legadas #31, #34, #35, #30 e #39.
+
 ## HF-005.9 — fechamento técnico da pilha (30/11/2026)
+
+> **Errata (01/12/2026):** os itens 1, 2 e 6 desta seção estão concluídos — #36, #37 e #38
+> foram mescladas na `main` (`3235d838`, `a9b49a43`, `f07c1c9a`) com autorização do titular.
+> Permanecem válidos os itens 4 (H.264) e 5 (decisões humanas), reorganizados na seção acima.
+
 
 Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 

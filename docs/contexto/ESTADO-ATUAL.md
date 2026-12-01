@@ -1,6 +1,79 @@
 # Estado atual do projeto
 
+Base verificada deste cabeçalho: `origin/main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`
+(merge da PR #38, 2026-12-01T01:41:47Z), conferido por `git fetch` + API do GitHub em
+01/12/2026. Seções abaixo disto são o estado vigente; seções anteriores permanecem como
+registro histórico da rodada em que foram escritas.
+
+## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
+
+A pilha documentada nas seções HF-001 → HF-005.9 **foi integrada**. Os relatos anteriores a
+este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual.
+
+**Integração confirmada por ancestralidade no Git e pela API (merge commit, não squash):**
+
+| PR | Branch | SHA publicado | Merge commit na `main` | Integrado em |
+| --- | --- | --- | --- | --- |
+| #36 | `codex/hyperframes-core-migration` | `fc6e7078` | `3235d838` | 2026-11-30T23:18:36Z |
+| #37 | `codex/hyperframes-creative-hf004` | `42555049` | `a9b49a43` | 2026-12-01T00:30:40Z |
+| #38 | `codex/hyperframes-hardening-hf005` | `d9182ce8` | `f07c1c9a` | 2026-12-01T01:41:47Z |
+
+- **Motor audiovisual:** `renderers/hyperframes/` está na `main`, com `hyperframes` e
+  `@hyperframes/producer` fixados em `0.9.103` (`renderers/hyperframes/package.json:10-11`) e
+  `renderers/hyperframes/hyperframes.lock.json`. Decisão vigente: MKT-VIDEO-003.
+- **CI:** os seis workflows de `.github/workflows/` estão versionados na `main`, incluindo
+  `hyperframes-validation.yml` — que as seções HF-005.5/HF-005.9 descreviam como ausente da
+  branch padrão e indisparável. Esse bloqueio estrutural está **superado**.
+- **Contagens reconfirmadas por leitura de código nesta base (01/12/2026, sem execução de
+  testes):** 5 tenants, 14 campanhas (`tenants/*/campaigns/*.json`), 9 gates
+  (`tools/release_check.py:321-331`), 8 domínios (`tools/release_audit.py:82-91`), 7 lentes
+  (`tools/editorial_qa.py`), faixas da suíte Python **smoke 27 / fast 31 / render 24**, união
+  das faixas **55 módulos** (`tools/run_tests.py::partition_modules`). Os números 25/29/22/51
+  citados em `README.md` e `docs/governanca/CI-E-PRS.md` são da base `05ca7fa` (22/11) e estão
+  defasados; foram corrigidos nesta operação.
+- **Proteção da `main` (consultada na API em 01/12/2026):** force-push bloqueado, exclusão da
+  branch bloqueada, `enforce_admins: true`; **sem required status checks e sem revisão
+  obrigatória** — é a **opção C** decidida pelo titular. Proteção não equivale a gate
+  obrigatório: nenhum check é exigido para mesclar.
+- **CI pós-merge observado na API (01/12/2026):** em `3235d838`, 3 runs de push verdes
+  (render real, Astryx, contratos da platform); em `a9b49a43`, 2 runs verdes; em `f07c1c9a`,
+  `ubuntu-latest · render real` e os dois `Astryx Studio Frontend` **success**, e
+  `windows-latest · render real` **ainda em execução** no momento da verificação
+  (run `46555396315`). Este item fica pendente de fechamento e é atualizado abaixo quando
+  terminar.
+- **Atraso das estações:** na abertura desta operação o checkout principal desta máquina
+  estava em `7f1c7ff`, **151 commits atrás** de `origin/main`. Documento antigo ≠ integrado:
+  conferir `git fetch` antes de afirmar estado.
+- **Portabilidade descoberta (Windows):** a criação de um worktree em
+  `<RAIZ>/.workspace/worktrees/<nome>` falhou com `Filename too long` até que o nome do
+  diretório foi encurtado. O caminho versionado mais longo tem 170 caracteres
+  (`platform/examples/execution-packages/execution-multitrack-hub-...beat-plan.execution-package.json`);
+  somado ao prefixo do worktree, estourou o `MAX_PATH` de 260. `core.longpaths` **não** está
+  configurado no repositório. Consequência prática: nomes de worktree precisam ser curtos, ou
+  `core.longpaths=true` precisa constar do onboarding. Registro em
+  [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.
+- **Preservado, não corrigido:** `tools/render_local.py` modificado e arquivos não rastreados
+  de NS-001/Op-24 no checkout principal, além das worktrees `hf001`, `hf004`, `hf005`,
+  `ns001v2`, `op24`, `op26`. Nenhuma dessas alterações foi sincronizada, integrada ou descartada
+  por esta operação.
+- **Fora do escopo desta operação:** merge na `main`, push na `main`, force-push, rebase,
+  exclusão de branches/worktrees/mídias, alteração de proteção, secrets, publicação,
+  agendamento, aprovação editorial e geração de mídia paga.
+
+**Pendências humanas vigentes (não resolvidas por esta operação):** A-03 destino/CTA da NS-001;
+A-07 Arial × Arimo e licenças; aprovações estética/editorial/comercial das peças; decisão 7 da
+NS-001; configuração definitiva de required checks (opção A); remoção de caches legados (B29);
+destino das mídias órfãs.
+
 ## HF-005.9 — diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
+
+> **Errata (01/12/2026).** Esta seção é o registro da rodada de 30/11 e foi preservada como
+> escrita. Três afirmações dela não descrevem mais a `main`: (a) "`main` permanece em
+> `7f1c7ff` e intocada" — a pilha foi integrada em `3235d838`, `a9b49a43` e `f07c1c9a`;
+> (b) "**Integração:** NÃO CONCLUÍDA. PRs #36–#38 seguem Draft; nenhum merge na main" — as três
+> PRs foram mescladas por merge commit; (c) "`main` sem branch protection/rulesets" — a
+> proteção da opção C está ativa (force-push e exclusão bloqueados, `enforce_admins: true`,
+> sem required checks). O estado vigente está na seção N-001 acima.
 
 Fonte canônica: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 Trabalho em worktrees existentes sob `<RAIZ>/.workspace/worktrees/`. `main` permanece em
@@ -1865,6 +1938,13 @@ Exceção declarada e não resolvida: o aplicativo grava anexos do usuário e sa
 A convenção `.worktrees/` proposta pela branch `codex/registra-areas-de-trabalho-isoladas` **não está em vigor** e não deve ser seguida: contradizia a regra permanente. A branch foi excluída do remoto na limpeza de 11/11/2026 e sua orientação de segurança aproveitável já está integrada sob `.workspace/`. Ver as seções Auditoria das branches não integradas e Limpeza de branches remotas.
 
 ## Próximo passo
+
+> **Nota de datação (01/12/2026).** As três seções abaixo ("Próximo passo", "O que não fazer
+> agora" e "O que esta atualização não verificou") descrevem a rodada de 11–12/11/2026, anterior
+> à migração HyperFrames. A prioridade vigente é a seção **N-001** no topo deste arquivo e o
+> índice de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
+> sido liberados (por exemplo o render local de prova, hoje integrado e na `main`) não exigem
+> mais a autorização separada mencionada.
 
 > Revisar e decidir a integração da branch técnica `codex/local-render-adapter-v1` (primeiro adaptador de render local de prova, autorizado em 12/11/2026 apenas para implementação, testes, documentação e CI da branch). O merge na main exige autorização separada do titular.
 >

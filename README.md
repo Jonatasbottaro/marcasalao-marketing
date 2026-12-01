@@ -6,20 +6,24 @@ entrada central: [docs/README.md](docs/README.md).** Este README é apenas a apr
 curta do repositório.
 
 - Regras operacionais e autorizações: [AGENTS.md](AGENTS.md).
-- Fluxo de marketing e regra de vídeo sem áudio: [WORKFLOW.md](WORKFLOW.md).
+- Fluxo de marketing e política **VIDEO CLEAN** (vídeo limpo, narração separada): [WORKFLOW.md](WORKFLOW.md).
 - Estado técnico verificado, backlog e retomada: [docs/contexto/](docs/contexto/README.md).
 - Inventário e manutenção documental: [docs/governanca/](docs/governanca/MAPA-DOCUMENTAL.md).
 
-## As quatro frentes do projeto
+## As frentes do projeto
 
 1. **Fluxo editorial de campanhas** (`00-briefings/` a `06-validacao-destinos/`): evidência,
    briefing, hooks, roteiro, legendas, aprovação e mensuração.
 2. **Fábrica multi-tenant** (`tenants/` + `tools/` + `schemas/`): contratos → render →
    pacotes → calendário → portal → gates, para N marcas sem alterar o motor.
-3. **Núcleo reutilizável** (`platform/`): contratos puros, validação e CLIs internas em
+3. **Motor audiovisual HyperFrames** (`renderers/hyperframes/`): motor principal desde a
+   decisão MKT-VIDEO-003, com adaptador, composições, config e testes próprios; a fábrica
+   permanece como orquestração e o FFmpeg como fallback. Migração documentada em
+   [docs/migracao-hyperframes/](docs/migracao-hyperframes/README.md).
+4. **Núcleo reutilizável** (`platform/`): contratos puros, validação e CLIs internas em
    TypeScript; e **orquestração experimental** (`orchestration/temporal/`), piloto local.
-4. **Video Studio local** (`tools/video_studio.py` + `tools/studio/`): criação, revisão e
-   entrega interativas, com biblioteca de mídia e fila de produção.
+5. **Video Studio local** (`tools/video_studio.py` + `tools/studio/`): criação, revisão e
+   entrega interativas, com biblioteca de mídia, seleção de renderer e fila de produção.
 
 As integrações de marca (ComfyUI/Postiz/Hermes) são uma camada à parte, com escopo e
 estação próprios: [docs/hermes/README.md](docs/hermes/README.md). Mapa completo e fontes
@@ -44,16 +48,16 @@ canônicas por assunto: [docs/README.md](docs/README.md).
 ## Fábrica de vídeo multi-tenant
 
 Pipeline programático que transforma contratos JSON versionados em pacotes de vídeo para
-publicação **manual**, para N marcas sem alterar o motor de render. Estado verificado em
-22/11/2026 na base `main` @ `05ca7fa` (leitura de código; sem execução de testes):
+publicação **manual**, para N marcas sem alterar o motor de render. Estado reconfirmado por
+leitura de código em 01/12/2026 na base `origin/main` @ `f07c1c9a` (sem execução de testes):
 **5 tenants, 14 campanhas**, calendário de 7 semanas / 56 slots com
-`statusEditorial: "aguardando_aprovacao_titular"`, suíte Python em **4 faixas / 51 módulos**
-(`smoke` 25, `fast` 29, `render` 22, `all` 51), **9 gates** no `release_check`,
+`statusEditorial: "aguardando_aprovacao_titular"`, suíte Python em **4 faixas** com união de
+**55 módulos** (`smoke` 27, `fast` 31, `render` 24), **9 gates** no `release_check`,
 **8 domínios** no `release_audit` e **7 lentes** no `editorial_qa`.
-Cada campanha entrega MP4 1080×1920@30 (sem faixa de áudio quando o tenant proíbe), SRT,
-narração TXT, storyboard, `manifest.json` com SHA-256 e `derivatives.json`; o pacote social
-sai com `autoPublish: false`. **Nenhuma ferramenta da fábrica publica, agenda ou cria
-rascunho nas redes.** Arquitetura, gates e manifests:
+Cada campanha entrega MP4 1080×1920@30 (sem faixa de áudio quando o tenant proíbe), narração
+TXT e, quando solicitada, legenda; storyboard, `manifest.json` com SHA-256 e
+`derivatives.json`; o pacote social sai com `autoPublish: false`. **Nenhuma ferramenta da
+fábrica publica, agenda ou cria rascunho nas redes.** Arquitetura, gates e manifests:
 [docs/arquitetura-fabrica.md](docs/arquitetura-fabrica.md); rotina do titular:
 [docs/guia-operacional-titular.md](docs/guia-operacional-titular.md).
 
@@ -113,10 +117,15 @@ não reexecutada nesta consolidação):
 
 ## Padrão de entrega
 
-Vídeos sem áudio, com legendas nas cenas, arquivo SRT e texto de narração separado para
-geração de áudio em ferramenta externa. Não preservar o áudio original nem gerar áudio no
-editor. Vídeos de teste não são campanhas finais aprovadas. Regra completa e verificações:
-[WORKFLOW.md](WORKFLOW.md).
+Política vigente **VIDEO CLEAN** (decisão MKT-VIDEO-002, 26/11/2026): vídeo sem nenhuma faixa de
+áudio, **sem legendas narrativas queimadas** e **sem SRT por padrão** — legenda só mediante
+solicitação expressa. Entregar sempre o roteiro de narração em TXT separado em `04-legendas/`,
+em português brasileiro, organizado por cenas e tempos, para gerar áudio em ferramenta externa.
+Textos gráficos que fazem parte da composição (títulos, destaques, chips, CTA de endcard) são
+preservados: não são legendas narrativas. Não preservar o áudio original nem gerar áudio no
+editor. Campanhas antigas com legenda queimada e SRT continuam válidas e não são excluídas; o
+caminho legado da fábrica mantém esse comportamento. Vídeos de teste não são campanhas finais
+aprovadas. Regra completa e verificações: [WORKFLOW.md](WORKFLOW.md).
 
 ## Releases e contribuição
 

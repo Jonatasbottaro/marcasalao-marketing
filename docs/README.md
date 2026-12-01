@@ -5,8 +5,16 @@ IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 
 - **Base verificada deste índice:** branch `main`, commit
-  `05ca7fa10209c648c5ea9cfb5d8a358214c8c396` (2026-11-22). Consolidação documental registrada
-  em [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md).
+  `f07c1c9aceb3f9f453147dd854c47973b088ba50` (2026-12-01, merge da PR #38). Consolidação
+  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (seção
+  N-001). A base anterior deste índice era `05ca7fa` (2026-11-22), registrada em
+  [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md).
+- **Integração da pilha HyperFrames (01/12/2026):** as PRs #36, #37 e #38 foram **mescladas**
+  na `main` nos merge commits `3235d838`, `a9b49a43` e `f07c1c9a`. Os adendos abaixo, escritos
+  antes da integração, descrevem o estado de suas branches e **não** o estado da `main`: onde
+  dizem "sem merge", "nenhuma PR aberta", "integração não concluída" ou "workflow ausente da
+  branch padrão", isso foi superado. `renderers/hyperframes/` e os seis workflows de CI estão
+  na `main`; a proteção da `main` vigora na opção C (sem required checks).
 - **Adendo HF-001 (27/11/2026, branch `codex/hyperframes-core-migration`):** migração do
   motor audiovisual para HyperFrames — ver [migracao-hyperframes/](migracao-hyperframes/README.md)
   e [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md).
