@@ -75,7 +75,8 @@ Execuções de hoje, na worktree:
 | `python tools/release_audit.py --json` | `ok: false` — 6 domínios `ok`, 1 `warn`, 1 `fail`; **8 erros**, **84 avisos** |
 | `python tools/release_audit.py --strict --json` | `ok: false` (mesmos 8 erros; avisos passariam a reprovar) |
 | `python tools/release_audit.py --root <checkout principal> --json` | **idêntico** (8 erros / 84 avisos) |
-| `python tools/release_check.py --json` | gates `higiene_git`, `typescript`, `tenant_validator`, `editorial_qa` **ok**; falha em `workspace_doctor` |
+| `python tools/release_check.py --json` | gates `higiene_git`, `typescript`, `tenant_validator`, `editorial_qa` **ok**; falha em `workspace_doctor` (sequência fail-fast sobre `totalGates: 9`) |
+| `python tools/workspace_doctor.py --check --json` | `ok: false`, exit **1**, com **exatamente as mesmas 8 `MIDIA_ORFA` + 84 `MIDIA_AUSENTE`** — prova que o gate reprovado do `release_check` e o `release_audit` têm a mesma causa: o `.workspace/archives/` desta estação |
 
 Decomposição exata dos problemas (nenhum é defeito de conteúdo versionado):
 
