@@ -19,7 +19,7 @@ O painel mostra "Ambiente pronto ✓" quando o FFmpeg local e as dependências e
 **Nova campanha → escolher formato → criar/importar imagens → montar → visualizar → exportar → revisar.**
 
 1. **Abrir o Studio.** Rode o comando acima e confira "Ambiente pronto". Se aparecer FFmpeg/FFprobe
-   ausente, veja "O que se repete em outro computador" abaixo.
+   ausente ou alguma linha `[ATENCAO]`, veja "Runbook de ambiente" mais abaixo.
 2. **Criar uma campanha (trabalho).** Em "Trabalhos & Projetos", use "Demonstração guiada" para ver o fluxo
    completo em 1 clique, "Criar a partir de modelo" para o seu conteúdo, ou "Reabrir" um trabalho existente.
    Cada trabalho é persistente: feche e reabra sem perder rascunhos, mídias e entregas.
@@ -74,11 +74,99 @@ O **conteúdo versionado** (código e documentação) alinha por Git. Já o **am
 
 | Item | O que fazer na nova estação |
 | --- | --- |
-| FFmpeg/FFprobe portáteis | Coloque os binários em `<RAIZ>/.workspace/tools/ffmpeg/` (não versionados) ou exponha no PATH. |
-| Node.js | Instale Node 24+ (o painel e o bridge TS usam Node). |
+| FFmpeg/FFprobe portáteis | `python tools/bootstrap_ffmpeg.py` (baixa para `<RAIZ>/.workspace/tools/ffmpeg/`, não versionado) ou exponha no PATH. Em worktree, a pasta da **raiz principal** também é consultada — ver "Runbook de ambiente". |
+| Python | 3.12 ou mais novo. O piso é o mesmo dos workflows de CI (`python-version: '3.12'`), e o `--check` do Studio reprova abaixo dele. |
+| Node.js | Use **Node 22 ou 24**. Os `package.json` versionados declaram `engines.node`: `>=22 <25` (`platform/`, `orchestration/temporal/`) e `>=22.12.0 <25.0.0` (`tools/studio/frontend/`); `renderers/hyperframes/` declara `>=22`. O CI roda `node-version: '22'` e a matriz `['22','24']` — fora dessa faixa nada é suportado. |
 | Build da platform | `cd platform && npm ci && npm run build` (gera `platform/dist/`). |
+| Runtime HyperFrames | `cd renderers/hyperframes && npm install` (pins exatos em `package.json`). É o motor principal de vídeo; a fábrica FFmpeg e o painel de imagem funcionam sem ele. |
 | Chave Gemini (opcional) | Configure `GEMINI_API_KEY` **fora do código** e reinicie o Studio. Só é necessária para gerar por IA. |
 | Trabalhos e entregas | Vivem em `.workspace/studio/works/` e **não** são versionados: para levá-los a outra estação, copie a pasta do trabalho manualmente para o novo `.workspace/studio/works/`. |
 
 Passos que **não** precisam repetir: criar trabalho, montar peça, exportar e revisar são operações do próprio
 painel, iguais em qualquer estação, desde que o ambiente acima esteja pronto.
+
+## Runbook de ambiente (estação nova, clone novo ou worktree)
+
+Comece pelo diagnóstico, não pela instalação. Um comando diz o que falta e por quê:
+
+```bash
+python tools/video_studio.py --check --json
+```
+
+O payload separa duas camadas, e a distinção é contratual:
+
+| Camada | O que é | Efeito em `ready` |
+| --- | --- | --- |
+| `items` | Os 5 pré-requisitos que travam o painel: `python`, `node`, `platformBuild`, `ffmpeg`, `ffprobe`. | `ready` é derivada **só** daqui. |
+| `advisories` | Versões e ferramentas que o painel tolera mas declara como não suportados: `pythonVersion`, `nodeEngines`, `hyperframesRuntime`, `ffmpegPortable`, `windowsPathBudget`. | Não alteram `ready`; resumem em `advisorySummary`. |
+
+Ou seja: um ambiente com `ready: true` ainda pode ter lacunas reais — leia as advisories antes de
+concluir que a estação está em dia. `recommendedCommands` traz os comandos como string executável
+(`check`, `prepare`, `start`, `installHyperFrames`, `doctor`).
+
+### Sequência de setup numa máquina limpa
+
+```bash
+# 1. dependências e build da platform (Node 22 ou 24)
+cd platform && npm ci && npm run build && cd ..
+
+# 2. FFmpeg/FFprobe portáteis -> <RAIZ>/.workspace/tools/ffmpeg/
+python tools/bootstrap_ffmpeg.py
+
+# 3. runtime HyperFrames (motor principal)
+cd renderers/hyperframes && npm install && cd ../..
+
+# 4. diagnóstico
+python tools/video_studio.py --check
+
+# 5. smoke test da fábrica (faixa rápida, sem render)
+python tools/run_tests.py --smoke --json
+
+# 6. abrir o painel
+python tools/video_studio.py --prepare --port 8765
+```
+
+A ordem importa: o passo 2 grava dentro de `<RAIZ>/.workspace/` (resolvido pelo Git, não por variável de
+ambiente), e o passo 5 cobre os gates que as etapas 1–3 podem quebrar silenciosamente. `bootstrap_ffmpeg.py`
+reporta o SHA-256 do pacote baixado, mas **não** o compara a um valor publicado — só confere o
+`Content-Length` e o CRC do zip. `--check-only` faz o mesmo diagnóstico sem baixar nada.
+
+### Worktree
+
+`ensure_video_tools()` (`tools/render_local.py`) procura os binários em `<raiz-atual>/.workspace/tools/ffmpeg`
+e, se não achar, na pasta equivalente do **checkout principal** (resolvido por `git rev-parse --git-common-dir`
+via `bootstrap_ffmpeg._resolve_main_root`). Por isso uma worktree sob `<RAIZ>/.workspace/worktrees/<tarefa>/`
+não precisa de junction nem de cópia de binários. O caminho só é aceito quando `ffmpeg -version` e
+`ffprobe -version` respondem; ausente nas duas origens, a falha é explícita e aponta o bootstrap.
+
+`windowsPathBudget` lê `core.longpaths` **somente para informar** (`git config --get`): a ferramenta nunca
+escreve configuração Git. Se precisar de longpaths, habilite por comando (`git -c core.longpaths=true ...`).
+
+### Evidência desta estação (01/12/2026, Windows build 26200, worktree sob `<RAIZ>/.workspace/worktrees/`)
+
+Executado nesta base (`codex/nightly-consolidation-20261130`), com saída real:
+
+| Comando | Resultado |
+| --- | --- |
+| `python tools/video_studio.py --check --json` | `ready: true`; 5/5 `items` OK; 3 advisories `ok` e 2 em atenção. |
+| `[ATENCAO] Node vs engines` | Node 26.13.1 fora de `>=22 <25` (`platform/`, `orchestration/temporal/`) e `>=22.12.0 <25.0.0` (`tools/studio/frontend/`). |
+| `[ATENCAO] Runtime HyperFrames` | `renderers/hyperframes/node_modules/hyperframes/bin/hyperframes.mjs` ausente nesta worktree — falta `npm install`. `node_modules/` não é versionado: cada checkout precisa da sua instalação. |
+| FFmpeg nesta worktree | `ffmpeg version 9.1-essentials_build-www.gyan.dev` (e o `ffprobe` equivalente) resolvido do `.workspace/tools/ffmpeg` da **raiz principal**, sem junction nem cópia. |
+| `cd platform && npm ci && npm run build` | exit 0 (build TS da platform concluído na worktree). |
+| `python tools/run_tests.py --smoke --json` | 28 módulos, 438 testes: 437 aprovados, 1 pulado, 0 falhas, 0 erros, 89,8 s, `ok: true`. |
+| `python tools/run_tests.py --fast --json` | 32 módulos, 506 testes: 505 aprovados, 1 pulado, 0 falhas, 0 erros, 330,3 s, `ok: true`. Partição lida pelo runner: smoke 28 / fast 32 / render 24. |
+
+Os números acima são de uma execução local datada, não de CI. O `archivesGuard` do runner fotografou
+**0 masters** nesta worktree: `<worktree>/.workspace/archives/` não existe, e os 34 arquivos de mídia
+arquivada estão no `.workspace/archives/` do checkout principal. A blindagem rodou, mas sem mídia real
+para proteger — a restauração de arquivos alterados não foi exercitada a partir daqui.
+
+### Limitações do diagnóstico
+
+- O `--check` valida o ambiente local. Não testa rede social, Postiz, chave Gemini nem publicação — e não
+  comprova que um render HyperFrames completo roda: para isso existe a faixa `--render`.
+- As advisories de versão comparam com os `package.json` da base; se um `package.json` não existir ou não
+  tiver `engines.node`, aquela fonte é ignorada em silêncio (a lista lida aparece no texto da advisory).
+- O aviso de `MAX_PATH` é específico de Windows. Em Linux/macOS a advisory declara que o limite de 260
+  caracteres não se aplica e que o comportamento em Windows não foi verificado a partir dali.
+

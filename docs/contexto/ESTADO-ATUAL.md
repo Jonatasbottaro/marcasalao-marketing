@@ -117,6 +117,31 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   `workspace_doctor.py:69,:455`), com ponto cego de extensões (`:77`). Nenhum arquivo foi movido ou
   apagado.
 
+### Estado da estação e do ambiente (N-001, 01/12/2026)
+
+Medido por execução nesta máquina, não presumido:
+
+- **O checkout principal está 151 commits atrás de `origin/main`** (`main` local em `7f1c7ff`,
+  remoto em `f07c1c9a`). Consequência prática: a árvore de trabalho do principal **não contém
+  `renderers/`**, então o runtime HyperFrames não existe em nenhum checkout desta estação — nem no
+  principal, nem na worktree desta operação (falta `npm install` em `renderers/hyperframes/`).
+- **A atualização do principal foi deliberadamente não executada.** A árvore guarda trabalho alheio não
+  publicado: `tools/render_local.py` modificado e arquivos não rastreados
+  (`02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/`, quatro entregáveis em `04-legendas/`,
+  `skills-lock.json`, `.qoder/`). Um fast-forward aqui poderia sobrescrever isso, e a operação não tem
+  autorização para tocar estado de outra sessão. A modificação em `render_local.py` é uma cadeia de
+  legendas que acrescenta `scale=out_range=limited,format=yuv420p` depois do `subtitles` (observação de
+  outra sessão sobre o FFmpeg 9 remarcar o quadro como full-range) — **não** integrada, **não** testada
+  por esta operação. Decisão pendente do titular: integrar ou descartar antes de atualizar o principal.
+- **Ferramentas locais:** FFmpeg/FFprobe 9.1-essentials_build (gyan.dev) em
+  `<RAIZ>/.workspace/tools/ffmpeg/`, compartilhados com as worktrees pela consulta à raiz principal;
+  Python 3.15.2 e Node 26.13.1 ativos, enquanto o CI declara 3.12 e Node 22/24.
+- **Áreas de trabalho:** `git worktree list` mostra o principal mais sete worktrees (`hf001`, `hf004`,
+  `hf005`, `n001`, `ns001v2`, `op24`, `op26`). Esta operação só criou e só operou `n001`.
+- **Arquivos auxiliares:** `<RAIZ>/.workspace/archives/` tem 34 arquivos no principal; a worktree `n001`
+  não tem `.workspace/archives/` próprio — por isso o `archivesGuard` do runner fotografou 0 masters
+  quando executado dali.
+
 **Pendências humanas vigentes (não resolvidas por esta operação):** A-03 destino/CTA da NS-001;
 A-07 Arial × Arimo e licenças; A-15 padrão `requireSrt` de tenant novo × VIDEO CLEAN;
 A-06 destino das oito mídias órfãs (reintegrar #1–#2, arquivar #3–#8 — só com autorização);

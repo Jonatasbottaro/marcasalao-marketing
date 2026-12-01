@@ -19,9 +19,17 @@ onde contradisserem esta, prevalece esta.
 
 ### Estabilização
 
-4. **Onboarding reproduzível (A-08):** consolidar um único comando de diagnóstico/setup. Achado
-   concreto desta rodada: worktrees de nome longo estouram `MAX_PATH` no Windows e o
-   diagnóstico atual não informa isso. Ver §7 de [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md).
+4. ~~**Onboarding reproduzível (A-08)**~~ **FEITO (01/12/2026, branch N-001):** `python
+   tools/video_studio.py --check --json` é o comando único de diagnóstico e passou a reportar duas
+   camadas — os 5 `items` que travam o painel e as `advisories` (Python vs piso do CI, Node vs
+   `engines.node` dos 4 `package.json` que declaram engines, runtime HyperFrames, FFmpeg portátil do
+   workspace e orçamento de `MAX_PATH` em Windows, lendo `core.longpaths` sem nunca escrevê-lo).
+   `ensure_video_tools()` em `tools/render_local.py` consultou o `.workspace/tools/ffmpeg` do
+   checkout principal: worktree não precisa mais de junction nem de cópia de binários. Runbook,
+   evidência local e limitações na seção "Runbook de ambiente" de
+   [../guia-painel-video-studio.md](../guia-painel-video-studio.md); contrato coberto por
+   `tools/tests/test_studio_readiness.py` (12 casos, faixa `fast`). O que **não** foi feito:
+   validação em Linux/macOS nesta estação (ver limitação declarada pela própria advisory).
 5. **Licenças e componentes de terceiros (A-07):** inventário de GSAP, `@hyperframes/*`,
    FFmpeg e fontes Arial/Arimo, com `THIRD_PARTY_NOTICES` onde houver evidência.
 6. **Mídias órfãs (A-06):** oito ocorrências preexistentes classificadas, sem exclusão, até

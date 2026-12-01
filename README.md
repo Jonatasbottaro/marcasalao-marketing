@@ -54,6 +54,8 @@ leitura de código em 01/12/2026 na base `origin/main` @ `f07c1c9a` (sem execuç
 `statusEditorial: "aguardando_aprovacao_titular"`, suíte Python em **4 faixas** com união de
 **55 módulos** (`smoke` 27, `fast` 31, `render` 24), **9 gates** no `release_check`,
 **8 domínios** no `release_audit` e **7 lentes** no `editorial_qa`.
+Nesta branch de consolidação, `test_studio_readiness` entra classificado em `fast`: as faixas ficam
+**28/32/24** (união 56). A contagem é contrato verificado em `tools/tests/test_run_tests.py`.
 Cada campanha entrega MP4 1080×1920@30 (sem faixa de áudio quando o tenant proíbe), narração
 TXT e, quando solicitada, legenda; storyboard, `manifest.json` com SHA-256 e
 `derivatives.json`; o pacote social sai com `autoPublish: false`. **Nenhuma ferramenta da
@@ -90,6 +92,11 @@ multiformato, cortes, Motion, biblioteca, ZIP, adaptadores e configuração Gemi
 python tools/video_studio.py --check
 python tools/video_studio.py --port 8765   # abra http://127.0.0.1:8765
 ```
+
+O `--check` responde em duas camadas: `items` (os 5 pré-requisitos que travam o painel) e `advisories`
+(versões e ferramentas que o painel tolera mas declara como não suportados) — `ready` deriva só de
+`items`. Para montar uma estação do zero, ou rodar numa worktree sem junction de FFmpeg, use a seção
+"Runbook de ambiente" de [docs/guia-painel-video-studio.md](docs/guia-painel-video-studio.md).
 
 Matriz de formatos comprovada por render real + FFprobe + navegador nos aceites de
 14/11/2026 (registro histórico em

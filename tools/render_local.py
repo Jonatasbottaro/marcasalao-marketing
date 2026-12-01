@@ -210,16 +210,27 @@ def overlaps(a, b):
 
 
 def ensure_video_tools(root):
-    """PATH do processo apenas: usa o PATH atual ou .workspace/tools/ffmpeg."""
+    """PATH do processo apenas: usa o PATH atual ou .workspace/tools/ffmpeg.
+
+    Em worktree, o FFmpeg portatil mora na raiz principal (e nao na pasta da
+    worktree), entao a raiz principal do checkout tambem e consultada.
+    """
     if shutil.which('ffmpeg') and shutil.which('ffprobe'):
         return
-    candidate = os.path.join(root, '.workspace', 'tools', 'ffmpeg')
     names = ('ffmpeg.exe', 'ffprobe.exe') if os.name == 'nt' else ('ffmpeg', 'ffprobe')
-    if all(os.path.isfile(os.path.join(candidate, name)) for name in names):
-        os.environ['PATH'] = candidate + os.pathsep + os.environ.get('PATH', '')
-        return
+    candidates = [os.path.join(root, '.workspace', 'tools', 'ffmpeg')]
+    try:
+        import bootstrap_ffmpeg
+        candidates.append(bootstrap_ffmpeg._tools_dir(bootstrap_ffmpeg._resolve_main_root(root)))
+    except Exception:
+        pass
+    for candidate in candidates:
+        if all(os.path.isfile(os.path.join(candidate, name)) for name in names):
+            os.environ['PATH'] = candidate + os.pathsep + os.environ.get('PATH', '')
+            return
     raise build_video.DeliveryError(
-        'ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg'
+        'ffmpeg/ffprobe nao encontrados; exponha no PATH, rode tools/bootstrap_ffmpeg.py ou '
+        'coloque os binarios em .workspace/tools/ffmpeg da raiz principal'
     )
 
 
