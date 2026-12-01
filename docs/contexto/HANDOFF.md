@@ -42,10 +42,13 @@
   `python tools/run_tests.py --fast --json` → `python tools/video_studio.py --check` (ou
   `python tools/workspace_doctor.py --check --json`) → ler o índice `docs/README.md` e o item 3 de
   `docs/contexto/PROXIMOS-PASSOS.md`.
-- **Evidências locais desta operação:** `<RAIZ>/.workspace/logs/n001-cp05/` (smoke/fast/check JSON),
-  `n001-cp06/` (varreduras de terceiros), `n001-cp08/` (fábrica, gates, HTML público) e
-  `n001-cp09/` (validação final). São **locais e ignoradas pelo Git**; tudo que precisa existir em
-  outra estação foi versionado nos documentos listados acima.
+- **Evidências locais desta operação:** `<RAIZ>/.workspace/worktrees/n001/.workspace/logs/n001-cp05/`
+  (smoke/fast/check JSON), `n001-cp06/` (varreduras de terceiros), `n001-cp08/` (fábrica, gates,
+  HTML público) e `n001-cp09/` (validação final) — todos sob a pasta `.workspace/` **da worktree**.
+  A CP-07 gravou os audits estritos no `.workspace/logs/n001/` do **checkout principal**
+  (`release_audit-worktree-f07c1c9a.json`, `release_audit-2026-12-01.json`), byte a byte compatível
+  com a reexecução de `n001-cp08/release_audit_strict.json`. São **locais e ignoradas pelo Git**;
+  tudo que precisa existir em outra estação foi versionado nos documentos listados acima.
 
 ## HF-005.9 — operação noturna de estabilização (30/11/2026)
 
