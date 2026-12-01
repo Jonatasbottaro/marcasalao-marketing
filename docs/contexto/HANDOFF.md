@@ -26,9 +26,12 @@
   checkouts desta estação; FFmpeg/FFprobe 9.1-essentials_build na raiz principal, alcançados pela
   worktree sem junction. O `--check` entrega `ready: true` com 2 avisos (`nodeEngines`,
   `hyperframesRuntime`) — os avisos **não** bloqueiam, por desenho.
-- **Pendência humana concentrada (não executável por agente):** revisar/mergedeployar o **PR #74** do
+- **Pendência humana concentrada (não executável por agente):** revisar / mesclar / deployar o **PR #74** do
   `Salao02` (landing `/conheca-a-agenda`, allowlist de UTM, `registration_completed`; **0 check-runs**
-  na head `41dd4a08`); dizer **qual NS-001** é publicável (fábrica 6/30,0 s × revisão Studio Bella
+  na head `41dd4a08` porque esse HEAD é um commit documental com `[skip actions]` — a `ci.yml` rodou
+  5× na branch, todas `success`, inclusive no último commit técnico `d328883f`; no `Salao02`, o
+  `push` na `main` dispara `deploy-rules.yml` sobre o projeto Firebase `salao02-v2`);
+  dizer **qual NS-001** é publicável (fábrica 6/30,0 s × revisão Studio Bella
   7/47,0 s aprovada em 24/11); as 8 mídias órfãs (A-06); a constante única de extensões (P3); A-09
   (paridade Python × Ajv); A-15 (`requireSrt` × VIDEO CLEAN); claims/depoimentos/e-mail da home
   (M1/M2/M3); e as 3 decisões de nomenclatura UTM.

@@ -140,7 +140,9 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   novos: existem **dois objetos NS-001** — a campanha da fábrica (6 cenas/30,0 s) e a peça de revisão
   Studio Bella (7 cenas/47,0 s, que é a aprovada em 24/11) — e **`tools/script_to_subtitles.py` não tem
   nenhum importador** no repositório. Estado do app re-medido pela API: **PR #74 em rascunho** com
-  landing + UTMs + `registration_completed`, **sem check-runs na head** e **não mesclado**; produção
+  landing + UTMs + `registration_completed`, **sem check-runs na head** (a head `41dd4a08` é um commit
+  documental com `[skip actions]`; a CI do repositório rodou 5× na branch, todas `success`, inclusive no
+  último commit técnico `d328883f`) e **não mesclado**; produção
   ainda com `/conheca-a-agenda` **404** e a home sem nenhuma ocorrência visível de "Marca Salão".
 
 ### Estado da estação e do ambiente (N-001, 01/12/2026)
