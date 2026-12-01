@@ -115,6 +115,15 @@ Contrato validado por [`schemas/guardrails.schema.json`](../schemas/guardrails.s
 
 - Se o projeto proibir faixa sonora (como `marca-salao` e `meu-salao`), defina `"allowAudioTrack": false`, `"requireExternalNarration": true` e `"ffmpegFlag": "-an"`. O motor forçará `-an` (**0 streams de áudio**) e recusará `--audio`.
 
+> **Padrão de legenda em tenants novos (N-001, 01/12/2026).** `tools/tenant_scaffolder.py:78,84`
+> grava `"requireSrt": true` e `handoff_bundler.py:554`, `publish_bundler.py:248` e
+> `review_dashboard.py:279` assumem `true` quando o campo está ausente (`publish_pack.py:355`
+> assume `false`). Ou seja: o caminho legado da fábrica **ainda exige `.srt`** para tenant novo,
+> embora a política vigente do projeto seja VIDEO CLEAN (MKT-VIDEO-002), em que SRT não é
+> condição de entrega. Enquanto a pendência **A-15** não for decidida pelo titular, escreva
+> explicitamente `"requireSrt": false` no `audioPolicy` do novo tenant quando a intenção for
+> entrega limpa, e registre a escolha no briefing — não presuma nem renomeie o campo.
+
 ---
 
 ## Passo 4 — Criar a Fixture Editorial e a Campanha (`3 min`)

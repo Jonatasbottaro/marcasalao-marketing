@@ -30,9 +30,10 @@
 
 ## 📋 Checklist
 - [ ] Vídeo sem faixa de áudio (conferido com `ffprobe`)
-- [ ] `.srt` sincronizado entregue
+- [ ] Sem legendas narrativas queimadas (política VIDEO CLEAN, MKT-VIDEO-002)
+- [ ] `.srt` entregue **apenas** se foi solicitado expressamente
 - [ ] Texto de narração separado em `04-legendas/`
-- [ ] Legendas revisadas
+- [ ] Textos gráficos da composição revisados (títulos, chips, CTA)
 - [ ] Vídeos exportados
 - [ ] Testado em Instagram/YouTube
 

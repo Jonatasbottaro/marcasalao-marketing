@@ -46,4 +46,12 @@ A auditoria `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` classificou como B2 
 - Aplicativo: `Jonatasbottaro/Salao02` (documento espelho em `docs/contexto/IDENTIDADES-MARCA-SALAO-MEU-SALAO.md`, na branch de trabalho).
 - Campanha: `NS-001` e relatório de prontidão comercial.
 
+> **Errata de referência (01/12/2026, N-001).** O documento espelho
+> `docs/contexto/IDENTIDADES-MARCA-SALAO-MEU-SALAO.md` **não existe** na `main`
+> (`f07c1c9a`) nem em nenhum dos 47 refs remotos consultados por `git ls-tree`; a menção acima
+> era ao estado de uma branch de estação. Enquanto ele não for versionado, **esta decisão é a
+> fonte canônica** das identidades Marca Salão / Meu Salão / Studio Bella, complementada pela
+> seção de identidade comercial em [../../AGENTS.md](../../AGENTS.md). Nenhuma regra de marca foi
+> alterada aqui: os significados, o "não renomear o PWA" e a auditoria por contexto permanecem.
+
 **Registro de intenção de produto; não é comprovação de deploy, configuração de produção ou alteração de código.**

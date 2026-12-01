@@ -61,8 +61,44 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   exclusão de branches/worktrees/mídias, alteração de proteção, secrets, publicação,
   agendamento, aprovação editorial e geração de mídia paga.
 
+### Políticas vigentes conferidas contra código (N-001, 01/12/2026)
+
+- **MKT-VIDEO-002 (VIDEO CLEAN) — alegações confirmadas.** A flag `--clean` existe em
+  `tools/produce_video.py`, `tools/render_pipeline.py`, `tools/render_local.py`,
+  `tools/render_hyperframes.py`, `tools/studio_queue.py` e `tools/video_studio.py`; os testes
+  citados pela decisão existem (`tools/tests/test_build_video.py:140`
+  `CleanModeContractTest`, `tools/tests/test_render_pipeline.py:1170`
+  `test_20_clean_render_sem_srt_e_sem_legendas_queimadas`); o primeiro caso
+  `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v28/` está versionado.
+  `WORKFLOW.md` e `AGENTS.md` da `main` já descreviam a política vigente.
+- **MKT-VIDEO-003 — alegações confirmadas**, com o estado de integração atualizado na própria
+  decisão (pins `0.9.103`, adaptador `tools/render_hyperframes.py`, gate `hyperframes-validation.yml`).
+- **MKT-BRAND-001 — referência dangling corrigida:** o "documento espelho"
+  `docs/contexto/IDENTIDADES-MARCA-SALAO-MEU-SALAO.md` não existe em nenhum ref remoto; errata
+  aditiva declara a decisão como fonte canônica. **Nenhuma identidade, nome de PWA ou copy foi
+  alterado** por esta operação.
+- **Instruções defasadas que induziriam mídia incompatível — corrigidas nesta base:**
+  `02-reels-shorts/README.md` (pedia "legendas visíveis sincronizadas (.srt)" como padrão de
+  entrega), `00-briefings/TEMPLATE-BRIEFING.md` (campo "Legendas: visíveis no vídeo e `.srt`"),
+  `.github/PULL_REQUEST_TEMPLATE.md` e `.github/RELEASE_TEMPLATE.md` (checklist exigindo
+  `.srt` sincronizado). Todos passaram a enunciar VIDEO CLEAN com o caminho legado explícito para
+  campanhas antigas. As skills do projeto (`.agents/skills/{campaign-factory,brand-visual-compliance,creative-director,storyboard-motion-director}`)
+  já estavam alinhadas — conferido, sem edição.
+- **Divergências registradas, não corrigidas (exigem decisão do titular):**
+  (a) `tools/edit_link_reel.py` queima legenda (`:84`) e injeta faixa muda `-map 2:a -c:a aac`
+  (`:91-96`), violando VIDEO CLEAN; está marcado **LEGADO — não editar** em
+  `docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md:51` e `INVENTARIO-DOCUMENTAL.md:53`, com
+  entrada no backlog desde `docs/auditorias/AUDITORIA-PROJETO-2026-11-22.md`;
+  (b) os artefatos do mesmo experimento (`templates/reel_link_overlay/`,
+  `04-legendas/roteiro_enviar_link.srt`) são produto da política anterior e permanecem válidos
+  como histórico; (c) padrão `requireSrt` de tenants novos (**A-15**), abaixo; (d) estações
+  atrasadas carregam um `AGENTS.md` da política antiga — o checkout principal desta máquina em
+  `7f1c7ff` instruía legenda queimada + SRT obrigatório, exatamente o texto que a `main` já
+  superou. Sincronizar por Git resolve; nada foi feito no checkout principal.
+
 **Pendências humanas vigentes (não resolvidas por esta operação):** A-03 destino/CTA da NS-001;
-A-07 Arial × Arimo e licenças; aprovações estética/editorial/comercial das peças; decisão 7 da
+A-07 Arial × Arimo e licenças; A-15 padrão `requireSrt` de tenant novo × VIDEO CLEAN;
+aprovações estética/editorial/comercial das peças; decisão 7 da
 NS-001; configuração definitiva de required checks (opção A); remoção de caches legados (B29);
 destino das mídias órfãs.
 

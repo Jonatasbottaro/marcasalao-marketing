@@ -8,9 +8,9 @@ onde contradisserem esta, prevalece esta.
 
 ### Obrigatório antes da v1
 
-1. **Fechar o CI do push da `main` em `f07c1c9a`.** `windows-latest · render real` (run
-   `46555396315`) estava em execução na abertura desta operação. Se falhar, diagnosticar pela
-   comparação com `a9b49a43` (verde) antes de qualquer alteração.
+1. ~~**Fechar o CI do push da `main` em `f07c1c9a`.**~~ **FEITO (01/12/2026):** 4/4 checks
+   `success` na API — Astryx (run `46555396266`) e render real (run `46555396315`, Windows
+   concluído 02:45:16Z). Nenhuma correção foi necessária na `main`.
 2. **Homologar a primeira campanha real ponta a ponta** no motor vigente (HyperFrames +
    VIDEO CLEAN), com QA, pacote de entrega e revisão humana. Nenhum piloto atual chegou a
    "campanha aprovada para publicação".
@@ -30,6 +30,13 @@ onde contradisserem esta, prevalece esta.
    compare seu veredito com o Ajv/JSON Schema.
 8. **required checks (opção A):** só após existir job sempre-executado ou nomes de check
    estáveis; hoje a maioria dos workflows tem filtro de caminhos e travaria PRs documentais.
+9. **Padrão `requireSrt` de tenant novo × VIDEO CLEAN (A-15):** `tools/tenant_scaffolder.py:78,84`
+   grava `requireSrt: true` e `handoff_bundler.py:554`, `publish_bundler.py:248`,
+   `review_dashboard.py:279` assumem `true` por omissão (`publish_pack.py:355` assume `false`),
+   enquanto MKT-VIDEO-002 torna o SRT opcional. Decisão do titular: manter o caminho legado
+   exigente para tenants novos ou alinhar o padrão a clean. Envolve contrato + gates, por isso
+   **não** foi alterado nesta operação. Instrução provisória documentada em
+   [../guia-novo-nicho.md](../guia-novo-nicho.md).
 
 ### Melhorias pós-v1
 
