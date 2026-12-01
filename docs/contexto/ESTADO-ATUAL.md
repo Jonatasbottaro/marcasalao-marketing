@@ -35,12 +35,13 @@ este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual
   branch bloqueada, `enforce_admins: true`; **sem required status checks e sem revisão
   obrigatória** — é a **opção C** decidida pelo titular. Proteção não equivale a gate
   obrigatório: nenhum check é exigido para mesclar.
-- **CI pós-merge observado na API (01/12/2026):** em `3235d838`, 3 runs de push verdes
-  (render real, Astryx, contratos da platform); em `a9b49a43`, 2 runs verdes; em `f07c1c9a`,
-  `ubuntu-latest · render real` e os dois `Astryx Studio Frontend` **success**, e
-  `windows-latest · render real` **ainda em execução** no momento da verificação
-  (run `46555396315`). Este item fica pendente de fechamento e é atualizado abaixo quando
-  terminar.
+- **CI pós-merge na `main`: VERDE, 4/4 checks em `f07c1c9a`** (consultado na API às
+  02:48Z de 2026-12-01): `ubuntu-latest · Astryx Studio Frontend` e
+  `windows-latest · Astryx Studio Frontend` (run `46555396266`, success 01:45Z) e
+  `ubuntu-latest · render real` (02:41:26Z) + `windows-latest · render real` (02:45:16Z)
+  (run `46555396315`, ~63 min). Nos merges anteriores: `3235d838` com 3 runs de push verdes
+  (render real, Astryx e contratos da platform) e `a9b49a43` com 2 runs verdes. Nenhum check
+  falhou; não houve necessidade de correção na `main`.
 - **Atraso das estações:** na abertura desta operação o checkout principal desta máquina
   estava em `7f1c7ff`, **151 commits atrás** de `origin/main`. Documento antigo ≠ integrado:
   conferir `git fetch` antes de afirmar estado.
