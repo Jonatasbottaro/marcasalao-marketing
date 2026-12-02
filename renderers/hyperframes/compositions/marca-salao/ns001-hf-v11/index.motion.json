@@ -1,0 +1,15 @@
+{
+  "duration": 22,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c1-h1", "bySec": 0.6 },
+    { "kind": "before", "a": "#c1-h1", "b": "#c2-card-a" },
+    { "kind": "before", "a": "#c2-card-a", "b": "#c3-h1" },
+    { "kind": "before", "a": "#c3-h1", "b": "#c4-band-mono" },
+    { "kind": "appearsBy", "selector": "#c4-band-mono", "bySec": 17.3 },
+    { "kind": "appearsBy", "selector": "#c4-band-cta", "bySec": 18.1 },
+    { "kind": "staysInFrame", "selector": "#c1-panel" },
+    { "kind": "staysInFrame", "selector": "#c2-panel" },
+    { "kind": "staysInFrame", "selector": "#c3-panel" },
+    { "kind": "staysInFrame", "selector": "#c4-art" }
+  ]
+}

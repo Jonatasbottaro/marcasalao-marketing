@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "marca-salao-ns-001-hf-v11",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "NS-001 HF v1.1 — migração nativa HyperFrames da campanha v2.9.1 (VIDEO CLEAN)",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "media": [
+    {
+      "id": "ns001-c1-agenda",
+      "path": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/agenda-semana.png",
+      "type": "image",
+      "origin": "recorte CAP-02 agenda-semana — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c2-status",
+      "path": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/cartao-confirmado.png",
+      "type": "image",
+      "origin": "recorte CAP-02 cartao-confirmado — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c3-filtro",
+      "path": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/filtros-agenda.png",
+      "type": "image",
+      "origin": "recorte CAP-03 filtros-agenda — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c4-cta",
+      "path": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/endcard-v291.png",
+      "type": "image",
+      "origin": "arte-endcard-v291 aprovada (cópia byte a byte; desenho preservado)",
+      "license": "owned"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ns001-c1-agenda",
+      "durationMs": 6000,
+      "mediaId": "ns001-c1-agenda",
+      "caption": "Agenda organizada: horário, serviço e status em cada atendimento.",
+      "narration": "Agenda organizada: cada atendimento mostra horário, serviço e status.",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "ns001-c2-status",
+      "durationMs": 6000,
+      "mediaId": "ns001-c2-status",
+      "caption": "Cada status registra o que aconteceu no atendimento.",
+      "narration": "O status acompanha cada atendimento: confirmado antes do horário, concluído depois do serviço.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "ns001-c3-filtro",
+      "durationMs": 5000,
+      "mediaId": "ns001-c3-filtro",
+      "caption": "Selecione o profissional e veja a agenda dele.",
+      "narration": "Selecione o profissional e veja a agenda dele.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "ns001-c4-cta",
+      "durationMs": 5000,
+      "mediaId": "ns001-c4-cta",
+      "caption": "Gestão para salões, em um só lugar.",
+      "narration": "Conheça o Marca Salão e organize seus atendimentos.",
+      "narrativeFunction": "cta",
+      "motionIntent": "none"
+    }
+  ]
+}
