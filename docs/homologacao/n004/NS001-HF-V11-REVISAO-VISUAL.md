@@ -165,11 +165,18 @@ Em `.workspace/logs/hf007/` (local, fora do Git):
 | --- | --- | --- |
 | Contrato/segurança do adaptador | `node --test renderers/hyperframes/tests/security.test.mjs` | **18/18 pass** (inclui a regressão de EOL da HF-006) |
 | Smoke do adaptador (compose + check + render + guardrails) | `bash renderers/hyperframes/tests/adapter-smoke.sh` | **PASS** (1080×1920, 14 s, 0 faixas de áudio; claim proibida aborta antes do render) |
+| Contratos do tenant (schemas e allowlist) | `python -m unittest tools.tests.test_tenant_contracts -v` | **10/10 pass** (após o fix do pin, §13 item 7) |
+| Guarda de rede (RIP-02) | `node --test renderers/hyperframes/tests/network-guard.test.mjs` | **5/5 pass** |
 | Produção de vídeo | `python -m unittest discover -s tools/tests -p test_produce_video.py -v` | 21 pass, **4 falhas** (§13) |
 | `hyperframes check` | ver §7 | **0 erros**, 1 aviso de lint, 3 avisos de safe zone, 9/9 contrastes AA |
 
 Resultados obtidos já sobre a base rebaseada (`68761d8`), depois da correção de bytes
 canônicos do vendor (§13, item 3).
+
+**CI do PR #49 (run 46983034928, head `c583763`):** os seis checks falharam no passo
+«Contratos Python (schemas e tenants)» em 1 s — `test_05b` fixa a allowlist exata do tenant e o hash
+da v1.1 não estava previsto. Reproduzido localmente (`AssertionError`) e corrigido no commit
+`32e7614`, com a suíte em 10/10. Os passos seguintes do workflow não chegaram a rodar nesse run.
 
 `hyperframes check` — avisos aceitos e justificados:
 
