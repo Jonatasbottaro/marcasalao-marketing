@@ -17,7 +17,7 @@ Rodada de 02/12/2026. Escopo: **somente composição visual** da NS-001. Nada de
   - `04-legendas/ns001_roteiro_001_v291_narracao.txt`
   - `docs/homologacao/n004/NS001-HOMOLOGACAO-V291.md`, `PR-BODY-V291.md`, linha no `README.md` da pasta
 - Nenhum `.mp4` entra no Git (`git ls-files '*.mp4'` = 0).
-- PR Draft **não criada**: o `gh` portátil segue sem sessão (`You are not logged into any GitHub hosts`). URL de comparação pronta:
+- PR Draft **não criada**: o `gh` portátil está sem autenticação (`To get started with GitHub CLI, please run: gh auth login`). O push da branch foi feito; a PR depende de sessão autenticada nesta estação. URL de comparação pronta:
   `https://github.com/Jonatasbottaro/marcasalao-marketing/compare/codex/ns001-v29-controlled-production...codex/ns001-v291-visual-refinement?expand=1`
 
 ## B — Diagnóstico HyperFrames (Etapa 3 do pedido)
