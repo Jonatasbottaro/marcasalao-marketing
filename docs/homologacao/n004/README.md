@@ -11,6 +11,18 @@ Pacote de análise editorial e operacional produzido em 02/12/2026, em paralelo 
 - **PR:** não existe PR para esta head. A criação depende de sessão autenticada no GitHub; o bloqueio está registrado em [HANDOFF-N004.md](HANDOFF-N004.md) §4, com o corpo pronto em [PR-BODY.md](PR-BODY.md).
 - **Nada foi aprovado, publicado, agendado ou renderizado** por esta operação.
 
+### Rodada 3 — encerramento (02/12/2026)
+
+O titular registrou orientação de trabalho: **v2.8 como candidata prioritária**, **P-A como primeira opção de narração**, **v1 preservada** como versão historicamente aprovada, **nada publicado automaticamente**. A orientação está registrada como **recomendação pendente**, não como D-N1 aprovada.
+
+A preparação da ficha encontrou um bloqueio que as rodadas anteriores não tinham visto, porque todas auditavam texto e nenhuma auditava pixels:
+
+- **"No-show" aparece em 144 px** na cena 2 — é o maior texto da peça e é termo vetado pelo guardrail do próprio tenant;
+- **chips "A pagar" e "Pago"** aparecem nos cartões — UI de pagamento, vetada por `guardrails.json` e pelo `frame.md`;
+- **"Studio Bella – Demonstração"** aparece em tela cheia na cena 3 — D-N4 só tratava da fala.
+
+Consequência: a v2.8 continua sendo a base técnica correta (única aderente a VIDEO CLEAN, master íntegro, reexecução determinística), mas **não é homologável como está**. Detalhe em [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 e §8.
+
 ## Por onde começar
 
 | Se você quer… | Leia |
@@ -18,6 +30,8 @@ Pacote de análise editorial e operacional produzido em 02/12/2026, em paralelo 
 | ver o resultado completo, seção A–O | [RELATORIO-FINAL-N004.md](RELATORIO-FINAL-N004.md) |
 | saber o que existe e em que estado | [INVENTARIO-CAMPANHAS.md](INVENTARIO-CAMPANHAS.md) |
 | decidir qual peça é a NS-001 | [NS001-COMPARACAO-FINAL.md](NS001-COMPARACAO-FINAL.md) |
+| conferir a candidata item por item | [NS001-FICHA-HOMOLOGACAO-V28.md](NS001-FICHA-HOMOLOGACAO-V28.md) |
+| ler o parecer editorial e visual da v2.8 | [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) |
 | entender a análise detalhada da NS-001 | [NS001-ANALISE-EDITORIAL.md](NS001-ANALISE-EDITORIAL.md) |
 | entender por que a publicação está travada | [NS001-CTA-E-DESTINO.md](NS001-CTA-E-DESTINO.md) |
 | conferir marca, cor e tipografia | [IDENTIDADE-MARCA-SALAO.md](IDENTIDADE-MARCA-SALAO.md) |
@@ -37,7 +51,7 @@ Pacote de análise editorial e operacional produzido em 02/12/2026, em paralelo 
 
 1. **Existe peça suficiente para homologar sem produzir nada novo** — mas hoje "NS-001" designa três artefatos distintos (7 cenas/47 s, 4 cenas/22 s, 6 cenas/30 s) e nenhuma aprovação cobre o corte de 22 s.
 2. **A disponibilidade de mídia está invertida em relação ao relato anterior:** a v1, única aprovada, não tem master nesta estação; v2.7 e v2.8 têm, com hash conferido. Nenhum MP4 é versionado.
-3. **O bloqueio principal não é técnico.** O destino `/conheca-a-agenda` responde 404 e a raiz exibe "Meu Salão", planos pagos e claims vetados; a narração original da v2.8 tem uma violação real de guardrail ("no-show").
+3. **O bloqueio principal não é técnico.** O destino `/conheca-a-agenda` responde 404 e a raiz exibe "Meu Salão", planos pagos e claims vetados. E o próprio master da candidata carrega, na imagem, um termo vetado em 144 px ("No-show") e chips de pagamento.
 4. **A versão mais nova não é a mais aprovada, e a mais aprovada não é a mais aderente à política.** A decisão de objeto (D-N1) é o que destrava o resto.
 5. **Nenhum destino existente está aprovado.** A raiz responde 200 e viola cinco famílias de termos do próprio guardrail; a única rota desenhada para a campanha responde 404.
 6. **Dois metadados respondem à pergunta errada:** `audioStreams: 1` não significa som, e `presentOnDisk: true` não significa disponível.

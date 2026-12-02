@@ -11,7 +11,7 @@
 | Branch | `codex/n004-campaign-readiness` |
 | Base | `origin/main` @ `f07c1c9` |
 | HEAD de partida | `7eec740` (3 commits sobre a base) |
-| Commits desta rodada | 3 commits documentais (correções, relatório e ajuste final); total de 6 sobre a base |
+| Commits desta rodada | 6 na rodada 2; a rodada 3 acrescenta 2 (ficha/avaliação e registro dos achados), total **8** sobre a base |
 | Worktree | `<RAIZ>/.workspace/worktrees/n004` |
 | Merge / rebase / pull | nenhum executado |
 | Escopo do diff | somente `docs/homologacao/n004/**` |
@@ -35,6 +35,8 @@ Não houve tentativa repetida de formulário nem extração de credencial.
 ## C — Documentação
 
 **Criados nesta rodada (3):** `NS001-COMPARACAO-FINAL.md`, `RELATORIO-FINAL-N004.md`, `PR-BODY.md`.
+
+**Criados na rodada 3 (2):** `NS001-FICHA-HOMOLOGACAO-V28.md`, `NS001-AVALIACAO-EDITORIAL-V28.md`. Pacote final: **20 documentos**.
 
 **Revisados nesta rodada (15):** `README.md`, `INVENTARIO-CAMPANHAS.md`, `NS001-ANALISE-EDITORIAL.md`, `NS001-NARRACAO-CORRIGIDA.md`, `NS001-CTA-E-DESTINO.md`, `NS001-DESTINOS-MATRIZ.md`, `IDENTIDADE-MARCA-SALAO.md`, `DECISOES-HUMANAS-N004.md`, `MULTITRACK-HUB-HOMOLOGACAO.md`, `BRIEFING-AUDIO-SILENCIOSO-N003.md`, `CONTRATO-DISPONIBILIDADE-MIDIA.md`, `CHECKLIST-QA-EDITORIAL.md`, `PLANO-PILOTO-OPERACIONAL.md`, `PENDENCIAS-E-DECISOES.md`, `HANDOFF-N004.md`.
 
@@ -165,8 +167,32 @@ O plano tem nove etapas (briefing, planejamento, roteiro, assets, composição, 
 3. **Índice central:** `docs/README.md` **não** foi alterado de propósito, para não conflitar com a N-003. Ao integrar, adicionar uma linha em "Homologação e campanhas" apontando para `docs/homologacao/n004/README.md`.
 4. **PR:** abrir em Draft com [PR-BODY.md](PR-BODY.md); não empilhar na PR #40 nem na N-003 sem necessidade.
 5. **Worktree:** remover ao final com `git worktree remove "<RAIZ>/.workspace/worktrees/n004" --force` e `git worktree prune`, após a integração.
-6. **Próxima ação segura:** responder **D-N1** em [DECISOES-HUMANAS-N004.md](DECISOES-HUMANAS-N004.md). É a única decisão que destrava as etapas 4–8 do piloto.
+6. **Próxima ação segura:** responder **D-N1** em [DECISOES-HUMANAS-N004.md](DECISOES-HUMANAS-N004.md), **sobre o corte corrigido (v2.9)** — não sobre o master atual, que reprova no guardrail.
+
+## P — Rodada 3: ficha, avaliação e encerramento
+
+A orientação de trabalho do titular (v2.8 prioritária, P-A primeiro, v1 preservada, nada automático) foi registrada como **recomendação pendente**, não como D-N1 aprovada.
+
+A ficha de homologação foi preparada e, no processo, encontrou um bloqueio que as rodadas anteriores não tinham visto: **o texto da imagem nunca era auditado**. O resultado:
+
+| Achado | Severidade | Consequência |
+| --- | --- | --- |
+| "No-show" em 144 px na cena 2 | P0 | termo vetado, maior texto da peça |
+| chips "A pagar" e "Pago" nas cenas 1 e 2 | P0 | UI de pagamento, vetada por `guardrails.json` e pelo `frame.md` |
+| "Studio Bella – Demonstração" em tela cheia na cena 3 | P1 | D-N4 só cobria a fala |
+| cena 3 fora da área segura, com barra de rolagem | P1 | risco de sobreposição no Reels |
+| logo sem alfa, legenda a 22 px do limite, fade final | P2 | acabamento do fechamento |
+| P-A com promessa de resultado filtrado em C3 | P2 | fidelidade imagem × fala |
+| QA sem auditoria de pixels | P2 | defeito de processo — corrigido com o item T-16 |
+
+Acrescentado como resultado positivo: a **reexecução determinística** foi comprovada (seis cópias da v2.8 com o mesmo SHA-256, incluindo `reexec-clean`), o que abre caminho para resolver P1-4 por re-render em vez de transporte de binário.
+
+Veredito: **v2.8 reprovada como master atual, apta como base para a v2.9**. Detalhe em [NS001-FICHA-HOMOLOGACAO-V28.md](NS001-FICHA-HOMOLOGACAO-V28.md) e [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md).
+
+A N-004 encerra aqui: nenhuma frente nova de desenvolvimento foi aberta.
 
 ## Conclusão
 
 O pacote está pronto para decisão humana: existe uma candidata clara (v2.8 + P-A), um fallback documentado (v1, com master a recuperar) e sete decisões objetivas. O que impede a publicação não é falta de material nem de análise — é a ausência de decisão sobre objeto, destino, identidade, narração, CTA, medição e autorização.
+
+Com a rodada 3, acrescenta-se uma conclusão incômoda e útil: **a peça mais aderente à política ainda não passa no próprio guardrail**, por texto que está na imagem e que nenhuma camada de QA lia. A correção é fechada — oito itens, seis deles de arte ou montagem — e não exige refazer a campanha. Enquanto ela não for feita, a v2.8 é base técnica, não peça homologada.

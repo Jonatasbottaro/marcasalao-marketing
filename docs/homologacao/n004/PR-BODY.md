@@ -22,6 +22,8 @@ Entregar o pacote de prontidão editorial e operacional da N-004: inventário da
 | `RELATORIO-FINAL-N004.md` | relatório A–O |
 | `INVENTARIO-CAMPANHAS.md` | 2 campanhas editoriais + 14 de fábrica; prioridade dos pilotos |
 | `NS001-COMPARACAO-FINAL.md` | sete perguntas, inventário de mídia e candidata |
+| `NS001-FICHA-HOMOLOGACAO-V28.md` | ficha da candidata: técnica, VIDEO CLEAN, cenas, texto em tela, medições e condições de CTA |
+| `NS001-AVALIACAO-EDITORIAL-V28.md` | parecer editorial e visual, oito achados e plano de correção da v2.9 |
 | `NS001-ANALISE-EDITORIAL.md` | análise detalhada e mapa v1→v2.8 |
 | `NS001-NARRACAO-CORRIGIDA.md` | três propostas validadas, dez dimensões |
 | `NS001-CTA-E-DESTINO.md` | CTA, verificação HTTP, alternativas D-N2 |
@@ -44,6 +46,10 @@ A verificação de 02/12/2026 corrigiu uma conclusão do pacote anterior: **a v1
 - v1: 7 cenas/47,0 s, aprovação de produção em 24/11, hash de índice `78017b98…e7816d`, arquivo ausente.
 - v2.8: 4 cenas/22,0 s, única aderente a VIDEO CLEAN, hash `8e2406f7…1962fc`, sem aprovação do corte.
 - Candidata para revisão: **v2.8 + narração P-A**, sujeita a D-N1/D-N2/D-N3/D-N4 e nova aprovação.
+
+**Rodada 3 — o que mudou:** o titular registrou a v2.8 como candidata prioritária e P-A como primeira narração, **sem aprovação**. A preparação da ficha encontrou um bloqueio anteriormente invisível: **o texto da imagem nunca era auditado**. A cena 2 exibe "No-show" a 144 px (termo vetado, maior texto da peça) e as cenas 1 e 2 exibem chips "A pagar"/"Pago" (UI de pagamento vetada pelo `guardrails.json` e pelo `frame.md`). O master também tem "Studio Bella – Demonstração" em tela cheia na cena 3 e encosta a 16 px nas laterais.
+
+Conclusão: a v2.8 é a base técnica certa (única aderente a VIDEO CLEAN, master íntegro, **reexecução determinística comprovada** — seis cópias com o mesmo SHA-256, incluindo `reexec-clean`), mas **não é homologável como está**. Exige re-corte v2.9 com oito correções fechadas, seis delas de arte ou montagem.
 
 ## CTA e destinos
 
@@ -70,7 +76,7 @@ Cinco camadas que não se substituem: técnico, visual, editorial, comercial e a
 
 ## Decisões humanas
 
-D-N1 (objeto), D-N2 (destino), D-N3 (identidade), D-N4 (Studio Bella), D-N5 (CTA/bio/UTM), D-N6 (analytics) e D-N7 (publicação). Todas abertas; nenhuma publicação antes de D-N7.
+D-N1 (objeto), D-N2 (destino), D-N3 (identidade), D-N4 (Studio Bella, agora cobrindo fala **e** arte), D-N5 (CTA/bio/UTM), D-N6 (analytics) e D-N7 (publicação). **Todas abertas.** A orientação de 02/12/2026 sobre a v2.8 está registrada como recomendação pendente, não como aprovação; quando D-N1 for confirmada, o hash registrado deve ser o da v2.9. Nenhuma publicação antes de D-N7.
 
 ## Testes documentais executados
 
@@ -87,7 +93,8 @@ D-N1 (objeto), D-N2 (destino), D-N3 (identidade), D-N4 (Studio Bella), D-N5 (CTA
 2. **Mídia:** v1 ausente; v2.7/v2.8 local-only; nenhum MP4 versionado.
 3. **Destino:** 404 e claims vetados na raiz.
 4. **Narração:** texto original com "no-show".
-5. **Aprovação:** nenhuma versão de 22 s aprovada.
+5. **Texto em tela:** "No-show" a 144 px e UI de pagamento na v2.8 — reprova no guardrail do tenant.
+6. **Aprovação:** nenhuma versão de 22 s aprovada.
 
 ## Relação com a N-003
 
@@ -99,6 +106,10 @@ A N-004 não altera código. O briefing de áudio e o contrato de mídia são en
 - [x] Documentação consistente e links verificados.
 - [ ] PR Draft criada — **bloqueada por autenticação**; corpo pronto.
 - [x] Comparação das versões NS-001.
+- [x] Ficha de homologação da candidata, com hash, duração, resolução e política VIDEO CLEAN.
+- [x] Avaliação editorial e visual da v2.8, com achados e plano da v2.9.
+- [x] Condições de liberação de CTA e destino documentadas.
+- [x] Checklist de QA com auditoria de texto em tela (T-16).
 - [x] Alternativas de narração validadas.
 - [x] Destinos avaliados.
 - [x] Decisões humanas consolidadas.

@@ -16,10 +16,10 @@
 
 | ID | Pergunta | Opções | Recomendação | Bloqueia |
 | --- | --- | --- | --- | --- |
-| **D-N1** | Qual peça é a NS-001? | v1 47 s · v2.8 22 s · arquivar | **v2.8**, após correções | tudo |
+| **D-N1** | Qual peça é a NS-001? | v1 47 s · v2.8 22 s · arquivar | **v2.8** como base, após correções (v2.9) | tudo |
 | **D-N2** | Qual o destino do CTA? | D-N2-A landing · D-N2-B `/para-empresas` · D-N2-C sem destino · D-N2-D raiz (reprovada) | **D-N2-A**; **D-N2-C** até A existir | publicação |
 | **D-N3** | Qual identidade a peça usa? | A exceção · B migrar · C revisar `frame.md` | **B** para peças novas; **A** só para esta | render final |
-| **D-N4** | "Studio Bella" aparece na comunicação? | remover · manter declarado | **remover** da fala | narração |
+| **D-N4** | "Studio Bella" aparece na comunicação? | remover · manter declarado | **remover** da fala **e da arte** | narração |
 | **D-N5** | CTA, bio e UTM | por canal | **D-N2-C sem link/bio; D-N2-A com bio confirmada** | legenda final |
 | **D-N6** | Analytics e evento | GA4 · Plausible · Umami | **decidir D2 antes de publicar** | mensuração |
 | **D-N7** | Autoriza publicar? | sim/não, por canal e data | **não antes de D-N1..D-N6** | publicação |
@@ -28,10 +28,10 @@
 
 | ID | Evidência principal | Dependências | Status | Critério para considerar decidida |
 | --- | --- | --- | --- | --- |
-| D-N1 | inventário de mídia: v1 ausente; v2.7/v2.8 presentes; aprovação de 24/11 cobre 7 cenas/47 s ([NS001-COMPARACAO-FINAL.md](NS001-COMPARACAO-FINAL.md) §2–§3) | D-N3, D-N4, D-N2, D-N7 | **aberta** | registro datado com versão, duração e SHA-256 do master; se v1, exceção escrita à política |
+| D-N1 | inventário de mídia: v1 ausente; v2.7/v2.8 presentes; aprovação de 24/11 cobre 7 cenas/47 s ([NS001-COMPARACAO-FINAL.md](NS001-COMPARACAO-FINAL.md) §2–§3); texto em tela da v2.8 reprova no guardrail ([NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2) | D-N3, D-N4, D-N2, D-N7 | **aberta** — recomendação de trabalho registrada, sem aprovação | registro datado com versão, duração e SHA-256 do master **aprovado** (v2.9); se v1, exceção escrita à política |
 | D-N2 | `/conheca-a-agenda` 404; raiz com claims vetados; `/para-empresas` com "faturamento" ([NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS-MATRIZ.md)) | PR #74 (Salao02), D-N5, D-N6 | **aberta** | URL final e teste de aceite do destino aprovados (matriz §8) |
 | D-N3 | `frame.md` escuro × `#025C5D`/`#EDFCF7` na NS-001 ([IDENTIDADE-MARCA-SALAO.md](IDENTIDADE-MARCA-SALAO.md) §4) | D-N1 | **aberta** | decisão registrada com paleta/tokens e escopo (só NS-001 ou todas as peças novas) |
-| D-N4 | fala original da v2.8 cita "Studio Bella"; `_final` não cita ([NS001-NARRACAO-CORRIGIDA.md](NS001-NARRACAO-CORRIGIDA.md) §1) | D-N1, narração final | **aberta** | texto final aprovado, com 0 violações no falado e no arquivo |
+| D-N4 | fala original da v2.8 cita "Studio Bella"; `_final` não cita; o nome continua visível na arte da cena 3 ([NS001-NARRACAO-CORRIGIDA.md](NS001-NARRACAO-CORRIGIDA.md) §1; [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2) | D-N1, narração final | **aberta** | texto final e arte aprovados, com 0 violações no falado, no arquivo e em tela |
 | D-N5 | decisão 7 do registro de 24/11 pendente; bio não confirmada ([NS001-CTA-E-DESTINO.md](NS001-CTA-E-DESTINO.md) §6) | D-N2, D3 do checklist | **aberta** | três legendas finais com URL/UTM e bio conferida na data |
 | D-N6 | D2 aberta; nenhum evento de conversão configurado | D2 do checklist | **aberta** | ferramenta escolhida, evento configurado e teste ponta a ponta |
 | D-N7 | nenhuma autorização de publicação registrada | D-N1 a D-N6 | **aberta** | registro assinado com peça, hash, canal, data, legenda, destino, UTMs |
@@ -61,6 +61,23 @@
 **Status:** aberta em 02/12/2026; nenhuma resposta registrada.
 
 **Critério para considerar decidida:** registro datado com a versão escolhida, a duração e o SHA-256 do master; se 1A, constar também a exceção escrita à política VIDEO CLEAN.
+
+### Recomendação registrada em 02/12/2026 — **não é aprovação**
+
+Em resposta ao relatório da segunda rodada, o titular registrou quatro orientações de trabalho:
+
+1. a **v2.8** é a **candidata prioritária** para homologação, ainda **sem aprovação editorial ou comercial definitiva**;
+2. a narração **P-A** é a primeira opção a apresentar para revisão;
+3. a **v1 continua preservada** como versão historicamente aprovada;
+4. **nenhuma versão pode ser publicada automaticamente**.
+
+O próprio titular determinou que a orientação **não** vale como D-N1 aprovada, e sim como **recomendação pendente de confirmação**. Este documento registra exatamente isso: D-N1 permanece **aberta**.
+
+**O que a preparação da ficha acrescentou:** o master `8e2406f7…1962fc` **reprova no guardrail do próprio tenant**. A cena 2 exibe "No-show" em 144 px e as cenas 1 e 2 exibem os chips "A pagar" e "Pago". O parecer está em [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 e a lista fechada de correções no §7.
+
+Por isso, quando D-N1 for confirmada, o hash registrado deve ser o do corte **aprovado** (v2.9) — não o da v2.8. Registrar o hash atual equivaleria a aprovar uma peça que não passa no seu próprio critério de QA.
+
+**Relação com a ficha:** identificação, ficha técnica, política VIDEO CLEAN, mapa de cenas, texto em tela, medições e condições de CTA estão em [NS001-FICHA-HOMOLOGACAO-V28.md](NS001-FICHA-HOMOLOGACAO-V28.md).
 
 ---
 
@@ -126,6 +143,8 @@ Fundamento e evidência rota por rota: [NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS
 
 **Recomendação: 4A.** As três propostas de narração já não citam o salão. Se a menção for desejada por estratégia de marca, 4B exige nova redação e nova validação.
 
+**Escopo ampliado em 02/12/2026:** a decisão foi escrita sobre a **fala**, mas o nome aparece **na imagem** — "Studio Bella – Demonstração" ocupa o topo da captura na cena 3, por 5 s em tela cheia. Remover da fala e manter na imagem produz o efeito inverso ao pretendido. Ao decidir, o titular deve cobrir os dois lugares: fala **e** arte. Evidência: [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 (F-03).
+
 **Destrava:** narração final.
 
 **Evidência:** `ns001_roteiro_001_v28_studio_bella_narracao.txt` cita "Studio Bella"; o `_final` e as três propostas não; validador executado em 02/12/2026.
@@ -134,7 +153,7 @@ Fundamento e evidência rota por rota: [NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS
 
 **Status:** aberta em 02/12/2026.
 
-**Critério para considerar decidida:** texto final aprovado com 0 violações no texto falado e no arquivo inteiro.
+**Critério para considerar decidida:** texto final aprovado com 0 violações no texto falado e no arquivo inteiro — **e**, a partir desta rodada, também no texto visível em tela.
 
 ---
 

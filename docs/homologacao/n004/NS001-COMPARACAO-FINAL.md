@@ -13,7 +13,7 @@
 | 2 | Qual atende à política vigente (VIDEO CLEAN)? | **Somente a v2.8** (4 cenas/22,0 s): sem legenda queimada, sem SRT, 0 faixa de áudio, narração em TXT. A v1 e a v2–v2.7 são legado. |
 | 3 | Qual precisa de correção? | **v1:** legenda queimada + SRT + corte antigo, e o master não está nesta estação. **v2–v2.7:** legenda queimada. **v2.8:** o roteiro original tem "no-show"; o texto `_final` já corrigiu a fala, mas mantém o termo em anotação técnica. |
 | 4 | Quais mídias estão disponíveis? | v2, v2.1, v2.2, v2.3, v2.4, v2.5, v2.6, v2.7 e v2.8 têm master local nesta estação, com hash recalculado. **A v1 não tem master local**; só o índice de entrega registra hash e bytes. |
-| 5 | Quais versões podem ser reproduzidas? | v2–v2.8 têm request/manifesto versionados e master presente; a reprodução determinística **não foi executada** nesta rodada. A v1 depende de mídia de origem ausente e de worktree que não existe mais. |
+| 5 | Quais versões podem ser reproduzidas? | v2–v2.8 têm request/manifesto versionados e master presente. A **v2.8 teve reprodução determinística comprovada** em 02/12/2026: seis cópias, incluindo uma reexecução independente, com o mesmo SHA-256. A v1 depende de mídia de origem ausente e de worktree que não existe mais. |
 | 6 | Quais decisões são humanas? | D-N1 (objeto), D-N2 (destino), D-N3 (identidade), D-N4 (Studio Bella), D-N5 (CTA/bio/UTM), D-N6 (analytics) e D-N7 (publicação). Ver [DECISOES-HUMANAS-N004.md](DECISOES-HUMANAS-N004.md). |
 | 7 | Qual candidata deve ser apresentada? | **v2.8 com a narração P-A** ([NS001-NARRACAO-CORRIGIDA.md](NS001-NARRACAO-CORRIGIDA.md)), após D-N1/D-N2/D-N3/D-N4 e nova aprovação do corte de 22 s. A v1 é fallback apenas com master recuperado e exceção escrita à política. |
 
@@ -67,7 +67,7 @@ Consequência: "a v1 está aprovada" é verdade para o corte de 47 s; "a NS-001 
 | Narração TXT separada | sim | sim | sim |
 | Textos gráficos preservados | sim | sim | sim |
 | Sem banda reservada para legenda | **não** | **não** | sim |
-| Áreas seguras | sim | sim | sim |
+| Áreas seguras | sim | sim | **não na cena 3** (16 px nas laterais) |
 
 A v2.8 é a única aderente. Isso **não** a torna aprovada: falta decisão de objeto, correção da narração original, destino e nova aprovação.
 
@@ -79,7 +79,7 @@ A v2.8 é a única aderente. Isso **não** a torna aprovada: falta decisão de o
 | v2–v2.2 | legenda queimada; corte de 47 s sem aprovação; nenhuma vantagem sobre a v1 | não são candidatas |
 | v2.3–v2.6 | legenda queimada/faixa; corte de 22 s sem aprovação; são iterações | não são candidatas |
 | v2.7 | legenda queimada + faixa `#025C5D`; narração com "no-show"; sem aprovação | não é candidata |
-| v2.8 | roteiro original com "no-show" e "Studio Bella"; `_final` com "No-show" em anotação; sem aprovação do corte | aprovação editorial |
+| v2.8 | roteiro original com "no-show" e "Studio Bella"; `_final` com "No-show" em anotação; **texto em tela com "No-show" a 144 px e chips "A pagar"/"Pago"**; sem aprovação do corte | aprovação editorial (exige re-corte v2.9) |
 
 ## 6. Reprodução: o que está provado e o que não está
 
@@ -87,18 +87,19 @@ A v2.8 é a única aderente. Isso **não** a torna aprovada: falta decisão de o
 | --- | --- | --- | --- | --- |
 | v1 | request, SRT e narração | **não** | não | não reproduzível nesta estação sem a mídia de origem |
 | v2–v2.7 | request/manifesto e fontes | sim | não | reprodução possível em princípio; não comprovada |
-| v2.8 | request, manifesto, fontes e relatório | sim, hash confere com o índice | não | master identificável; reprodução determinística ainda não testada |
+| v2.8 | request, manifesto, fontes e relatório | sim, hash confere com o índice | sim: reexecução independente gerou o mesmo SHA-256 | master identificável e **reprodução determinística comprovada nesta estação** (6 cópias idênticas, incluindo `reexec-clean`) |
 
 Reproduzir não é pré-requisito para **revisar** a v2.8: o master existe e o hash confere. É pré-requisito para **re-renderizar** com a narração nova, se essa for a decisão.
 
 ## 7. Candidata para revisão humana
 
-**v2.8 + narração P-A**, com quatro condições:
+**v2.8 + narração P-A**, com cinco condições:
 
-1. **D-N1:** titular confirma que o objeto é o corte de 4 cenas/22,0 s, identificado pelo hash `8e2406f7…1962fc`.
+1. **D-N1:** titular confirma que o objeto é o corte de 4 cenas/22,0 s. **O hash registrado deve ser o da v2.9** — o master atual (`8e2406f7…1962fc`) exibe "No-show" em 144 px e chips de pagamento, e reprova no guardrail do tenant.
 2. **D-N3:** titular decide se a peça mantém a paleta petróleo/menta (exceção datada) ou migra para o `frame.md`.
-3. **D-N4:** "Studio Bella" fica fora da fala (a imagem continua sendo a demonstração).
+3. **D-N4:** "Studio Bella" fica fora da fala **e da arte** — a imagem continua sendo a demonstração, mas sem o nome em tela cheia.
 4. **D-N2/D-N5:** destino e CTA definidos; sem destino aprovado, a peça não promete link.
+5. **Correções da v2.9:** "No-show" → "Não compareceu" no status de tela, remoção dos chips de pagamento, reenquadramento da cena 3 e logo com alfa. Lista fechada em [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §7.
 
 Se a urgência for publicar antes dessas decisões, a **v1** é a única com aprovação — mas exige recuperar o master, aceitar o legado por escrito e registrar a exceção à política. Não é o caminho recomendado.
 

@@ -33,6 +33,7 @@
 | T-13 | `autoPublish: false` no pacote | leitura | política do projeto |
 | T-14 | Sem PII real, credencial ou dado de cliente | inspeção | briefing §11 |
 | T-15 | Disponibilidade de mídia declarada com estado (`versioned`/`local-only`/`missing`/`unverified`) e `checkedAt` | leitura do manifesto/checklist | [`CONTRATO-DISPONIBILIDADE-MIDIA.md`](CONTRATO-DISPONIBILIDADE-MIDIA.md) §4 |
+| T-16 | **Texto visível em tela** (títulos, chips, microcopy, capturas) transcrito e validado contra o guardrail | transcrição de quadros + `validate_text_against_guardrails(..., check_ui_elements=True)` | guardrails do tenant; `frame.md` ("sem UI de pagamento") |
 
 Comandos de referência (não substituem a leitura do resultado):
 
@@ -53,8 +54,11 @@ python tools/release_audit.py --strict --json
 - [ ] Sem botão/adesivo com aparência clicável.
 - [ ] Movimento com função; nada que distorça a interface.
 - [ ] Comparação com as duas referências de qualidade vigentes da marca.
+- [ ] Texto em tela transcrito e conferido: nada vetado, nada de UI de pagamento, nada em inglês fora de contexto (T-16).
 
 > O agente não aprova estética. `check` verde, OCR e correlação de frames são indícios objetivos, não veredito visual.
+
+> **T-16 nasceu de um caso real.** A v2.8 chegou às rodadas de revisão com "No-show" a 144 px e chips "A pagar" na imagem, e nada disso foi visto, porque só o texto falado era auditado. Ver [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 (F-08).
 
 ## 4. QA editorial (humano, com rastreabilidade)
 
