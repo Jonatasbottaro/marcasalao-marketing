@@ -12,6 +12,9 @@ orquestração, inteligência editorial e governança.
   HF-003.7 nesta branch (`75f8ca9`); HF-004 e HF-004.1 na branch
   `codex/hyperframes-creative-hf004` (`296c130`); HF-004.2 é o fechamento documental
   registrado lá. **Nenhuma dessas branches foi integrada à `main`.**
+  HF-006 (consolidação da produção + migração nativa da NS-001) na branch
+  `codex/hf006-hyperframes-production-consolidation` (base `main` @ `f07c1c9`),
+  com PR Draft encadeado pela branch `codex/hf006-trilha-a`; igualmente não integrada.
 
 ## Índice
 
@@ -30,6 +33,8 @@ orquestração, inteligência editorial e governança.
 | [EVIDENCIAS.md](EVIDENCIAS.md) | Registro de evidências por fase |
 | [CRONOLOGIA-OPERACOES.md](CRONOLOGIA-OPERACOES.md) | Sequência HF-001 → HF-004.2: objetivo, entregas, evidências, commits, bloqueios e encadeamento por rodada |
 | [RELATORIO-MASTER.md](RELATORIO-MASTER.md) | Relatório master A–AD da operação (status por fase + evidências) |
+| [HF-006-RELATORIO-CONSOLIDACAO.md](HF-006-RELATORIO-CONSOLIDACAO.md) | HF-006: auditoria do pipeline, roteamento explícito de motor, composição nativa NS-001 HF v1, determinismo, comparação com v2.9.1 (seções A–R) |
+| [HF-006-HANDOFF.md](HF-006-HANDOFF.md) | HF-006: continuidade, evidência local, decisões humanas pendentes e contenção |
 
 ## Estado em uma linha
 

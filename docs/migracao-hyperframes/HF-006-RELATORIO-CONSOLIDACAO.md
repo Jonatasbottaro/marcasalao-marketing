@@ -4,7 +4,7 @@
 - Branch isolada: `codex/hf006-hyperframes-production-consolidation`
 - Worktree: `<RAIZ>/.workspace/worktrees/hf006`
 - Base: `origin/main` @ `f07c1c9` (pilha #36/#37/#38 mesclada)
-- Status: em execução — seções A–E concluídas (gate HF-006-A); F–R preenchidas ao longo da operação
+- Status: fases HF-006-A…E concluídas em branch isolada (seções A–R); integração na main pendente da reconciliação de #40/#41; aprovação visual/comercial da NS-001 HF v1 pendente
 - Política: nenhum marco desta operação autoriza publicação, merge ou aprovação comercial
 
 ## A — Estado Git
@@ -184,8 +184,184 @@ em trabalho novo, embora o backend aplique o padrão condicional. Correção cos
 em `tools/studio/app.js`/`video_studio.py` — zona de conflito dos PRs #40/#41 — fica
 para depois da reconciliação daquelas branches. Não reimplementar o que já funciona.
 
----
+## H — Composição nativa NS-001 HF v1 (Trilha B, commit `a058e76`)
 
-*Seções H–R (composição, render, VIDEO CLEAN, segurança, determinismo, comparação,
-testes, documentação, riscos, integração, handoff) serão preenchidas nas fases
-HF-006-C…E.*
+Projeto: `renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/` — 21 arquivos
+versionados (host + 4 sub-composições `<template>` + 5 sidecars `.motion.json` +
+5 assets + provenance + vendor GSAP/Arimo + narração).
+
+- **Host** `index.html`: root `ns001-hf-v1-main`, 22 s, 1080×1920@30; slots
+  `class="clip"` c1 0–6 s, c2 6–12 s, c3 12–17 s, c4 17–22 s; timeline pausada
+  registrada em `window.__timelines`; estilos/scripts dentro dos templates.
+- **C1** abertura nativa: entrada tipográfica mascarada (`yPercent`), revelação
+  progressiva do recorte da agenda, destaque de horário 09:00 (200 px) com pulse
+  sutil e chip "Confirmado"; transição interna por filmstrip (janela mascarada de
+  800 px, duas partes espacialmente separadas deslizando juntas).
+- **C2** apenas "Confirmado" → "Concluído" pelo mesmo filmstrip: sem dupla
+  exposição, sem texto sobre texto, sem quadros vazios (verificado em frames).
+- **C3** foco de filtro + entrada suave do nome "Mariana Silva" (opacity/y);
+  nenhuma prova de interação fabricada; sem reintrodução de "Studio Bella".
+- **C4** endcard byte-idêntico ao aprovado v2.9.1 (SHA
+  `4a82f4f5…`, ver `assets/provenance.json`) + fade final de 0,5 s para preto.
+- **Assets**: 4 recortes reproduzindo a semântica exata de
+  `tools/editorial_compose.py` (`crop` + `scale=900:H:flags=lanczos` + `setsar=1`,
+  alturas pares); regiões e SHAs de origem em `assets/provenance.json`.
+- **Identidade**: exceção G6/D-N3 — petróleo `#025C5D`, menta `#EDFCF7`, texto
+  `#1F2A33` da campanha aprovada; `frame.md` global intocado. Tipografia I-3:
+  Arimo (OFL 1.1) vendorizada como "Marca Salão Sans".
+- **Safe areas** IG/FB: todo elemento editorial dentro de y∈[268.8, 1248] e
+  x∈[64.8, 1015.2], conferido nos frames renderizados.
+- **Hash nativo** `05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1`
+  registrado aditivamente em `tenants/marca-salao/guardrails.json`
+  (escopo `internal-draft`; não substitui aprovação humana).
+- **Pedido**: `tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json`
+  reutiliza legendas/narrações aprovadas do pedido v2.9.1; 3 perfis.
+- **Preservação**: master v2.9.1 verificado por SHA
+  `7cbe5c062a549e2b89b1daafef11a129acb80c750cad2d4210ba4230dc4fdb01` (igual à
+  referência do prompt); nenhum arquivo v2.9.1 sobrescrito ou reclassificado.
+
+## I — Render e entrega
+
+Comando (idêntico nos dois renders, apenas `--output-dir` distinto):
+
+```bash
+HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
+  --input tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json \
+  --profile instagram-reels-video \
+  --native-project renderers/hyperframes/compositions/marca-salao/ns001-hf-v1 \
+  --workdir renderers/hyperframes/compositions/marca-salao/ns001-hf-v1 \
+  --quality draft --output-dir .workspace/tmp/hf006/ns001-hf-v1/entrega --json
+```
+
+- `packageId`: `execution-v1-942edda24074b2da92459a9b0aa3ce87eea1414d212f7c4e7b0b4d6b6ae5ad9c`.
+- Manifesto: `renderer {adapter: hyperframes, engine: hyperframes, version: 0.9.103}`;
+  inspeção ffprobe: 1 stream vídeo / **0 áudio**, h264, yuv420p, 1080×1920, 30 fps,
+  22.0 s; `captionsMode: clean`.
+- SHA-256 do MP4: `ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6`
+  (1.982.232 bytes).
+- `hyperframes check`: 0 findings; assertions de motion (`appearsBy`, `before`,
+  `staysInFrame`) verificadas no check do adaptador.
+- Evidência local (não versionada; MP4 não entra no Git sem autorização):
+  `.workspace/tmp/hf006/ns001-hf-v1/entrega/` e `entrega-b/`, frames de QA em
+  `qa-frames/` (14 frames inspecionados) e `qa-frames-v291/` (4 frames do master).
+
+## J — VIDEO CLEAN (MKT-VIDEO-002)
+
+- Zero faixas de áudio **medidas por ffprobe** nos dois renders (não é volume
+  zero nem AAC silencioso: não existe stream de áudio).
+- Sem legendas narrativas queimadas; os textos visíveis são gráficos editoriais
+  (títulos, chips, CTA, microcópias de proveniência).
+- Nenhum SRT gerado ou exigido.
+- Narração PT-BR separada: `narration-pt-br.txt` no projeto (por cena e tempos)
+  e artefato `*-narration-script.txt` na entrega.
+- H.264/yuv420p conforme política; nenhum áudio gerado em nenhuma etapa.
+
+## K — Segurança (§14)
+
+- Somente adaptador oficial (`hf-adapter.sh` → `hf_adapter.mjs`) com
+  `PRODUCER_RESTRICT_PAGE_NETWORK=1` + preload `page-network-guard.cjs`; nenhum
+  caminho alternativo/HTTP interno usado.
+- Contrato nativo: referências locais apenas, vendor GSAP na allowlist de SHA,
+  contenção por realpath (junction/symlink externos reprovados), re-hash
+  pós-render (`NATIVE_PROJECT_MUTATED`).
+- Pin G7 do projeto na allowlist do tenant + 2 testes de regressão
+  (commit `acd6da1`): hash revisado presente; cópia mutada ausente.
+- Caches confinados: `.hyperframes/` dentro do projeto (exclude local), perfis
+  compilados de runtime em `.workspace/tmp/hf006/native-profiles/`.
+- Sem render em nuvem, sem publicação/agendamento, sem APIs pagas, sem CDN
+  não aprovada; fontes e GSAP vendorizados com licença.
+
+## L — Determinismo (§15)
+
+- Dois renders **independentes** do pipeline completo (A e B), mesmos inputs,
+  diretórios de saída distintos, processos separados.
+- SHA-256 **idêntico**: `ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6`.
+  Determinismo bit-a-bit comprovado para esta composição/runtime 0.9.103/quality
+  draft — não inferido de semelhança visual.
+- Portabilidade do pin: `hashNativeProject` normaliza CRLF→LF em textos
+  (teste ACH-01), então o hash allowlistado vale em qualquer estação.
+
+## M — Comparação v2.9.1 × HF v1 (§17)
+
+| Aspecto | v2.9.1 (master aprovado) | NS-001 HF v1 | Classificação |
+| --- | --- | --- | --- |
+| Duração / geometria / fps | 22.0 s / 1080×1920 / 30 | iguais | equivalência |
+| Codec / pix_fmt / áudio | h264 / yuv420p / 0 | iguais | equivalência |
+| Tamanho do MP4 | 348.459 B | 1.982.232 B | diferença neutra (perfil de encode draft do adaptador vs preset do render legado) |
+| Motion | drift/cortes baked por FFmpeg | GSAP seekable nativo, assertions de motion | melhoria comprovada (editável, verificável, determinístico) |
+| Transições C1/C2 | cortes + drift | filmstrip mascarado | melhoria/neutro (limpo conforme §11, sem sobreposição) |
+| Chip de status | retangular | pill (radius 999px) | diferença neutra registrada (mesmas cores/texto/legibilidade) |
+| C4 endcard + fade 0.5 s | asset aprovado | mesmo asset byte-idêntico + mesmo fade | equivalência |
+| Tipografia | Arial do sistema no bake | Arimo vendorizada (métricas compatíveis) | equivalência visual nos frames |
+| Reprodução histórica | `local-proof-render` preservado | mesmo caminho disponível | equivalência |
+
+- **Regressões observadas**: nenhuma nos 14 frames do HF v1 + 4 frames do master
+  inspecionados (legibilidade, contraste, safe areas, identidade, termos vetados).
+- **Limitações abertas**: quality draft (bitrate/tamanho acima do master);
+  aprovação visual humana e comercial pendentes; HF v1 é `internal-draft`, não
+  master comercial. Não se afirma "HF melhor" por ser o motor oficial: as
+  melhorias listadas são as comprovadas acima.
+
+## N — Testes e QA (§16)
+
+- Suíte Python existente: **25/25 OK** (247,959 s), incluindo `RendererRoutingTest`
+  (7 testes novos do roteamento) e `RendererVersionTest`.
+- `node --test renderers/hyperframes/tests/security.test.mjs`: **17/17**,
+  incluindo os 2 testes G7 novos; suítes RIP-01/RIP-03/ACH-01 preservadas.
+- `tests/adapter-smoke.sh` reexecutado após a extensão da allowlist:
+  **PASS completo** (hash nativo aceito/alteração bloqueada; render 14.0 s
+  0 áudio; guardrails "24h"/"agenda sempre cheia" bloqueados antes do render).
+  Log: `.workspace/logs/hf006/adapter-smoke-pos-allowlist.log`.
+- QA visual sobre o MP4 real: 15 frames extraídos com FFmpeg portátil, 14
+  inspecionados (0.5/1.5/2.75/3.5/5.9/6.5/9.35/10.0/11.9/12.5/14.0/16.9/17.5/21.9);
+  o frame 21.4 é o endcard estável já coberto por 17.5 (fade inicia em 21.5).
+  Sem "No-show", "Studio Bella", "Meu Salão", chips financeiros ou claims
+  vetados; cartões anonimizados ("Cliente não identificado").
+
+## O — Documentação (§23)
+
+- Atualizados nesta operação: este relatório (A–R),
+  `renderers/hyperframes/README.md` (projeto NS-001 HF v1 + comando + determinismo),
+  `docs/migracao-hyperframes/HF-006-HANDOFF.md` (novo, continuidade).
+- **Diferidos por zona de conflito** (verificado via lista de arquivos dos PRs
+  #40/#41 em 02/12/2026): `docs/contexto/ESTADO-ATUAL.md`,
+  `docs/contexto/PROXIMOS-PASSOS.md`, `docs/contexto/HANDOFF.md`,
+  `docs/decisoes/MKT-*`, `docs/governanca/*`. HF-006 não edita esses arquivos
+  enquanto #40/#41 não forem reconciliados; o estado da operação fica
+  registrado aqui e no handoff da migração, sem registrar migração parcial
+  como concluída.
+- Nenhum documento afirma aprovação comercial ou publicação da NS-001 HF v1.
+
+## P — Riscos e limitações
+
+1. Base da Trilha A depende da reconciliação de #40/#41 (zona de conflito em
+   `tools/video_studio.py`, `tools/run_tests.py`, `tools/render_local.py`,
+   `docs/contexto/*`); até lá, integração na main não é forçada.
+2. G2 (seletor de motor da UI começa vazio) permanece proposta registrada, não
+   implementada — mesma zona de conflito.
+3. Quality draft: tamanho 5,7× o master; render de qualidade final exige novo
+   pedido explícito e nova aprovação.
+4. Aprovação visual humana pendente; frames de QA fornecidos como evidência,
+   não como substituto da revisão do titular.
+5. Qualquer edição futura no projeto nativo muda o hash e reprova G7/allowlist
+   por desenho: exige nova revisão e novo registro aditivo.
+6. PR B depende do PR A (base encadeada); ordem de merge A→B obrigatória.
+
+## Q — Integração e Git (§20–22)
+
+- Commits da operação (branch exclusiva
+  `codex/hf006-hyperframes-production-consolidation`, base `origin/main` `f07c1c9`):
+  `96cc4dd` (auditoria A–E), `134b822` (correção mínima CLI), `a856e27` (testes
+  Trilha A), `fa01593` (docs F/G), `a058e76` (composição nativa + pedido +
+  allowlist), `acd6da1` (testes G7), + commit de documentação H–R.
+- Trilha A isolada na branch `codex/hf006-trilha-a` @ `fa01593` para o PR Draft
+  encadeado; Trilha B na branch da operação. Números dos PRs Draft registrados
+  em `HF-006-HANDOFF.md` e no retorno final da operação.
+- Nenhum merge, squash, force-push, reset ou alteração de PRs de terceiros;
+  main intocada; checkout principal intocado.
+
+## R — Handoff
+
+Ver `docs/migracao-hyperframes/HF-006-HANDOFF.md` (itens obrigatórios do
+AGENTS.md: raiz usada, diretórios auxiliares, Git vs `.workspace/`, worktrees,
+ferramentas portáteis, limpeza, `git status`, confirmação textual de contenção).
