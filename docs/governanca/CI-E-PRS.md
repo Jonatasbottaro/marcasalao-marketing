@@ -468,8 +468,8 @@ medição, nunca evidência de ausência de gates.** Regras que a N-003 adotou:
    interpretar, para distinguir lista vazia de erro de cota.
 2. Consultar no máximo o head publicado e mais um SHA por janela; um monitor que faz `poll` a cada
    3 min consome a cota e passa a reportar erro — foi o que encerrou o monitor desta operação.
-3. Preferir uma sessão autenticada (`gh`, ou MCP com escopo de actions) quando a pergunta exigir
-   vários SHAs; nem toda estação tem `gh` instalado, e nenhuma credencial deve ser copiada para o
-   projeto só para isso.
+3. Preferir uma sessão autenticada quando a pergunta exigir vários SHAs. Medido nesta estação: o
+   MCP GitHub autenticado expõe 45 ferramentas e **nenhuma** de check runs ou de workflow runs, e
+   `gh` não está instalado; restou a REST não autenticada sob orçamento pequeno. Nenhuma
+   credencial deve ser copiada para o projeto só para isso.
 4. Registrar a lacuna como pendência de leitura na fila, não como resultado.
-
