@@ -1,0 +1,9 @@
+{
+  "duration": 5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c4-art", "bySec": 0.1 },
+    { "kind": "before", "a": "#c4-band-mono", "b": "#c4-band-cta" },
+    { "kind": "appearsBy", "selector": "#c4-band-cta", "bySec": 1.1 },
+    { "kind": "staysInFrame", "selector": "#c4-art" }
+  ]
+}
