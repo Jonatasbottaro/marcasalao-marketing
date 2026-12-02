@@ -20,7 +20,7 @@
 | **D-N2** | Qual o destino do CTA? | D-N2-A landing · D-N2-B `/para-empresas` · D-N2-C sem destino · D-N2-D raiz (reprovada) | **D-N2-A**; **D-N2-C** até A existir | publicação |
 | **D-N3** | Qual identidade a peça usa? | A exceção · B migrar · C revisar `frame.md` | **B** para peças novas; **A** só para esta | render final |
 | **D-N4** | "Studio Bella" aparece na comunicação? | remover · manter declarado | **remover** da fala | narração |
-| **D-N5** | CTA, bio e UTM | por canal | **D-N2-C + bio confirmada** | legenda final |
+| **D-N5** | CTA, bio e UTM | por canal | **D-N2-C sem link/bio; D-N2-A com bio confirmada** | legenda final |
 | **D-N6** | Analytics e evento | GA4 · Plausible · Umami | **decidir D2 antes de publicar** | mensuração |
 | **D-N7** | Autoriza publicar? | sim/não, por canal e data | **não antes de D-N1..D-N6** | publicação |
 
