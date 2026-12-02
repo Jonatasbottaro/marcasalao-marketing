@@ -127,15 +127,65 @@ Chrome do sistema detectado pelo doctor; FFmpeg portátil resolvido pelo wrapper
 | G1 | `produce_video.py` sem seleção de motor (contrato `undecided` nunca resolvido no CLI) | **Real, corrigível com segurança** (arquivo fora da zona #40/#41) | Trilha A: opção explícita `--renderer` delegando a `render_hyperframes.py` (sem duplicar lógica do adaptador); padrão atual preservado para não quebrar reprodução histórica e consumidores existentes |
 | G2 | Seletor de motor da UI começa vazio em trabalho novo (backend já aplica padrão condicional HF) | **Real, cosmética/UX**, em zona de conflito #40/#41 | Diagnóstico + proposta registrada; **não editar** `app.js`/`video_studio.py` enquanto #40/#41 não reconciliarem |
 | G3 | `motionPlan` não suportado pela ponte HF | **Limitação documentada**, não regressão | Manter no renderer legado; registrar na comparação |
-| G4 | Manifesto de entrega registra adapter/engine mas não a **versão** do renderer | **Real, extensão aditiva** | Trilha A: acrescentar `rendererVersion` (0.9.103) ao manifesto HF, testado |
+| G4 | Manifesto de entrega registra adapter/engine mas não a **versão** do renderer | **Real, extensão aditiva** | Trilha A: acrescentar `renderer.version` (0.9.103) ao manifesto HF, testado |
 | G5 | Docs de migração desatualizados (matriz F6–F14 ⬜ vs código implementado; menções a "sem merge", Chrome, allowlist com 1 SHA, `requireSrt`) | **Documental** | Correção datada com evidência de código neste commit e nos docs de migração |
 | G6 | Identidade: `frame.md` (vídeo escuro #121620/#F5C107) × NS-001 aprovada (petróleo #025C5D/menta #EDFCF7) — divergência I-2/D-N3 pendente do titular | **Decisão estética pendente**, não erro técnico | O prompt HF-006 §11–12 exige fidelidade à v2.9.1 (petróleo/menta) e proíbe alterar identidade global → NS-001 HF v1 mantém a identidade aprovada como **exceção registrada**; `frame.md`/`brand-kit.json` intocados; decisão D-N3 segue pendente para as demais campanhas |
 | G7 | Novo projeto nativo NS-001 HF v1 precisa de SHA na allowlist do tenant para render pelo adaptador | **Mecanismo existente**, extensão aditiva | Trilha B: entrada aditiva em `guardrails.json` (`nativeProjectSha256Allowlist`, escopo `internal-draft`), com teste positivo/negativo |
 
 Nenhuma lacuna exige segundo motor, segundo Studio, segunda fila ou reinstalação do runtime.
 
+## F — Implementações (Trilha A, commits `134b822` + `a856e27`)
+
+Somente as lacunas reais e seguras foram implementadas; nenhum default global mudou.
+
+**G1 — seleção de motor no CLI** (`tools/produce_video.py`):
+- Nova opção `--renderer ffmpeg|hyperframes`, padrão `ffmpeg` (comportamento histórico
+  idêntico; `--preset` continua resolvendo para `veryfast` no caminho legado).
+- `hyperframes_argv()` mapeia as opções do CLI para a entrada oficial
+  `tools/render_hyperframes.py` — o adaptador não foi duplicado nem contornado.
+- `--motion-plan` e `--preset` com motor HyperFrames são recusados com erro estruturado
+  (exit 2, mensagem orienta o renderer legado), sem fallback silencioso.
+- Falha do adaptador é propagada (exit próprio), artefatos preservados.
+
+**G4 — versão do renderer no manifesto** (`tools/render_hyperframes.py`):
+- `renderer_version()` lê a versão exata do runtime instalado
+  (`renderers/hyperframes/node_modules/hyperframes/package.json`).
+- `delivery-manifest.json` e o resultado JSON registram `renderer.version` (aditivo,
+  esquema preservado).
+
+**Testes** (`a856e27`): `RendererRoutingTest` (7 casos: delegação/mapeamento,
+`--plan-only`→`--skip-render`, recusas, padrão legado intacto, escolha inválida,
+propagação de falha) e `RendererVersionTest`. TDD com RED observado antes do GREEN.
+Regressão completa `test_produce_video`: **25/25 OK** (247,96 s, renders FFmpeg reais).
+
+**Prova ponta a ponta (02/12/2026, nesta estação):**
+
+```
+python tools/produce_video.py --input tools/produce/examples/marca-salao-social-reel.video-request.json \
+  --renderer hyperframes --output-dir .workspace/tmp/hf006/cli-route/entrega --clean --json
+```
+
+Resultado: exit 0; `delivery-manifest.json` com `renderer: {adapter: hyperframes,
+engine: hyperframes, version: 0.9.103}`; ffprobe do MP4 entregue: 1 stream de vídeo,
+**0 de áudio**, h264/yuv420p, 1080×1920@30, 14,0 s; SHA-256 do vídeo
+`a35c91ae1e4f2164ecca110eed13ad52229fd840a544a24a085c0fb2e6df6b23`.
+Evidência local: `.workspace/tmp/hf006/cli-route/entrega/instagram-reels-video/`.
+
+## G — Studio e fila (nenhuma alteração)
+
+A auditoria (§C, cenário B) comprovou que o Studio e a fila **já cumprem** a
+MKT-VIDEO-003 no nível de API: padrão condicional HF quando o tenant está pronto,
+seleção explícita exige prontidão (sem queda silenciosa para FFmpeg), snapshot do
+renderer congelado no enqueue, falhas estruturadas (`ENV_MISSING_HYPERFRAMES`).
+Nenhum arquivo de Studio/fila foi editado nesta operação.
+
+**G2 (proposta registrada, não implementada):** o seletor de motor da UI começa vazio
+em trabalho novo, embora o backend aplique o padrão condicional. Correção cosmética
+em `tools/studio/app.js`/`video_studio.py` — zona de conflito dos PRs #40/#41 — fica
+para depois da reconciliação daquelas branches. Não reimplementar o que já funciona.
+
 ---
 
-*Seções F–R (implementações, Studio/fila, composição, render, VIDEO CLEAN, segurança,
-determinismo, comparação, testes, documentação, riscos, integração, handoff) serão
-preenchidas nas fases HF-006-B…E.*
+*Seções H–R (composição, render, VIDEO CLEAN, segurança, determinismo, comparação,
+testes, documentação, riscos, integração, handoff) serão preenchidas nas fases
+HF-006-C…E.*
