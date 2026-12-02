@@ -8,8 +8,8 @@ Rodada de 02/12/2026. Escopo: **somente composição visual** da NS-001. Nada de
 
 ## A — Estado Git
 
-- `HEAD` desta branch = `4482124` + commit desta rodada (arquivos listados abaixo). `main` não foi tocada; o checkout principal segue com suas alterações pré-existentes.
-- `git diff 4482124 -- platform tools renderers contracts` = vazio: nenhum byte de motor, ferramenta, renderer ou contrato mudou.
+- `HEAD` desta branch = `4482124` + `7fca49b` (peça e docs) + `7375787` (registro da mensagem do `gh`). `main` não foi tocada; o checkout principal segue com suas alterações pré-existentes.
+- `git diff 4482124 HEAD -- platform tools renderers contracts` = vazio: nenhum byte de motor, ferramenta, renderer ou contrato mudou. Os 7 arquivos tocados são dados editoriais e documentação.
 - Arquivos versionáveis desta rodada:
   - `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v291/campanha-v291.editorial.json`
   - `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v291/pedido-editorial-v291.video-request.json`
@@ -131,8 +131,10 @@ Quadros lado a lado em `<RAIZ>/.workspace/tmp/ns001-marca-salao-v291/qc/compare/
 ## N — Handoff
 
 - Raiz usada: `C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`.
-- Auxiliares desta rodada: `.workspace/worktrees/ns001-v291` (worktree), `.workspace/tmp/ns001-marca-salao-v291/{media,entrega,repro2,repro3,qc}`, `.workspace/tmp/n004/gen_v291.py`.
-- Arquivos permanentes: os listados em §A, commitados nesta branch.
-- Master e quadros de QC: só em `.workspace/` (fora do Git, por política).
+- Auxiliares desta rodada: `.workspace/worktrees/ns001-v291` (worktree, mantida para revisão), `.workspace/tmp/ns001-marca-salao-v291/{media,entrega,qc}`, `.workspace/tmp/n004/gen_v291.py` (gerador do manifesto, fora do Git).
+- Arquivos permanentes: os 7 listados em §A, commitados e enviados em `codex/ns001-v291-visual-refinement` (`7fca49b`, `7375787`).
+- Master entregue ao titular: `NS-001-Marca-Salao-v2.9.1-{instagram,facebook,youtube}.mp4` em `.workspace/tmp/ns001-marca-salao-v291/entrega/` (3 cópias do mesmo arquivo, `7cbe5c06…4fdb01`).
+- Quadros de QC e comparação: `.workspace/tmp/ns001-marca-salao-v291/qc/{frames,compare}` — só em `.workspace/`, fora do Git.
+- Temporários removidos: `repro2/`, `repro3/`, `entrega-lf/`, `media-lf/`, `teste/` e os JSON de teste do gerador. `git status --short` ficou vazio.
 - Nenhuma ferramenta portátil nova; FFmpeg/FFprobe do próprio `.workspace/tools/ffmpeg`.
 - Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido fora de `C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`.
