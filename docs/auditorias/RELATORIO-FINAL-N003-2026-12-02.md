@@ -102,10 +102,11 @@ pilha como "CI validado" antes dessa leitura.
 possível medir. Isso **não** é CI verde: falta o job do Windows e falta qualquer leitura dos
 `pull_request`. Logo depois a cota REST não autenticada da estação esgotou (`API rate limit
 exceeded`), de modo que **a cobertura de push dos commits só-documentais ficou sem medição** — os
-dois publicados antes deste registro (`1e03673`, `07ff395`) e este próprio, que os descreve. Todos
-tocam apenas `docs/**`, e se isso casa com os filtros `paths:` é pergunta para a próxima
-janela de leitura, não para inferência. Quem retomar deve consultar `1e03673`, `07ff395`, este
-commit e o resultado final do Windows antes de qualquer afirmação sobre CI desta pilha.
+dois publicados antes deste registro (`1e03673`, `07ff395`) e os que o fecharam. A expectativa é que
+**haja** run para eles: `local-render-validation.yml` lista `docs/**` entre os caminhos de `push` e
+de `pull_request`, e isso foi conferido no arquivo. Mas caminho que casa com filtro é expectativa
+declarada, não check concluído — quem retomar deve consultar esses SHAs, o resultado final do job
+Windows de `6e8c125` e os `pull_request` antes de qualquer afirmação sobre CI desta pilha.
 
 
 ---
