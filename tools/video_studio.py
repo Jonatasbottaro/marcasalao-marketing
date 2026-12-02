@@ -647,22 +647,24 @@ def check_readiness(root):
 
     ready = all(item['ok'] for item in items)
     missing_labels = [item['label'] for item in items if not item['ok']]
-    summary = (
-        'Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.'
-        if ready
-        else 'Ambiente incompleto: faltam ' + ', '.join(missing_labels) + '.'
-    )
+    advisories = _environment_advisories(root, node, node_version_text)
+    advisory_summary = [
+        f"{adv['label']}: {adv['detail']}" for adv in advisories if not adv['ok']
+    ]
+    if ready:
+        summary = 'Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.'
+        if advisory_summary:
+            summary += ' Avisos: ' + '; '.join(advisory_summary)
+    else:
+        summary = 'Ambiente incompleto: faltam ' + ', '.join(missing_labels) + '.'
     fe_manifest = 'tools/studio/frontend/dist/.vite/manifest.json'
     fe_ok = os.path.isfile(os.path.join(root, fe_manifest.replace('/', os.sep)))
-    advisories = _environment_advisories(root, node, node_version_text)
     return {
         'ready': ready,
         'summary': summary,
         'items': items,
         'advisories': advisories,
-        'advisorySummary': [
-            f"{adv['label']}: {adv['detail']}" for adv in advisories if not adv['ok']
-        ],
+        'advisorySummary': advisory_summary,
         'frontendBuild': {
             'ok': fe_ok,
             'manifestPath': fe_manifest,

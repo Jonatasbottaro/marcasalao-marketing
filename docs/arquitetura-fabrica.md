@@ -1,6 +1,12 @@
 # Arquitetura da Fábrica de Vídeo Multi-Tenant
 
-Documento mestre do pipeline de produção de vídeo programático multi-tenant (Etapas 2 a 6). Público: operadores e agentes que executam, estendem ou auditam a fábrica. A fonte da verdade é o código; este documento descreve o comportamento comprovado pelos testes e pelo CI. O fluxo para o titular está resumido em [docs/guia-operacional-titular.md](guia-operacional-titular.md).
+Documento mestre do pipeline de vídeo programático multi-tenant (Etapas 2 a 6). Público: operadores e agentes que executam, estendem ou auditam a fábrica. A fonte da verdade é o código; este documento descreve o comportamento comprovado pelos testes e pelo CI. O fluxo para o titular está resumido em [docs/guia-operacional-titular.md](guia-operacional-titular.md).
+
+> **Escopo legado.** Este documento descreve a fábrica FFmpeg, incluindo sua emissão de SRT e
+> legendas queimadas. A entrega vigente **VIDEO CLEAN** do Video Studio/HyperFrames não usa faixa
+> de áudio nem SRT como condição de entrega; a narração é entregue em TXT separado. Não trate o
+> render desta fábrica como entrega limpa sem uma validação explícita de zero faixas de áudio e
+> revisão editorial.
 
 > **Fonte canônica da arquitetura da fábrica.** Contagens, gates, lentes e comandos foram
 > reconferidos por leitura de código em 22/11/2026 na base `main` @ `05ca7fa` (consolidação
@@ -27,7 +33,7 @@ Invariante de entrega (por campanha, em `02-reels-shorts/deliveries/<tenant>/<sl
 | Artefato | Papel | Versionado no Git |
 | --- | --- | --- |
 | `<slug>.mp4` | Vídeo vertical 1080×1920@30 H.264/yuv420p | Não (`*.mp4` ignorado; hash e ffprobe no manifesto) |
-| `<slug>.srt` | Legendas sincronizadas | Sim |
+| `<slug>.srt` | Legendas sincronizadas e queimadas no render legado | Sim |
 | `<slug>_narracao.txt` | Texto de narração para áudio externo | Sim |
 | `preview-storyboard.png` | Storyboard 2×2 (quadros em 2/8/16/24 s) | Sim |
 | `manifest.json` | Hashes SHA-256, bytes, ffprobe, comando reproduzível | Sim |
@@ -123,10 +129,10 @@ Renderiza uma campanha (`--tenant --config --output-dir [--audio] [--json]`):
 
 1. Carrega o tenant validado (`load_and_validate_tenant(..., strict=True)`) e o contrato da campanha.
 2. Desenha cada cena como PNG (brand-kit, fixture e textos da campanha).
-3. Monta o vídeo com FFmpeg (concatenação por cena, escala/pad 1080×1920, legendas queimadas do SRT).
+3. Monta o vídeo com FFmpeg (concatenação por cena, escala/pad 1080×1920, legendas queimadas do SRT — comportamento legado).
 4. Política de áudio: tenants com `allowAudioTrack: false` exportam **sem faixa de áudio** (`-an`, 0 streams no ffprobe) e recusam `--audio`; tenants permitidos podem receber trilha via `--audio`.
 5. Gera SRT, narração TXT, storyboard 2×2 e `manifest.json` com SHA-256/bytes/ffprobe/comando reproduzível.
-6. Promove a entrega de forma transacional: falha em qualquer etapa preserva a entrega anterior.
+6. Gera e valida em staging antes de promover os artefatos. Cada `os.replace` é atômico por arquivo, mas o conjunto não é transacional: uma falha durante a promoção pode deixar arquivos de versões diferentes.
 
 ### 2.5 `tools/audio_tts.py` — trilhas (Agente 2, Etapa 3)
 
@@ -161,7 +167,7 @@ Auditor final de prontidão em uma passada (`python tools/release_audit.py [--st
 
 Avisos (`warning`, não reprovam no modo normal; **reprovam com `--strict`**): `DERIVATIVES_AUSENTE`, `CALENDARIO_AUSENTE`, `MATRIZ_UTM_AUSENTE`, `PORTAL_ARQUIVO_AUSENTE` e `WORKTREE_ORFA` — ou seja, artefatos de consolidação ainda ausentes e worktree histórica com diretório sem registro.
 
-**Mídia local da estação não é defeito:** o `<slug>.mp4` da entrega e os derivados sob `.workspace/archives/<slug>/derivatives/` não são versionados; quando ausentes em disco não geram problema (o manifesto e a declaração preservam hash, ffprobe e comando reproduzível), e quando presentes têm o SHA-256 conferido. Por isso o modo normal roda em qualquer estação ou checkout novo do CI, e o `--strict` só exige o que está declarado no Git.
+**Mídia local da estação não é defeito:** o `<slug>.mp4` da entrega e os derivados sob `.workspace/archives/<slug>/derivatives/` não são versionados; quando ausentes em disco não geram problema no modo normal (o manifesto e a declaração preservam hash, ffprobe e comando reproduzível), e quando presentes têm o SHA-256 conferido. O modo `--strict` reprova os avisos, inclusive os de mídia local ausente quando os archives são resolvidos pela raiz principal. Por isso um CI verde **não prova** que os MP4s arquivados existem ou estão conformes; a validação de mídia precisa ocorrer na estação que possui os archives e antes da homologação.
 
 `--report-out <arquivo>` grava o relatório JSON (UTF-8, LF) em caminho obrigatoriamente contido sob a raiz; caminho externo é recusado com `PATH_OUTSIDE_ROOT`. A saída do CLI é UTF-8 mesmo no Windows, onde o encoding padrão de pipe é o da locale.
 

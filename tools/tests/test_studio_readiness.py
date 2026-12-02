@@ -94,12 +94,19 @@ class ReadinessPayloadShapeTest(unittest.TestCase):
         # Advisories informam; o gate continua sendo a conjuncao dos itens centrais.
         fake = [{'id': 'simulado', 'label': 'Simulado', 'ok': False,
                  'detail': 'advisory falso reprovado', 'instruction': 'nada'}]
-        with mock.patch.object(video_studio, '_environment_advisories', return_value=fake):
+        with mock.patch.object(sys, 'version_info', (3, 12, 0)), \
+                mock.patch.object(sys, 'version', '3.12.0'), \
+                mock.patch.object(video_studio, 'REQUIRED_PLATFORM_MODULES', ()), \
+                mock.patch.object(video_studio.shutil, 'which',
+                                  side_effect=lambda name: name if name in ('node', 'ffmpeg', 'ffprobe') else None), \
+                mock.patch.object(video_studio, '_tool_version_safe', return_value='1.0.0'), \
+                mock.patch.object(render_local, 'ensure_video_tools'), \
+                mock.patch.object(video_studio, '_environment_advisories', return_value=fake):
             second = video_studio.check_readiness(WORKTREE)
-        self.assertEqual(second['ready'], self.payload['ready'])
-        self.assertEqual([i['ok'] for i in second['items']],
-                         [i['ok'] for i in self.payload['items']])
+        self.assertTrue(second['ready'])
+        self.assertEqual([i['ok'] for i in second['items']], [True] * 5)
         self.assertEqual(second['advisorySummary'], ['Simulado: advisory falso reprovado'])
+        self.assertIn('Simulado: advisory falso reprovado', second['summary'])
 
     def test_comandos_recomendados_cobrem_onboarding(self):
         cmds = self.payload['recommendedCommands']

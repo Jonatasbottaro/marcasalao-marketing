@@ -4,11 +4,12 @@ Base: branch `codex/nightly-consolidation-20261130`, worktree sob `<RAIZ>/.works
 remoto `origin/main` @ `f07c1c9a`. Escopo: **A-07** (licenças e componentes de terceiros), **A-11** e
 **A-12** (portabilidade residual).
 
-**Método.** Tudo abaixo foi medido nesta estação, sem rede e sem consultar sites de licença: `find` +
-SHA-256 dos arquivos vendorados, leitura dos `package-lock.json` versionados (que trazem o campo
-`license` por pacote), `ffmpeg -license`/`ffmpeg -version` do binário portátil e `git ls-files`.
-**Nada aqui é parecer jurídico**: o inventário estabelece fatos e onde falta evidência. Onde a licença
-não é verificável localmente, a linha diz `UNCONFIRMED` em vez de supor.
+**Método.** A revisão N-001 foi medida nesta estação sem rede: `find` + SHA-256 dos arquivos
+vendorados, leitura dos `package-lock.json` versionados, `ffmpeg -license`/`ffmpeg -version` e
+`git ls-files`. A revisão N-002 acrescentou uma consulta ao tarball exato do
+`@hyperframes/producer 0.9.103` para confirmar sua LICENSE. **Nada aqui é parecer jurídico**:
+o inventário estabelece fatos e onde falta evidência. Onde a licença não é verificável, a linha
+diz `UNCONFIRMED` em vez de supor.
 
 ---
 
@@ -71,9 +72,11 @@ Contagens e licenças lidas dos `package-lock.json` versionados (lockfileVersion
   Unlicense: `fs-monkey 1.1.0`. `tslib 2.9.1` é 0BSD nos três trees.
 - **`hyperframes 0.9.103` → Apache-2.0** (declarado no próprio lock, `resolved:
   https://registry.npmjs.org/hyperframes/-/hyperframes-0.9.103.tgz`).
-- **`@hyperframes/producer 0.9.103` → UNCONFIRMED**: o lock registra `resolved` e versão, mas **não traz
-  campo `license`**. Como `node_modules/` não existe nesta estação, não há LICENSE local para ler.
-  Não se pode afirmar licença desse pacote a partir deste repositório.
+- **`@hyperframes/producer 0.9.103` → Apache-2.0**: o lock registra `resolved` e versão, mas não traz
+  campo `license`. Na revisão N-002 (01/12/2026), o tarball exato
+  `https://registry.npmjs.org/@hyperframes/producer/-/producer-0.9.103.tgz` foi inspecionado em memória;
+  `package/LICENSE` contém a Apache License 2.0. A licença está confirmada para o artefato exato,
+  mas o lockfile continua sem o metadado.
 
 ## 4. Binários portáteis fora do Git
 
@@ -148,7 +151,7 @@ estação nova e worktree.
 | --- | --- | --- |
 | 1 | Nome da família tipográfica nas peças (padronizar `"Marca Salão Sans"` ou manter o apelido `"Arial"` em `compose.mjs:372,378`) e o `fontFamily` dos 5 brand-kits | toca contrato de marca e branding aprovado |
 | 2 | Aceitar GSAP sob **Standard License** (não é licença OSS) como dependência de entrega comercial, e decidir se a 5ª cópia divergente (`dd7dc87e…`) deve ser alinhada | é escolha de risco comercial |
-| 3 | Confirmar a licença de `@hyperframes/producer 0.9.103` (sem campo `license` no lock) e do upstream `vtake-skills` antes de distribuir a toolchain | exige consulta externa autorizada |
+| 3 | Confirmar a licença do upstream `vtake-skills` antes de distribuir a toolchain | exige consulta externa autorizada |
 | 4 | Pinar um SHA-256 publicado para o pacote FFmpeg (ou aceitar a origem sem pin) | muda o supply chain do bootstrap |
 | 5 | Destino de `tools/edit_link_reel.py` (patch de portabilidade × quarentena × deixar) contra a designação "não editar" | há instrução escrita em duas direções |
 | 6 | Tratar `sharp`/`libvips` (LGPL) e `lightningcss` (MPL) como aceitáveis para uso interno, ou exigir revisão antes de qualquer distribuição da ferramenta | política de terceiros |
@@ -156,8 +159,10 @@ estação nova e worktree.
 ## 8. O que este inventário não prova
 
 - Não é análise jurídica e não afirma compatibilidade das licenças com um modelo comercial específico.
-- Nenhuma licença foi confirmada por consulta de rede: todas vêm do texto binário, do arquivo vendorado ou
-  do campo `license` do lockfile. Onde falta, está `UNCONFIRMED`.
+- Nenhuma licença foi confirmada por consulta de rede na revisão N-001. A exceção é o
+  `@hyperframes/producer 0.9.103`, confirmado no tarball exato durante a revisão N-002; as demais
+  fontes continuam sendo o texto binário, o arquivo vendorado ou o campo `license` do lockfile.
+  Onde falta, está `UNCONFIRMED`.
 - `node_modules/` não existe para `renderers/hyperframes/` nem para o runtime HyperFrames nesta estação,
   então não foi possível ler LICENSE de pacote instalado — o histograma é do **lock**, não da árvore instalada.
 - As faixas `smoke`/`fast` foram executadas **somente em Windows** nesta estação; não houve execução Linux
