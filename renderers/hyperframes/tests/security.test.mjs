@@ -2,6 +2,7 @@
 // Reproduzem os cenarios negativos em sandbox DENTRO da raiz do checkout.
 // Uso: node --test renderers/hyperframes/tests/security.test.mjs
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -262,4 +263,12 @@ test('HF-006 G7: alteracao nao revisada no projeto NS-001 sai da allowlist', () 
         readFileSync(path.join(changed, 'narration-pt-br.txt'), 'utf8') + '\nalteracao nao revisada\n')
     const mutated = hashNativeProject(changed)
     assert.ok(!guardrails.hyperframes.nativeProjectSha256Allowlist.includes(mutated.sha256))
+})
+
+// Bytes de JS vendorizado sao significativos no hash (ACH-01). Sem -text,
+// core.autocrlf=true entrega CRLF no Windows e LF no ubuntu para o mesmo commit.
+test('HF-006 G7: vendor JS do NS-001 tem bytes canonicos no Git (sem conversao de EOL)', () => {
+    const rel = 'renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/gsap.min.js'
+    const out = execFileSync('git', ['check-attr', 'text', '--', rel], { cwd: ROOT, encoding: 'utf8' })
+    assert.match(out, /text: unset/, `vendor JS sujeito a conversao de EOL: ${out.trim()}`)
 })
