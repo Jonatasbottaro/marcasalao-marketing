@@ -6,6 +6,10 @@ Base: NS-001 HF v1 (PR #47, commit `58b3baf`). Entrega: NS-001 HF v1.1.
 Status: **tecnicamente pronta para revisão editorial**. Draft PR dependent da Trilha B; sem merge,
 sem publicação, sem agendamento, sem Postiz. Master VIDEO CLEAN (zero áudio).
 
+> **Aprovação do titular — 02/12/2026.** Melhorias aprovadas. O ajuste do painel da cena 3
+> (§13.2) fica **adiado para a v1.2**, fora do escopo desta entrega. A Draft PR será aberta
+> quando houver credencial de `gh` autenticada nesta estação (§15).
+
 ---
 
 ## 1. Objetivo
@@ -24,6 +28,7 @@ separado; nada de publicação/agendamento.
 | Item | Valor |
 | --- | --- |
 | Projeto | `renderers/hyperframes/compositions/marca-salao/ns001-hf-v1` (preservado, não alterado) |
+| Base do repositório | `codex/hf006-hyperframes-production-consolidation` @ `68761d8` (contém `58b3baf`) |
 | Master v1 | `execution-v1-942edda2…-primary-output.mp4` |
 | SHA-256 | `ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6` |
 | Tamanho | 1.982.232 bytes |
@@ -158,10 +163,13 @@ Em `.workspace/logs/hf007/` (local, fora do Git):
 
 | Suite | Comando | Resultado |
 | --- | --- | --- |
-| Contrato/segurança do adaptador | `node --test renderers/hyperframes/tests/security.test.mjs` | **17/17 pass** |
+| Contrato/segurança do adaptador | `node --test renderers/hyperframes/tests/security.test.mjs` | **18/18 pass** (inclui a regressão de EOL da HF-006) |
 | Smoke do adaptador (compose + check + render + guardrails) | `bash renderers/hyperframes/tests/adapter-smoke.sh` | **PASS** (1080×1920, 14 s, 0 faixas de áudio; claim proibida aborta antes do render) |
 | Produção de vídeo | `python -m unittest discover -s tools/tests -p test_produce_video.py -v` | 21 pass, **4 falhas** (§13) |
 | `hyperframes check` | ver §7 | **0 erros**, 1 aviso de lint, 3 avisos de safe zone, 9/9 contrastes AA |
+
+Resultados obtidos já sobre a base rebaseada (`68761d8`), depois da correção de bytes
+canônicos do vendor (§13, item 3).
 
 `hyperframes check` — avisos aceitos e justificados:
 
@@ -238,33 +246,40 @@ O que a inspeção mostra:
 1. **Determinismo bit a bit** do container: não fechado nesta estação (§11). O conteúdo é estável; os
    bytes variam na rasterização das capturas recortadas.
 2. **Cena 3 tem ~1,4 s de painel parcialmente vazio** entre a entrada do contexto e a chegada da
-   ampliação. Foi lido como antecipação, mas é o primeiro candidato a ajuste editorial.
-3. **4 falhas em `test_produce_video`** (`DemoExampleTest.test_exemplo_multitrack_versionado`,
+   ampliação. Lido como antecipação na revisão; **adiado para a v1.2** por decisão do titular em
+   02/12/2026 — não é bloqueio desta entrega.
+3. **Bytes de JS vendorizado (ACH-01).** A base recebeu `b92c6e1`, que tornou canônicos os bytes do
+   vendor da HF v1 e revelou que o hash nativo trata EOL como significativo. O mesmo defeito existia
+   na HF v1.1: com `core.autocrlf=true` o blob ficava LF (hash `4cab6061…`) e o checkout Windows
+   CRLF (hash `58e39301…`), o que reprovaria o gate em `ubuntu-latest`. Corrigido no commit
+   `920e6ee`: regra `-text` para `ns001-hf-v11/vendor/*.js` e blob com os bytes revisados
+   (72.935 bytes), preservando o hash já aprovado na allowlist.
+4. **4 falhas em `test_produce_video`** (`DemoExampleTest.test_exemplo_multitrack_versionado`,
    `ExportRealTest.test_exporta_tres_destinos_de_um_pedido`,
    `ExportRealTest.test_reexporta_um_perfil_reutilizando_midia`,
    `FailureIsolationTest.test_midia_ausente_preserva_saida_anterior`): são fluxos Multitrack
    Hub/exportação que **não exercitam nenhum caminho da NS-001**; a falha é `FileNotFoundError` na
    resolução de entrada/mídia, e os mesmos comandos rodados à mão a partir do checkout principal
    concluem com sucesso. A causa aparente é o layout de dois checkouts (worktree aninhada em
-   `.workspace` + checkout principal 151 commits atrás). **Não classifiquei como falha pré-existente
-   com prova**, porque `git worktree add` do commit base falhou nesta estação ("Could not reset index
+   `.workspace` + checkout principal atrasado). **Não classifiquei como falha pré-existente com
+   prova**, porque `git worktree add` do commit base falhou nesta estação ("Could not reset index
    file"); fica como verificação pendente em CI limpa.
-4. **Avisos de safe zone TikTok** (§9) aceitos por escopo de entrega (Reels). Se a peça for publicada
+5. **Avisos de safe zone TikTok** (§9) aceitos por escopo de entrega (Reels). Se a peça for publicada
    em TikTok, os três elementos precisam de reenquadramento.
-5. **`gh` sem autenticação** nesta estação: a Draft PR foi preparada como corpo versionado
-   (`NS001-HF-V11-PR-DRAFT.md`), não aberta por CLI.
+6. **`gh` sem autenticação** nesta estação: a Draft PR está preparada como corpo versionado
+   (`NS001-HF-V11-PR-DRAFT.md`) e a branch está pronta; a abertura depende de `gh auth login`.
 
-## 14. Decisões humanas pendentes
+## 14. Decisões humanas
 
-1. Aprovar (ou não) a cena 2 como **comparação simultânea** dos dois estados, em vez de troca
-   sequencial de status.
-2. Aprovar a remoção dos movimentos de câmera (derivas de `scale`) nas cenas 1–3, trocados por leitura
-   sustentada com `data-hold` — decisão de calma visual, independente do achado de determinismo.
-3. Decidir se o ajuste da cena 3 (§13.2) entra na v1.1 ou numa v1.2.
-4. Aceitar a entrega com conteúdo determinístico e bytes não reprodutíveis (§11) ou exigir master
-   produzido em CI antes de promover a peça como referência de qualidade.
-5. Atualizar o índice `docs/README.md` com este relatório (não foi alterado aqui para não mexer em
-   documento de arquitetura sem pedido).
+1. **Aprovado** (02/12/2026): melhorias da v1.1, incluindo a comparação simultânea dos dois estados
+   na cena 2 e a leitura sustentada sem movimentos de câmera nas cenas 1–3.
+2. **Resolvido** (02/12/2026): o ajuste do painel da cena 3 (§13, item 2) vai para a **v1.2**, não
+   para esta entrega.
+3. **Pendente**: aceitar a entrega com conteúdo determinístico e bytes não reprodutíveis (§11) ou
+   exigir master produzido em CI antes de promover a peça como referência de qualidade.
+4. **Pendente**: atualizar o índice `docs/README.md` com este relatório (não foi alterado aqui para
+   não mexer em documento de arquitetura sem pedido).
+5. **Pendente**: abrir a Draft PR quando `gh` estiver autenticado nesta estação.
 
 ## 15. Handoff
 
@@ -272,8 +287,10 @@ O que a inspeção mostra:
 - **Auxiliares**: `.workspace/worktrees/ns001-hf-v11` (worktree da operação),
   `.workspace/tmp/hf007/` (galeria, probes, scripts), `.workspace/logs/hf007/` (logs),
   `.workspace/tools/{gitbash,ffmpeg,gh}/` (ferramentas portáteis). Todos sob a raiz.
-- **Branch**: `codex/ns001-hf-v11-visual-refinement`, criada de `58b3baf` (tip do PR #47).
-- **Commits**: composição, assets, sidecars de motion, pedido + allowlist, documentação.
+- **Branch**: `codex/ns001-hf-v11-visual-refinement`, criada de `58b3baf` e rebaseada sobre
+  `68761d8` (tip atual do PR #47).
+- **Commits**: composição, assets, sidecars de motion, pedido + allowlist, correção de bytes
+  canônicos do vendor (ACH-01), documentação.
 - **Não feito por decisão de escopo**: merge, push para `main`, publicação, agendamento, Postiz,
   alteração de PRs #46/#47, mudança de motor/contratos.
 - **Master**: `render-11` (§11) com narração em `narration-pt-br.txt` (VIDEO CLEAN, sem áudio, sem

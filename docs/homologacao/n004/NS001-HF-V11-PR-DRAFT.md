@@ -12,7 +12,9 @@ Head: `codex/ns001-hf-v11-visual-refinement`. Marcar como **Draft**. Sem merge.
 
 ## Base e dependência
 
-- Base: `codex/hf006-hyperframes-production-consolidation` @ `58b3baf` (PR #47, Trilha B).
+- Base: `codex/hf006-hyperframes-production-consolidation` @ `68761d8` (PR #47, Trilha B).
+- Branch rebaseada sobre o tip atual da base, que já contém `58b3baf` e o fix `b92c6e1` de bytes
+  canônicos do vendor.
 - Depende da Trilha B: sem ela, a allowlist nativa e o pedido de produção não têm o runtime esperado.
 - PRs #46 e #47 não são alteradas por esta branch.
 
@@ -27,6 +29,10 @@ Head: `codex/ns001-hf-v11-visual-refinement`. Marcar como **Draft**. Sem merge.
   (`autoPublish: false`, `allowSyntheticMedia: false`).
 - `tenants/marca-salao/guardrails.json`: um hash novo na allowlist (`58e39301…`), sem remover os
   anteriores.
+- `.gitattributes`: regra `-text` para `ns001-hf-v11/vendor/*.js` e blob com os bytes revisados, para
+  o hash nativo não mudar entre estações (mesmo defeito ACH-01 corrigido em `b92c6e1` na HF v1).
+- **Cena 3:** o ajuste do painel parcialmente vazio foi **adiado para a v1.2** por decisão do titular
+  em 02/12/2026 — não faz parte desta PR.
 
 ## Evidência
 
@@ -35,7 +41,7 @@ Head: `codex/ns001-hf-v11-visual-refinement`. Marcar como **Draft**. Sem merge.
 - Baseline v1 preservada e reproduzida: `ba79633b…dee6`.
 - `hyperframes check`: 0 erros, 1 aviso de lint, 3 avisos de safe zone TikTok (peça entregue para
   Reels), 9/9 contrastes WCAG AA, `film_silent` esperado.
-- Testes: `security.test.mjs` 17/17; `adapter-smoke.sh` PASS; `test_produce_video.py` 21 pass e
+- Testes: `security.test.mjs` 18/18; `adapter-smoke.sh` PASS; `test_produce_video.py` 21 pass e
   4 falhas de ambiente (fluxos Multitrack/exportação, sem caminho da NS-001) — ver relatório §13.
 - Determinismo: conteúdo determinístico (hashes de snapshot idênticos); container não bit a bit nesta
   estação — investigação e números no relatório §11. **Não há alegação de igualdade binária.**
@@ -53,7 +59,7 @@ mudança de roteiro ou de claims.
 - [x] Allowlist nativa atualizada e guardrails intactos
 - [x] Baseline v1 preservada
 - [x] Comparação antes/depois e galeria local
-- [ ] Revisão editorial do titular (§14 do relatório)
+- [x] Revisão editorial do titular (aprovada em 02/12/2026; cena 3 fica para a v1.2)
 - [ ] Verificação de determinismo em CI limpa
 
 ## Relatório
