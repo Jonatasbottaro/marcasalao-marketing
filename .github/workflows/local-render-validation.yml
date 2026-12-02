@@ -47,6 +47,7 @@ jobs:
   render-real:
     name: ${{ matrix.os }} · render real
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     env:
       PYTHONUTF8: '1'
     strategy:
