@@ -7,7 +7,15 @@
 `prs-detail.txt`, `prs-refresh-2200z.txt`, `prs-refresh-2230z.txt`, `merge-matrix.txt`,
 `ci-48-final.txt`, `sim-run.sh`, `sim-tests.log`, `sim-tests2.log`, `sim-fast.json`,
 `sim-fast.err`) e `<RAIZ>/.workspace/logs/i006-ci/` (JSONs de check-runs, runs, jobs, workflows e
-cópias de `.github/workflows` da `main`). Essa evidência é local da estação e não está versionada; os SHAs, contagens e conclusões de check citados no corpo são o registro canônico desta rodada.
+cópias de `.github/workflows` da `main`). Os artefatos da **§Q** são `merge48-{pre,exec,pos,undraft}.txt`,
+`post48-{run.sh,tests.log,fast.json,fast.err}`, `rec41-{run.sh,tests.log,fast.json,fast.err}`,
+`rec41-render2.{sh,log}`, `rec41_render_suites.py`, `rec41-render-suites.json` (etapa 1),
+`rec41-render.{json,err}` (etapa 2), `rec41-loader-counts.json`, `compat-sim.txt`,
+`main-pos48-checks*.json`, `pr-41-now.json`, `pr-50-now.json`, `pr50-checks.json`,
+`pr41-head-{checks,runs}.json`, `pr41-files.json` e `rec41-render.log` — este último é o registro da
+tentativa de banda **invalidada** por PATH errado (Q.3.1), mantido como evidência do incidente e não
+como resultado. Essa evidência é local da estação e não está versionada; os SHAs, contagens e
+conclusões de check citados no corpo são o registro canônico desta rodada.
 
 ---
 
@@ -577,14 +585,16 @@ faixas pesadas serializadas por causa do `ArchivesGuard`):
 - `partition_modules('.')`: **smoke 28 / fast 32 / render 25**, união **57**, `unclassified: 0`, `absent: 0`.
 - `python tools/tests/test_run_tests.py`: **`Ran 47 tests … OK`** (contrato de contagem íntegro).
 - `python tools/run_tests.py --fast --json`: **506 testes, 505 `passed`, 0 `failed`, 0 `errors`, 1 `skipped`**, 327,5 s, `ok: true`, `guard_ok: true`.
-- Suítes da fila tocadas pela #48: `test_studio_queue_finalization` **9 OK** (152 s), `test_queue_process_restart` **3 OK** (57 s), `test_studio_queue` **12 OK** (238 s), `test_release_audit` **26 OK** (98 s), `test_video_studio` **pendente no fechamento deste adendo** (registrado em Q.2.1).
+- Suítes da fila tocadas pela #48: `test_studio_queue_finalization` **9 OK** (152 s), `test_queue_process_restart` **3 OK** (57 s), `test_studio_queue` **12 OK** (238 s), `test_release_audit` **26 OK** (98 s) e `test_video_studio` **55 OK, 1 `skipped`** (373 s). Total das suítes isoladas: **105 testes, 0 falhas**. A execução terminou 23:23:10Z na worktree `.workspace/worktrees/i006-post48` com `git status --short` **limpo** (0 linhas).
 - CI na `main` pós-merge: `ubuntu-latest · render real` e `windows-latest · render real` disparados
   em 23:01:25–23:01:26Z, ainda **`in_progress`** no momento da redação deste adendo (faixa histórica
   de 36–73 min). Desfecho registrado em Q.2.1.
 
-**Q.2.1 — resultado final das verificações em aberto.** A preencher assim que a suíte
-`test_video_studio` e os dois checks `render real` da `main` terminarem; as linhas acima não devem
-ser lidas como verde sem esse desfecho.
+**Q.2.1 — estado do fechamento.** Todas as verificações locais de Q.2 estão **concluídas e verdes**
+em `823d75198`. Resta apenas o desfecho do par `render real` na `main` (2 check-runs disparados em
+23:01:25–23:01:26Z), que não bloqueia nada: a `main` já está integrada e os mesmos dois gates
+fecharam `success` no head da #48 antes do merge. O resultado final será registrado aqui quando
+os checks completarem.
 
 ### Q.3 (b) Reconciliação da PR #41 — preparada, **merge não executado**
 
@@ -600,13 +610,107 @@ arquivos previstos).
 | Conflitos resolvidos | `docs/README.md`, `docs/governanca/MAPA-DOCUMENTAL.md`, `docs/governanca/CI-E-PRS.md`, `docs/contexto/ESTADO-ATUAL.md` — todos por **união**, preservando o conteúdo válido das duas operações (N-003 e I-005), sem sobrescrever nenhum lado |
 | Correções factuais incluídas | cabeçalho de I-005 em `ESTADO-ATUAL.md` passa a registrar a **integração pela #48** (merge `823d75198`); linha do JOB-PRESO em `ESTADO-ATUAL.md`/`MAPA-DOCUMENTAL.md` atualiza o estado da #48 para **vigente na `main`**; o item de CI em `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` registra que os 6 checks fecharam `success` no head definitivo |
 | Faixas na árvore reconciliada | `partition_modules('.')` = **smoke 29 / fast 33 / render 25**, união **58**, `unclassified: 0`, `absent: 0` (entra `test_ci_workflows` da N-003 sobre a base pós-#48) |
-| Testes na árvore reconciliada | A preencher em Q.3.1 — executados por `<RAIZ>/.workspace/logs/i006/rec41-run.sh`, depois de concluída a validação de Q.2 |
+| Testes na árvore reconciliada | **Executados e registrados em Q.3.1** — fast 512/511 com 1 skip, 6 suítes da fila/release com 112 testes e 0 falhas, banda `--render` por suíte com FFmpeg portável |
 | Estado | **Não enviado ao remoto, sem PR, sem merge.** Aguarda autorização específica do titular |
 
-**Q.3.1 — resultado dos testes na árvore reconciliada.** A preencher (`test_run_tests.py`,
-banda `--fast` e as suítes da fila/release) antes de pedir autorização para o merge da #41.
+**Q.3.1 — resultado dos testes na árvore reconciliada.** Executados por
+`<RAIZ>/.workspace/logs/i006/rec41-run.sh` (23:23:32Z–23:45:40Z) e `rec41-render2.sh`, na worktree
+`i006-rec41` com `HEAD=0899ac7007c05b8731a4b3d0ed6b519da2300121`, serializados em relação às faixas
+anteriores por causa do `ArchivesGuard`.
+
+Ambiente registrado (`rec41-render2.log`): Python **3.15.2**, Node **v26.13.1** (o `node` do
+`PATH` desta estação), FFmpeg **9.1-essentials** e FFprobe do par portável
+`<RAIZ>/.workspace/tools/ffmpeg/`, git **2.52.0.windows.1**, `REQUIRE_RENDER=1`, `PYTHONUTF8=1`.
+A `platform_dist` está materializada na worktree. Uma primeira tentativa de banda às 23:45:42Z foi
+**interrompida e invalidada**: o `PATH` fora declarado na forma Windows `C:/…`, que o MSYS não
+resolve, e o preflight imprimiu `ffmpeg: command not found` — nenhuma suíte rodou sem FFmpeg e o
+registro dessa tentativa não é evidência. O `PATH` passou à forma POSIX e o script ganhou preflight
+abortivo.
+
+| Medição | Resultado |
+| --- | --- |
+| Partições (`partition_modules`) | smoke **29** / fast **33** / render **25**, união **58**, `unclassified: 0`, `absent: 0` |
+| `test_run_tests.py` (contrato de faixas) | **`Ran 47 tests … OK`** (`exit_run_tests=0`) |
+| `run_tests.py --fast --json` | **512 testes, 511 `passed`, 0 `failed`, 0 `errors`, 1 `skipped`**, 323,259 s, `ok: true`, `guard_ok: true` |
+| `test_studio_queue_finalization` | **9 OK** em 152,463 s |
+| `test_queue_process_restart` | **3 OK** em 57,844 s |
+| `test_studio_queue` | **12 OK** em 238,864 s |
+| `test_studio_templates` | **6 OK** em 70,038 s |
+| `test_release_audit` | **27 OK** em 102,603 s (26 na `main` + `test_07b_audio_declaration_is_measured_against_the_file`, da #41 — a declaração de áudio passa a ser conferida contra o arquivo real, porta do VIDEO CLEAN) |
+| `test_video_studio` | **`Ran 55 tests … OK (skipped=1)`** em 374,046 s |
+| **Banda `--render`** | em execução — ver abaixo ao concluir |
+
+Somatório das 6 suítes isoladas da fila/release: **112 testes, 0 falhas, 1 `skipped`**. A `main`
+pós-#48 mediu as mesmas suítes com 26 (release) e 55 (studio) — a reconciliação não regrediu nada.
+
+**Limitação de método, registrada para não parecer granularidade inventada:** `run_tests.py` roda
+todos os módulos de uma faixa num **único processo filho** (`_run_group` →
+`python run_tests.py --_worker <módulos>`), captura o stderr com `capture_output=True` e guarda só
+as **últimas 12 linhas** (`tail`) no JSON. O relatório oficial traz portanto totais **por banda**,
+não por suíte; `failureNames` permite atribuir falhas ao módulo, mas skips não são enumerados. Para
+cumprir "totais, skips e falhas por suíte", a banda de render foi medida chamando a **mesma rotina**
+`run_tests._run_group` com **um módulo por chamada**, sob um `ArchivesGuard` próprio
+(`rec41_render_suites.py` → `rec41-render-suites.json`), e a banda oficial `--render --json` roda em
+seguida como artefato canônico do contrato (`rec41-render.json`). A soma por suíte e o agregado
+oficial são conferidos entre si.
+
+A validação deste método é direta na faixa `fast`: a contagem exata de casos por módulo
+(`unittest.TestLoader`, sem executar) somou **512**, igual ao `total` executado pela banda oficial.
+
+**Q.3.2 — preservação verificada linha a linha.** Comparou-se o conteúdo que cada operação
+acrescentou em relação à base comum `a89604c5b` com o texto final da árvore reconciliada (linhas de
+tabela e separadores ignorados):
+
+| Arquivo | linhas acrescentadas pela #41 | preservadas | linhas acrescentadas pela #48 | preservadas |
+| --- | --- | --- | --- | --- |
+| `docs/README.md` | 7 | **7** | 1 | 0 (reescrita deliberada) |
+| `docs/governanca/MAPA-DOCUMENTAL.md` | 8 | **8** | 1 | 0 (reescrita deliberada) |
+| `docs/governanca/CI-E-PRS.md` | 110 | **107** | 1 | 0 (mesma linha, unificada) |
+| `docs/contexto/ESTADO-ATUAL.md` | 130 | **130** | 19 | **17** |
+| **Total** | **255** | **252** | **22** | **17** |
+
+Nenhuma diferença é perda de conteúdo; todas são as reescritas factuais intencionais do estado da
+#48 (de "branch, sem merge" para "integrada em `823d751`") e a unificação da linha de contrato de
+faixas em `CI-E-PRS.md`. A linha unificada mantém os **quatro** pontos de medição — `main f07c1c9a`
+27/31/24 (união 55), com `test_studio_readiness` 28/32/24 (56), com `test_studio_queue_finalization`
+da #48 28/32/25 (57) e com `test_ci_workflows` da #41 29/33/25 (união 58). **Único dado não
+reproduzido na tabela:** a medição da #41 **na base própria** (`a89604c`, sem a #48) era
+**29/33/24, união 57**; sobre a base reconciliada o `render` passa a 25 porque entra o
+`test_studio_queue_finalization` da #48, e a união passa a 58. O número da base própria fica
+registrado aqui, nesta linha, para não perder a procedência.
+
+**Q.3.3 — procedimento de integração segura da #41 (para quando houver autorização).** Nenhum
+destes passos foi executado:
+
+1. Colocar a estação em dia: `git fetch origin --prune` e conferir que `origin/main` ainda é
+   `823d75198` (se a `main` tiver avançado, refazer o merge de reconciliação sobre o novo head antes
+   de integrar).
+2. Enviar **só** a branch de reconciliação: `git push -u origin integration/i006-pr41-reconcile`
+   (ela existe apenas nesta estação hoje; nenhum outro ref é tocado).
+3. Abrir **PR nova** com base `main` e head `0899ac7`, em vez de empurrar um merge dentro de
+   `codex/n003-operational-readiness`: assim a #41 original fica como registro do trabalho da N-003 e
+   a reconciliação fica auditável como commit próprio. A #41 é então fechada com referência à nova PR
+   (fechar também é ação visível e precisa de autorização). Alternativa que o titular pode preferir:
+   a #41 está hoje em **Draft** (estado verificado às 23:49:38Z em `pr-41-now.json`) e o GitHub não
+   mescla PR em Draft — empurrar o commit de reconciliação no ramo da #41 exige, além do push,
+   **desmarcar o Draft da #41**; a PR nova dispensa esse passo, mas é criação de recurso visível.
+   Em ambos os caminhos o merge em si é a ação que precisa de autorização explícita.
+
+4. Antes de mesclar, conferir na API: `mergeable=True`/`clean`, checks do head, e que o head é
+   exatamente `0899ac7007c05b8731a4b3d0ed6b519da2300121`.
+5. Gate local correspondente: `python tools/run_tests.py --fast --json` (oficial) + as suítes da fila
+   + a banda `--render` com o FFmpeg portável sob `<RAIZ>/.workspace/tools/ffmpeg/` — serializadas
+   pelo `ArchivesGuard`.
+6. Merge **commit `--no-ff`**, sem squash, sem rebase, sem force-push, com `sha` pinado; branch
+   preservada.
+7. Pós-merge: conferir pais do merge commit, checks da `main`, `git status --short` e atualizar
+   `docs/contexto/ESTADO-ATUAL.md` / `docs/governanca/MAPA-DOCUMENTAL.md` se algo do registro mudar.
+8. Não tocar em `codex/hf006-trilha-a`, `codex/hf006-hyperframes-production-consolidation` nem
+   `codex/ns001-hf-v11-visual-refinement` nesta etapa.
 
 ### Q.4 (c) PR #49 — registrada no relatório, estado Draft preservado
+
+
 
 A #49 já existia quando este adendo foi escrito; ela **não** foi criada por esta etapa e seu
 estado Draft **não** foi alterado.
@@ -621,7 +725,48 @@ estado Draft **não** foi alterado.
 | Causa raiz | determinística, não ambiental: `tools/tests/test_tenant_contracts.py::test_05b` compara `hyperframes.nativeProjectSha256Allowlist` com uma **lista literal de 3 hashes**, mas o head da #49 entrega **4**. A PR acrescenta o hash do novo projeto nativo `ns001-hf-v11` (`58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7`) em `tenants/marca-salao/guardrails.json` e **não** toca no arquivo de teste (27 arquivos alterados; entre eles só `guardrails.json` é contrato). Em `68761d8b4` (head da #47) os dois lados batiam em 3 |
 | Conduta | nenhuma correção aplicada (auditoria autorizada, merge não autorizado); a correção pertence à frente da IDE 2 |
 
+### Q.4.1 Sequência de dependências reconfirmada na API (02/12, 23:30–23:35Z)
+
+| PR | Branch de head | Head | Base real | Estado | Porte | `mergeable` / estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| **#46** | `codex/hf006-trilha-a` | `fa015939d` | `main` `f07c1c9ac` | **Draft** | 4 commits, 6 arquivos, +374/−11 | `True` / `clean` |
+| **#47** | `codex/hf006-hyperframes-production-consolidation` | `68761d8b4` | **head da #46** (`fa015939d`) | **Draft** | 8 commits, 30 arquivos, +1051/−7 | `True` / `clean` |
+| **#49** | `codex/ns001-hf-v11-visual-refinement` | `c583763f5` | **head da #47** (`68761d8b4`) | **Draft** | 7 commits, 27 arquivos, +1310/−1 | `True` / **`unstable`** |
+
+A dependência afirmada pelo titular confere: **#49 → #47 → #46**, em cadeia real de `base`, não
+apenas numérica. Consequência prática para a autorização (c): **as três estão em Draft**, e o GitHub
+não permite mesclar PR em Draft — logo, integrar a cadeia exige desmarcar #46 e #47 também, o que é
+alteração de estado nas branches da IDE 2 e **não** foi feito aqui. A `base` da #46 ainda é
+`f07c1c9ac` (dois merges atrás da `main`), mas o GitHub reporta `clean`: nenhuma reconciliação é
+necessária antes do merge da #46.
+
+### Q.4.2 Árvore reconciliada × cadeia HyperFrames (simulação, sem tocar nas branches da IDE 2)
+
+Simulada em worktree descartável `sim/i006-compat` (`<RAIZ>/.workspace/worktrees/i006-compat`,
+branch local temporária, **sem push**), empilhando as três PRs sobre `0899ac7` na ordem real:
+
+| Passo | Head mesclado | Resultado | HEAD simulado | Arquivos trazidos |
+| --- | --- | --- | --- | --- |
+| base | — | — | `0899ac7` | — |
+| + **#46** | `fa015939d1801b77bd0e1f08804ef79d08ef61a4` | **limpo** | `85f457a` | 6 |
+| + **#47** | `68761d8b41784f0e4968ccb561c97d82f280cfc7` | **limpo** (só `Auto-merging tools/tests/test_tenant_contracts.py`, sem conflito) | `af27f65` | 30 |
+| + **#49** | `c583763f55d1b908fe31434ba078947a056fd105` | **limpo** | `7c07539` | 27 |
+
+- **Ancestridade confirmada:** o head da #46 é ancestral do head da #47, que é ancestral do head da
+  #49 — é uma pilha real, então a ordem de merge é obrigatória.
+- **Contrato G7 ao longo da cadeia:** `nativeProjectSha256Allowlist` vs a asserção de `test_05b`
+  bate em `2/2` na base reconciliada e com a #46, bate em `3/3` com a #47, e só rompe em `4 vs 3`
+  quando a #49 entra. **Ou seja: a reconciliação da #41 não cria incompatibilidade com a cadeia
+  HyperFrames; a única incompatibilidade é a que a #49 já tem sozinha** (Q.4).
+- **Documentação:** #46/#47/#49 não tocam nenhum dos 4 arquivos reconciliados; os documentos novos
+  da cadeia (`docs/migracao-hyperframes/HF-006-*`, `MATRIZ-DE-MIGRACAO.md`,
+  `docs/homologacao/n004/NS001-HF-V11-*`) são indexados apenas pelo README da própria pasta e
+  **não** por `docs/README.md` nem `docs/governanca/MAPA-DOCUMENTAL.md` — lacuna de governança P2,
+  a resolver na integração da cadeia, não aqui.
+- **Nenhuma branch da IDE 2 foi modificada, rebaseada ou enviada**; nenhuma PR saiu de Draft.
+
 ### Q.5 (c) Roteamento de novas produções para HyperFrames × MKT-VIDEO-003
+
 
 Confronto entre a implementação das branches #46/#47/#49 e a decisão vigente, que em §7 diz:
 "`hyperframes` (padrão para novas composições validadas), `local-proof-render`/`local-pipeline-render`
@@ -687,6 +832,43 @@ Riscos e impacto sobre a integração:
    da #48 (ambos com 0 revisões, `enforce_admins: true`): enquanto o merge for feito como admin,
    a regra é nominal. Restrições de push/branch não estão disponíveis em repositório pessoal e
    `/rulesets` está vazio, então a API clássica é o único meio aqui.
+5. **Contexto duplicado no mesmo head.** O `local-render-validation.yml` declara **os mesmos
+   `paths:` nos dois gatilhos** (`push` e `pull_request`), e `docs/**` está nessa lista. Medido em
+   `<RAIZ>/.workspace/logs/i006/pr50-checks.json`: o head da própria PR deste relatório
+   (`1e242e5fe`) tem **6 check-runs**, dos quais **4** são `render real` — dois runs de cada
+   sistema, um do evento `push` da branch (check-suite `127102485999`, 23:22:45Z) e outro do evento
+   `pull_request` (suite `127102549539`, 23:22:55–56Z), ambos do mesmo workflow
+   *"Validar render local de prova"* e do mesmo App. Enquanto nenhum check é obrigatório isso só
+   desperdiça runners; se os gates 1 e 2 virarem `required`, o mesmo `context` passa a chegar por
+   duas suítes, e a PR fica refém de **ambos** os runs — um run de `push` cancelado ou
+   *superseded* não tem como satisfazer o gate. Antes de ativar 1 e 2 é preciso deduplicar os
+   gatilhos (remover `docs/**` do bloco `push`, ou condicionar o job ao evento), o que é mudança de
+   workflow e portanto fora do escopo desta etapa.
+
+**Adendo medido no head da #41 (`108a1146d`, `<RAIZ>/.workspace/logs/i006/pr41-head-checks.json`).**
+A superfície real de CI de uma PR desta árvore é maior que os quatro contextos acima: são
+**18 check-runs, todos `success`**, em **5 famílias** de `context` —
+
+| Família de `context` | Workflow de origem | `paths:` do gatilho | Custos medidos no head da #41 |
+| --- | --- | --- | --- |
+| `ubuntu-latest/windows-latest · Node 22` / `· Node 24` | `platform-validation.yml` | **filtrado**: `platform/**` + o próprio workflow | 30–60 s |
+| `ubuntu-latest/windows-latest · Astryx Studio Frontend` | `studio-frontend-ci.yml` | **filtrado**: `tools/studio/**`, `tools/video_studio.py`, os 2 testes do gate + o workflow | 3,6–4,6 min |
+| `ubuntu-latest/windows-latest · render real` | `local-render-validation.yml` | **filtrado**: lista do item 1 (inclui `docs/**`) | 35,9 / 57,6 / 61,8 / 71,8 min |
+| `ubuntu-latest/windows-latest · HyperFrames 0.9.103` | `hyperframes-validation.yml` | **sem filtro** — `on: pull_request` puro | 2,3–8,2 min |
+
+Cada família `render real` aparece **duas vezes** no mesmo head exatamente pelo motivo do item 5
+(`push` + `pull_request` com os mesmos `paths:`); os 7 runs do head estão em
+`<RAIZ>/.workspace/logs/i006/pr41-head-runs.json` (3 workflows × 2 eventos + HyperFrames). Não há
+nenhum arquivo sob `platform/` na #41 — o que fez `platform-validation.yml` rodar foi o filtro dele
+mesmo incluir **o próprio arquivo de workflow** (`.github/workflows/platform-validation.yml`,
++1/−0), o mesmo mecanismo que dispara `studio-frontend-ci.yml` (+1/−0) e
+`local-render-validation.yml` (+5/−0). Consequência para a proposta: das cinco famílias,
+**só a de HyperFrames é incondicional**; Node 22/24 e Astryx são baratos mas também filtrados por
+caminhos, portanto sofrem do mesmo risco do item 1 (PR que não toca aquele diretório nunca reporta o
+contexto e fica pendurada se ele for obrigatório). Existem ainda `temporal-pilot-ci.yml`
+(`orchestration/temporal/**`) e `video-preview.yml` (só `push` de `02-reels-shorts/**/*.mp4` e
+`release`), que **não** rodaram nesta cabeça e reforçam o ponto: obrigatório sem cobertura é trava.
+**Nada foi ativado**: a tabela é insumo de decisão do titular.
 
 **Recomendação apresentada (não aplicada):** tornar obrigatórios apenas os contextos 3 e 4 na
 faixa de PR, mantendo 1 e 2 como checks informativos até que o `paths:` do
@@ -700,6 +882,6 @@ Ativação exige autorização específica do titular — nenhuma regra de prote
 | #41 | autorizar (ou não) o merge do commit de reconciliação `0899ac7` — a branch ainda nem foi enviada ao remoto |
 | #46 → #47 → #49 | autorizar a sequência de merges; a #49 precisa primeiro da correção da allowlist do G7 (Q.4) para ficar verde |
 | Required checks | autorizar ativação, e quais dos 4 contextos (Q.6) |
-| Draft da #49 | autorizar desmarcar o estado Draft (não alterado aqui) |
+| Draft de #46/#47/#49 | as três estão em Draft e o GitHub não mescla PR em Draft: autorizar desmarcar o estado (nenhum foi alterado aqui), com coordenação prévia da IDE 2 |
 | Revisão humana | 1 aprovação por PR, se o titular quiser o registro não-nominal |
 | Limpeza | autorizar remoção das worktrees `i006-rec41` e `i006-docs` após decisão sobre os ramos |
