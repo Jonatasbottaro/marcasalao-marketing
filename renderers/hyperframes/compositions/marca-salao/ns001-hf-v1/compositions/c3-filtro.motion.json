@@ -1,0 +1,9 @@
+{
+  "duration": 5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c3-heading", "bySec": 0.8 },
+    { "kind": "before", "a": "#c3-heading", "b": "#c3-name" },
+    { "kind": "appearsBy", "selector": "#c3-name", "bySec": 1.6 },
+    { "kind": "staysInFrame", "selector": "#c3-proof" }
+  ]
+}
