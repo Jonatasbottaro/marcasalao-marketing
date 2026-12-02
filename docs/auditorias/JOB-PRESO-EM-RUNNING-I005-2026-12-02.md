@@ -130,10 +130,13 @@ Detalhes que precisam ficar explícitos:
   linhas menciona a I-005, e nada foi apagado ou movido nesta operação.
 - **Não executado:** `python tools/release_check.py` completo (o gate pesado corre na CI a
   partir do SHA deste PR). Nada nesta PR depende de resultado que não esteja listado acima.
-- **CI no SHA do PR:** 6 check-runs disparados em `1457f7ec` —
-  `ubuntu-latest/windows-latest · render real` (4) e `· HyperFrames 0.9.103` (2), todos
-  `in_progress` no fechamento desta operação. O resultado é o registro autorizado para
-  integração; confira na PR #48 antes de mesclar.
+- **CI no SHA do PR:** a leitura do fechamento da operação registrou 6 check-runs em `1457f7ec`
+  ainda `in_progress`. **Estado final apurado em 02/12/2026:** no head definitivo
+  `07b9462d409e7c46c0d721c76261c38f2adcdd23` os **6 check-runs fecharam `success`** (`ubuntu-latest`
+  e `windows-latest` · `render real`, duplicados por gatilho, e `ubuntu-latest` e `windows-latest` ·
+  `HyperFrames 0.9.103`). A PR #48 foi **integrada** à `main` no mesmo dia pelo merge commit
+  `823d75198ee367ad5b0da4390677a54ff4daac1c` (`--no-ff`, base `a89604c5b5a861e9a2e80a74135e1a876ec038e8`,
+  branch `codex/i005-queue-liveness` preservada). Evidência em `<RAIZ>/.workspace/logs/i006/`.
 
 
 ### 6.2 Mapeamento das garantias pedidas

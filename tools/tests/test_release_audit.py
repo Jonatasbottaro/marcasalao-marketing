@@ -6,7 +6,9 @@ Cobertura (Etapa 4, Agente 4 + Etapa 11, Agente 1):
   - Avisos dos dominios 4/5/6/8 antes da consolidacao completa: nao reprovam
     sem --strict, reprovam com --strict; sandbox completo aprova no --strict.
   - Falhas simuladas por dominio: hash corrompido, arquivo/diretorio ausente,
-    politica de audio violada, autoPublish true, guardrailsAudited false,
+    politica de audio violada, declaracao de audio divergente da faixa medida no
+    arquivo (e o aviso quando o ffprobe nao mede), autoPublish true,
+    guardrailsAudited false,
     contagem de slots divergente, caminho absoluto vazado no portal, declaracao
     de derivado incompleta, midia rastreada, .gitattributes sem cobertura
     eol=lf e worktrees irregulares.
@@ -347,6 +349,56 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertEqual(len(violations), 2)
         self.assertTrue(all(p["severity"] == "error" for p in violations))
         self.assertEqual(result["summary"]["campaigns"]["deliveriesFailed"], 2)
+
+    def test_07b_audio_declaration_is_measured_against_the_file(self):
+        """Com o MP4 em disco a contagem real manda; a declaracao sozinha nao aprova."""
+        base = os.path.join(TEST_TMP_ROOT, "sb-audio")
+        _force_rmtree(base)
+        os.makedirs(base)
+        video = os.path.join(base, "camp-x.mp4")
+        with open(video, "wb") as handle:
+            handle.write(b"\x00\x00\x00\x20ftypisom")
+        manifest = {
+            "guardrails": {"allowAudioTrack": False},
+            "artifacts": {
+                "video": {
+                    "sha256": render_local.sha256_file(video),
+                    "ffprobe": {"audioStreams": 0},
+                }
+            },
+        }
+        original = release_audit._measured_audio_streams
+        try:
+            # Faixa real no arquivo, manifesto declarando mudo: reprova.
+            problems: list[dict] = []
+            release_audit._measured_audio_streams = lambda path: 1
+            release_audit._check_audio_policy(manifest, "t/camp-x", problems, video)
+            self.assertEqual([p["code"] for p in problems], ["AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO"])
+            self.assertEqual(problems[0]["severity"], "error")
+
+            # Medicao coerente com a declaracao: nada alem do que ja existia.
+            problems = []
+            release_audit._measured_audio_streams = lambda path: 0
+            release_audit._check_audio_policy(manifest, "t/camp-x", problems, video)
+            self.assertEqual(problems, [])
+
+            # Estacao sem ffprobe: aviso nomeado, nao silencio.
+            problems = []
+            release_audit._measured_audio_streams = lambda path: "ffprobe nao mediu (binario ausente)"
+            release_audit._check_audio_policy(manifest, "t/camp-x", problems, video)
+            self.assertEqual([p["code"] for p in problems], ["AUDIO_NAO_MEDIDO"])
+            self.assertEqual(problems[0]["severity"], "warning")
+
+            # Sem o arquivo (CI, onde nenhuma midia e versionada): permanece como antes.
+            problems = []
+            release_audit._measured_audio_streams = lambda path: self.fail("sondou arquivo ausente")
+            release_audit._check_audio_policy(
+                manifest, "t/camp-x", problems, os.path.join(base, "ausente.mp4")
+            )
+            self.assertEqual(problems, [])
+        finally:
+            release_audit._measured_audio_streams = original
+            _force_rmtree(base)
 
     # ------------------------------------------------------------------
     # Dominio 3: pacotes sociais e guardrails

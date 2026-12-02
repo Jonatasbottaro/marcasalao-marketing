@@ -23,6 +23,7 @@ jobs:
   contratos:
     name: ${{ matrix.os }} · Node ${{ matrix.node-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       # Um ambiente quebrado não deve esconder o veredito dos outros três.
       fail-fast: false

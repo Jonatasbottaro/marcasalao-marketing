@@ -21,6 +21,9 @@ label.inline-check input[type="checkbox"], label.inline-check input[type="radio"
 .checks-grid { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 input, select, textarea, button { font: inherit; }
 input, select, textarea { background: #0d0f13; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; min-width: 180px; max-width: 100%; }
+/* Checkbox e radio nao sao campos de texto: sem esta regra a largura minima e o
+   padding de cima esticam o controle (ex.: 184x13 na barra de trabalho ativo). */
+input[type="checkbox"], input[type="radio"] { min-width: auto; width: 16px; height: 16px; padding: 0; cursor: pointer; }
 textarea { width: 100%; resize: vertical; }
 input[type="number"] { min-width: 90px; }
 button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
@@ -47,6 +50,8 @@ legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
 .work-bar { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #14171d; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .work-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
 .work-renderer-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; min-width: 0; max-width: 100%; }
+/* Sem esta regra o rotulo ficava em coluna e o alvo de toque abaixo de 24px. */
+.work-clean-toggle { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; cursor: pointer; min-height: 24px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .renderer-select { font-size: 13px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: #1a1e26; color: var(--ink); min-width: 0; max-width: 100%; flex: 1 1 220px; }
 .work-renderer-note { font-size: 12px; }
 .work-renderer-note.warn { color: #f6d37e; }
@@ -78,7 +83,9 @@ pre { background: #0d0f13; border: 1px solid var(--line); border-radius: 6px; pa
 #m-canvas { border: 1px solid var(--line); border-radius: 6px; background: #000; cursor: crosshair; display: block; margin: 8px 0; touch-action: none; }
 #m-delivery-output video { width: 270px; max-width: 100%; border-radius: 6px; background: #000; display: block; margin: 8px 0; }
 button.warn-btn { background: #9e6a03; color: #fff; }
-.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 14px; }
+/* O piso da trilha usa min(px, 100%): um valor fixo em px nao encolhe, entao em
+   viewport estreito (320px) a grade empurra o conteudo para fora da tela. */
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 14px; }
 .review-card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; background: #14171d; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .review-card video { width: auto; max-width: 100%; max-height: 460px; height: auto; border-radius: 6px; background: #000; display: block; margin: 8px 0; }
 .review-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -91,19 +98,19 @@ button.warn-btn { background: #9e6a03; color: #fff; }
 .planning-stepper .p-stage-btn.active { background: #1e6091; color: #fff; border-color: #1e6091; }
 .planning-subpanel { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #14171d; color: var(--fg); }
 .planning-staged { border-color: #2f81f7; background: #111d2e; color: var(--fg); }
-.planning-analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.planning-analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
 .planning-card { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: #14171d; color: var(--fg); }
 .planning-item { border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin-bottom: 8px; background: #0d0f13; color: var(--fg); }
 .planning-item.pending-media { border-left: 4px solid #d4a72c; }
 .planning-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.planning-item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.planning-item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; }
 .planning-motion-box { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .alert-box.warn { background: #fff8c5; border: 1px solid #d4a72c; color: #4d2d00; }
 .badge.warn { background: #fff8c5; color: #7a4f01; }
 .badge.muted { background: #eaeef2; color: #57606a; }
 
 /* ---- Biblioteca de midia por trabalho ---- */
-.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; margin: 10px 0; }
 .media-card { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: #0d0f13; color: var(--fg); font-size: 13px; }
 .media-card.candidate.stale { border-left: 4px solid #d4a72c; }
 .media-card-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
