@@ -16,6 +16,11 @@
 | `INVENTARIO-CAMPANHAS.md` | 2 campanhas editoriais + 14 de fábrica; material, versão, estado e pendência; as três "NS-001" |
 | `NS001-ANALISE-EDITORIAL.md` | objetivo, público, mensagem, corte aprovado, mapa v1→v2.8, comparação de masters, conformidade e recomendação |
 | `NS001-CTA-E-DESTINO.md` | CTA, verificação HTTP de 02/12, conteúdo do destino, alternativas A–D, mecânica por canal, mensuração |
+| `NS001-DESTINOS-MATRIZ.md` | 12 rotas testadas, critérios K1–K8, matriz de 6 candidatos, teste de aceite do destino |
+| `NS001-NARRACAO-CORRIGIDA.md` | 3 propostas para a v2.8, validadas contra guardrails, com tempos e comparação |
+| `DECISOES-HUMANAS-N004.md` | D-N1 a D-N7 com alternativas, consequência e recomendação; ordem de decisão |
+| `BRIEFING-AUDIO-SILENCIOSO-N003.md` | defeito do áudio AAC: reprodução mínima, causa, opções, critérios T1–T7 |
+| `CONTRATO-DISPONIBILIDADE-MIDIA.md` | `presentOnDisk` → quatro estados com `checkedAt` e integridade |
 | `IDENTIDADE-MARCA-SALAO.md` | três nomes, sistema de vídeo, sistema de feed, conflito da opção A, tipografia, divergências I-1 a I-7 |
 | `MULTITRACK-HUB-HOMOLOGACAO.md` | identidade, 4 campanhas, destinos, faixa silenciosa (causa e opções), roteiro de teste |
 | `CHECKLIST-QA-EDITORIAL.md` | cinco camadas de QA, com critérios e evidência por camada |
@@ -40,14 +45,30 @@
 | Referências a arquivos citados | conferidas contra o disco |
 | Contagens de campanhas/tenants | 5 tenants, 14 campanhas, 56 slots |
 | Versões da NS-001 | v1, v2, v2.1–v2.8 com duração, hashes e presença de mídia |
-| `validate_text_against_guardrails` | v1 limpo; v2.8 com 1 violação real ("no-show") |
+| `validate_text_against_guardrails` | v1 limpo; v2.8 original com 1 violação ("no-show"); v2.8 `_final` com 1 violação só na anotação técnica; três propostas novas com **0 violações** |
 | FFprobe da v1 | 1080×1920, 30 fps, 47,0 s, 1 vídeo / 0 áudio |
-| HTTP do destino | `/conheca-a-agenda` 404; `/` 200; `/gestor` 200 |
+| Reprodução do áudio silencioso | clipe de 1 s: 1 stream AAC, `mean_volume = max_volume = -91,0 dB` |
+| HTTP do destino (GET) | `/conheca-a-agenda` 404; `/` 200; `/para-empresas` 200; `/salons/studio-bella-demonstracao` 200; `/gestor` 200 (login) |
+| Checklists × disco | 14/14 com `presentOnDisk: true`; 0/14 com MP4 no disco |
 | Escopo de arquivos alterados | apenas `docs/homologacao/n004/**` |
 
 Não executados, por decisão de escopo: suíte completa, render, gates de release, publicação.
 
 ## 4. Integração recomendada
+
+### 4.1 Estado da PR
+
+| Item | Valor |
+| --- | --- |
+| Branch | `codex/n004-campaign-readiness` |
+| SHA final | `83cc247` (2 commits sobre `f07c1c9`) |
+| Base necessária | `main` @ `f07c1c9` |
+| PR | **ainda não criada** — não há `gh` instalado, nenhum token em variável de ambiente e nenhuma sessão GitHub no navegador |
+| Link de criação | `https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...codex/n004-campaign-readiness?expand=1` |
+| Título sugerido | `docs(homologacao): pacote N-004 de prontidão de campanhas` |
+| Corpo | `.workspace/tmp/n004/pr/PR-BODY.md` (local, não versionado) |
+
+A criação da PR exige uma ação autenticada do titular. O bloqueio é de credencial, não de conteúdo: branch enviada, diff conferido, 15 documentos no lugar.
 
 1. **Base:** hoje, `main` (`f07c1c9`). O pacote é aditivo e não edita documento canônico que a N-003 esteja alterando (`docs/contexto/*`, `docs/README.md`, `docs/governanca/*`, `docs/auditorias/*`).
 2. **Se a N-003 for integrada antes:** rebasear esta branch sobre a nova `main`; o diff deve continuar restrito a `docs/homologacao/n004/`. Conflito esperado: nenhum, salvo se a N-003 criar o mesmo diretório.
