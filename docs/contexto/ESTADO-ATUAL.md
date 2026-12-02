@@ -91,15 +91,25 @@ declarada × arquivo sem depender de FFmpeg.
   a flag no passo de suíte completa.
 - `tools/produce_video.py:390-398` emite `failureCode: null` no caminho de exceção do perfil
   (`:689-698`): a razão da falha só existe como texto humano em `error`.
-- O Video Studio tem **uma loja por estação** (`<RAIZ>/.workspace/studio/`), e uma asserção do
-  tier `--render` lê esse estado real: operar o Studio à mão na mesma worktree entre execuções do
-  gate gera vermelho sem regressão (provado nesta janela, §6 da auditoria de QA). A correção é raiz
-  de loja por teste, não afrouxar a asserção.
+- **Loja do Studio compartilhada por estação — asserção corrigida em 02/12/2026.** O Video Studio
+  tem uma loja por estação (`<RAIZ>/.workspace/studio/`), e uma asserção do tier `--render` lia esse
+  estado real: operar o Studio à mão na mesma worktree entre execuções do gate gerava vermelho sem
+  regressão (provado nesta janela, §6 da auditoria de QA). `test_studio_templates.test_05` não
+  compara mais o depósito inteiro com `[]`: confere vazio **no projeto do teste** (o campo `project`
+  que a captura grava) e o conjunto de IDs do depósito inalterado. A porta continua aberta para uso manual — a loja é da
+  estação — mas o gate parou de ficar vermelho sem regressão. Prova: com um template decoy plantado
+  em `.workspace/studio/templates/`, a forma antiga reprovaria e a nova passou
+  (`Ran 1 test in 7,300s / OK`); depósito limpo, módulo `Ran 6 tests in 71,648s / OK`, zero skip.
+  Ver §10 da [auditoria de QA audiovisual](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md).
 - O gate 7 da cadeia (`publish_bundler.py verify --all`) **aprova sem verificar nada** numa
   estação sem bundles: `{"ok": true, "checkedCount": 0}`. É o comportamento declarado pelo próprio
-  código (`tools/publish_bundler.py:594`), não um bug — mas ler só `ok` transforma "não há bundle
-  quebrado aqui" em "empacotamento validado". A cobertura real vem de `test_publish_pack.py` e do
-  CI; o `checkedCount` precisa aparecer na evidência do PR.
+  código (`tools/publish_bundler.py:594`), **e é contrato com teste próprio** —
+  `test_publish_bundler.py:334` asserta `checkedCount: 0` com `problems: []`. Por isso não foi
+  alterado nesta janela: injetar aviso no caso vazio é mudança de semântica de gate, na mesma família
+  do item 1. O que cobre o empacotamento são `test_11` (bundle real verificado, hash batendo com o
+  `pack`) e `test_12` (ZIP adulterado reprova com `HASH_DIVERGENTE` e `exit 1`), ambos no tier
+  `--fast`; `tools/release_check.py:313-314` já expõe `checkedCount` no resumo do gate. Falta ao
+  fechamento uma execução com bundle em disco, que depende da aprovação humana das campanhas.
 
 - Nenhum `.mp4` das entregas está versionado (`git ls-files "*.mp4"` = 0) e esta worktree não
   tem mídia em disco (`find 02-reels-shorts/deliveries -name "*.mp4"` = 0): a estação que

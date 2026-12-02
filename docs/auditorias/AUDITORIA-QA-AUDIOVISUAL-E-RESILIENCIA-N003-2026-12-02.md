@@ -319,3 +319,65 @@ Leituras que esses números sustentam:
 
 - **`--fast` subiu de 506 para 508 casos mantendo `ok: true` e um único skip** (o symlink do
   §6). O skip não cresceu, que é o que o §1 pedia para acompanhar.
+
+## 10. Correção do falso positivo do tier `--render` e resposta sobre o gate 7
+
+Depois do primeiro rascunho desta PR, o fechamento voltou aos dois pontos que o §9 deixou como
+limitação: a falha do tier pesado e o `checkedCount: 0`. Um deles virou código; o outro não, e a
+razão é registrada abaixo.
+
+**A falha era acoplamento do teste ao estado da estação, não o probe.** O diff literal da asserção
+em `CP-07-render-after-fixes.json` (`failureNames: ['test_05_concurrent_edit_detection (test_studio_templates…)']`)
+mostra o entrypoint rejeitado: `{'id': 'modelo-probe-732b', 'project': 'platform/examples/projects/marca-salao-social.project.json', 'sourceWorkId': 'probe-responsive-01', …}` —
+sobras do probe de responsividade do §CP-04. Limpar as sobras faz o teste voltar, mas deixa o
+defeito de porta: `tools/tests/test_studio_templates.py:399` comparava **o depósito inteiro** da
+estação com `[]`. Qualquer uso manual do Studio entre duas execuções reprovaria o gate sem
+regressão de produto, e o `tearDown` (`:66-80`) só remove os IDs que o próprio teste registrou.
+
+Correção aplicada na asserção, mantendo as duas propriedades que o teste existe para provar:
+
+- `studio.get_templates(project=project)['templates'] == []` — o escopo em que a revisão promovida
+  existiria: `capture_work_snapshot` grava `project` a partir de `work['project']`
+  (`tools/studio_templates.py:104`) e `list_templates` filtra exatamente por esse campo
+  (`tools/studio_templates.py:191`), exposto por `Studio.get_templates(project=None)`
+  (`tools/video_studio.py:2325`).
+- o conjunto ordenado de IDs do depósito **inalterado** do início do teste para o fim — pega
+  promoção com projeto errado ou ausente, que o escopo por projeto não veria.
+
+Nenhuma asserção foi removida nem relaxada: com o depósito limpo, as duas condições equivalem à
+`== []` original, e a segunda cobre o caso em que a primeira não olha. Prova de que o acoplamento
+sumiu, medida (não deduzida): plantei um template decoy `modelo-decoy-sonda` em
+`.workspace/studio/templates/` — com ele presente a forma antiga reprovaria, porque
+`list_templates` devolve `['modelo-decoy-sonda']` — e `test_05` passou mesmo assim
+(`Ran 1 test in 7,300s / OK`). Depósito limpo, módulo inteiro: `Ran 6 tests in 71,648s / OK`, zero
+skip. O decoy foi removido depois (`resta: []`), dentro de `<RAIZ>/.workspace/`.
+
+**Efeito colateral investigado e descartado.** Como o FFmpeg desta estação não está no PATH
+(`command -v ffmpeg` → ausente) e `build_video.get_ffmpeg()` resolve
+`<raiz principal>/.workspace/tools/ffmpeg/ffmpeg.exe`, verifiquei se algum módulo do tier pulava
+por usar só `shutil.which`. Não: `tools/tests/test_render_local.py:55-58` já aceita o diretório
+portátil como alternativa, então a hipótese de "skip falso por PATH" não se confirmou. O skip de
+symlink do §6 continua sendo o único attributable a privilégio de Windows.
+
+**Gate 7: por que `checkedCount: 0` não virou código.** A causa é medida —
+`.workspace/bundles/` não existe nem no checkout da missão nem na raiz principal (`ls` falha nos
+dois caminhos), e o domínio varre só esse diretório. Não alterei o comportamento por três razões:
+
+1. é contrato deliberado e testado: `tools/tests/test_publish_bundler.py:334`
+   (`test_10_verify_all_estacao_vazia_ok`) asserta `ok: true`, `checkedCount: 0`, `bundles: []`
+   **e `problems: []`**. Injetar um aviso no caso vazio contradiria um teste existente — o mesmo
+   tipo de mudança de semântica de gate que o item 1 de
+   [PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md) deixa para decisão do titular.
+2. a correção do empacotamento **é** provada por teste, com mídia real em memória:
+   `test_11_verify_all_bundle_valido_e_cli` confere `checkedCount: 1` e o `bundleSha256` batendo com
+   o do `pack`, e `test_12_verify_all_bundle_adulterado_reprova_e_cli_exit_1` adultera o ZIP e exige
+   `HASH_DIVERGENTE` com `returncode` 1 no CLI. Os dois rodam no tier `--fast`
+   (`tools/run_tests.py:77` lista `test_publish_pack`, e `test_publish_bundler` está no mesmo tier).
+3. o gate já expõe o zero onde ele aparece: `tools/release_check.py:313-314` copia `checkedCount`
+   para o resumo do gate, então a evidência do PR mostra a cobertura em vez de escondê-la.
+
+Conclusão honesta: `checkedCount: 0` **não** invalida a evidência desta PR, mas **não** é evidência
+de empacotamento nesta estação. Quem ler o gate 7 verde precisa ler o zero junto. Falta ao
+fechamento uma execução com bundle real em disco (o `pack` de uma campanha aprovada), o que depende
+da aprovação humana das campanhas — ver
+[NS-001](NS-001-PRONTIDAO-COMERCIAL.md) §10 — e não de código.

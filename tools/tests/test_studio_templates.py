@@ -375,6 +375,10 @@ class TestStudioTemplates(unittest.TestCase):
     def test_05_concurrent_edit_detection(self):
         studio = self._make_studio()
         wid = self._seed_work(studio)
+        project = studio.open_work(wid)['work']['project']
+        # O deposito de modelos e' da estacao e compartilhado entre sessoes; a assercao
+        # compara com o estado anterior em vez de exigir um deposito global vazio.
+        ids_before = sorted(t['id'] for t in studio.get_templates()['templates'])
         # Edicao concorrente durante a copia das midias: o fingerprint final
         # difere do conferido apos a captura e a revisao nao e promovida.
         original_copyfile = studio_templates.shutil.copyfile
@@ -396,7 +400,8 @@ class TestStudioTemplates(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 'TEMPLATE_CAPTURE_CONFLICT')
         finally:
             studio_templates.shutil.copyfile = original_copyfile
-        self.assertEqual(studio.get_templates()['templates'], [])
+        self.assertEqual(studio.get_templates(project=project)['templates'], [])
+        self.assertEqual(sorted(t['id'] for t in studio.get_templates()['templates']), ids_before)
 
     def test_06_variation_queue_export_review_and_zip(self):
         if not REQUIRE_RENDER and not _tools_available():

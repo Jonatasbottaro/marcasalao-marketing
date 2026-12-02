@@ -44,17 +44,27 @@
   `python -m unittest discover -s tests/e2e -v` → **`Ran 5 tests in 34.304s / OK`**. Detalhes em
   [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md)
   §9.
-- **Três achados que travam "confiar no verde":** (a) `tools/run_tests.py` nunca define ou
-  encaminha `REQUIRE_RENDER`, então `--render` sem FFmpeg pode aprovar por omissão; (b)
-  `tools/produce_video.py:390-398` devolve `failureCode: null` quando o perfil falha por exceção
+- **Quatro achados que travam "confiar no verde", um deles já fechado:** (a) `tools/run_tests.py`
+  nunca define ou encaminha `REQUIRE_RENDER`, então `--render` sem FFmpeg pode aprovar por omissão;
+  (b) `tools/produce_video.py:390-398` devolve `failureCode: null` quando o perfil falha por exceção
   (`:689-698`) — a razão só existe como texto; (c) o Video Studio tem **uma loja por estação**
-  (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`) e uma asserção do tier lê esse
-  estado real, então operar o Studio na mesma worktree entre duas execuções de `--render` pinta o
-  gate de vermelho sem regressão — foi exatamente o que aconteceu acima. Um quarto, da mesma
-  família: o gate 7 de empacotamento aprova com `checkedCount: 0` numa estação sem bundles.
-  Nenhum dos três primeiros foi
-  corrigido nesta janela porque (a) e (b) exigem reexecutar o tier pesado e (c) exige isolar a loja
-  por teste; estão numerados em [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens 1, 2 e 6.
+  (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`) e uma asserção do tier lia esse
+  estado real, então operar o Studio na mesma worktree entre duas execuções de `--render` pintava o
+  gate de vermelho sem regressão — foi exatamente o que aconteceu acima; (d) o gate 7 de
+  empacotamento aprova com `checkedCount: 0` numa estação sem bundles.
+  **(c) foi corrigido nesta janela**, na asserção e não na loja: `test_studio_templates.test_05`
+  agora escopo por projeto + compara o conjunto de IDs do depósito antes/depois, com prova de
+  desacoplagem por template decoy (§10 da auditoria de QA). (a) e (b) seguem porque mudam semântica
+  de gate e exigem reexecução do tier pesado; (d) segue porque "estação sem bundles é ok, sem
+  problemas" é contrato com teste próprio (`tools/tests/test_publish_bundler.py:334`) — a cobertura
+  real vem de `test_11`/`test_12`, que correm no `--fast`. Numerados em
+  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens 1, 2, 6 e na fila humana.
+- **Revalidação depois da correção do teste:** `python tools/run_tests.py --fast --json` →
+  `{"ok": true, "total": 508, "passed": 507, "failed": 0, "errors": 0, "skipped": 1,
+  "durationSeconds": 459.182}` (`CP-07k-fast-after-test05-fix.json`) — mesmo total e mesmo skip
+  único do fechamento anterior, com a duração inflada pela execução concorrente de outros testes na
+  mesma estação. O tier `--render` reexecuta no SHA corrigido; enquanto o número não estiver na
+  tabela, **não** declare o tier verde.
 
 - **Contrato de faixas reconfirmado nesta base:** smoke 28 / fast 32 / render 24 (união 56),
   derivado em `tools/run_tests.py:61-139` (`SMOKE_MODULES` = `FAST_MODULES` menos os 4

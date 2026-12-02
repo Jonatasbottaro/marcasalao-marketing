@@ -46,15 +46,23 @@ Missão de finalização sobre a base da PR #40. O que a operação **já entreg
    Qualquer operação manual no Studio entre duas execuções de `--render` pinta o gate de vermelho
    sem regressão — foi o que aconteceu nesta missão (3 templates de probe + 1 work). O `tearDown`
    (`:66-80`) só remove os IDs que o próprio teste registrou.
-   A alavanca já existe: `video_studio.Studio(root, …)` deriva a loja de `self.root`
-   (`tools/video_studio.py:831` — `os.path.join(self.root, '.workspace', 'studio')`), e
-   `test_studio_templates._make_studio` (`:93-99`) passa a ROOT real, não o `tmp_root` que já cria
-   em `setUp`. Trocar o argumento é uma linha — mas os testes referenciam
-   `platform/examples/projects/*.project.json` por caminho relativo, e é por isso que
+   **Aplicado em 02/12/2026, na forma (c).** A asserção deixou de depender do estado global: o
+   teste agora congela os IDs do depósito antes da captura concorrente e confere, depois da
+   exceção, (i) `get_templates(project=…)` vazio — o escopo em que a revisão promovida existiria,
+   porque `capture_work_snapshot` grava `project` a partir de `work['project']`
+   (`tools/studio_templates.py:105`, filtro em `:191`) — e (ii) o conjunto de IDs do depósito
+   inalterado, que pega promoção com projeto errado ou ausente. Prova da desacoplagem: com um
+   template decoy `modelo-decoy-sonda` plantado no depósito da estação, a forma antiga
+   (`== []`) reprovaria e `test_05` passou (`Ran 1 test in 7,300s / OK`); com o depósito limpo o
+   módulo inteiro reexecuta `Ran 6 tests in 71,648s / OK`, zero skip.
+   O que **permanece** como endurecimento opcional: `video_studio.Studio(root, …)` deriva a loja
+   de `self.root` (`tools/video_studio.py:831`), e `_make_studio` (`:93-99`) passa a ROOT real em
+   vez do `tmp_root` que já cria em `setUp` — trocar o argumento é uma linha, mas os testes
+   referenciam `platform/examples/projects/*.project.json` por caminho relativo, e é por isso que
    `test_campaign_studio_e2e.py:111` copia a árvore inteira para um tmp antes de apontar o Studio
-   para lá. Escolher entre (a) raiz sintética por teste com a cópia que o e2e já faz, ou (b) loja
-   em tmp com resolução de projeto mantida contra a ROOT, **sem enfraquecer a asserção de lista
-   vazia** (é ela que detecta o estado órfão).
+   para lá. As formas (a) raiz sintética com a cópia que o e2e já faz, ou (b) loja em tmp com
+   resolução de projeto contra a ROOT, seguem em aberto; nenhuma delas é necessária para o gate
+   voltar a ser confiável.
 
 ### Humana (trava a v1 comercial, não os itens acima)
 
