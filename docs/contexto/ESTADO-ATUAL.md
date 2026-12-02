@@ -17,7 +17,8 @@ secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
 | --- | --- |
 | `origin/main` | `f07c1c9a` — inalterada durante a operação (reconfirmado por `git fetch --prune`) |
 | PR #40 | `open`, **`draft: true`**, `merged: false`, head `577f63ab`, base `f07c1c9a`, `mergeable_state: clean`, 18 commits / 28 arquivos / +2062 / −74 |
-| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida) |
+| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida); head técnica **`6e8c125`** (10 commits / 30 arquivos / +1.895 / −64), nivelada com `origin`; o commit seguinte desta branch é **só documentação** deste fechamento, com o `--smoke` reexecutado verde sobre ela |
+| PR desta operação | **empilhada em Draft, ainda não criada**: base `codex/nightly-consolidation-20261130`, head `codex/n003-operational-readiness`; o corpo está pronto e o Submit é do titular (a ferramenta de criação exige confirmação humana) |
 | Worktree | `.workspace/worktrees/n003` (nome curto: `core.longpaths` segue desconfigurado nesta estação) |
 
 **Entregas de código/teste/CI (commits próprios, todos por push normal):**
@@ -44,6 +45,14 @@ secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
 - `cb4f1c5` — `test_tenant_contracts.test_10` restringe os dois schemas interpretados pelo
   Python (`schemas/brand-kit`, `schemas/guardrails`) ao vocabulário de keywords que
   `tenant_validator` executa de fato; um `$ref`/`anyOf` acrescentado seria ignorado em silêncio.
+- `86157c5` — `test_studio_templates.test_05` deixou de comparar a loja inteira da estação com
+  `[]` e passou a conferir o projeto do teste mais o conjunto de IDs do depósito; o gate 7
+  (`publish_bundler verify --all`) foi reexecutado e registrado como **verde vazio**
+  (`checkedCount: 0` não é validação de um pacote real).
+- `6e8c125` — `.github/workflows/local-render-validation.yml`: teto do render **45 → 90**,
+  porque 45 cancelava o próprio job; `tools/tests/test_ci_workflows.py` (4 testes) trava o teto do
+  render, o `timeout` de todo job declarado e as `permissions` de todo workflow, e as faixas
+  contratuais subiram para smoke 29 / fast 33.
 
 **Auditorias escritas nesta operação (fontes novas, indexadas em
 [../README.md](../README.md) §3):**
@@ -60,16 +69,30 @@ a **N-003A** virou pacote de decisão versionado em
 rollback, plano pós-merge, riscos e o que o merge não resolve). Nenhuma dessas ações foi executada.
 
 **Gates executados nesta estação (evidência em `<RAIZ>/.workspace/logs/n003/`, fora do Git):**
-`--smoke` 28 módulos / 438 testes / 0 falhas / 1 ignorado; `--fast` baseline 32 / 490 / 0 / 2,
-após as correções 32 / 506 / 505 aprovados / 1 ignorado e **no fechamento, sobre a árvore final,
-32 / 508 / 507 aprovados / 1 ignorado / 336,0 s**, todos `ok: true`; `--render` 24 módulos /
-365 testes / **1 falha** / 2 ignorados / 2.552,6 s (`ok: false`). A única falha do tier é
-**ambiental e causada por esta própria sessão**: três templates e um work que criei ao operar o
-Studio no Chromium ficaram em `<RAIZ>/.workspace/studio/` e quebraram a asserção de lista vazia de
-`test_studio_templates.test_05`. Removidos os artefatos, o módulo reexecuta `Ran 6 tests / OK`
-(sem skip). CP-07 §6 registra o fato, a causa e o acoplamento estrutural por trás dele. As faixas
-contratuais 28/32/24 (união 56) estão na tabela de gates de
-[../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md).
+`--smoke` **29** módulos / **443** testes / **442** aprovados / 0 falhas / 1 ignorado / **123,4 s**
+(`CP-07m-smoke-after-ci-test.json`); `--fast` baseline 32 / 490 / 0 / 2, após as correções 32 / 506 /
+505 / 1, **no head `86157c5` 32 / 508 / 507 aprovados / 1 ignorado / 459,2 s**
+(`CP-07k-fast-after-test05-fix.json`) e **reexecutado no head final `6e8c125`: 33 módulos / 512
+testes / 511 aprovados / 0 falhas / 0 erros / 1 ignorado / 346,95 s / `ok: true`**
+(`CP-07o-fast-6e8c125.json`) — os 4 casos a mais são o módulo `test_ci_workflows`, não teste de
+produto novo; o skip é o mesmo de `ebc07da` e `86157c5` e **não tem nome no JSON**, porque o runner
+só reporta a quantidade; `--render` **24 / 365 / 363 aprovados / 0
+falhas / 0 erros / 2 ignorados / 2.596,4 s / `ok: true`** (`CP-07l-render-86157c5.json`,
+`Ran 365 tests in 2595.509s` / `OK (skipped=2)`). A falha que o tier tinha antes
+(`test_studio_templates.test_05`) era **ambiental e causada por esta própria sessão**: templates e um
+work criados ao operar o Studio no Chromium ficaram em `<RAIZ>/.workspace/studio/` e quebraram a
+asserção de lista vazia. Foi corrigida por escopo, não por relaxamento: a asserção agora confere
+vazio **no projeto do teste** e conjunto de IDs inalterado, e o `archivesGuard` do JSON fecha com
+`filesBefore: 0, restored: [], discarded: []`. As faixas contratuais são **29/33/24 (união 57)**
+desde `6e8c125` (tabela de gates em [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md)).
+
+**Defeito de CI encontrado e corrigido nesta pilha:** o `timeout-minutes: 45` introduzido em
+`3002bca` era menor que a duração medida do próprio job de render (70m29s Windows em `577f63ab`), e
+por isso **cancelou** o gate nos heads `ebc07da` e `86157c5` — anotado como "The job has exceeded the
+maximum execution time of 45m0s". Elevado para **90** em `6e8c125`, com piso travado por
+`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **No
+fechamento, os dois jobs de `6e8c125` estavam `in_progress`: nenhum CI verde é declarado para o head
+final.**
 
 A cadeia canônica **não fecha verde nesta estação por estado de disco**: `release_check.py
 --skip-ts --json` devolve `ok: false` com 4 de 9 gates e aborta em `workspace_doctor`, cujos 8
