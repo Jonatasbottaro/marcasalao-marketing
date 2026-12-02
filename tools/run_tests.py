@@ -64,6 +64,7 @@ FAST_MODULES = (
     "test_build_video",
     "test_bundle_attribution",
     "test_campaign_calendar",
+    "test_ci_workflows",
     "test_delivery_verify",
     "test_tenant_scaffolder",
     "test_devlog_sync",
