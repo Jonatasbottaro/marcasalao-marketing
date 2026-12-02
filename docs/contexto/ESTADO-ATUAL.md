@@ -8,8 +8,8 @@ registro histórico da rodada em que foram escritas.
 ## I-005 — Vivacidade da fila do Video Studio (02/12/2026)
 
 Base verificada desta seção: `origin/main` @ `a89604c5b5a861e9a2e80a74135e1a876ec038e8`
-(merge da PR #40, 02/12/2026). Estado: **implementado e testado na branch
-`codex/i005-queue-liveness`; não integrado à `main`.**
+(merge da PR #40, 02/12/2026). Branch: `codex/i005-queue-liveness` · **PR Draft #48** · Estado: **implementado e testado na
+branch; não integrado à `main`.**
 
 - **Defeito I-22 corrigido:** exceção não prevista na fase de finalização de um render não
   deixa mais o item preso em `running`. `run_once` captura, registra o traceback e liquida o

@@ -2,7 +2,8 @@
 
 Operação: **I-005** (correção do defeito **I-22**, observado durante o E2E da I-004).
 Base técnica: `origin/main` @ `a89604c5b5a861e9a2e80a74135e1a876ec038e8` (merge da PR #40).
-Branch: `codex/i005-queue-liveness` · Worktree: `<RAIZ>/.workspace/worktrees/i005`.
+Branch: `codex/i005-queue-liveness` · **PR Draft #48** ·
+Worktree: `<RAIZ>/.workspace/worktrees/i005`.
 Data: 2026-12-02. Estado: **implementado e testado em branch; não integrado** (sem merge).
 Código testado: `761dff25c3760fceba1681c98a87d79df78be64b` (a documentação deste relatório é
 posterior e não altera comportamento — ver §6.1).
@@ -129,6 +130,10 @@ Detalhes que precisam ficar explícitos:
   linhas menciona a I-005, e nada foi apagado ou movido nesta operação.
 - **Não executado:** `python tools/release_check.py` completo (o gate pesado corre na CI a
   partir do SHA deste PR). Nada nesta PR depende de resultado que não esteja listado acima.
+- **CI no SHA do PR:** 6 check-runs disparados em `1457f7ec` —
+  `ubuntu-latest/windows-latest · render real` (4) e `· HyperFrames 0.9.103` (2), todos
+  `in_progress` no fechamento desta operação. O resultado é o registro autorizado para
+  integração; confira na PR #48 antes de mesclar.
 
 
 ### 6.2 Mapeamento das garantias pedidas
