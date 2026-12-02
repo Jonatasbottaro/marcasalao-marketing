@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "marca-salao-ns-001-p001-marca-salao-v29",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "NS-001 v2.9 — VIDEO CLEAN: correções da N-004 (dois estados reais, sem UI financeira, identificação genérica)",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "media": [
+    {
+      "id": "ns001-c1-agenda",
+      "path": ".workspace/tmp/ns001-marca-salao-v29/media/ns001-c1-agenda.mp4",
+      "type": "video",
+      "origin": "composicao-editorial-v29-cena1 (tools/editorial_compose.py + campanha-v29.editorial.json)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c2-status",
+      "path": ".workspace/tmp/ns001-marca-salao-v29/media/ns001-c2-status.mp4",
+      "type": "video",
+      "origin": "composicao-editorial-v29-cena2 (dois estados reais da evidencia CAP-02)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c3-filtro",
+      "path": ".workspace/tmp/ns001-marca-salao-v29/media/ns001-c3-filtro.mp4",
+      "type": "video",
+      "origin": "composicao-editorial-v29-cena3 (recorte da area de filtros de CAP-03, sem o cabecalho)",
+      "license": "owned"
+    },
+    {
+      "id": "ns001-c4-cta",
+      "path": ".workspace/tmp/ns001-marca-salao-v29/media/ns001-c4-cta.png",
+      "type": "image",
+      "origin": "arte-endcard-v29: correcao da placa branca da arte aprovada v2.4 (CAP-04), sem redesenho",
+      "license": "owned"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ns001-b1-agenda",
+      "durationMs": 6000,
+      "mediaId": "ns001-c1-agenda",
+      "caption": "Horário, serviço e status em cada atendimento da semana.",
+      "narration": "Na agenda da semana, cada atendimento mostra horário, serviço e status.",
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "framingByProfile": {
+        "instagram-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "facebook-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "youtube-shorts": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        }
+      }
+    },
+    {
+      "id": "ns001-b2-status",
+      "durationMs": 6000,
+      "mediaId": "ns001-c2-status",
+      "caption": "Cada status registra o que aconteceu no atendimento.",
+      "narration": "O status acompanha cada atendimento: confirmado antes do horário, concluído depois do serviço.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "framingByProfile": {
+        "instagram-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "facebook-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "youtube-shorts": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        }
+      }
+    },
+    {
+      "id": "ns001-b3-filtro",
+      "durationMs": 5000,
+      "mediaId": "ns001-c3-filtro",
+      "caption": "Selecione o profissional e veja a agenda dele.",
+      "narration": "Selecione o profissional e veja a agenda dele.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "framingByProfile": {
+        "instagram-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "facebook-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "youtube-shorts": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        }
+      }
+    },
+    {
+      "id": "ns001-b4-cta",
+      "durationMs": 5000,
+      "mediaId": "ns001-c4-cta",
+      "caption": "Gestão para salões, em um só lugar.",
+      "narration": "Conheça o Marca Salão e organize seus atendimentos.",
+      "narrativeFunction": "cta",
+      "motionIntent": "none",
+      "framingByProfile": {
+        "instagram-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "facebook-reels-video": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        },
+        "youtube-shorts": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        }
+      }
+    }
+  ]
+}

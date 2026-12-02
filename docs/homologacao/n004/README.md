@@ -33,6 +33,7 @@ Consequência: a v2.8 continua sendo a base técnica correta (única aderente a 
 | conferir a candidata item por item | [NS001-FICHA-HOMOLOGACAO-V28.md](NS001-FICHA-HOMOLOGACAO-V28.md) |
 | ler o parecer editorial e visual da v2.8 | [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) |
 | planejar a correção para a v2.9 | [NS001-PLANO-PRODUCAO-V29.md](NS001-PLANO-PRODUCAO-V29.md) |
+| ver o que a v2.9 produziu e como foi medida | [NS001-HOMOLOGACAO-V29.md](NS001-HOMOLOGACAO-V29.md) |
 | entender a análise detalhada da NS-001 | [NS001-ANALISE-EDITORIAL.md](NS001-ANALISE-EDITORIAL.md) |
 | entender por que a publicação está travada | [NS001-CTA-E-DESTINO.md](NS001-CTA-E-DESTINO.md) |
 | conferir marca, cor e tipografia | [IDENTIDADE-MARCA-SALAO.md](IDENTIDADE-MARCA-SALAO.md) |

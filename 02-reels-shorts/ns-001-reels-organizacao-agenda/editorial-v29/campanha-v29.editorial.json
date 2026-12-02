@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "clientId": "marca-salao",
+  "campaignId": "ns-001-p001-marca-salao-v29",
+  "brand": {
+    "name": "Marca Salão",
+    "primaryColor": "#025C5D",
+    "backgroundColor": "#EDFCF7",
+    "textColor": "#1F2A33",
+    "mutedColor": "#5A6B72",
+    "primaryColorProvenance": "Moda das cores escuras do logotipo oficial (marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/marcasalao-logo.png); a identidade não fixa hex oficial, as artes aprovadas são a referência.",
+    "functionalColors": {
+      "Confirmado": {
+        "text": "#1E3A8A",
+        "surface": "#DBEAFE"
+      },
+      "Concluído": {
+        "text": "#064E3B",
+        "surface": "#D1FAE5"
+      }
+    },
+    "functionalColorsProvenance": "Cores amostradas dos cartões reais em CAP-02-inapp-semana-scroll.png. A v2.9 usa apenas os dois estados que a evidência comprova: Confirmado (azul) e Concluído (verde); o estado negativo sai da peça por decisão humana de 02/12/2026.",
+    "logo": {
+      "path": "marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/marcasalao-logo.png",
+      "sha256": "574c50d40c64d9a198d0d2fc89e8c2cdd5ac497c2beebc752880100b47b0b338"
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "assetScopes": [
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/",
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v29/fontes/",
+    "marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/"
+  ],
+  "safeAreas": {
+    "instagram-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation"
+    },
+    "facebook-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation"
+    },
+    "youtube-shorts": {
+      "top": 0.12,
+      "bottom": 0.25,
+      "left": 0.06,
+      "right": 0.08,
+      "basis": "youtube-shorts-approximation"
+    }
+  },
+  "evidence": [
+    {
+      "id": "cap-semana-scroll",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "regions": {
+        "semana-filtros": {
+          "x": 64,
+          "y": 95,
+          "w": 514,
+          "h": 149
+        },
+        "cartao-confirmado-texto": {
+          "x": 77,
+          "y": 450,
+          "w": 400,
+          "h": 93
+        },
+        "cartao-concluido-texto": {
+          "x": 77,
+          "y": 350,
+          "w": 400,
+          "h": 92
+        }
+      },
+      "values": [
+        "15:00",
+        "15:50",
+        "Escova Modelada",
+        "No-show",
+        "16:30",
+        "19:00",
+        "Coloração Completa",
+        "Concluído",
+        "09:00",
+        "12:30",
+        "Mechas e Iluminação",
+        "Confirmado",
+        "Semana De 23/11 A 29/11",
+        "Todos os profissionais"
+      ],
+      "note": "Regiões limitadas a x 77..477 nas capturas de cartão: os chips de status e de pagamento começam em x≈488 e ficam fora do recorte. 'No-show' permanece na lista porque consta da captura, mas nenhuma cena da v2.9 o exibe."
+    },
+    {
+      "id": "cap-filtro-v24",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "regions": {
+        "filtros-agenda": {
+          "x": 83,
+          "y": 930,
+          "w": 890,
+          "h": 280
+        }
+      },
+      "values": [
+        "Mariana Silva",
+        "Buscar cliente",
+        "Todos status",
+        "23 De Nov – 29 De Nov 2026",
+        "Hoje",
+        "Dia",
+        "Semana",
+        "Mês"
+      ],
+      "note": "Recorte da área de filtros do cartão da agenda. O cabeçalho com a identificação da demonstração fica fora do recorte (decisão humana B), sem edição dos pixels da captura original."
+    }
+  ],
+  "assets": [
+    {
+      "id": "arte-endcard-v29",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v29/fontes/CAP-05-endcard-v29.png",
+      "sha256": "d1c30c73a9e7402af98ffde56ac8d6a4d3fb12c24ecbbc54efd967d744d52ee9"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ns001-c1-agenda",
+      "component": "product-proof",
+      "durationMs": 6000,
+      "parts": [
+        {
+          "component": "product-context",
+          "startMs": 0,
+          "endMs": 2800,
+          "heading": {
+            "text": "A agenda da semana",
+            "size": 80,
+            "color": "primary",
+            "y": 310
+          },
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "semana-filtros",
+            "width": 900,
+            "y": 480,
+            "drift": 6
+          },
+          "microcopy": {
+            "text": "Captura real do ambiente de demonstração",
+            "size": 28,
+            "y": 800
+          }
+        },
+        {
+          "component": "product-proof",
+          "startMs": 2600,
+          "endMs": 6000,
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "cartao-confirmado-texto",
+            "width": 800,
+            "y": 340,
+            "drift": 6
+          },
+          "highlights": [
+            {
+              "role": "time",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado-texto",
+              "value": "09:00",
+              "size": 200,
+              "color": "primary",
+              "y": 580
+            },
+            {
+              "role": "service",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado-texto",
+              "value": "Mechas e Iluminação",
+              "size": 76,
+              "color": "text",
+              "y": 860
+            },
+            {
+              "role": "status",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado-texto",
+              "value": "Confirmado",
+              "size": 60,
+              "color": "func:Confirmado",
+              "surface": "funcSurface:Confirmado",
+              "y": 1000,
+              "chip": true
+            }
+          ],
+          "microcopy": {
+            "text": "Dados reais do cenário de demonstração",
+            "size": 28,
+            "y": 1170
+          }
+        }
+      ]
+    },
+    {
+      "id": "ns001-c2-status",
+      "component": "status-sequence",
+      "durationMs": 6000,
+      "states": [
+        {
+          "status": "Confirmado",
+          "evidenceId": "cap-semana-scroll",
+          "region": "cartao-confirmado-texto",
+          "time": "09:00",
+          "service": "Mechas e Iluminação"
+        },
+        {
+          "status": "Concluído",
+          "evidenceId": "cap-semana-scroll",
+          "region": "cartao-concluido-texto",
+          "time": "16:30",
+          "service": "Coloração Completa"
+        }
+      ],
+      "layout": {
+        "proofWidth": 800,
+        "proofY": 340,
+        "statusSize": 144,
+        "statusY": 640,
+        "lineSize": 52,
+        "lineY": 880,
+        "microcopy": {
+          "text": "Status reais dos cartões da agenda",
+          "size": 28,
+          "y": 1030
+        }
+      }
+    },
+    {
+      "id": "ns001-c3-filtro",
+      "component": "product-context",
+      "durationMs": 5000,
+      "heading": {
+        "text": "Filtre por profissional",
+        "size": 62,
+        "color": "primary",
+        "y": 470
+      },
+      "proof": {
+        "evidenceId": "cap-filtro-v24",
+        "region": "filtros-agenda",
+        "width": 900,
+        "y": 560,
+        "drift": 6
+      },
+      "highlights": [
+        {
+          "role": "value",
+          "evidenceId": "cap-filtro-v24",
+          "region": "filtros-agenda",
+          "value": "Mariana Silva",
+          "size": 76,
+          "color": "primary",
+          "y": 900
+        }
+      ],
+      "microcopy": {
+        "text": "Ambiente de demonstração",
+        "size": 28,
+        "y": 1060
+      }
+    },
+    {
+      "id": "ns001-c4-cta",
+      "component": "brand-endcard",
+      "durationMs": 5000,
+      "mode": "approved-art",
+      "assetId": "arte-endcard-v29"
+    }
+  ]
+}
