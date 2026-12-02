@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v11-c2" data-composition-duration="6">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v11 — Cena 2 Status</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v11-c2" data-duration="6" data-fps="30">
+        <style>
+          #root {
+            --mint: #EDFCF7;
+            --surface: #F5FEFA;
+            --ink: #1F2A33;
+            --teal: #025C5D;
+            --muted: #5A6B72;
+            --blue-ink: #1E3A8A;
+            --green-ink: #064E3B;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--mint);
+            color: var(--ink);
+            font-family: inherit;
+          }
+          .c2-panel {
+            position: absolute;
+            left: 70px;
+            top: 400px;
+            width: 940px;
+            height: 700px;
+            border-radius: 34px;
+            background: var(--surface);
+            border: 1px solid rgba(2, 92, 93, 0.07);
+            box-shadow: 0 26px 60px rgba(2, 92, 93, 0.12);
+            overflow: hidden;
+          }
+          /* Cada cartão real fica numa moldura arredondada com o mesmo tom da
+             captura, para o recorte ler como cartão e não como fatia. */
+          .c2-cardbox {
+            position: absolute;
+            left: 20px;
+            width: 900px;
+            border-radius: 24px;
+            overflow: hidden;
+          }
+          .c2-cardbox--confirmado { top: 102px; height: 210px; background: rgb(221, 235, 254); }
+          .c2-cardbox--concluido { top: 390px; height: 208px; background: rgb(212, 251, 230); }
+          .c2-card {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 900px;
+            display: block;
+          }
+          .c2-card--confirmado { height: 210px; }
+          .c2-card--concluido { height: 208px; }
+          /* Etiqueta editorial do estado: fica na área livre do próprio cartão,
+             à direita do texto real, sem competir com a captura. */
+          .c2-pill-wrap {
+            position: absolute;
+            right: 110px;
+            top: 0;
+            height: 208px;
+            display: flex;
+            align-items: center;
+          }
+          .c2-pill {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            font-size: 44px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+          }
+          .c2-pill--confirmado { color: var(--blue-ink); box-shadow: inset 0 0 0 2px rgba(30, 58, 138, 0.28); }
+          .c2-pill--concluido { color: var(--green-ink); box-shadow: inset 0 0 0 2px rgba(6, 78, 59, 0.28); }
+          .c2-note {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 1120px;
+            text-align: center;
+            font-size: 28px;
+            line-height: 1.2;
+            color: var(--muted);
+          }
+          .c2-note span { display: inline-block; }
+        </style>
+
+        <div class="c2-panel" id="c2-panel" aria-label="Status dos cartões da agenda de demonstração">
+          <div id="c2-camera">
+            <div class="c2-cardbox c2-cardbox--confirmado" id="c2-card-a">
+              <img class="c2-card c2-card--confirmado" src="assets/cartao-confirmado.png" alt="Cartão do atendimento das 09:00 confirmado, capturado do ambiente de demonstração" />
+              <div class="c2-pill-wrap"><span class="c2-pill c2-pill--confirmado" id="c2-pill-a">Confirmado</span></div>
+            </div>
+            <div class="c2-cardbox c2-cardbox--concluido" id="c2-card-b">
+              <img class="c2-card c2-card--concluido" src="assets/cartao-concluido.png" alt="Cartão do atendimento das 16:30 concluído, capturado do ambiente de demonstração" />
+              <div class="c2-pill-wrap"><span class="c2-pill c2-pill--concluido" id="c2-pill-b">Concluído</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="c2-note" id="c2-note"><span>Status reais dos cartões da agenda</span></div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+
+            // Primeiro quadro já composto (corte com massa equivalente à cena 1):
+            // a superfície apenas assenta, sem surgir do vazio.
+            tl.fromTo("#c2-panel", { y: 26, scale: 1.012 }, { y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+
+            // Estado 1: a superfície entra com o cartão real e a etiqueta.
+            tl.fromTo("#c2-pill-a", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.2)" }, 0.35);
+
+            // Estado 2: mesma lógica de alinhamento, outra evidência real.
+            tl.fromTo("#c2-pill-b", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.2)" }, 1.55);
+
+            tl.fromTo("#c2-note", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.15);
+
+            // Leitura sustentada sem movimento: a evidência fica estável (data-hold).
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v11-c2"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
