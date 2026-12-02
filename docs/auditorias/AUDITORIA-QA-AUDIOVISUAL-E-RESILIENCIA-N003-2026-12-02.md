@@ -381,3 +381,170 @@ de empacotamento nesta estação. Quem ler o gate 7 verde precisa ler o zero jun
 fechamento uma execução com bundle real em disco (o `pack` de uma campanha aprovada), o que depende
 da aprovação humana das campanhas — ver
 [NS-001](NS-001-PRONTIDAO-COMERCIAL.md) §10 — e não de código.
+
+## 11. Tier `--render` reexecutado no head `86157c5`: verde, e a conta dos skips
+
+A §6 deixou o tier com **uma falha** e a promessa de que "a reexecução limpa do tier completo fecha
+a conta". Ela correu, do início ao fim, no head `86157c5` (o da asserção escopada), e o resultado é
+este — lido do **JSON final**, não da existência do processo:
+
+```
+python tools/run_tests.py --render --json   (CP-07l-render-86157c5.json)
+render: 365 testes · 0 falhas · 0 erros · 2 ignorados · 2596,383 s · 24 módulos
+ok: true · archivesGuard: filesBefore 0, restored [], discarded []
+```
+
+`Ran 365 tests in 2595.509s` / `OK (skipped=2)` no stderr do worker. A falha de `test_studio_templates.test_05`
+não reapareceu, o que confirma a leitura da §10: era **autocontaminação da loja do Studio**, não
+regressão de produto. A duração subiu de 2.552,6 s para 2.596,4 s (+1,7%) na mesma estação, com o
+`--smoke` e o `--fast` rodando em janelas sobrepostas — variação de CPU, não do suite.
+
+**O que este número não cobre.** `6e8c125` (o teto do CI) é o head atual; ele não toca nenhum módulo
+de `RENDER_MODULES` — `git diff --name-only 86157c5..6e8c125` devolve
+`.github/workflows/local-render-validation.yml`, `tools/run_tests.py`,
+`tools/tests/test_ci_workflows.py` e `tools/tests/test_run_tests.py`, nenhum dos 24 módulos do tier.
+A medição acima vale para o tier render do head final; o tier **não** foi reexecutado depois de
+`6e8c125`, e esta auditoria não afirma que foi.
+
+**Os dois ignorados, fechados por nome.** O runner registra `skipped` por grupo sem nomes
+(`tools/run_tests.py`: `_worker` só conta `result.skipped`), então a atribuição vem de reexecução
+dirigida com stderr em arquivo. A reexecução dos sete módulos que chamam `skipTest(`
+(`CP-07n-skip-attribution2.err`, os mesmos 7 do §6, agora com o depósito do Studio limpo) terminou
+com:
+
+```
+Ran 88 tests in 833.469s
+OK (skipped=1)
+```
+
+…e o skip impresso é o de sempre:
+
+```
+test_inventory_rejects_escape_absolute_and_symlink (test_video_studio.StudioNativeProjectTest...) ...
+skipped "symlink indisponivel nesta estacao: [WinError 1314] O cliente não tem o privilégio necessário:
+'.workspace/tmp/t_studio/native-...-18220/outside.txt' -> '.../native/escape.txt'"
+```
+
+Ou seja: **um** dos dois vem dos módulos de `skipTest(`. O outro **não** estava ali — veio dos
+guards de **decorador**, que só existem em tempo de importação. Varrendo os 24 módulos do tier por
+`skipIf|skipUnless|@unittest.skip|addSkip|skipTest`, os candidatos com decorador são quatro, e três
+deles estão satisfeitos nesta estação (avaliados por importação direta, não por inferência):
+`test_render_local` (`HAS_FFMPEG True`, `HAS_BRIDGE True`), `test_editorial_compose_render`
+(`HAS_FFMPEG True`) e `test_studio_video_api` (`_tools_available() True`). O quarto é o caso:
+
+```
+python -m unittest -v test_factory_cli.FactoryCliTest.test_02_render_filtered_by_tenant_and_campaign_writes_report
+skipped 'ffmpeg/ffprobe indisponiveis nesta estacao; render binario nao executavel'
+Ran 1 test in 0.007s
+```
+
+**Causa, e ela é assimétrica.** `tools/tests/test_factory_cli.py:95-98` guarda o teste com
+`shutil.which("ffmpeg") and shutil.which("ffprobe")` **apenas**. Os módulos vizinhos têm fallback
+explícito para o FFmpeg portátil da raiz — `test_render_local.py:55` e
+`test_editorial_compose_render.py:48` são
+`bool(shutil.which(...)) or all(os.path.isfile(os.path.join(FFMPEG_DIR, nome)))`, com
+`FFMPEG_DIR = <RAIZ>/.workspace/tools/ffmpeg`. Nesta estação o binário portátil existe
+(`test_render_local.HAS_FFMPEG` é `True` por esse fallback), mas `ffmpeg` não está no `PATH` do
+processo do runner — `shutil.which("ffmpeg")` devolve `None`. Logo o skip de `test_factory_cli.test_02`
+é **falta de paridade entre guards de teste**, não ausência de ferramenta. Não apliquei a
+paridade aqui porque ela faria o tier passar a **executar render binário** onde hoje não
+executa: muda o que o gate cobre e o seu tempo, e exigiria reexecução do tier pesado para manter a
+evidência desta seção válida. Está registrado como pendência técnica com a linha exata
+([PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md) item 9).
+
+Com isso o número 2 da tabela fica explicado por nome, duas vezes, com o motivo literal: um por
+privilégio de symlink (estado da estação) e um por guard de PATH sem fallback de diretório portável
+(assimetria de teste). Nenhum dos dois é ocultação de falha, e nenhum foi contado como aprovado.
+
+## 12. O teto de 45 min que cancelava o próprio gate — defeito desta pilha
+
+**Como apareceu.** Ao conferir os checks do head publicado, o tier pesado do CI não estava vermelho
+por teste: estava **cancelado**. A API (rota e método em
+[CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10) devolve, para `86157c5`, dois check runs
+`conclusion: cancelled` com a annotation literal
+
+```
+The job has exceeded the maximum execution time of 45m0s
+```
+
+e, para `ebc07da`, o mesmo fim no Windows (45m13s) com o Ubuntu passando por **3 minutos** de folga
+(41m38s). A base `577f63ab` — antes do teto — mede o mesmo job em **69m50s** (push) e **70m29s**
+(pull_request), ambos `success`. Ou seja: o gate mais pesado do repositório leva ~70 min, e o teto
+colocado nele pela `3002bca` desta PR era 45. Isso não é o sistema protegendo de job pendurado; é
+vermelho programado, e a autoria é desta pilha.
+
+**Cadeia do achado, sem presumir.** `git blame -L 48,52 .github/workflows/local-render-validation.yml`
+→ `3002bca`; o comentário do mesmo bloco pede teto "acima do tempo medido", e o valor escolhido
+contradiz o próprio comentário. A correção é `timeout-minutes: 90` (`6e8c125`), ≈ 20 min acima do
+pior caso medido, com a evidência no comentário do arquivo. Os outros cinco tetos foram conferidos
+contra a mesma tabela: HyperFrames 45 com 8m53s medidos, Astryx 20 com 4m17s, platform 30 com 0m54s,
+Temporal 15 e `video-preview` 15 sem histórico de execução. Só o do render estava errado.
+
+**Regressão, não só comentário.** `tools/tests/test_ci_workflows.py` (tier `--fast`) trava quatro
+invariantes: todo job declara `timeout-minutes`, todo workflow declara `permissions:`, o teto do
+render fica **acima do piso medido** e o valor é inteiro positivo. Parser textual do YAML, porque a
+estação não tem PyYAML. Classificar o módulo em `FAST_MODULES` moveu a contagem travada de
+`test_run_tests.py::test_31` para fast 33 / smoke 29, pelo mesmo motivo datado que já estava no
+comentário do teste quando `test_studio_readiness` entrou.
+
+**Prova de que a regressão pega.** Com o valor errado de volta (`45` no lugar de `90`), o módulo
+fecha `FAILED (failures=1)` com `45 not greater than or equal to 90`; com `90`, `OK`. Sem essa
+prova, um teste de teto é só um número espelhado em dois arquivos. `--smoke` reexecutado depois da
+mudança: 443 casos, 442 aprovados, 0 falhas, 1 skip, 123,403 s, `ok: true`
+(`CP-07m-smoke-after-ci-test.json`).
+
+**Aprendizado registrado para a fila de CI.** Igualar `timeout-minutes` em todos os workflows, como
+a `3002bca` fez, é uma mudança **de valor por arquivo**, não de política: o teto precisa vir da
+duração medida daquele job, e um lote que aplica um número uniforme a gates de naturezas diferentes
+vai cancelar o mais pesado deles. A varredura ficou travada por teste exatamente para não depender de
+memória de quem editou o quê.
+
+## 13. Tier leve reexecutado no head final `6e8c125`, e a cobertura que o CI não deu
+
+O tier que cobre o conteúdo de `6e8c125` é o leve, e ele foi reexecutado **no próprio head**, com o
+processo já encerrado e o número lido do JSON final (`CP-07o-fast-6e8c125.json`):
+
+```
+mode: fast · módulos: 33 · total: 512 · passed: 511 · failed: 0 · errors: 0 · skipped: 1
+durationSeconds: 346.952 · ok: true
+archivesGuard: filesBefore 0, restored [], discarded []
+Ran 512 tests in 346.135s
+OK (skipped=1)
+```
+
+A diferença de contagem em relação a `86157c5` (508 → 512) é o módulo `test_ci_workflows`, cujos 4
+invariantes entraram no tier — não é teste de produto adicional. O skip continua **um só**, o mesmo
+de `ebc07da` e `86157c5`: os três artefatos reportam `skipped: 1` com conjuntos de módulos
+diferentes, então nada novo foi silenciado. **A identidade nominal desse skip não apurei**, e o
+motivo é estrutural: `results[*]` do JSON tem `failureNames` mas não contraparte para skips, e o
+`_worker` conta `len(result.skipped)`. É a pendência técnica nº 8 da fila
+([PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md)).
+
+**O tier pesado não foi reexecutado em `6e8c125`.** Os quatro arquivos que diferem de `86157c5` são
+`.github/workflows/local-render-validation.yml`, `tools/run_tests.py` e dois testes que não pertencem
+ao `RENDER_MODULES`; reexecutar ~45 minutos para cobrir um teste de workflow não geraria evidência
+proporcional. A conta do tier pesado permanece a de `86157c5` (§11), e isso está declarado como
+limite, não como aprovado.
+
+**O que o CI desta estação não verificou nestes dois commits.** Na API, `86157c5` e `6e8c125` têm
+**um** workflow run cada (`push`, render), enquanto `ebc07da` tem três (render + Astryx +
+contratos de `platform/`). A causa é o filtro `on.push.paths` avaliado sobre os commits do push, não
+falha nem skip: `platform-validation.yml` observa só `platform/**`, `studio-frontend-ci.yml` uma
+lista estreita de arquivos do Studio, e `hyperframes-validation.yml` não tem `push`. Consequência
+honesta para esta auditoria: **a validação de navegador e de contratos para os dois últimos commits
+veio desta estação (tier leve), não do runner.** Detalhamento em
+[CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.11.
+
+**Co-tenância da worktree no fechamento (limitação ambiental, não de produto).** Entre 09:11 e
+09:14 (UTC−3) de 02/12/2026, outra sessão alterou sem commitar 11 arquivos de `tools/` nesta
+worktree: `editorial_qa.py`, `factory_cli.py`, `preset_runner.py`, `publish_pack.py`,
+`release_audit.py`, `tenant_validator.py`, `tests/test_editorial_qa.py`, `tests/test_factory_cli.py`,
+`tests/test_preset_runner.py`, `tests/test_publish_pack.py` e `tests/test_release_audit.py` —
+semântica de faixa de áudio, fora do escopo da N-003. Essas edições foram preservadas: nada entrou
+no índice, nenhum `checkout`/`restore`/`stash` foi usado, e o commit de fechamento contém apenas os
+8 arquivos de `docs/`. A atribuição das contagens acima sobrevive porque os totais são os da árvore
+versionada — 512 no `--fast` (medido 09:00–09:06, antes das edições) e 443 no `--smoke`, sem os casos
+que aquela sessão escrevia (`test_04b`/`test_04c` de `test_editorial_qa`, `test_03b` de
+`test_factory_cli`, que somariam 3 casos ao tier leve) — mas a janela do `--smoke` foi sobreposta à
+escrita de `tools/**`. Por isso a reexecução dos dois tiers leves em árvore limpa fica como verificação
+devida (PROXIMOS-PASSOS §N-003, item **9b**), e não como dúvida sobre o resultado do head.

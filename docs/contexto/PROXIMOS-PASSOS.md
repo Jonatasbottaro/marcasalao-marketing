@@ -64,19 +64,65 @@ Missão de finalização sobre a base da PR #40. O que a operação **já entreg
    resolução de projeto contra a ROOT, seguem em aberto; nenhuma delas é necessária para o gate
    voltar a ser confiável.
 
+### Técnica (continuação)
+
+7. **Teto de tempo do render × duração medida — aplicado em 02/12/2026 (`6e8c125`).** O
+   `timeout-minutes: 45` que a `3002bca` igualizou nos workflows é **menor que a duração medida do
+   próprio job**: 70m29s (Windows, `pull_request`) e 69m50s (Windows, `push`) em `577f63ab`, ambos
+   `success` sem teto. Com 45, `ebc07da` fechou o Windows `cancelled` por 3 minutos de folga e
+   `86157c5` cancelou **os dois** sistemas. Virou 90, com o piso travado por
+   `tools/tests/test_ci_workflows.py` (tier `--fast`) e a tabela de durações em
+   [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10. **O que fica aberto:** conferir os tetos novos
+   quando houver uma execução completa do `6e8c125` na API, e aplicar a mesma regra (teto acima da
+   duração medida daquele job, não uma média) se algum workflow novo for criado. Descoberta da
+   mesma varredura: `86157c5` e `6e8c125` **não dispararam** os gates Astryx e de contratos de
+   `platform/` (só o de render), porque o filtro `on.push.paths` é avaliado sobre os commits do push
+   e esses commits tocaram apenas `tools/tests/**` — ver §7.11 e §B do relatório final.
+8. **O runner não nomeia os skips.** `tools/run_tests.py` reporta `skipped` como contagem por grupo
+   (`_worker` só faz `len(result.skipped)`), então fechar a conta de um skip exige reexecução
+   dirigida com stderr em arquivo — foi o preço da atribuição em CP-07 §6 e §11. Adicionar
+   `skipReasons: [{case, reason}]` ao payload é pequeno, aditivo e não muda o veredito; fazer com
+   reexecução do tier em que o skip aparece. **O tier `--fast` também tem o seu** (1 skip em 512
+   casos, o mesmo em `ebc07da`, `86157c5` e `6e8c125`) e ele **não foi nomeado** nesta janela: os
+   módulos correm num único batch, então o tail do JSON não revela o caso.
+
+9. **Igualar o guard de FFmpeg do `test_factory_cli` aos módulos vizinhos.**
+   `tools/tests/test_factory_cli.py:95-98` guarda o render binário com
+   `shutil.which("ffmpeg") and shutil.which("ffprobe")` apenas, enquanto
+   `test_render_local.py:55` e `test_editorial_compose_render.py:48` aceitam também o FFmpeg
+   portátil da raiz (`<RAIZ>/.workspace/tools/ffmpeg`). Nesta estação o binário existe mas não está
+   no `PATH`, então `test_factory_cli.test_02_render_filtered_by_tenant_and_campaign_writes_report`
+   é **um dos dois skips do tier `--render`** com a razão literal
+   `ffmpeg/ffprobe indisponiveis nesta estacao; render binario nao executavel`
+   (prova em [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md) §11).
+   Alinhar o guard é uma linha, mas **muda o que o tier cobre**: passa a executar render binário
+   onde hoje não executa, com custo de tempo novo. Fazer com reexecução do tier, não isolado.
+
+9b. **Reconfirmar `--fast` e `--smoke` numa árvore limpa (co-tenância no fechamento da N-003).**
+   Entre 09:11 e 09:14 (UTC−3) de 02/12/2026 outra sessão alterou, sem commitar, 11 arquivos de
+   `tools/` na mesma worktree `.workspace/worktrees/n003` (`editorial_qa.py`, `factory_cli.py`,
+   `preset_runner.py`, `publish_pack.py`, `release_audit.py`, `tenant_validator.py` e cinco
+   `tools/tests/*`). As edições **não** foram tocadas pelo fechamento. As contagens dos tiers leves
+   batem com a árvore versionada (512 e 443, sem os casos novos daquela sessão), mas a janela do
+   `--smoke` foi sobreposta à escrita alheia — reexecutar em tree limpa converte inferência em
+   evidência. Detalhe em
+   [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md)
+   §13 e [RELATORIO-FINAL-N003-2026-12-02.md](../auditorias/RELATORIO-FINAL-N003-2026-12-02.md) §O.
+
 ### Humana (trava a v1 comercial, não os itens acima)
 
-7. **Decidir a PR #40**: a head `577f63ab` tem 8/8 checks verdes (reconfirmado na API às 04:53Z de
+10. **Decidir a PR #40**: a head `577f63ab` tem 8/8 checks verdes (reconfirmado na API às 04:53Z de
    02/12/2026, mesmo run/job ids do registro N-002) e `mergeable_state: clean`; o pacote de merge
    está em [PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md).
    Merge é decisão do titular; nada nesta operação alterou o estado Draft.
-8. **Decidir a NS-001** (A-03): qual objeto é a peça, e o pacote de 5 decisões do
+11. **Decidir a NS-001** (A-03): qual objeto é a peça, e o pacote de 5 decisões do
    [PR #74 do `Salao02`](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10 — ler o PR, fazer a CI
    rodar no SHA corrente `41dd4a08` (a head é `[skip actions]`), decidir B2 editorial, decidir
    M1/M3, e só então ready → merge → deploy → conferir 200 → reconfirmar link da bio → publicar.
-9. **Homologar a primeira campanha ponta a ponta** (N-001 item 2). Continua sem campanha
-   "aprovada para publicação"; os vídeos de demonstração/teste não contam.
-10. **Oito mídias órfãs (A-06)** e as **6 decisões de licenciamento (A-07)** seguem como na fila
+12. **Homologar a primeira campanha ponta a ponta** (N-001 item 2). Continua sem campanha
+   "aprovada para publicação"; os vídeos de demonstração/teste não contam. O plano com as 9 etapas
+   está em [RELATORIO-FINAL-N003-2026-12-02.md](../auditorias/RELATORIO-FINAL-N003-2026-12-02.md) §R.
+13. **Oito mídias órfãs (A-06)** e as **6 decisões de licenciamento (A-07)** seguem como na fila
    da N-001: nada foi removido, nada foi clarificado por esta operação.
 
 ## N-001 — Fila consolidada pós-integração (01/12/2026)

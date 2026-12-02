@@ -21,17 +21,28 @@
   | CP-07 | QA audiovisual: cegueira de áudio do gate medida e corrigida com medição no arquivo | [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md), commit `768cb2b` |
   | CP-08 | CI, supply chain e `.workspace` versionado | [AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md), commit `3002bca` |
   | NS-001 | Estado re-lido na API (PR #74 ainda Draft, 0 checks na head) e pacote de 5 decisões humanas | [NS-001-PRONTIDAO-COMERCIAL.md](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10, commit `0c15373` |
-- **Gates medidos nesta estação (evidência local, não presumida):** `--smoke` 28 módulos / 438
-  casos / 0 falhas / 1 skip / 98,6 s e `--fast` 32 / 506 / 505 aprovados / 1 skip / 335,7 s após as
-  correções, ambos `ok: true`. No fechamento, sobre a árvore final, o `--fast` subiu para **32 /
-  508 / 507 aprovados / 1 skip / 336,0 s, `ok: true`** — o skip não cresceu. O tier `--render`
-  (24 módulos) foi executado com o FFmpeg portátil
-  da raiz principal: **365 casos, 1 falha, 2 skips, 2.552,6 s, `ok: false`**. A falha é
-  **ambiental e autoinfligida** — `test_studio_templates.test_05` (`tools/tests/test_studio_templates.py:399`)
-  assere que a lista de templates está vazia e encontrou três templates do meu próprio probe de Studio
-  (`modelo-probe*`, work `probe-responsive-01`), criados entre 00:40 e 00:50 para medir os defeitos
-  de layout. Removidos os artefatos, o módulo reexecuta verde (CP-07 §6). Não há regressão de
-  produto nesse vermelho; há um acoplamento real entre gate e estado de disco da estação.
+  | Fechamento | Relatório A–T da missão + **matriz de prontidão operacional de 23 áreas**; plano de homologação da primeira campanha (§R) | [RELATORIO-FINAL-N003-2026-12-02.md](../auditorias/RELATORIO-FINAL-N003-2026-12-02.md) |
+- **Gates medidos nesta estação (evidência local, não presumida).** Números finais da pilha:
+  `--smoke` **29 módulos / 443 casos / 442 aprovados / 0 falhas / 1 skip / 123,4 s**;
+  `--fast` **32 / 508 / 507 / 0 / 1 skip / 459,2 s** no head `86157c5`
+  (`CP-07k-fast-after-test05-fix.json`) e **reexecutado no head `6e8c125`: 33 / 512 / 511 / 0 /
+  1 skip / 346,95 s / `ok: true`** (`CP-07o-fast-6e8c125.json`) — os 4 casos extras são o módulo
+  `test_ci_workflows`, e o skip é o mesmo de antes, **sem nome no JSON** (o runner só entrega a
+  quantidade; é a lacuna do item 8);
+  `--render` **24 / 365 / 363 aprovados / 0 falhas / 0 erros / 2 skips / 2.596,4 s / `ok: true`**
+  (`CP-07l-render-86157c5.json`, lido do **JSON final**, não da existência do processo). A falha que
+  o tier tinha era **ambiental e autoinfligida** — `test_studio_templates.test_05` assere lista
+  vazia e encontrou os templates do meu próprio probe de Studio; corrigida **por escopo, não por
+  relaxamento** (`86157c5`), e os 2 skips agora têm nome e motivo literal: symlink sem privilégio
+  (`WinError 1314`) e o guard de `PATH` do `test_factory_cli.py:95-98`, que não tem o fallback do
+  FFmpeg portátil que os módulos vizinhos têm. Faixas contratuais: **29/33/24 (união 57)**.
+- **Defeito de CI desta pilha, corrigido com regressão:** o `timeout-minutes: 45` aplicado em
+  `3002bca` era menor que a duração medida do job de render (70m29s em Windows no `577f63ab`) e
+  **cancelou** o gate nos heads `ebc07da` (Windows) e `86157c5` (os dois sistemas). Elevado para 90
+  em `6e8c125`, com `tools/tests/test_ci_workflows.py` travando teto ≥ duração medida, `timeout` em
+  todo job e `permissions` em todo workflow. **No fechamento os dois jobs de `6e8c125` estavam
+  `in_progress`: nenhum CI verde declarado para o head final** (tabela de durações e rota REST em
+  [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10).
 - **A cadeia canônica `release_check --skip-ts` não fecha verde nesta estação, e o motivo é de
   disco:** `{"ok": false, "totalGates": 9, "passedGates": 4}` — higiene_git, tenant_validator e
   editorial_qa ok, typescript skipped, e **`workspace_doctor` reprova no 5º gate**, abortando antes
@@ -58,15 +69,17 @@
   de gate e exigem reexecução do tier pesado; (d) segue porque "estação sem bundles é ok, sem
   problemas" é contrato com teste próprio (`tools/tests/test_publish_bundler.py:334`) — a cobertura
   real vem de `test_11`/`test_12`, que correm no `--fast`. Numerados em
-  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens 1, 2, 6 e na fila humana.
-- **Revalidação depois da correção do teste:** `python tools/run_tests.py --fast --json` →
-  `{"ok": true, "total": 508, "passed": 507, "failed": 0, "errors": 0, "skipped": 1,
+  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens técnicos 1, 2, 6, 8 e 9, e fila humana 10–13.
+- **Revalidação depois da correção do teste:** `python tools/run_tests.py --fast --json` no head
+  `86157c5` → `{"ok": true, "total": 508, "passed": 507, "failed": 0, "errors": 0, "skipped": 1,
   "durationSeconds": 459.182}` (`CP-07k-fast-after-test05-fix.json`) — mesmo total e mesmo skip
   único do fechamento anterior, com a duração inflada pela execução concorrente de outros testes na
-  mesma estação. O tier `--render` reexecuta no SHA corrigido; enquanto o número não estiver na
-  tabela, **não** declare o tier verde.
+  mesma estação. O `--render` foi **reexecutado no SHA corrigido e o número está na tabela acima**
+  (linha de gates), lido do JSON final; **não foi reexecutado em `6e8c125`**, que só muda CI e
+  testes, e o tier leve cobre esse conteúdo.
 
-- **Contrato de faixas reconfirmado nesta base:** smoke 28 / fast 32 / render 24 (união 56),
+- **Contrato de faixas reconfirmado na base anterior a `6e8c125`:** smoke 28 / fast 32 / render 24
+  (união 56),
   derivado em `tools/run_tests.py:61-139` (`SMOKE_MODULES` = `FAST_MODULES` menos os 4
   `HEAVY_CONTRACT_MODULES`). O **total de casos** não é contrato: sobe/desce com subTest dinâmico
   (`tools/tests/test_publish_pack.py:144`) e com estado de disco da estação.
