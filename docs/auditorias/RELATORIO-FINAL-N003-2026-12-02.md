@@ -60,7 +60,7 @@ titular**, não código.
 | Repositório | `Jonatasbottaro/marcasalao-marketing` (público) |
 | `main` | CI do push `f07c1c9a` confirmada verde na CP-01 (4/4) |
 | PR #40 | `open`, **`draft: true`**, base `main`, head `codex/nightly-consolidation-20261130` @ `577f63a`, `mergeable: true`, `mergeable_state: clean` |
-| Branch da missão | `codex/n003-operational-readiness` @ `6e8c125`, nivelada com `origin` |
+| Branch da missão | `codex/n003-operational-readiness`; head técnica **`6e8c125`**, head publicada **documental** a partir dela (`1e03673` + os commits deste fechamento) — nivelada com `origin`, sem push na `main` |
 | Base da pilha | a branch da PR #40 — a N-003 **depende** da #40 |
 | PRs abertas neste repositório | #40 (draft), #39 (ready, dependabot vite), #35 (draft), #34 (draft), #31 (draft), #30 (ready, dependabot astryx), #1 (draft) |
 | PR da N-003 | **ainda não criada** — o formulário ficou preparado e depende do Submit do titular (§S) |
@@ -511,8 +511,8 @@ rastreáveis a um SHA e a um humano que aprovou — não um lote de peças bonit
 | --- | --- |
 | Tipo | PR **empilhada em Draft** |
 | Base | `codex/nightly-consolidation-20261130` (a branch da PR #40) |
-| Head | `codex/n003-operational-readiness` @ `6e8c125` |
-| Conteúdo | 10 commits técnicos até `6e8c125` — 30 arquivos, +1.895 / −64 — mais o commit documental deste fechamento (relatório A–T + sincronia de `ESTADO-ATUAL`, `HANDOFF`, `PROXIMOS-PASSOS`, `CI-E-PRS`, `MAPA-DOCUMENTAL`, `README` e da auditoria de QA) |
+| Head | `codex/n003-operational-readiness`; código até `6e8c125`, head publicada documental `1e03673` em diante |
+| Conteúdo | 11 commits empilhados na publicação de `1e03673` — **31 arquivos, +2.842 / −65** contra `577f63ab` — dos quais 10 commits técnicos (30 arquivos, +1.895 / −64) e o commit documental deste fechamento (relatório A–T + sincronia de `ESTADO-ATUAL`, `HANDOFF`, `PROXIMOS-PASSOS`, `CI-E-PRS`, `MAPA-DOCUMENTAL`, `README` e da auditoria de QA) |
 | Corpo | `<RAIZ>/.workspace/logs/n003/pr-body-n003.md`, atualizado para o head final |
 | Estado | **aguardando o Submit do titular** — a ferramenta de criação exige confirmação humana |
 
