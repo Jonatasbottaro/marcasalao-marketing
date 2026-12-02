@@ -11,13 +11,19 @@ paths + `workflow_dispatch`, `contents: read`, concorrência por workflow/ref co
 HF-005.5 de “somente dispatch/sem timeout” é histórica. Runs dos SHAs finais e pendências
 estão em [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 
+**Atualização N-001 (01/12/2026, base `origin/main` @ `f07c1c9a`):** as PRs #36–#38 foram
+mescladas e a integração está confirmada. As seções 1–5 descrevem a base `05ca7fa`/`7e3d710`
+e permanecem como registro histórico; contagens reconfirmadas na nova base estão corrigidas
+onde eram alegações de estado presente (§2), e o estado de proteção, checks e supply chain
+após o merge está em §7 deste arquivo.
+
 ## 1. Workflows reais em `.github/workflows/`
 
 | Workflow | Gatilhos (paths) | Jobs e comandos principais | Observações verificadas |
 | --- | --- | --- | --- |
 | `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na platform; smoke, adaptador, determinismo, stills, fila do Studio e invariante de mídia; `permissions: contents: read` | Timeout 45 min; concorrência por workflow/ref com `cancel-in-progress: true`; sem timeout por passo. Actions usam tags mutáveis. Auditoria e runs HF-005.9 |
 | `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
-| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado; o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda os 51 módulos |
+| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado; o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
 | `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel |
 | `temporal-pilot-ci.yml` | push/PR em `orchestration/temporal/**`, `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` e no próprio arquivo; dispatch | Ubuntu+Windows × Node 22, `timeout-minutes: 15`; build da `platform`; `npm ci/clean/build/typecheck/test` do pacote Temporal | Piloto local; não implica produção |
 | `video-preview.yml` | push em `02-reels-shorts/*.mp4` e `02-reels-shorts/*/*.mp4`; `release: [created]` | Ubuntu; miniaturas FFmpeg em `previews/` + artifact | **Efetivamente morto em push**: o gate de higiene proíbe `.mp4` rastreado, então o filtro de path nunca casa; só dispara em release. Sem bloco `permissions:` |
@@ -27,7 +33,7 @@ estão em [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hype
 | Comando | O que verifica | Custo/observação |
 | --- | --- | --- |
 | `python tools/release_check.py [--skip-ts] [--smoke-tests \| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (8 domínios), empacotamento, suíte particionada (`--fast` padrão) e E2E | Falha no primeiro gate com erro (não continua). `--skip-ts` quando `platform/` já compilado |
-| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas: smoke 25 / fast 29 / render 22 / all 51 módulos, sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
+| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition_modules()`. Com `test_studio_readiness` desta branch: **smoke 28 / fast 32 / render 24 (união 56)**. A contagem é contrato: `test_run_tests.py:481-485` a fixa. Sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
 | `python tools/verify_egm_install.py` | Integridade offline do bundle EGM em `.agents/plugins/egm/` e o wiring em `AGENTS.md`/`CLAUDE.md`/`docs/designs/` | Inclui a diretiva `EGM artifact directory: .workspace/tmp/egm` |
 | `python tools/tenant_validator.py --all --json` | Contratos dos 5 tenants (brand-kit, guardrails, fixture) | Fonte da lista de tenants |
 | `python tools/workspace_doctor.py --check` | Saúde do checkout: FFmpeg, integridade SHA-256/FFprobe de `.workspace/archives`, worktrees, higiene de tmp | `--repair` é dry-run por padrão |
@@ -193,3 +199,154 @@ do runner. A integração **não está concluída**.
 - O workflow HyperFrames já executa em PR; a alegação de bloqueio estrutural da HF-005.5
   está superada. A prontidão depende do resultado dos SHAs finais, não da existência do
   gatilho. A regressão local e o CI são evidências distintas.
+
+> **Errata (01/12/2026, N-001).** Dois itens desta seção refletiam o estado real da branch em
+> 30/11/2026 e deixaram de descrever a `main`: (a) “a `main` não tem branch protection nem
+> rulesets” — após a mesclagem das PRs #36–#38 a `main` **tem** proteção ativa (opção C do
+> titular: bloqueio de force-push e de exclusão, `enforce_admins: true`, **sem** required
+> checks), reconsultada pela API em 01/12/2026; (b) os rungs finais pendentes — os três SHAs
+> finais fecharam verdes e o push de `f07c1c9a` teve 4/4 checks bem-sucedidos. As contagens de
+> faixas de teste desta base (25/29/22/51) também foram reconfirmadas como 27/31/24, com união
+> de 55 módulos (§2). Nada foi apagado acima; as correções vivem em §7 deste arquivo.
+
+## 7. N-001 — governança após a integração da pilha (01/12/2026)
+
+Base verificada: `origin/main` @ `f07c1c9a`. Fatos de Git/GitHub consultados por `git fetch` e
+pela API REST em 01/12/2026; fatos de workflow por leitura de `.github/` nesta base. Nada aqui
+alterou configuração remota.
+
+### 7.1 Integração confirmada
+
+| PR | Branch | Merge commit | Integrado em (UTC) |
+| --- | --- | --- | --- |
+| #36 | `codex/hyperframes-core-migration` | `3235d838` | 2026-11-30 23:18:36 |
+| #37 | `codex/hyperframes-creative-hf004` | `a9b49a43` | 2026-12-01 00:30:40 |
+| #38 | `codex/hyperframes-hardening-hf005` | `f07c1c9a` | 2026-12-01 01:41:47 |
+
+Os seis workflows da seção 1 estão versionados na `main`, incluindo
+`hyperframes-validation.yml`: a §5 (29/11/2026) o descrevia como ausente de `origin/main`, sem
+`timeout-minutes` e com a integração "não concluída"; os quatro pontos foram superados pelo merge
+da PR #38 e pela configuração final do workflow (45 min de timeout, `pull_request` sem filtro de
+caminhos).
+
+### 7.2 CI do push na `main`
+
+- `3235d838`: 3 runs de push verdes — render real, Astryx e contratos da platform.
+- `a9b49a43`: 2 runs verdes — render real e Astryx.
+- `f07c1c9a`: **4/4 checks `success`**. Run `46555396266` (Astryx, Ubuntu 01:45:01Z e Windows
+  01:45:57Z) e run `46555396315` (render real, Ubuntu 02:41:26Z e Windows 02:45:16Z; ~63 min).
+  Nenhum check falhou; nenhuma correção foi necessária na `main`.
+- Persistem os casos de **não-disparo por filtro de caminhos**: `Validar contratos da platform`
+  só roda em `platform/**` e `Validar piloto Temporal` só em `orchestration/temporal/**`.
+  Ausência de um check não é falha nem gate ignorado.
+
+### 7.3 Proteção da `main` — opção C em vigor
+
+Consultada em `branches/main/protection` e `rulesets` (01/12/2026):
+
+| Controle | Estado |
+| --- | --- |
+| Force-push | **bloqueado** (`allow_force_pushes.enabled: false`) |
+| Exclusão da branch | **bloqueado** (`allow_deletions.enabled: false`) |
+| `enforce_admins` | **ativo** — necessário porque todas as estações operam com PAT do titular, que é admin |
+| Required status checks | **ausente** (`required_status_checks: null`) |
+| Revisão de PR obrigatória | **ausente** (`required_pull_request_reviews: null`) |
+| Histórico linear, bloqueio de criação, lock | desativados |
+| Rulesets | **nenhum** (`GET /rulesets` → lista vazia) |
+
+**Proteção ≠ gate obrigatório.** Hoje qualquer PR pode ser mesclada sem check verde e sem
+revisão; a proteção impede apenas reescrita e destruição da `main`. A opção A (required checks)
+foi aprovada apenas como direção futura e segue sem implementação.
+
+### 7.4 Conjunto esperado de checks por evento
+
+Derivado dos gatilhos e filtros reais, para não confundir "não disparou" com "falhou":
+
+| Evento | Checks que podem aparecer |
+| --- | --- |
+| `pull_request` (qualquer diff) | `ubuntu-latest · HyperFrames 0.9.103` e `windows-latest · HyperFrames 0.9.103` — **sempre**, é o único gatilho sem filtro de caminhos |
+| PR tocando `docs/**` ou `tests/e2e/**` | os 2 acima **+** `ubuntu-latest · render real` e `windows-latest · render real` |
+| PR tocando `platform/**` | **+** 4 contexts `… · Node 22/24` (matriz OS × Node) |
+| PR tocando `tools/studio/frontend/**` ou `tools/video_studio.py` | **+** 2 `… · Astryx Studio Frontend` |
+| PR tocando `orchestration/temporal/**` | **+** 2 `… · Node 22` (Temporal) |
+| `push` na `main` | apenas os workflows cujo filtro casa com o diff; **push só em `README.md` ou `marcas/**` não dispara nada** |
+| `release: created` | `generate-previews` |
+
+Consequência prática para esta operação: um PR documental dispara **quatro** checks (2
+HyperFrames + 2 render real) e o render real custa ~60 min por estação.
+
+### 7.5 Riscos para configurar required checks no futuro
+
+1. Todo context relevante é gerado por matriz e contém espaço + `·` (U+00B7):
+   `local-render-validation.yml:48`, `hyperframes-validation.yml:22`,
+   `studio-frontend-ci.yml:29`, `platform-validation.yml:24`, `temporal-pilot-ci.yml:27`.
+2. O nome embute o eixo de Node (`platform-validation.yml:24,32`): retirar Node 24 **apaga**
+   dois contexts silenciosamente.
+3. O nome embute a versão do motor (`hyperframes-validation.yml:22` hardcodesa
+   `HyperFrames 0.9.103`, duplicando o pin de `renderers/hyperframes/package.json:10`): bump de
+   runtime renomeia o check.
+4. Required check em workflow com filtro de caminhos trava PR que não toca aquele caminho — é o
+   motivo pelo qual a opção A ainda não é viável.
+5. `video-preview.yml` não declara `job name:`; seu context é o id do job (`generate-previews`).
+
+Direção técnica para a opção A, **proposta e não implementada**: um job agregador sempre
+executado num workflow sem filtro, ou um contexto de nome fixo que apenas leia os resultados dos
+gates, mantendo os nomes atuais estáveis antes de exigir qualquer um deles.
+
+### 7.6 Supply chain e permissões
+
+- **21 referências `uses:`** nos workflows: **0 pinadas por SHA**, 21 por tag maior mutável
+  (`actions/checkout@v4` ×6, `setup-node@v4` ×5, `setup-python@v5` ×3, `upload-artifact@v4` ×3,
+  `FedericoCarboni/setup-ffmpeg@v2` ×4). Nenhuma referência a branch.
+- **Nenhum** `pull_request_target`, `workflow_run`, `workflow_call`,
+  `repository_dispatch`, `issue_comment`, `actions/github-script` ou chamada autenticada a
+  `gh`/curl. Nenhum `secrets.` aparece em workflow.
+- `permissions: contents: read` explícito em cinco workflows; **ausente** em
+  `video-preview.yml`, que depende do padrão do repositório.
+- **Sem `timeout-minutes`** em `local-render-validation.yml`, `platform-validation.yml` e
+  `studio-frontend-ci.yml` (o default do GitHub é 360 min). `temporal-pilot-ci.yml` usa 15 e
+  `hyperframes-validation.yml` 45.
+- Playwright é instalado sem pin (`studio-frontend-ci.yml:79-81`) e `bootstrap_ffmpeg.py:36`
+  baixa binário de `gyan.dev` sem checksum (CI usa BtbN). Inventário consolidado de licenças de
+  terceiros é a pendência **A-07** da fila N-001 em
+  [../contexto/PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md); ainda não há
+  `THIRD_PARTY_NOTICES` no repositório.
+- Não existe gate de verificação documental (links, contagens, caminhos de máquina) — permanece
+  apenas a proposta de [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, confirmada por inspeção dos
+  workflows nesta base.
+
+### 7.7 Área de trabalho e `MAX_PATH` no Windows
+
+Reproduzido nesta operação: `git worktree add` em
+`<RAIZ>/.workspace/worktrees/nightly-consolidation-20261130` falhou com
+`Filename too long` e `Could not reset index file to revision 'HEAD'`. Causa: o caminho
+versionado mais longo tem 170 caracteres
+(`platform/examples/execution-packages/execution-multitrack-hub-multitrack-social-reel-example-instagram-reels-video-multitrack-social-reel-beat-plan.execution-package.json`);
+somado ao prefixo do worktree ultrapassou os 260 do `MAX_PATH`. `core.longpaths` não está
+configurado no repositório, e o `tests/e2e/_support.py` já documenta sandbox no `.workspace` do
+checkout principal pelo mesmo motivo.
+
+Regra prática adotada: **nomes de worktree curtos** (esta operação usou `n001`, 81 caracteres de
+prefixo, folga de 9). A alternativa — `core.longpaths=true` — exige decisão do titular porque é
+configuração persistente do repositório e não resolve clones em caminho mais fundo.
+
+### 7.8 Reproduzibilidade dos gates locais
+
+`tools/release_audit.py` varre `.workspace/archives/` (`tools/workspace_doctor.py:581`), que é
+**local por estação** e resolvido para o `.workspace` do checkout principal mesmo a partir de uma
+worktree. Em 01/12/2026, `python tools/release_audit.py` na worktree `n001` terminou
+**REPROVADO** (exit 1) com 8 `MIDIA_ORFA` **originários de arquivos de outras sessões**
+(`.workspace/archives/operacao-resultado-{23,24}/…`) e 84 avisos `MIDIA_AUSENTE`. Portanto:
+
+- o veredito desse gate **não é reproduzível** num checkout limpo — depende do estado local não
+  versionado;
+- a política de "nenhum arquivo removido para obter verde" foi mantida;
+- o gate segue vermelho enquanto as oito mídias aguardarem decisão do titular, e isso **não deve
+  ser lido como regressão da pilha integrada**.
+
+### 7.9 Recomendações sem autorização de execução
+
+Ordem sugerida, cada uma exigindo decisão do titular: (1) pin por SHA das 21 actions, em PR só
+disso; (2) `timeout-minutes` nos três workflows sem timeout; (3) `permissions:` explícito em
+`video-preview.yml`; (4) pin do Playwright; (5) job agregador para viabilizar a opção A;
+(6) gate de verificação documental. Nenhuma foi aplicada nesta operação.

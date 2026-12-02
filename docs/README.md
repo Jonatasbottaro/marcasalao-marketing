@@ -5,8 +5,16 @@ IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 
 - **Base verificada deste índice:** branch `main`, commit
-  `05ca7fa10209c648c5ea9cfb5d8a358214c8c396` (2026-11-22). Consolidação documental registrada
-  em [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md).
+  `f07c1c9aceb3f9f453147dd854c47973b088ba50` (2026-12-01, merge da PR #38). Consolidação
+  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (seção
+  N-001). A base anterior deste índice era `05ca7fa` (2026-11-22), registrada em
+  [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md).
+- **Integração da pilha HyperFrames (01/12/2026):** as PRs #36, #37 e #38 foram **mescladas**
+  na `main` nos merge commits `3235d838`, `a9b49a43` e `f07c1c9a`. Os adendos abaixo, escritos
+  antes da integração, descrevem o estado de suas branches e **não** o estado da `main`: onde
+  dizem "sem merge", "nenhuma PR aberta", "integração não concluída" ou "workflow ausente da
+  branch padrão", isso foi superado. `renderers/hyperframes/` e os seis workflows de CI estão
+  na `main`; a proteção da `main` vigora na opção C (sem required checks).
 - **Adendo HF-001 (27/11/2026, branch `codex/hyperframes-core-migration`):** migração do
   motor audiovisual para HyperFrames — ver [migracao-hyperframes/](migracao-hyperframes/README.md)
   e [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md).
@@ -116,6 +124,11 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e por estação; guards fail-closed |
 | Auditorias e consolidações | [auditorias/](auditorias/) | Referência de problemas, não prova automática do estado |
+| Prontidão comercial da NS-001 | [auditorias/NS-001-PRONTIDAO-COMERCIAL.md](auditorias/NS-001-PRONTIDAO-COMERCIAL.md) | Bloqueadores B1–Bn da campanha antes de publicação; a classificação B2 foi retificada por [decisoes/MKT-BRAND-001](decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md) e o estado foi atualizado por nota aditiva em 01/12/2026 |
+| Arquitetura e duplicações (N-001) | [auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md) | Mapa de módulos e dependências, três motores, sete perguntas por duplicação, D1–D8 e propostas P1–P6; somente leitura |
+| Mídias órfãs e gates (N-001) | [auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md) | Por que o doctor marca 8 mídias como órfãs, cegueira de extensões, resultado do `release_audit` e inventário de mídia versionada |
+| Terceiros e licenças (N-001) | [auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md](auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md) | GSAP/Arimo com hash, histogramas dos 4 `package-lock.json`, FFmpeg e sua licença declarada, gap do `skills-lock.json`, Arial × Arimo e portabilidade residual; sem parecer jurídico |
+| Pipeline operacional e alternativas da NS-001 (N-001) | [auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md) | Matriz das 19 etapas (implementada/integrada/testada/depende de aprovação), verificação dos 5 tenants no mesmo motor, por que o gate reprova na estação e passa no CI, e as alternativas A–D com esforço, risco e impacto comercial; não aprova nem publica |
 | Aceites e sessões passadas | [historico/](historico/), [../contexto_projeto.md](../contexto_projeto.md), [../.workspace/devlogs/](../.workspace/devlogs/) | **Histórico**: não alterar resultados retroativamente |
 | Contratos por tenant | [../tenants/](../tenants/) + [../schemas/](../schemas/) | Contratos, não documentação genérica |
 | Templates de produção | [../templates/CAMPAIGN_TEMPLATE.md](../templates/CAMPAIGN_TEMPLATE.md) | Estrutura de entrega; regras em AGENTS/WORKFLOW |

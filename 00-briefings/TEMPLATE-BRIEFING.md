@@ -96,7 +96,8 @@ Uma captura de tela comprova apenas o que aparece nela. Integrações, automaç�
 - Vídeos:
 - Elementos de marca:
 - Narração: (texto por cena e tempos; áudio gerado fora do editor)
-- Legendas: (visíveis no vídeo e `.srt` sincronizado)
+- Legendas: (padrão VIDEO CLEAN: sem legenda narrativa queimada e sem `.srt`; só preencher se o
+  titular solicitar legenda/SRT expressamente. Textos gráficos da composição não são legendas)
 - Dados ou fontes:
 - Outros materiais:
 

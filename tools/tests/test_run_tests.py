@@ -478,9 +478,11 @@ class SmokePartitionTest(unittest.TestCase):
             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
         )
 
-    def test_31_fast_preserva_31_modulos_e_smoke_27(self) -> None:
-        self.assertEqual(len(self.partition["fast"]), 31, "fast deve manter o modulo de diagnostico classificado")
-        self.assertEqual(len(self.partition["smoke"]), 27, "smoke deve ter 27 modulos")
+    def test_31_fast_preserva_32_modulos_e_smoke_28(self) -> None:
+        # N-001 (01/12/2026): test_studio_readiness entrou classificado em FAST_MODULES;
+        # nao e modulo pesado, entao smoke sobe junto. Contagem = contrato de banda.
+        self.assertEqual(len(self.partition["fast"]), 32, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 28, "smoke deve ter 28 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

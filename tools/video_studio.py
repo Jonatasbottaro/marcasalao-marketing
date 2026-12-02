@@ -344,27 +344,234 @@ def _tool_version_safe(binary):
     return 'disponivel'
 
 
+MIN_PYTHON = (3, 12)
+# Folga antes do MAX_PATH de 260 do Windows: pastas de node_modules do runtime
+# HyperFrames chegam a ~40 caracteres alem da raiz.
+WINDOWS_PATH_WARN = 220
+NODE_ENGINES_SOURCES = (
+    'platform/package.json',
+    'renderers/hyperframes/package.json',
+    'orchestration/temporal/package.json',
+    'tools/studio/frontend/package.json',
+)
+
+
+def _parse_version(text):
+    """Aceita 'v26.13.1', '26.13.1' e a forma curta '22' usada em engines.node."""
+    match = re.search(r'v?(\d+)(?:\.(\d+))?(?:\.(\d+))?', text or '')
+    if not match:
+        return None
+    return tuple(int(part) for part in match.groups() if part is not None)
+
+
+def _read_node_ranges(root):
+    """Le engines.node dos package.json versionados; o Studio nao fixa versao em codigo."""
+    ranges = {}
+    for rel in NODE_ENGINES_SOURCES:
+        path = render_local.fs_path(os.path.join(root, *rel.split('/')))
+        try:
+            with open(path, 'r', encoding='utf-8') as handle:
+                spec = (json.load(handle).get('engines') or {}).get('node')
+        except (OSError, ValueError):
+            continue
+        if isinstance(spec, str) and spec.strip():
+            ranges[rel] = spec.strip()
+    return ranges
+
+
+def _version_in_range(version, spec):
+    """Avalia o subconjunto de ranges usado no repo: '>=22', '<25' e '>=22 <25'."""
+    if version is None:
+        return False
+    for token in spec.split():
+        for operator in ('>=', '<=', '>', '<', '='):
+            if token.startswith(operator):
+                bound = _parse_version(token[len(operator):])
+                if bound is None:
+                    return False
+                padded = tuple(list(bound) + [0] * (3 - len(bound)))
+                current = tuple(list(version) + [0] * (3 - len(version)))
+                if operator == '>=' and current < padded:
+                    return False
+                if operator == '>' and current <= padded:
+                    return False
+                if operator == '<=' and current > padded:
+                    return False
+                if operator == '<' and current >= padded:
+                    return False
+                if operator == '=' and current != padded:
+                    return False
+                break
+        else:
+            return False
+    return True
+
+
+def _git_config_value(root, key):
+    """Le uma config do Git sem gravar nada; None quando ausente ou sem git."""
+    git = shutil.which('git')
+    if not git:
+        return None
+    try:
+        res = subprocess.run(
+            [git, '-C', root, 'config', '--get', key],
+            capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if res.returncode != 0:
+        return None
+    return res.stdout.strip() or None
+
+
+def _environment_advisories(root, node_path, node_version_text):
+    """Diagnostico adicional que nao muda o veredito 'ready' dos cinco itens centrais."""
+    advisories = []
+
+    py = sys.version_info[:3]
+    advisories.append({
+        'id': 'pythonVersion',
+        'label': 'Python vs piso do CI',
+        'ok': py >= MIN_PYTHON,
+        'detail': 'Python %d.%d.%d ativo; os workflows de CI declaram 3.12.' % py,
+        'instruction': (None if py >= MIN_PYTHON else
+                        'Use Python >= %d.%d (mesma versao do CI). Sem isso, os gates desta '
+                        'estacao nao representam o que a pipeline valida.' % MIN_PYTHON),
+    })
+
+    ranges = _read_node_ranges(root)
+    running = _parse_version(node_version_text) if node_path else None
+    if not ranges:
+        advisories.append({
+            'id': 'nodeEngines', 'label': 'Node vs engines declarados', 'ok': False,
+            'detail': 'Nenhum engines.node encontrado nos package.json versionados.',
+            'instruction': 'Confira platform/package.json e renderers/hyperframes/package.json.',
+        })
+    else:
+        violadas = {rel: spec for rel, spec in ranges.items()
+                    if not _version_in_range(running, spec)}
+        advisories.append({
+            'id': 'nodeEngines', 'label': 'Node vs engines declarados',
+            'ok': not violadas,
+            'detail': ('Node %s atende %s.' % (
+                '.'.join(str(p) for p in running),
+                '; '.join('%s -> %s' % (rel, spec) for rel, spec in sorted(ranges.items()))))
+            if not violadas else
+            ('Node %s fora de: %s.' % (
+                '.'.join(str(p) for p in running) if running else 'nao detectado',
+                '; '.join('%s -> %s' % (rel, spec) for rel, spec in sorted(violadas.items())))),
+            'instruction': (None if not violadas else
+                            'Instale um Node dentro do range declarado (>=22 <25 nos package.json '
+                            'desta base). A fila pode subir, mas o build da platform e o runtime '
+                            'HyperFrames nao sao suportados fora do range.'),
+        })
+
+    try:
+        hf_ok, hf_reason = studio_queue.hyperframes_runtime_ready(root)
+    except Exception as exc:  # diagnostico nunca derruba --check
+        hf_ok, hf_reason = False, 'falha ao inspecionar o runtime: %s' % exc
+    advisories.append({
+        'id': 'hyperframesRuntime',
+        'label': 'Runtime HyperFrames (motor principal)',
+        'ok': hf_ok,
+        'detail': hf_reason or 'CLI pinada, adaptador, wrapper e entrada Python presentes.',
+        'instruction': (None if hf_ok else
+                        'Execute "npm install" em renderers/hyperframes/ (pins exatos em '
+                        'package.json). A fabrica FFmpeg continua funcionando sem isto.'),
+    })
+
+    try:
+        import bootstrap_ffmpeg
+        main_root = bootstrap_ffmpeg._resolve_main_root(root)
+        tools_dir = bootstrap_ffmpeg._tools_dir(main_root)
+        ff_name, fp_name = bootstrap_ffmpeg._exe_names()
+        found = [name for name in (ff_name, fp_name)
+                 if os.path.isfile(render_local.fs_path(os.path.join(tools_dir, name)))]
+        same_root = os.path.realpath(main_root) == os.path.realpath(root)
+        advisories.append({
+            'id': 'ffmpegPortable',
+            'label': 'FFmpeg portatil (workspace)',
+            'ok': len(found) == 2,
+            'detail': ('%s em %s (raiz principal: %s%s).' % (
+                'ambos os binarios' if len(found) == 2 else
+                ('%d de 2 binarios' % len(found) if found else 'nenhum binario'),
+                tools_dir, main_root, '' if same_root else ' — worktree atual e outra pasta')),
+            'instruction': (None if len(found) == 2 else
+                            'Execute "python tools/bootstrap_ffmpeg.py" (baixa e valida em '
+                            '<MAIN_ROOT>/.workspace/tools/ffmpeg) ou exportee PATH="%s;%s".' % (
+                                tools_dir, os.pathsep.join(
+                                    os.environ.get('PATH', '').split(os.pathsep)[:2]))),
+        })
+    except Exception as exc:  # diagnostico nunca derruba --check
+        advisories.append({
+            'id': 'ffmpegPortable', 'label': 'FFmpeg portatil (workspace)', 'ok': False,
+            'detail': 'Inspecao indisponivel: %s' % exc,
+            'instruction': 'Rode "python tools/bootstrap_ffmpeg.py --check-only --json" diretamente.',
+        })
+
+    if os.name == 'nt':
+        real_root = os.path.realpath(root)
+        budget = len(real_root)
+        longpaths = _git_config_value(root, 'core.longpaths')
+        path_ok = budget < WINDOWS_PATH_WARN
+        advisories.append({
+            'id': 'windowsPathBudget',
+            'label': 'Windows MAX_PATH (260)',
+            'ok': path_ok,
+            'detail': ('Raiz com %d caracteres; limite de aviso %d. core.longpaths = %s. '
+                       'Nao verificado em Linux/macOS a partir desta estacao.'
+                       % (budget, WINDOWS_PATH_WARN, longpaths or '(nao definido)')),
+            'instruction': (None if path_ok and (longpaths or '').lower() in ('true', '1') else
+                            'Worktrees e node_modules profundos estouram MAX_PATH no Windows. Encurte '
+                            'a raiz ou habilite longpaths **por comando** ('
+                            '`git -c core.longpaths=true ...`); esta ferramenta so le a config, nunca '
+                            'escreve. Worktree deve ficar sob <RAIZ>/.workspace/worktrees/<tarefa>.'),
+        })
+    else:
+        advisories.append({
+            'id': 'windowsPathBudget',
+            'label': 'Windows MAX_PATH (260)',
+            'ok': True,
+            'detail': 'Checagem especifica do Windows; este ambiente e POSIX e nao foi validado '
+                      'em Windows por esta execucao.',
+            'instruction': None,
+        })
+
+    return advisories
+
+
 def check_readiness(root):
     """Verifica Python, Node, build da platform, FFmpeg e FFprobe em portugues."""
     items = []
 
     py_ver = sys.version.split()[0]
+    py_tuple = sys.version_info[:3]
+    python_ok = py_tuple >= MIN_PYTHON
     items.append({
         'id': 'python',
         'label': 'Python',
-        'ok': True,
-        'detail': f'Python {py_ver} ativo.',
-        'instruction': None,
+        'ok': python_ok,
+        'detail': (f'Python {py_ver} ativo (piso {MIN_PYTHON[0]}.{MIN_PYTHON[1]}, o mesmo do CI).'
+                   if python_ok else
+                   f'Python {py_ver} abaixo do piso {MIN_PYTHON[0]}.{MIN_PYTHON[1]} declarado pelos '
+                   'workflows de CI.'),
+        'instruction': (None if python_ok else
+                        'Ative um Python >= 3.12 (ex.: o venv em .workspace/tools/venv/) antes de '
+                        'abrir o Studio; os gates locais precisam representar o que a pipeline valida.'),
     })
 
     node = shutil.which('node')
+    node_version_text = _tool_version_safe(node) if node else None
     if node:
         items.append({
             'id': 'node',
             'label': 'Node.js',
-            'ok': True,
-            'detail': f'{_tool_version_safe(node)} ({node})',
-            'instruction': None,
+            'ok': _parse_version(node_version_text) is not None,
+            'detail': (f'{node_version_text} ({node})' if _parse_version(node_version_text)
+                       else f'Comando "node" encontrado, mas a versao nao foi lida ({node}).'),
+            'instruction': (None if _parse_version(node_version_text) else
+                            'Confirme que "node --version" imprime um numero; o range exigido esta '
+                            'nos engines dos package.json.'),
         })
     else:
         items.append({
@@ -417,7 +624,7 @@ def check_readiness(root):
             'label': 'FFmpeg',
             'ok': False,
             'detail': 'FFmpeg nao encontrado no PATH nem em .workspace/tools/ffmpeg/.',
-            'instruction': 'Instale FFmpeg no PATH ou coloque os binarios portateis em .workspace/tools/ffmpeg/.',
+            'instruction': 'Instale FFmpeg no PATH ou rode "python tools/bootstrap_ffmpeg.py": ele coloca os binarios em <MAIN_ROOT>/.workspace/tools/ffmpeg, que e compartilhado entre as worktrees da estacao.',
         })
 
     ffprobe = shutil.which('ffprobe')
@@ -435,22 +642,29 @@ def check_readiness(root):
             'label': 'FFprobe',
             'ok': False,
             'detail': 'FFprobe nao encontrado no PATH nem em .workspace/tools/ffmpeg/.',
-            'instruction': 'Instale FFprobe no PATH ou coloque os binarios portateis em .workspace/tools/ffmpeg/.',
+            'instruction': 'Instale FFprobe no PATH ou rode "python tools/bootstrap_ffmpeg.py": ele coloca os binarios em <MAIN_ROOT>/.workspace/tools/ffmpeg, que e compartilhado entre as worktrees da estacao.',
         })
 
     ready = all(item['ok'] for item in items)
     missing_labels = [item['label'] for item in items if not item['ok']]
-    summary = (
-        'Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.'
-        if ready
-        else 'Ambiente incompleto: faltam ' + ', '.join(missing_labels) + '.'
-    )
+    advisories = _environment_advisories(root, node, node_version_text)
+    advisory_summary = [
+        f"{adv['label']}: {adv['detail']}" for adv in advisories if not adv['ok']
+    ]
+    if ready:
+        summary = 'Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.'
+        if advisory_summary:
+            summary += ' Avisos: ' + '; '.join(advisory_summary)
+    else:
+        summary = 'Ambiente incompleto: faltam ' + ', '.join(missing_labels) + '.'
     fe_manifest = 'tools/studio/frontend/dist/.vite/manifest.json'
     fe_ok = os.path.isfile(os.path.join(root, fe_manifest.replace('/', os.sep)))
     return {
         'ready': ready,
         'summary': summary,
         'items': items,
+        'advisories': advisories,
+        'advisorySummary': advisory_summary,
         'frontendBuild': {
             'ok': fe_ok,
             'manifestPath': fe_manifest,
@@ -459,6 +673,8 @@ def check_readiness(root):
             'check': 'python tools/video_studio.py --check --json',
             'prepare': 'python tools/video_studio.py --prepare --check',
             'start': 'python tools/video_studio.py --prepare --port 8765',
+            'installHyperFrames': 'cd renderers/hyperframes && npm install',
+            'doctor': 'python tools/workspace_doctor.py --check --json',
         },
     }
 
@@ -3800,6 +4016,11 @@ def print_readiness_text(readiness):
         print(f"  [{mark}] {item['label']}: {item['detail']}")
         if item.get('instruction'):
             print(f"         -> {item['instruction']}")
+    for adv in readiness.get('advisories') or []:
+        mark = 'ok' if adv['ok'] else 'ATENCAO'
+        print(f"  [{mark}] {adv['label']}: {adv['detail']}")
+        if adv.get('instruction'):
+            print(f"         -> {adv['instruction']}")
 
 
 def main(argv=None):

@@ -15,9 +15,16 @@ Este guia mostra como adicionar um **4º, 5º ou N-ésimo projeto/nicho** na fá
 
 ## Pré-requisitos locais
 
-- Python 3.12+ (ou o ambiente em `.workspace/tools/venv/Scripts/python.exe`)
-- `ffmpeg` e `ffprobe` no `PATH` (ou em `.workspace/tools/ffmpeg/`)
+- **Python 3.12+** — o piso é o mesmo dos workflows de CI (`python-version: '3.12'`). Em venv do workspace:
+  `.workspace/tools/venv/Scripts/python.exe` no Windows, `.workspace/tools/venv/bin/python3` em POSIX.
+- **`ffmpeg` e `ffprobe`** no `PATH` ou em `<RAIZ>/.workspace/tools/ffmpeg/`. O instalador portátil
+  (`python tools/bootstrap_ffmpeg.py`) atende Windows; em POSIX, exponha pelo `PATH` — o script devolve
+  `unsupported_platform` e não tenta baixar.
+- **Node 22 ou 24** só se for rodar os gates TypeScript (`release_check` sem `--skip-ts`): as faixas
+  declaradas são `>=22 <25` (`platform/`, `orchestration/temporal/`). Cadastrar tenant é trabalho Python.
 - Todos os arquivos criados estritamente dentro da raiz do checkout (`<RAIZ>`).
+- Ambiente de estação nova ou worktree: seção "Runbook de ambiente" de
+  [guia-painel-video-studio.md](guia-painel-video-studio.md).
 
 ---
 
@@ -106,14 +113,23 @@ Contrato validado por [`schemas/guardrails.schema.json`](../schemas/guardrails.s
   "forbiddenClaims": ["emagrecimento garantido", "resultado 100% garantido", "sem esforço"],
   "forbiddenUiElements": ["checkout simulado"],
   "audioPolicy": {
-    "allowAudioTrack": true,
-    "requireExternalNarration": false,
-    "requireSrt": true
+    "allowAudioTrack": false,
+    "requireExternalNarration": true,
+    "requireSrt": false
   }
 }
 ```
 
-- Se o projeto proibir faixa sonora (como `marca-salao` e `meu-salao`), defina `"allowAudioTrack": false`, `"requireExternalNarration": true` e `"ffmpegFlag": "-an"`. O motor forçará `-an` (**0 streams de áudio**) e recusará `--audio`.
+- O exemplo acima segue a política vigente **VIDEO CLEAN** (MKT-VIDEO-002): vídeo sem faixa sonora, narração em TXT separado e sem SRT como condição de entrega.
+
+> **Limite do caminho legado da fábrica (N-001, 01/12/2026).** `tools/tenant_scaffolder.py:78,84`
+> ainda grava `"requireSrt": true`; `handoff_bundler.py:554`, `publish_bundler.py:248` e
+> `review_dashboard.py:279` assumem `true` quando o campo está ausente (`publish_pack.py:355`
+> assume `false`). Além disso, `preset_runner.py` sempre gera e queima o SRT no render legado.
+> Portanto `factory_cli render` **não é uma entrega VIDEO CLEAN**, mesmo com
+> `"requireSrt": false`. Use o Video Studio/HyperFrames para a entrega limpa e mantenha
+> explicitamente `"requireSrt": false` no contrato do novo tenant. A pendência **A-15**
+> continua até o titular decidir o tratamento do caminho legado.
 
 ---
 
@@ -138,7 +154,7 @@ python tools/tenant_validator.py --tenant estudio-fitness --json
 # 2. Conferir descoberta na fábrica
 python tools/factory_cli.py list --tenant estudio-fitness
 
-# 3. Renderizar apenas o novo tenant (gera MP4, SRT, TXT, storyboard 2x2 e manifest.json)
+# 3. Render legado da fábrica (gera MP4, SRT, TXT, storyboard 2x2 e manifest.json; não é entrega VIDEO CLEAN)
 python tools/factory_cli.py render --tenant estudio-fitness --json
 
 # Em worktrees/branches paralelas, evite sobrescrever o factory-report.json compartilhado:
@@ -149,7 +165,9 @@ python tools/tenant_validator.py --all --json
 python -m unittest tools/tests/test_tenant_contracts.py tools/tests/test_factory_cli.py -v
 ```
 
-Os artefatos são gravados transacionalmente em `02-reels-shorts/deliveries/estudio-fitness/<slug>/`, a cópia de vídeo fica arquivada em `.workspace/archives/<slug>/` (ignorada no Git por `*.mp4` em `.gitignore`) e o índice consolidado é atualizado em `02-reels-shorts/deliveries/factory-report.json` (ou no caminho passado em `--report`).
+Para entrega **VIDEO CLEAN**, não execute o passo 3 acima: produza no Video Studio/HyperFrames e valide o pacote com `ffprobe` (zero faixas de áudio), narração TXT separada e revisão humana. O comando da fábrica permanece documentado apenas para compatibilidade e operação legada.
+
+Os artefatos legados são gerados e validados em staging e depois promovidos arquivo a arquivo em `02-reels-shorts/deliveries/estudio-fitness/<slug>/`; a promoção do conjunto não é transacional. A cópia de vídeo fica arquivada em `.workspace/archives/<slug>/` (ignorada no Git por `*.mp4` em `.gitignore`) e o índice consolidado é atualizado em `02-reels-shorts/deliveries/factory-report.json` (ou no caminho passado em `--report`).
 
 > **Nota sobre testes globais com novo tenant:** `tools/tests/test_tenant_contracts.py` (`test_07_cli_exit_codes`) e `tools/tests/test_factory_cli.py` (`test_01`/`test_03`) originalmente fixavam a contagem `3` para os tenants iniciais. Ao integrar o 4º+ nicho na `main`, atualize essas asserções ou torne-as dinâmicas (`>= 3`) e re-execute `python tools/factory_cli.py render --all --json`.
 

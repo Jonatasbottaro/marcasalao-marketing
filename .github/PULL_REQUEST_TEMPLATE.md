@@ -17,9 +17,11 @@ em [docs/governanca/CI-E-PRS.md](../docs/governanca/CI-E-PRS.md).
 
 - [ ] Nenhum arquivo criado ou mantido fora de `<RAIZ>` (`git rev-parse --show-toplevel`);
       auxiliares somente em `<RAIZ>/.workspace/<categoria>/<tarefa>`.
-- [ ] Vídeo sem áudio preservado: MP4 `-an` (0 faixas conferidas por FFprobe), `.srt`
-      sincronizado e `<slug>_narracao.txt` separado; nenhuma narração/música/efeito gerado
-      no editor. Exceção apenas para tenants com `allowAudioTrack: true`.
+- [ ] Vídeo **VIDEO CLEAN** (MKT-VIDEO-002): MP4 `-an` (0 faixas conferidas por FFprobe), sem
+      legendas narrativas queimadas, com `<slug>_narracao.txt` separado; nenhuma
+      narração/música/efeito gerado no editor. `.srt` só se foi solicitado. Exceção de áudio
+      apenas para tenants com `allowAudioTrack: true`. Entrega legada com legenda + SRT
+      permanece válida para campanhas antigas.
 - [ ] `autoPublish: false` em toda a cadeia; nada publica, agenda ou cria rascunho remoto
       sem autorização específica registrada.
 - [ ] Isolamento multi-tenant: métricas, benchmarks e relatórios escopados por `tenant_id`;

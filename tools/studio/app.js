@@ -153,8 +153,12 @@ async function loadReadiness() {
   try {
     const data = await api('/api/readiness');
     const r = data.readiness;
-    pill.textContent = r.ready ? 'Ambiente pronto ✓' : 'Ambiente incompleto !';
-    pill.className = 'readiness-pill ' + (r.ready ? 'ok' : 'err');
+    const warnings = (r.advisories || []).filter((adv) => !adv.ok);
+    const hasWarnings = !r.ready || warnings.length > 0;
+    pill.textContent = r.ready
+      ? (hasWarnings ? 'Ambiente pronto com avisos !' : 'Ambiente pronto ✓')
+      : 'Ambiente incompleto !';
+    pill.className = 'readiness-pill ' + (r.ready ? (hasWarnings ? 'warn' : 'ok') : 'err');
     box.innerHTML = '';
     box.append(el('p', { text: r.summary }));
     const list = el('ul', {});
@@ -168,7 +172,20 @@ async function loadReadiness() {
       list.append(li);
     }
     box.append(list);
-    box.hidden = r.ready;
+    if (warnings.length) {
+      const warningList = el('ul', {});
+      for (const adv of warnings) {
+        const li = el('li', {}, [
+          el('span', { class: 'badge warn', text: 'AVISO' }),
+          el('strong', { text: ' ' + adv.label + ': ' }),
+          document.createTextNode(adv.detail),
+        ]);
+        if (adv.instruction) li.append(el('div', { class: 'muted', text: 'Ação: ' + adv.instruction }));
+        warningList.append(li);
+      }
+      box.append(warningList);
+    }
+    box.hidden = !hasWarnings;
     return { ok: true, readiness: r };
   } catch (err) {
     pill.textContent = 'Erro ao verificar ambiente';

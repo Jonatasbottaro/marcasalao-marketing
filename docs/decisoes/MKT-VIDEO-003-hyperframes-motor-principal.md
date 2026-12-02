@@ -6,6 +6,16 @@
 - Implementação: `renderers/hyperframes/` (runtime 0.9.103); adaptador e integração em andamento na branch `codex/hyperframes-core-migration`
 - Relação com decisões anteriores: **supera, sem revogar o registro histórico**, as afirmações "HyperFrames não foi adotado" de [MKT-VIDEO-001](MKT-VIDEO-001-producao-modular.md) e "nenhuma ferramenta foi adotada por esta decisão" de [MKT-PIPELINE-001](MKT-PIPELINE-001-pipeline-criativo-modular.md); preserva integralmente [MKT-VIDEO-002](MKT-VIDEO-002-video-clean-narracao-separada.md) (VIDEO CLEAN), [MKT-BRAND-001](MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md) e [MKT-PLATFORM-001](MKT-PLATFORM-001-plataforma-multiprojeto.md)
 
+> **Estado de integração (atualizado 01/12/2026, N-001).** A linha "Implementação" acima
+> descrevia a branch em 27/11/2026. A migração foi **integrada na `main`**: PRs #36 (`3235d838`),
+> #37 (`a9b49a43`) e #38 (`f07c1c9a`), com `renderers/hyperframes/` no runtime exato
+> `hyperframes@0.9.103` + `@hyperframes/producer@0.9.103`
+> (`renderers/hyperframes/package.json:10-11`), adaptador Python `tools/render_hyperframes.py`,
+> gate de CI próprio `.github/workflows/hyperframes-validation.yml` (matriz Ubuntu/Windows,
+> `pull_request` sem filtro de caminhos, timeout 45 min) e os quatro checks do push de
+> `f07c1c9a` verdes. A decisão em si não mudou; isto é registro de estado, não reescrita da
+> intenção. Detalhes: [../contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) (seção N-001).
+
 ## Contexto
 
 A fábrica atual produz vídeo por composição Python + FFmpeg (`tools/render_local.py`,

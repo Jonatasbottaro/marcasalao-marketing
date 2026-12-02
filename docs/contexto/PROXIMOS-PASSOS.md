@@ -1,6 +1,104 @@
 # Próximos passos
 
+Base deste índice: `origin/main` @ `f07c1c9a` (01/12/2026), pilha HyperFrames integrada.
+As seções datadas abaixo de 01/12 permanecem como registro da rodada em que foram escritas;
+onde contradisserem esta, prevalece esta.
+
+## N-001 — Fila consolidada pós-integração (01/12/2026)
+
+### Obrigatório antes da v1
+
+1. ~~**Fechar o CI do push da `main` em `f07c1c9a`.**~~ **FEITO (01/12/2026):** 4/4 checks
+   `success` na API — Astryx (run `46555396266`) e render real (run `46555396315`, Windows
+   concluído 02:45:16Z). Nenhuma correção foi necessária na `main`.
+2. **Homologar a primeira campanha real ponta a ponta** no motor vigente (HyperFrames +
+   VIDEO CLEAN), com QA, pacote de entrega e revisão humana. Nenhum piloto atual chegou a
+   "campanha aprovada para publicação".
+3. **Resolver A-03 (destino e CTA da NS-001)** — decisão do titular, não técnica. As alternativas
+   **A–D com esforço, risco e impacto comercial** estão na §5 de
+   [../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md),
+   que também corrige a base de 26/11: hoje existe **PR #74 em rascunho** no `Salao02` (landing +
+   atribuição UTM + `registration_completed`), mas **a produção segue com `/conheca-a-agenda` 404** e a
+   home não cita "Marca Salão" — falta **revisão humana, merge e deploy**, não desenvolvimento. Antes de
+   publicar é preciso dizer **qual** NS-001 (fábrica 6/30,0 s ou revisão Studio Bella 7/47,0 s).
+
+### Estabilização
+
+4. ~~**Onboarding reproduzível (A-08)**~~ **FEITO (01/12/2026, branch N-001):** `python
+   tools/video_studio.py --check --json` é o comando único de diagnóstico e passou a reportar duas
+   camadas — os 5 `items` que travam o painel e as `advisories` (Python vs piso do CI, Node vs
+   `engines.node` dos 4 `package.json` que declaram engines, runtime HyperFrames, FFmpeg portátil do
+   workspace e orçamento de `MAX_PATH` em Windows, lendo `core.longpaths` sem nunca escrevê-lo).
+   `ensure_video_tools()` em `tools/render_local.py` consultou o `.workspace/tools/ffmpeg` do
+   checkout principal: worktree não precisa mais de junction nem de cópia de binários. Runbook,
+   evidência local e limitações na seção "Runbook de ambiente" de
+   [../guia-painel-video-studio.md](../guia-painel-video-studio.md); contrato coberto por
+   `tools/tests/test_studio_readiness.py` (12 casos, faixa `fast`). O que **não** foi feito:
+   validação em Linux/macOS nesta estação (ver limitação declarada pela própria advisory).
+5. **Licenças e componentes de terceiros (A-07):** **inventário feito (01/12/2026)** em
+   [../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md](../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md)
+   — GSAP 3.15.0 (Standard License, 4 cópias idênticas + 1 divergente), Arimo OFL 1.1, FFmpeg 9.1
+   (GPL-3.0+ auto-declarada, checksum não pinado), histogramas dos 4 `package-lock.json` e o gap do
+   `skills-lock.json` (22 de 31 skills sem procedência registrada). **Nenhum `THIRD_PARTY_NOTICES` foi
+   criado**: ele leria como "clareamento aprovado", e três pontos seguem sem evidência local —
+   `@hyperframes/producer` sem campo `license` no lock, a licença do upstream `vtake-skills` (só há
+   `NOTICE.md` de atribuição) e a política sobre LGPL (`@img/sharp-libvips-*` opcionais) e MPL
+   (`lightningcss`). As 6 decisões numeradas do titular estão na §7 do inventário; a de nomenclatura
+   tipográfica (Arial × `"Marca Salão Sans"`) é a que trava a NS-001 comercialmente.
+6. **Mídias órfãs (A-06):** oito ocorrências preexistentes classificadas, sem exclusão, até
+   decisão do titular. Causa e evidência escritas em
+   [../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md):
+   o gate só lê `02-reels-shorts/deliveries/<tenant>/<slug>/` e um pacote com manifesto próprio em
+   `.workspace/archives/` sempre lê como órfão; há ainda cegueira de extensões
+   (`tools/workspace_doctor.py:77`). Pendência do titular: reintegrar #1–#2 ao manifesto, arquivar
+   #3–#8 com autorização, e decidir a constante única de extensões (P3 da auditoria de arquitetura).
+7. **Paridade do validador de tenants (A-09):** o validador Python auxiliar precisa de teste que
+   compare seu veredito com o Ajv/JSON Schema.
+8. **required checks (opção A):** só após existir job sempre-executado ou nomes de check
+   estáveis; hoje a maioria dos workflows tem filtro de caminhos e travaria PRs documentais.
+9. **Padrão `requireSrt` de tenant novo × VIDEO CLEAN (A-15):** `tools/tenant_scaffolder.py:78,84`
+   grava `requireSrt: true` e `handoff_bundler.py:554`, `publish_bundler.py:248`,
+   `review_dashboard.py:279` assumem `true` por omissão (`publish_pack.py:355` assume `false`),
+   enquanto MKT-VIDEO-002 torna o SRT opcional. Decisão do titular: manter o caminho legado
+   exigente para tenants novos ou alinhar o padrão a clean. Envolve contrato + gates, por isso
+   **não** foi alterado nesta operação. Instrução provisória documentada em
+   [../guia-novo-nicho.md](../guia-novo-nicho.md).
+
+### Melhorias pós-v1
+
+- Duplicações de responsabilidade auditadas em
+  [../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md):
+  os três motores (HyperFrames / VideoRequest-FFmpeg / fábrica legada) convivem por decisão, e a
+  verificação de VIDEO CLEAN se repete em **sete fronteiras distintas** — repetição intencional, não
+  duplicação a fundir. O que exige proposta + testes de aceitação antes de mexer: `transactional_export`
+  sem rollback (P1), paridade Ajv × mini-validador (P2), constante única de extensões de mídia (P3),
+  inventário de entry points de render (P4) e `editorial_qa` lendo `captionsMode` (P5). Nada disso foi
+  alterado nesta operação.
+- Prova H.264 sintética (A-12): permanece **bloqueada** após duas falhas idênticas do Chromium;
+  exige evidência ambiental nova, não uma terceira tentativa especulativa.
+
+### Evoluções futuras (recomendar, não implementar)
+
+`AudioPlan`, Temporal de produção, worker dedicado de composição, `contentHash`/canonicalização,
+TEMPORAL-04. Nenhuma delas tem autorização aberta; a integração da pilha não as implica.
+
+### Bloqueios externos
+
+- Chromium/alvo do H.264 sintético; APIs pagas (proibidas nesta operação); acesso de leitura ao
+  destino real da NS-001 quando a sessão não está autenticada.
+
+### Decisões humanas pendentes
+
+Arial × Arimo · aprovação estética/editorial/comercial das peças v2 e v4 · destino da NS-001 ·
+configuração de required checks · remoção de caches legados (B29) · destino das mídias órfãs ·
+fusão ou arquivamento das PRs legadas #31, #34, #35, #30 e #39.
+
 ## HF-005.9 — fechamento técnico da pilha (30/11/2026)
+
+> **Errata (01/12/2026):** os itens 1, 2 e 6 desta seção estão concluídos — #36, #37 e #38
+> foram mescladas na `main` (`3235d838`, `a9b49a43`, `f07c1c9a`) com autorização do titular.
+> Permanecem válidos os itens 4 (H.264) e 5 (decisões humanas), reorganizados na seção acima.
+
 
 Relatório: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 

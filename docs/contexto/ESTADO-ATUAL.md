@@ -1,6 +1,195 @@
 # Estado atual do projeto
 
+Base verificada deste cabeçalho: `origin/main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`
+(merge da PR #38, 2026-12-01T01:41:47Z), conferido por `git fetch` + API do GitHub em
+01/12/2026. Seções abaixo disto são o estado vigente; seções anteriores permanecem como
+registro histórico da rodada em que foram escritas.
+
+## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
+
+A pilha documentada nas seções HF-001 → HF-005.9 **foi integrada**. Os relatos anteriores a
+este ponto descrevem o mundo pré-merge e não devem ser lidos como estado atual.
+
+**Integração confirmada por ancestralidade no Git e pela API (merge commit, não squash):**
+
+| PR | Branch | SHA publicado | Merge commit na `main` | Integrado em |
+| --- | --- | --- | --- | --- |
+| #36 | `codex/hyperframes-core-migration` | `fc6e7078` | `3235d838` | 2026-11-30T23:18:36Z |
+| #37 | `codex/hyperframes-creative-hf004` | `42555049` | `a9b49a43` | 2026-12-01T00:30:40Z |
+| #38 | `codex/hyperframes-hardening-hf005` | `d9182ce8` | `f07c1c9a` | 2026-12-01T01:41:47Z |
+
+- **Motor audiovisual:** `renderers/hyperframes/` está na `main`, com `hyperframes` e
+  `@hyperframes/producer` fixados em `0.9.103` (`renderers/hyperframes/package.json:10-11`) e
+  `renderers/hyperframes/hyperframes.lock.json`. Decisão vigente: MKT-VIDEO-003.
+- **CI:** os seis workflows de `.github/workflows/` estão versionados na `main`, incluindo
+  `hyperframes-validation.yml` — que as seções HF-005.5/HF-005.9 descreviam como ausente da
+  branch padrão e indisparável. Esse bloqueio estrutural está **superado**.
+- **Contagens reconfirmadas por leitura de código nesta base (01/12/2026, sem execução de
+  testes):** 5 tenants, 14 campanhas (`tenants/*/campaigns/*.json`), 9 gates
+  (`tools/release_check.py:321-331`), 8 domínios (`tools/release_audit.py:82-91`), 7 lentes
+  (`tools/editorial_qa.py`), faixas da suíte Python **smoke 27 / fast 31 / render 24**, união
+  das faixas **55 módulos** (`tools/run_tests.py::partition_modules`). Os números 25/29/22/51
+  citados em `README.md` e `docs/governanca/CI-E-PRS.md` são da base `05ca7fa` (22/11) e estão
+  defasados; foram corrigidos nesta operação.
+- **Proteção da `main` (consultada na API em 01/12/2026):** force-push bloqueado, exclusão da
+  branch bloqueada, `enforce_admins: true`; **sem required status checks e sem revisão
+  obrigatória** — é a **opção C** decidida pelo titular. Proteção não equivale a gate
+  obrigatório: nenhum check é exigido para mesclar.
+- **CI pós-merge na `main`: VERDE, 4/4 checks em `f07c1c9a`** (consultado na API às
+  02:48Z de 2026-12-01): `ubuntu-latest · Astryx Studio Frontend` e
+  `windows-latest · Astryx Studio Frontend` (run `46555396266`, success 01:45Z) e
+  `ubuntu-latest · render real` (02:41:26Z) + `windows-latest · render real` (02:45:16Z)
+  (run `46555396315`, ~63 min). Nos merges anteriores: `3235d838` com 3 runs de push verdes
+  (render real, Astryx e contratos da platform) e `a9b49a43` com 2 runs verdes. Nenhum check
+  falhou; não houve necessidade de correção na `main`.
+- **Atraso das estações:** na abertura desta operação o checkout principal desta máquina
+  estava em `7f1c7ff`, **151 commits atrás** de `origin/main`. Documento antigo ≠ integrado:
+  conferir `git fetch` antes de afirmar estado.
+- **Portabilidade descoberta (Windows):** a criação de um worktree em
+  `<RAIZ>/.workspace/worktrees/<nome>` falhou com `Filename too long` até que o nome do
+  diretório foi encurtado. O caminho versionado mais longo tem 170 caracteres
+  (`platform/examples/execution-packages/execution-multitrack-hub-...beat-plan.execution-package.json`);
+  somado ao prefixo do worktree, estourou o `MAX_PATH` de 260. `core.longpaths` **não** está
+  configurado no repositório. Consequência prática: nomes de worktree precisam ser curtos, ou
+  `core.longpaths=true` precisa constar do onboarding. Registro em
+  [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.
+- **Preservado, não corrigido:** `tools/render_local.py` modificado e arquivos não rastreados
+  de NS-001/Op-24 no checkout principal, além das worktrees `hf001`, `hf004`, `hf005`,
+  `ns001v2`, `op24`, `op26`. Nenhuma dessas alterações foi sincronizada, integrada ou descartada
+  por esta operação.
+- **Fora do escopo desta operação:** merge na `main`, push na `main`, force-push, rebase,
+  exclusão de branches/worktrees/mídias, alteração de proteção, secrets, publicação,
+  agendamento, aprovação editorial e geração de mídia paga.
+
+### Políticas vigentes conferidas contra código (N-001, 01/12/2026)
+
+- **MKT-VIDEO-002 (VIDEO CLEAN) — alegações confirmadas.** A flag `--clean` existe em
+  `tools/produce_video.py`, `tools/render_pipeline.py`, `tools/render_local.py`,
+  `tools/render_hyperframes.py`, `tools/studio_queue.py` e `tools/video_studio.py`; os testes
+  citados pela decisão existem (`tools/tests/test_build_video.py:140`
+  `CleanModeContractTest`, `tools/tests/test_render_pipeline.py:1170`
+  `test_20_clean_render_sem_srt_e_sem_legendas_queimadas`); o primeiro caso
+  `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v28/` está versionado.
+  `WORKFLOW.md` e `AGENTS.md` da `main` já descreviam a política vigente.
+- **MKT-VIDEO-003 — alegações confirmadas**, com o estado de integração atualizado na própria
+  decisão (pins `0.9.103`, adaptador `tools/render_hyperframes.py`, gate `hyperframes-validation.yml`).
+- **MKT-BRAND-001 — referência dangling corrigida:** o "documento espelho"
+  `docs/contexto/IDENTIDADES-MARCA-SALAO-MEU-SALAO.md` não existe em nenhum ref remoto; errata
+  aditiva declara a decisão como fonte canônica. **Nenhuma identidade, nome de PWA ou copy foi
+  alterado** por esta operação.
+- **Instruções defasadas que induziriam mídia incompatível — corrigidas nesta base:**
+  `02-reels-shorts/README.md` (pedia "legendas visíveis sincronizadas (.srt)" como padrão de
+  entrega), `00-briefings/TEMPLATE-BRIEFING.md` (campo "Legendas: visíveis no vídeo e `.srt`"),
+  `.github/PULL_REQUEST_TEMPLATE.md` e `.github/RELEASE_TEMPLATE.md` (checklist exigindo
+  `.srt` sincronizado). Todos passaram a enunciar VIDEO CLEAN com o caminho legado explícito para
+  campanhas antigas. As skills do projeto (`.agents/skills/{campaign-factory,brand-visual-compliance,creative-director,storyboard-motion-director}`)
+  já estavam alinhadas — conferido, sem edição.
+- **Divergências registradas, não corrigidas (exigem decisão do titular):**
+  (a) `tools/edit_link_reel.py` queima legenda (`:84`) e injeta faixa muda `-map 2:a -c:a aac`
+  (`:91-96`), violando VIDEO CLEAN; está marcado **LEGADO — não editar** em
+  `docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md:51` e `INVENTARIO-DOCUMENTAL.md:53`, com
+  entrada no backlog desde `docs/auditorias/AUDITORIA-PROJETO-2026-11-22.md`;
+  (b) os artefatos do mesmo experimento (`templates/reel_link_overlay/`,
+  `04-legendas/roteiro_enviar_link.srt`) são produto da política anterior e permanecem válidos
+  como histórico; (c) padrão `requireSrt` de tenants novos (**A-15**), abaixo; (d) estações
+  atrasadas carregam um `AGENTS.md` da política antiga — o checkout principal desta máquina em
+  `7f1c7ff` instruía legenda queimada + SRT obrigatório, exatamente o texto que a `main` já
+  superou. Sincronizar por Git resolve; nada foi feito no checkout principal.
+
+### Auditorias próprias desta operação (N-001)
+
+- **Arquitetura e duplicações (A-10):**
+  [../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md](../auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md)
+  traz o mapa de módulos com tamanhos medidos, as direções reais de dependência
+  (`render_local` importado por 48 módulos, `build_video` por 27; fronteira `platform/` ↔ `tools/`
+  é de **processo**, não de import) e a resposta às quatro duplicações históricas. Conclusões que
+  mudam a leitura anterior: **os três motores de render convivem por decisão** (o problema são seis
+  entry points ad-hoc sem portão, não a coexistência); **a verificação de VIDEO CLEAN não é tripla,
+  é um leque de sete fronteiras** e deve permanecer; a duplicação com risco real é
+  `build_video.transactional_export` (**`:222`**) não ter backup/rollback/lock onde
+  `render_local.promote_with_backup` (`:695`, lock em `:487`/`:60`) tem; e o mini-validador Python
+  **não duplica** o Ajv — valida objetos diferentes, com 15 keywords JSON Schema ausentes do corpo
+  (`tenant_validator.py:94-153`) que hoje nenhum dos dois schemas do repositório usa.
+- **Mídias órfãs e gates (A-06):**
+  [../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md](../auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md)
+  prova por ffprobe e por leitura do gate que as oito mídias são artefatos locais de estação cuja
+  classificação é efeito do desenho do doctor (varre só `02-reels-shorts/deliveries/<tenant>/<slug>/`,
+  `workspace_doctor.py:69,:455`), com ponto cego de extensões (`:77`). Nenhum arquivo foi movido ou
+  apagado.
+- **Terceiros, licenças e portabilidade (A-07/A-11/A-12):**
+  [../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md](../auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md)
+  mede localmente, sem rede, o que está versionado: GSAP **3.15.0** sob Standard License em 4 cópias
+  idênticas (`4408f4ab…`) mais uma 5ª divergente fora da árvore de render; Arimo OFL 1.1 com
+  `ARIMO-LICENSE.txt` repetido em 3 pastas; histogramas dos 4 `package-lock.json` — LGPL apenas nos
+  binários opcionais `@img/sharp-libvips-*` e MPL apenas em `lightningcss`; `hyperframes 0.9.103` é
+  **Apache-2.0** no lock, mas **`@hyperframes/producer` não tem campo `license`** → UNCONFIRMED; FFmpeg
+  9.1 self-reportado GPL-3.0+ com **checksum não pinado** no bootstrap; e **22 dos 31** diretórios de
+  skills sem entrada no `skills-lock.json`. Achado novo de nomenclatura: `compose.mjs:372,378` registra
+  o Arimo sob o nome `"Arial"`, enquanto `compositions/marca-salao/card-1.html:9,15` usa
+  `"Marca Salão Sans"` — os 5 brand-kits declaram `"Arial"` em `brand-kit.json:34`. Nada foi alterado:
+  é decisão de marca, não técnica.
+- **Pipeline operacional, multi-marca e NS-001 (CP-08):**
+  [../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](../auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md)
+  executa `factory_cli list`/`pipeline --all --skip-render` e `release_audit` nesta estação: 5 tenants e
+  14 campanhas passam nos 9 stages, com **10 entregas de 0 faixas de áudio e 4 com faixa silenciosa
+  `anullsrc`** (Multitrack Hub declara `allowAudioTrack: true`) — todos os 14 manifestos ainda exigem
+  `.srt`, a pendência **A-15**. O `release-gate` reprova **só por estado de estação**: 8 × `MIDIA_ORFA`
+  (as mídias de `operacao-resultado-23/24` do item A-06 acima) e 84 × `MIDIA_AUSENTE` (as cópias de
+  `.workspace/archives/` das campanhas não existem nesta máquina); o CI com o mesmo `--strict` passa
+  porque `_check_manifest_integrity` retorna vazio sem archives (`release_audit.py:602-607`). Achados
+  novos: existem **dois objetos NS-001** — a campanha da fábrica (6 cenas/30,0 s) e a peça de revisão
+  Studio Bella (7 cenas/47,0 s, que é a aprovada em 24/11) — e **`tools/script_to_subtitles.py` não tem
+  nenhum importador** no repositório. Estado do app re-medido pela API: **PR #74 em rascunho** com
+  landing + UTMs + `registration_completed`, **sem check-runs na head** (a head `41dd4a08` é um commit
+  documental com `[skip actions]`; a CI do repositório rodou 5× na branch, todas `success`, inclusive no
+  último commit técnico `d328883f`) e **não mesclado**; produção
+  ainda com `/conheca-a-agenda` **404** e a home sem nenhuma ocorrência visível de "Marca Salão".
+
+### Estado da estação e do ambiente (N-001, 01/12/2026)
+
+Medido por execução nesta máquina, não presumido:
+
+- **O checkout principal está 151 commits atrás de `origin/main`** (`main` local em `7f1c7ff`,
+  remoto em `f07c1c9a`). Consequência prática: a árvore de trabalho do principal **não contém
+  `renderers/`**, então o runtime HyperFrames não existe em nenhum checkout desta estação — nem no
+  principal, nem na worktree desta operação (falta `npm install` em `renderers/hyperframes/`).
+- **A atualização do principal foi deliberadamente não executada.** A árvore guarda trabalho alheio não
+  publicado: `tools/render_local.py` modificado e arquivos não rastreados
+  (`02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/`, quatro entregáveis em `04-legendas/`,
+  `skills-lock.json`, `.qoder/`). Um fast-forward aqui poderia sobrescrever isso, e a operação não tem
+  autorização para tocar estado de outra sessão. A modificação em `render_local.py` é uma cadeia de
+  legendas que acrescenta `scale=out_range=limited,format=yuv420p` depois do `subtitles` (observação de
+  outra sessão sobre o FFmpeg 9 remarcar o quadro como full-range). **Correção de 01/12/2026:** a cadeia
+  **já está integrada em `origin/main`** (`tools/render_local.py:638` e `:641`, com o mesmo comentário),
+  em forma mais geral — o remoto tem o ramo `if burn_captions:` e um `else` que aplica a mesma conversão
+  sem legenda. A edição local acrescenta linhas idênticas às do remoto sobre uma base 151 commits mais
+  antiga, ou seja: é **redundante em relação ao remoto**, não trabalho perdido. Esta operação não a
+  executou nem moveu nada. Decisão pendente do titular: ao atualizar o principal, descartar a edição
+  local conferindo antes se o diff da sessão restante não contém mais nada (hoje contém só isto).
+- **Ferramentas locais:** FFmpeg/FFprobe 9.1-essentials_build (gyan.dev) em
+  `<RAIZ>/.workspace/tools/ffmpeg/`, compartilhados com as worktrees pela consulta à raiz principal;
+  Python 3.15.2 e Node 26.13.1 ativos, enquanto o CI declara 3.12 e Node 22/24.
+- **Áreas de trabalho:** `git worktree list` mostra o principal mais sete worktrees (`hf001`, `hf004`,
+  `hf005`, `n001`, `ns001v2`, `op24`, `op26`). Esta operação só criou e só operou `n001`.
+- **Arquivos auxiliares:** `<RAIZ>/.workspace/archives/` tem 34 arquivos no principal; a worktree `n001`
+  não tem `.workspace/archives/` próprio — por isso o `archivesGuard` do runner fotografou 0 masters
+  quando executado dali.
+
+**Pendências humanas vigentes (não resolvidas por esta operação):** A-03 destino/CTA da NS-001;
+A-07 Arial × Arimo e licenças; A-15 padrão `requireSrt` de tenant novo × VIDEO CLEAN;
+A-06 destino das oito mídias órfãs (reintegrar #1–#2, arquivar #3–#8 — só com autorização);
+aprovações estética/editorial/comercial das peças; decisão 7 da
+NS-001; configuração definitiva de required checks (opção A); remoção de caches legados (B29).
+
 ## HF-005.9 — diagnóstico, regressão ampliada e pilha de PRs (30/11/2026)
+
+> **Errata (01/12/2026).** Esta seção é o registro da rodada de 30/11 e foi preservada como
+> escrita. Três afirmações dela não descrevem mais a `main`: (a) "`main` permanece em
+> `7f1c7ff` e intocada" — a pilha foi integrada em `3235d838`, `a9b49a43` e `f07c1c9a`;
+> (b) "**Integração:** NÃO CONCLUÍDA. PRs #36–#38 seguem Draft; nenhum merge na main" — as três
+> PRs foram mescladas por merge commit; (c) "`main` sem branch protection/rulesets" — a
+> proteção da opção C está ativa (force-push e exclusão bloqueados, `enforce_admins: true`,
+> sem required checks). O estado vigente está na seção N-001 acima.
 
 Fonte canônica: [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
 Trabalho em worktrees existentes sob `<RAIZ>/.workspace/worktrees/`. `main` permanece em
@@ -1865,6 +2054,13 @@ Exceção declarada e não resolvida: o aplicativo grava anexos do usuário e sa
 A convenção `.worktrees/` proposta pela branch `codex/registra-areas-de-trabalho-isoladas` **não está em vigor** e não deve ser seguida: contradizia a regra permanente. A branch foi excluída do remoto na limpeza de 11/11/2026 e sua orientação de segurança aproveitável já está integrada sob `.workspace/`. Ver as seções Auditoria das branches não integradas e Limpeza de branches remotas.
 
 ## Próximo passo
+
+> **Nota de datação (01/12/2026).** As três seções abaixo ("Próximo passo", "O que não fazer
+> agora" e "O que esta atualização não verificou") descrevem a rodada de 11–12/11/2026, anterior
+> à migração HyperFrames. A prioridade vigente é a seção **N-001** no topo deste arquivo e o
+> índice de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
+> sido liberados (por exemplo o render local de prova, hoje integrado e na `main`) não exigem
+> mais a autorização separada mencionada.
 
 > Revisar e decidir a integração da branch técnica `codex/local-render-adapter-v1` (primeiro adaptador de render local de prova, autorizado em 12/11/2026 apenas para implementação, testes, documentação e CI da branch). O merge na main exige autorização separada do titular.
 >

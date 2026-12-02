@@ -85,6 +85,7 @@ FAST_MODULES = (
     "test_studio_astryx_frontend",
     "test_studio_connections",
     "test_studio_mcp",
+    "test_studio_readiness",
     "test_tenant_contracts",
     "test_utm_report_importer",
     "test_utm_simulator",
