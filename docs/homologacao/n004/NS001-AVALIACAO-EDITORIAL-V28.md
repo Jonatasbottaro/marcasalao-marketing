@@ -25,7 +25,7 @@
 | F-03 | P1 | "Studio Bella – Demonstração" em tela cheia | cena 3, 12–17 s |
 | F-04 | P1 | Cena 3 fora da área segura lateral, com barra de rolagem visível e corte na linha de filtros | cena 3 |
 | F-05 | P2 | Logo oficial sem canal alfa: placa branca sobre o fundo menta no endcard | cena 4 |
-| F-06 | P2 | Fade para quase preto nos últimos ~0,75 s | 21,25–22,0 s |
+| F-06 | P2 | Fade para quase preto nos últimos 0,5 s (padrão do pipeline, não do manifesto) | 21,5–22,0 s |
 | F-07 | P2 | P-A em C3 afirma resultado filtrado que a arte não mostra | narração |
 | F-08 | P2 | QA não audita texto em pixels: T-11 só cobre arquivos de texto | processo |
 
@@ -72,15 +72,17 @@ Duas questões distintas no mesmo plano:
 
 ### F-05 — Placa branca atrás do logo (P2)
 
-O logo oficial (`marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/marcasalao-logo.png`) é **RGB, 512×512, sem canal alfa**, com fundo branco (`#FCFDFD` nos cantos). Composto sobre a menta `#EDFCF7`, aparece como um **quadrado branco de ~424 px** em volta do tile verde — visível inclusive em miniatura.
+O logo oficial (`marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/marcasalao-logo.png`) é **RGB, 512×512, sem canal alfa**, com fundo branco (`#FCFDFD` nos cantos). A placa branca já está **assada na arte aprovada** `CAP-04-cta-marcasalao.jpg` — o pixel em (330,700) é `253,255,254` contra o fundo `237,252,247` — e aparece como um **quadrado branco de ~424 px** em volta do tile verde, visível inclusive em miniatura.
 
-Não compromete leitura nem promessa; compromete acabamento, e é o último quadro que o espectador vê. Correção: versão RGBA do logo, ou placa menta intencional.
+Não compromete leitura nem promessa; compromete acabamento, e é o último quadro que o espectador vê. A causa está a montante (logo sem alfa) e o sintoma está na arte: a correção é uma arte nova de endcard, com transparência real ou placa menta intencional.
 
 Além disso, a legenda do endcard ("Conheça o Marca Salão") termina a 1226 px, **22 px acima** do limite inferior seguro (1248 px). Passa, mas sem folga para a interface do Reels.
 
 ### F-06 — Fade para preto no fim (P2)
 
-Entre 21,25 s e 22,00 s o quadro escurece até quase preto (último quadro ≈ RGB 1,14,15). O endcard fica na tela ~4,3 s e depois desaparece. Em reprodução em loop, o vídeo reinicia a partir de um quadro preto; e a marca não é a última coisa vista. Não é defeito técnico — é escolha de montagem que enfraquece o fechamento.
+Entre 21,25 s e 22,00 s o quadro escurece até quase preto (último quadro ≈ RGB 1,14,15). A causa não é a montagem editorial: o compilador do pedido fixa `transitionOut: 'fade'` para o último beat (`platform/src/compile-video-request.ts`), e o adaptador de render aplica `FADE_OUT_SECONDS = 0,5` (`tools/render_local.py`). **Não é configurável pelo manifesto.**
+
+Efeito: o endcard fica na tela ~4,3 s e depois desaparece; em loop, o vídeo reinicia de um quadro preto e a marca não é a última coisa vista. Correção exige mudança de código na plataforma (N-003) ou aceitação registrada do padrão da casa.
 
 ### F-07 — P-A promete o que a cena 3 não mostra (P2)
 
@@ -121,7 +123,7 @@ Este é o achado mais útil do pacote: o defeito da v2.8 é corrigível; a frest
 | Movimento | **discreto e funcional** | planos quase estáticos com deslocamento de 6 px; nada distorce a interface |
 | Cortes | **limpos** | trocas em 2,75 · 6,0 · 12,0 · 17,0 s, mais mudanças de estado dentro das cenas 1 e 2; nenhum quadro preto ou salto no meio. Maior variação entre quadros consecutivos fora do fim: 14,9 (17,0 s) |
 | Cor | **coerente** | fundo observado `#EBF9F5` × `#EDFCF7` declarado — diferença de conversão, não de token |
-| Fechamento | **fraco** | fade para preto em 0,75 s e placa branca atrás do logo (F-05, F-06) |
+| Fechamento | **fraco** | fade para preto em 0,5 s (padrão do pipeline) e placa branca atrás do logo (F-05, F-06) |
 
 ## 5. Comparação com as duas referências de qualidade vigentes
 
@@ -159,17 +161,17 @@ Nada disto foi executado nesta operação: exige recomposição e re-render.
 | 3 | Decidir e, se for o caso, remover "Studio Bella" da arte da cena 3 | arte da v2.4 (nova versão) + decisão D-N4 ampliada | resolve F-03 |
 | 4 | Reenquadrar a cena 3 dentro da área segura e esconder a barra de rolagem | arte nova da cena 3 | resolve F-04 |
 | 5 | Usar logo com canal alfa e subir a legenda do endcard | arte do endcard | resolve F-05 |
-| 6 | Remover o fade final ou encurtá-lo | montagem | resolve F-06 |
+| 6 | Remover ou encurtar o fade final | **código da plataforma** (`compile-video-request.ts` + `render_local.py`) — não é configurável por manifesto | resolve F-06; alternativa é aceitar o padrão e registrar |
 | 7 | Ajustar C3 de P-A para "selecione o profissional" | texto da narração | resolve F-07 |
 | 8 | Acrescentar auditoria de texto em tela ao checklist | [CHECKLIST-QA-EDITORIAL.md](CHECKLIST-QA-EDITORIAL.md) | fecha F-08 |
 
-Os itens 1 a 6 são de composição, arte ou montagem; o 7 é editorial; o 8 é documental — e é o único que esta operação pode fazer sozinha.
+Os itens 1 a 5 são de arte ou composição; o 6 é técnico de plataforma; o 7 é editorial; o 8 é documental — e é o único que esta operação pode fazer sozinha.
 
 ## 8. Veredito
 
 **Reprovada para homologação como master atual. Apta como base para a v2.9.**
 
-A distinção importa: o que a avaliação reprova não é a campanha, o conceito, a duração, a paleta ou a narração — é um conjunto fechado de oito correções, seis delas de arte ou montagem. Nada no conteúdo exige refazer a peça do zero. Com F-01 e F-02 resolvidos, a v2.8 deixa de violar o próprio guardrail; com F-03 a F-06, deixa de ter arestas de acabamento.
+A distinção importa: o que a avaliação reprova não é a campanha, o conceito, a duração, a paleta ou a narração — é um conjunto fechado de oito correções: cinco de arte ou composição, uma técnica de plataforma, uma de texto e uma documental. Nada no conteúdo exige refazer a peça do zero. Com F-01 e F-02 resolvidos, a v2.8 deixa de violar o próprio guardrail; com F-03 a F-05, deixa de ter arestas de acabamento.
 
 Enquanto isso não acontecer, a peça **não deve** ser apresentada como homologada — nem internamente.
 

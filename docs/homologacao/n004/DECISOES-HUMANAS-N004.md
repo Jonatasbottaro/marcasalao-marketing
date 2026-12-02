@@ -143,7 +143,7 @@ Fundamento e evidência rota por rota: [NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS
 
 **Recomendação: 4A.** As três propostas de narração já não citam o salão. Se a menção for desejada por estratégia de marca, 4B exige nova redação e nova validação.
 
-**Escopo ampliado em 02/12/2026:** a decisão foi escrita sobre a **fala**, mas o nome aparece **na imagem** — "Studio Bella – Demonstração" ocupa o topo da captura na cena 3, por 5 s em tela cheia. Remover da fala e manter na imagem produz o efeito inverso ao pretendido. Ao decidir, o titular deve cobrir os dois lugares: fala **e** arte. Evidência: [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 (F-03).
+**Escopo ampliado em 02/12/2026:** a decisão foi escrita sobre a **fala**, mas o nome aparece **na imagem** — "Studio Bella – Demonstração" ocupa o topo da captura na cena 3, por 5 s em tela cheia. Remover da fala e manter na imagem produz o efeito inverso ao pretendido. Ao decidir, o titular deve cobrir os dois lugares: fala **e** arte. Evidência: [NS001-AVALIACAO-EDITORIAL-V28.md](NS001-AVALIACAO-EDITORIAL-V28.md) §2 (F-03); alternativas de arte em [NS001-PLANO-PRODUCAO-V29.md](NS001-PLANO-PRODUCAO-V29.md) §8.
 
 **Destrava:** narração final.
 

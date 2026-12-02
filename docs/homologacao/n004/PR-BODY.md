@@ -49,7 +49,7 @@ A verificação de 02/12/2026 corrigiu uma conclusão do pacote anterior: **a v1
 
 **Rodada 3 — o que mudou:** o titular registrou a v2.8 como candidata prioritária e P-A como primeira narração, **sem aprovação**. A preparação da ficha encontrou um bloqueio anteriormente invisível: **o texto da imagem nunca era auditado**. A cena 2 exibe "No-show" a 144 px (termo vetado, maior texto da peça) e as cenas 1 e 2 exibem chips "A pagar"/"Pago" (UI de pagamento vetada pelo `guardrails.json` e pelo `frame.md`). O master também tem "Studio Bella – Demonstração" em tela cheia na cena 3 e encosta a 16 px nas laterais.
 
-Conclusão: a v2.8 é a base técnica certa (única aderente a VIDEO CLEAN, master íntegro, **reexecução determinística comprovada** — seis cópias com o mesmo SHA-256, incluindo `reexec-clean`), mas **não é homologável como está**. Exige re-corte v2.9 com oito correções fechadas, seis delas de arte ou montagem.
+Conclusão: a v2.8 é a base técnica certa (única aderente a VIDEO CLEAN, master íntegro, **reexecução determinística comprovada** — seis cópias com o mesmo SHA-256, incluindo `reexec-clean`), mas **não é homologável como está**. Exige re-corte v2.9 com oito correções fechadas — cinco de arte ou composição, uma técnica, uma de texto e uma documental.
 
 ## CTA e destinos
 
