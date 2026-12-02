@@ -1,8 +1,75 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `f07c1c9a` (01/12/2026), pilha HyperFrames integrada.
-As seções datadas abaixo de 01/12 permanecem como registro da rodada em que foram escritas;
-onde contradisserem esta, prevalece esta.
+Base deste índice: `origin/main` @ `f07c1c9a` (reconfirmada por `git fetch` em 02/12/2026,
+pilha HyperFrames integrada). A fila vigente é a **N-003** abaixo, escrita sobre a branch
+`codex/n003-operational-readiness` (empilhada na head da PR #40, `577f63ab`, ainda não
+integrada). As seções datadas anteriores permanecem como registro da rodada em que foram
+escritas; onde contradisserem esta, prevalece esta.
+
+## N-003 — Fila de fechamento (02/12/2026)
+
+Missão de finalização sobre a base da PR #40. O que a operação **já entregou** está em
+[ESTADO-ATUAL.md](ESTADO-ATUAL.md) §N-003. O que fica à frente, em ordem de dependência:
+
+### Técnica (independente de decisão comercial)
+
+1. **`run_tests.py` precisa reconhecer `REQUIRE_RENDER`** (achado CP-07 §2). Hoje
+   `tools/run_tests.py` não define nem encaminha a variável, então `--render` numa estação sem
+   FFmpeg acessível pode terminar `ok: true` com a exportação real pulada; o CI não tem essa
+   brecha porque fixa `REQUIRE_RENDER=1` no passo de suíte completa
+   (`.github/workflows/local-render-validation.yml:163-176`). A mudança é pequena mas **altera a
+   semântica do gate local** (pular → falhar) e toca `tools/tests/test_run_tests.py`, que fixa as
+   faixas por contrato; por isso foi registrada, não aplicada. Fazer com reexecução do tier
+   `--render` na estação que tem FFmpeg.
+2. **`failureCode` do perfil em exceção** (achado CP-07 §7). `tools/produce_video.py:390-398`
+   copia `profile.get('failureCode')` e o caminho de exceção (`:689-698`) nunca o preenche: o
+   JSON sai com `failureCode: null` e a razão apenas em `error` (texto humano). Mapear tipo de
+   exceção → código estável (`ASSET_MISSING`, `RENDER_INPUT_INVALID`, `IO_FAILURE`, …) sem
+   enfraquecer as mensagens atuais. Exige reexecutar o tier de render para manter a evidência.
+3. **A-09 segue aberto, e agora com fronteira clara.** A paridade verificada é **TypeScript ×
+   Ajv** (28 arquivos de teste, §3 da
+   [auditoria de contratos](../auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md)).
+   O que falta é o outro lado: um teste que compare o veredito do `tenant_validator` **Python**
+   com o Ajv sobre `schemas/brand-kit`/`schemas/guardrails`. A travessa nova `test_10` só impede
+   que os schemas saiam do vocabulário que o interpretador Python executa; ela **não** prova
+   paridade com o JSON Schema completo.
+4. **Pinagem por SHA das 21 ações por tag** (CP-08, §CI). Décima de supply chain, não técnica:
+   exige decisão do titular sobre política de atualização de actions.
+5. **19 arquivos versionados dentro de `.workspace/`** (CP-08). Estão no Git mas a regra de
+   armazenamento diz que `.workspace/` é local e ignorado. Reconciliar exige escolher, por
+   arquivo: mover para diretório versionado próprio ou remover do índice — **remover é ação
+   destrutiva e precisa de autorização explícita**.
+
+6. **Isolar a loja do Video Studio nos testes do tier `--render`** (achado CP-07 §6). O Studio tem
+   uma loja por estação (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`) e
+   `tools/tests/test_studio_templates.py:399` assere essa lista **vazia** contra o estado real.
+   Qualquer operação manual no Studio entre duas execuções de `--render` pinta o gate de vermelho
+   sem regressão — foi o que aconteceu nesta missão (3 templates de probe + 1 work). O `tearDown`
+   (`:66-80`) só remove os IDs que o próprio teste registrou.
+   A alavanca já existe: `video_studio.Studio(root, …)` deriva a loja de `self.root`
+   (`tools/video_studio.py:831` — `os.path.join(self.root, '.workspace', 'studio')`), e
+   `test_studio_templates._make_studio` (`:93-99`) passa a ROOT real, não o `tmp_root` que já cria
+   em `setUp`. Trocar o argumento é uma linha — mas os testes referenciam
+   `platform/examples/projects/*.project.json` por caminho relativo, e é por isso que
+   `test_campaign_studio_e2e.py:111` copia a árvore inteira para um tmp antes de apontar o Studio
+   para lá. Escolher entre (a) raiz sintética por teste com a cópia que o e2e já faz, ou (b) loja
+   em tmp com resolução de projeto mantida contra a ROOT, **sem enfraquecer a asserção de lista
+   vazia** (é ela que detecta o estado órfão).
+
+### Humana (trava a v1 comercial, não os itens acima)
+
+7. **Decidir a PR #40**: a head `577f63ab` tem 8/8 checks verdes (reconfirmado na API às 04:53Z de
+   02/12/2026, mesmo run/job ids do registro N-002) e `mergeable_state: clean`; o pacote de merge
+   está em [PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md).
+   Merge é decisão do titular; nada nesta operação alterou o estado Draft.
+8. **Decidir a NS-001** (A-03): qual objeto é a peça, e o pacote de 5 decisões do
+   [PR #74 do `Salao02`](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10 — ler o PR, fazer a CI
+   rodar no SHA corrente `41dd4a08` (a head é `[skip actions]`), decidir B2 editorial, decidir
+   M1/M3, e só então ready → merge → deploy → conferir 200 → reconfirmar link da bio → publicar.
+9. **Homologar a primeira campanha ponta a ponta** (N-001 item 2). Continua sem campanha
+   "aprovada para publicação"; os vídeos de demonstração/teste não contam.
+10. **Oito mídias órfãs (A-06)** e as **6 decisões de licenciamento (A-07)** seguem como na fila
+   da N-001: nada foi removido, nada foi clarificado por esta operação.
 
 ## N-001 — Fila consolidada pós-integração (01/12/2026)
 
