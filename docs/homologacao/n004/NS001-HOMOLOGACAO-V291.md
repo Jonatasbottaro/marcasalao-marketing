@@ -96,7 +96,7 @@ Petróleo `#025C5D`, menta `#EDFCF7`, texto `#1F2A33`, muted `#5A6B72`; cores fu
 | Duração | 22,000 s (660 quadros) |
 | Vídeo | 1080×1920, 30/1, h264, yuv420p |
 | Áudio | **0 faixas** |
-| Reprodutibilidade | 9 cópias idênticas em 3 produções independentes (3 perfis × 3 execuções) |
+| Reprodutibilidade | 12 cópias idênticas em 4 produções independentes (a última a partir dos JSON já normalizados em LF) |
 
 Comparação com a v2.9: `c2230a68affed5a529d284708166dab742fd5181d1fe9d4587a9bb1009376893`, 297.105 B. O master da v2.9.1 tem hash próprio — são arquivos diferentes, como esperado.
 

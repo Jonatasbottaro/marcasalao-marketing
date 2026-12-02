@@ -17,7 +17,7 @@ Só composição visual da NS-001. Nenhuma linha de motor, contrato, `platform/`
 
 - 348.459 B · 22,000 s · 660 quadros · 1080×1920 · 30/1 · h264/yuv420p · **0 faixas de áudio**
 - SHA-256 `7cbe5c062a549e2b89b1daafef11a129acb80c750cad2d4210ba4230dc4fdb01`
-- 9 cópias idênticas em 3 produções independentes (3 perfis × 3 execuções)
+- 12 cópias idênticas em 4 produções independentes (a última a partir dos JSON já normalizados em LF)
 
 ## Verificação
 
