@@ -3,7 +3,7 @@
 // Uso: node --test renderers/hyperframes/tests/security.test.mjs
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -240,4 +240,26 @@ test('ACH-01: bytes de midia e JS vendorizado continuam significativos no hash',
     writeFileSync(path.join(a, 'vendor', 'gsap.min.js'), 'var x = 1\n')
     writeFileSync(path.join(b, 'vendor', 'gsap.min.js'), 'var x = 2\n')
     assert.notEqual(hashNativeProject(a).sha256, hashNativeProject(b).sha256)
+})
+
+test('HF-006 G7: projeto nativo NS-001 HF v1 esta pinado na allowlist do tenant', () => {
+    const project = path.join(ROOT, 'renderers', 'hyperframes', 'compositions', 'marca-salao', 'ns001-hf-v1')
+    const guardrails = JSON.parse(readFileSync(path.join(ROOT, 'tenants', 'marca-salao', 'guardrails.json'), 'utf8'))
+    const frozen = hashNativeProject(project)
+    assert.ok(
+        guardrails.hyperframes.nativeProjectSha256Allowlist.includes(frozen.sha256),
+        `hash do projeto nativo mudou sem nova revisao: ${frozen.sha256}`,
+    )
+})
+
+test('HF-006 G7: alteracao nao revisada no projeto NS-001 sai da allowlist', () => {
+    const project = path.join(ROOT, 'renderers', 'hyperframes', 'compositions', 'marca-salao', 'ns001-hf-v1')
+    const guardrails = JSON.parse(readFileSync(path.join(ROOT, 'tenants', 'marca-salao', 'guardrails.json'), 'utf8'))
+    const dir = fixture('ns001-alterado')
+    const changed = path.join(dir, 'ns001-hf-v1')
+    cpSync(project, changed, { recursive: true })
+    writeFileSync(path.join(changed, 'narration-pt-br.txt'),
+        readFileSync(path.join(changed, 'narration-pt-br.txt'), 'utf8') + '\nalteracao nao revisada\n')
+    const mutated = hashNativeProject(changed)
+    assert.ok(!guardrails.hyperframes.nativeProjectSha256Allowlist.includes(mutated.sha256))
 })
