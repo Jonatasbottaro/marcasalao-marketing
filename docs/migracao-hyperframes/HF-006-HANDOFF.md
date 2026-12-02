@@ -13,9 +13,10 @@
 - Branch da Trilha A (PR encadeado): `codex/hf006-trilha-a` @ `fa01593`.
 - Commits: `96cc4dd` auditoria · `134b822` correção CLI · `a856e27` testes A ·
   `fa01593` docs F/G · `a058e76` composição nativa+pedido+allowlist ·
-  `acd6da1` testes G7 · commits de documentação H–R e registro de PRs.
-- PRs Draft: ver §Q do relatório e o retorno final da operação (criados ao final
-  da fase E; B tem base na branch A). Nenhum PR de terceiros alterado.
+  `acd6da1` testes G7 · `bf8184e` documentação H–R · + commit de registro dos PRs.
+- **PRs Draft (02/12/2026)**: Trilha A **#46** (`codex/hf006-trilha-a` → `main`);
+  Trilha B **#47** (branch da operação → `codex/hf006-trilha-a`). Ordem de merge
+  A→B obrigatória. Nenhum PR de terceiros alterado.
 
 ## O que existe agora
 

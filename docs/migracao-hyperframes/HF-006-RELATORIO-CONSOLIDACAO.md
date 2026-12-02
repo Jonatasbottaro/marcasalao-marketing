@@ -312,6 +312,13 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   **PASS completo** (hash nativo aceito/alteração bloqueada; render 14.0 s
   0 áudio; guardrails "24h"/"agenda sempre cheia" bloqueados antes do render).
   Log: `.workspace/logs/hf006/adapter-smoke-pos-allowlist.log`.
+- Gates de repositório (02/12/2026): `release_check.py --skip-ts --json`
+  `exit=1`/`ok=false` — `higiene_git`, `tenant_validator` (5 tenants) e
+  `editorial_qa` (7/7) OK, `typescript` skipped; único gate vermelho =
+  `workspace_doctor` (8 `MIDIA_ORFA` em `.workspace/archives/operacao-resultado-23/24`
+  do checkout principal — estado de estação pré-existente, alheio a HF-006;
+  esta worktree não possui `archives/`). `verify_egm_install.py` OK.
+  JSON local: `.workspace/logs/hf006/release-check.json`.
 - QA visual sobre o MP4 real: 15 frames extraídos com FFmpeg portátil, 14
   inspecionados (0.5/1.5/2.75/3.5/5.9/6.5/9.35/10.0/11.9/12.5/14.0/16.9/17.5/21.9);
   o frame 21.4 é o endcard estável já coberto por 17.5 (fade inicia em 21.5).
@@ -353,10 +360,13 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   `codex/hf006-hyperframes-production-consolidation`, base `origin/main` `f07c1c9`):
   `96cc4dd` (auditoria A–E), `134b822` (correção mínima CLI), `a856e27` (testes
   Trilha A), `fa01593` (docs F/G), `a058e76` (composição nativa + pedido +
-  allowlist), `acd6da1` (testes G7), + commit de documentação H–R.
-- Trilha A isolada na branch `codex/hf006-trilha-a` @ `fa01593` para o PR Draft
-  encadeado; Trilha B na branch da operação. Números dos PRs Draft registrados
-  em `HF-006-HANDOFF.md` e no retorno final da operação.
+  allowlist), `acd6da1` (testes G7), `bf8184e` (documentação H–R + handoff +
+  índices), + commit de registro dos PRs.
+- **PRs Draft criados em 02/12/2026**: Trilha A = **#46**
+  (`codex/hf006-trilha-a` @ `fa01593` → `main`); Trilha B = **#47**
+  (`codex/hf006-hyperframes-production-consolidation` → `codex/hf006-trilha-a`).
+  Ordem de merge A→B obrigatória; corpos seguem o template de PR com a evidência
+  dos gates (inclui o `workspace_doctor` vermelho pré-existente da estação).
 - Nenhum merge, squash, force-push, reset ou alteração de PRs de terceiros;
   main intocada; checkout principal intocado.
 

@@ -14,7 +14,8 @@ orquestração, inteligência editorial e governança.
   registrado lá. **Nenhuma dessas branches foi integrada à `main`.**
   HF-006 (consolidação da produção + migração nativa da NS-001) na branch
   `codex/hf006-hyperframes-production-consolidation` (base `main` @ `f07c1c9`),
-  com PR Draft encadeado pela branch `codex/hf006-trilha-a`; igualmente não integrada.
+  com PRs Draft **#46** (Trilha A, base `main`) e **#47** (Trilha B, base na
+  branch `codex/hf006-trilha-a`); igualmente não integrada.
 
 ## Índice
 
