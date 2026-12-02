@@ -95,6 +95,18 @@ pushes de commit único em `tools/tests/**` e `.github/**`. Portanto: **não há
 `pull_request` só passarão a existir depois do Submit da PR — outro motivo para não tratar esta
 pilha como "CI validado" antes dessa leitura.
 
+**Estado da leitura no fechamento.** A última consulta útil (09:23Z) deu, para `6e8c125`,
+`ubuntu-latest · render real` **completed/`success`** e `windows-latest · render real` ainda
+**`in_progress`** (run `46873317521`). O job do Ubuntu, que foi cancelado aos 45 min em `ebc07da` e
+`86157c5`, passou a caber no teto de 90 min de `6e8c125` — a correção está funcionando onde já foi
+possível medir. Isso **não** é CI verde: falta o job do Windows e falta qualquer leitura dos
+`pull_request`. Logo depois a cota REST não autenticada da estação esgotou (`API rate limit
+exceeded`), de modo que **a cobertura de push de `1e03673` e `07ff395` ficou sem medição** — os dois
+commits tocam apenas `docs/**`, e se isso casa com os filtros `paths:` é pergunta para a próxima
+janela de leitura, não para inferência. Quem retomar deve consultar `1e03673`, `07ff395` e o
+resultado final do Windows antes de qualquer afirmação sobre CI desta pilha.
+
+
 ---
 
 ## C — Integração da PR #40 e dependências
@@ -548,7 +560,9 @@ do Submit. Até lá, a evidência de CI desta pilha é a de push, consultada por
 `Ran 88 tests in 833.469s` / `OK (skipped=1)`; o `.json` não é parseável — stdout do worker
 poluiu o arquivo, e a evidência autoritativa é o stderr), `CP-07o-fast-6e8c125.json`,
 `checks-by-sha.json`, `checks-annotations.json`, `checks-577f63ab-suites.json`,
-`checks-6e8c125.json`, `checks-6e8c125-latest.json`, `checks-suites-6e8c125.json`,
+`checks-6e8c125.json`, `checks-6e8c125-latest.json`, `checks-6e8c125-final.json`,
+`checks-suites-6e8c125.json`, `checks-measurement-notes.md` (a cota esgotada e o que cada arquivo
+prova), `monitor-6e8c125-checks.output`,
 `pr40-now.json`, `prs-open.json`, `pr-body-n003.md`. Se alguma delas precisar existir em outra
 estação, deve ser movida para o diretório versionado correto e commitada — `.workspace/` não
 sincroniza.
@@ -598,7 +612,7 @@ Estados: **Concluído** / **Parcial** / **Pendente** / **Bloqueado** / **Não ve
 | Multimarca | Concluído | sim (5 tenants válidos, compilador agnóstico de marca, `TENANT_EXAMPLES`) | reprodutibilidade dos exemplos fora da estação | vincular exemplos a mídia versionada |
 | Segurança | Parcial | sim (6/6 workflows com `permissions`; guardas de path/symlink testados) | 21 ações por tag mutável, 0 por SHA; FFmpeg sem digest | pinar por SHA (decisão de manutenção) |
 | Licenças | Pendente | não reaberto nesta missão (inventário N-001) | 6 decisões do titular, incl. Arial × Arimo e LGPL/MPL | parecer humano; nada trocado sem verificação de licença |
-| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão) | head `6e8c125` **em execução** no fechamento; `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | ler os checks do `6e8c125` e do evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` |
+| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão; no fechamento o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`) | head `6e8c125` **com job Windows em aberto**; `1e03673`/`07ff395` **sem medição** (cota REST esgotada, §7.12); `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | reler `6e8c125` (Windows), `1e03673` e `07ff395` e o evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` |
 | Portabilidade | Parcial | sim (worktree, logs, FFmpeg e caches dentro de `<RAIZ>`; `<RAIZ>` nos docs) | 19 arquivos versionados em `.workspace/devlogs/`; Python/Node fora do declarado | decidir devlogs; alinhar `engines` × estação ou a estação |
 | Onboarding | Bloqueado | sim (readiness `ready=True` com advisories; bloqueio reproduzido em clone) | mídia dos exemplos fora do Git → nenhuma estação nova produz vídeo | executar a decisão da pendência 5/J |
 | Documentação | Concluído | sim (6 auditorias + §7.10 + contexto atualizado + este relatório indexado) | nenhum | manter a política de governança documental |

@@ -432,7 +432,7 @@ Constatação da última varredura da API (`checks-6e8c125.json`, `checks-suites
 | --- | --- |
 | `ebc07da` | `Validar render local de prova` (46819393617, `cancelled`), `Validar interface Astryx do Video Studio` (46819393451, `success`), `Validar contratos da platform` (46819393557, `success`) |
 | `86157c5` | **só** `Validar render local de prova` (46866574824, `cancelled`) |
-| `6e8c125` | **só** `Validar render local de prova` (46873317521, `in_progress` no fechamento) |
+| `6e8c125` | **só** `Validar render local de prova` (46873317521) — `ubuntu-latest · render real` **completed/`success`**, `windows-latest · render real` **`in_progress`** na última leitura (09:23Z) |
 
 Os três runs de `ebc07da` não significam que aquele SHA tem mais gates: o **push** que o trouxe
 carregava também os commits que tocaram `tools/video_studio.py`, o frontend do Studio e
@@ -448,3 +448,28 @@ executado — foi o que a N-003 fez no §B do relatório final. Se a intenção 
 cabeçalho de PR (não por caminho), falta decidir o gatilho: `on: pull_request:` sem `paths:` nos
 três workflows, ou um `workflow_dispatch` manual no head antes do merge. Nenhuma dessas mudanças foi
 feita nem está autorizada aqui.
+
+### 7.12 A cota não autenticada limita quantas vezes a pilha pode ser consultada (02/12/2026, N-003)
+
+As rotas de §7.10 funcionam sem token porque o repositório é público, mas o orçamento é por IP e é
+pequeno (~60 requisições/h). Na janela de fechamento da N-003, as leituras de `577f63ab`,
+`ebc07da`, `86157c5` e `6e8c125` — `check-runs`, `check-suites` e `actions/runs` — esgotaram a cota
+antes de `1e03673` e `07ff395` serem consultados:
+
+```
+API rate limit exceeded for <ip da estação>. (But here's the good news: Authenticated requests get a higher rate limit.)
+```
+
+Armadilha concreta: um parser que lê `total_count` recebe **`None`** nesse caso, que é visualmente
+próximo de "zero checks" e completamente diferente de significado. **`total None` é ausência de
+medição, nunca evidência de ausência de gates.** Regras que a N-003 adotou:
+
+1. Guardar o corpo de cada resposta em `.workspace/logs/<tarefa>/` (`checks-<sha>.json`) antes de
+   interpretar, para distinguir lista vazia de erro de cota.
+2. Consultar no máximo o head publicado e mais um SHA por janela; um monitor que faz `poll` a cada
+   3 min consome a cota e passa a reportar erro — foi o que encerrou o monitor desta operação.
+3. Preferir uma sessão autenticada (`gh`, ou MCP com escopo de actions) quando a pergunta exigir
+   vários SHAs; nem toda estação tem `gh` instalado, e nenhuma credencial deve ser copiada para o
+   projeto só para isso.
+4. Registrar a lacuna como pendência de leitura na fila, não como resultado.
+
