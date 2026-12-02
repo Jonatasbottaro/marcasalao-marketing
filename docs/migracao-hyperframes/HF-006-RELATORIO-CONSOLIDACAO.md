@@ -306,8 +306,9 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
 
 - Suíte Python existente: **25/25 OK** (247,959 s), incluindo `RendererRoutingTest`
   (7 testes novos do roteamento) e `RendererVersionTest`.
-- `node --test renderers/hyperframes/tests/security.test.mjs`: **17/17**,
-  incluindo os 2 testes G7 novos; suítes RIP-01/RIP-03/ACH-01 preservadas.
+- `node --test renderers/hyperframes/tests/security.test.mjs`: **18/18**,
+  incluindo os 3 testes G7 (pin na allowlist, alteração não revisada bloqueada e
+  bytes canônicos do vendor JS); suítes RIP-01/RIP-03/ACH-01 preservadas.
 - `tests/adapter-smoke.sh` reexecutado após a extensão da allowlist:
   **PASS completo** (hash nativo aceito/alteração bloqueada; render 14.0 s
   0 áudio; guardrails "24h"/"agenda sempre cheia" bloqueados antes do render).
@@ -325,6 +326,22 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   em `270f902`; reexecução local: `test_tenant_contracts` **10/10** e
   `run_tests.py --fast` **495 testes, 0 falhas, 0 erros, 2 pulados** (330,3 s,
   APROVADO). Logs: `.workspace/logs/hf006/{tenant-contracts-pos-fix.log,run-tests-fast-pos-fix.log,ci-job-ubuntu-46931919520.log}`.
+- CI do PR #47 (run `46936484118`, job `143659417000`, 02/12/2026): gate
+  `ubuntu-latest · HyperFrames 0.9.103` reprovou G7 com hash `8a9dfe86…` contra o
+  pin revisado `05f2d153…`. Causa raiz: `core.autocrlf=true` no gitconfig do
+  harness + blob LF do `vendor/gsap.min.js` + bytes de JS vendorizado
+  significativos no hash (ACH-01) → o mesmo commit gerava hash diferente por
+  estação. **RED reproduzido localmente** materializando os bytes do blob como um
+  checkout sem autocrlf: `8a9dfe86…` (21 arquivos), idêntico ao do CI.
+  Correção `b92c6e1`: regra `-text` no `.gitattributes` para o vendor do
+  `ns001-hf-v1` e blob com os bytes CRLF canônicos — exatamente os que a revisão
+  do hash `05f2d153…` cobriu. Nenhum pin, allowlist, guardrail ou artefato de
+  outra operação foi alterado; `reel-v4` e os dois vendor compartilhados
+  permanecem intocados. **GREEN**: `05f2d153…` no checkout Windows e na simulação
+  de checkout LF; `security.test.mjs` **18/18**; `test_tenant_contracts`
+  **10/10**; `run_tests.py --fast` **495 testes, 0 falhas, 0 erros, 2 pulados**
+  (329,2 s, APROVADO). Logs:
+  `.workspace/logs/hf006/{ci-hf-ubuntu-46936484118.log,security-red-eol.log,security-green-eol.log,tenant-contracts-pos-eol.log,run-tests-fast-pos-eol.log}`.
 - QA visual sobre o MP4 real: 15 frames extraídos com FFmpeg portátil, 14
   inspecionados (0.5/1.5/2.75/3.5/5.9/6.5/9.35/10.0/11.9/12.5/14.0/16.9/17.5/21.9);
   o frame 21.4 é o endcard estável já coberto por 17.5 (fade inicia em 21.5).
@@ -359,6 +376,11 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
 5. Qualquer edição futura no projeto nativo muda o hash e reprova G7/allowlist
    por desenho: exige nova revisão e novo registro aditivo.
 6. PR B depende do PR A (base encadeada); ordem de merge A→B obrigatória.
+7. Bytes de JS vendorizado são significativos no hash nativo (ACH-01): todo
+   projeto nativo novo precisa marcar `vendor/*.js` como `-text` e commitar bytes
+   canônicos, senão o hash volta a depender do `core.autocrlf` da estação. O
+   `reel-v4` conserva os dois pins revisados da HF-005 (`cc36aeab…` CRLF /
+   `cd733af0…` LF) e não foi renormalizado nesta operação.
 
 ## Q — Integração e Git (§20–22)
 
@@ -368,7 +390,8 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   Trilha A), `fa01593` (docs F/G), `a058e76` (composição nativa + pedido +
   allowlist), `acd6da1` (testes G7), `bf8184e` (documentação H–R + handoff +
   índices), `6c31866` (registro dos PRs #46/#47), `270f902` (fix do pin
-  `test_05b` após CI), + commit de registro do CI.
+  `test_05b` após CI), `58b3baf` (registro da reprovação e do fix) e `b92c6e1`
+  (bytes canônicos do vendor JS — hash nativo estável entre estações).
 - **PRs Draft criados em 02/12/2026**: Trilha A = **#46**
   (`codex/hf006-trilha-a` @ `fa01593` → `main`); Trilha B = **#47**
   (`codex/hf006-hyperframes-production-consolidation` → `codex/hf006-trilha-a`).

@@ -14,7 +14,8 @@
 - Commits: `96cc4dd` auditoria · `134b822` correção CLI · `a856e27` testes A ·
   `fa01593` docs F/G · `a058e76` composição nativa+pedido+allowlist ·
   `acd6da1` testes G7 · `bf8184e` documentação H–R · `6c31866` registro dos PRs ·
-  `270f902` fix do pin `test_05b` (gate CI `unit_tests`) · + registro do CI.
+  `270f902` fix do pin `test_05b` (gate CI `unit_tests`) · `58b3baf` registro do
+  CI · `b92c6e1` bytes canônicos do vendor JS (`-text`) — hash estável entre estações.
 - **PRs Draft (02/12/2026)**: Trilha A **#46** (`codex/hf006-trilha-a` → `main`);
   Trilha B **#47** (branch da operação → `codex/hf006-trilha-a`). Ordem de merge
   A→B obrigatória. Nenhum PR de terceiros alterado.
@@ -28,6 +29,9 @@
   `renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/`
   (hash `05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1`,
   allowlistado em `tenants/marca-salao/guardrails.json`, escopo `internal-draft`).
+  O `vendor/gsap.min.js` do projeto está marcado `-text` no `.gitattributes` e
+  commitado com bytes CRLF canônicos: o hash `05f2d153…` é idêntico em checkout
+  Windows e Linux (sem isso o gate G7 do ubuntu reprova por `core.autocrlf`).
 - Pedido: `tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json`.
 - Master v2.9.1 preservado (SHA `7cbe5c06…fdb01`); reprodução histórica continua
   via `local-proof-render`.
