@@ -90,9 +90,10 @@ desde `6e8c125` (tabela de gates em [../governanca/CI-E-PRS.md](../governanca/CI
 `3002bca` era menor que a duração medida do próprio job de render (70m29s Windows em `577f63ab`), e
 por isso **cancelou** o gate nos heads `ebc07da` e `86157c5` — anotado como "The job has exceeded the
 maximum execution time of 45m0s". Elevado para **90** em `6e8c125`, com piso travado por
-`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **No
-fechamento, os dois jobs de `6e8c125` estavam `in_progress`: nenhum CI verde é declarado para o head
-final.**
+`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **Na última
+leitura útil, o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`: nenhum CI
+verde é declarado para o head final.** A cota REST não autenticada esgotou em seguida, então os
+commits só-documentais (`1e03673`, `07ff395`) ficaram sem medição de push (§7.12).
 
 A cadeia canônica **não fecha verde nesta estação por estado de disco**: `release_check.py
 --skip-ts --json` devolve `ok: false` com 4 de 9 gates e aborta em `workspace_doctor`, cujos 8
