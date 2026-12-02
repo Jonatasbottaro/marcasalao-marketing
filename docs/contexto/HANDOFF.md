@@ -40,11 +40,12 @@
   `3002bca` era menor que a duração medida do job de render (70m29s em Windows no `577f63ab`) e
   **cancelou** o gate nos heads `ebc07da` (Windows) e `86157c5` (os dois sistemas). Elevado para 90
   em `6e8c125`, com `tools/tests/test_ci_workflows.py` travando teto ≥ duração medida, `timeout` em
-  todo job e `permissions` em todo workflow. **Na última leitura útil (09:23Z) o job Ubuntu de
-  `6e8c125` fechou `completed/success` e o Windows seguia `in_progress`: nenhum CI verde declarado
-  para o head final.** Pouco depois a cota REST não autenticada da estação esgotou, então os
-  commits documentais `1e03673`/`07ff395` ficaram **sem medição de push** — reler antes de afirmar
-  cobertura (tabela de durações, rota REST e a armadilha do `total None` em
+  todo job e `permissions` em todo workflow. **Medido na janela de fechamento (12:54Z): os dois jobs
+  de `6e8c125` fecharam `success`** — Ubuntu 40m21s, Windows 58m18s. A correção está provada em CI
+  nos dois sistemas, mas **nenhum CI verde é declarado para a pilha**: os cinco pushes documentais
+  também disparam o gate de render (dois jobs cada, todos `in_progress` na leitura) e não existe
+  check `pull_request` antes do Submit — reler antes de afirmar cobertura (tabela de durações, rota
+  REST e a armadilha do `total None` em
   [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10–§7.12).
 - **A cadeia canônica `release_check --skip-ts` não fecha verde nesta estação, e o motivo é de
   disco:** `{"ok": false, "totalGates": 9, "passedGates": 4}` — higiene_git, tenant_validator e

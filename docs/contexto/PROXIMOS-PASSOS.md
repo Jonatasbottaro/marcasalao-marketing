@@ -72,13 +72,14 @@ Missão de finalização sobre a base da PR #40. O que a operação **já entreg
    `success` sem teto. Com 45, `ebc07da` fechou o Windows `cancelled` por 3 minutos de folga e
    `86157c5` cancelou **os dois** sistemas. Virou 90, com o piso travado por
    `tools/tests/test_ci_workflows.py` (tier `--fast`) e a tabela de durações em
-   [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10. **O que fica aberto:** a última leitura útil
-   (09:23Z) deu **`ubuntu-latest · render real` completed/`success`** e **`windows-latest · render
-   real` ainda `in_progress`** em `6e8c125` — o teto novo já sustentou um dos sistemas, falta o
-   outro e falta qualquer leitura do `pull_request` após o Submit. Depois disso a **cota REST não
-   autenticada da estação esgotou** (§7.12), então os dois commits documentais ficaram **sem
-   medição**: conferir `1e03673` e `07ff395` na próxima janela, e aplicar a mesma regra (teto acima
-   da duração medida daquele job, não uma média) se algum workflow novo for criado. Descoberta da
+   [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10. **Fechado em CI no head técnico:** a leitura de
+   12:54Z deu **`ubuntu-latest · render real` e `windows-latest · render real` ambos `success`** em
+   `6e8c125` (40m21s e 58m18s) — o teto de 90 min sustentou a duração real nos dois sistemas, que era
+   justamente o defeito. **O que fica aberto:** a conclusão dos runs dos commits só-documentais e o
+   evento `pull_request` após o Submit da PR. A cota REST não autenticada chegou a esgotar (§7.12),
+   mas a janela seguinte mediu os cinco pushes documentais: **cada um disparou dois jobs de render**,
+   todos `in_progress` na leitura. Aplicar a mesma regra (teto acima da duração medida daquele job,
+   não uma média) se algum workflow novo for criado. Descoberta da
    mesma varredura: `86157c5` e `6e8c125` **não dispararam** os gates Astryx e de contratos de
    `platform/` (só o de render), porque o filtro `on.push.paths` é avaliado sobre os commits do push
    e esses commits tocaram apenas `tools/tests/**` — ver §7.11 e §B do relatório final.

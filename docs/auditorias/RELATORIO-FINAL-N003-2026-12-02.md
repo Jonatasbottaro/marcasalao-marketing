@@ -73,9 +73,11 @@ Checks por SHA, consultados pela rota REST `GET /repos/<dono>/<repo>/commits/<sh
 | `577f63ab` | push e pull_request | **8/8 `success`** — render Windows 69m50s (push) e 70m29s (pull_request), sem teto declarado |
 | `ebc07da` | push | 7 `success` + render Windows **`cancelled`** (45m13s) |
 | `86157c5` | push | render Ubuntu **`cancelled`** (45m17s) e Windows **`cancelled`** (45m13s) |
-| `6e8c125` | push | ambos **`in_progress`** desde 11:39:18Z |
+| `6e8c125` | push | **ambos `success`** — Ubuntu 40m21s, Windows 58m18s (teto de 90 min) |
 
-Consequência operacional: **nenhum CI verde é declarado para o head final**. A anotação literal
+Consequência operacional: **o head técnico `6e8c125` tem o gate de render verde nos dois sistemas,
+mas nenhum CI verde é declarado para o head publicado da pilha** — os commits documentais seguintes
+e todos os eventos `pull_request` seguiam sem conclusão na última medição. A anotação literal
 do cancelamento ("The job has exceeded the maximum execution time of 45m0s") está transcrita em
 [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10. Também fica registrado que a ausência de checks
 HyperFrames em push de branch **não é falha**: o workflow não tem gatilho `push`, e o array
@@ -83,8 +85,8 @@ HyperFrames em push de branch **não é falha**: o workflow não tem gatilho `pu
 para a #40.
 
 **Lacuna de cobertura de push nos dois últimos commits (medida nesta janela).** Para `86157c5` e
-`6e8c125` existe **um único** workflow run, o de render (`6e8c125` = run `46873317521`, `push`,
-`in_progress`), enquanto `ebc07da` teve três (`Validar render local de prova`,
+`6e8c125` existe **um único** workflow run, o de render (`6e8c125` = run `46873317521`, `push`, **ambos os jobs `success`**), enquanto `ebc07da` teve três
+(`Validar render local de prova`,
 `Validar interface Astryx do Video Studio` e `Validar contratos da platform`, estes dois
 `success`). Não é instabilidade: os filtros `on.push.paths` são estreitos —
 `platform-validation.yml` casa apenas `platform/**` e o próprio arquivo, `studio-frontend-ci.yml`
@@ -95,18 +97,19 @@ pushes de commit único em `tools/tests/**` e `.github/**`. Portanto: **não há
 `pull_request` só passarão a existir depois do Submit da PR — outro motivo para não tratar esta
 pilha como "CI validado" antes dessa leitura.
 
-**Estado da leitura no fechamento.** A última consulta útil (09:23Z) deu, para `6e8c125`,
-`ubuntu-latest · render real` **completed/`success`** e `windows-latest · render real` ainda
-**`in_progress`** (run `46873317521`). O job do Ubuntu, que foi cancelado aos 45 min em `ebc07da` e
-`86157c5`, passou a caber no teto de 90 min de `6e8c125` — a correção está funcionando onde já foi
-possível medir. Isso **não** é CI verde: falta o job do Windows e falta qualquer leitura dos
-`pull_request`. Logo depois a cota REST não autenticada da estação esgotou (`API rate limit
-exceeded`), de modo que **a cobertura de push dos commits só-documentais ficou sem medição** — os
-dois publicados antes deste registro (`1e03673`, `07ff395`) e os que o fecharam. A expectativa é que
-**haja** run para eles: `local-render-validation.yml` lista `docs/**` entre os caminhos de `push` e
-de `pull_request`, e isso foi conferido no arquivo. Mas caminho que casa com filtro é expectativa
-declarada, não check concluído — quem retomar deve consultar esses SHAs, o resultado final do job
-Windows de `6e8c125` e os `pull_request` antes de qualquer afirmação sobre CI desta pilha.
+**Estado da leitura no fechamento (medição de 12:54Z–12:58Z).** A janela que havia esgotado a cota
+REST não autenticada foi reaberta e a lacuna fechada com leituras pontuais. Para `6e8c125`, os
+**dois** jobs do run `46873317521` terminaram `success`: Ubuntu `11:39:18Z → 12:19:39Z` (40m21s) e
+Windows `11:39:18Z → 12:37:36Z` (58m18s). O teto de 90 min foi confirmado pela duração real do job
+que os 45 min cancelavam em `ebc07da` e `86157c5` — a correção está validada em CI, nos dois
+sistemas. Para cada um dos cinco commits só-documentais (`1e03673`, `07ff395`, `ccc91cd`, `44e140b`,
+`b685e37`) existem **dois runs de `push` do gate de render**, um por sistema, todos `in_progress` na
+leitura: `docs/**` casa com o filtro de caminhos e o gate dispara de fato, o que a janela anterior
+só podia esperar. Isso **não** é CI verde da pilha: os runs documentais não concluíram, o head
+final ganhou mais um commit documental com dois runs em aberto, e nenhum check `pull_request` existe
+antes do Submit. O achado novo para a governança é o **custo medido**: cinco edições de texto
+consumiram dez jobs de render de ~40–60 min, evidência operacional para a decisão (do titular) de
+retirar `docs/**` do filtro de `push` do gate caro.
 
 
 ---
@@ -423,6 +426,47 @@ Quatro leituras que esses números sustentam:
    janela sobreposta à escrita de `tools/**`, então **reconfirmar os dois tiers leves numa árvore
    limpa é verificação devida** (pendência **9b**), não favor.
 
+### O.1 — Revalidação em árvore limpa (a pendência 9b, encerrada aqui)
+
+A reconfirmacão rodou em worktree `detached` só com o que está commitado, fora da worktree
+co-tenantada: `<RAIZ>/.workspace/worktrees/n003-clean` em `5eb105c6`, `git status --short` vazio
+antes e depois, `TMPDIR` dentro de `<RAIZ>/.workspace/tmp/`. Os 13 arquivos `tools/**` da outra
+sessão **não entraram nessa árvore** — ela só contém o head publicado.
+
+| Suíte | Executados | Aprovados | Falhas | Skips | Evidência |
+| --- | --- | --- | --- | --- | --- |
+| `run_tests.py --smoke --json` | 443 | **442** | **0** | 1 | `clean-smoke.out` — `ok: true`, 89,508 s |
+| `run_tests.py --fast --json` | 496 | 489 | 0 falhas / **5 erros** | 2 | `clean-fast.out` — `ok: false`, 212,945 s |
+| `python -m unittest discover -s tools/tests -p test_ci_workflows.py` | 4 | 4 | 0 | 0 | `clean-ciworkflows.out` — `Ran 4 tests in 0.010s` / `OK` |
+| `python -m unittest discover -s tests/e2e -v` | 5 | 5 | 0 | 0 | `clean-e2e.err` — `Ran 5 tests in 38.079s` / `OK` |
+| `release_audit.py --strict --json` | 8 domínios | 6 `ok` + 1 `warn` | 1 `fail` (`higiene_git`) | — | `clean-audit.out` — 8 erros / 84 avisos |
+| `publish_bundler.py verify --all --json` | — | `ok: true`, `checkedCount: 0` | 0 | — | `clean-bundler.out` — verde vazio, ver §F |
+| `workspace_doctor.py --check --json` | — | `ok: false` | 8 erros | — | `clean-doctor.out` — 8 `MIDIA_ORFA`, 84 `MIDIA_AUSENTE`, 1 `WORKTREE_ORFA` |
+| `tenant_validator.py --all --json` | 5 tenants | 5 válidos | 0 | — | `clean-tenants.out` — `ok: true` |
+
+Quatro leituras dessa revalidação:
+
+1. **Os 5 erros do `--fast` são ambiente, não produto.** Origem literal idêntica nos cinco casos
+   (`test_studio_connections` 02, 03, 05, 06 e 07): `RuntimeError: build da platform ausente;
+   execute npm run build em platform/`, em `tools/video_studio.py:1423` via `create_project`. Uma
+   worktree de validação é só Git: não tem `platform/` compilado nem `node_modules`. No checkout
+   co-tenantado, onde o build existe, o mesmo módulo correu verde — os 33 módulos dos dois runs são
+   **idênticos por nome** (`test_studio_connections` presente em ambos) e o `--fast` de `6e8c125`
+   fechou 512/511/0 falhas/0 erros. Não executei `npm run build` ali de propósito: instalar
+   dependências na árvore de validação mudaria o que a evidência representa e abriria uma frente
+   fora do fechamento.
+2. **A contagem menor é o mesmo efeito já documentado (leitura 2 acima), agora medido.** 33 módulos
+   nos dois runs, 512 → 496 casos. Por coleta direta: `test_publish_pack` 11 → 10 e
+   `test_release_audit` 28 → 27 conforme o que existe em disco; o restante vem de `subTest`.
+   Nenhuma asserção da pilha foi perdida na árvore limpa.
+3. **O baseline de mídia é o da estação, não da pilha:** 8 `MIDIA_ORFA` + 84 `MIDIA_AUSENTE` se
+   repetem aqui com `mainRoot` resolvendo para a raiz principal. O `doctor` acrescentou 1
+   `WORKTREE_ORFA` (`.workspace/worktrees/salao02-identidades sem registro no Git`) — condição de
+   outra sessão desta máquina, intocada por esta missão.
+4. **E2E, contratos e o gate de workflow fecharam verdes no SHA publicado.** A evidência de §O
+   deixa de depender da janela sobreposta à escrita alheia: o que a PR entrega foi medido numa
+   árvore que contém apenas ela.
+
 ---
 
 ## P — Documentação
@@ -525,10 +569,10 @@ rastreáveis a um SHA e a um humano que aprovou — não um lote de peças bonit
 | --- | --- |
 | Tipo | PR **empilhada em Draft** |
 | Base | `codex/nightly-consolidation-20261130` (a branch da PR #40) |
-| Head | `codex/n003-operational-readiness`; código até `6e8c125`, head publicada documental `1e03673` em diante |
-| Conteúdo | 11 commits empilhados na publicação de `1e03673` — **31 arquivos, +2.842 / −65** contra `577f63ab` — dos quais 10 commits técnicos (30 arquivos, +1.895 / −64) e os commits documentais deste fechamento (relatório A–T + sincronia de `ESTADO-ATUAL`, `HANDOFF`, `PROXIMOS-PASSOS`, `CI-E-PRS`, `MAPA-DOCUMENTAL`, `README` e da auditoria de QA). Ao Submit, o head efetivo é o da branch: **+2.889 / −65 nos mesmos 31 arquivos** |
-| Corpo | `<RAIZ>/.workspace/logs/n003/pr-body-n003.md`, atualizado para o head final |
-| Estado | **aguardando o Submit do titular** — a ferramenta de criação exige confirmação humana |
+| Head | `codex/n003-operational-readiness` — a PR é criada **por branch**, então o Submit pega o último SHA publicado desta branch. Pilha lida com `git log --oneline 577f63ab..HEAD` e `git diff --shortstat 577f63ab..HEAD`; o número exato publicado fica no corpo da PR |
+| Conteúdo | commits técnicos de correção/CI + os commits só-documentais deste fechamento, contra `577f63ab`. Nada de `tools/**` de outra sessão: todos os commits usaram pathspec explícito `-- docs/...` ou `-- tools/<arquivo próprio>` |
+| Corpo | `<RAIZ>/.workspace/logs/n003/pr-body-n003-v2.md`, atualizado após o Submit com o head e a tabela de árvore limpa de §O.1 |
+| Estado | **ainda não criada** — conferido na API no fechamento: `list_pull_requests` (estado `all`, mais recente = #40) não traz nenhum head `codex/n003-operational-readiness`. O formulário renderizado aguarda o Submit do titular |
 
 O commit de documentação não altera código; ainda assim o tier leve foi reexecutado sobre a árvore
 documentada: `python tools/run_tests.py --smoke --json` → **29 módulos, 443 casos, 442 aprovados,
@@ -550,9 +594,10 @@ do Submit. Até lá, a evidência de CI desta pilha é a de push, consultada por
 
 ## T — Handoff
 
-**Raiz usada nesta estação:** `C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`
-(o valor real de `git rev-parse --show-toplevel` aqui). **Worktree da missão:**
-`<RAIZ>/.workspace/worktrees/n003`, branch `codex/n003-operational-readiness`, head `6e8c125`.
+**Raiz usada nesta estação:** `<RAIZ>`, isto é, o valor de `git rev-parse --show-toplevel` do
+checkout principal desta máquina (o caminho literal vive só na evidência local: documento
+versionado não fixa caminho de estação). **Worktree da missão:**
+`<RAIZ>/.workspace/worktrees/n003`, branch `codex/n003-operational-readiness`.
 
 **Evidências (em `.workspace/`, fora do Git por desenho):** `<RAIZ>/.workspace/logs/n003/` —
 `baseline-smoke.json`, `baseline-fast.json`, `CP-02b-fast-after-fixes.json`,
@@ -565,19 +610,27 @@ poluiu o arquivo, e a evidência autoritativa é o stderr), `CP-07o-fast-6e8c125
 `checks-6e8c125.json`, `checks-6e8c125-latest.json`, `checks-6e8c125-final.json`,
 `checks-suites-6e8c125.json`, `checks-measurement-notes.md` (a cota esgotada e o que cada arquivo
 prova), `monitor-6e8c125-checks.output`,
-`pr40-now.json`, `prs-open.json`, `pr-body-n003.md`. Se alguma delas precisar existir em outra
-estação, deve ser movida para o diretório versionado correto e commitada — `.workspace/` não
-sincroniza.
+`pr40-now.json`, `prs-open.json`, `prs-list-final.json` (a lista que prova que a PR ainda não
+existe), `pr-body-n003.md`, `clean-validate.{sh,log}`, `clean-run-meta.txt` e os resultados de
+§O.1 (`clean-{smoke,fast,ciworkflows,e2e,audit,bundler,doctor,tenants}.{out,err}`). Se alguma delas
+precisar existir em outra estação, deve ser movida para o diretório versionado correto e commitada —
+`.workspace/` não sincroniza.
 
 **Para retomar:** `git fetch origin --prune`; conferir `git log --oneline 577f63ab..HEAD`; ler
 este relatório, depois [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) e
 [PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md) (itens técnicos 1–9, fila humana 10–13).
 
-**Pendências desta sessão que não devem ser dadas como feitas:** Submit da PR em Draft; leitura
-dos checks do head `6e8c125` (em andamento no fechamento) e dos checks `pull_request` após o
-Submit. **Já feitas nesta janela:** reexecução do `--fast` no head `6e8c125` (33 módulos / 512 /
-511 / 0 falhas / 1 skip) e os dois skips do tier pesado atribuídos por nome (§O); a equalização do
-guard que eliminaria um deles é a pendência técnica nº 9.
+**Pendências desta sessão que não devem ser dadas como feitas:** Submit da PR em Draft e, depois
+dele, a leitura dos checks do evento `pull_request` do head efetivo. **Já medidas nesta janela:** o
+head técnico `6e8c125` fechou **2/2 jobs `success`** no evento `push` (Ubuntu `11:39:18Z →
+12:19:39Z`, Windows `11:39:18Z → 12:37:36Z`), ou seja, o teto de 90 min sustentou a duração real do
+job que era cancelado aos 45 min; os cinco pushes documentais seguintes **foram medidos** e cada um
+disparou **dois jobs de render** (`ubuntu-latest` e `windows-latest`), confirmando que `docs/**` casa
+com o filtro de caminhos do gate — custo de runner por edição de texto, não falha; reexecução do
+`--fast` no head `6e8c125` (33 módulos / 512 / 511 / 0 falhas / 1 skip) e os dois skips do tier
+pesado atribuídos por nome (§O); a **revalidação em árvore limpa do head publicado** ( §O.1), que
+encerra a pendência **9b**; e a equalização do guard que eliminaria um dos skips do tier pesado, que
+segue como pendência técnica nº 9.
 
 **Nada foi feito nesta janela:** merge, push na `main`, alteração da PR #40, remoção de mídia
 órfã, publicação ou agendamento de campanha, alteração de segredos, billing ou branch protection, e
@@ -585,8 +638,8 @@ nenhuma API paga foi usada. **Cuidado para quem retomar:** a worktree `.workspac
 teve **edições concorrentes de outra sessão** (`tools/**`, sem commit) no fechamento — conferir
 `git status` antes de qualquer operação de índice, e não assumir que a árvore é sua (§O, leitura 5).
 
-Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido fora de
-`C:/Users/Usuario/Documents/GitHub/marcasalao-marketing`.
+Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido fora de `<RAIZ>` (a
+redação com o caminho real desta estação é exigida no **retorno da operação**, não neste arquivo).
 
 ---
 
@@ -614,7 +667,7 @@ Estados: **Concluído** / **Parcial** / **Pendente** / **Bloqueado** / **Não ve
 | Multimarca | Concluído | sim (5 tenants válidos, compilador agnóstico de marca, `TENANT_EXAMPLES`) | reprodutibilidade dos exemplos fora da estação | vincular exemplos a mídia versionada |
 | Segurança | Parcial | sim (6/6 workflows com `permissions`; guardas de path/symlink testados) | 21 ações por tag mutável, 0 por SHA; FFmpeg sem digest | pinar por SHA (decisão de manutenção) |
 | Licenças | Pendente | não reaberto nesta missão (inventário N-001) | 6 decisões do titular, incl. Arial × Arimo e LGPL/MPL | parecer humano; nada trocado sem verificação de licença |
-| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão; no fechamento o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`) | head `6e8c125` **com job Windows em aberto**; commits só-documentais **sem medição** (cota REST esgotada, §7.12); `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | reler o Windows de `6e8c125`, os pushes dos commits de `docs/**` e o evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` |
+| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão e **validado em CI**: no head técnico `6e8c125` os dois jobs do gate fecharam `success` — Ubuntu 40m21s, Windows 58m18s) | head publicado com runs de `push` **em andamento** (cada push só-documental dispara 2 jobs de render, medido); **nenhum** check `pull_request` antes do Submit; `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | reler a conclusão dos runs documentais e do head final, e o evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` (custo medido: 5 pushes de texto = 10 jobs de render) |
 | Portabilidade | Parcial | sim (worktree, logs, FFmpeg e caches dentro de `<RAIZ>`; `<RAIZ>` nos docs) | 19 arquivos versionados em `.workspace/devlogs/`; Python/Node fora do declarado | decidir devlogs; alinhar `engines` × estação ou a estação |
 | Onboarding | Bloqueado | sim (readiness `ready=True` com advisories; bloqueio reproduzido em clone) | mídia dos exemplos fora do Git → nenhuma estação nova produz vídeo | executar a decisão da pendência 5/J |
 | Documentação | Concluído | sim (6 auditorias + §7.10 + contexto atualizado + este relatório indexado) | nenhum | manter a política de governança documental |

@@ -295,9 +295,9 @@ Leituras que esses números sustentam:
   estado de `archives` desta estação — o mesmo achado auditado em
   [AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md),
   não uma regressão desta missão.
-- **`workspace_doctor` é escopado à estação, não ao worktree.** O JSON traz
-  `mainRoot: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing` e `workspaceRoot` dentro
-  dela: os 8 erros vêm de `.workspace/archives/operacao-resultado-23/...` da raiz principal,
+- **`workspace_doctor` é escopado à estação, não ao worktree.** O JSON traz `mainRoot` resolvendo
+  para `<RAIZ>` da estação (o checkout principal) e `workspaceRoot` dentro dela: os 8 erros vêm de
+  `.workspace/archives/operacao-resultado-23/...` da raiz principal,
   pasta que o checkout da missão não versiona nem altera. Por isso o `release_check --skip-ts`
   não pode terminar verde aqui **sem autorização para mexer nas mídias órfãs** — que a missão
   proíbe. É falha de ambiente/documentada em [contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md),

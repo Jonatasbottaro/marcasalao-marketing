@@ -432,7 +432,7 @@ Constatação da última varredura da API (`checks-6e8c125.json`, `checks-suites
 | --- | --- |
 | `ebc07da` | `Validar render local de prova` (46819393617, `cancelled`), `Validar interface Astryx do Video Studio` (46819393451, `success`), `Validar contratos da platform` (46819393557, `success`) |
 | `86157c5` | **só** `Validar render local de prova` (46866574824, `cancelled`) |
-| `6e8c125` | **só** `Validar render local de prova` (46873317521) — `ubuntu-latest · render real` **completed/`success`**, `windows-latest · render real` **`in_progress`** na última leitura (09:23Z) |
+| `6e8c125` | **só** `Validar render local de prova` (46873317521) — **2/2 `success`**: `ubuntu-latest · render real` `11:39:18Z → 12:19:39Z` e `windows-latest · render real` `11:39:18Z → 12:37:36Z`. O teto de 90 min sustentou o job que os 45 min cancelavam |
 
 Os três runs de `ebc07da` não significam que aquele SHA tem mais gates: o **push** que o trouxe
 carregava também os commits que tocaram `tools/video_studio.py`, o frontend do Studio e
@@ -473,3 +473,10 @@ medição, nunca evidência de ausência de gates.** Regras que a N-003 adotou:
    `gh` não está instalado; restou a REST não autenticada sob orçamento pequeno. Nenhuma
    credencial deve ser copiada para o projeto só para isso.
 4. Registrar a lacuna como pendência de leitura na fila, não como resultado.
+
+A lacuna foi fechada na janela seguinte (12:54Z em diante, `X-RateLimit-Remaining` de 59 a 53):
+cada um dos cinco commits só-documentais (`1e03673`, `07ff395`, `ccc91cd`, `44e140b`, `b685e37`)
+**tem** dois runs de `push` do gate de render, um por sistema, todos `in_progress` na leitura. O
+número de requisições da janela anterior não foi azar: ele foi consumido por `poll` de monitor.
+Cinco SHAs lidos uma única vez custaram cinco requisições e devolveram o que a hora anterior não
+devolveu. Consulta pontual por SHA é barata; laço de espera é caro.

@@ -17,8 +17,8 @@ secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
 | --- | --- |
 | `origin/main` | `f07c1c9a` — inalterada durante a operação (reconfirmado por `git fetch --prune`) |
 | PR #40 | `open`, **`draft: true`**, `merged: false`, head `577f63ab`, base `f07c1c9a`, `mergeable_state: clean`, 18 commits / 28 arquivos / +2062 / −74 |
-| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida); head técnica **`6e8c125`** (10 commits / 30 arquivos / +1.895 / −64), nivelada com `origin`; o commit seguinte desta branch é **só documentação** deste fechamento, com o `--smoke` reexecutado verde sobre ela |
-| PR desta operação | **empilhada em Draft, ainda não criada**: base `codex/nightly-consolidation-20261130`, head `codex/n003-operational-readiness`; o corpo está pronto e o Submit é do titular (a ferramenta de criação exige confirmação humana) |
+| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida) e nivelada com `origin`; pilha lida com `git log --oneline 577f63ab..HEAD` e `git diff --shortstat 577f63ab..HEAD` |
+| PR desta operação | **empilhada em Draft, ainda não criada**: base `codex/nightly-consolidation-20261130`, head `codex/n003-operational-readiness`; conferido na API no fechamento (a lista de PRs mais recentes para em #40). O corpo está pronto e o Submit é do titular (a ferramenta de criação exige confirmação humana) |
 | Worktree | `.workspace/worktrees/n003` (nome curto: `core.longpaths` segue desconfigurado nesta estação) |
 
 **Entregas de código/teste/CI (commits próprios, todos por push normal):**
@@ -90,10 +90,12 @@ desde `6e8c125` (tabela de gates em [../governanca/CI-E-PRS.md](../governanca/CI
 `3002bca` era menor que a duração medida do próprio job de render (70m29s Windows em `577f63ab`), e
 por isso **cancelou** o gate nos heads `ebc07da` e `86157c5` — anotado como "The job has exceeded the
 maximum execution time of 45m0s". Elevado para **90** em `6e8c125`, com piso travado por
-`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **Na última
-leitura útil, o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`: nenhum CI
-verde é declarado para o head final.** A cota REST não autenticada esgotou em seguida, então os
-commits só-documentais (`1e03673`, `07ff395`) ficaram sem medição de push (§7.12).
+`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **Medido na
+janela de fechamento (12:54Z): os dois jobs de `6e8c125` fecharam `success`** — Ubuntu 40m21s e
+Windows 58m18s. Isso valida a correção em CI nos dois sistemas, mas **não declara CI verde da
+pilha**: os pushes dos commits só-documentais (também medidos — cada um dispara dois jobs de render,
+todos `in_progress` na leitura) não concluíram e nenhum check `pull_request` existe antes do Submit
+da PR (§7.12).
 
 A cadeia canônica **não fecha verde nesta estação por estado de disco**: `release_check.py
 --skip-ts --json` devolve `ok: false` com 4 de 9 gates e aborta em `workspace_doctor`, cujos 8
