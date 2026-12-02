@@ -5,6 +5,28 @@ Base verificada deste cabeçalho: `origin/main` @ `f07c1c9aceb3f9f453147dd854c47
 01/12/2026. Seções abaixo disto são o estado vigente; seções anteriores permanecem como
 registro histórico da rodada em que foram escritas.
 
+## I-005 — Vivacidade da fila do Video Studio (02/12/2026)
+
+Base verificada desta seção: `origin/main` @ `a89604c5b5a861e9a2e80a74135e1a876ec038e8`
+(merge da PR #40, 02/12/2026). Estado: **implementado e testado na branch
+`codex/i005-queue-liveness`; não integrado à `main`.**
+
+- **Defeito I-22 corrigido:** exceção não prevista na fase de finalização de um render não
+  deixa mais o item preso em `running`. `run_once` captura, registra o traceback e liquida o
+  item pelo critério de evidência já usado no restart — promoção comprovada → `completed`;
+  sem prova → `interrupted` com `EXECUTION_ABORTED` (ou `INTERRUPTED_INCONCLUSIVE` na
+  reconciliação), inclusive quando a gravação do artefato de status também falha.
+- **Escopo da liquidação é por item:** um `running` de outra tentativa viva não é rebaixado,
+  e item já terminal não é reescrito por erro posterior.
+- **Nova suíte:** `tools/tests/test_studio_queue_finalization.py` (9 testes), registrada em
+  `RENDER_MODULES` — faixas passam a **smoke 28 / fast 32 / render 25 (união 57)**.
+- **Não alterado:** arquitetura audiovisual, motor HyperFrames, contrato de entrega, política
+  VIDEO CLEAN, `autoPublish`, produção de outras frentes. `recover_on_startup` continua a via
+  para o processo inteiro morto.
+- **Persiste fora do escopo:** watchdog para ausência de progresso (hang sem exceção).
+- Evidência, causa raiz, RED/GREEN e o incidente de limpeza com junção (FFmpeg) em
+  [../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md).
+
 ## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
 
 A pilha documentada nas seções HF-001 → HF-005.9 **foi integrada**. Os relatos anteriores a
