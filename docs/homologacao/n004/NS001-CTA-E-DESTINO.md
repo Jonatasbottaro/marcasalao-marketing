@@ -58,6 +58,8 @@ O desalinhamento tem três camadas independentes — corrigir uma não corrige a
 
 **Recomendação registrada (proposta, não decisão):** **C agora + B como condição para tráfego pago**; **A** só se a meta for qualitativa e o titular aceitar publicar com claims divergentes no destino; **D** permanece aberta enquanto a revisão da peça não terminar.
 
+> **Revisão de 02/12/2026 (posterior, no mesmo dia):** esta recomendação foi revista depois do inventário de rotas do site e da leitura da copy de destino. A raiz contém promessas vetadas pelo próprio guardrail (`no-show`, WhatsApp, automações, faturamento) e todas as páginas se apresentam como "Meu Salão". A raiz **não** deve receber tráfego nem CTA explícito. Ver [NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS-MATRIZ.md) §6, que substitui esta recomendação.
+
 ## 6. Mecânica de CTA por canal
 
 | Canal | Mecanismo correto | Condição para prometer |

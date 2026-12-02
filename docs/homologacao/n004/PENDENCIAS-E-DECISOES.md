@@ -32,12 +32,13 @@
 
 | # | Pendência | Evidência | Arquivo | Impacto | Solução sugerida | Depende da N-003? | Decisão humana? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P2-1 | Faixa AAC silenciosa nas 4 campanhas Multitrack | `factory-report.json`: `audioStreams: 1`, `aac`; `anullsrc` no runner | `MULTITRACK-HUB-HOMOLOGACAO.md` §4 | metadado enganoso; QA confunde silêncio com áudio | exportar `-an` sem trilha explícita (opção A) | **sim** | **sim** (aprovar política) |
-| P2-2 | `checklist-publicacao.json` declara `presentOnDisk: true` para MP4 ausente | 0 MP4 em `02-reels-shorts/deliveries/` | `INVENTARIO-CAMPANHAS.md` §3.1 | pacote parece completo quando não está | regenerar checklist com verificação de disco na leitura | **sim** (gerador) | não |
+| P2-1 | Faixa AAC silenciosa nas 4 campanhas Multitrack | `factory-report.json`: `audioStreams: 1`, `aac`; `anullsrc` no runner; clipe de 1 s medido em `-91,0 dB` | [`BRIEFING-AUDIO-SILENCIOSO-N003.md`](BRIEFING-AUDIO-SILENCIOSO-N003.md) | metadado enganoso; QA confunde silêncio com áudio | exportar `-an` sem trilha explícita (opção A), com critérios T1–T7 | **sim** | **sim** (aprovar política) |
+| P2-2 | `presentOnDisk: true` e `sha256_disk_ok: true` em 14/14 checklists, com 0/14 MP4 no disco | cruzamento checklist × disco em 02/12; sem `generatedAt` | [`CONTRATO-DISPONIBILIDADE-MIDIA.md`](CONTRATO-DISPONIBILIDADE-MIDIA.md) | pacote parece completo e íntegro quando não está | contrato de 4 estados (`versioned`/`local-only`/`missing`/`unverified`) com `checkedAt` | **sim** (gerador) | não |
 | P2-3 | Fluxo legado exige SRT onde a política não exige | `requireSrt: true` nos checklists; 14 manifestos com `srt` | `frame.md` (divergência registrada) | peças novas saem com SRT desnecessário | decidir se o preset legado muda ou se convive | **sim** | **sim** |
 | P2-4 | Documentação desatualizada em pontos operacionais | D3 fala em 30,0 s; `release_audit 7/7` (hoje 8 domínios); calendário default 4 semanas | `docs/checklist-decisoes-titular.md`, `docs/rastreio-utm.md` | confunde quem executa | corrigir na consolidação documental | não | não |
 | P2-5 | Preço e vagas da Multitrack envelhecem | "a partir de R$ 24,90", "vagas restantes" | `tenants/multitrack-hub/campaigns/camp-shorts-rateios-002.json` | peça desatualizada em pouco tempo | remover número volátil ou versionar com data | não | **sim** |
 | P2-6 | 56 slots sem aprovação e sem plano de onda | calendário 7 semanas | `04-legendas/calendario-editorial.json` | volume de trabalho sem prioridade | aprovar Onda 1 antes da Onda 2 | não | **sim** |
+| P2-7 | Validador de guardrails audita o roteiro inteiro, inclusive anotações técnicas | `_final` da v2.8: 0 violações na fala, 1 no arquivo ("No-show" entre parênteses) | [`NS001-NARRACAO-CORRIGIDA.md`](NS001-NARRACAO-CORRIGIDA.md) §1 | roteiro correto reprovado por nota de rodapé; falso positivo estrutural | separar bloco falado de metadados na validação, ou ignorar linhas de anotação | **sim** (validador) | não |
 
 ## 4. P3 — evolução futura
 
@@ -52,6 +53,8 @@
 | P3-7 | H.264 sintético bloqueado | HF-005.9 | investigar depois da v1 | N-003 |
 
 ## 5. Decisões humanas necessárias
+
+> Versão expandida, com alternativas, consequências e recomendação para cada decisão: [`DECISOES-HUMANAS-N004.md`](DECISOES-HUMANAS-N004.md). A tabela abaixo é o resumo; os identificadores são os mesmos.
 
 | ID | Pergunta | Opções | Bloqueia |
 | --- | --- | --- | --- |
