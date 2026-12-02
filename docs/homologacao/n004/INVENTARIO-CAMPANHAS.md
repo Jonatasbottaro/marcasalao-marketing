@@ -19,14 +19,14 @@ As duas camadas compartilham o nome "NS-001" e isso é uma armadilha real de ras
 
 | Campanha | Material existente | Versão | Estado | Pendências |
 | --- | --- | --- | --- | --- |
-| **NS-001** — Organização e visibilidade da agenda | Briefing v0.3 (28 KB); hooks H01–H15; roteiro-001 (7 cenas, 47,0 s); storyboard com tempos; matriz de veracidade (A1–A22); auditoria de identidade; matriz CTA/destino/UTM; 8 versões de peça (v1 → v2.8); legenda-rascunho; registro de aprovação; índice de entrega por versão | v2.8 é a mais recente versionada; v1 é a única com mídia presente nesta estação | Aprovação **de produção** em 24/11 (7 cenas/47,0 s, opção A de identidade, canais IG/FB/YT). Publicação **não** autorizada. v2.3–v2.8 mudaram o corte para 4 cenas/22,0 s e **não** têm aprovação | Master a definir; CTA/destino/bio/UTM (decisão 7); identidade opção A × `frame.md`; claims do destino; mídia de v2.7/v2.8 ausente |
+| **NS-001** — Organização e visibilidade da agenda | Briefing v0.3 (28 KB); hooks H01–H15; roteiro-001 (7 cenas, 47,0 s); storyboard com tempos; matriz de veracidade (A1–A22); auditoria de identidade; matriz CTA/destino/UTM; 8 versões de peça (v1 → v2.8); legenda-rascunho; registro de aprovação; índice de entrega por versão | v2.8 é a mais recente; os masters de v2 a v2.8 estão presentes nesta estação; a v1 (aprovada) não tem master local | Aprovação **de produção** em 24/11 (7 cenas/47,0 s, opção A de identidade, canais IG/FB/YT). Publicação **não** autorizada. v2.3–v2.8 mudaram o corte para 4 cenas/22,0 s e **não** têm aprovação | Master a definir; CTA/destino/bio/UTM (decisão 7); identidade opção A × `frame.md`; claims do destino; v1 sem mídia local |
 | **NS-002** — Jornada pública da cliente | Briefing (30 KB); hooks; roteiro-001; stories-001; variação H02 | rascunho | Aprovação editorial **parcial** (16/11) para avançar hooks e roteiro; capturas, gravação e publicação bloqueadas | Capturas com fixture; decisão de destino; nenhuma peça produzida |
 
 Fonte: [briefing NS-001](../../../00-briefings/campanhas/NS-001/briefing.md), [registro de aprovação](../../../00-briefings/campanhas/NS-001/REGISTRO-APROVACAO-2026-11-24.md), [briefing NS-002](../../../00-briefings/campanhas/NS-002/briefing.md).
 
 ## 3. Camada de fábrica — 5 tenants, 14 campanhas
 
-Todas têm contrato JSON validado, manifesto de entrega versionado, SRT e narração TXT versionados, storyboard PNG e pacote social por rede. **Nenhum MP4 está versionado** (política do repositório); a mídia existe apenas em `.workspace/archives/` da estação que renderizou — e nesta estação o diretório está vazio.
+Todas têm contrato JSON validado, manifesto de entrega versionado, SRT e narração TXT versionados, storyboard PNG e pacote social por rede. **Nenhum MP4 está versionado** (política do repositório); a mídia existe apenas em `.workspace/archives/` da estação que renderizou — e, para as campanhas de fábrica, o diretório está vazio nesta estação.
 
 | Tenant | Campanhas | Preset | Cenas / duração | Entrega versionada | Aprovação | Pendência principal |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Contagens conferidas no código e no acervo: 5 tenants, 14 campanhas, 56 slots e
 
 | Objeto | Geometria | Onde | Aprovação |
 | --- | --- | --- | --- |
-| NS-001 editorial, corte aprovado (v1) | 7 cenas, 47,0 s | `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v1/` + mídia em `.workspace/worktrees/ns001-resultado02/.workspace/tmp/ns001-resultado02/entrega-v1/` | produção aprovada em 24/11; publicação não |
+| NS-001 editorial, corte aprovado (v1) | 7 cenas, 47,0 s | `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v1/` (índice) + `.workspace/worktrees/ns001-resultado02/.workspace/tmp/ns001-resultado02/entrega-v1/` (caminho histórico, **ausente**) | produção aprovada em 24/11; publicação não |
 | NS-001 editorial, corte novo (v2.3–v2.8) | 4 cenas, 22,0 s | `editorial-v23/` … `editorial-v28/` | **sem** aprovação do corte |
 | NS-001 de fábrica | 6 cenas, 30,0 s | `tenants/marca-salao/campaigns/camp-saas-demo-ns001-agenda-001.json` | nenhuma |
 
@@ -91,3 +91,17 @@ Nenhuma aprovação cobre v2.3–v2.8: o registro de 24/11 descreve explicitamen
 2. A campanha mais próxima da homologação é a **NS-001**, e apenas na versão cujo master exista e cuja aprovação cubra o corte.
 3. Nenhuma campanha da fábrica tem briefing editorial próprio nem aprovação; elas servem como prova de escala multimarca, não como peça pronta para publicar.
 4. O que falta não é produção: é **decisão de objeto, destino, identidade e autorização**.
+
+## 8. Ordem recomendada para os primeiros pilotos
+
+Critérios: material disponível, maturidade editorial, risco, facilidade de homologação, utilidade para testar a plataforma e dependência de decisão humana.
+
+| Ordem | Piloto | Por que nesta posição | Pré-requisitos | Risco principal |
+| --- | --- | --- | --- | --- |
+| **1** | **NS-001 v2.8 + narração P-A** (Marca Salão) | única peça com briefing, roteiro, fontes, master presente e política clean; exercita o fluxo editorial completo | D-N1, D-N3, D-N4, D-N2 e nova aprovação do corte | ausência de aprovação do corte de 22 s |
+| **2** | **Multitrack Hub `camp-shorts-rateios-002`** | testa multimarca, política de áudio distinta e CTA específico de `/rateios` | correção do áudio (N-003), conferência de preço/vagas, aprovação editorial | faixa AAC silenciosa e dados voláteis |
+| **3** | **NS-002 — Jornada pública da cliente** | aprovação editorial parcial já existe; completaria a segunda campanha editorial | produzir peça, capturas e decidir destino | nenhuma peça produzida; capturas bloqueadas |
+| **4** | **Demais campanhas de fábrica** (11 restantes) | prova de escala; menor maturidade editorial | briefing próprio, aprovação, mídia e QA | volume sem prioridade e `presentOnDisk` enganoso |
+| **5** | **v1 (fallback)** | só se houver urgência e o titular aceitar o legado | recuperar o master; aceite escrito de legenda queimada + SRT | master ausente e política antiga |
+
+A ordem não autoriza publicação: cada piloto continua dependendo de D-N7 e do checklist de QA.

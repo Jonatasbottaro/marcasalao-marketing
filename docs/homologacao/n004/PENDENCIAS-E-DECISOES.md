@@ -1,6 +1,6 @@
 # Pendências e decisões — N-004
 
-- **Data:** 02/12/2026 · **Base:** `origin/main` @ `f07c1c9`
+- **Data:** 02/12/2026 · **Revisão 2 (fechamento):** 02/12/2026 · **Base:** `origin/main` @ `f07c1c9`
 - **Critério de severidade:** P0 bloqueia homologação/publicação; P1 é necessário para a primeira campanha; P2 é melhoria relevante; P3 é evolução futura.
 - **Regra:** item técnico de motor, gate ou CI pertence à **N-003** e aqui aparece apenas como dependência. Não há duplicação de escopo.
 
@@ -9,10 +9,10 @@
 | # | Pendência | Evidência | Arquivo | Impacto | Solução sugerida | Depende da N-003? | Decisão humana? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P0-1 | "NS-001" designa três peças diferentes (7 cenas/47 s, 4 cenas/22 s, 6 cenas/30 s) | mapa de versões; contrato da fábrica | `NS001-ANALISE-EDITORIAL.md` §4–§5 | nenhuma aprovação se refere a um objeto único | escolher objeto e registrar hash | não | **sim** (D-N1) |
-| P0-2 | Destino da campanha não existe em produção | `HEAD /conheca-a-agenda` → 404 em 02/12 | `NS001-CTA-E-DESTINO.md` §2 | CTA leva a erro; publicação inviável | decidir A/B/C/D | não | **sim** (D-N2) |
-| P0-3 | Raiz do site contradiz a campanha: "Meu Salão", planos pagos, claims vetados | leitura pública em 02/12; teste de 24/11 reprovado | `NS001-CTA-E-DESTINO.md` §3 | tráfego pago para página incoerente | landing própria (B) ou aceitar explicitamente (A) | não | **sim** |
-| P0-4 | Nenhum master de v2.7/v2.8 existe nesta estação; só a v1 tem mídia | pastas `.workspace/tmp/ns001-studio-bella-v*` ausentes; v1 presente | `NS001-ANALISE-EDITORIAL.md` §5 | não há o que revisar visualmente da versão mais recente | recompor/re-renderizar a partir do manifesto + fontes; ou transferir a mídia | **sim** (render) | não |
-| P0-5 | Narração da v2.8 viola guardrail ("no-show") e cita "Studio Bella" | `validate_text_against_guardrails` = 1 violação; texto da narração | `NS001-ANALISE-EDITORIAL.md` §7–§8 | impede aprovação editorial da v2.8 | reescrever a frase; decidir sobre "Studio Bella" | não | **sim** (D-N4) |
+| P0-2 | Destino da campanha não existe em produção | `HEAD /conheca-a-agenda` → 404 em 02/12 | `NS001-CTA-E-DESTINO.md` §2 | CTA leva a erro; publicação inviável | decidir D-N2-A/B/C/D | não | **sim** (D-N2) |
+| P0-3 | Raiz do site contradiz a campanha: "Meu Salão", planos pagos, claims vetados | leitura pública em 02/12; teste de 24/11 reprovado | `NS001-CTA-E-DESTINO.md` §3 | tráfego pago para página incoerente | landing própria (D-N2-A) ou sem destino (D-N2-C) | não | **sim** |
+| P0-4 | A v1 aprovada não tem master nesta estação; os masters de v2.7/v2.8 existem, mas são `local-only` | índice da v1 aponta para worktree `ns001-resultado02`, inexistente; hashes de v2.7/v2.8 recalculados | [`NS001-COMPARACAO-FINAL.md`](NS001-COMPARACAO-FINAL.md) §2 | não há mídia da peça aprovada; a candidata aderente à política está presente, mas não viaja entre estações | recuperar o master da v1; transportar a v2.8 para armazenamento versionado ou re-render determinístico | **sim** para publicar fora desta estação | **sim** (D-N1) |
+| P0-5 | Narração original da v2.8 viola guardrail ("no-show") e cita "Studio Bella"; o `_final` tem a fala limpa, mas mantém "No-show" em anotação técnica | `validate_text_against_guardrails` em 02/12/2026: 1 violação na v2.8 original; 1 no `_final`, só na nota | [`NS001-NARRACAO-CORRIGIDA.md`](NS001-NARRACAO-CORRIGIDA.md) §1 | impede aprovação editorial da v2.8 | adotar o texto do `_final` ou a proposta P-A; remover a anotação técnica | não | **sim** (D-N4) |
 | P0-6 | CTA/destino/bio/UTM sem decisão (decisão 7 do pacote de 24/11) | registro de aprovação, decisão 7 "PENDENTE" | `00-briefings/campanhas/NS-001/REGISTRO-APROVACAO-2026-11-24.md` | publicação bloqueada | decidir por canal e registrar URL | não | **sim** (D-N5) |
 | P0-7 | Aprovação de 24/11 cobre 7 cenas/47 s; v2.3–v2.8 não têm aprovação | registro de aprovação, decisão 3 | `NS001-ANALISE-EDITORIAL.md` §5 | "aprovado" não se aplica ao corte novo | nova aprovação para o corte de 22 s, se for o escolhido | não | **sim** |
 
@@ -23,7 +23,7 @@
 | P1-1 | Conflito de identidade: NS-001 usa paleta de feed contra o `frame.md` | `#025C5D`/`#EDFCF7` no manifesto × `frame.md` | `IDENTIDADE-MARCA-SALAO.md` §4 | peça aprovada e norma vigente divergem | escolher exceção (A), migração (B) ou revisão do frame (C) | não | **sim** (D-N3) |
 | P1-2 | Nenhum responsável editorial nomeado | briefing §1: "pendente de definição" | `00-briefings/campanhas/NS-001/briefing.md` | ninguém assina QA nem responde por prazo | nomear responsável | não | **sim** |
 | P1-3 | Briefing ainda diz "em validação" apesar da aprovação de 24/11 | briefing §1 × registro de aprovação | idem | leitor novo conclui que não há aprovação | adendo datado com o status real | não | **sim** (aprovar o adendo) |
-| P1-4 | Mídia não versionada e não portátil | MP4 da v1 só em worktree `.workspace`; v2.8 derivada | `INVENTARIO-CAMPANHAS.md` §3.1 | outra estação não reproduz a peça | definir transporte ou re-render determinístico | **sim** (política de mídia) | **sim** |
+| P1-4 | Mídia não versionada e não portátil | 0 MP4 rastreados; v2.7/v2.8 em `.workspace/tmp`; v1 `missing` | `INVENTARIO-CAMPANHAS.md` §3.1; `CONTRATO-DISPONIBILIDADE-MIDIA.md` §10 | outra estação não reproduz a peça; a v1 não pode ser revisada | definir transporte ou re-render determinístico; aplicar o contrato de estados | **sim** (política de mídia) | **sim** |
 | P1-5 | Link da bio `@marcasalao` não confirmado | AGENTS.md e D3 | `docs/checklist-decisoes-titular.md` D3 | "link na bio" não pode ser prometido | conferir no perfil na data | não | **sim** |
 | P1-6 | Legendas por rede são rascunho | `ADAPTACAO-CANAIS-E-UTM.md` §1 | idem | não há texto final para publicar | aprovar 3 legendas finais | não | **sim** |
 | P1-7 | Claims do destino sem fonte | site ao vivo; teste de 24/11 | `NS001-CTA-E-DESTINO.md` §3 | risco comercial e reputacional | remover ou lastrear no destino | não | **sim** |
@@ -33,7 +33,7 @@
 | # | Pendência | Evidência | Arquivo | Impacto | Solução sugerida | Depende da N-003? | Decisão humana? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P2-1 | Faixa AAC silenciosa nas 4 campanhas Multitrack | `factory-report.json`: `audioStreams: 1`, `aac`; `anullsrc` no runner; clipe de 1 s medido em `-91,0 dB` | [`BRIEFING-AUDIO-SILENCIOSO-N003.md`](BRIEFING-AUDIO-SILENCIOSO-N003.md) | metadado enganoso; QA confunde silêncio com áudio | exportar `-an` sem trilha explícita (opção A), com critérios T1–T7 | **sim** | **sim** (aprovar política) |
-| P2-2 | `presentOnDisk: true` e `sha256_disk_ok: true` em 14/14 checklists, com 0/14 MP4 no disco | cruzamento checklist × disco em 02/12; sem `generatedAt` | [`CONTRATO-DISPONIBILIDADE-MIDIA.md`](CONTRATO-DISPONIBILIDADE-MIDIA.md) | pacote parece completo e íntegro quando não está | contrato de 4 estados (`versioned`/`local-only`/`missing`/`unverified`) com `checkedAt` | **sim** (gerador) | não |
+| P2-2 | `presentOnDisk: true` e `sha256_disk_ok: true` em 14/14 checklists, com 0/14 MP4 no disco | cruzamento checklist × disco em 02/12/2026; sem `generatedAt` | [`CONTRATO-DISPONIBILIDADE-MIDIA.md`](CONTRATO-DISPONIBILIDADE-MIDIA.md) | pacote parece completo e íntegro quando não está | contrato de 4 estados (`versioned`/`local-only`/`missing`/`unverified`) com `checkedAt` | **sim** (gerador) | não |
 | P2-3 | Fluxo legado exige SRT onde a política não exige | `requireSrt: true` nos checklists; 14 manifestos com `srt` | `frame.md` (divergência registrada) | peças novas saem com SRT desnecessário | decidir se o preset legado muda ou se convive | **sim** | **sim** |
 | P2-4 | Documentação desatualizada em pontos operacionais | D3 fala em 30,0 s; `release_audit 7/7` (hoje 8 domínios); calendário default 4 semanas | `docs/checklist-decisoes-titular.md`, `docs/rastreio-utm.md` | confunde quem executa | corrigir na consolidação documental | não | não |
 | P2-5 | Preço e vagas da Multitrack envelhecem | "a partir de R$ 24,90", "vagas restantes" | `tenants/multitrack-hub/campaigns/camp-shorts-rateios-002.json` | peça desatualizada em pouco tempo | remover número volátil ou versionar com data | não | **sim** |
@@ -59,7 +59,7 @@
 | ID | Pergunta | Opções | Bloqueia |
 | --- | --- | --- | --- |
 | **D-N1** | Qual objeto é a NS-001? | v1 (47 s, aprovada, legado) · v2.8 (22 s, clean, sem aprovação) · arquivar e homologar outra | etapas 3–8 do piloto |
-| **D-N2** | Qual destino? | A raiz · B landing do PR #74 · C orgânico na raiz · D acervo | publicação e mensuração |
+| **D-N2** | Qual destino? | D-N2-A landing do PR #74 · D-N2-B `/para-empresas` · D-N2-C sem destino · D-N2-D raiz (reprovada) | publicação e mensuração |
 | **D-N3** | Identidade da NS-001 | A exceção petróleo/menta · B migrar para `frame.md` · C revisar o `frame.md` | render final |
 | **D-N4** | "Studio Bella" na comunicação? | remover · manter como demonstração declarada | narração |
 | **D-N5** | CTA por canal + link da bio | confirmar bio · URL completa no Facebook · descrição no YouTube | legenda final |

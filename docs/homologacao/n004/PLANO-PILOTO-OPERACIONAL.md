@@ -26,38 +26,38 @@
 | Evidência | registro datado com escopo |
 | Bloqueio | briefing ainda diz "em validação"; o registro de 24/11 é o que sustenta a aprovação — reconciliar o status no arquivo |
 
-### Etapa 2 — Roteiro e hook
-
-| Campo | Conteúdo |
-| --- | --- |
-| Entrada | hooks H01–H15; roteiro-001; storyboard com tempos |
-| Arquivos | `02-hooks/campanhas/NS-001/hooks.md`, `03-roteiros/campanhas/NS-001/roteiro-001.md`, `storyboard-001.md` |
-| Critério de aceite | 7 cenas/47,0 s (v1) ou 4 cenas/22,0 s (v2.3+) declaradas; cada frase mapeada a A1–A10; nenhuma frase em A12–A21 |
-| Responsável | operador editorial |
-| Evidência | matriz de veracidade aplicada, frase a frase |
-| Bloqueio | **decisão do objeto** (§3) |
-
-### Etapa 3 — Planejamento de produção
+### Etapa 2 — Planejamento de produção
 
 | Campo | Conteúdo |
 | --- | --- |
 | Entrada | decisão do objeto + política de identidade (opção A × `frame.md`) |
-| Arquivos | `IDENTIDADE-MARCA-SALAO.md`, `NS001-ANALISE-EDITORIAL.md` |
+| Arquivos | `IDENTIDADE-MARCA-SALAO.md`, `NS001-COMPARACAO-FINAL.md`, `NS001-ANALISE-EDITORIAL.md` |
 | Critério de aceite | versão-alvo, duração, paleta, tipografia e política de legendas registradas |
 | Responsável | titular |
 | Evidência | registro de decisão com data |
-| Bloqueio | conflito I-2 (paleta) não resolvido |
+| Bloqueio | D-N1 (objeto) e D-N3 (paleta) não resolvidas |
+
+### Etapa 3 — Roteiro e hook
+
+| Campo | Conteúdo |
+| --- | --- |
+| Entrada | hooks H01–H15; roteiro-001; storyboard com tempos; texto `_final` ou proposta P-A |
+| Arquivos | `02-hooks/campanhas/NS-001/hooks.md`, `03-roteiros/campanhas/NS-001/roteiro-001.md`, `storyboard-001.md`, `04-legendas/ns001_roteiro_001_v28_studio_bella_narracao_final.txt` |
+| Critério de aceite | 7 cenas/47,0 s (v1) ou 4 cenas/22,0 s (v2.3+) declaradas; cada frase mapeada a A1–A10; nenhuma frase em A12–A21; 0 violações no texto falado |
+| Responsável | operador editorial |
+| Evidência | matriz de veracidade aplicada, frase a frase + validador de guardrails |
+| Bloqueio | **decisão do objeto** (D-N1) |
 
 ### Etapa 4 — Assets
 
 | Campo | Conteúdo |
 | --- | --- |
-| Entrada | fontes versionadas da v2.7 (`editorial-v27/fontes/`: captura real, duas artes aprovadas, snapshot) **ou** mídia da v1 |
+| Entrada | fontes versionadas da v2.7 (`editorial-v27/fontes/`: captura real, duas artes aprovadas, snapshot) **ou** mídia da v1, se recuperada |
 | Arquivos | `editorial-v27/fontes/*`, `04-legendas/*` |
 | Critério de aceite | cada asset com origem, licença e SHA-256; recortes aprovados; nenhuma captura completa bloqueada |
 | Responsável | operador editorial |
 | Evidência | `asset-manifest` + proveniência |
-| Bloqueio | mídia da v2.8 é derivada e não está versionada; precisa ser recomposta |
+| Bloqueio | masters de v2.7/v2.8 em `.workspace/tmp` são local-only; a v1 está ausente; nenhum MP4 é versionado |
 
 ### Etapa 5 — Composição
 
@@ -74,12 +74,12 @@
 
 | Campo | Conteúdo |
 | --- | --- |
-| Entrada | VideoRequest v1 + mídia composta; `--clean` |
+| Entrada | VideoRequest da versão-alvo + mídia composta; `--clean` |
 | Arquivos | `editorial-v28/pedido-editorial-v28.video-request.json`, `tools/produce_video.py` |
 | Critério de aceite | 3 perfis, 1080×1920@30, 22,0 s, 0 streams de áudio, `captionsMode: clean`, hash registrado |
 | Responsável | técnico (N-003) |
 | Evidência | `delivery-manifest.json` + `ffprobe` + SHA-256 |
-| Bloqueio | reproduzir exatamente `8e2406f7…962fc`; divergência bloqueia a identificação do master |
+| Bloqueio | o master de referência existe com `8e2406f7…1962fc`; re-render só é necessário se o texto falado mudar. Divergência de hash bloqueia a identificação do master |
 
 ### Etapa 7 — QA
 
@@ -90,7 +90,7 @@
 | Critério de aceite | técnico completo; visual e editorial assinados por pessoa; 0 violações de guardrail |
 | Responsável | QA humano (visual/editorial); ferramenta (técnico) |
 | Evidência | checklist preenchido + `ffprobe` + capturas |
-| Bloqueio | narração v2.8 tem "no-show" (violação real) e cita "Studio Bella" |
+| Bloqueio | narração original da v2.8 tem "no-show" e cita "Studio Bella"; usar o `_final` ou a proposta P-A e remover a anotação técnica |
 
 ### Etapa 8 — Revisão e aprovação
 
@@ -120,8 +120,8 @@ O plano tem **um** ponto de bifurcação: qual peça é a NS-001.
 
 | Caminho | Peça | O que já existe | O que falta |
 | --- | --- | --- | --- |
-| **P1 — corte aprovado** | v1, 7 cenas/47,0 s | aprovação de produção, mídia presente, SRT, narração | aceitar legado (legendas queimadas + SRT); destino |
-| **P2 — política vigente** | v2.8, 4 cenas/22,0 s | manifesto, fontes, relatório técnico, narração | corrigir narração; recompor e re-renderizar; nova aprovação; destino |
+| **P1 — corte aprovado** | v1, 7 cenas/47,0 s | aprovação de produção, SRT, narração | **recuperar o master** (ausente nesta estação); aceitar legado (legendas queimadas + SRT); destino |
+| **P2 — política vigente** | v2.8, 4 cenas/22,0 s | manifesto, fontes, relatório técnico, **master presente**, narração | adotar o texto `_final`/P-A; nova aprovação; destino. Re-render só se o texto falado for regravado |
 
 Sem essa escolha, as etapas 4 a 8 não têm alvo.
 
@@ -133,8 +133,8 @@ Sem essa escolha, as etapas 4 a 8 não têm alvo.
 | Roteiro 7 cenas | sim, para P1 | não serve para P2 |
 | Manifesto v2.8 | sim, para P2 | fonte da composição |
 | Captura real + 2 artes aprovadas | sim | versionadas em `editorial-v27/fontes/` |
-| Narração v1 | sim | sem violações |
-| Narração v2.8 | **não** | "no-show" + "Studio Bella" + "sistema completo" |
+| Narração v1 | sim | 0 violações no texto falado; 1 falso positivo ("lembrete") na linha de checklist |
+| Narração v2.8 | **parcial** | o texto original tem "no-show" e "Studio Bella"; o `_final` tem a fala limpa, mas mantém "No-show" na anotação; P-A está pronta |
 | SRT v1 | sim, se P1 | SRT não é padrão no modo clean |
 | Pacote social | parcial | falta decisão de destino/UTM |
 | Portal de revisão | sim | ferramenta pronta |

@@ -16,6 +16,8 @@ Cruzamento de todos os pacotes de publicação com o disco desta estação:
 | Têm o MP4 em `path` (delivery) | **0** |
 | Têm o MP4 em `archivePath` (`.workspace/archives`) | **0** |
 
+Verificação repetida em 02/12/2026: 14 checklists, 14 entradas de vídeo, 14 com `presentOnDisk: true`, 0 MP4 presentes e 0 MP4 rastreados (`git ls-files '*.mp4'` = 0).
+
 Exemplo literal (`multitrack-hub/camp-shorts-rateios-002`):
 
 ```json
@@ -165,3 +167,13 @@ Regra de ouro: **nenhum consumidor decide por booleano isolado**; todos leem `st
 ## 10. Relação com a regra de portabilidade
 
 A regra do projeto é explícita: arquivo necessário em outra estação **não pode** viver só em `.workspace/`. O estado `local-only` é, portanto, sempre um estado **transitório e não publicável fora desta máquina** — e o contrato deve dizê-lo no dado, não na cabeça de quem lê.
+
+## 11. Aplicação imediata à NS-001
+
+| Objeto | Estado em 02/12/2026 | Consequência |
+| --- | --- | --- |
+| v1 (aprovada, 47,0 s) | **`missing`** — hash `78017b98…e7816d` e 2.138.950 bytes registrados no índice; arquivo ausente | não revisar nem publicar nesta estação; recuperar da estação que renderizou ou re-renderizar |
+| v2.7 (22,0 s) | **`local-only`** — 555.870 bytes, hash `86fe2a52…c46aae` | revisável nesta estação; não viaja sem transporte explícito |
+| v2.8 (22,0 s) | **`local-only`** — 325.969 bytes, hash `8e2406f7…1962fc` | revisável nesta estação; candidata à homologação, sujeita a D-N1 a D-N4 |
+
+Este é o primeiro caso real de uso do contrato: o documento versionado não pode afirmar "presente" sem `checkedAt`, e a v1 não pode ser lida como disponível só porque o índice antigo dizia que estava.

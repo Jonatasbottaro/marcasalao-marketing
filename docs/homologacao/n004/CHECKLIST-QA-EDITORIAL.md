@@ -32,6 +32,7 @@
 | T-12 | Nenhum caminho absoluto de máquina nos documentos/manifestos | busca | AGENTS.md |
 | T-13 | `autoPublish: false` no pacote | leitura | política do projeto |
 | T-14 | Sem PII real, credencial ou dado de cliente | inspeção | briefing §11 |
+| T-15 | Disponibilidade de mídia declarada com estado (`versioned`/`local-only`/`missing`/`unverified`) e `checkedAt` | leitura do manifesto/checklist | [`CONTRATO-DISPONIBILIDADE-MIDIA.md`](CONTRATO-DISPONIBILIDADE-MIDIA.md) §4 |
 
 Comandos de referência (não substituem a leitura do resultado):
 
@@ -63,7 +64,7 @@ python tools/release_audit.py --strict --json
 | E-02 | Cada frase tem lastro na matriz de veracidade (A1–A22) | frase → linha "Sim" |
 | E-03 | Nenhuma afirmação bloqueada (A12–A18, A20, A21) | lista da matriz |
 | E-04 | Roteiro coerente: hook → prova → CTA, sem salto | storyboard |
-| E-05 | Tom de voz: claro, prático, sem jargão nem sensacionalismo | §7 deste pacote |
+| E-05 | Tom de voz: claro, prático, sem jargão nem sensacionalismo | [IDENTIDADE-MARCA-SALAO.md](IDENTIDADE-MARCA-SALAO.md) §7 |
 | E-06 | CTA explícito e compatível com o destino | ver NS001-CTA-E-DESTINO |
 | E-07 | Destino responde 200, preserva UTM e cumpre o que o CTA promete | teste datado |
 | E-08 | Adequação ao formato e ao canal (duração, proporção, áreas seguras) | catálogo |

@@ -14,6 +14,8 @@ A auditoria anterior apontou a narração da v2.8 como portadora de uma violaç�
 | `ns001_roteiro_001_v28_studio_bella_narracao.txt` | usa "no-show" | 1 | 1 | o termo está na fala |
 | `ns001_roteiro_001_v28_studio_bella_narracao_final.txt` | usa "não compareceu" | **0** | **1** | o termo aparece só na **anotação técnica** "(Confirmado → Concluído → No-show)" |
 
+Verificação executada em 02/12/2026 com `validate_text_against_guardrails` do projeto, sobre os arquivos versionados.
+
 Ou seja: o roteiro `_final`, escrito depois, **já corrigiu a fala**; o que ainda reprova é a nota de rodapé que descreve o chip da interface em inglês. Duas consequências:
 
 1. **Editorial:** a fala do `_final` está limpa e é a base natural das propostas abaixo.
@@ -66,11 +68,11 @@ Mais curta, com mais respiro; o endcard usa a chamada oficial do Instagram ("Con
 | Cena | Texto | Palavras | Fala a 140 ppm |
 | --- | --- | --- | --- |
 | C1 | "Sua semana inteira na tela: horários, serviços e status." | 9 | 3,9 s |
-| C2 | "Confirmado, concluído ou não compareceu — cada atendimento, um status." | 10 | 4,3 s |
+| C2 | "Confirmado, concluído ou não compareceu — cada atendimento, um status." | 9 | 3,9 s |
 | C3 | "Escolha o profissional e acompanhe o dia dele." | 8 | 3,4 s |
 | C4 | "Marca Salão. Conheça o sistema e organize sua agenda." | 9 | 3,9 s |
 
-**Total:** 36 palavras · fala estimada 15,4 s · folga 6,6 s.
+**Total:** 35 palavras · fala estimada 15,0 s · folga 7,0 s.
 
 ## 4. Comparação
 
@@ -84,17 +86,32 @@ Mais curta, com mais respiro; o endcard usa a chamada oficial do Instagram ("Con
 | Custo de troca | **baixo** (mais perto do `_final`) | médio | médio |
 | Risco de virar "locução de tutorial" | baixo | **menor** | maior |
 
+### 4.1 Avaliação nas dez dimensões editoriais
+
+| Dimensão | P-A — Operacional direta | P-B — Pergunta do gestor | P-C — Marca e síntese |
+| --- | --- | --- | --- |
+| Tom comercial | descritivo, sóbrio; convite no fim | consultivo, começa pela dor | afirmativo, mais publicitário |
+| Clareza | alta: cada frase descreve um elemento visível | alta: pergunta → resposta → prova | alta, mas mais abstrata na abertura |
+| Naturalidade | **alta** (mais próxima do `_final`) | alta, com C1 apertada | média: "sua semana inteira na tela" é síntese, não fala espontânea |
+| Adequação à marca | alta: prática, sem promessa | alta: fala do cotidiano do gestor | alta: reforça o nome, tom de campanha |
+| Consistência com a imagem | **alta**: horário/serviço/status, chips e filtro | alta: a pergunta antecipa a agenda da semana | média: "semana inteira" pode soar maior que a cena |
+| Adequação à duração | 17,1 s em 22,0 s; folga 4,9 s | 17,1 s; C1 usa 5,6 s de 6,0 s | **melhor folga**: 15,0 s; 7,0 s livres |
+| Guardrails | 0 violações | 0 violações | 0 violações |
+| Risco de afirmação não comprovada | **baixo** | baixo | baixo; "semana inteira" é o mais exposto |
+| CTA | "Conheça o Marca Salão e organize seus atendimentos." | "Conheça o Marca Salão e organize a sua semana." | "Marca Salão. Conheça o sistema e organize sua agenda." |
+| Custo de adoção | **baixo** (reescrita mínima do `_final`) | médio | médio |
+
 ## 5. Validação executada
 
 ```
-python .workspace/tmp/n004/tools/validate_proposals.py
+python .workspace/tmp/n004/validate_proposals.py
 ```
 
-Resultado de 02/12/2026:
+Script local (não versionado), executado nesta estação em 02/12/2026. Resultado:
 
-- P-A: 0 violações, 4 cenas dentro da janela.
-- P-B: 0 violações, 4 cenas dentro da janela.
-- P-C: 0 violações, 4 cenas dentro da janela.
+- P-A: 40 palavras, fala estimada 17,1 s, **0 violações**, 4 cenas dentro da janela.
+- P-B: 40 palavras, fala estimada 17,1 s, **0 violações**, 4 cenas dentro da janela.
+- P-C: 35 palavras, fala estimada 15,0 s, **0 violações**, 4 cenas dentro da janela.
 - **RESULTADO: OK — 0 violações, todas as cenas cabem na janela.**
 
 O script roda `tools.tenant_validator.validate_text_against_guardrails` com `check_ui_elements=True`, o mesmo caminho usado pelo validador do projeto. Ele lê apenas o texto falado; o alerta do §1 vale para o arquivo de roteiro com anotações.

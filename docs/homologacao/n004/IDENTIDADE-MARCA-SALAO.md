@@ -47,7 +47,7 @@ O próprio `frame.md` separa os dois sistemas:
 - **Produção:** ComfyUI08 + guard de proveniência (`marcasalao_media_guard.py`).
 - **Regra explícita:** "Não misturar a paleta escura do vídeo com o teal/menta da arte de feed no mesmo quadro."
 
-As duas referências de qualidade publicadas mais recentes confirmam esse padrão: [2026-11-01 — troca de profissional](../../../marcas/marcasalao/posts/2026-11-01-troca-profissional-combinado/README.md) e 2026-10-31 — conforto também é cuidado (parede verde-petróleo, MS/tesoura, menta, CTA neutra).
+As duas referências de qualidade publicadas mais recentes confirmam esse padrão: [2026-11-01 — troca de profissional](../../../marcas/marcasalao/posts/2026-11-01-troca-profissional-combinado/README.md) e [2026-10-31 — conforto também é cuidado](../../../marcas/marcasalao/posts/2026-10-31-conforto-tambem-e-cuidado/README.md) (parede verde-petróleo, MS/tesoura, menta, CTA neutra).
 
 ## 4. A divergência central: NS-001 usa a paleta de feed no vídeo
 
@@ -104,7 +104,28 @@ O uso de Arimo é desvio declarado, não nova regra (registrado na leitura da HF
 | I-6 | Narração v2.8 cita "Studio Bella" | `ns001_roteiro_001_v28_studio_bella_narracao.txt` | editorial |
 | I-7 | CTA em imagem "Conheça a agenda…" × CTA de feed "Conheça o Marca Salão" | briefing NS-001 §12 × regra de arte quadrada | aceitável por formato; registrar |
 
-## 9. Checklist de identidade para homologação
+## 9. Matriz de identidade para as próximas campanhas
+
+Legenda da coluna "Decisão": **técnica** = correção objetiva, sem escolha de gosto; **estética** = direção de marca, exige titular; **registro** = apenas documentar o que já existe.
+
+| Elemento | Regra atual | Material existente | Divergência | Decisão |
+| --- | --- | --- | --- | --- |
+| Paleta de vídeo | `frame.md`: fundo `#121620`, acento `#F5C107` | v2.7/v2.8 usam `#025C5D` / `#EDFCF7` | I-2: peça usa o sistema de feed no vídeo | **estética** — D-N3 (exceção, migração ou revisão do frame) |
+| Paleta de feed | verde-petróleo `#073f40`, menta `#c8efe1`, papel `#f6faf7` | 17 posts publicados, incluindo as 2 referências | nenhuma nos posts recentes | registro — manter |
+| Tipografia | `frame.md` e `brand-kit.json` dizem "Arial" | composições entregam Arimo (OFL 1.1) | I-3: nome do contrato ≠ glifo entregue | **técnica** — registrar a família real e a licença; não é escolha estética |
+| Logotipo | headerOverlay `MARCA SALAO` no vídeo; monograma MS/tesoura no feed | asset do ComfyUI; `brand-kit.json` sem arquivo de logo | I-5: logo não está no brand-kit | **técnica** — incluir ponteiro/proveniência do asset |
+| Header | `#0E121C`, 170 px, badge `AGENDAMENTO ONLINE` | composições HyperFrames | nenhuma | registro — manter |
+| CTA na imagem | "Conheça o Marca Salão" (neutra, sem botão) | v1 usa "Conheça a agenda do Marca Salão" | I-7: CTA antigo por formato | **editorial** — aceitável na v1; novas peças seguem a regra vigente (D-N5) |
+| Nome comercial | Marca Salão na vitrine; Meu Salão é a experiência/PWA | site diz "Meu Salão" em todas as páginas | I-4: transição não explicada no destino | **estética/negócio** — D-N3 e D1 do checklist canônico |
+| Studio Bella | salão fictício de demonstração | capturas, fixture e narração da v2.8 | I-6: nome na fala pública | **editorial** — D-N4 (remover ou declarar) |
+| Legendas | modo clean: sem legenda queimada, sem SRT por padrão | v1 e v2–v2.7 com legenda queimada; v2.8 clean | legado × política | **técnica** — v2.8 é o padrão; v1 exige exceção escrita |
+| Áudio | 0 faixas (`-an`) | todos os masters NS-001 verificados com 0 áudio | nenhuma | registro — manter |
+| Hierarquia visual | badge → headline → subline; um foco por cena | composições e artes | não medida nesta rodada | **estética** — revisão visual humana |
+| Formatos | 9:16 1080×1920@30; derivados por perfil | masters NS-001 1080×1920@30 | nenhuma | registro — manter |
+
+**Separação obrigatória:** trocar "Arial" por "Arimo" no contrato é correção **técnica** (o glifo entregue é Arimo/OFL); escolher entre a paleta escura do `frame.md` e a paleta petróleo/menta da NS-001 é decisão **estética** do titular. A primeira não muda a aparência; a segunda muda.
+
+## 10. Checklist de identidade para homologação
 
 - [ ] Objeto da campanha definido (v1 × v2.8) e paleta correspondente escolhida.
 - [ ] Nenhuma ocorrência visual de "Meu Salão" fora do overlay, quando a regra for substituir.
@@ -116,7 +137,7 @@ O uso de Arimo é desvio declarado, não nova regra (registrado na leitura da HF
 - [ ] Áreas seguras respeitadas no 9:16 e nos derivados.
 - [ ] Aprovação visual humana registrada por versão exata.
 
-## 10. Decisões necessárias
+## 11. Decisões necessárias
 
 1. **I-2 / §4:** NS-001 é exceção (opção A) ou migra para o `frame.md`?
 2. **I-4:** manter overlay ou atualizar a identidade na origem (D1 de `docs/checklist-decisoes-titular.md`)?

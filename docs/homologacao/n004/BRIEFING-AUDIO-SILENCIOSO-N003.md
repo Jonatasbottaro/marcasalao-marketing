@@ -29,7 +29,7 @@ Sem renderizar campanha, o mecanismo se reproduz em 1 segundo:
   -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k .workspace/tmp/n004/probe/silencio.mp4
 ```
 
-Resultado medido:
+Resultado medido (reproduzido em 02/12/2026 nesta estação):
 
 ```
 stream 0: h264 (video)
@@ -111,3 +111,23 @@ Conclusão: a decisão de "garantir um stream" foi deliberada em algum momento. 
 
 - **Fez:** documentou o sintoma, reproduziu o mecanismo em 1 s, mediu o silêncio (`-91,0 dB`), localizou os dois caminhos de código, definiu critérios de aceite.
 - **Não fez:** não alterou `preset_runner.py`, `edit_link_reel.py`, contratos, schemas, workflows nem qualquer campanha.
+
+## 10. Impacto nas campanhas
+
+| Campanha | Hoje | Depois da opção A | Observação |
+| --- | --- | --- | --- |
+| `camp-shorts-completo-multitrack-001` | 1 AAC silencioso | 0 áudio; novo hash | exige re-render e nova aprovação |
+| `camp-multitrack-hub-002` | 1 AAC silencioso | 0 áudio; novo hash | idem |
+| `camp-shorts-rateios-002` | 1 AAC silencioso | 0 áudio; novo hash | idem; conferir preço/vagas |
+| `camp-shorts-stems-workflow-003` | 1 AAC silencioso | 0 áudio; novo hash | idem |
+| Outras 10 campanhas | 0 áudio | inalteradas | não são afetadas |
+
+Nenhum arquivo histórico é sobrescrito: a correção vale para renders novos, e os masters atuais permanecem como registro.
+
+## 11. Questões editoriais pendentes
+
+1. A peça da Multitrack deve ser muda (recomendação A) ou ter trilha licenciada?
+2. Se houver trilha, quem licencia, qual é a origem e como o manifesto registra `source: external`?
+3. O SRT legado (`requireSrt: true`) continua obrigatório nessas 4 campanhas ou passa a valer VIDEO CLEAN?
+4. Preço e "vagas restantes" de `camp-shorts-rateios-002` continuam válidos na data da publicação?
+5. Nenhuma das 4 campanhas tem aprovação editorial; quem assina o QA?

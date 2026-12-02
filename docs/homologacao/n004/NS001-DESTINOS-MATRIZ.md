@@ -100,16 +100,27 @@ Legenda: **✔** atende · **~** atende em parte · **✖** não atende
 
 **Nenhum destino existente está aprovado.** A ordem de proximidade é: **B** (aprovável quando existir) → **C** (aprovável depois de duas correções cirúrgicas) → **F** (aceitável como marca) → **A** (reprovado) → **D/E** (fora de escopo).
 
+As letras A–F são rótulos desta matriz técnica. A decisão canônica usa os IDs de [DECISOES-HUMANAS-N004.md](DECISOES-HUMANAS-N004.md):
+
+| Candidato desta matriz | ID canônico | Veredito |
+| --- | --- | --- |
+| B — `/conheca-a-agenda` (PR #74) | **D-N2-A** | único aprovável, hoje bloqueado por 404 |
+| C — `/para-empresas` | **D-N2-B** | aprovável após corrigir claim e identidade |
+| F — sem destino | **D-N2-C** | aceitável como campanha de marca |
+| A — raiz `/` | **D-N2-D** | reprovado para tráfego |
+| D — `/salons/studio-bella-demonstracao` | — | prova, não destino |
+| E — `/gestor` | — | não é destino público |
+
 ## 6. Correção da recomendação anterior
 
-O documento [NS001-CTA-E-DESTINO.md](NS001-CTA-E-DESTINO.md) §5 registrou, em 02/12, "C agora + B como condição para tráfego pago". Com o inventário de rotas e a leitura da copy, essa recomendação **não se sustenta** para a raiz: a página inicial não é apenas "nome divergente", é uma página com promessas vetadas e dados implausíveis. Publicar ali — mesmo organicamente, sem prometer link — cria uma jornada de busca que termina em contradição.
+O documento [NS001-CTA-E-DESTINO.md](NS001-CTA-E-DESTINO.md) §5 registrou, na primeira versão, "C agora + B como condição para tráfego pago". Com o inventário de rotas e a leitura da copy, essa recomendação **não se sustenta** para a raiz: a página inicial não é apenas "nome divergente", é uma página com promessas vetadas e dados implausíveis. Publicar ali — mesmo organicamente, sem prometer link — cria uma jornada de busca que termina em contradição.
 
 Recomendação revisada:
 
-1. **B** é o destino-alvo. Enquanto não existir, a campanha não deve prometer destino.
-2. **C** é o plano alternativo realista, condicionado a: trocar "Aumente seu faturamento" por benefício verificável, e reconciliar a identidade ("Marca Salão" como vitrine, "Meu Salão" como experiência) — trabalho no repositório do site, fora deste.
-3. **F** é o modo seguro de publicar a peça **sem** prometer chegada, e deve ser rotulado como campanha de marca, não de conversão.
-4. **A** não deve receber tráfego pago nem CTA explícito.
+1. **D-N2-A** (B nesta matriz) é o destino-alvo. Enquanto não existir, a campanha não deve prometer destino.
+2. **D-N2-B** (C nesta matriz) é o plano alternativo realista, condicionado a: trocar "Aumente seu faturamento" por benefício verificável, e reconciliar a identidade ("Marca Salão" como vitrine, "Meu Salão" como experiência) — trabalho no repositório do site, fora deste.
+3. **D-N2-C** (F nesta matriz) é o modo seguro de publicar a peça **sem** prometer chegada, e deve ser rotulado como campanha de marca, não de conversão.
+4. **D-N2-D** (A nesta matriz) não deve receber tráfego pago nem CTA explícito.
 
 ## 7. Caminho mínimo para aprovar cada candidato
 

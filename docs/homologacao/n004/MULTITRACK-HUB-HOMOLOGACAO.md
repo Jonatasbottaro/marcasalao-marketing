@@ -79,6 +79,16 @@ Não foi possível medir `mean_volume`/`max_volume` porque nenhum MP4 da Multitr
 
 Recomendação editorial: **A**. É a menor mudança de comportamento, elimina a ambiguidade e não impede uma trilha futura — quando houver trilha, ela entra normalmente. A implementação, os testes e a reexecução do tier de render são da N-003.
 
+### 4.6 Impacto nas campanhas
+
+| Grupo | Campanhas | Estado atual | Efeito de uma correção |
+| --- | --- | --- | --- |
+| Multitrack Hub | 4 (`camp-shorts-completo-multitrack-001`, `camp-multitrack-hub-002`, `camp-shorts-rateios-002`, `camp-shorts-stems-workflow-003`) | 1 stream AAC silencioso; nenhum master versionado | qualquer opção A/B exige **novo render** e novo hash; os arquivos atuais permanecem como histórico |
+| Demais tenants | 10 | 0 streams de áudio | não são afetadas |
+| QA e publicação | todas | `audioStreams: 1` pode ser lido como "tem áudio" | passa a valer `audio.source`/`ffprobe` como fonte de verdade |
+
+Nenhuma campanha é publicada ou re-renderizada por esta operação; a mudança de comportamento vale para renders novos.
+
 ## 5. Formatos
 
 | Perfil | Geometria | Uso nas campanhas |
@@ -132,3 +142,11 @@ Peça sugerida: `camp-shorts-rateios-002` — é a que tem CTA de destino mais e
 4. Verificação de preço e vagas contra o site (dados voláteis).
 5. Confirmação do link da bio `@multitrackhub` e do mecanismo de `/rateios`.
 6. Nenhum MP4 versionado: definir onde o master vive e como é transportado entre estações.
+
+## 9. Questões editoriais pendentes
+
+1. **Áudio:** a peça deve ser realmente muda (recomendação A) ou ter trilha licenciada? A política atual permite áudio, mas não obriga.
+2. **Preço:** "a partir de R$ 24,90" e "vagas restantes" precisam de conferência na data ou remoção.
+3. **CTA de rateios:** confirmar `https://multitrackhub.com.br/rateios` e o link da bio `@multitrackhub` antes de prometer acesso.
+4. **Aprovação:** nenhuma das 4 campanhas tem aprovação editorial registrada; a segunda homologação não pode começar por elas sem sign-off.
+5. **Identidade:** confirmar que os tokens do `brand-kit` (ciano/roxo, Arial) são os efetivamente entregues.

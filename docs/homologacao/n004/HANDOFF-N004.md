@@ -26,6 +26,9 @@
 | `CHECKLIST-QA-EDITORIAL.md` | cinco camadas de QA, com critérios e evidência por camada |
 | `PLANO-PILOTO-OPERACIONAL.md` | 9 etapas com entrada, arquivos, critério, responsável, evidência e bloqueio |
 | `PENDENCIAS-E-DECISOES.md` | P0–P3 com evidência, impacto, solução, dependência da N-003 e decisão humana; D-N1 a D-N7 |
+| `NS001-COMPARACAO-FINAL.md` | sete perguntas, inventário de mídia verificado, candidata para revisão |
+| `RELATORIO-FINAL-N004.md` | relatório final A–O |
+| `PR-BODY.md` | corpo pronto para a PR Draft |
 | `HANDOFF-N004.md` | este documento |
 
 ## 2. Método
@@ -41,15 +44,16 @@
 | Validação | Resultado |
 | --- | --- |
 | `git diff --check` | sem erros de whitespace |
-| Links relativos deste pacote | conferidos um a um (ver §6) |
+| Links relativos deste pacote | conferidos por script (ver §6) |
 | Referências a arquivos citados | conferidas contra o disco |
-| Contagens de campanhas/tenants | 5 tenants, 14 campanhas, 56 slots |
-| Versões da NS-001 | v1, v2, v2.1–v2.8 com duração, hashes e presença de mídia |
-| `validate_text_against_guardrails` | v1 limpo; v2.8 original com 1 violação ("no-show"); v2.8 `_final` com 1 violação só na anotação técnica; três propostas novas com **0 violações** |
-| FFprobe da v1 | 1080×1920, 30 fps, 47,0 s, 1 vídeo / 0 áudio |
+| Contagens de campanhas/tenants | 5 tenants, 14 campanhas, 56 slots, 42 pacotes sociais |
+| Versões da NS-001 | v1, v2, v2.1–v2.8 com duração, hashes e presença de mídia; **v1 ausente**, v2–v2.8 presentes |
+| `validate_text_against_guardrails` | v1 SRT 0; v1 narração 1 falso positivo ("lembrete" em checklist); v2.7/v2.8 original 1 real ("no-show"); `_final` 1 só na anotação técnica; P-A/P-B/P-C **0 violações** |
+| FFprobe dos masters | v2–v2.8: 1080×1920, 30 fps, 1 vídeo / 0 áudio; v1 não medido (arquivo ausente) |
 | Reprodução do áudio silencioso | clipe de 1 s: 1 stream AAC, `mean_volume = max_volume = -91,0 dB` |
-| HTTP do destino (GET) | `/conheca-a-agenda` 404; `/` 200; `/para-empresas` 200; `/salons/studio-bella-demonstracao` 200; `/gestor` 200 (login) |
-| Checklists × disco | 14/14 com `presentOnDisk: true`; 0/14 com MP4 no disco |
+| HTTP do destino (GET) | `/conheca-a-agenda` 404; `/` 200; `/para-empresas` 200; `/salons/studio-bella-demonstracao` 200; `/gestor` 200 (login); `/precos` 404 |
+| Checklists × disco | 14/14 com `presentOnDisk: true`; 0/14 com MP4 no disco; 0 MP4 rastreados |
+| PR existente para a head | **0 resultados** na busca do GitHub em 02/12/2026 |
 | Escopo de arquivos alterados | apenas `docs/homologacao/n004/**` |
 
 Não executados, por decisão de escopo: suíte completa, render, gates de release, publicação.
@@ -61,12 +65,12 @@ Não executados, por decisão de escopo: suíte completa, render, gates de relea
 | Item | Valor |
 | --- | --- |
 | Branch | `codex/n004-campaign-readiness` |
-| SHA final | `83cc247` (2 commits sobre `f07c1c9`) |
+| SHA de partida | `7eec740` (3 commits sobre `f07c1c9`) |
 | Base necessária | `main` @ `f07c1c9` |
-| PR | **ainda não criada** — não há `gh` instalado, nenhum token em variável de ambiente e nenhuma sessão GitHub no navegador |
+| PR | **ainda não criada** — busca no GitHub em 02/12/2026 retornou 0 resultados para a head; o `gh` portátil (2.63.2) existe em `.workspace/tools/gh`, mas não está autenticado; o navegador não tem sessão GitHub |
 | Link de criação | `https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...codex/n004-campaign-readiness?expand=1` |
 | Título sugerido | `docs(homologacao): pacote N-004 de prontidão de campanhas` |
-| Corpo | `.workspace/tmp/n004/pr/PR-BODY.md` (local, não versionado) |
+| Corpo | [`PR-BODY.md`](PR-BODY.md) (versionado nesta branch) |
 
 A criação da PR exige uma ação autenticada do titular. O bloqueio é de credencial, não de conteúdo: branch enviada, diff conferido, 15 documentos no lugar.
 
@@ -89,4 +93,4 @@ Todos os links deste pacote são relativos ao repositório. Arquivos de mídia e
 
 ## 7. Próxima ação segura
 
-Ler `PENDENCIAS-E-DECISOES.md` §5 e responder **D-N1** (qual objeto é a NS-001). É a única decisão que destrava as etapas 3 a 8 do piloto; as demais podem ser tomadas em paralelo, mas nenhuma publicação ocorre antes de D-N2, D-N5, D-N6 e D-N7.
+Ler `PENDENCIAS-E-DECISOES.md` §5 e responder **D-N1** (qual objeto é a NS-001). É a única decisão que destrava as etapas 2 a 8 do piloto; as demais podem ser tomadas em paralelo, mas nenhuma publicação ocorre antes de D-N2, D-N5, D-N6 e D-N7.

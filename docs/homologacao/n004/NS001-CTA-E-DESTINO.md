@@ -18,7 +18,7 @@ O briefing é explícito: o painel `/gestor` **não** é destino público (exige
 
 | URL | Resultado | Método |
 | --- | --- | --- |
-| `https://marcasalao.com.br/conheca-a-agenda` | **HTTP 404** | requisição HEAD, sem sessão |
+| `https://marcasalao.com.br/conheca-a-agenda` | **HTTP 404** | GET sem sessão; o 404 também foi confirmado por HEAD |
 | `https://marcasalao.com.br/` | HTTP 200 | idem |
 | `https://marcasalao.com.br/gestor` | HTTP 200 (tela de acesso) | idem; não é destino público |
 
@@ -49,14 +49,16 @@ O desalinhamento tem três camadas independentes — corrigir uma não corrige a
 
 ## 5. Alternativas de destino
 
+> **Nomenclatura canônica:** os IDs abaixo são os mesmos de [DECISOES-HUMANAS-N004.md](DECISOES-HUMANAS-N004.md) (D-N2). A numeração antiga A–D deste documento foi substituída porque entrava em conflito com a matriz de destinos e com o pacote de decisões.
+
 | Alternativa | O que é | Esforço | Risco | Impacto comercial |
 | --- | --- | --- | --- | --- |
-| **A — publicar apontando para a raiz** | Peça atual → `https://marcasalao.com.br` | baixo (só o titular; zero desenvolvimento) | médio: raiz responde 200, mas mantém claims sem fonte e nome divergente; UTM não persiste e não há evento de conversão | aprendizagem de copy e prova de demanda **sem medir conversão** |
-| **B — integrar o PR #74 e usar `/conheca-a-agenda`** | Landing própria + UTM + evento `registration_completed` | alto e externo a este repositório (78 arquivos, +4.743/−461; revisão, CI, merge, deploy) | baixo no produto; médio no processo (deploy em produção) | **única alternativa que torna a NS-001 mensurável de ponta a ponta** |
-| **C — orgânico na raiz enquanto o #74 é integrado** | Publicar sem verba, sem prometer link na bio | baixo (fluxo manual vigente) | baixo; risco é ler orgânico como prova de conversão | mantém presença e referência de qualidade, sem distorcer performance |
-| **D — não publicar; NS-001 como acervo** | Homologar a próxima peça | nenhum pré-requisito externo | baixo técnico, alto em oportunidade | nenhum no curto prazo |
+| **D-N2-A — landing `/conheca-a-agenda` (PR #74)** | Landing própria + UTM + evento `registration_completed` | alto e externo a este repositório (78 arquivos, +4.743/−461; revisão, CI, merge, deploy) | baixo no produto; médio no processo (deploy em produção) | **única alternativa que torna a NS-001 mensurável de ponta a ponta** |
+| **D-N2-B — `/para-empresas` corrigida** | Página B2B existente, depois de trocar o claim de faturamento e reconciliar a identidade | médio (edição no repositório do site) | médio enquanto a copy não for corrigida | alternativa realista se a landing não avançar |
+| **D-N2-C — sem destino (CTA de marca)** | Peça convida sem prometer chegada; descoberta por busca | baixo (fluxo manual vigente) | baixo; não mede conversão | mantém presença sem distorcer performance |
+| **D-N2-D — raiz `/`** | Peça atual → `https://marcasalao.com.br` | baixo (só o titular) | **reprovado**: claims vetados, nome divergente, dado implausível (1.1★), UTM não persiste | aprendizagem de copy **sem medir conversão**; não recomendado |
 
-**Recomendação registrada (proposta, não decisão):** **C agora + B como condição para tráfego pago**; **A** só se a meta for qualitativa e o titular aceitar publicar com claims divergentes no destino; **D** permanece aberta enquanto a revisão da peça não terminar.
+**Recomendação (proposta, não decisão):** **D-N2-A como alvo; D-N2-C até A existir; D-N2-B como plano B** se a landing não avançar em duas semanas. **D-N2-D não deve receber tráfego nem CTA explícito.**
 
 > **Revisão de 02/12/2026 (posterior, no mesmo dia):** esta recomendação foi revista depois do inventário de rotas do site e da leitura da copy de destino. A raiz contém promessas vetadas pelo próprio guardrail (`no-show`, WhatsApp, automações, faturamento) e todas as páginas se apresentam como "Meu Salão". A raiz **não** deve receber tráfego nem CTA explícito. Ver [NS001-DESTINOS-MATRIZ.md](NS001-DESTINOS-MATRIZ.md) §6, que substitui esta recomendação.
 
@@ -86,7 +88,7 @@ Sem D2 e sem evento, publicar gera cliques e nenhuma conversão atribuível. Reg
 ## 8. Decisões necessárias (humanas)
 
 1. **Qual objeto** é a peça (7 cenas/47 s ou 4 cenas/22 s) — ver [NS001-ANALISE-EDITORIAL.md](NS001-ANALISE-EDITORIAL.md).
-2. **Qual destino**: raiz (A/C), landing do #74 (B) ou acervo (D).
+2. **Qual destino**: D-N2-A (landing do #74), D-N2-B (`/para-empresas` corrigida), D-N2-C (sem destino) ou D-N2-D (raiz, reprovada).
 3. **Aceitar ou não** os claims e o nome "Meu Salão" na página de destino antes de enviar tráfego.
 4. **Ferramenta de analytics e evento de conversão** (D2), com prova ponta a ponta.
 5. **Confirmar o link da bio** `@marcasalao` na data da publicação (D3).
