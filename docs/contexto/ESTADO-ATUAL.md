@@ -5,6 +5,110 @@ Base verificada deste cabeçalho: `origin/main` @ `f07c1c9aceb3f9f453147dd854c47
 01/12/2026. Seções abaixo disto são o estado vigente; seções anteriores permanecem como
 registro histórico da rodada em que foram escritas.
 
+## N-003 — Consolidação e preparação operacional (02/12/2026)
+
+Missão autônoma de **finalização** (não de feature), autorizada pelo titular sobre a base da
+PR #40. Nada foi mesclado, publicado, agendado ou implantado; nenhuma proteção de branch,
+secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
+
+**Base de trabalho (lida em Git/API nesta estação):**
+
+| Objeto | Valor |
+| --- | --- |
+| `origin/main` | `f07c1c9a` — inalterada durante a operação (reconfirmado por `git fetch --prune`) |
+| PR #40 | `open`, **`draft: true`**, `merged: false`, head `577f63ab`, base `f07c1c9a`, `mergeable_state: clean`, 18 commits / 28 arquivos / +2062 / −74 |
+| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida) |
+| Worktree | `.workspace/worktrees/n003` (nome curto: `core.longpaths` segue desconfigurado nesta estação) |
+
+**Entregas de código/teste/CI (commits próprios, todos por push normal):**
+
+- `e1944a9` — quatro defeitos de layout do Studio **medidos em Chromium** corrigidos (duplo
+  contêiner de scroll, painel de detalhes fixo, checkbox de 13 px e link de 21 px contra o piso
+  de 24 px da WCAG 2.5.8), mais o piso de grade que estourava 320 px:
+  `tools/studio/frontend/src/components/WorksAndProjectsTab.jsx`,
+  `tools/studio/frontend/src/styles/studio-astryx.css`, `tools/studio/style.css`,
+  `tools/video_studio.py`.
+- `59c3319` — a **matriz de 7 larguras (320/360/390/430/768/1024/1440) × 3 abas** virou
+  assersção do gate de navegador (`tools/tests/ci_studio_astryx_browser.py`, +147/−6). As
+  larguras são as exigidas nominalmente pelo briefing, não uma amostra escolhida depois.
+- `3002bca` — `timeout-minutes` nos workflows que não tinham e `permissions: contents: read`
+  no `video-preview.yml`; `docs/governanca/CI-E-PRS.md` atualizado na mesma entrega. As 21
+  referências `uses:` por tag mutável **não** foram pinadas por SHA: mudança de supply chain
+  exige decisão do titular.
+- `768cb2b` — `tools/release_audit.py` passou a **medir a faixa de áudio no MP4** e comparar com
+  a declaração do manifesto (`error AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO`,
+  `warning AUDIO_NAO_MEDIDO` quando o ffprobe não mede), com teste determinístico por
+  monkeypatch. Antes, um MP4 com trilha AAC sob `allowAudioTrack: false` passava enquanto o
+  hash conferisse. Neutralidade verificada no repositório real: saída idêntica antes/depois
+  (8 erros `MIDIA_ORFA`, 84 avisos `MIDIA_AUSENTE`).
+- `cb4f1c5` — `test_tenant_contracts.test_10` restringe os dois schemas interpretados pelo
+  Python (`schemas/brand-kit`, `schemas/guardrails`) ao vocabulário de keywords que
+  `tenant_validator` executa de fato; um `$ref`/`anyOf` acrescentado seria ignorado em silêncio.
+
+**Auditorias escritas nesta operação (fontes novas, indexadas em
+[../README.md](../README.md) §3):**
+[AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md](../auditorias/AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md),
+[AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md](../auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md),
+[AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md),
+[AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](../auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md),
+[AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md).
+A NS-001 recebeu uma seção aditiva com o estado re-lido na API em
+[../auditorias/NS-001-PRONTIDAO-COMERCIAL.md](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10, e
+a **N-003A** virou pacote de decisão versionado em
+[PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md)
+(estado na API, **8/8 checks `success` no SHA exato `577f63ab`**, procedimento de merge com método e
+rollback, plano pós-merge, riscos e o que o merge não resolve). Nenhuma dessas ações foi executada.
+
+**Gates executados nesta estação (evidência em `<RAIZ>/.workspace/logs/n003/`, fora do Git):**
+`--smoke` 28 módulos / 438 testes / 0 falhas / 1 ignorado; `--fast` baseline 32 / 490 / 0 / 2,
+após as correções 32 / 506 / 505 aprovados / 1 ignorado e **no fechamento, sobre a árvore final,
+32 / 508 / 507 aprovados / 1 ignorado / 336,0 s**, todos `ok: true`; `--render` 24 módulos /
+365 testes / **1 falha** / 2 ignorados / 2.552,6 s (`ok: false`). A única falha do tier é
+**ambiental e causada por esta própria sessão**: três templates e um work que criei ao operar o
+Studio no Chromium ficaram em `<RAIZ>/.workspace/studio/` e quebraram a asserção de lista vazia de
+`test_studio_templates.test_05`. Removidos os artefatos, o módulo reexecuta `Ran 6 tests / OK`
+(sem skip). CP-07 §6 registra o fato, a causa e o acoplamento estrutural por trás dele. As faixas
+contratuais 28/32/24 (união 56) estão na tabela de gates de
+[../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md).
+
+A cadeia canônica **não fecha verde nesta estação por estado de disco**: `release_check.py
+--skip-ts --json` devolve `ok: false` com 4 de 9 gates e aborta em `workspace_doctor`, cujos 8
+erros `MIDIA_ORFA` apontam para `.workspace/archives/operacao-resultado-23/…` da **raiz principal**
+(o doctor é escopado à estação, não ao worktree). Remover essas mídias não é autorizado, então os
+gates 6–9 foram corridos individualmente: `release_audit --strict` reprovando pelos mesmos 8
+`MIDIA_ORFA` e 84 `MIDIA_AUSENTE` do baseline (as três corridas compartilham o SHA-256
+`e14cb4a5…`), `publish_bundler verify --all` `ok: true` com `checkedCount: 0` (estação sem bundles
+é ok por desenho), `--fast` acima e `python -m unittest discover -s tests/e2e -v` com
+`Ran 5 tests in 34.304s / OK`. Nada disso autoriza concluir que o gate de áudio foi exercitado com
+mídia real na estação: a prova da correção é o teste do §5 da auditoria de QA, que mede divergência
+declarada × arquivo sem depender de FFmpeg.
+
+
+**Achados que permanecem abertos (registrados, não corrigidos nesta janela):**
+
+- `tools/run_tests.py` **não** define nem encaminha `REQUIRE_RENDER`: `--render` pode terminar
+  `ok: true` sem exportação real numa estação sem FFmpeg. O CI não tem essa brecha porque fixa
+  a flag no passo de suíte completa.
+- `tools/produce_video.py:390-398` emite `failureCode: null` no caminho de exceção do perfil
+  (`:689-698`): a razão da falha só existe como texto humano em `error`.
+- O Video Studio tem **uma loja por estação** (`<RAIZ>/.workspace/studio/`), e uma asserção do
+  tier `--render` lê esse estado real: operar o Studio à mão na mesma worktree entre execuções do
+  gate gera vermelho sem regressão (provado nesta janela, §6 da auditoria de QA). A correção é raiz
+  de loja por teste, não afrouxar a asserção.
+- O gate 7 da cadeia (`publish_bundler.py verify --all`) **aprova sem verificar nada** numa
+  estação sem bundles: `{"ok": true, "checkedCount": 0}`. É o comportamento declarado pelo próprio
+  código (`tools/publish_bundler.py:594`), não um bug — mas ler só `ok` transforma "não há bundle
+  quebrado aqui" em "empacotamento validado". A cobertura real vem de `test_publish_pack.py` e do
+  CI; o `checkedCount` precisa aparecer na evidência do PR.
+
+- Nenhum `.mp4` das entregas está versionado (`git ls-files "*.mp4"` = 0) e esta worktree não
+  tem mídia em disco (`find 02-reels-shorts/deliveries -name "*.mp4"` = 0): a estação que
+  renderizou é a única detentora da prova audiovisual, e o `release_audit --strict` não a
+  substitui num clone limpo.
+- A `main` segue sem required checks (opção C decidida pelo titular), e os workflows do
+  `Salao02` usam `[skip actions]` no histórico recente — "merge limpo" não é "CI validada no
+  SHA de destino".
+
 ## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
 
 A pilha documentada nas seções HF-001 → HF-005.9 **foi integrada**. Os relatos anteriores a
@@ -2055,10 +2159,12 @@ A convenção `.worktrees/` proposta pela branch `codex/registra-areas-de-trabal
 
 ## Próximo passo
 
-> **Nota de datação (01/12/2026).** As três seções abaixo ("Próximo passo", "O que não fazer
+> **Nota de datação (02/12/2026).** A prioridade vigente é a seção **N-003** no topo deste
+> arquivo; **N-001** (01/12) permanece o registro da integração da pilha HyperFrames.
+> As três seções abaixo ("Próximo passo", "O que não fazer
 > agora" e "O que esta atualização não verificou") descrevem a rodada de 11–12/11/2026, anterior
-> à migração HyperFrames. A prioridade vigente é a seção **N-001** no topo deste arquivo e o
-> índice de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
+> à migração HyperFrames. O índice de prioridades de trabalho está em
+> [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
 > sido liberados (por exemplo o render local de prova, hoje integrado e na `main`) não exigem
 > mais a autorização separada mencionada.
 

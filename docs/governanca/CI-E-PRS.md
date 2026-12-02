@@ -137,7 +137,11 @@ após o merge está em §7 deste arquivo.
 
 - Os testes de `marcas/marcasalao/comfyui/{guard_tests,tests}/` não são cobertos por nenhum
   workflow nem por nenhuma faixa do runner.
-- `video-preview.yml` não dispara em push (seção 1) e não declara `permissions:`.
+- ~~`video-preview.yml` não dispara em push (seção 1) e não declara `permissions:`.~~
+  **Parcialmente resolvido em 02/12/2026 (N-003, commit `3002bca`):** recebeu
+  `permissions:` explícito (`contents: read` + `actions: write`) e `timeout-minutes: 15`. O gatilho
+  continua só em `release` e em `.mp4` rastreado — que o gate de higiene proíbe —, então o "não
+  dispara em push" é **intencional**, não lacuna; ver seção 1.
 - Não há verificação documental automatizada no CI (proposta em
   [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, pendente de decisão).
 - `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
@@ -294,6 +298,14 @@ executado num workflow sem filtro, ou um contexto de nome fixo que apenas leia o
 gates, mantendo os nomes atuais estáveis antes de exigir qualquer um deles.
 
 ### 7.6 Supply chain e permissões
+
+> **Atualização de 02/12/2026 (N-003, commit `3002bca`):** os dois bullets abaixo sobre
+> `permissions` e `timeout-minutes` descrevem a base de 01/12 e **não são mais o estado vigente**.
+> Hoje os **seis** workflows têm `permissions:` explícito no topo e **todos os seis** têm
+> `timeout-minutes` no job que executa (45/45/30/20/15/15 — conferido por varredura em
+> `.github/workflows/`). As 21 referências `uses:` continuam **0 pinadas por SHA**. Detalhe e
+> motivação na seção 1 e em
+> [AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md).
 
 - **21 referências `uses:`** nos workflows: **0 pinadas por SHA**, 21 por tag maior mutável
   (`actions/checkout@v4` ×6, `setup-node@v4` ×5, `setup-python@v5` ×3, `upload-artifact@v4` ×3,

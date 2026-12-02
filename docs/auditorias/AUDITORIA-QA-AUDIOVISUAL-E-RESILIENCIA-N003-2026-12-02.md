@@ -1,0 +1,321 @@
+# Auditoria de QA audiovisual, exportação e resiliência — N-003 CP-07
+
+Data: 2026-12-02. Branch: `codex/n003-operational-readiness` (empilhada sobre a base da
+PR #40, head da #40 = `577f63ab`). Escopo: o que os tiers de teste cobrem **de fato** de
+exportação de mídia e de comportamento sob falha, e uma cegueira real do gate
+`release_audit` quanto à faixa de áudio — medida com arquivo em disco, corrigida e coberta
+por teste. Cada número abaixo vem de comando executado nesta estação; evidências brutas em
+`<RAIZ>/.workspace/logs/n003/` (fora do Git).
+
+## 1. Inventário medido dos três tiers
+
+`tools/run_tests.py` classifica módulos, não testes. As listas são contrato
+(`tools/run_tests.py:61-121`): `FAST_MODULES` tem 32 nomes, `RENDER_MODULES` tem 24, e
+`SMOKE_MODULES` é **derivada** — `FAST_MODULES` menos os 4 `HEAVY_CONTRACT_MODULES`
+(`test_release_audit`, `test_studio_mcp`, `test_studio_connections`, `test_editorial_qa`),
+ou seja 28. A derivação é a garantia de que smoke nunca diverge do fast por edição manual.
+
+| Tier | Módulos | Testes | Falhas | Ignorados | Duração | Arquivo de evidência |
+| --- | --- | --- | --- | --- | --- | --- |
+| `--smoke` | 28 | 438 | 0 | 1 | 98,6 s | `baseline-smoke.json` |
+| `--fast` (baseline, antes das correções N-003) | 32 | 490 | 0 | 2 | 246,2 s | `baseline-fast.json` |
+| `--fast` (depois das correções CP-02/04/05) | 32 | 506 | 0 | 1 | 335,7 s | `CP-02b-fast-after-fixes.json` |
+| `--fast` (estado final, mesmo código) | 32 | **508** | 0 | 1 | 336,0 s | `CP-07d-fast-final.json` |
+| `--render` | 24 | 365 | **1** (§6: ambiental, causada pelo meu próprio probe no Studio) | 2 | 2.552,6 s | `CP-07-render-after-fixes.json` |
+
+Três leituras honestas dessa tabela:
+
+- **O total de testes não é contrato; a contagem de módulos é.** A variação 490 → 506 é
+  soma de (a) travessas novas desta missão (`test_release_audit.test_07b`,
+  `test_tenant_contracts.test_10`, asserções da matriz de responsividade) e (b) subTest
+  dinâmico — `tools/tests/test_publish_pack.py:144` itera sobre os pacotes encontrados em
+  disco. Duas execuções do mesmo SHA podem reportar totais diferentes; por isso o gate
+  checa módulos e falhas, e o total é informativo.
+- **`skipped` nunca é zero.** Um skip é estrutural (caminho que depende de estado de outra
+  estação), não um defeito a esconder. Registrar o número é o que permite perceber se ele
+  cresceu.
+- **Nenhum workflow de CI chama `run_tests.py --render`.** A cobertura de render no CI vem
+  de outro mecanismo: `.github/workflows/local-render-validation.yml:163-176` roda
+  `python -m unittest` sobre **todos** os `tools/tests/test*.py` com `REQUIRE_RENDER=1`.
+  O mesmo workflow ainda roda um conjunto nomeado de 24 módulos (`:139-152`) e
+  `python tools/release_audit.py --strict --json` (`:153`).
+
+## 2. O `REQUIRE_RENDER` e o risco de verde por omissão
+
+Os testes de mídia tratam FFmpeg ausente como **skip** e só falham se
+`REQUIRE_RENDER=1`: `tools/tests/test_produce_video.py:53` e
+`tools/tests/test_multi_format.py:31` definem a flag a partir do ambiente e, nos pontos de
+render, levantam `AssertionError('REQUIRE_RENDER=1 mas FFmpeg/FFprobe ausentes')`
+(`test_produce_video.py:209,256`, `test_multi_format.py:242,343,515,626`,
+`test_produce_carousel.py:124`, `test_campaign_proof.py:218`,
+`test_campaign_studio_e2e.py:178`).
+
+Fato medido: **`tools/run_tests.py` nunca define nem encaminha `REQUIRE_RENDER`** — a busca
+por `REQUIRE_RENDER`/`environ` em `tools/run_tests.py` não retorna nenhuma ocorrência.
+Consequência: `python tools/run_tests.py --render` numa estação sem FFmpeg acessível pode
+terminar `ok: true` com a exportação real ignorada. O CI não tem esse problema porque fixa a
+flag no passo; o gate local, sim.
+
+Isso é um achado, não uma correção desta janela: mudar `--render` para impor
+`REQUIRE_RENDER=1` faria o tier **falhar** (em vez de pular) em estações sem mídia, o que é
+uma mudança de semântica do contrato de gate e afeta `test_run_tests.py`. Registrado em
+[contexto/PROXIMOS-PASSOS.md](../contexto/PROXIMOS-PASSOS.md). A mitigação prática imediata
+é a que está documentada em `docs/governanca/CI-E-PRS.md`: evidência de exportação é da
+estação, e o JSON do tier precisa ser lido com o campo `skipped` à vista — não só o
+`ok: true`.
+
+## 3. Cegueira medida: o `release_audit` não media o áudio do arquivo
+
+Domínio 2 (`entregas_video`) conferia **a declaração do manifesto contra a política do
+tenant**, não o MP4. Com `guardrails.allowAudioTrack` e
+`artifacts.video.ffprobe.audioStreams` presentes e autoconsistentes, o gate aprovava — mesmo
+se o arquivo em disco tivesse uma faixa de áudio. Reproduzido com mídia real
+(`CP-07-audio-blindspot.txt`):
+
+| Caso | Faixas de áudio reais no MP4 | `audioStreams` declarado | Problemas reportados (antes) |
+| --- | --- | --- | --- |
+| A | 0 | 0 | nenhum |
+| B | **1** | 0 (hash do manifesto conferindo) | **nenhum** |
+
+Conclusão registrada na evidência: *"o release_audit NAO detecta faixa de audio no arquivo"*.
+O caso B é exatamente a regressão que a regra VIDEO CLEAN (MKT-VIDEO-002: exportar `-an`, sem
+faixa) precisa impedir: um `preset_runner` ou um `--audio` mal usado produziria um MP4 com
+trilha que continuaria "aprovado" pelo gate de release, porque a única fonte de verdade era o
+campo escrito pelo próprio render.
+
+## 4. Correção: medir no arquivo, avisar quando não dá para medir
+
+`tools/release_audit.py` ganhou `_measured_audio_streams(path)` e o `_check_audio_policy`
+passou a receber o caminho do MP4 da entrega (`VIDEO_NAME_TEMPLATE`/`DELIVERY_ROOT`,
+`tools/release_audit.py:67-68`), resolver por `render_local.fs_path` (prefixo `\\?\` para
+caminhos longos no Windows) e comparar:
+
+| Situação | Resultado novo |
+| --- | --- |
+| MP4 mudo, declaração 0 | nenhum problema |
+| MP4 com faixa, declaração divergente | **`error` `AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO`** (com a contagem medida e o nome do arquivo na mensagem) |
+| MP4 presente e ffprobe indisponível na estação | **`warning` `AUDIO_NAO_MEDIDO`** (motivo na mensagem; não reprova no modo normal) |
+| MP4 ausente (caso do CI, que não versiona mídia) | nenhum problema — comportamento preservado |
+
+Os três blocos originais (`FFPROBE_AUDIO_AUSENTE`, `POLITICA_AUDIO_DESCUMPRIDA` nas duas
+direções) continuam intactos: a medição é **aditiva** à checagem de declaração. Verificado na
+estação (`CP-07-audio-check-after-fix.txt`) com um MP4 de 1 faixa silenciosa e hash correto no
+manifesto — o caso que antes passava agora reprova com erro.
+
+Neutralidade no repositório real, antes e depois da mudança (mesma raiz, mesma passada):
+`CP-07-release-audit-BEFORE.txt` e `CP-07-release-audit-after-audio-probe.txt` são
+**idênticos** — `ok: false`, 8 erros `MIDIA_ORFA` e 84 avisos `MIDIA_AUSENTE`. A corrida do
+fechamento sobre a árvore final (`CP-07h-release-audit.json`, §9) repete o mesmo SHA-256 dos
+dois. Os MP4s das
+entregas versionadas não estão em disco nesta estação, então o caminho novo não dispara, que é
+o esperado: o gate continua sem fabricar problema por mídia local ausente
+(`docs/arquitetura-fabrica.md`, §2.8, "Mídia local da estação não é defeito").
+
+A fonte canônica foi atualizada na mesma entrega: `docs/arquitetura-fabrica.md:161` (domínio 2
+agora declara a medição no arquivo e o erro novo) e `:168` (aviso `AUDIO_NAO_MEDIDO` listado
+entre os que reprovam apenas com `--strict`).
+
+## 5. Cobertura de teste da correção (determinística, sem depender de FFmpeg no CI)
+
+`tools/tests/test_release_audit.py::test_07b_audio_declaration_is_measured_against_the_file`
+ monkeypatcha `release_audit._measured_audio_streams` em vez de chamar `ffprobe`, para que o
+ teste vala em qualquer estação e em qualquer sistema do matrix:
+
+| Cenário forçado | Asserção |
+| --- | --- |
+| medição = 1, manifesto = 0, arquivo em disco, hash conferindo | exatamente `["AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO"]`, severidade `error` |
+| medição = 0, manifesto = 0 | `problems == []` |
+| medição = texto ("ffprobe indisponível") | exatamente `["AUDIO_NAO_MEDIDO"]`, severidade `warning` |
+| arquivo ausente | `problems == []` **e** o stub é um lambda que chama `self.fail("sondou arquivo ausente")` — prova de que o gate não sonda o que não existe |
+
+Módulo isolado: `Ran 27 tests in 96,947 s / OK`. A asserção usa lista exata de códigos, então
+um problema novo no domínio 2 do manifesto não passa despercebido por trás de um
+`assertIn`.
+
+## 6. Tier `--render` — resultado
+
+`python tools/run_tests.py --render --json` nesta estação, após as correções da missão
+(`CP-07-render-after-fixes.json`, 24 módulos — o contrato do tier):
+
+| Campo | Valor |
+| --- | --- |
+| `ok` | **`false`** |
+| total / aprovados | 365 / 362 |
+| falhas / erros / ignorados | **1** / 0 / 2 |
+| `durationSeconds` | 2.552,6 (≈ 42,5 min) |
+| `returncode` do worker | 1 |
+| `archivesGuard` | `filesBefore: 0`, `restored: []`, `discarded: []`, `ok: true` |
+
+Os 24 módulos batem com o contrato de `docs/governanca/CI-E-PRS.md`; `archivesGuard`
+`filesBefore: 0` confirma §8 — esta worktree não tem archives, então nada havia a preservar.
+
+### A falha é ambiental, e a causa sou eu
+
+`test_05_concurrent_edit_detection` (`tools/tests/test_studio_templates.py:375-399`). A última
+asserção do teste é `assertEqual(studio.get_templates()['templates'], [])` (`:399`), e o
+`AssertionError` devolve três registros que não pertencem ao teste — o primeiro é
+`{"id": "modelo-probe-732b", "sourceWorkId": "probe-responsive-01",
+"createdAt": "2026-12-02T03:50:26Z", …}`.
+
+Esses três templates e o work `probe-responsive-01` foram criados **por mim** entre 00:40 e
+00:50 desta estação, quando operei o Studio pelo Chromium para medir os quatro defeitos de
+layout da auditoria de responsividade. O `tearDown` do módulo
+(`tools/tests/test_studio_templates.py:66-80`) remove por ID listagem o que **ele** criou; não
+remove nada de uma sessão manual anterior. Ou seja: produto inalterado, estado de disco
+contaminado pelo operador.
+
+O achado útil que sai daqui é estrutural e vale para além deste teste: o Video Studio usa
+**uma loja por estação** (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`), e
+pelo menos uma assersção do gate depende dela vazia. Homologar uma campanha ou clicar no Studio
+na mesma worktree entre duas execuções de `--render` pinta este módulo de vermelho sem que
+haja regressão. É a mesma família do "estado em disco" registrado em
+[AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md)
+§6, aqui com prova em vermelho real em vez de contagem instável.
+
+### Reexecução dirigida depois da limpeza
+
+Removidos os quatro diretórios do probe (`works/probe-responsive-01` e os três
+`templates/modelo-probe*` — nada versionado, tudo sob `<RAIZ>/.workspace/`), o módulo isolado foi
+reexecutado com verbosidade (`CP-07b-templates-rerun.txt`):
+
+```
+test_01_capture_revisions_immutability_and_instantiation ... ok
+test_02_plan_no_files_overrides_idempotency_and_resume ... ok
+test_03_collisions_missing_media_allowlist_and_project_scope ... ok
+test_04_duplicate_and_restart_recovery ... ok
+test_05_concurrent_edit_detection ... ok
+test_06_variation_queue_export_review_and_zip ... ok
+Ran 6 tests in 69,451 s
+OK
+```
+
+Seis testes, zero falha, **zero skip** neste módulo — o que também remove `test_studio_templates`
+da lista de candidatos aos 2 ignorados do tier.
+
+### Os dois ignorados
+
+O formato do gate registra `skipped` por grupo, **sem nomes** — a reexecução dirigida é o que
+permite atribuir. Os 13 pontos de `skipTest(` do tier estão em sete módulos
+(`test_campaign_proof` 1, `test_campaign_studio_e2e` 1, `test_queue_process_restart` 2,
+`test_studio_preflight` 3, `test_studio_queue` 4, `test_studio_templates` 1,
+`test_video_studio` 1); o §6 acima **descarta** `test_studio_templates`, que reexecitou com zero
+skip.
+
+**Um dos dois está atribuído.** `test_video_studio.test_inventory_rejects_escape_absolute_and_symlink`
+skipa na estação porque criar symlink exige privilégio no Windows:
+
+```
+... skipped "symlink indisponivel nesta estacao: [WinError 1314] O cliente não tem o
+privilégio necessário: '…\.workspace\tmp\t_studio\native-test_inventory_rejects_escape_absolute_and_symlink-18248\outside.txt'
+-> '…\native\escape.txt'"
+```
+
+É um skip legítimo de plataforma (a asserção de fuga por symlink precisa de dev mode ou admin no
+Windows); não é o tipo de skip que esconde exportação, porque o teste **não** renderiza.
+
+**O segundo não se reproduziu.** Reexecutei os seis módulos candidatos que restavam, já com os
+artefatos do probe removidos (`CP-07c-skip-attribution.txt`: `test_campaign_proof`,
+`test_campaign_studio_e2e`, `test_queue_process_restart`, `test_studio_preflight`,
+`test_studio_queue`, `test_video_studio` → `Ran 82 tests in 762,6 s`, `OK (skipped=1)`), e
+apareceu **um** skip, não dois. As hipóteses são duas, e nenhuma delas se decide sem nova execução
+completa do tier: (a) o outro skip
+era efeito da mesma contaminação que produziu a falha — um teste que pula quando encontra estado
+inesperado na loja do Studio, condição que sumiu com a limpeza; (b) o skip depende do estado de
+`archives`/mídia e oscilou entre as duas janelas. O que a evidência sustenta hoje é o número do
+tier (2) e a atribuição de **um** deles; a reexecução limpa do tier completo fecha a conta.
+
+Nenhum skip é guardado por `REQUIRE_RENDER` que explique os dois em silêncio: §2 mostra que
+`tools/run_tests.py` não exporta a flag, então um skip aqui é decisão do teste (ferramenta ausente
+ou estado de disco), não do runner. Não afirmei nomes antes de vê-los na saída verbosa.
+
+## 7. Resiliência de exportação observada
+
+A cadeia de exportação falha **alto e sem parcial** quando a entrada é inválida, o que foi
+verificado por comando direto (não por leitura). Pedido de motion com um asset inexistente
+(`CP-05-produce-missing-asset.json`):
+
+```
+"overallStatus": "partial"
+"profiles": [{ "status": "failed", "failureCode": null, "errors": [],
+               "error": "asset nao encontrado: .workspace/tmp/motion-demo/assets/multitrack-hub/agenda.png" }]
+```
+
+O comportamento é correto no essencial: o perfil falha, o índice é gravado como `partial`,
+nenhum MP4 é emitido, e a mensagem diz qual arquivo faltou. A lacuna é a **representação
+máquina**: `failureCode` vem `null` nesse caminho. `tools/produce_video.py:390-398`
+(`failed_result`) copia `profile.get('failureCode')`, e no caminho de exceção
+(`tools/produce_video.py:689-698`) o `profile` nunca recebeu um código — a razão da falha só
+existe como string humana em `error`. O resumo do CLI já contorna (`:728` imprime
+`failureCode or error`), mas um consumidor do JSON (portal de revisão, relatórios de release,
+automação) que agrupe por `failureCode` vê nulo.
+
+Nada no repositório trava esse `null`: as asserções existentes sobre `failureCode`
+(`test_produce_video.py:345`, `test_multi_format.py:235,451`, `test_render_local.py:175-215`,
+`test_video_studio.py:1821`) cobrem códigos vindos de validação de contrato, não deste caminho
+de exceção. Corrigir é pequeno (mapear tipo de exceção → código estável) e **exigiria**
+reexecutar o tier de render para manter a evidência desta seção válida; por isso ficou como
+pendência registrada, não como mudança nesta janela.
+
+## 8. Limites do que foi provado
+
+- A correção do áudio prova **divergência declarada × arquivo** para o MP4 da entrega
+  (`<slug>.mp4` sob `02-reels-shorts/deliveries/`). Derivados e mídias de archive continuam
+  sem medição de faixa — o domínio 4 confere hash e presença, não `audioStreams`.
+- A medição depende do ffprobe portátil (`build_video.probe_media`), com timeout de 20 s e
+  dois motivos de indisponibilidade distintos no aviso (módulo não importável × sondagem
+  falha). Uma estação sem ffprobe **não** é reprovada: recebe aviso e, em `--strict`, reprova.
+- O gate local `--render` sem `REQUIRE_RENDER=1` não prova sozinho que houve exportação real;
+  a prova é o JSON lido com `skipped` e os arquivos gerados (§2, §6).
+- `tests/e2e` não tinham sido reexecutados quando este limite foi escrito; a reexecução saiu
+  em §9. A evidência do workflow (`local-render-validation.yml:157-161`) continua sendo a
+  fonte para o que roda no CI, e §9 é a prova desta estação.
+- Claims editoriais, aprovação de conteúdo e publicação seguem fora de escopo: nada nesta
+  auditoria autoriza publicar ou agendar.
+
+## 9. Reexecução no estado final da árvore
+
+Depois das correções e da limpeza do §6, os gates foram reexecutados sobre a mesma árvore de
+trabalho. Os números abaixo substituem os transitórios do §1 quando divergirem.
+
+| Comando | Resultado literal | Evidência |
+| --- | --- | --- |
+| `python tools/run_tests.py --fast --json` | 32 módulos, `total: 508`, `passed: 507`, `failed: 0`, `errors: 0`, `skipped: 1`, `durationSeconds: 336.014`, **`ok: true`** | `CP-07d-fast-final.json` |
+| `python tools/release_check.py --skip-ts --json` | **`ok: false`**, `totalGates: 9`, `passedGates: 4` (higiene_git `ok` · typescript `skipped` · tenant_validator `ok` · editorial_qa `ok` · workspace_doctor **`fail`**) — a cadeia aborta no 5º gate e não executa 6–9 | `CP-07e-release-check-final.json` |
+| `python tools/workspace_doctor.py --check --json` | `ok: false`, 8 erros / 86 avisos. Arquivos: `ffmpeg ok`, **`archives fail`** (8 × `MIDIA_ORFA` + 84 × `MIDIA_AUSENTE`), `worktrees warn` (`WORKTREE_ORFA` em `salao02-identidades`, `ARQUIVOS_NAO_RASTREADOS` = os dois documentos desta missão antes do commit), `tmp ok` | `CP-07g-workspace-doctor.json` |
+| `python tools/release_audit.py --strict --json` | `ok: false`, domínios 6 `ok` / 1 `warn` / 1 `fail`; tenants 5/5 válidos; 14 campanhas com `deliveriesFailed: 0`, `packagesFailed: 0`, `derivativesFailed: 0`. Falha em `higiene_git` (8 × `MIDIA_ORFA`), aviso em `derivados_multiformato` (84 × `MIDIA_AUSENTE`); **`entregas_video` = `ok`, zero problemas** | `CP-07h-release-audit.json` |
+| `python -m unittest discover -s tests/e2e -v` | `Ran 5 tests in 34.304s` / `OK` | `CP-07f-e2e.txt` |
+
+Leituras que esses números sustentam:
+
+- **O `release_audit --strict` da árvore final é byte-idêntico ao do baseline e ao do
+  pós-correção de áudio.** Os três arquivos (`CP-07-release-audit-BEFORE.txt`,
+  `CP-07-release-audit-after-audio-probe.txt`, `CP-07h-release-audit.json`) compartilham o
+  SHA-256 `e14cb4a5598c937d07088a9c8626bbd156ec2162ac0cf534e2c81a9e4b88fab6`. A correção do
+  §4 é neutra sobre o repositório real, e a única falha (`higiene_git` × `MIDIA_ORFA`) é o
+  estado de `archives` desta estação — o mesmo achado auditado em
+  [AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md),
+  não uma regressão desta missão.
+- **`workspace_doctor` é escopado à estação, não ao worktree.** O JSON traz
+  `mainRoot: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing` e `workspaceRoot` dentro
+  dela: os 8 erros vêm de `.workspace/archives/operacao-resultado-23/...` da raiz principal,
+  pasta que o checkout da missão não versiona nem altera. Por isso o `release_check --skip-ts`
+  não pode terminar verde aqui **sem autorização para mexer nas mídias órfãs** — que a missão
+  proíbe. É falha de ambiente/documentada em [contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md),
+  e o gates 6–9 foram executados individualmente para não deixar o fechamento sem evidência.
+- **Os gates 6–9, executados um a um porque a cadeia aborta no 5º.** Gate 6
+  `release_audit --strict` (acima: `ok: false` só pelo `MIDIA_ORFA` de estação); gate 7
+  `publish_bundler.py verify --all --json` → `{"ok": true, "autoPublish": false,
+  "checkedCount": 0}` (`CP-07i-bundling.json`) — verde **vazio**, porque o domínio varre
+  `.workspace/bundles/` da estação e o próprio código declara "estação sem bundles é
+  considerada `ok`" (`tools/publish_bundler.py:594`, `:632-635`); gate 8 = o `--fast` acima;
+  gate 9 = o comando exato do gate (`python -m unittest discover -s tests/e2e -v`), com
+  `Ran 5 tests in 34.304s` / `OK`. No E2E a própria saída registra `release_audit:8/8 strict`
+  com a mídia gerada em memória — o gate passa quando tem o que verificar; falha na estação
+  porque falta mídia local, que é o caso esperado (§4, `docs/arquitetura-fabrica.md` §2.8).
+- **`checkedCount: 0` é o mesmo tipo de verde por omissão do §2.** O gate 7 não provou nada
+  sobre empacotamento nesta estação; provou apenas que não há bundle quebrado em disco. A
+  cobertura real do empacotamento vem dos testes (`test_publish_pack.py`, dentro do `--fast`)
+  e do CI. Registrar o zero é o que impede ler `ok: true` como "empacotamento verificado".
+
+- **`--fast` subiu de 506 para 508 casos mantendo `ok: true` e um único skip** (o symlink do
+  §6). O skip não cresceu, que é o que o §1 pedia para acompanhar.
