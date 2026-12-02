@@ -68,6 +68,12 @@
   font-size: 14px;
   text-decoration: underline;
   align-self: flex-start;
+  /* Link de download proprio, nao texto corrido: sem isto a caixa fica na altura
+     da linha (21px em 14px) e o alvo de toque fica abaixo do minimo de 24px. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 3px;
 }
 
 .astryx-section-head {
@@ -87,15 +93,10 @@
 
 .astryx-form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* Piso em px puro nao encolhe: em 320px a trilha de 220px estourava a borda. */
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 12px;
   align-items: end;
-}
-
-.astryx-table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .astryx-checks-grid {
