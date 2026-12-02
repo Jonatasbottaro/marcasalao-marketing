@@ -101,10 +101,11 @@ pilha como "CI validado" antes dessa leitura.
 `86157c5`, passou a caber no teto de 90 min de `6e8c125` — a correção está funcionando onde já foi
 possível medir. Isso **não** é CI verde: falta o job do Windows e falta qualquer leitura dos
 `pull_request`. Logo depois a cota REST não autenticada da estação esgotou (`API rate limit
-exceeded`), de modo que **a cobertura de push de `1e03673` e `07ff395` ficou sem medição** — os dois
-commits tocam apenas `docs/**`, e se isso casa com os filtros `paths:` é pergunta para a próxima
-janela de leitura, não para inferência. Quem retomar deve consultar `1e03673`, `07ff395` e o
-resultado final do Windows antes de qualquer afirmação sobre CI desta pilha.
+exceeded`), de modo que **a cobertura de push dos commits só-documentais ficou sem medição** — os
+dois publicados antes deste registro (`1e03673`, `07ff395`) e este próprio, que os descreve. Todos
+tocam apenas `docs/**`, e se isso casa com os filtros `paths:` é pergunta para a próxima
+janela de leitura, não para inferência. Quem retomar deve consultar `1e03673`, `07ff395`, este
+commit e o resultado final do Windows antes de qualquer afirmação sobre CI desta pilha.
 
 
 ---
@@ -524,7 +525,7 @@ rastreáveis a um SHA e a um humano que aprovou — não um lote de peças bonit
 | Tipo | PR **empilhada em Draft** |
 | Base | `codex/nightly-consolidation-20261130` (a branch da PR #40) |
 | Head | `codex/n003-operational-readiness`; código até `6e8c125`, head publicada documental `1e03673` em diante |
-| Conteúdo | 11 commits empilhados na publicação de `1e03673` — **31 arquivos, +2.842 / −65** contra `577f63ab` — dos quais 10 commits técnicos (30 arquivos, +1.895 / −64) e o commit documental deste fechamento (relatório A–T + sincronia de `ESTADO-ATUAL`, `HANDOFF`, `PROXIMOS-PASSOS`, `CI-E-PRS`, `MAPA-DOCUMENTAL`, `README` e da auditoria de QA) |
+| Conteúdo | 11 commits empilhados na publicação de `1e03673` — **31 arquivos, +2.842 / −65** contra `577f63ab` — dos quais 10 commits técnicos (30 arquivos, +1.895 / −64) e os commits documentais deste fechamento (relatório A–T + sincronia de `ESTADO-ATUAL`, `HANDOFF`, `PROXIMOS-PASSOS`, `CI-E-PRS`, `MAPA-DOCUMENTAL`, `README` e da auditoria de QA). Ao Submit, o head efetivo é o da branch: **+2.889 / −65 nos mesmos 31 arquivos** |
 | Corpo | `<RAIZ>/.workspace/logs/n003/pr-body-n003.md`, atualizado para o head final |
 | Estado | **aguardando o Submit do titular** — a ferramenta de criação exige confirmação humana |
 
@@ -612,7 +613,7 @@ Estados: **Concluído** / **Parcial** / **Pendente** / **Bloqueado** / **Não ve
 | Multimarca | Concluído | sim (5 tenants válidos, compilador agnóstico de marca, `TENANT_EXAMPLES`) | reprodutibilidade dos exemplos fora da estação | vincular exemplos a mídia versionada |
 | Segurança | Parcial | sim (6/6 workflows com `permissions`; guardas de path/symlink testados) | 21 ações por tag mutável, 0 por SHA; FFmpeg sem digest | pinar por SHA (decisão de manutenção) |
 | Licenças | Pendente | não reaberto nesta missão (inventário N-001) | 6 decisões do titular, incl. Arial × Arimo e LGPL/MPL | parecer humano; nada trocado sem verificação de licença |
-| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão; no fechamento o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`) | head `6e8c125` **com job Windows em aberto**; `1e03673`/`07ff395` **sem medição** (cota REST esgotada, §7.12); `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | reler `6e8c125` (Windows), `1e03673` e `07ff395` e o evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` |
+| CI/CD | Parcial | sim (checks por SHA via REST; teto do render corrigido com teste de regressão; no fechamento o job Ubuntu de `6e8c125` fechou `success` e o Windows seguia `in_progress`) | head `6e8c125` **com job Windows em aberto**; commits só-documentais **sem medição** (cota REST esgotada, §7.12); `86157c5`/`6e8c125` **sem** gates Astryx/contratos por filtro de caminhos (§B, CI-E-PRS §7.11); sem required checks na `main` | reler o Windows de `6e8c125`, os pushes dos commits de `docs/**` e o evento `pull_request` após o Submit; decidir se os gates perdem o `paths:` |
 | Portabilidade | Parcial | sim (worktree, logs, FFmpeg e caches dentro de `<RAIZ>`; `<RAIZ>` nos docs) | 19 arquivos versionados em `.workspace/devlogs/`; Python/Node fora do declarado | decidir devlogs; alinhar `engines` × estação ou a estação |
 | Onboarding | Bloqueado | sim (readiness `ready=True` com advisories; bloqueio reproduzido em clone) | mídia dos exemplos fora do Git → nenhuma estação nova produz vídeo | executar a decisão da pendência 5/J |
 | Documentação | Concluído | sim (6 auditorias + §7.10 + contexto atualizado + este relatório indexado) | nenhum | manter a política de governança documental |
