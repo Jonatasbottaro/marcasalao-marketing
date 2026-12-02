@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="ns001-hf-v1-main-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      :root {
+        --ns-bg: #EDFCF7;
+        --ns-primary: #025C5D;
+        --ns-text: #1F2A33;
+        --ns-muted: #5A6B72;
+        --ns-confirmado-text: #1E3A8A;
+        --ns-confirmado-surface: #DBEAFE;
+        --ns-concluido-text: #064E3B;
+        --ns-concluido-surface: #D1FAE5;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ns-bg);
+        font-family: "Marca Salão Sans", Arial, sans-serif;
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="ns001-hf-v1-main"
+      data-start="0"
+      data-duration="22"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="ns001-hf-v1-c1-slot"
+        class="clip"
+        data-composition-id="ns001-hf-v1-c1"
+        data-composition-src="compositions/c1-agenda.html"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="ns001-hf-v1-c2-slot"
+        class="clip"
+        data-composition-id="ns001-hf-v1-c2"
+        data-composition-src="compositions/c2-status.html"
+        data-start="6"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="ns001-hf-v1-c3-slot"
+        class="clip"
+        data-composition-id="ns001-hf-v1-c3"
+        data-composition-src="compositions/c3-filtro.html"
+        data-start="12"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="ns001-hf-v1-c4-slot"
+        class="clip"
+        data-composition-id="ns001-hf-v1-c4"
+        data-composition-src="compositions/c4-cta.html"
+        data-start="17"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var tl = gsap.timeline({ paused: true });
+        tl.addLabel("end", 22);
+        tl.seek(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["ns001-hf-v1-main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
