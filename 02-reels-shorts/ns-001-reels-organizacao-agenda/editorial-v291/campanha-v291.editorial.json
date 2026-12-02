@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "clientId": "marca-salao",
+  "campaignId": "ns-001-p001-marca-salao-v291",
+  "brand": {
+    "name": "Marca Salão",
+    "primaryColor": "#025C5D",
+    "backgroundColor": "#EDFCF7",
+    "textColor": "#1F2A33",
+    "mutedColor": "#5A6B72",
+    "primaryColorProvenance": "Moda das cores escuras do logotipo oficial; a identidade não fixa hex oficial, as artes aprovadas são a referência.",
+    "functionalColors": {
+      "Confirmado": {
+        "text": "#1E3A8A",
+        "surface": "#DBEAFE"
+      },
+      "Concluído": {
+        "text": "#064E3B",
+        "surface": "#D1FAE5"
+      }
+    },
+    "functionalColorsProvenance": "Cores amostradas dos cartões reais em CAP-02-inapp-semana-scroll.png; só os dois estados que a evidência comprova.",
+    "logo": {
+      "path": "marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/marcasalao-logo.png",
+      "sha256": "574c50d40c64d9a198d0d2fc89e8c2cdd5ac497c2beebc752880100b47b0b338"
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "assetScopes": [
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/",
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v291/fontes/",
+    "marcas/marcasalao/comfyui/custom_nodes/servidor02_gemini/assets/"
+  ],
+  "safeAreas": {
+    "instagram-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation"
+    },
+    "facebook-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation"
+    },
+    "youtube-shorts": {
+      "top": 0.12,
+      "bottom": 0.25,
+      "left": 0.06,
+      "right": 0.08,
+      "basis": "youtube-shorts-approximation"
+    }
+  },
+  "evidence": [
+    {
+      "id": "cap-semana-scroll",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "regions": {
+        "semana-filtros": {
+          "x": 64,
+          "y": 95,
+          "w": 514,
+          "h": 149
+        },
+        "agenda-semana": {
+          "x": 77,
+          "y": 350,
+          "w": 400,
+          "h": 193
+        },
+        "cartao-confirmado": {
+          "x": 77,
+          "y": 450,
+          "w": 400,
+          "h": 93
+        },
+        "cartao-concluido": {
+          "x": 77,
+          "y": 350,
+          "w": 400,
+          "h": 92
+        }
+      },
+      "values": [
+        "15:00",
+        "15:50",
+        "Escova Modelada",
+        "No-show",
+        "16:30",
+        "19:00",
+        "Coloração Completa",
+        "Concluído",
+        "09:00",
+        "12:30",
+        "Mechas e Iluminação",
+        "Confirmado",
+        "Semana De 23/11 A 29/11",
+        "Todos os profissionais"
+      ],
+      "note": "Recortes de cartão limitados ao interior do cartão (x 90..470): nenhuma borda cortada e nenhum chip de status ou de pagamento em quadro."
+    },
+    {
+      "id": "cap-filtro-v24",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "regions": {
+        "filtros-agenda": {
+          "x": 83,
+          "y": 930,
+          "w": 890,
+          "h": 280
+        }
+      },
+      "values": [
+        "Mariana Silva",
+        "Buscar cliente",
+        "Todos status",
+        "23 De Nov – 29 De Nov 2026",
+        "Hoje",
+        "Dia",
+        "Semana",
+        "Mês"
+      ],
+      "note": "Área de filtros; o cabeçalho com a identificação da demonstração fica fora."
+    }
+  ],
+  "assets": [
+    {
+      "id": "arte-endcard-v291",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v291/fontes/CAP-06-endcard-v291.png",
+      "sha256": "4a82f4f55e2c6cbddd9259839fdef6495fdb80759a797b761332c28a76a08d55"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ns001-c1-agenda",
+      "component": "product-proof",
+      "durationMs": 6000,
+      "parts": [
+        {
+          "component": "product-context",
+          "startMs": 0,
+          "endMs": 2500,
+          "heading": {
+            "text": "Agenda organizada",
+            "size": 84,
+            "color": "primary",
+            "y": 400
+          },
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "agenda-semana",
+            "width": 900,
+            "y": 585,
+            "drift": 8
+          },
+          "microcopy": {
+            "text": "Captura real do ambiente de demonstração",
+            "size": 28,
+            "y": 1075
+          }
+        },
+        {
+          "component": "product-proof",
+          "startMs": 2500,
+          "endMs": 6000,
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "cartao-confirmado",
+            "width": 900,
+            "y": 380,
+            "drift": 8
+          },
+          "highlights": [
+            {
+              "role": "time",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "09:00",
+              "size": 200,
+              "color": "primary",
+              "y": 660
+            },
+            {
+              "role": "service",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "Mechas e Iluminação",
+              "size": 64,
+              "color": "text",
+              "y": 885
+            },
+            {
+              "role": "status",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "Confirmado",
+              "size": 58,
+              "color": "func:Confirmado",
+              "surface": "funcSurface:Confirmado",
+              "y": 1005,
+              "chip": true
+            }
+          ],
+          "microcopy": {
+            "text": "Dados reais do cenário de demonstração",
+            "size": 28,
+            "y": 1150
+          }
+        }
+      ]
+    },
+    {
+      "id": "ns001-c2-status",
+      "component": "product-proof",
+      "durationMs": 6000,
+      "parts": [
+        {
+          "component": "product-proof",
+          "startMs": 0,
+          "endMs": 3100,
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "cartao-confirmado",
+            "width": 900,
+            "y": 400,
+            "drift": 6
+          },
+          "highlights": [
+            {
+              "role": "status",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "Confirmado",
+              "size": 132,
+              "color": "func:Confirmado",
+              "y": 690
+            },
+            {
+              "role": "service",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "Mechas e Iluminação",
+              "size": 60,
+              "color": "text",
+              "y": 910
+            },
+            {
+              "role": "time",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-confirmado",
+              "value": "09:00",
+              "size": 44,
+              "color": "muted",
+              "y": 1010
+            }
+          ],
+          "microcopy": {
+            "text": "Status reais dos cartões da agenda",
+            "size": 28,
+            "y": 1130
+          }
+        },
+        {
+          "component": "product-proof",
+          "startMs": 3100,
+          "endMs": 6000,
+          "proof": {
+            "evidenceId": "cap-semana-scroll",
+            "region": "cartao-concluido",
+            "width": 900,
+            "y": 400,
+            "drift": 6
+          },
+          "highlights": [
+            {
+              "role": "status",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-concluido",
+              "value": "Concluído",
+              "size": 132,
+              "color": "func:Concluído",
+              "y": 690
+            },
+            {
+              "role": "service",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-concluido",
+              "value": "Coloração Completa",
+              "size": 60,
+              "color": "text",
+              "y": 910
+            },
+            {
+              "role": "time",
+              "evidenceId": "cap-semana-scroll",
+              "region": "cartao-concluido",
+              "value": "16:30",
+              "size": 44,
+              "color": "muted",
+              "y": 1010
+            }
+          ],
+          "microcopy": {
+            "text": "Status reais dos cartões da agenda",
+            "size": 28,
+            "y": 1130
+          }
+        }
+      ]
+    },
+    {
+      "id": "ns001-c3-filtro",
+      "component": "product-context",
+      "durationMs": 5000,
+      "heading": {
+        "text": "Filtre por profissional",
+        "size": 60,
+        "color": "primary",
+        "y": 470
+      },
+      "proof": {
+        "evidenceId": "cap-filtro-v24",
+        "region": "filtros-agenda",
+        "width": 900,
+        "y": 570,
+        "drift": 8
+      },
+      "highlights": [
+        {
+          "role": "value",
+          "evidenceId": "cap-filtro-v24",
+          "region": "filtros-agenda",
+          "value": "Mariana Silva",
+          "size": 92,
+          "color": "primary",
+          "y": 900
+        }
+      ],
+      "microcopy": {
+        "text": "Ambiente de demonstração",
+        "size": 28,
+        "y": 1075
+      }
+    },
+    {
+      "id": "ns001-c4-cta",
+      "component": "brand-endcard",
+      "durationMs": 5000,
+      "mode": "approved-art",
+      "assetId": "arte-endcard-v291"
+    }
+  ]
+}

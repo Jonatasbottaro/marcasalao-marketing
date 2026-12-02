@@ -1,0 +1,27 @@
+NS-001 — Marca Salão — roteiro de narração — v2.9.1
+Política VIDEO CLEAN: o vídeo master não tem faixa de áudio. Este texto é para uma
+ferramenta externa de locução e não está incorporado ao MP4.
+
+Texto falado idêntico ao da v2.9 (P-A). O que mudou na v2.9.1 é a montagem visual:
+a cena 1 abre com a lista de atendimentos em vez da barra de filtros, e a cena 2
+mostra os dois estados com a mesma composição e sem sobreposição de telas.
+Nenhuma fala nova foi criada; nenhuma promessa foi acrescentada.
+
+Validado com `validate_text_against_guardrails` (tenant marca-salao):
+18 textos de tela e fala, 0 violações.
+
+[00:00:00,000 --> 00:00:06,000] Cena 1 — Agenda organizada
+Na agenda da semana, cada atendimento mostra horário, serviço e status.
+
+[00:00:06,000 --> 00:00:12,000] Cena 2 — Status do atendimento
+O status acompanha cada atendimento: confirmado antes do horário, concluído depois
+do serviço.
+
+[00:00:12,000 --> 00:00:17,000] Cena 3 — Filtro por profissional
+Selecione o profissional e veja a agenda dele.
+
+[00:00:17,000 --> 00:00:22,000] Cena 4 — Marca
+Conheça o Marca Salão e organize seus atendimentos.
+
+Total: 4 cenas, 22,0 s. Não há SRT nesta versão: o modo clean dispensa legenda
+queimada e legenda em arquivo; o texto acima acompanha a entrega.
