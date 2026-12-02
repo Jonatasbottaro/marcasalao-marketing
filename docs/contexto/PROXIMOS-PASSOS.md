@@ -4,6 +4,20 @@ Base deste índice: `origin/main` @ `f07c1c9a` (01/12/2026), pilha HyperFrames i
 As seções datadas abaixo de 01/12 permanecem como registro da rodada em que foram escritas;
 onde contradisserem esta, prevalece esta.
 
+## I-005 — Fila do Video Studio (02/12/2026)
+
+Base: `origin/main` @ `a89604c`. Corrigido **em branch** (`codex/i005-queue-liveness`), sem
+merge; detalhe completo em
+[../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md).
+
+1. **Aguardar autorização do titular para integrar a PR Draft da I-005.** A correção do I-22
+   está verde na árvore congelada; nenhuma integração foi feita nesta operação.
+2. **Decidir se o watchdog de ausência de progresso entra em operação própria.** A I-005 fecha
+   o caminho da *exceção*; um travamento sem exceção continua sem liquidação em runtime.
+3. **Adotar a guarda de limpeza proposta (§8 do relatório)** antes de qualquer nova rotina de
+   limpeza em `.workspace/`: nada de `robocopy /MIR`, verificação de reparse point e
+   `git worktree remove` como único caminho para áreas de trabalho.
+
 ## N-001 — Fila consolidada pós-integração (01/12/2026)
 
 ### Obrigatório antes da v1

@@ -138,6 +138,13 @@ estação, regressão do motor, prazo crítico de campanha.
   `queued/running/completed/failed/cancelled/interrupted`).
 - Reinício do Studio executa `recover_on_startup`: itens `running/interrupted` da
   sessão anterior são reconciliados; snapshots SHA-256 preservam integridade.
+- Desde a operação I-005, a mesma reconciliação ocorre **em execução** (sem
+  reiniciar): se a finalização de uma tentativa aborta com exceção, o item é
+  liquidado pelo critério de promoção comprovada — `completed` só com manifesto
+  verificado em disco, caso contrário `interrupted` com `error_code`
+  `EXECUTION_ABORTED` (o artefato de status também indisponível) ou
+  `INTERRUPTED_INCONCLUSIVE` (sem entrega comprovável). A liquidação atua apenas
+  sobre o item abortado e nunca rebaixa item já terminal.
 - Job HyperFrames travado: cancelar o item pelo Studio (estado `cancelled`),
   corrigir a causa, submeter novamente — não matar o processo à mão sem depois
   reconciliar a fila.
