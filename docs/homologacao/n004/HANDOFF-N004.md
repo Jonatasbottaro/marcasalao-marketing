@@ -109,7 +109,7 @@ Ler `PENDENCIAS-E-DECISOES.md` §5 e responder **D-N1** (qual objeto é a NS-001
 
 **O que melhorou no diagnóstico:** a reprodução determinística foi comprovada (mesmo SHA-256 em reexecução independente), o que permite resolver P1-4 por re-render em vez de transporte de binário.
 
-**Achados preservados:** quadros em `.workspace/logs/n004/frames-v28/` e `.workspace/logs/n004/frames-1fps/` (locais, não versionados; reproduzíveis pelos comandos da ficha §10). Scripts de medição em `.workspace/tmp/n004/`.
+**Achados preservados:** quadros em `.workspace/logs/n004/frames-v28/` (10 arquivos, 1,8 MB — locais, não versionados; reproduzíveis pelos comandos da ficha §10). A varredura de 88 quadros a 4 fps usada na análise de cortes foi descartada após a medição; regenera-se com `fps=4` sobre o mesmo master. Scripts de medição em `.workspace/tmp/n004/`.
 
 **Nada foi renderizado, publicado, agendado ou aprovado.** O master não foi alterado: hash e tamanho permanecem `8e2406f7…1962fc` / 325.969 bytes.
 

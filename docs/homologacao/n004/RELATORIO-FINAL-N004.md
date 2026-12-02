@@ -11,7 +11,7 @@
 | Branch | `codex/n004-campaign-readiness` |
 | Base | `origin/main` @ `f07c1c9` |
 | HEAD de partida | `7eec740` (3 commits sobre a base) |
-| Commits desta rodada | 6 na rodada 2; a rodada 3 acrescenta 2 (ficha/avaliação e registro dos achados), total **8** sobre a base |
+| Commits desta rodada | 6 na rodada 2; a rodada 3 acrescenta os commits de ficha/avaliação e de registro dos achados (contagem exata no `git log`) |
 | Worktree | `<RAIZ>/.workspace/worktrees/n004` |
 | Merge / rebase / pull | nenhum executado |
 | Escopo do diff | somente `docs/homologacao/n004/**` |
