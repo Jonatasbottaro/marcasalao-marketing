@@ -319,6 +319,12 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   do checkout principal — estado de estação pré-existente, alheio a HF-006;
   esta worktree não possui `archives/`). `verify_egm_install.py` OK.
   JSON local: `.workspace/logs/hf006/release-check.json`.
+- CI do PR #47 (run `46931919520`, 02/12/2026): gate `unit_tests` reprovou no pin
+  `test_05b_hyperframes_native_project_policy_is_validated` — a allowlist aditiva
+  do terceiro hash exigia atualização revisada do pin no mesmo fluxo. Corrigido
+  em `270f902`; reexecução local: `test_tenant_contracts` **10/10** e
+  `run_tests.py --fast` **495 testes, 0 falhas, 0 erros, 2 pulados** (330,3 s,
+  APROVADO). Logs: `.workspace/logs/hf006/{tenant-contracts-pos-fix.log,run-tests-fast-pos-fix.log,ci-job-ubuntu-46931919520.log}`.
 - QA visual sobre o MP4 real: 15 frames extraídos com FFmpeg portátil, 14
   inspecionados (0.5/1.5/2.75/3.5/5.9/6.5/9.35/10.0/11.9/12.5/14.0/16.9/17.5/21.9);
   o frame 21.4 é o endcard estável já coberto por 17.5 (fade inicia em 21.5).
@@ -361,7 +367,8 @@ HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
   `96cc4dd` (auditoria A–E), `134b822` (correção mínima CLI), `a856e27` (testes
   Trilha A), `fa01593` (docs F/G), `a058e76` (composição nativa + pedido +
   allowlist), `acd6da1` (testes G7), `bf8184e` (documentação H–R + handoff +
-  índices), + commit de registro dos PRs.
+  índices), `6c31866` (registro dos PRs #46/#47), `270f902` (fix do pin
+  `test_05b` após CI), + commit de registro do CI.
 - **PRs Draft criados em 02/12/2026**: Trilha A = **#46**
   (`codex/hf006-trilha-a` @ `fa01593` → `main`); Trilha B = **#47**
   (`codex/hf006-hyperframes-production-consolidation` → `codex/hf006-trilha-a`).
