@@ -41,8 +41,11 @@ Head: `codex/ns001-hf-v11-visual-refinement`. Marcar como **Draft**. Sem merge.
 - Baseline v1 preservada e reproduzida: `ba79633b…dee6`.
 - `hyperframes check`: 0 erros, 1 aviso de lint, 3 avisos de safe zone TikTok (peça entregue para
   Reels), 9/9 contrastes WCAG AA, `film_silent` esperado.
-- Testes: `security.test.mjs` 18/18; `adapter-smoke.sh` PASS; `test_produce_video.py` 21 pass e
-  4 falhas de ambiente (fluxos Multitrack/exportação, sem caminho da NS-001) — ver relatório §13.
+- Testes: `security.test.mjs` 18/18; `network-guard.test.mjs` 5/5; `adapter-smoke.sh` PASS;
+  `test_tenant_contracts.py` 10/10; `test_produce_video.py` 21 pass e 4 falhas de ambiente no
+  checkout local (fluxos Multitrack/exportação, sem caminho da NS-001) — ver relatório §13.
+- CI (head `79fe146`): 6/6 checks verdes em ubuntu e windows, incluindo `test_tenant_contracts` e
+  a suíte Python com render obrigatório, em que as 4 falhas locais não se reproduzem.
 - Determinismo: conteúdo determinístico (hashes de snapshot idênticos); container não bit a bit nesta
   estação — investigação e números no relatório §11. **Não há alegação de igualdade binária.**
 
@@ -53,7 +56,7 @@ mudança de roteiro ou de claims.
 
 ## Checklist
 
-- [x] Composição produzida pelo HyperFrames e registrada no manifesto
+- [x] Composição produzida pelo HyperFrames e empacotada com manifesto de entrega
 - [x] Master sem áudio e sem legenda queimada; narração separada em TXT
 - [x] `hyperframes check` sem erros
 - [x] Allowlist nativa atualizada e guardrails intactos

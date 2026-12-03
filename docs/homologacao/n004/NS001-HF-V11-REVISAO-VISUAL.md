@@ -173,10 +173,12 @@ Em `.workspace/logs/hf007/` (local, fora do Git):
 Resultados obtidos já sobre a base rebaseada (`68761d8`), depois da correção de bytes
 canônicos do vendor (§13, item 3).
 
-**CI do PR #49 (run 46983034928, head `c583763`):** os seis checks falharam no passo
-«Contratos Python (schemas e tenants)» em 1 s — `test_05b` fixa a allowlist exata do tenant e o hash
-da v1.1 não estava previsto. Reproduzido localmente (`AssertionError`) e corrigido no commit
-`32e7614`, com a suíte em 10/10. Os passos seguintes do workflow não chegaram a rodar nesse run.
+**CI do PR #49.** Primeira execução (head `c583763`, run 46983034928): os seis checks falharam em
+~1 s no passo «Contratos Python (schemas e tenants)» — `test_05b` fixa a allowlist exata do tenant
+e o hash da v1.1 não estava previsto (§13, item 7). Corrigido em `32e7614`. Execução final (head
+`79fe146`, runs 46996165629 e 46996165658): **6/6 verdes em ubuntu e windows**, incluindo
+«Validar contratos multi-tenant» — que roda `tools/tests/test_tenant_contracts.py` — e «Suíte
+Python com render obrigatório», que roda `tools/tests/test*.py` inteiro com `REQUIRE_RENDER=1`.
 
 `hyperframes check` — avisos aceitos e justificados:
 
@@ -270,11 +272,20 @@ O que a inspeção mostra:
    concluem com sucesso. A causa aparente é o layout de dois checkouts (worktree aninhada em
    `.workspace` + checkout principal atrasado). **Não classifiquei como falha pré-existente com
    prova**, porque `git worktree add` do commit base falhou nesta estação ("Could not reset index
-   file"); fica como verificação pendente em CI limpa.
+   file"); fica como verificação pendente em CI limpa. **Resolvido em CI limpa** (run 46996165658):
+   o passo «Suíte Python com render obrigatório» executou `tools/tests/test*.py` com
+   `REQUIRE_RENDER=1` em ubuntu e windows e passou — as quatro falhas são do layout de dois
+   checkouts desta estação, não regressão da v1.1.
 5. **Avisos de safe zone TikTok** (§9) aceitos por escopo de entrega (Reels). Se a peça for publicada
    em TikTok, os três elementos precisam de reenquadramento.
-6. **`gh` sem autenticação** nesta estação: a Draft PR está preparada como corpo versionado
-   (`NS001-HF-V11-PR-DRAFT.md`) e a branch está pronta; a abertura depende de `gh auth login`.
+6. **`gh` sem autenticação** nesta estação: a PR #49 foi aberta pela integração GitHub, não por CLI.
+   Base, head e checks foram conferidos pela API pública (`api.github.com`); os logs completos dos
+   jobs exigem sessão autenticada, o que continua indisponível aqui.
+7. **Pin da allowlist no teste de contratos.** `test_05b_hyperframes_native_project_policy_is_validated`
+   compara a allowlist com uma lista literal de três hashes; ao acrescentar `58e39301…` o gate
+   «Contratos Python (schemas e tenants)» passou a falhar em ubuntu e windows. O defeito só
+   apareceu no CI porque essa suíte não estava no §9 — falha de cobertura do relatório, não do
+   produto. Corrigido em `32e7614` (hash incluído com nota de origem): 10/10 local e verde no CI.
 
 ## 14. Decisões humanas
 
@@ -286,7 +297,9 @@ O que a inspeção mostra:
    exigir master produzido em CI antes de promover a peça como referência de qualidade.
 4. **Pendente**: atualizar o índice `docs/README.md` com este relatório (não foi alterado aqui para
    não mexer em documento de arquitetura sem pedido).
-5. **Pendente**: abrir a Draft PR quando `gh` estiver autenticado nesta estação.
+5. **Resolvido** (02/12/2026): PR #49 aberta como Draft — base
+   `codex/hf006-hyperframes-production-consolidation` @ `68761d8`, head
+   `codex/ns001-hf-v11-visual-refinement`; 9 commits; CI 6/6 verde em `79fe146`.
 
 ## 15. Handoff
 
