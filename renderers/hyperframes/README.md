@@ -114,6 +114,30 @@ prova ausência de toda construção dinâmica. O bloqueio efetivo de rede é ap
 (`adapter/page-network-guard.mjs`/`.cjs`). O CLI direto do HyperFrames **não** instala
 essa guarda; use o adaptador para `check`, `snapshot` e `render`.
 
+A campanha NS-001 tem projeto nativo em
+`compositions/marca-salao/ns001-hf-v1/` (HF-006, commit `a058e76`): 4 cenas,
+22 s, 1080×1920@30, hash nativo
+`05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1` na allowlist.
+Migração da campanha aprovada v2.9.1 para motion nativo seekable (GSAP), sem
+reaproveitar animações baked do FFmpeg; o master v2.9.1 permanece intacto como
+referência histórica. Pedido de exemplo:
+`tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json`.
+
+```bash
+HYPERFRAMES_TASK=hf006 python tools/render_hyperframes.py \
+  --input tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json \
+  --profile instagram-reels-video \
+  --native-project renderers/hyperframes/compositions/marca-salao/ns001-hf-v1 \
+  --workdir renderers/hyperframes/compositions/marca-salao/ns001-hf-v1 \
+  --quality draft --output-dir <RAIZ>/.workspace/tmp/hf006/ns001-hf-v1/entrega --json
+```
+
+Dois renders independentes desse pedido produziram SHA-256 idêntico
+(`ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6`); o teste
+`HF-006 G7` em `tests/security.test.mjs` pina o hash do projeto na allowlist.
+Detalhes e comparação com v2.9.1:
+`docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md` (§H–§M).
+
 O Video Studio persiste `work.renderer`, mas o controle começa sem motor
 selecionado e não impõe HyperFrames. Na API, a omissão continua usando o padrão
 condicional do backend conforme a prontidão do tenant; uma escolha explícita

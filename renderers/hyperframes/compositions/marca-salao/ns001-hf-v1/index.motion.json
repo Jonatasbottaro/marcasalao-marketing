@@ -1,0 +1,14 @@
+{
+  "duration": 22,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c1-heading", "bySec": 0.9 },
+    { "kind": "before", "a": "#c1-heading", "b": "#c2-status-a" },
+    { "kind": "before", "a": "#c2-status-a", "b": "#c3-heading" },
+    { "kind": "before", "a": "#c3-heading", "b": "#c4-art" },
+    { "kind": "appearsBy", "selector": "#c4-art", "bySec": 17.2 },
+    { "kind": "staysInFrame", "selector": "#c1-window" },
+    { "kind": "staysInFrame", "selector": "#c2-window" },
+    { "kind": "staysInFrame", "selector": "#c3-proof" },
+    { "kind": "staysInFrame", "selector": "#c4-art" }
+  ]
+}
