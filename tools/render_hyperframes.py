@@ -66,6 +66,14 @@ def load_request(root, input_path):
         return json.load(handle)
 
 
+def renderer_version(root):
+    """Versao exata do runtime HyperFrames instalado (lockfile da estacao)."""
+    pkg = os.path.join(root, 'renderers', 'hyperframes', 'node_modules',
+                       'hyperframes', 'package.json')
+    with open(render_local.fs_path(pkg), 'r', encoding='utf-8') as handle:
+        return json.load(handle)['version']
+
+
 def resolve_tenant(root, request, override):
     if override:
         return override
@@ -282,7 +290,8 @@ def export_delivery(root, request, profile, adapter_verdict, output_dir, staging
         manifest = {
             'schemaVersion': 1,
             'adapter': ADAPTER_ID,
-            'renderer': {'adapter': ADAPTER_ID, 'engine': 'hyperframes'},
+            'renderer': {'adapter': ADAPTER_ID, 'engine': 'hyperframes',
+                         'version': renderer_version(root)},
             'caseId': profile['caseId'],
             'packageId': package_id,
             'projectId': package['projectId'],
@@ -340,7 +349,7 @@ def export_delivery(root, request, profile, adapter_verdict, output_dir, staging
             'artifacts': {key: render_local.rel(root, dests[key]) for key in names},
             'inspection': inspection,
             'captionsMode': 'clean',
-            'renderer': {'adapter': ADAPTER_ID},
+            'renderer': {'adapter': ADAPTER_ID, 'version': renderer_version(root)},
         }
         if attempt_id:
             result['attemptId'] = attempt_id

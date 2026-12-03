@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import tempfile
@@ -82,6 +83,19 @@ class HyperframesDiagnosticTest(unittest.TestCase):
         self.assertNotIn('PY_ADAPTER_STDOUT', checkpoints)
         self.assertNotIn('wrapper=', checkpoints)
         self.assertNotIn('{"ok":true}', checkpoints)
+
+
+class RendererVersionTest(unittest.TestCase):
+    """HF-006 G4: o manifesto de entrega registra a versao real do runtime."""
+
+    def test_versao_reflete_runtime_instalado(self):
+        pkg = os.path.join(REPO_ROOT, 'renderers', 'hyperframes', 'node_modules',
+                           'hyperframes', 'package.json')
+        if not os.path.isfile(pkg):
+            raise unittest.SkipTest('runtime HyperFrames nao instalado nesta estacao')
+        with open(pkg, 'r', encoding='utf-8') as handle:
+            installed = json.load(handle)['version']
+        self.assertEqual(render_hyperframes.renderer_version(REPO_ROOT), installed)
 
 
 if __name__ == '__main__':
