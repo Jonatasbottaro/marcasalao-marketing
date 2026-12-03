@@ -1,7 +1,8 @@
 # RELATÓRIO I-006 — Consolidação da main, PR #41 e preparação da integração HyperFrames
 
 **Estação:** Windows 10.0.26200 x64. `<RAIZ>` = o checkout principal desta estação (`git rev-parse --show-toplevel`); toda evidência citada por caminho relativo vive sob `<RAIZ>/.workspace/` e **não** está versionada.
-**Data/hora de referência:** 02/12/2026, consultas 21:50Z–23:15Z (UTC).
+**Data/hora de referência:** 02/12/2026, consultas 21:50Z–23:15Z (UTC). A **§Q** se estende até
+03/12 01:28Z, quando fechou a banda `--render` oficial da árvore reconciliada (Q.3.1-B).
 **Modo da auditoria:** somente leitura, simulação e preparação; nenhum merge executado dentro das fases I-006-A…H. A **§Q** registra a execução da autorização controlada do titular (merge da PR #48 e as preparações subsequentes).
 **Evidência bruta desta operação:** `<RAIZ>/.workspace/logs/i006/` (`prs-open.txt`,
 `prs-detail.txt`, `prs-refresh-2200z.txt`, `prs-refresh-2230z.txt`, `merge-matrix.txt`,
@@ -590,11 +591,19 @@ faixas pesadas serializadas por causa do `ArchivesGuard`):
   em 23:01:25–23:01:26Z, ainda **`in_progress`** no momento da redação deste adendo (faixa histórica
   de 36–73 min). Desfecho registrado em Q.2.1.
 
-**Q.2.1 — estado do fechamento.** Todas as verificações locais de Q.2 estão **concluídas e verdes**
-em `823d75198`. Resta apenas o desfecho do par `render real` na `main` (2 check-runs disparados em
-23:01:25–23:01:26Z), que não bloqueia nada: a `main` já está integrada e os mesmos dois gates
-fecharam `success` no head da #48 antes do merge. O resultado final será registrado aqui quando
-os checks completarem.
+**Q.2.1 — fechamento concluído (03/12, 00:13:39Z).** Todas as verificações locais de Q.2 estão
+**concluídas e verdes** em `823d75198`, e o par `render real` da `main` completou:
+
+| Check-run na `main` `823d75198` | Início | Fim | Duração | Conclusão |
+| --- | --- | --- | --- | --- |
+| `ubuntu-latest · render real` | 23:01:26Z | 23:42:43Z | 41 min 17 s | **`success`** |
+| `windows-latest · render real` | 23:01:25Z | 00:13:39Z | 72 min 14 s | **`success`** |
+
+Os dois caíram na faixa histórica de 36–73 min registrada em Q.6 e **não** bloqueavam nada: a `main`
+já estava integrada no momento da redação anterior, e os mesmos dois gates haviam fechado `success`
+no head da #48 antes do merge. Estado consolidado da `main` pós-#48: **2/2 check-runs `success`**,
+sem nenhum pendente em `823d75198`. Fonte: `commits/823d75198/check-runs` na API, consultado pelo
+monitor que encerrou às 00:13:39Z.
 
 ### Q.3 (b) Reconciliação da PR #41 — preparada, **merge não executado**
 
@@ -617,7 +626,7 @@ reconciliação foi feita por união de conteúdo, e não por decisão de engenh
 | Conflitos resolvidos | `docs/README.md`, `docs/governanca/MAPA-DOCUMENTAL.md`, `docs/governanca/CI-E-PRS.md`, `docs/contexto/ESTADO-ATUAL.md` — todos por **união**, preservando o conteúdo válido das duas operações (N-003 e I-005), sem sobrescrever nenhum lado |
 | Correções factuais incluídas | cabeçalho de I-005 em `ESTADO-ATUAL.md` passa a registrar a **integração pela #48** (merge `823d75198`); linha do JOB-PRESO em `ESTADO-ATUAL.md`/`MAPA-DOCUMENTAL.md` atualiza o estado da #48 para **vigente na `main`**; o item de CI em `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` registra que os 6 checks fecharam `success` no head definitivo |
 | Faixas na árvore reconciliada | `partition_modules('.')` = **smoke 29 / fast 33 / render 25**, união **58**, `unclassified: 0`, `absent: 0` (entra `test_ci_workflows` da N-003 sobre a base pós-#48) |
-| Testes na árvore reconciliada | **Executados e registrados em Q.3.1** — fast 512/511 com 1 skip, 6 suítes da fila/release com 112 testes e 0 falhas, banda `--render` por suíte com FFmpeg portável |
+| Testes na árvore reconciliada | **Executados e registrados em Q.3.1** — fast 512/511 com 1 skip, 6 suítes da fila/release com 112 testes e 0 falhas, banda `--render` **oficial 374/373/0/0/1 `ok: true`** e por suíte com FFmpeg portável (convergentes) |
 | Estado | **Não enviado ao remoto, sem PR, sem merge.** Aguarda autorização específica do titular |
 
 **Q.3.1 — resultado dos testes na árvore reconciliada.** Executados por
@@ -645,7 +654,8 @@ abortivo.
 | `test_studio_templates` | **6 OK** em 70,038 s |
 | `test_release_audit` | **27 OK** em 102,603 s (26 na `main` + `test_07b_audio_declaration_is_measured_against_the_file`, da #41 — a declaração de áudio passa a ser conferida contra o arquivo real, porta do VIDEO CLEAN) |
 | `test_video_studio` | **`Ran 55 tests … OK (skipped=1)`** em 374,046 s |
-| **Banda `--render`** | em execução — ver abaixo ao concluir |
+| **Banda `--render` por suíte** | **374 testes, 373 `passed`, 0 `failed`, 0 `errors`, 1 `skipped`** em 25 suítes — `ok: true`, `guard_ok: true`, prévia do TestLoader batendo **módulo a módulo** (tabela Q.3.1-A) |
+| **Banda `--render` oficial (processo único)** | **374 testes, 373 `passed`, 0 `failed`, 0 `errors`, 1 `skipped`**, `returncode: 0`, `ok: true`, 2860 s (47,7 min) — **idêntica à soma por suíte**, com o mesmo conjunto de 25 módulos (Q.3.1-B) |
 
 Somatório das 6 suítes isoladas da fila/release: **112 testes, 0 falhas, 1 `skipped`**. A `main`
 pós-#48 mediu as mesmas suítes com 26 (release) e 55 (studio) — a reconciliação não regrediu nada.
@@ -665,6 +675,58 @@ A validação deste método é direta na faixa `fast`: a contagem exata de casos
 (`unittest.TestLoader`, sem executar) somou **512**, igual ao `total` executado pela banda oficial.
 Na faixa `render` a mesma prévia dá **374 casos em 25 módulos**, e as suítes executadas bateram a
 expectativa módulo a módulo (ex.: `test_recording_cuts` 15 = 15).
+
+**Q.3.1-A — banda `--render` por suíte na árvore `0899ac7`.** Comando:
+`<RAIZ>/.workspace/logs/i006/rec41_render_suites_resume.py`, que (i) reconstroi as 13 suítes já
+medidas no run das 23:48:38Z — interrompido pelo harness em 13/25 módulos, não por falha de teste —
+a partir de `rec41-render2.log`, (ii) executa **somente os 12 módulos faltantes** pela mesma rotina
+oficial `run_tests._run_group(mod, [mod], root)`, sob `ArchivesGuard` próprio, e (iii) confere cada
+suíte contra a expectativa estática do `TestLoader` (`rec41-loader-counts.json`). Artefato:
+`rec41-render-suites.json`. A granularidade vem portanto de **dois runs**; o agregado canônico do
+contrato continua sendo o run único de Q.3.1-B.
+
+| Suíte | total | passed | failed | errors | skipped | tempo | veredito |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `test_audio_tts` | 9 | 9 | 0 | 0 | 0 | 18.5 | OK |
+| `test_campaign_proof` | 5 | 5 | 0 | 0 | 0 | 8.7 | OK |
+| `test_campaign_studio_e2e` | 2 | 2 | 0 | 0 | 0 | 49.0 | OK |
+| `test_derivative_formats` | 13 | 13 | 0 | 0 | 0 | 33.5 | OK |
+| `test_editorial_compose_render` | 4 | 4 | 0 | 0 | 0 | 6.0 | OK |
+| `test_factory_cli` | 8 | 8 | 0 | 0 | 0 | 13.3 | OK |
+| `test_multi_format` | 12 | 12 | 0 | 0 | 0 | 97.2 | OK |
+| `test_preset_runner` | 19 | 19 | 0 | 0 | 0 | 46.8 | OK |
+| `test_produce_carousel` | 7 | 7 | 0 | 0 | 0 | 14.5 | OK |
+| `test_produce_v3` | 3 | 3 | 0 | 0 | 0 | 17.3 | OK |
+| `test_produce_video` | 18 | 18 | 0 | 0 | 0 | 236.4 | OK |
+| `test_queue_process_restart` | 3 | 3 | 0 | 0 | 0 | 57.7 | OK |
+| `test_r002_pilot` | 5 | 5 | 0 | 0 | 0 | 22.0 | OK |
+| `test_recording_cuts` | 15 | 15 | 0 | 0 | 0 | 175.1 | OK |
+| `test_render_local` | 33 | 33 | 0 | 0 | 0 | 273.6 | OK |
+| `test_render_pipeline` | 39 | 39 | 0 | 0 | 0 | 452.6 | OK |
+| `test_scene_framing_preview` | 4 | 4 | 0 | 0 | 0 | 132.1 | OK |
+| `test_studio_media` | 44 | 44 | 0 | 0 | 0 | 192.3 | OK |
+| `test_studio_preflight` | 5 | 5 | 0 | 0 | 0 | 42.4 | OK |
+| `test_studio_queue` | 12 | 12 | 0 | 0 | 0 | 244.4 | OK |
+| `test_studio_queue_finalization` | 9 | 9 | 0 | 0 | 0 | 154.4 | OK |
+| `test_studio_templates` | 6 | 6 | 0 | 0 | 0 | 75.0 | OK |
+| `test_studio_video_api` | 8 | 8 | 0 | 0 | 0 | 46.4 | OK |
+| `test_studio_work_backup` | 36 | 36 | 0 | 0 | 0 | 15.2 | OK |
+| `test_video_studio` | 55 | 54 | 0 | 0 | **1** | 387.4 | OK |
+| **Total (25 suítes)** | **374** | **373** | **0** | **0** | **1** | 2812 s (621 s + 2191 s) | **OK** |
+
+Conferências dessa tabela:
+
+- `conferencia_testloader esperado=374 obtido=374 igual=True` — nenhuma suíte da faixa deixou de
+  entrar, e nenhuma executou contagem diferente da prévia estática.
+- As 13 primeiras linhas pertencem ao run das 23:48:38Z (108 testes, 621 s, `skip=0`); as 12
+  últimas, à retomada (266 testes, 2191 s, `skip=1`). O `durationSeconds` gravado no JSON (2194 s)
+  é o relógio **da retomada**, não a soma das duas faixas; o tempo das suítes do run interrompido
+  vem do log original.
+- **Um único skip em toda a faixa: `test_video_studio`** — o mesmo skip já registrado na banda
+  `fast` e em `main`, não uma regressão da reconciliação.
+- `failureNames` vazio em todas as 25 linhas; `suites_com_falha: []`.
+- Masters de mídia: 22 arquivos fotografados antes e depois, **0 divergentes** — a blindagem manual
+  descrita adiante substituiu com evidência o `ArchivesGuard` vacuo da worktree.
 
 **Achado sobre a blindagem — o `ArchivesGuard` foi vacuo nesta worktree.** A raiz do runner é a
 worktree (`"root": "<RAIZ>/.workspace/worktrees/i006-rec41"`), e `archives_root(root)` aponta para
@@ -689,6 +751,42 @@ estado indeterminado: as 13 linhas já medidas foram reaproveitadas do log (`rec
 `TestLoader`** (`rec41-loader-counts.json`). Consequência registrada sem disfarce: **a tabela por
 suíte vem de dois runs** (13 + 12); o agregado canônico continua vindo de um **único** processo da
 banda oficial `--render --json`. Se a soma por suíte divergir do agregado oficial, o oficial prevalece.
+
+**Q.3.1-B — banda `--render` oficial (processo único) fechou idêntica à soma por suíte.** Comando
+`python tools/run_tests.py --render --json` na worktree `i006-rec41` (árvore `0899ac7`), com
+`REQUIRE_RENDER=1`, `PYTHONUTF8=1` e o FFmpeg/FFprobe portáveis 9.1-essentials em `PATH`; janela
+**03/12 00:40:53Z → 01:28:34Z** (o harness ainda manteve o processo vivo até a gravação do JSON).
+Artefato canônico: `rec41-render.json` (`mode: "render"`, 25 módulos na partição `render`).
+
+| métrica | oficial (run único) | soma por suíte (Q.3.1-A) | divergência |
+| --- | --- | --- | --- |
+| `total` | **374** | 374 | 0 |
+| `passed` | **373** | 373 | 0 |
+| `failed` / `errors` | **0 / 0** | 0 / 0 | 0 |
+| `skipped` | **1** | 1 | 0 |
+| `expectedFailures` / `unexpectedSuccesses` | 0 / 0 | — | — |
+| `failureNames` | `[]` | `[]` (25 linhas) | 0 |
+| `returncode` / `ok` | 0 / **true** | true | 0 |
+| duração | **2860,0 s (47,7 min)** | 2812 s (621 + 2191) | **+48 s (1,7 %)** |
+| conjunto de módulos | 25 | 25 | **idêntico** (`set` igual, sem sobra nos dois sentidos) |
+
+O desfecho do unittest confirma o JSON: `Ran 374 tests in 2859.597s` / `OK (skipped=1)`. A **única**
+diferença é de relógio — 48 s a mais no run único são o custo de processo do runner (imports e
+spawn) sobre a soma das 25 medições separadas, e não tempo de teste adicional; a contagem de casos é
+bit a bit a mesma. Ou seja: **o método de retomada por suíte não inflou nem escondeu nada**, e a
+tabela Q.3.1-A pode ser lida como decomposição confiável do agregado canônico.
+
+Blindagem nesta execução: o `archivesGuard` do JSON volta a registrar `filesBefore: 0` — o mesmo
+guard vacuo de worktree documentado abaixo, não uma proteção efetiva. A proteção real veio dos
+snapshots SHA-256 dos 22 masters de mídia fotografados em `rec41-masters-before-banda.json`
+(21:40 local, início) e `rec41-masters-after-banda.json` (22:28 local, fim): **22 × 22 entradas, 0
+divergentes**. Nenhuma mídia foi escrita pela banda oficial.
+
+**Conclusão da Q.3.1:** os três contratos pedidos estão atendidos na árvore reconciliada `0899ac7` —
+faixa `fast` (512 testes, 511 `passed`, 0 `failed`, 0 `errors`, 1 `skipped`), 6 suítes de
+fila/release (112 testes, 0 falhas) e a banda `--render` completa (**374/373/0/0/1**, `ok: true`) com
+granularidade por suíte **e** agregado oficial convergentes. A reconciliação documental da #41 sobre a
+`main` `823d751` não introduziu falha, erro nem skip novo em nenhuma das faixas.
 
 **Q.3.2 — preservação verificada linha a linha.** Comparou-se o conteúdo que cada operação
 acrescentou em relação à base comum `a89604c5b` com o texto final da árvore reconciliada (linhas de
@@ -817,6 +915,19 @@ medições de Q.4/Q.4.1/Q.4.2. **Nenhuma branch foi tocada por esta sessão**; t
 | Commits novos | `32e7614` *"test(ns001): atualiza pin da allowlist nativa para a HF v1.1"* e `79fe146` *"docs(ns001): registra a suite de contratos do tenant e o achado do CI no relatorio"* |
 | Histórico preservado | `c583763f5` **é ancestral** de `79fe146c6` (`git merge-base --is-ancestor`): acréscimo linear, sem rebase nem force-push |
 | Estado | **Draft**, `base` = head da #47 (`68761d8b4`), `mergeable_state` = **`unstable`** (checks em aberto, não conflito) |
+
+**Atualizado 03/12 01:02Z — o head da #49 voltou a avançar.** Durante a operação I-008 a branch
+`codex/ns001-hf-v11-visual-refinement` recebeu `05bcb96d86d70e4f54b56b1926fa3c8a405cdbad`
+(*"docs(ns001): fecha a verificacao de CI do PR #49 no relatorio e no corpo da PR"*), às 00:50:26Z.
+A deriva é **exclusivamente documental** (`docs/homologacao/n004/NS001-HF-V11-PR-DRAFT.md` e
+`NS001-HF-V11-REVISAO-VISUAL.md`; nenhum arquivo de `tools/`, `tests/`, `renderers/`, `tenants/` ou
+`.github/`), então **nenhuma medição desta seção é invalidada**: os 11 blobs de código e teste usados
+aqui permanecem idênticos entre `79fe146c6` e `05bcb96d8`. A PR passou a 10 commits, +1335/−1, e o
+`mergeable_state` continuou `unstable` porque o push documental re-disparou os 4 checks `render real`
+(`local-render-validation.yml` lista `docs/**` nos `paths:` de `push` e de `pull_request`). Medição,
+método e consequência para a proposta de required checks estão em **I-008 §4.1 e §5.4**; a árvore
+combinada foi reconstruída sobre o head novo como `f325ab1`. Registro aqui, e não em edição linha a
+linha, para preservar a data real de cada leitura.
 
 **Método (read-only, sem worktree nem branch):** `git merge-tree --write-tree`, conferindo o
 conteúdo do resultado com `git show <árvore>:<caminho>`.
@@ -968,7 +1079,7 @@ Ativação exige autorização específica do titular — nenhuma regra de prote
 | Frente | O que depende do titular |
 | --- | --- |
 | #41 | autorizar (ou não) o merge do commit de reconciliação `0899ac7` — a branch `integration/i006-pr41-reconcile` ainda **nem foi enviada ao remoto**, então a autorização cobre dois atos: o `push` do ramo e o merge (`--no-ff`, sem squash) sobre a `main`. Alternativa equivalente: autorizar que a reconciliação seja feita direto no ramo da PR, o que muda o head da #41 e também exige autorização explícita (Q.3.3) |
-| #46 → #47 → #49 | autorizar a sequência de merges. **Atualizado:** a correção do G7 já foi feita pela IDE 2 no head novo da #49 (`32e7614`, Q.4.3) — o que falta não é conteúdo, é a CI do head `79fe146c6` fechar (4 checks `render real` ainda `in_progress`) |
+| #46 → #47 → #49 | autorizar a sequência de merges. **Atualizado 03/12 01:02Z:** a correção do G7 já foi feita pela IDE 2 (`32e7614`, Q.4.3) e o head avançou de novo, só que por documentação (`05bcb96d8`). O que falta não é conteúdo: é a CI do **head vigente** fechar — no `05bcb96d8`, 2 checks HyperFrames `success` e 4 `render real` ainda `in_progress` (I-008 §4.1) — e **re-pinar o SHA da #49 no ato do merge**, porque o ramo está ativo |
 | Required checks | autorizar ativação, e quais dos 4 contextos (Q.6). Pré-requisito técnico registrado em Q.6 item 5: deduplicar os gatilhos `push`/`pull_request` antes de tornar `render real` obrigatório |
 | Draft de #41/#46/#47/#49 | as quatro estão em Draft e o GitHub não mescla PR em Draft: autorizar desmarcar o estado (nenhuma foi alterada aqui), com coordenação prévia da IDE 2 para #46/#47/#49 |
 | Revisão humana | 1 aprovação por PR, se o titular quiser o registro não-nominal |
