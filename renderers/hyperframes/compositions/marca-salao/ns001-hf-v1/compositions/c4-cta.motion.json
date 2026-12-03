@@ -1,0 +1,7 @@
+{
+  "duration": 5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c4-art", "bySec": 0.1 },
+    { "kind": "staysInFrame", "selector": "#c4-art" }
+  ]
+}

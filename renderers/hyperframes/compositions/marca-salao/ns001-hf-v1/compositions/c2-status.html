@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v1-c2" data-composition-duration="6">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v1 — Cena 2 Status</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v1-c2" data-duration="6" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #EDFCF7;
+            color: #1F2A33;
+            font-family: inherit;
+          }
+          .c2-window { position: absolute; left: 0; top: 380px; width: 1080px; height: 800px; overflow: hidden; }
+          .c2-strip { position: absolute; left: 0; top: 0; width: 1080px; height: 1600px; }
+          .c2-part { position: absolute; left: 0; width: 1080px; height: 800px; }
+          .c2-part-b { top: 800px; }
+          .c2-proof { position: absolute; left: 90px; top: 20px; width: 900px; text-align: center; }
+          .c2-proof img { display: block; width: 900px; height: auto; }
+          .c2-proof-a { height: 210px; }
+          .c2-proof-b { height: 208px; }
+          .c2-text { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; }
+          .c2-status { top: 310px; font-size: 132px; font-weight: 700; }
+          .c2-status-a { color: #1E3A8A; }
+          .c2-status-b { color: #064E3B; }
+          .c2-service { top: 530px; font-size: 60px; font-weight: 700; color: #1F2A33; }
+          .c2-time { top: 630px; font-size: 44px; font-weight: 400; color: #5A6B72; }
+          .c2-micro { top: 750px; font-size: 28px; font-weight: 400; color: #5A6B72; }
+        </style>
+
+        <div class="c2-window" id="c2-window" aria-label="Status dos cartões da agenda de demonstração">
+          <div class="c2-strip" id="c2-strip">
+            <div class="c2-part c2-part-a">
+              <div class="c2-proof c2-proof-a" id="c2-proof-a">
+                <img src="assets/cartao-confirmado.png" alt="Cartão de atendimento confirmado do ambiente de demonstração" />
+              </div>
+              <div class="c2-text c2-status c2-status-a" id="c2-status-a">Confirmado</div>
+              <div class="c2-text c2-service" id="c2-service-a">Mechas e Iluminação</div>
+              <div class="c2-text c2-time" id="c2-time-a">09:00</div>
+              <div class="c2-text c2-micro" id="c2-micro-a">Status reais dos cartões da agenda</div>
+            </div>
+            <div class="c2-part c2-part-b">
+              <div class="c2-proof c2-proof-b" id="c2-proof-b">
+                <img src="assets/cartao-concluido.png" alt="Cartão de atendimento concluído do ambiente de demonstração" />
+              </div>
+              <div class="c2-text c2-status c2-status-b" id="c2-status-b">Concluído</div>
+              <div class="c2-text c2-service" id="c2-service-b">Coloração Completa</div>
+              <div class="c2-text c2-time" id="c2-time-b">16:30</div>
+              <div class="c2-text c2-micro" id="c2-micro-b">Status reais dos cartões da agenda</div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c2-proof-a", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" }, .1);
+            tl.fromTo("#c2-proof-a", { y: 0 }, { y: -6, duration: 2.3, ease: "none" }, .8);
+            tl.fromTo("#c2-status-a", { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .6, ease: "back.out(1.3)" }, .35);
+            tl.fromTo("#c2-service-a", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, .55);
+            tl.fromTo("#c2-time-a", { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" }, .7);
+            tl.fromTo("#c2-micro-a", { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" }, .8);
+            tl.fromTo("#c2-strip", { y: 0 }, { y: -800, duration: .5, ease: "power2.inOut" }, 3.1);
+            tl.fromTo("#c2-proof-b", { y: 0 }, { y: -6, duration: 2.9, ease: "none" }, 3.1);
+            tl.fromTo("#c2-status-b", { scale: 1 }, { scale: 1.05, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.8);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v1-c2"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

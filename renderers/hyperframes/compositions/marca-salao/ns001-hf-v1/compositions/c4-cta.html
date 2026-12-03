@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v1-c4" data-composition-duration="5">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v1 — Cena 4 CTA</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v1-c4" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #EDFCF7;
+            font-family: inherit;
+          }
+          .c4-art { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+          .c4-art img { display: block; width: 1080px; height: 1920px; object-fit: cover; }
+          .c4-fade { position: absolute; inset: 0; background: #000000; opacity: 0; }
+        </style>
+
+        <div class="c4-art" id="c4-art" aria-label="Arte aprovada de encerramento Marca Salão">
+          <img src="assets/endcard-v291.png" alt="Endcard aprovado da campanha NS-001 com a identidade Marca Salão" />
+        </div>
+        <div class="c4-fade" id="c4-fade"></div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c4-fade", { opacity: 0 }, { opacity: 1, duration: .5, ease: "none" }, 4.5);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v1-c4"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
