@@ -9,7 +9,9 @@ organizado nos 7 dominios da Etapa 4:
                              campanha (<slug>.srt, <slug>_narracao.txt,
                              preview-storyboard.png) com SHA-256/bytes conferidos
                              em disco, e politica de audio do manifesto
-                             (guardrails.allowAudioTrack vs ffprobe.audioStreams).
+                             (guardrails.allowAudioTrack vs ffprobe.audioStreams;
+                             com o MP4 presente, a contagem de audio e medida no
+                             arquivo e comparada com a declaracao).
   3. pacotes_sociais         textos por rede e checklist-publicacao.json com
                              autoPublish false, guardrailsAudited true e hashes
                              das midias conferidos.
@@ -218,7 +220,28 @@ def _check_manifest_artifacts(
             problems.append(_error("TAMANHO_DIVERGENTE", f"{label}: {filename}"))
 
 
-def _check_audio_policy(manifest: dict, label: str, problems: list[dict]) -> None:
+def _measured_audio_streams(path: str):
+    """Conta as faixas de audio reais do arquivo, ou devolve um texto com o motivo.
+
+    O manifesto declara `audioStreams`; sem medir, a auditoria so confere que a
+    declaracao bate com a politica e com o hash, nao que o arquivo e mudo. A
+    contagem real sai do mesmo `probe_media` usado na renderizacao, que ja resolve
+    o ffprobe portavel e o caminho longo do Windows.
+    """
+    try:
+        import build_video
+    except Exception as exc:  # modulo de render indisponível nesta estação
+        return f"build_video nao importado ({type(exc).__name__})"
+    try:
+        info = build_video.probe_media(path, timeout=20)
+    except Exception as exc:  # ffprobe ausente, arquivo ilegível ou sondagem travada
+        return f"ffprobe nao mediu ({str(exc)[-160:]})"
+    return sum(1 for s in info.get("streams", []) if s.get("codec_type") == "audio")
+
+
+def _check_audio_policy(
+    manifest: dict, label: str, problems: list[dict], video_path: str | None = None
+) -> None:
     guardrails = manifest.get("guardrails")
     artifacts = manifest.get("artifacts")
     video = artifacts.get("video") if isinstance(artifacts, dict) else None
@@ -248,6 +271,20 @@ def _check_audio_policy(manifest: dict, label: str, problems: list[dict]) -> Non
                 "POLITICA_AUDIO_DESCUMPRIDA",
                 f"{label}: allowAudioTrack=false exige audioStreams 0 (export -an), "
                 f"manifesto declara {streams}",
+            )
+        )
+    if not video_path or not os.path.isfile(render_local.fs_path(video_path)):
+        return
+    medido = _measured_audio_streams(video_path)
+    if isinstance(medido, str):
+        problems.append(_warning("AUDIO_NAO_MEDIDO", f"{label}: {medido}"))
+        return
+    if medido != streams:
+        problems.append(
+            _error(
+                "AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO",
+                f"{label}: manifesto declara audioStreams {streams}, ffprobe mede "
+                f"{medido} em {os.path.basename(video_path)}",
             )
         )
 
@@ -292,7 +329,10 @@ def _check_entregas(root_real: str, campaigns: list[dict]) -> tuple[list[dict], 
                     campaign_problems.append(_error("MANIFEST_INVALIDO", f"{label}: {exc}"))
             if manifest is not None:
                 _check_manifest_artifacts(manifest, delivery_dir, slug, label, campaign_problems)
-                _check_audio_policy(manifest, label, campaign_problems)
+                _check_audio_policy(
+                    manifest, label, campaign_problems,
+                    os.path.join(delivery_dir, VIDEO_NAME_TEMPLATE.format(slug=slug)),
+                )
                 _check_video_file(manifest, delivery_dir, slug, label, campaign_problems)
         if _has_error(campaign_problems):
             failed += 1

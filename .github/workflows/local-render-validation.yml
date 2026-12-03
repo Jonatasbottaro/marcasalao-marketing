@@ -47,6 +47,16 @@ jobs:
   render-real:
     name: ${{ matrix.os }} · render real
     runs-on: ${{ matrix.os }}
+    # Teto acima da duracao medida do proprio job, que e' o maior do repositorio:
+    # sem teto, `windows-latest · render real` levou ~70 min em 577f63ab. O teto de
+    # 45 min cancelou o mesmo job em ebc07da ("The job has exceeded the maximum
+    # execution time of 45m0s"). Teto abaixo da duracao real e' vermelho programado.
+    # 90 cobria o pior caso entao medido (70m29s) com ~16% de folga. A main mediu
+    # depois 72,2 / 44,9 / 75,3 min no Windows nos merges da #48, #47 e #49: a
+    # variancia e' do runner, nao crescimento, e 90 ficou a ~15 min do pior caso.
+    # 120 mantem a garantia da regra (acima da maior duracao medida) com margem e
+    # ainda limita hang: 2h em vez do default de 6h do GitHub.
+    timeout-minutes: 120
     env:
       PYTHONUTF8: '1'
     strategy:
