@@ -2,7 +2,10 @@
 
 **Estação:** Windows 10.0.26200 x64. `<RAIZ>` = o checkout principal desta estação (`git rev-parse --show-toplevel`); toda evidência citada por caminho relativo vive sob `<RAIZ>/.workspace/` e **não** está versionada.
 **Data/hora de referência:** 02/12/2026, consultas 21:50Z–23:15Z (UTC). A **§Q** se estende até
-03/12 01:28Z, quando fechou a banda `--render` oficial da árvore reconciliada (Q.3.1-B).
+03/12 01:28Z, quando fechou a banda `--render` oficial da árvore reconciliada (Q.3.1-B). A **§R**
+(acrescentada em 03/12/2026 pela operação I-013) registra o estado posterior às integrações e
+**não reescreve** nenhuma medição de §A–§Q: o que lá diz "aberta", "Draft", "não executado" ou
+`main = a89604c` era o fato na hora medida e continua registrado como tal.
 **Modo da auditoria:** somente leitura, simulação e preparação; nenhum merge executado dentro das fases I-006-A…H. A **§Q** registra a execução da autorização controlada do titular (merge da PR #48 e as preparações subsequentes).
 **Evidência bruta desta operação:** `<RAIZ>/.workspace/logs/i006/` (`prs-open.txt`,
 `prs-detail.txt`, `prs-refresh-2200z.txt`, `prs-refresh-2230z.txt`, `merge-matrix.txt`,
@@ -153,6 +156,9 @@ remoto; nenhum HEAD de PR foi modificado.
    `git worktree remove` + `git worktree prune` (nunca `robocopy /MIR` nem `rm -rf`), preservando os logs.
 
 ## E2. Gate de autorização da PR #41 (§8 — apresentado e parado antes do merge)
+
+> O gate foi apresentado em 02/12 e a operação parou ali, como pedido. A autorização veio depois e o
+> merge foi executado em 03/12 18:51:07Z. Ver §R.2.
 
 **Classificação: PRONTA COM RESSALVAS.**
 
@@ -432,6 +438,9 @@ reavaliada com o que #48, #46 e #47 acrescentam e com a auditoria desta operaç�
    atualizar a linha de estado em `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md:133` —
    deliberadamente adiada para o commit de reconciliação documental da integração, para não reabrir
    4 jobs de render real (~70 min × 2 sistemas) por uma frase.
+   → **03/12 (I-013):** essa correção **continua pendente**, ver §R.7. Ela não foi feita na PR #50
+   porque o arquivo pertence a outra operação já mesclada e editá-lo ampliaria o diff deste PR sem
+   autorização específica.
 3. Decisão do titular: autorizar (ou não) o merge de #48 e #41. Sem isso, a v1 fica com a fila e o
    auditor de áudio em branch.
 4. Habilitar required checks nos 4 gates (§J.a). Hoje o verde é decorativo.
@@ -513,6 +522,10 @@ git worktree prune
 #    #48 (I-005) -> #41 (N-003) -> #46 -> #47 -> (#43/#44/#45 dependem de decisao editorial)
 ```
 
+→ **03/12 (I-013):** os itens 1–5 deste bloco eram o plano vigente na medição e **já foram
+executados** na ordem indicada (#48, #46, #47, #49, #41 — §R.2). O bloco fica como registro do método
+reprodutível, não como tarefa em aberto. `#43/#44/#45` continuam dependendo de decisão editorial (§R.5).
+
 ## O. Handoff
 
 - **Feito nesta operação:** auditoria da `main` e da #40; auditoria da #41 no HEAD atual (18/18 verdes,
@@ -533,6 +546,10 @@ git worktree prune
   reconciliação documental; (2) autorização do titular para os merges e para os required checks;
   (3) decisão de versionar este relatório em `docs/auditorias/` (hoje vive só em
   `<RAIZ>/.workspace/logs/i006/`, que **não sincroniza** entre estações).
+  → **03/12 (I-013):** (1) segue aberta, ver §R.7; (2) os merges de #41/#46/#47/#48/#49 foram
+  autorizados e executados (§R.2) e os required checks continuam desativados (§R.4); (3) este
+  relatório **está versionado** — é o conteúdo da PR #50, em
+  `docs/auditorias/RELATORIO-I-006-CONSOLIDACAO-2026-12-02.md` (§R.8).
 - **Nada foi:** mergeado, publicado, agendado, deployado, renomeado ou apagado; nenhuma branch de
   terceiro ou produção HF-007 foi tocada; nenhuma proteção de repositório alterada; nenhum segredo
   lido ou gravado.
@@ -606,6 +623,9 @@ sem nenhum pendente em `823d75198`. Fonte: `commits/823d75198/check-runs` na API
 monitor que encerrou às 00:13:39Z.
 
 ### Q.3 (b) Reconciliação da PR #41 — preparada, **merge não executado**
+
+> Estado em 03/12 01:28Z. O merge desta PR foi autorizado e executado depois, às 18:51:07Z do mesmo
+> dia, sobre o commit de reconciliação `6401bf3` → merge `3538cf8`. Ver §R.2.
 
 A predição de §E/§E2 confirmou-se no ato: assim que a #48 entrou, a #41 passou a
 `mergeable=False` / `mergeable_state=dirty` (conflito **exclusivamente documental**, nos 4
@@ -840,6 +860,9 @@ destes passos foi executado:
    `codex/ns001-hf-v11-visual-refinement` nesta etapa.
 
 ### Q.4 (c) PR #49 — registrada no relatório, estado Draft preservado
+
+> Estado em 03/12 00:08Z. A #49 saiu de Draft, foi re-pinada e mesclada às 14:25:07Z do mesmo dia
+> (`402670164d54`), antes da #41. Ver §R.2.
 
 
 
@@ -1084,3 +1107,178 @@ Ativação exige autorização específica do titular — nenhuma regra de prote
 | Draft de #41/#46/#47/#49 | as quatro estão em Draft e o GitHub não mescla PR em Draft: autorizar desmarcar o estado (nenhuma foi alterada aqui), com coordenação prévia da IDE 2 para #46/#47/#49 |
 | Revisão humana | 1 aprovação por PR, se o titular quiser o registro não-nominal |
 | Limpeza | autorizar remoção das worktrees `i006-rec41` e `i006-docs` após decisão sobre os ramos |
+| → **03/12 (I-013)** | #41/#46/#47/#49 **foram mescladas** (§R.2) e seus Drafts caíram por integração, não por desmarcação manual; a worktree `i006-docs` **continha um commit não publicado** (`b026efd`) na própria branch da PR #50 — foi a base escolhida pelo titular para esta reconciliação (§R.8). `i006-rec41` segue existente e intocada. |
+
+---
+
+## R. Adendo de 03/12/2026 — estado posterior às integrações (operação I-013)
+
+Redigido durante a reconciliação da branch da PR #50 com a `main`, em worktree isolada
+(`<RAIZ>/.workspace/worktrees/i013`). Nenhuma linha de §A–§Q foi reescrita; esta seção acrescenta o
+que só se sabia depois.
+
+### R.1 Como ler este relatório
+
+| Bloco | Janela de medição | Natureza |
+| --- | --- | --- |
+| §A–§P | 02/12 21:50Z–23:15Z | **Estado histórico**: snapshot do que a auditoria I-006 viu naquele momento |
+| §Q | 02/12 23:00Z–03/12 01:28Z | Execução da autorização controlada (merge da #48, preparações da #41 e da #49) |
+| §R | 03/12 ~21:00Z | **Estado atual**: o que já foi integrado, o que resta pendente e onde mora a evidência |
+
+Frases como "PR aberta", "não executado", `main = a89604c` ou "13 PRs abertas" continuam corretas
+como registro da hora em que foram medidas. Para saber o estado de agora, leia R.2–R.5.
+
+### R.2 Integrações concluídas depois da medição
+
+Todas por **merge commit** (nunca squash), cada uma com o SHA do head pinado no ato:
+
+| PR | Merge commit na `main` | UTC | Conteúdo trazido |
+| --- | --- | --- | --- |
+| #40 | `a89604c5b5a8…` | 02/12 18:05:10Z | Consolidação noturna N-001 (18 commits, 28 arquivos, +2062/−74) |
+| #48 | `823d75198ee3…` | 02/12 23:01:18Z | I-005 — correção do defeito I-22 (fila presa em `running`) |
+| #46 | `ffb397ac…` | 03/12 03:18:04Z | HF-006 Trilha A — roteamento de motor HyperFrames |
+| #47 | `40577294…` | 03/12 11:44:33Z | HF-006 Trilha B — composição nativa NS-001 HF v1 |
+| #49 | `402670164d54…` | 03/12 14:25:07Z | NS-001 HF v1.1 — refinamento visual |
+| #41 | `3538cf80303e…` | 03/12 18:51:07Z | N-003 — estabilização operacional (6 auditorias, parecer da #40, relatório final, gates) |
+
+A simulação da §E e o gate da §E2/§Q.3 descreviam a integração da #41 como **preparada**; ela foi
+executada em 03/12, sobre o commit de reconciliação `6401bf3` (base `402670164d54`), com diff de
+31 arquivos / +3.031 / −78 na `main`. A ordem real de entrada na `main` foi a recomendada em §I:
+#48 → #46 → #47 → #49 → #41.
+
+### R.3 Estado atual da `main`
+
+- `origin/main` = **`3538cf80303e4333f7e5b4a8812b244fc6eca5e1`** (merge da #41). É o mesmo commit desde
+  03/12 18:51Z; a PR #50 não o alterou.
+- Checks de `push` naquele SHA: **8 check-runs, 8 `success`** — 4 `platform-validation` (Node 22/24 ×
+  ubuntu/windows), 2 `studio-frontend-ci` (Astryx) e 2 `local-render-validation · render real`
+  (ubuntu 61,3 min / windows 46,1 min). Nenhum `in_progress`, `queued` ou `skipped` contado como sucesso.
+- **`hyperframes-validation.yml` não dispara em `push`** (só `pull_request` + `workflow_dispatch`),
+  exatamente como §B e §J já advertiam: a cobertura HyperFrames da `main` continua existindo apenas
+  por SHA de PR. A prova dos 18 testes Node (`network-guard.test.mjs` incluído) é o verde do run de
+  `pull_request` do head da #41, não um run na `main`.
+- Proteção da `main` re-lida em 03/12: `required_status_checks: null`,
+  `required_pull_request_reviews: null`, `required_linear_history: false`,
+  `allow_force_pushes: false`, `enforce_admins: true`, `rulesets: []`. **A proposta de required checks
+  da §Q.6 continua sem efeito** — nenhum contexto foi tornado obrigatório.
+- Contrato de tempo: `local-render-validation.yml:59` está em `timeout-minutes: 120` desde o merge da
+  #41; o piso `JOB_TIMEOUT_FLOORS = {"render-real": 90}` em `tools/tests/test_ci_workflows.py` é
+  asserção de mínimo (`assertGreaterEqual`), ou seja, **90 não pode ser baixado** e 120 é margem, não
+  exigência.
+- Banda oficial `--fast` na `main` integrada: **513 / 511 pass / 0 fail / 0 err / 2 skip**, `ok: true`,
+  327,5 s. Bloco crítico: 201 / 0 / 0 / 1 skip. Paridade com a baseline da árvore reconciliada.
+
+### R.4 O que cada seção anterior agora supera
+
+| Seção | O que dizia | O que é hoje |
+| --- | --- | --- |
+| §A | 13 PRs abertas; `origin/main = a89604c`; 18 worktrees | 11 PRs abertas (§R.5); `origin/main = 3538cf8`; 27–28 worktrees nesta estação |
+| §B | main em `a89604c` (merge da #40) | 5 merges depois; ver R.3 |
+| §C | #40 confirmada integrada | continua correta |
+| §D/§E | #41 Draft, 4 conflitos documentais previstos, simulação | reconciliação real executada em `6401bf3` e mesclada em `3538cf8` |
+| §F/§O | I-005 "não integrado" à época; CI da #48 em fechamento | #48 mesclada em 02/12 23:01:18Z; **a linha de status do relatório I-005 continua vencida** (§R.7) |
+| §G/§H | #46 e #47 abertas, em Draft | ambas mescladas (§R.2) |
+| §J | recomendação de required checks, nada alterado | continua nada alterado |
+| §Q.3 | "reconciliação da PR #41 preparada, **merge não executado**" | executado em 03/12 18:51:07Z |
+| §Q.4/§Q.4.3 | #49 Draft, G7 remedido, head derivando | #49 mesclada em `402670164d54` |
+| §Q.7 | autorizações pendentes | as de merge foram autorizadas e executadas; required checks, limpeza de worktrees e a correção do I-005 seguem pendentes |
+
+### R.5 PRs ainda pendentes (censo da API em 03/12, ~21:00Z)
+
+Onze abertas, **nenhuma** com `stack` nativo preenchido:
+
+| PR | Draft | Base × head | Natureza do que falta |
+| --- | --- | --- | --- |
+| #1 | sim | `62a54a585` × `ed43716fe` | Memória ai-memory — decisão de escopo, atrasada desde 03/11 |
+| #30 | não | `3235d8386` × `7d3dc73d2` | bump do grupo astryx — base vencida (a `main` andou 5 merges) |
+| #31 | sim | `bcabc0096` × `675e2c49d` | docs/contexto handoff pós-#29 — conteúdo histórico |
+| #34 | sim | `1efecbb01` × `2bb1414ec` | Video Studio: VIDEO CLEAN no painel + 4:5 nativo |
+| #35 | sim | `2bb1414ec` × `3cf2fdc46` | Op 26 — qualidade criativa v3 (base é o head da #34: cadeia manual) |
+| #39 | não | `3235d8386` × `fa82362e2` | bump de vite — base vencida |
+| #43 | sim | `f07c1c9ac` × `a24ec8496` | docs(homologacao) N-004 — base vencida em 4 merges |
+| #44 | sim | `a24ec8496` × `4482124a9` | NS-001 v2.9 (base é o head da #43) |
+| #45 | sim | `4482124a9` × `ea9e22636` | NS-001 v2.9.1 (base é o head da #44) |
+| #50 | sim | `823d75198` × head desta branch | este relatório + os dois índices; reconciliada em §R.8 |
+| #51 | sim | `3538cf803` × `6f60874b8` | roadmap MKT-FUTURE-REANIMATE-001 — **intocada pela I-013** |
+
+Leitura prática: #43→#44→#45 formam uma cadeia manual (cada base é o head da anterior), então
+qualquer integração fora de ordem muda o diff das três. #30 e #39 têm base em `3235d8386` (30/11) e
+precisam de rebase/merge da `main` antes de qualquer decisão de merge.
+
+### R.6 Relatórios e evidências que vivem só em `.workspace/`
+
+`.workspace/` é ignorado pelo Git e **não sincroniza** entre estações. O que está versionado deste
+ciclo é apenas: este relatório (PR #50), `JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` (#48) e as seis
+auditorias + parecer + relatório final da N-003 (#41). Todo o resto é local da estação:
+
+| Diretório | Arquivos | Tamanho | O que guarda |
+| --- | --- | --- | --- |
+| `.workspace/logs/i006/` | 61 | 971 KB | censo de PRs, matriz de conflitos, corridas da árvore simulada, banda `--fast`/`--render` |
+| `.workspace/logs/i006-ci/` | 23 | 1.320 KB | JSONs de check-runs, runs, jobs e cópias dos workflows da `main` |
+| `.workspace/logs/i008/` | 93 | 2.188 KB | relatório do gate final + árvores reconciliadas + evidência da cadeia #41→#46→#47→#49 |
+| `.workspace/logs/i009/` | 46 | 667 KB | preparação da #46, deriva da #49, documentos resolvidos da simulação |
+| `.workspace/logs/i010/` | 86 | 1.546 KB | integração da #46 (pré/pin/pós, checks) |
+| `.workspace/logs/i011/` | 196 | 4.232 KB | fechamento da #47, Etapas A e B da #49, parecer de prontidão da #41, prontuário |
+| `.workspace/logs/i012/` | 35 | 809 KB | reconciliação da #41 e relatório pós-merge |
+| `.workspace/logs/i012-posmerge/` | 17 | 192 KB | banda dirigida, `fast-posmerge.json`, CI gate a gate |
+| `.workspace/logs/i013/` | — | — | evidência desta reconciliação (preflight, merge, validação, relatório) |
+
+Consequência registrada: um relatório que só existe em `.workspace/` não prova nada em outra
+estação. A promoção dos relatórios I-008…I-012 para `docs/auditorias/` foi **proposta**, não
+executada — a relação de documentos, tamanhos, dependências de indexação e riscos de duplicação está
+no relatório da operação I-013 (`<RAIZ>/.workspace/logs/i013/`), porque versionar ~380 KB de markdown
+de uma vez ampliaria este PR para além do que foi autorizado.
+
+### R.7 Referências ao incidente `JOB-PRESO-EM-RUNNING-I005` (verificação pedida)
+
+Cinco arquivos citam o incidente; **três estão corretos e dois continuam vencidos**:
+
+| Fonte | O que afirma | Estado |
+| --- | --- | --- |
+| `docs/README.md` (linha do I-005) | "integrado na `main` pela PR #48, merge `823d751` (02/12/2026)" | correto |
+| `docs/governanca/MAPA-DOCUMENTAL.md` | "vigente na `main` (criado na base `a89604c`, integrado pela PR #48, merge `823d751`)" | correto |
+| `docs/contexto/ESTADO-ATUAL.md` | tabela de integrações (linha 19): `#48` … head `07b9462` … merge `823d751` … "02/12 23:01"; §I-005 (linha 174) redigido como "Estado **à época**: implementado e testado na branch" | correto |
+| `docs/contexto/PROXIMOS-PASSOS.md` | seção "I-005 — Fila do Video Studio (02/12/2026)": "Corrigido **em branch** (`codex/i005-queue-liveness`), **sem merge**" + item 1 "**Aguardar autorização do titular para integrar a PR Draft da I-005**" | **vencido**: a #48 foi mesclada em 02/12 23:01:18Z. Num documento de *próximos passos*, sem marcador de época, isso instrui o leitor a esperar um ato já concluído |
+| `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` | **linha 9**: "Estado: implementado e testado em branch; não integrado (sem merge)"; **linhas 133–136**: "6 check-runs disparados em `1457f7ec` … todos `in_progress` no fechamento desta operação … confira na PR #48 antes de mesclar" | **vencido**: a #48 foi mesclada em 02/12 23:01:18Z e os 6 checks fecharam `success` (medição §O: "#41 18/18, #46 4/4, #47 10/10, #48 6/6 — 38/38 success"). A correção que §L.2 e §O adiaram para "o commit de reconciliação documental" **nunca foi feita**. |
+
+Por que a correção **não** entrou nesta PR: os dois arquivos vencidos pertencem a outras operações
+(I-005 e o par de contexto), já estão na `main`, e editá-los aqui ampliaria o diff da PR #50 para além
+do escopo autorizado (relatório I-006 + os dois índices). São remendos curtos, com nota aditiva
+datada e sem apagar a medição original, e dependem de autorização específica do titular — registrados
+como pendência R.9 e na proposta de próximos passos da I-013.
+
+Nada nesta seção apaga a medição original: as linhas 133–136 eram verdadeiras às 22:19:47Z de 02/12.
+
+### R.8 Esta reconciliação (PR #50)
+
+- **Preflight:** `origin/main = 3538cf80303e…` e a ponta remota da branch `docs/i006-consolidacao`
+  continuava `c8d56105fa56…` (intacta desde 03/12 00:08Z). A PR estava `open`/`draft`, com
+  `mergeable=False`, `mergeable_state="dirty"` — o conflito previsto em `docs/README.md` e
+  `docs/governanca/MAPA-DOCUMENTAL.md` realmente existente.
+- **Achado de divergência local:** a worktree `.workspace/worktrees/i006-docs` mantinha a branch local
+  em `b026efdadbc9…` (02/12 22:30:26, "docs(i006): fecha a banda `--render` da árvore reconciliada com
+  a tabela por suíte", +120/−9 só neste relatório), **descendente direto** de `c8d5610`. Ou seja: o head
+  publicado da PR não continha o fechamento da §Q. O titular escolheu reconciliar sobre `b026efd`.
+- **Merge:** `git merge --no-ff origin/main` → commit `f6f76a1`, pais
+  `b026efd` + `3538cf8`. Dois conflitos de conteúdo, ambos blocos de índice de tabela.
+- **Resolução (união semântica, não `--ours`/`--theirs`):** em `docs/README.md` e
+  `docs/governanca/MAPA-DOCUMENTAL.md` foram mantidas **todas** as linhas vindas da `main` (famílias
+  N-001/N-003/N-003A), a linha duplicada do I-005 ficou **uma vez só**, com a redação canônica da
+  `main` (mais explícita: "criado na base `a89604c`, integrado pela PR #48, merge `823d751` de
+  02/12/2026"), e a linha exclusiva da branch (o relatório I-006) foi acrescentada no fim, mantendo a
+  ordem cronológica das tabelas. Verificação por chave de linha: **zero linhas de tabela perdidas de
+  nenhum dos dois pais**, zero marcadores de conflito.
+- **Esta seção** é a única alteração de corpo do relatório além das três notas aditivas em §L.2, §O e
+  §Q.7. As medições anteriores permanecem como foram medidas.
+
+### R.9 Pendências que continuam fora desta reconciliação
+
+1. Corrigir as duas fontes vencidas do incidente (§R.7): o cabeçalho (linha 9) e a linha de CI
+   (133–136) do relatório I-005, e a seção "I-005 — Fila do Video Studio" de
+   `docs/contexto/PROXIMOS-PASSOS.md` — exige autorização específica.
+2. Promover os relatórios I-008…I-012 para `docs/auditorias/` (§R.6) — proposta elaborada na I-013,
+   execução não autorizada aqui.
+3. Ativar required checks (§Q.6) — proposta, sem efeito.
+4. Decidir o destino das worktrees `i006-rec41`, `i006-docs` e `i041-tree`.
+5. Atualizar o checkout principal desta estação (`behind 220`): nenhuma leitura de conteúdo da `main`
+   deve ser feita a partir dele enquanto estiver atrasado (§A).
