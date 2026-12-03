@@ -300,7 +300,7 @@ O que a inspeção mostra:
    não mexer em documento de arquitetura sem pedido).
 5. **Resolvido** (02/12/2026): PR #49 aberta como Draft — base
    `codex/hf006-hyperframes-production-consolidation` @ `68761d8`, head
-   `codex/ns001-hf-v11-visual-refinement`; 10 commits; CI 6/6 verde em ubuntu e windows.
+   `codex/ns001-hf-v11-visual-refinement`; CI 6/6 verde em ubuntu e windows.
 
 ## 15. Handoff
 
