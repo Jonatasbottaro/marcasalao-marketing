@@ -1,9 +1,32 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`
-(merge da PR #38, 2026-12-01T01:41:47Z), conferido por `git fetch` + API do GitHub em
-01/12/2026. Seções abaixo disto são o estado vigente; seções anteriores permanecem como
-registro histórico da rodada em que foram escritas.
+Base verificada deste cabeçalho: `origin/main` @ `402670164d54a7fdf81e485aa26862ce9080d04f`
+(merge da PR #49, 2026-12-03T14:25:07Z), conferido por `git fetch --prune` + `git log
+--first-parent --merges origin/main` nesta estação. Base anterior deste cabeçalho:
+`f07c1c9aceb3f9f453147dd854c47973b088ba50` (merge da PR #38, 2026-12-01T01:41:47Z). Seções
+abaixo disto são o estado vigente; seções anteriores permanecem como registro histórico da
+rodada em que foram escritas.
+
+## Integrações da `main` entre 02 e 03/12/2026 (#40, #48, #46, #47, #49)
+
+Cinco PRs saíram de "branch" e entraram na base canônica. Todas como **merge commit** (dois
+pais, sem squash), com o SHA do head pinado na escrita e o ancestralidade conferida no Git.
+HEADs e datas dos merge commits lidos de `git log --first-parent --merges origin/main`:
+
+| PR | Conteúdo integrado | Head | Merge na `main` | Hora (UTC) |
+| --- | --- | --- | --- | --- |
+| #40 | Consolidação noturna N-001 (era a base desta PR #41) | `577f63ab` | `a89604c` | 02/12 18:05 |
+| #48 | I-005 — vivacidade da fila do Video Studio (defeito I-22) | `07b9462` | `823d751` | 02/12 23:01 |
+| #46 | HF-006 trilha A | `fa01593` | `ffb397a` | 03/12 03:18 |
+| #47 | HF-006 — consolidação de produção HyperFrames | `68761d8b` | `4057729` | 03/12 11:44 |
+| #49 | NS-001 HF v1.1 — refinamento visual controlado | `fc98bb8f` | `402670164` | 03/12 14:25 |
+
+**O que isso muda na leitura das seções abaixo:** afirmações como "PR Draft #48", "não
+integrado à `main`", "nada foi mesclado", "base `f07c1c9a`/`a89604c`" e "empilhada sobre
+`577f63ab`" descrevem a rodada em que foram escritas. A base real desta PR passou a ser a
+`main` em `402670164d54`. **Integração de código não é aprovação de conteúdo:** NS-001 HF v1
+segue `internal-draft`, nada foi publicado ou agendado, e nenhuma proteção da `main` foi
+ativada (opção C, sem required checks).
 
 ## N-003 — Consolidação e preparação operacional (02/12/2026)
 
@@ -19,6 +42,7 @@ secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
 | PR #40 | `open`, **`draft: true`**, `merged: false`, head `577f63ab`, base `f07c1c9a`, `mergeable_state: clean`, 18 commits / 28 arquivos / +2062 / −74 |
 | Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida) e nivelada com `origin`; pilha lida com `git log --oneline 577f63ab..HEAD` e `git diff --shortstat 577f63ab..HEAD` |
 | PR desta operação | **empilhada em Draft, ainda não criada**: base `codex/nightly-consolidation-20261130`, head `codex/n003-operational-readiness`; conferido na API no fechamento (a lista de PRs mais recentes para em #40). O corpo está pronto e o Submit é do titular (a ferramenta de criação exige confirmação humana) |
+| Reconciliação com a `main` (I-012, 03/12/2026) | A PR foi criada (**#41**, Draft) e a branch recebeu `origin/main` `402670164d54` por *merge commit*. Base efetiva da PR: `main`. Os quatro conflitos eram só documentais (`docs/README.md`, `docs/contexto/ESTADO-ATUAL.md`, `docs/governanca/CI-E-PRS.md`, `docs/governanca/MAPA-DOCUMENTAL.md`) e foram resolvidos por análise semântica, preservando o conteúdo das duas linhagens. Faixas medidas na árvore reconciliada: **smoke 29 / fast 33 / render 25 (união 58)**. Teto do job `render real` elevado de 90 para **120 min** |
 | Worktree | `.workspace/worktrees/n003` (nome curto: `core.longpaths` segue desconfigurado nesta estação) |
 
 **Entregas de código/teste/CI (commits próprios, todos por push normal):**
@@ -144,6 +168,29 @@ declarada × arquivo sem depender de FFmpeg.
 - A `main` segue sem required checks (opção C decidida pelo titular), e os workflows do
   `Salao02` usam `[skip actions]` no histórico recente — "merge limpo" não é "CI validada no
   SHA de destino".
+## I-005 — Vivacidade da fila do Video Studio (02/12/2026)
+
+Base verificada desta seção: `origin/main` @ `a89604c5b5a861e9a2e80a74135e1a876ec038e8`
+(merge da PR #40, 02/12/2026). Branch: `codex/i005-queue-liveness` · **PR #48** · Estado à época: **implementado e testado na
+branch; não integrado à `main`.** **Superado:** a #48 foi mesclada na `main` em `823d751`
+(02/12 23:01Z), então `tools/tests/test_studio_queue_finalization.py` já é código da base — é
+por isso que a banda `--render` desta árvore tem 25 módulos e não 24.
+
+- **Defeito I-22 corrigido:** exceção não prevista na fase de finalização de um render não
+  deixa mais o item preso em `running`. `run_once` captura, registra o traceback e liquida o
+  item pelo critério de evidência já usado no restart — promoção comprovada → `completed`;
+  sem prova → `interrupted` com `EXECUTION_ABORTED` (ou `INTERRUPTED_INCONCLUSIVE` na
+  reconciliação), inclusive quando a gravação do artefato de status também falha.
+- **Escopo da liquidação é por item:** um `running` de outra tentativa viva não é rebaixado,
+  e item já terminal não é reescrito por erro posterior.
+- **Nova suíte:** `tools/tests/test_studio_queue_finalization.py` (9 testes), registrada em
+  `RENDER_MODULES` — faixas passam a **smoke 28 / fast 32 / render 25 (união 57)**.
+- **Não alterado:** arquitetura audiovisual, motor HyperFrames, contrato de entrega, política
+  VIDEO CLEAN, `autoPublish`, produção de outras frentes. `recover_on_startup` continua a via
+  para o processo inteiro morto.
+- **Persiste fora do escopo:** watchdog para ausência de progresso (hang sem exceção).
+- Evidência, causa raiz, RED/GREEN e o incidente de limpeza com junção (FFmpeg) em
+  [../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md).
 
 ## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
 

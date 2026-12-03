@@ -1,0 +1,10 @@
+{
+  "duration": 5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c3-h1", "bySec": 0.7 },
+    { "kind": "appearsBy", "selector": "#c3-context-img", "bySec": 1.1 },
+    { "kind": "appearsBy", "selector": "#c3-detail", "bySec": 1.7 },
+    { "kind": "before", "a": "#c3-h1", "b": "#c3-detail" },
+    { "kind": "staysInFrame", "selector": "#c3-panel" }
+  ]
+}

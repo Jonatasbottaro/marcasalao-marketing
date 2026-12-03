@@ -5,16 +5,29 @@ IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 
 - **Base verificada deste índice:** branch `main`, commit
-  `f07c1c9aceb3f9f453147dd854c47973b088ba50` (2026-12-01, merge da PR #38). Consolidação
-  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (seção
-  N-001). A base anterior deste índice era `05ca7fa` (2026-11-22), registrada em
-  [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md).
+  `402670164d54a7fdf81e485aa26862ce9080d04f` (2026-12-03, merge da PR #49). Consolidação
+  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (seções
+  N-001 e Integrações 02–03/12/2026). Bases anteriores deste índice: `f07c1c9a`
+  (2026-12-01, merge da PR #38) e `05ca7fa` (2026-11-22, registrada em
+  [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md)).
 - **Integração da pilha HyperFrames (01/12/2026):** as PRs #36, #37 e #38 foram **mescladas**
   na `main` nos merge commits `3235d838`, `a9b49a43` e `f07c1c9a`. Os adendos abaixo, escritos
   antes da integração, descrevem o estado de suas branches e **não** o estado da `main`: onde
-  dizem "sem merge", "nenhuma PR aberta", "integração não concluída" ou "workflow ausente da
+  dizem "sem merge", "nenhuma PR aberta", "integração não concluída", "#36–#38 seguem Draft"
+  ou "workflow ausente da
   branch padrão", isso foi superado. `renderers/hyperframes/` e os seis workflows de CI estão
   na `main`; a proteção da `main` vigora na opção C (sem required checks).
+- **Integrações de 02–03/12/2026 (#40, #48, #46, #47, #49):** cinco PRs saíram do estado
+  "branch" e entraram na `main`, todas como *merge commit* (sem squash), lidas por
+  ancestralidade no Git e pela API: **#40** `a89604c` (02/12 18:05Z, base da N-003),
+  **#48** `823d751` (02/12 23:01Z, vivacidade da fila/I-22), **#46** `ffb397a`
+  (03/12 03:18Z, HF-006 trilha A), **#47** `4057729` (03/12 11:44Z, consolidação de
+  produção HyperFrames) e **#49** `402670164` (03/12 14:25Z, refinamento visual NS-001
+  HF v1.1). Consequência documental: o que estes adendos e as auditorias chamam de "Draft",
+  "não integrado" ou "base `f07c1c9a`/`a89604c`" foi escrito antes dessas datas e vale como
+  registro da rodada, não como estado atual. Nenhuma dessas integrações aprova conteúdo
+  editorial nem autoriza publicar, agendar ou implantar: **NS-001 HF v1 segue
+  `internal-draft`**.
 - **Adendo HF-001 (27/11/2026, branch `codex/hyperframes-core-migration`):** migração do
   motor audiovisual para HyperFrames — ver [migracao-hyperframes/](migracao-hyperframes/README.md)
   e [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md).
@@ -136,6 +149,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | QA audiovisual, exportação e resiliência (N-003) | [auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md) | O que cada tier cobre de fato, por que `run_tests.py` pode aprovar o tier `--render` sem exportar nada (`REQUIRE_RENDER` nunca definido), a cegueira de áudio do `release_audit` medida com MP4 real e a correção que compara arquivo × declaração, e o `failureCode: null` do caminho de exceção |
 | Parecer de integração da PR #40 (N-003A) | [auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md) | Estado lido na API (Draft, `mergeable: clean`, base em dia), **8/8 checks `success` no SHA exato `577f63ab`**, composição medida do diff, procedimento de merge com SHA e método, plano pós-merge, riscos e o que o merge **não** resolve. Nenhuma ação de merge executada |
 | **Relatório final da N-003** | [auditorias/RELATORIO-FINAL-N003-2026-12-02.md](auditorias/RELATORIO-FINAL-N003-2026-12-02.md) | Consolidação A–T da missão (GitHub, integração, correções, Studio, HyperFrames, contratos, portabilidade, onboarding, multimarca, campanhas, segurança, licenças, QA, documentação, pendências, homologação, PR, handoff) e a **matriz de prontidão operacional de 23 áreas**. Sem declaração de CI verde e sem autorização de merge/publicação |
+| Job preso em `running` (I-005) | [auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md) | Causa raiz do I-22 (exceção na finalização engolida pelo executor), teste RED, liquidação em runtime por evidência, regressões, limites e incidente de limpeza com junção; **integrado na `main` pela PR #48**, merge `823d751` (02/12/2026) |
 | Aceites e sessões passadas | [historico/](historico/), [../contexto_projeto.md](../contexto_projeto.md), [../.workspace/devlogs/](../.workspace/devlogs/) | **Histórico**: não alterar resultados retroativamente |
 | Contratos por tenant | [../tenants/](../tenants/) + [../schemas/](../schemas/) | Contratos, não documentação genérica |
 | Templates de produção | [../templates/CAMPAIGN_TEMPLATE.md](../templates/CAMPAIGN_TEMPLATE.md) | Estrutura de entrega; regras em AGENTS/WORKFLOW |

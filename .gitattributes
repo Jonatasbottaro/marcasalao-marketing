@@ -36,3 +36,9 @@ docs/**/*.json text eol=lf
 **/deliveries/**/*.srt text eol=lf
 **/deliveries/**/*.html text eol=lf
 .workspace/devlogs/**/*.md text eol=lf
+# HF-006: o hash do projeto nativo trata bytes de JS vendorizado como significativos
+# (ACH-01). -text mantem o blob identico ao checkout em qualquer estacao, sem
+# conversao por core.autocrlf; os bytes canonicos sao os revisados no hash do projeto.
+renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/*.js -text
+# HF-007: mesma regra para a HF v1.1 (composicao nova, mesmo risco de ACH-01).
+renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/*.js -text

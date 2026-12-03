@@ -19,6 +19,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 import uuid
 from datetime import datetime, timezone
 
@@ -1506,101 +1507,110 @@ class StudioQueue:
                 conn.close()
 
         for item_row in running_rows:
-            attempt_id = item_row['last_attempt_id']
-            attempt_row = None
-            if attempt_id:
-                with self._db_lock:
-                    conn = self._connect()
-                    try:
-                        attempt_row = conn.execute(
-                            'SELECT * FROM queue_attempts WHERE attempt_id=?', (attempt_id,)
-                        ).fetchone()
-                    finally:
-                        conn.close()
+            self._reconcile_running_item(item_row)
 
-            if attempt_row is not None and attempt_row['fence_path']:
-                self._revoke_fence(attempt_row['fence_path'])
-            if attempt_row is not None and attempt_row['pid'] and _pid_is_alive(int(attempt_row['pid'])):
-                # Aguarda brevemente o processo orfao encerrar apos revogacao da cerca
-                deadline = time.monotonic() + 2.0
-                while time.monotonic() < deadline and _pid_is_alive(int(attempt_row['pid'])):
-                    time.sleep(0.1)
+    def _reconcile_running_item(self, item_row):
+        """Reconcilia UM item em 'running' pelo criterio de promocao comprovada.
 
-            proven = self._verify_attempt_promotion(item_row, attempt_row) if attempt_row else None
-            now = now_iso()
-            if proven is not None:
-                delivery_version_id = self._record_review_for_item(item_row, attempt_id, proven['result'])
-                self.studio._write_export_status(item_row['output_dir'], {
-                    'jobId': attempt_id,
-                    'kind': 'carousel' if item_row['modality'] == 'carousel' else 'video',
-                    'profile': item_row['profile_id'],
-                    'outputDir': item_row['output_dir'],
-                    'workId': item_row['work_id'],
-                    'status': 'completed',
-                    'returncode': 0,
-                    'result': proven['result'],
-                    'finishedAt': now,
-                })
-                with self._db_lock:
-                    conn = self._connect()
-                    try:
-                        conn.execute('BEGIN IMMEDIATE')
+        Usado pelo restart (recover_on_startup) e pelo executor quando a execucao
+        aborta no meio (I-005): a conclusao de um item depende so da evidencia da
+        propria tentativa, nunca do estado de outros itens.
+        """
+        attempt_id = item_row['last_attempt_id']
+        attempt_row = None
+        if attempt_id:
+            with self._db_lock:
+                conn = self._connect()
+                try:
+                    attempt_row = conn.execute(
+                        'SELECT * FROM queue_attempts WHERE attempt_id=?', (attempt_id,)
+                    ).fetchone()
+                finally:
+                    conn.close()
+
+        if attempt_row is not None and attempt_row['fence_path']:
+            self._revoke_fence(attempt_row['fence_path'])
+        if attempt_row is not None and attempt_row['pid'] and _pid_is_alive(int(attempt_row['pid'])):
+            # Aguarda brevemente o processo orfao encerrar apos revogacao da cerca
+            deadline = time.monotonic() + 2.0
+            while time.monotonic() < deadline and _pid_is_alive(int(attempt_row['pid'])):
+                time.sleep(0.1)
+
+        proven = self._verify_attempt_promotion(item_row, attempt_row) if attempt_row else None
+        now = now_iso()
+        if proven is not None:
+            delivery_version_id = self._record_review_for_item(item_row, attempt_id, proven['result'])
+            self.studio._write_export_status(item_row['output_dir'], {
+                'jobId': attempt_id,
+                'kind': 'carousel' if item_row['modality'] == 'carousel' else 'video',
+                'profile': item_row['profile_id'],
+                'outputDir': item_row['output_dir'],
+                'workId': item_row['work_id'],
+                'status': 'completed',
+                'returncode': 0,
+                'result': proven['result'],
+                'finishedAt': now,
+            })
+            with self._db_lock:
+                conn = self._connect()
+                try:
+                    conn.execute('BEGIN IMMEDIATE')
+                    conn.execute('''
+                        UPDATE queue_attempts
+                        SET status='completed', finished_at=?, promoted_manifest_path=?,
+                            promoted_manifest_sha256=?, delivery_version_id=?
+                        WHERE attempt_id=?
+                    ''', (now, proven['manifestRel'], proven['manifestSha256'], delivery_version_id, attempt_id))
+                    conn.execute('''
+                        UPDATE queue_items
+                        SET status='completed', finished_at=?, updated_at=?,
+                            error_code=NULL, error_message=NULL,
+                            delivery_version_id=?, delivery_manifest_path=?, delivery_manifest_sha256=?
+                        WHERE item_id=?
+                    ''', (now, now, delivery_version_id, proven['manifestRel'], proven['manifestSha256'], item_row['item_id']))
+                    conn.execute('UPDATE batches SET updated_at=? WHERE batch_id=?', (now, item_row['batch_id']))
+                    conn.execute('COMMIT')
+                except Exception:
+                    conn.execute('ROLLBACK')
+                    raise
+                finally:
+                    conn.close()
+        else:
+            err_msg = 'Execucao interrompida antes da promocao comprovada; entrega anterior preservada.'
+            self.studio._write_export_status(item_row['output_dir'], {
+                'jobId': attempt_id,
+                'kind': 'carousel' if item_row['modality'] == 'carousel' else 'video',
+                'profile': item_row['profile_id'],
+                'outputDir': item_row['output_dir'],
+                'workId': item_row['work_id'],
+                'status': 'interrupted',
+                'error': err_msg,
+                'interruptedAt': now,
+            })
+            with self._db_lock:
+                conn = self._connect()
+                try:
+                    conn.execute('BEGIN IMMEDIATE')
+                    if attempt_id:
                         conn.execute('''
                             UPDATE queue_attempts
-                            SET status='completed', finished_at=?, promoted_manifest_path=?,
-                                promoted_manifest_sha256=?, delivery_version_id=?
+                            SET status='interrupted', finished_at=?, error_code='INTERRUPTED_INCONCLUSIVE',
+                                error_message=?
                             WHERE attempt_id=?
-                        ''', (now, proven['manifestRel'], proven['manifestSha256'], delivery_version_id, attempt_id))
-                        conn.execute('''
-                            UPDATE queue_items
-                            SET status='completed', finished_at=?, updated_at=?,
-                                error_code=NULL, error_message=NULL,
-                                delivery_version_id=?, delivery_manifest_path=?, delivery_manifest_sha256=?
-                            WHERE item_id=?
-                        ''', (now, now, delivery_version_id, proven['manifestRel'], proven['manifestSha256'], item_row['item_id']))
-                        conn.execute('UPDATE batches SET updated_at=? WHERE batch_id=?', (now, item_row['batch_id']))
-                        conn.execute('COMMIT')
-                    except Exception:
-                        conn.execute('ROLLBACK')
-                        raise
-                    finally:
-                        conn.close()
-            else:
-                err_msg = 'Execucao interrompida antes da promocao comprovada; entrega anterior preservada.'
-                self.studio._write_export_status(item_row['output_dir'], {
-                    'jobId': attempt_id,
-                    'kind': 'carousel' if item_row['modality'] == 'carousel' else 'video',
-                    'profile': item_row['profile_id'],
-                    'outputDir': item_row['output_dir'],
-                    'workId': item_row['work_id'],
-                    'status': 'interrupted',
-                    'error': err_msg,
-                    'interruptedAt': now,
-                })
-                with self._db_lock:
-                    conn = self._connect()
-                    try:
-                        conn.execute('BEGIN IMMEDIATE')
-                        if attempt_id:
-                            conn.execute('''
-                                UPDATE queue_attempts
-                                SET status='interrupted', finished_at=?, error_code='INTERRUPTED_INCONCLUSIVE',
-                                    error_message=?
-                                WHERE attempt_id=?
-                            ''', (now, err_msg, attempt_id))
-                        conn.execute('''
-                            UPDATE queue_items
-                            SET status='interrupted', finished_at=?, updated_at=?,
-                                error_code='INTERRUPTED_INCONCLUSIVE', error_message=?
-                            WHERE item_id=?
-                        ''', (now, now, err_msg, item_row['item_id']))
-                        conn.execute('UPDATE batches SET updated_at=? WHERE batch_id=?', (now, item_row['batch_id']))
-                        conn.execute('COMMIT')
-                    except Exception:
-                        conn.execute('ROLLBACK')
-                        raise
-                    finally:
-                        conn.close()
+                        ''', (now, err_msg, attempt_id))
+                    conn.execute('''
+                        UPDATE queue_items
+                        SET status='interrupted', finished_at=?, updated_at=?,
+                            error_code='INTERRUPTED_INCONCLUSIVE', error_message=?
+                        WHERE item_id=?
+                    ''', (now, now, err_msg, item_row['item_id']))
+                    conn.execute('UPDATE batches SET updated_at=? WHERE batch_id=?', (now, item_row['batch_id']))
+                    conn.execute('COMMIT')
+                except Exception:
+                    conn.execute('ROLLBACK')
+                    raise
+                finally:
+                    conn.close()
 
     # ---- Execucao em serie ----
     def _claim_next_item(self):
@@ -1867,17 +1877,100 @@ class StudioQueue:
         item_row, attempt_row = self._claim_next_item()
         if item_row is None:
             return False
-        self._execute_item(item_row, attempt_row)
+        try:
+            self._execute_item(item_row, attempt_row)
+        except Exception:
+            # I-005: uma excecao nao prevista (inclusive na finalizacao) nao pode
+            # deixar o item preso em 'running' ate um reinicio do servidor.
+            traceback.print_exc()
+            self._settle_crashed_item(item_row, attempt_row)
         return True
 
+    def _item_is_running(self, item_id):
+        try:
+            return self.get_item(item_id).get('status') == 'running'
+        except Exception:
+            traceback.print_exc()
+            return False
+
+    def _force_interrupted_status(self, item_row, attempt_row, error_code, error_message):
+        """Ultimo recurso: grava o estado terminal so no banco, sem artefatos de status.
+
+        Serve quando a finalizacao e a conciliacao falham por I/O. O invariante de
+        vivacidade nao pode depender de escrever export-status: o item nao segue em
+        'running'. A ausencia do artefato fica registrada no traceback do passo anterior.
+        """
+        now = now_iso()
+        with self._db_lock:
+            conn = self._connect()
+            try:
+                conn.execute('BEGIN IMMEDIATE')
+                if attempt_row is not None:
+                    conn.execute('''
+                        UPDATE queue_attempts
+                        SET status='interrupted', finished_at=?, error_code=?, error_message=?
+                        WHERE attempt_id=? AND status='running'
+                    ''', (now, error_code, error_message, attempt_row['attempt_id']))
+                conn.execute('''
+                    UPDATE queue_items
+                    SET status='interrupted', finished_at=?, updated_at=?, error_code=?, error_message=?
+                    WHERE item_id=? AND status='running'
+                ''', (now, now, error_code, error_message, item_row['item_id']))
+                conn.execute('UPDATE batches SET updated_at=? WHERE batch_id=?', (now, item_row['batch_id']))
+                conn.execute('COMMIT')
+            except Exception:
+                conn.execute('ROLLBACK')
+                raise
+            finally:
+                conn.close()
+
+    def _settle_crashed_item(self, item_row, attempt_row):
+        """Liquida um item cuja execucao abortou sem registrar resultado terminal.
+
+        Ordem de resolucao, do resultado mais fundamentado para o menos: (1)
+        conciliacao pelo criterio ja usado no restart (promocao comprovada ->
+        completed; sem prova -> interrupted); (2) falha estruturada com erro de
+        execucao; (3) estado terminal gravado so no banco. Cada etapa roda apenas
+        enquanto o item segue em 'running', entao item concluido ou cancelado por
+        outro caminho nao e rebaixado. Nenhuma etapa promove entrega sem evidencia.
+        """
+        message = ('A execucao abortou antes de registrar o resultado; nenhuma entrega foi '
+                   'promovida para esta tentativa. Re-encaminhe o item para nova tentativa.')
+        if not self._item_is_running(item_row['item_id']):
+            return
+        try:
+            self._reconcile_running_item(item_row)
+        except Exception:
+            traceback.print_exc()
+        if not self._item_is_running(item_row['item_id']):
+            return
+        try:
+            self._finish_failed_item(item_row, attempt_row, 'interrupted', 'EXECUTION_ABORTED', message)
+        except Exception:
+            traceback.print_exc()
+        if not self._item_is_running(item_row['item_id']):
+            return
+        try:
+            self._force_interrupted_status(item_row, attempt_row, 'EXECUTION_ABORTED', message)
+        except Exception:
+            traceback.print_exc()
+
     def _worker_loop(self):
+        consecutive_failures = 0
         while not self._stop_event.is_set():
             try:
                 did_work = self.run_once()
                 if did_work:
+                    consecutive_failures = 0
                     continue
             except Exception:
-                pass
+                # I-005: `except Exception: pass` ocultava os abortos do executor e
+                # impedia qualquer diagnostico. Limita-se o volume para nao inundar o log.
+                consecutive_failures += 1
+                if consecutive_failures == 1 or consecutive_failures % 100 == 0:
+                    print(f'[queue] executor falhou ({consecutive_failures} vezes seguidas):',
+                          file=sys.stderr)
+                    traceback.print_exc()
             self._wake_event.wait(timeout=0.5)
             self._wake_event.clear()
 

@@ -130,6 +130,20 @@ Missão de finalização sobre a base da PR #40. O que a operação **já entreg
 13. **Oito mídias órfãs (A-06)** e as **6 decisões de licenciamento (A-07)** seguem como na fila
    da N-001: nada foi removido, nada foi clarificado por esta operação.
 
+## I-005 — Fila do Video Studio (02/12/2026)
+
+Base: `origin/main` @ `a89604c`. Corrigido **em branch** (`codex/i005-queue-liveness`), sem
+merge; detalhe completo em
+[../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md).
+
+1. **Aguardar autorização do titular para integrar a PR Draft da I-005.** A correção do I-22
+   está verde na árvore congelada; nenhuma integração foi feita nesta operação.
+2. **Decidir se o watchdog de ausência de progresso entra em operação própria.** A I-005 fecha
+   o caminho da *exceção*; um travamento sem exceção continua sem liquidação em runtime.
+3. **Adotar a guarda de limpeza proposta (§8 do relatório)** antes de qualquer nova rotina de
+   limpeza em `.workspace/`: nada de `robocopy /MIR`, verificação de reparse point e
+   `git worktree remove` como único caminho para áreas de trabalho.
+
 ## N-001 — Fila consolidada pós-integração (01/12/2026)
 
 ### Obrigatório antes da v1

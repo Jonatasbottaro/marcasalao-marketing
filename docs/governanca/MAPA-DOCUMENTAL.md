@@ -90,6 +90,7 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `docs/auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md` | Três camadas de validação, paridade TS × Ajv verificada, vocabulário limitado do interpretador Python | propria | **novo/vigente na branch** (base `577f63ab`) | `tools/tenant_validator.py`, `platform/src/`, `platform/tests/`, `schemas/` | criado em N-003 CP-06; a travessa `test_10` foi escrita nesta entrega; paridade Python × Ajv (A-09) segue aberta |
 | `docs/auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md` | Cobertura real dos tiers, risco de verde sem exportação (`REQUIRE_RENDER`), cegueira de áudio do gate medida e corrigida, `failureCode: null` | propria | **novo/vigente na branch** (base `577f63ab`) | `tools/run_tests.py`, `tools/release_audit.py`, `tools/produce_video.py`, `tools/tests/` | criado em N-003 CP-07; §9–§12 atualizam o fecho: o falso positivo do tier `--render` foi **corrigido** em `86157c5` (tier verde: 365/0 falhas/2 skips) e o teto de 45 min que cancelava o job foi corrigido em `6e8c125`; `REQUIRE_RENDER` e o `failureCode: null` seguem registrados, não corrigidos |
 | `docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md` | Relatório A–T da missão e matriz de prontidão operacional de 23 áreas, com estado, teste, bloqueio e próximo passo por área | propria | **novo/vigente na branch** (head `6e8c125`) | as seis auditorias N-003, `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md`, `docs/governanca/CI-E-PRS.md` | criado no fechamento da N-003; **não** declara CI verde (checks do head final em execução no fechamento) nem autoriza merge, publicação ou agendamento |
+| `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` | Causa raiz do I-22, teste RED, correção de vivacidade da fila, regressões, limites e incidente de limpeza com junção | propria | **vigente na `main`** (criado na base `a89604c`, integrado pela PR #48, merge `823d751` de 02/12/2026) | `tools/studio_queue.py`, `tools/tests/test_studio_queue_finalization.py`, `tools/run_tests.py` | criado em I-005; é a única fonte versionada do I-22 (a I-004 não registrou o achado) |
 
 ## 4. Dependências de caminho em código (não mover)
 
@@ -285,3 +286,10 @@ render completas passaram localmente e o CI dos SHAs finais publicados está ver
 H.264 sintético e auditoria estrita de mídia têm bloqueios explícitos. Saídas automáticas
 do harness fora da raiz são exceção declarada, não autorização para novos artefatos
 externos.
+
+**Superação desta linha (registro de 03/12/2026):** o parágrafo acima descreve a rodada
+HF-005.9 e não o estado atual. #36, #37 e #38 foram mescladas em 30/11–01/12 (`3235d83`,
+`a9b49a4`, `f07c1c9a`), e a cadeia HyperFrames seguinte fechou na `main` com #46 (`ffb397a`,
+03/12 03:18Z), #47 (`4057729`, 03/12 11:44Z) e #49 (`402670164`, 03/12 14:25Z). A pilha
+`renderers/hyperframes/` está portanto integrada; o que segue aberto é a **aprovação
+editorial** — NS-001 HF v1 continua `internal-draft` e gates verdes não aprovam conteúdo.

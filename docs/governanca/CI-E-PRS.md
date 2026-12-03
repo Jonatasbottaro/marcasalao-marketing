@@ -23,8 +23,8 @@ após o merge está em §7 deste arquivo.
 | --- | --- | --- | --- |
 | `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na platform; smoke, adaptador, determinismo, stills, fila do Studio e invariante de mídia; `permissions: contents: read` | Timeout 45 min; concorrência por workflow/ref com `cancel-in-progress: true`; sem timeout por passo. Actions usam tags mutáveis. Auditoria e runs HF-005.9 |
 | `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `timeout-minutes: 30`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
-| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial), `timeout-minutes: 90` (era 45
-até `3002bca`; ver §7.10 — o teto de 45 **cancelou** o job no head `ebc07da`); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado (~70 min no Windows, §7.10); o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
+| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial), `timeout-minutes: 120` (era 45 até `3002bca`, que **cancelou** o job no head `ebc07da`; `6e8c125`
+declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido passou a 75,3 min — ver §7.10); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado (44,9–75,3 min no Windows, §7.10); o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
 | `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows, `timeout-minutes: 20`; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel; a Etapa 10 do gate cobre a matriz de 7 larguras × 3 abas |
 | `temporal-pilot-ci.yml` | push/PR em `orchestration/temporal/**`, `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` e no próprio arquivo; dispatch | Ubuntu+Windows × Node 22, `timeout-minutes: 15`; build da `platform`; `npm ci/clean/build/typecheck/test` do pacote Temporal | Piloto local; não implica produção |
 | `video-preview.yml` | push em `02-reels-shorts/*.mp4` e `02-reels-shorts/*/*.mp4`; `release: [created]` | Ubuntu, `timeout-minutes: 15`; `permissions: contents: read` + `actions: write` (mínimo para checkout e artifact); miniaturas FFmpeg em `previews/` + artifact | **Efetivamente morto em push**: o gate de higiene proíbe `.mp4` rastreado, então o filtro de path nunca casa; só dispara em release. Era o único workflow sem `permissions:`; recebeu o bloco e o teto de tempo em 02/12/2026 (N-003), sem mudar gatilhos nem passos |
@@ -34,9 +34,7 @@ até `3002bca`; ver §7.10 — o teto de 45 **cancelou** o job no head `ebc07da`
 | Comando | O que verifica | Custo/observação |
 | --- | --- | --- |
 | `python tools/release_check.py [--skip-ts] [--smoke-tests \| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (8 domínios), empacotamento, suíte particionada (`--fast` padrão) e E2E | Falha no primeiro gate com erro (não continua). `--skip-ts` quando `platform/` já compilado |
-| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition_modules()`. Com `test_studio_readiness` desta branch: **smoke 28 / fast 32 / render 24 (união 56)**. Com
-`test_ci_workflows` (N-003, 02/12/2026): **smoke 29 / fast 33 / render 24 (união 57)**. A
-contagem é contrato: `test_run_tests.py:481` a fixa. Sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
+| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition_modules()`. Com `test_studio_readiness` (mesclado): **28 / 32 / 24 (união 56)**. Com `test_studio_queue_finalization` da I-005, mesclado pela PR #48 (`823d751`): render 24 → 25. Com `test_ci_workflows` desta branch (N-003): **smoke 29 / fast 33 / render 25 (união 58)** — medição desta árvore reconciliada em 03/12/2026 por `partition_modules('.')`. A contagem é contrato: `test_run_tests.py:481-490` (`test_31_fast_preserva_33_modulos_e_smoke_29`) fixa fast 33 e smoke 29. Sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
 | `python tools/verify_egm_install.py` | Integridade offline do bundle EGM em `.agents/plugins/egm/` e o wiring em `AGENTS.md`/`CLAUDE.md`/`docs/designs/` | Inclui a diretiva `EGM artifact directory: .workspace/tmp/egm` |
 | `python tools/tenant_validator.py --all --json` | Contratos dos 5 tenants (brand-kit, guardrails, fixture) | Fonte da lista de tenants |
 | `python tools/workspace_doctor.py --check` | Saúde do checkout: FFmpeg, integridade SHA-256/FFprobe de `.workspace/archives`, worktrees, higiene de tmp | `--repair` é dry-run por padrão |
@@ -393,7 +391,16 @@ dos dois checks HyperFrames num SHA de branch é filtro de gatilho, não gate ig
 | `577f63ab` | sem teto | `pull_request` | 36m55s `success` | **70m29s** `success` |
 | `ebc07da` | 45 min | `push` | 41m38s `success` | 45m13s **`cancelled`** |
 | `86157c5` | 45 min | `push` | 45m17s **`cancelled`** | 45m13s **`cancelled`** |
-| `6e8c125` | **90 min** | `push` | em execução no fechamento | em execução no fechamento |
+| `6e8c125` | **90 min** | `push` | 40m21s `success` | 58m18s `success` |
+| `823d751` (merge da #48) | **sem teto** (default 360) | `push` | 41,3 min `success` | **72,2 min** `success` |
+| `40577294` (merge da #47) | **sem teto** | `push` | 61,7 min `success` | 44,9 min `success` |
+| `402670164` (merge da #49) | **sem teto** | `push` | 51,3 min `success` | **75,3 min** `success` ← pior caso |
+| `108a1146d` (head da #41) | **90 min** | `push` + `pull_request` | 18/18 `success` (duração individual não apurada) | 18/18 `success` |
+
+A linha de `6e8c125` foi fechada depois com a duração do próprio run (`40m21s` / `58m18s`, §7.11);
+as quatro linhas seguintes são medição direta de `started_at` → `completed_at` (API de check-runs,
+apurado em 03/12/2026). A `main` não declarava teto nesse job até a #41, então os três merges mediram contra
+o default de 360 min do GitHub — o teto de 90 declarado pela PR nunca foi o limite que os produziu.
 
 Annotation literal nos dois jobs cancelados (`level: failure`, `.github`, linha 1):
 
@@ -408,12 +415,18 @@ de folga**; no head seguinte o mesmo job estourou. Um teto abaixo da duração r
 `45` de `3002bca` foi um defeito introduzido por esta pilha, corrigido em `6e8c125`.
 
 **Regra adotada:** todo `timeout-minutes` fica **acima da maior duração medida daquele job**, não de
-uma média. O piso do render é 90 (≈ 20 min acima do pior caso de 70m29s). Os outros cinco tetos
-foram conferidos contra a mesma tabela de evidência: HyperFrames 45 com 8m53s medidos, Astryx 20 com
-4m17s, platform 30 com 0m54s, Temporal 15 e `video-preview` 15 sem histórico de execução (o gatilho
-de push nunca casa — §1). O contrato é executado por `tools/tests/test_ci_workflows.py` (tier
-`--fast`): todo job declara `timeout-minutes`, todo workflow declara `permissions:`, o teto do render
-não cai abaixo do piso medido e o valor é inteiro positivo.
+uma média. O teto declarado do render é **120** (`6e8c125` declarou 90, que cobria o pior caso então
+conhecido de 70m29s com ~16% de folga). A medição da `main` em 02–03/12 — 41,3 / 61,7 / 51,3 min no
+Ubuntu e **44,9 / 72,2 / 75,3 min no Windows** — deixou o pior caso a ~15 min do teto, e a variância é
+do runner, não crescimento da suíte: o mesmo OS variou 30 min entre execuções do mesmo código. 120
+mantém a regra (acima da maior duração medida) e ainda limita pendura: 2 h em vez do default de 6 h.
+**O piso travado por teste continua 90** — `JOB_TIMEOUT_FLOORS` em `tools/tests/test_ci_workflows.py`
+exige `timeout >= 90` no render, então declarar 120 passa e um teto menor que 90 reprova. Os outros
+cinco tetos foram conferidos contra a mesma tabela de evidência: HyperFrames 45 com 8m53s medidos,
+Astryx 20 com 4m17s, platform 30 com 0m54s, Temporal 15 e `video-preview` 15 sem histórico de execução
+(o gatilho de push nunca casa — §1). O contrato é executado por `tools/tests/test_ci_workflows.py`
+(tier `--fast`): todo job declara `timeout-minutes`, todo workflow declara `permissions:`, o teto do
+render não cai abaixo do piso medido e o valor é inteiro positivo.
 
 **Efeito colateral medido na mesma varredura:** todos os jobs carregam o aviso
 `Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on
@@ -432,7 +445,7 @@ Constatação da última varredura da API (`checks-6e8c125.json`, `checks-suites
 | --- | --- |
 | `ebc07da` | `Validar render local de prova` (46819393617, `cancelled`), `Validar interface Astryx do Video Studio` (46819393451, `success`), `Validar contratos da platform` (46819393557, `success`) |
 | `86157c5` | **só** `Validar render local de prova` (46866574824, `cancelled`) |
-| `6e8c125` | **só** `Validar render local de prova` (46873317521) — **2/2 `success`**: `ubuntu-latest · render real` `11:39:18Z → 12:19:39Z` e `windows-latest · render real` `11:39:18Z → 12:37:36Z`. O teto de 90 min sustentou o job que os 45 min cancelavam |
+| `6e8c125` | **só** `Validar render local de prova` (46873317521) — **2/2 `success`**: `ubuntu-latest · render real` `11:39:18Z → 12:19:39Z` e `windows-latest · render real` `11:39:18Z → 12:37:36Z`. O teto de 90 min (valor daquele head) sustentou o job que os 45 min cancelavam; a reconciliação I-012 declarou 120 — §7.10 |
 
 Os três runs de `ebc07da` não significam que aquele SHA tem mais gates: o **push** que o trouxe
 carregava também os commits que tocaram `tools/video_studio.py`, o frontend do Studio e

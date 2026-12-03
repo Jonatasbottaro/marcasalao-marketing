@@ -115,6 +115,7 @@ RENDER_MODULES = (
     "test_studio_media",
     "test_studio_preflight",
     "test_studio_queue",
+    "test_studio_queue_finalization",
     "test_studio_templates",
     "test_studio_video_api",
     "test_studio_work_backup",

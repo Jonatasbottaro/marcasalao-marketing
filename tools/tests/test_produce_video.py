@@ -10,12 +10,15 @@ Camadas:
   isolada de perfil e preservacao da entrega anterior.
 """
 
+import contextlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -459,6 +462,89 @@ class MotionTest(unittest.TestCase):
         write_json(self.input_path, zoom)
         write_json(self.plan_path, self.plan)
         self.assertEqual(self.run_cli(["--plan-only", "--json"]).returncode, 3)
+
+
+class RendererRoutingTest(unittest.TestCase):
+    """Selecao explicita de motor no CLI (MKT-VIDEO-003 / HF-006 G1).
+
+    O caminho HyperFrames delega a tools/render_hyperframes.py (adaptador oficial);
+    o padrao permanece legado para preservar reproducao historica. Nenhum teste
+    aqui renderiza midia: a delegacao e verificada por captura de argumentos.
+    """
+
+    def setUp(self):
+        import render_hyperframes
+        self.hf = render_hyperframes
+        self.patcher = mock.patch.object(render_hyperframes, 'main', return_value=0)
+        self.hf_main = self.patcher.start()
+        self.addCleanup(self.patcher.stop)
+
+    def _call(self, argv):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc = produce_video.main(argv)
+        return rc, err.getvalue()
+
+    def test_hyperframes_delega_ao_adaptador_oficial(self):
+        rc, _ = self._call([
+            '--input', 'pedido.json', '--root', MAIN_ROOT,
+            '--renderer', 'hyperframes', '--output-dir', 'entrega',
+            '--profile', 'instagram-reels-video', '--clean', '--json',
+            '--staging', 'stg', '--attempt-id', 'a1', '--fence-file', 'f.json',
+        ])
+        self.assertEqual(rc, 0)
+        self.hf_main.assert_called_once()
+        argv = self.hf_main.call_args[0][0]
+        pairs = {'--input': 'pedido.json', '--profile': 'instagram-reels-video',
+                 '--output-dir': 'entrega', '--staging': 'stg',
+                 '--attempt-id': 'a1', '--fence-file': 'f.json'}
+        for flag, value in pairs.items():
+            self.assertIn(flag, argv)
+            self.assertEqual(argv[argv.index(flag) + 1], value)
+        self.assertIn('--clean', argv)
+        self.assertIn('--json', argv)
+        self.assertNotIn('--renderer', argv)
+
+    def test_hyperframes_plan_only_vira_skip_render(self):
+        rc, _ = self._call(['--input', 'pedido.json', '--renderer', 'hyperframes',
+                            '--plan-only', '--json'])
+        self.assertEqual(rc, 0)
+        argv = self.hf_main.call_args[0][0]
+        self.assertIn('--skip-render', argv)
+        self.assertIn('--json', argv)
+
+    def test_hyperframes_rejeita_motion_plan_sem_delegar(self):
+        rc, err = self._call(['--input', 'pedido.json', '--renderer', 'hyperframes',
+                              '--motion-plan', 'plano.json'])
+        self.assertEqual(rc, 2)
+        self.assertIn('legado', err)
+        self.hf_main.assert_not_called()
+
+    def test_hyperframes_rejeita_preset_ffmpeg_sem_delegar(self):
+        rc, err = self._call(['--input', 'pedido.json', '--renderer', 'hyperframes',
+                              '--preset', 'medium', '--output-dir', 'entrega'])
+        self.assertEqual(rc, 2)
+        self.hf_main.assert_not_called()
+
+    def test_padrao_permanece_legado_sem_tocar_hyperframes(self):
+        rc, _ = self._call(['--input', 'arquivo-inexistente.json'])
+        self.assertEqual(rc, 2)
+        self.hf_main.assert_not_called()
+
+    def test_renderer_desconhecido_saida_2(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+            produce_video.main(['--input', 'pedido.json', '--renderer', 'motor-falso'])
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn('invalid choice', err.getvalue())
+        self.hf_main.assert_not_called()
+
+    def test_falha_do_adaptador_e_propagada_sem_fallback(self):
+        self.hf_main.return_value = 1
+        rc, _ = self._call(['--input', 'pedido.json', '--renderer', 'hyperframes',
+                            '--output-dir', 'entrega'])
+        self.assertEqual(rc, 1)
+        self.hf_main.assert_called_once()
 
 
 if __name__ == "__main__":
