@@ -602,6 +602,13 @@ A predição de §E/§E2 confirmou-se no ato: assim que a #48 entrou, a #41 pass
 `mergeable=False` / `mergeable_state=dirty` (conflito **exclusivamente documental**, nos 4
 arquivos previstos).
 
+Evidência mecânica reafirmada às 00:04Z de 03/12, sem tocar em nenhuma branch —
+`git merge-tree --write-tree --name-only 823d75198 108a1146d`: **`CONFLICT (content)`** em exatamente
+`docs/README.md`, `docs/contexto/ESTADO-ATUAL.md`, `docs/governanca/CI-E-PRS.md` e
+`docs/governanca/MAPA-DOCUMENTAL.md`; `docs/contexto/PROXIMOS-PASSOS.md` e `tools/run_tests.py`
+saem em `Auto-merging` **sem conflito**. Nenhum arquivo de código ou teste conflita — por isso a
+reconciliação foi feita por união de conteúdo, e não por decisão de engenharia.
+
 | Item | Valor |
 | --- | --- |
 | Branch de trabalho | `integration/i006-pr41-reconcile` (worktree `<RAIZ>/.workspace/worktrees/i006-rec41`) |
@@ -656,6 +663,32 @@ oficial são conferidos entre si.
 
 A validação deste método é direta na faixa `fast`: a contagem exata de casos por módulo
 (`unittest.TestLoader`, sem executar) somou **512**, igual ao `total` executado pela banda oficial.
+Na faixa `render` a mesma prévia dá **374 casos em 25 módulos**, e as suítes executadas bateram a
+expectativa módulo a módulo (ex.: `test_recording_cuts` 15 = 15).
+
+**Achado sobre a blindagem — o `ArchivesGuard` foi vacuo nesta worktree.** A raiz do runner é a
+worktree (`"root": "<RAIZ>/.workspace/worktrees/i006-rec41"`), e `archives_root(root)` aponta para
+`<worktree>/.workspace/archives`, **diretório que não existe** na worktree. A prova está no próprio
+artefato: `rec41-fast.json` registra `archivesGuard = {filesBefore: 0, restored: [], discarded: [],
+ok: true}` — ou seja, `ok: true` aqui significa *"nada fotografado"*, não *"masters protegidos"*. Os
+masters reais vivem em `<RAIZ>/.workspace/archives/` (8 mídias `mp4`/`png` e 2 `manifest.json`), e o
+desenho atual do gate só os blindaria se o runner fosse executado com `root` no checkout principal —
+o que esta etapa não fez para não tocar no checkout compartilhado com outras sessões. **Compensação
+aplicada:** antes e depois de cada etapa os 22 arquivos de mídia do diretório real foram fotografados
+por SHA-256 (`rec41-masters-before.json` / `-after.json` / `-before-banda.json` /
+`-after-banda.json`) e comparados; divergência esperada e verificada: **0**. Adicionalmente, os 23
+registrados nos `manifest.json` de `operacao-resultado-23` e `operacao-resultado-24` foram
+reconferidos contra o conteúdo em disco às 00:02Z: **23/23 `OK`, nenhum divergente** — os masters
+estão hígidos inclusive através da interrupção abrupta do runner descrita abaixo.
+
+**Interrupção externa e retomada.** A etapa por suíte iniciada às 23:48:38Z foi **morta pelo harness**
+em 13/25 módulos (23:59:03Z), sem executar o `finally` do `ArchivesGuard`. Nenhuma suíte ficou em
+estado indeterminado: as 13 linhas já medidas foram reaproveitadas do log (`rec41-render2.log`) e as
+12 restantes reexecutadas por `rec41_render_suites_resume.py`, que mede o mesmo caminho
+(`run_tests._run_group`, um módulo por chamada) e **confere cada suíte contra a prévia do
+`TestLoader`** (`rec41-loader-counts.json`). Consequência registrada sem disfarce: **a tabela por
+suíte vem de dois runs** (13 + 12); o agregado canônico continua vindo de um **único** processo da
+banda oficial `--render --json`. Se a soma por suíte divergir do agregado oficial, o oficial prevalece.
 
 **Q.3.2 — preservação verificada linha a linha.** Comparou-se o conteúdo que cada operação
 acrescentou em relação à base comum `a89604c5b` com o texto final da árvore reconciliada (linhas de
@@ -724,6 +757,7 @@ estado Draft **não** foi alterado.
 | CI | **6/6 `failure`** (matriz `HyperFrames 0.9.103` + `render real`, Ubuntu e Windows) |
 | Causa raiz | determinística, não ambiental: `tools/tests/test_tenant_contracts.py::test_05b` compara `hyperframes.nativeProjectSha256Allowlist` com uma **lista literal de 3 hashes**, mas o head da #49 entrega **4**. A PR acrescenta o hash do novo projeto nativo `ns001-hf-v11` (`58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7`) em `tenants/marca-salao/guardrails.json` e **não** toca no arquivo de teste (27 arquivos alterados; entre eles só `guardrails.json` é contrato). Em `68761d8b4` (head da #47) os dois lados batiam em 3 |
 | Conduta | nenhuma correção aplicada (auditoria autorizada, merge não autorizado); a correção pertence à frente da IDE 2 |
+| **Atualizado 03/12 00:05Z** | **esta linha de causa raiz foi superada**: a branch da IDE 2 avançou e o `test_05b` passou a conferir. Head atual `79fe146c6e86c985b2bd2bd0a4fb70cc67d8f56f` — medição e método em **Q.4.3** |
 
 ### Q.4.1 Sequência de dependências reconfirmada na API (02/12, 23:30–23:35Z)
 
@@ -740,6 +774,10 @@ alteração de estado nas branches da IDE 2 e **não** foi feito aqui. A `base` 
 `f07c1c9ac` (dois merges atrás da `main`), mas o GitHub reporta `clean`: nenhuma reconciliação é
 necessária antes do merge da #46.
 
+**[Nota 03/12 00:05Z]** a linha da **#49** deste quadro é o snapshot de 23:30–23:35Z e está
+congelado de propósito; o head da PR mudou para `79fe146c6` em seguida. A leitura vigente da #49, a
+remedição do G7 e a reafirmação da ancestralidade estão em **Q.4.3**. #46 e #47 não se moveram.
+
 ### Q.4.2 Árvore reconciliada × cadeia HyperFrames (simulação, sem tocar nas branches da IDE 2)
 
 Simulada em worktree descartável `sim/i006-compat` (`<RAIZ>/.workspace/worktrees/i006-compat`,
@@ -755,15 +793,65 @@ branch local temporária, **sem push**), empilhando as três PRs sobre `0899ac7`
 - **Ancestridade confirmada:** o head da #46 é ancestral do head da #47, que é ancestral do head da
   #49 — é uma pilha real, então a ordem de merge é obrigatória.
 - **Contrato G7 ao longo da cadeia:** `nativeProjectSha256Allowlist` vs a asserção de `test_05b`
-  bate em `2/2` na base reconciliada e com a #46, bate em `3/3` com a #47, e só rompe em `4 vs 3`
-  quando a #49 entra. **Ou seja: a reconciliação da #41 não cria incompatibilidade com a cadeia
-  HyperFrames; a única incompatibilidade é a que a #49 já tem sozinha** (Q.4).
+  bate em `2/2` na base reconciliada e com a #46, bate em `3/3` com a #47, e rompia em `4 vs 3` com o
+  head da #49 **então vigente** (`c583763f5`). **Superado:** a #49 avançou e a asserção foi alinhada;
+  na cabeça atual a cadeia inteira confere (`4/4`) — ver **Q.4.3**. Portanto a reconciliação da #41
+  não cria incompatibilidade com a cadeia HyperFrames, e a única incompatibilidade conhecida da
+  cadeia foi sanada pela própria IDE 2 (Q.4).
 - **Documentação:** #46/#47/#49 não tocam nenhum dos 4 arquivos reconciliados; os documentos novos
   da cadeia (`docs/migracao-hyperframes/HF-006-*`, `MATRIZ-DE-MIGRACAO.md`,
   `docs/homologacao/n004/NS001-HF-V11-*`) são indexados apenas pelo README da própria pasta e
   **não** por `docs/README.md` nem `docs/governanca/MAPA-DOCUMENTAL.md` — lacuna de governança P2,
   a resolver na integração da cadeia, não aqui.
 - **Nenhuma branch da IDE 2 foi modificada, rebaseada ou enviada**; nenhuma PR saiu de Draft.
+
+### Q.4.3 A #49 avançou durante a etapa — G7 remedido (03/12, 00:03–00:08Z)
+
+A reconsulta de fechamento da autorização (c) mostrou que a branch da IDE 2 se moveu depois das
+medições de Q.4/Q.4.1/Q.4.2. **Nenhuma branch foi tocada por esta sessão**; tudo abaixo é leitura.
+
+| Item | Valor medido |
+| --- | --- |
+| Head anterior (registrado em Q.4) | `c583763f55d1b908fe31434ba078947a056fd105` |
+| Head atual | **`79fe146c6e86c985b2bd2bd0a4fb70cc67d8f56f`** — confirmado na API (`pulls/49`) e em `git ls-remote origin refs/heads/codex/ns001-hf-v11-visual-refinement` |
+| Commits novos | `32e7614` *"test(ns001): atualiza pin da allowlist nativa para a HF v1.1"* e `79fe146` *"docs(ns001): registra a suite de contratos do tenant e o achado do CI no relatorio"* |
+| Histórico preservado | `c583763f5` **é ancestral** de `79fe146c6` (`git merge-base --is-ancestor`): acréscimo linear, sem rebase nem force-push |
+| Estado | **Draft**, `base` = head da #47 (`68761d8b4`), `mergeable_state` = **`unstable`** (checks em aberto, não conflito) |
+
+**Método (read-only, sem worktree nem branch):** `git merge-tree --write-tree`, conferindo o
+conteúdo do resultado com `git show <árvore>:<caminho>`.
+
+| Simulação | Árvore resultante | Conflitos |
+| --- | --- | --- |
+| `0899ac7` × #46 (`fa015939d`) | `321d5eb71476a3d782e7f8fd7c4a2296fb697f10` | **0** |
+| `0899ac7` × #47 (`68761d8b4`) | `a9ad74ee5f440f0096d4502ff38e3fc60d5a3fb1` | **0** |
+| `0899ac7` × #49 (`79fe146c6`) | `f33d2d0d6f87ba620a54cf780a3c14945beff9c8` | **0** |
+| `af27f65` (= #41+ #46 + #47) × #49 (`79fe146c6`) | **`f33d2d0` — a mesma árvore** | **0** |
+
+A última linha é um cruzamento útil: empilhar a cadeia inteira ou mesclar a #49 direto sobre a base
+reconciliada produz **a mesma árvore**, o que confirma que a #49 já carrega #46 e #47 como
+ancestrais (`fa015939d → 68761d8b4 → 79fe146c6`, ambos `SIM` no teste de ancestralidade) e que a
+reconciliação da #41 não introduz conteúdo concorrente na cadeia.
+
+**G7 refeito na cabeça nova.** Em `t(af27f65 × 79fe146)`:
+
+- `tenants/marca-salao/guardrails.json` → `hyperframes.nativeProjectSha256Allowlist` = **4**
+  entradas: `cc36aeab…`, `cd733af0…`, `05f2d153…`, `58e39301…`;
+- `tools/tests/test_tenant_contracts.py::test_05b` → asserção literal com **4** pins, **na mesma
+  ordem e mesmos valores**;
+- resultado: **`G7_CONFERE = True`**. A causa dos 6/6 `failure` descrita em Q.4 existia no head
+  `c583763f5` e foi corrigida dentro da própria PR pelo commit `32e7614`. Não houve intervenção
+  desta sessão.
+
+**CI do head novo:** 6 check-runs — **2 `completed/success`** e **4 `in_progress`**, os quatro
+sendo `ubuntu-latest · render real` e `windows-latest · render real` **duplicados**, que é
+exatamente o mecanismo de contexto repetido documentado em Q.6, item 5 (mesmos `paths:` em `push` e
+`pull_request`). Enquanto esses renders não fecham, `mergeable_state` permanece `unstable` — sem que
+haja qualquer conflito de conteúdo com a `main` ou com a base reconciliada.
+
+**Consequência para a cadeia HyperFrames:** com o head atual, **não há incompatibilidade de conteúdo
+conhecida** em #46 → #47 → #49 contra `0899ac7`. O que separa a cadeia de um merge são (i) os checks
+de render do head novo e (ii) os três estados Draft, cuja remoção não é autorizada nesta etapa.
 
 ### Q.5 (c) Roteamento de novas produções para HyperFrames × MKT-VIDEO-003
 
@@ -879,9 +967,9 @@ Ativação exige autorização específica do titular — nenhuma regra de prote
 
 | Frente | O que depende do titular |
 | --- | --- |
-| #41 | autorizar (ou não) o merge do commit de reconciliação `0899ac7` — a branch ainda nem foi enviada ao remoto |
-| #46 → #47 → #49 | autorizar a sequência de merges; a #49 precisa primeiro da correção da allowlist do G7 (Q.4) para ficar verde |
-| Required checks | autorizar ativação, e quais dos 4 contextos (Q.6) |
-| Draft de #46/#47/#49 | as três estão em Draft e o GitHub não mescla PR em Draft: autorizar desmarcar o estado (nenhum foi alterado aqui), com coordenação prévia da IDE 2 |
+| #41 | autorizar (ou não) o merge do commit de reconciliação `0899ac7` — a branch `integration/i006-pr41-reconcile` ainda **nem foi enviada ao remoto**, então a autorização cobre dois atos: o `push` do ramo e o merge (`--no-ff`, sem squash) sobre a `main`. Alternativa equivalente: autorizar que a reconciliação seja feita direto no ramo da PR, o que muda o head da #41 e também exige autorização explícita (Q.3.3) |
+| #46 → #47 → #49 | autorizar a sequência de merges. **Atualizado:** a correção do G7 já foi feita pela IDE 2 no head novo da #49 (`32e7614`, Q.4.3) — o que falta não é conteúdo, é a CI do head `79fe146c6` fechar (4 checks `render real` ainda `in_progress`) |
+| Required checks | autorizar ativação, e quais dos 4 contextos (Q.6). Pré-requisito técnico registrado em Q.6 item 5: deduplicar os gatilhos `push`/`pull_request` antes de tornar `render real` obrigatório |
+| Draft de #41/#46/#47/#49 | as quatro estão em Draft e o GitHub não mescla PR em Draft: autorizar desmarcar o estado (nenhuma foi alterada aqui), com coordenação prévia da IDE 2 para #46/#47/#49 |
 | Revisão humana | 1 aprovação por PR, se o titular quiser o registro não-nominal |
 | Limpeza | autorizar remoção das worktrees `i006-rec41` e `i006-docs` após decisão sobre os ramos |
