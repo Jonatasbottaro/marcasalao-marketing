@@ -176,6 +176,8 @@ class TenantContractsTest(unittest.TestCase):
                 "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3",
                 "cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888",
                 "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
+                # HF-007: NS-001 HF v1.1 (vendor com regra -text, hash unico por estacao).
+                "58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7",
             ],
         )
 

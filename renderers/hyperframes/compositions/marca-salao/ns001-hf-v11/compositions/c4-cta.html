@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v11-c4" data-composition-duration="5">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v11 — Cena 4 CTA</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v11-c4" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #EDFCF7;
+            font-family: inherit;
+          }
+          /* A arte aprovada é usada byte a byte; as duas faixas sobem juntas
+             (posição fixa, sem transform) para o centro da faixa segura. */
+          .c4-art { position: absolute; inset: 0; }
+          .c4-band { position: absolute; left: 0; width: 1080px; overflow: hidden; }
+          .c4-band img { position: absolute; left: 0; width: 1080px; height: 1920px; display: block; }
+          .c4-band-mono { top: -70px; height: 1080px; }
+          .c4-band-mono img { top: 0; transform-origin: 540px 798px; }
+          .c4-band-cta { top: 1010px; height: 840px; }
+          .c4-band-cta img { top: -1080px; transform-origin: 540px 1151px; transform: scale(1.18); }
+          .c4-fade { position: absolute; inset: 0; background: #000000; opacity: 0; }
+        </style>
+
+        <div class="c4-art" id="c4-art" data-layout-allow-overflow aria-label="Arte aprovada de encerramento Marca Salão">
+          <div class="c4-band c4-band-mono" id="c4-band-mono">
+            <img src="assets/endcard-v291.png" alt="Monograma Marca Salão da arte aprovada de encerramento" data-layout-allow-overflow />
+          </div>
+          <div class="c4-band c4-band-cta" id="c4-band-cta">
+            <img src="assets/endcard-v291.png" alt="Chamada Conheça o Marca Salão da arte aprovada de encerramento" data-layout-allow-overflow />
+          </div>
+        </div>
+        <div class="c4-fade" id="c4-fade"></div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+
+            // Monograma: o endcard começa composto, com assentamento curto.
+            tl.fromTo("#c4-band-mono img", { scale: 1.045 }, { scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+
+            // CTA: sobe do encontro entre as duas faixas e cresce até o tamanho final.
+            tl.fromTo("#c4-band-cta", { opacity: 0, y: -22 }, { opacity: 1, y: -44, duration: 0.5, ease: "power2.out" }, 0.35);
+            tl.fromTo("#c4-band-cta img", { scale: 1.06 }, { scale: 1.18, duration: 0.62, ease: "power3.out" }, 0.35);
+
+            // Fade final de 0,5 s preservado da política da campanha.
+            tl.fromTo("#c4-fade", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 4.5);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v11-c4"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
