@@ -8,8 +8,9 @@ registro histórico da rodada em que foram escritas.
 ## I-005 — Vivacidade da fila do Video Studio (02/12/2026)
 
 Base verificada desta seção: `origin/main` @ `a89604c5b5a861e9a2e80a74135e1a876ec038e8`
-(merge da PR #40, 02/12/2026). Branch: `codex/i005-queue-liveness` · **PR Draft #48** · Estado: **implementado e testado na
-branch; não integrado à `main`.**
+(merge da PR #40, 02/12/2026). Branch: `codex/i005-queue-liveness` · **PR #48** · Estado: **integrada
+à `main` em 02/12/2026 pelo merge commit `823d75198ee367ad5b0da4390677a54ff4daac1c`** (`--no-ff`,
+head `07b9462d409e7c46c0d721c76261c38f2adcdd23`, branch preservada).
 
 - **Defeito I-22 corrigido:** exceção não prevista na fase de finalização de um render não
   deixa mais o item preso em `running`. `run_once` captura, registra o traceback e liquida o
@@ -26,6 +27,154 @@ branch; não integrado à `main`.**
 - **Persiste fora do escopo:** watchdog para ausência de progresso (hang sem exceção).
 - Evidência, causa raiz, RED/GREEN e o incidente de limpeza com junção (FFmpeg) em
   [../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](../auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md).
+
+## N-003 — Consolidação e preparação operacional (02/12/2026)
+
+Missão autônoma de **finalização** (não de feature), autorizada pelo titular sobre a base da
+PR #40. Nada foi mesclado, publicado, agendado ou implantado; nenhuma proteção de branch,
+secret ou cobrança foi tocada; o estado Draft da #40 não foi alterado.
+
+**Base de trabalho (lida em Git/API nesta estação):**
+
+| Objeto | Valor |
+| --- | --- |
+| `origin/main` | `f07c1c9a` — inalterada durante a operação (reconfirmado por `git fetch --prune`) |
+| PR #40 | `open`, **`draft: true`**, `merged: false`, head `577f63ab`, base `f07c1c9a`, `mergeable_state: clean`, 18 commits / 28 arquivos / +2062 / −74 |
+| Branch desta operação | `codex/n003-operational-readiness`, empilhada sobre `577f63ab` (ancestralidade conferida) e nivelada com `origin`; pilha lida com `git log --oneline 577f63ab..HEAD` e `git diff --shortstat 577f63ab..HEAD` |
+| PR desta operação | **empilhada em Draft, ainda não criada**: base `codex/nightly-consolidation-20261130`, head `codex/n003-operational-readiness`; conferido na API no fechamento (a lista de PRs mais recentes para em #40). O corpo está pronto e o Submit é do titular (a ferramenta de criação exige confirmação humana) |
+| Worktree | `.workspace/worktrees/n003` (nome curto: `core.longpaths` segue desconfigurado nesta estação) |
+
+**Entregas de código/teste/CI (commits próprios, todos por push normal):**
+
+- `e1944a9` — quatro defeitos de layout do Studio **medidos em Chromium** corrigidos (duplo
+  contêiner de scroll, painel de detalhes fixo, checkbox de 13 px e link de 21 px contra o piso
+  de 24 px da WCAG 2.5.8), mais o piso de grade que estourava 320 px:
+  `tools/studio/frontend/src/components/WorksAndProjectsTab.jsx`,
+  `tools/studio/frontend/src/styles/studio-astryx.css`, `tools/studio/style.css`,
+  `tools/video_studio.py`.
+- `59c3319` — a **matriz de 7 larguras (320/360/390/430/768/1024/1440) × 3 abas** virou
+  assersção do gate de navegador (`tools/tests/ci_studio_astryx_browser.py`, +147/−6). As
+  larguras são as exigidas nominalmente pelo briefing, não uma amostra escolhida depois.
+- `3002bca` — `timeout-minutes` nos workflows que não tinham e `permissions: contents: read`
+  no `video-preview.yml`; `docs/governanca/CI-E-PRS.md` atualizado na mesma entrega. As 21
+  referências `uses:` por tag mutável **não** foram pinadas por SHA: mudança de supply chain
+  exige decisão do titular.
+- `768cb2b` — `tools/release_audit.py` passou a **medir a faixa de áudio no MP4** e comparar com
+  a declaração do manifesto (`error AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO`,
+  `warning AUDIO_NAO_MEDIDO` quando o ffprobe não mede), com teste determinístico por
+  monkeypatch. Antes, um MP4 com trilha AAC sob `allowAudioTrack: false` passava enquanto o
+  hash conferisse. Neutralidade verificada no repositório real: saída idêntica antes/depois
+  (8 erros `MIDIA_ORFA`, 84 avisos `MIDIA_AUSENTE`).
+- `cb4f1c5` — `test_tenant_contracts.test_10` restringe os dois schemas interpretados pelo
+  Python (`schemas/brand-kit`, `schemas/guardrails`) ao vocabulário de keywords que
+  `tenant_validator` executa de fato; um `$ref`/`anyOf` acrescentado seria ignorado em silêncio.
+- `86157c5` — `test_studio_templates.test_05` deixou de comparar a loja inteira da estação com
+  `[]` e passou a conferir o projeto do teste mais o conjunto de IDs do depósito; o gate 7
+  (`publish_bundler verify --all`) foi reexecutado e registrado como **verde vazio**
+  (`checkedCount: 0` não é validação de um pacote real).
+- `6e8c125` — `.github/workflows/local-render-validation.yml`: teto do render **45 → 90**,
+  porque 45 cancelava o próprio job; `tools/tests/test_ci_workflows.py` (4 testes) trava o teto do
+  render, o `timeout` de todo job declarado e as `permissions` de todo workflow, e as faixas
+  contratuais subiram para smoke 29 / fast 33.
+
+**Auditorias escritas nesta operação (fontes novas, indexadas em
+[../README.md](../README.md) §3):**
+[AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md](../auditorias/AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md),
+[AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md](../auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md),
+[AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md),
+[AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](../auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md),
+[AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md).
+A NS-001 recebeu uma seção aditiva com o estado re-lido na API em
+[../auditorias/NS-001-PRONTIDAO-COMERCIAL.md](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10, e
+a **N-003A** virou pacote de decisão versionado em
+[PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md)
+(estado na API, **8/8 checks `success` no SHA exato `577f63ab`**, procedimento de merge com método e
+rollback, plano pós-merge, riscos e o que o merge não resolve). Nenhuma dessas ações foi executada.
+
+**Gates executados nesta estação (evidência em `<RAIZ>/.workspace/logs/n003/`, fora do Git):**
+`--smoke` **29** módulos / **443** testes / **442** aprovados / 0 falhas / 1 ignorado / **123,4 s**
+(`CP-07m-smoke-after-ci-test.json`); `--fast` baseline 32 / 490 / 0 / 2, após as correções 32 / 506 /
+505 / 1, **no head `86157c5` 32 / 508 / 507 aprovados / 1 ignorado / 459,2 s**
+(`CP-07k-fast-after-test05-fix.json`) e **reexecutado no head final `6e8c125`: 33 módulos / 512
+testes / 511 aprovados / 0 falhas / 0 erros / 1 ignorado / 346,95 s / `ok: true`**
+(`CP-07o-fast-6e8c125.json`) — os 4 casos a mais são o módulo `test_ci_workflows`, não teste de
+produto novo; o skip é o mesmo de `ebc07da` e `86157c5` e **não tem nome no JSON**, porque o runner
+só reporta a quantidade; `--render` **24 / 365 / 363 aprovados / 0
+falhas / 0 erros / 2 ignorados / 2.596,4 s / `ok: true`** (`CP-07l-render-86157c5.json`,
+`Ran 365 tests in 2595.509s` / `OK (skipped=2)`). A falha que o tier tinha antes
+(`test_studio_templates.test_05`) era **ambiental e causada por esta própria sessão**: templates e um
+work criados ao operar o Studio no Chromium ficaram em `<RAIZ>/.workspace/studio/` e quebraram a
+asserção de lista vazia. Foi corrigida por escopo, não por relaxamento: a asserção agora confere
+vazio **no projeto do teste** e conjunto de IDs inalterado, e o `archivesGuard` do JSON fecha com
+`filesBefore: 0, restored: [], discarded: []`. As faixas contratuais são **29/33/24 (união 57)**
+desde `6e8c125` (tabela de gates em [../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md)).
+
+**Defeito de CI encontrado e corrigido nesta pilha:** o `timeout-minutes: 45` introduzido em
+`3002bca` era menor que a duração medida do próprio job de render (70m29s Windows em `577f63ab`), e
+por isso **cancelou** o gate nos heads `ebc07da` e `86157c5` — anotado como "The job has exceeded the
+maximum execution time of 45m0s". Elevado para **90** em `6e8c125`, com piso travado por
+`tools/tests/test_ci_workflows.py` e a tabela de durações em §7.10 do documento de CI. **Medido na
+janela de fechamento (12:54Z): os dois jobs de `6e8c125` fecharam `success`** — Ubuntu 40m21s e
+Windows 58m18s. Isso valida a correção em CI nos dois sistemas, mas **não declara CI verde da
+pilha**: os pushes dos commits só-documentais (também medidos — cada um dispara dois jobs de render,
+todos `in_progress` na leitura) não concluíram e nenhum check `pull_request` existe antes do Submit
+da PR (§7.12).
+
+A cadeia canônica **não fecha verde nesta estação por estado de disco**: `release_check.py
+--skip-ts --json` devolve `ok: false` com 4 de 9 gates e aborta em `workspace_doctor`, cujos 8
+erros `MIDIA_ORFA` apontam para `.workspace/archives/operacao-resultado-23/…` da **raiz principal**
+(o doctor é escopado à estação, não ao worktree). Remover essas mídias não é autorizado, então os
+gates 6–9 foram corridos individualmente: `release_audit --strict` reprovando pelos mesmos 8
+`MIDIA_ORFA` e 84 `MIDIA_AUSENTE` do baseline (as três corridas compartilham o SHA-256
+`e14cb4a5…`), `publish_bundler verify --all` `ok: true` com `checkedCount: 0` (estação sem bundles
+é ok por desenho), `--fast` acima e `python -m unittest discover -s tests/e2e -v` com
+`Ran 5 tests in 34.304s / OK`. Nada disso autoriza concluir que o gate de áudio foi exercitado com
+mídia real na estação: a prova da correção é o teste do §5 da auditoria de QA, que mede divergência
+declarada × arquivo sem depender de FFmpeg.
+
+
+**Achados que permanecem abertos (registrados, não corrigidos nesta janela):**
+
+- `tools/run_tests.py` **não** define nem encaminha `REQUIRE_RENDER`: `--render` pode terminar
+  `ok: true` sem exportação real numa estação sem FFmpeg. O CI não tem essa brecha porque fixa
+  a flag no passo de suíte completa.
+- `tools/produce_video.py:390-398` emite `failureCode: null` no caminho de exceção do perfil
+  (`:689-698`): a razão da falha só existe como texto humano em `error`.
+- **Loja do Studio compartilhada por estação — asserção corrigida em 02/12/2026.** O Video Studio
+  tem uma loja por estação (`<RAIZ>/.workspace/studio/`), e uma asserção do tier `--render` lia esse
+  estado real: operar o Studio à mão na mesma worktree entre execuções do gate gerava vermelho sem
+  regressão (provado nesta janela, §6 da auditoria de QA). `test_studio_templates.test_05` não
+  compara mais o depósito inteiro com `[]`: confere vazio **no projeto do teste** (o campo `project`
+  que a captura grava) e o conjunto de IDs do depósito inalterado. A porta continua aberta para uso manual — a loja é da
+  estação — mas o gate parou de ficar vermelho sem regressão. Prova: com um template decoy plantado
+  em `.workspace/studio/templates/`, a forma antiga reprovaria e a nova passou
+  (`Ran 1 test in 7,300s / OK`); depósito limpo, módulo `Ran 6 tests in 71,648s / OK`, zero skip.
+  Ver §10 da [auditoria de QA audiovisual](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md).
+- O gate 7 da cadeia (`publish_bundler.py verify --all`) **aprova sem verificar nada** numa
+  estação sem bundles: `{"ok": true, "checkedCount": 0}`. É o comportamento declarado pelo próprio
+  código (`tools/publish_bundler.py:594`), **e é contrato com teste próprio** —
+  `test_publish_bundler.py:334` asserta `checkedCount: 0` com `problems: []`. Por isso não foi
+  alterado nesta janela: injetar aviso no caso vazio é mudança de semântica de gate, na mesma família
+  do item 1. O que cobre o empacotamento são `test_11` (bundle real verificado, hash batendo com o
+  `pack`) e `test_12` (ZIP adulterado reprova com `HASH_DIVERGENTE` e `exit 1`), ambos no tier
+  `--fast`; `tools/release_check.py:313-314` já expõe `checkedCount` no resumo do gate. Falta ao
+  fechamento uma execução com bundle em disco, que depende da aprovação humana das campanhas.
+
+- Nenhum `.mp4` das entregas está versionado (`git ls-files "*.mp4"` = 0) e esta worktree não
+  tem mídia em disco (`find 02-reels-shorts/deliveries -name "*.mp4"` = 0): a estação que
+  renderizou é a única detentora da prova audiovisual, e o `release_audit --strict` não a
+  substitui num clone limpo.
+- A `main` segue sem required checks (opção C decidida pelo titular), e os workflows do
+  `Salao02` usam `[skip actions]` no histórico recente — "merge limpo" não é "CI validada no
+  SHA de destino".
+
+**Reconciliação com a `main` pós-#48 (02/12/2026, I-006):** sobre `823d75198…` (que traz
+`test_studio_queue_finalization` para `RENDER_MODULES`), as faixas desta pilha deixam de ser
+29/33/24. Medido por `partition_modules('.')` na árvore reconciliada: **smoke 29 / fast 33 /
+render 25 (união 58)**, `unclassified: 0`, `absent: 0`, com `python tools/tests/test_run_tests.py`
+`Ran 47 tests … OK`. O contrato numérico é único para as duas operações: `test_run_tests.py:481-487`
+(`test_31`) fixa fast 33 / smoke 29, e o render ganha o módulo da I-005. A tabela de gates está em
+[../governanca/CI-E-PRS.md](../governanca/CI-E-PRS.md).
 
 ## N-001 — Consolidação pós-integração da pilha HyperFrames (01/12/2026)
 
@@ -2077,10 +2226,12 @@ A convenção `.worktrees/` proposta pela branch `codex/registra-areas-de-trabal
 
 ## Próximo passo
 
-> **Nota de datação (01/12/2026).** As três seções abaixo ("Próximo passo", "O que não fazer
+> **Nota de datação (02/12/2026).** A prioridade vigente é a seção **N-003** no topo deste
+> arquivo; **N-001** (01/12) permanece o registro da integração da pilha HyperFrames.
+> As três seções abaixo ("Próximo passo", "O que não fazer
 > agora" e "O que esta atualização não verificou") descrevem a rodada de 11–12/11/2026, anterior
-> à migração HyperFrames. A prioridade vigente é a seção **N-001** no topo deste arquivo e o
-> índice de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
+> à migração HyperFrames. O índice de prioridades de trabalho está em
+> [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); bloqueios listados aqui que já tenham
 > sido liberados (por exemplo o render local de prova, hoje integrado e na `main`) não exigem
 > mais a autorização separada mencionada.
 

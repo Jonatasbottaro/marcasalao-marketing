@@ -22,18 +22,19 @@ após o merge está em §7 deste arquivo.
 | Workflow | Gatilhos (paths) | Jobs e comandos principais | Observações verificadas |
 | --- | --- | --- | --- |
 | `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na platform; smoke, adaptador, determinismo, stills, fila do Studio e invariante de mídia; `permissions: contents: read` | Timeout 45 min; concorrência por workflow/ref com `cancel-in-progress: true`; sem timeout por passo. Actions usam tags mutáveis. Auditoria e runs HF-005.9 |
-| `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
-| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado; o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
-| `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel |
+| `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `timeout-minutes: 30`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
+| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial), `timeout-minutes: 90` (era 45
+até `3002bca`; ver §7.10 — o teto de 45 **cancelou** o job no head `ebc07da`); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado (~70 min no Windows, §7.10); o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
+| `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows, `timeout-minutes: 20`; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel; a Etapa 10 do gate cobre a matriz de 7 larguras × 3 abas |
 | `temporal-pilot-ci.yml` | push/PR em `orchestration/temporal/**`, `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` e no próprio arquivo; dispatch | Ubuntu+Windows × Node 22, `timeout-minutes: 15`; build da `platform`; `npm ci/clean/build/typecheck/test` do pacote Temporal | Piloto local; não implica produção |
-| `video-preview.yml` | push em `02-reels-shorts/*.mp4` e `02-reels-shorts/*/*.mp4`; `release: [created]` | Ubuntu; miniaturas FFmpeg em `previews/` + artifact | **Efetivamente morto em push**: o gate de higiene proíbe `.mp4` rastreado, então o filtro de path nunca casa; só dispara em release. Sem bloco `permissions:` |
+| `video-preview.yml` | push em `02-reels-shorts/*.mp4` e `02-reels-shorts/*/*.mp4`; `release: [created]` | Ubuntu, `timeout-minutes: 15`; `permissions: contents: read` + `actions: write` (mínimo para checkout e artifact); miniaturas FFmpeg em `previews/` + artifact | **Efetivamente morto em push**: o gate de higiene proíbe `.mp4` rastreado, então o filtro de path nunca casa; só dispara em release. Era o único workflow sem `permissions:`; recebeu o bloco e o teto de tempo em 02/12/2026 (N-003), sem mudar gatilhos nem passos |
 
 ## 2. Gates locais (antes de abrir PR)
 
 | Comando | O que verifica | Custo/observação |
 | --- | --- | --- |
 | `python tools/release_check.py [--skip-ts] [--smoke-tests \| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (8 domínios), empacotamento, suíte particionada (`--fast` padrão) e E2E | Falha no primeiro gate com erro (não continua). `--skip-ts` quando `platform/` já compilado |
-| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition_modules()`. Com `test_studio_readiness` (mesclado): **smoke 28 / fast 32 / render 24 (união 56)**. Com `test_studio_queue_finalization` da I-005 (base `a89604c`): **smoke 28 / fast 32 / render 25 (união 57)** — verificado por `partition_modules('.')` e `python tools/tests/test_run_tests.py` em 02/12/2026. A contagem é contrato: `test_run_tests.py:481-485` a fixa. Sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
+| `python tools/run_tests.py --smoke \| --fast \| --render \| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition_modules()`. Com `test_studio_readiness`: **smoke 28 / fast 32 / render 24 (união 56)**. Com `test_studio_queue_finalization` da I-005 (main `823d751`): **smoke 28 / fast 32 / render 25 (união 57)**. Com `test_ci_workflows` da N-003 sobre a árvore reconciliada: **smoke 29 / fast 33 / render 25 (união 58)** — medido por `partition_modules('.')` em 02/12/2026. A contagem é contrato: `test_run_tests.py:481-487` (`test_31`) a fixa. Sempre sob `ArchivesGuard` | `--fast` é o gate oficial; `--render` exige FFmpeg portátil e **não** deve rodar junto de outros gates |
 | `python tools/verify_egm_install.py` | Integridade offline do bundle EGM em `.agents/plugins/egm/` e o wiring em `AGENTS.md`/`CLAUDE.md`/`docs/designs/` | Inclui a diretiva `EGM artifact directory: .workspace/tmp/egm` |
 | `python tools/tenant_validator.py --all --json` | Contratos dos 5 tenants (brand-kit, guardrails, fixture) | Fonte da lista de tenants |
 | `python tools/workspace_doctor.py --check` | Saúde do checkout: FFmpeg, integridade SHA-256/FFprobe de `.workspace/archives`, worktrees, higiene de tmp | `--repair` é dry-run por padrão |
@@ -137,7 +138,11 @@ após o merge está em §7 deste arquivo.
 
 - Os testes de `marcas/marcasalao/comfyui/{guard_tests,tests}/` não são cobertos por nenhum
   workflow nem por nenhuma faixa do runner.
-- `video-preview.yml` não dispara em push (seção 1) e não declara `permissions:`.
+- ~~`video-preview.yml` não dispara em push (seção 1) e não declara `permissions:`.~~
+  **Parcialmente resolvido em 02/12/2026 (N-003, commit `3002bca`):** recebeu
+  `permissions:` explícito (`contents: read` + `actions: write`) e `timeout-minutes: 15`. O gatilho
+  continua só em `release` e em `.mp4` rastreado — que o gate de higiene proíbe —, então o "não
+  dispara em push" é **intencional**, não lacuna; ver seção 1.
 - Não há verificação documental automatizada no CI (proposta em
   [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, pendente de decisão).
 - `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
@@ -295,6 +300,15 @@ gates, mantendo os nomes atuais estáveis antes de exigir qualquer um deles.
 
 ### 7.6 Supply chain e permissões
 
+> **Atualização de 02/12/2026 (N-003, commits `3002bca` e `6e8c125`):** os dois bullets abaixo sobre
+> `permissions` e `timeout-minutes` descrevem a base de 01/12 e **não são mais o estado vigente**.
+> Hoje os **seis** workflows têm `permissions:` explícito no topo e **todos os seis** têm
+> `timeout-minutes` no job que executa (45/**90**/30/20/15/15 — conferido por varredura em
+> `.github/workflows/`; o teto do render subiu de 45 para 90 porque 45 **cancelava** o próprio
+> job, §7.10). As 21 referências `uses:` continuam **0 pinadas por SHA**. Detalhe e
+> motivação na seção 1 e em
+> [AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md).
+
 - **21 referências `uses:`** nos workflows: **0 pinadas por SHA**, 21 por tag maior mutável
   (`actions/checkout@v4` ×6, `setup-node@v4` ×5, `setup-python@v5` ×3, `upload-artifact@v4` ×3,
   `FedericoCarboni/setup-ffmpeg@v2` ×4). Nenhuma referência a branch.
@@ -350,3 +364,117 @@ Ordem sugerida, cada uma exigindo decisão do titular: (1) pin por SHA das 21 ac
 disso; (2) `timeout-minutes` nos três workflows sem timeout; (3) `permissions:` explícito em
 `video-preview.yml`; (4) pin do Playwright; (5) job agregador para viabilizar a opção A;
 (6) gate de verificação documental. Nenhuma foi aplicada nesta operação.
+
+### 7.10 Teto de tempo × duração medida (02/12/2026, N-003)
+
+**Como os checks foram lidos sem PR.** O repositório é público, então a rota REST dispensa
+credencial e funciona **independentemente de existir pull request**:
+
+- `GET /repos/Jonatasbottaro/marcasalao-marketing/commits/<sha>/check-runs` → um registro por job,
+  com `status`, `conclusion`, `started_at`, `completed_at` e `output.annotations_url`;
+- `GET /repos/…/check-runs/<id>/annotations` → o **texto** do que reprovou (nível `failure`, caminho
+  `.github`, linha do log);
+- `GET /repos/…/actions/workflows/<arquivo>/runs` → o campo `event`, que **não existe** no check run.
+
+O discriminador de evento é `event` do workflow run (ou o `check_suite.id`), não `pull_requests`:
+em `577f63ab` as **duas** suítes — a de `push` (`46791726673`) e a de `pull_request`
+(`46791734440`) — listam a PR #40 em `pull_requests`, porque o commit é head da PR. Nos SHAs da
+branch da N-003, que não têm PR, `pull_requests` é vazio e só existe o evento `push`. Corolário
+que evita falso alarme: `hyperframes-validation.yml` não tem `push` no `on:`, então a **ausência**
+dos dois checks HyperFrames num SHA de branch é filtro de gatilho, não gate ignorado (§7.4).
+
+**Duração medida de `Validar render local de prova`, job a job (API, 02/12/2026):**
+
+| SHA | estado do teto | evento | ubuntu · render real | windows · render real |
+| --- | --- | --- | --- | --- |
+| `577f63ab` (base da #40) | **sem teto** (default 360) | `push` | 59m39s `success` | 69m50s `success` |
+| `577f63ab` | sem teto | `pull_request` | 36m55s `success` | **70m29s** `success` |
+| `ebc07da` | 45 min | `push` | 41m38s `success` | 45m13s **`cancelled`** |
+| `86157c5` | 45 min | `push` | 45m17s **`cancelled`** | 45m13s **`cancelled`** |
+| `6e8c125` | **90 min** | `push` | em execução no fechamento | em execução no fechamento |
+
+Annotation literal nos dois jobs cancelados (`level: failure`, `.github`, linha 1):
+
+```
+The job has exceeded the maximum execution time of 45m0s
+```
+
+acompanhada de `The operation was canceled.` na linha 1066 do log. Não há falha de teste nos jobs
+cancelados: o teto matou o job antes de ele terminar. Em `ebc07da` o Ubuntu passou com **3 minutos
+de folga**; no head seguinte o mesmo job estourou. Um teto abaixo da duração real do próprio job não
+é proteção contra job pendurado — é **vermelho programado**, e a segunda linha da tabela prova que o
+`45` de `3002bca` foi um defeito introduzido por esta pilha, corrigido em `6e8c125`.
+
+**Regra adotada:** todo `timeout-minutes` fica **acima da maior duração medida daquele job**, não de
+uma média. O piso do render é 90 (≈ 20 min acima do pior caso de 70m29s). Os outros cinco tetos
+foram conferidos contra a mesma tabela de evidência: HyperFrames 45 com 8m53s medidos, Astryx 20 com
+4m17s, platform 30 com 0m54s, Temporal 15 e `video-preview` 15 sem histórico de execução (o gatilho
+de push nunca casa — §1). O contrato é executado por `tools/tests/test_ci_workflows.py` (tier
+`--fast`): todo job declara `timeout-minutes`, todo workflow declara `permissions:`, o teto do render
+não cai abaixo do piso medido e o valor é inteiro positivo.
+
+**Efeito colateral medido na mesma varredura:** todos os jobs carregam o aviso
+`Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on
+Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5,
+actions/upload-artifact@v4, FedericoCarboni/setup-ffmpeg@v2.` São exatamente as cinco famílias das
+21 `uses:` sem pin (§7.6). O aviso não reprova nada hoje e **não** é argumento para mudar tag sem
+decisão do titular — é mais uma razão para o pin por SHA, que fixa a versão executada e torna o aviso
+auditable.
+
+
+### 7.11 Cobertura de `push` não é uniforme ao longo de uma pilha (02/12/2026, N-003)
+
+Constatação da última varredura da API (`checks-6e8c125.json`, `checks-suites-6e8c125.json`):
+
+| SHA | workflow runs de `push` |
+| --- | --- |
+| `ebc07da` | `Validar render local de prova` (46819393617, `cancelled`), `Validar interface Astryx do Video Studio` (46819393451, `success`), `Validar contratos da platform` (46819393557, `success`) |
+| `86157c5` | **só** `Validar render local de prova` (46866574824, `cancelled`) |
+| `6e8c125` | **só** `Validar render local de prova` (46873317521) — **2/2 `success`**: `ubuntu-latest · render real` `11:39:18Z → 12:19:39Z` e `windows-latest · render real` `11:39:18Z → 12:37:36Z`. O teto de 90 min sustentou o job que os 45 min cancelavam |
+
+Os três runs de `ebc07da` não significam que aquele SHA tem mais gates: o **push** que o trouxe
+carregava também os commits que tocaram `tools/video_studio.py`, o frontend do Studio e
+`platform/**`, e o filtro de caminhos de um `push` é avaliado sobre **todos os commits do push**.
+`86157c5` e `6e8c125` foram pushes de commit único em `tools/tests/**`, `tools/run_tests.py` e
+`.github/workflows/local-render-validation.yml`, que não casam com `platform/**` nem com a lista
+estreita do gate Astryx — e `hyperframes-validation.yml` não tem `push` (§7.4).
+
+Leitura operacional: **contar checks por SHA engana se a pergunta for "este commit foi validado".**
+Um commit de teste pode ficar sem nenhum gate de navegador/plataforma justamente por não tocar os
+caminhos observados por eles. Para uma pilha, some a evidência por SHA e declare o que **não** foi
+executado — foi o que a N-003 fez no §B do relatório final. Se a intenção for cobertura por
+cabeçalho de PR (não por caminho), falta decidir o gatilho: `on: pull_request:` sem `paths:` nos
+três workflows, ou um `workflow_dispatch` manual no head antes do merge. Nenhuma dessas mudanças foi
+feita nem está autorizada aqui.
+
+### 7.12 A cota não autenticada limita quantas vezes a pilha pode ser consultada (02/12/2026, N-003)
+
+As rotas de §7.10 funcionam sem token porque o repositório é público, mas o orçamento é por IP e é
+pequeno (~60 requisições/h). Na janela de fechamento da N-003, as leituras de `577f63ab`,
+`ebc07da`, `86157c5` e `6e8c125` — `check-runs`, `check-suites` e `actions/runs` — esgotaram a cota
+antes de `1e03673` e `07ff395` serem consultados:
+
+```
+API rate limit exceeded for <ip da estação>. (But here's the good news: Authenticated requests get a higher rate limit.)
+```
+
+Armadilha concreta: um parser que lê `total_count` recebe **`None`** nesse caso, que é visualmente
+próximo de "zero checks" e completamente diferente de significado. **`total None` é ausência de
+medição, nunca evidência de ausência de gates.** Regras que a N-003 adotou:
+
+1. Guardar o corpo de cada resposta em `.workspace/logs/<tarefa>/` (`checks-<sha>.json`) antes de
+   interpretar, para distinguir lista vazia de erro de cota.
+2. Consultar no máximo o head publicado e mais um SHA por janela; um monitor que faz `poll` a cada
+   3 min consome a cota e passa a reportar erro — foi o que encerrou o monitor desta operação.
+3. Preferir uma sessão autenticada quando a pergunta exigir vários SHAs. Medido nesta estação: o
+   MCP GitHub autenticado expõe 45 ferramentas e **nenhuma** de check runs ou de workflow runs, e
+   `gh` não está instalado; restou a REST não autenticada sob orçamento pequeno. Nenhuma
+   credencial deve ser copiada para o projeto só para isso.
+4. Registrar a lacuna como pendência de leitura na fila, não como resultado.
+
+A lacuna foi fechada na janela seguinte (12:54Z em diante, `X-RateLimit-Remaining` de 59 a 53):
+cada um dos cinco commits só-documentais (`1e03673`, `07ff395`, `ccc91cd`, `44e140b`, `b685e37`)
+**tem** dois runs de `push` do gate de render, um por sistema, todos `in_progress` na leitura. O
+número de requisições da janela anterior não foi azar: ele foi consumido por `poll` de monitor.
+Cinco SHAs lidos uma única vez custaram cinco requisições e devolveram o que a hora anterior não
+devolveu. Consulta pontual por SHA é barata; laço de espera é caro.

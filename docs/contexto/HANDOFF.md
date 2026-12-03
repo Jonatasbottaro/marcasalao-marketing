@@ -1,5 +1,111 @@
 # Handoff: retomar o projeto
 
+## N-003 — operação noturna de consolidação e finalização (02/12/2026)
+
+- **Fonte desta operação:** branch `codex/n003-operational-readiness` **empilhada sobre a head da
+  PR #40** (`577f63ab`), com `origin/main` ainda em `f07c1c9a`; worktree em
+  `<RAIZ>/.workspace/worktrees/n003`. PR própria em **Draft**, com base na branch da #40 — a #40
+  **não** foi revisada, desemrascada nem mesclada por esta missão. Push normal, sem force; `main`
+  intocada; nada publicado, agendado, deployado ou removido.
+- **Checkpoints concluídos:**
+  | CP | Entrega | Onde |
+  | --- | --- | --- |
+  | CP-00 | Inventário de estação e preservação do estado pré-existente | `.workspace/logs/n003/CP-00-INVENTARIO.md` (local) |
+  | N-003A | Parecer de integração da PR #40: API re-lida, **8/8 checks `success` no SHA `577f63ab`**, procedimento de merge, plano pós-merge e riscos — sem mesclar | [PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md) |
+  | CP-01 | CI pós-merge da `main` reconfirmada; baseline `--smoke`/`--fast` medida | `baseline-smoke.json`, `baseline-fast.json` (local) |
+  | CP-02 | Baseline de qualidade medido antes de qualquer mudança (`--smoke`/`--fast`, diagnóstico, `release_check`) | `.workspace/logs/n003/CP-02-BASELINE.md`, `CP-02b-*.json/log` (local) |
+  | CP-03 | Pipeline HyperFrames e onboarding auditados com render real medido | [AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md](../auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md) |
+  | CP-04 | Responsividade/acessibilidade medidas em Chromium nas 7 larguras e corrigidas | [AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md](../auditorias/AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md), commits `e1944a9` + `59c3319` |
+  | CP-05 | Onboarding/portabilidade diagnosticados na estação (diagnóstico em camadas, FFmpeg da raiz principal, orçamento de caminho) | mesmo doc CP-03; `.workspace/logs/n003/CP-04-diag.json` (local) |
+  | CP-06 | Contratos, schemas e multimarca: três camadas mapeadas, paridade verificada, vocabulário travado por teste | [AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](../auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md), commit `cb4f1c5` (`test_10`) |
+  | CP-07 | QA audiovisual: cegueira de áudio do gate medida e corrigida com medição no arquivo | [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md), commit `768cb2b` |
+  | CP-08 | CI, supply chain e `.workspace` versionado | [AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md), commit `3002bca` |
+  | NS-001 | Estado re-lido na API (PR #74 ainda Draft, 0 checks na head) e pacote de 5 decisões humanas | [NS-001-PRONTIDAO-COMERCIAL.md](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10, commit `0c15373` |
+  | Fechamento | Relatório A–T da missão + **matriz de prontidão operacional de 23 áreas**; plano de homologação da primeira campanha (§R) | [RELATORIO-FINAL-N003-2026-12-02.md](../auditorias/RELATORIO-FINAL-N003-2026-12-02.md) |
+- **Gates medidos nesta estação (evidência local, não presumida).** Números finais da pilha:
+  `--smoke` **29 módulos / 443 casos / 442 aprovados / 0 falhas / 1 skip / 123,4 s**;
+  `--fast` **32 / 508 / 507 / 0 / 1 skip / 459,2 s** no head `86157c5`
+  (`CP-07k-fast-after-test05-fix.json`) e **reexecutado no head `6e8c125`: 33 / 512 / 511 / 0 /
+  1 skip / 346,95 s / `ok: true`** (`CP-07o-fast-6e8c125.json`) — os 4 casos extras são o módulo
+  `test_ci_workflows`, e o skip é o mesmo de antes, **sem nome no JSON** (o runner só entrega a
+  quantidade; é a lacuna do item 8);
+  `--render` **24 / 365 / 363 aprovados / 0 falhas / 0 erros / 2 skips / 2.596,4 s / `ok: true`**
+  (`CP-07l-render-86157c5.json`, lido do **JSON final**, não da existência do processo). A falha que
+  o tier tinha era **ambiental e autoinfligida** — `test_studio_templates.test_05` assere lista
+  vazia e encontrou os templates do meu próprio probe de Studio; corrigida **por escopo, não por
+  relaxamento** (`86157c5`), e os 2 skips agora têm nome e motivo literal: symlink sem privilégio
+  (`WinError 1314`) e o guard de `PATH` do `test_factory_cli.py:95-98`, que não tem o fallback do
+  FFmpeg portátil que os módulos vizinhos têm. Faixas contratuais: **29/33/24 (união 57)**.
+- **Defeito de CI desta pilha, corrigido com regressão:** o `timeout-minutes: 45` aplicado em
+  `3002bca` era menor que a duração medida do job de render (70m29s em Windows no `577f63ab`) e
+  **cancelou** o gate nos heads `ebc07da` (Windows) e `86157c5` (os dois sistemas). Elevado para 90
+  em `6e8c125`, com `tools/tests/test_ci_workflows.py` travando teto ≥ duração medida, `timeout` em
+  todo job e `permissions` em todo workflow. **Medido na janela de fechamento (12:54Z): os dois jobs
+  de `6e8c125` fecharam `success`** — Ubuntu 40m21s, Windows 58m18s. A correção está provada em CI
+  nos dois sistemas, mas **nenhum CI verde é declarado para a pilha**: os cinco pushes documentais
+  também disparam o gate de render (dois jobs cada, todos `in_progress` na leitura) e não existe
+  check `pull_request` antes do Submit — reler antes de afirmar cobertura (tabela de durações, rota
+  REST e a armadilha do `total None` em
+  [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10–§7.12).
+- **A cadeia canônica `release_check --skip-ts` não fecha verde nesta estação, e o motivo é de
+  disco:** `{"ok": false, "totalGates": 9, "passedGates": 4}` — higiene_git, tenant_validator e
+  editorial_qa ok, typescript skipped, e **`workspace_doctor` reprova no 5º gate**, abortando antes
+  dos gates 6–9. Os 8 erros são `MIDIA_ORFA` em `.workspace/archives/operacao-resultado-23/…` da
+  **raiz principal** (o doctor é escopado à estação: `mainRoot` é o checkout pai, não o worktree) e
+  a remoção dessas mídias é justamente o que a missão proíbe sem autorização. Os gates 6–9 foram
+  então executados um a um: `release_audit --strict` idêntico ao baseline (mesmo SHA-256 das três
+  corridas), `publish_bundler verify --all` → `ok: true` com **`checkedCount: 0`** (verde vazio:
+  estação sem bundles é ok por desenho, `tools/publish_bundler.py:594`), `--fast` acima, e
+  `python -m unittest discover -s tests/e2e -v` → **`Ran 5 tests in 34.304s / OK`**. Detalhes em
+  [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md)
+  §9.
+- **Quatro achados que travam "confiar no verde", um deles já fechado:** (a) `tools/run_tests.py`
+  nunca define ou encaminha `REQUIRE_RENDER`, então `--render` sem FFmpeg pode aprovar por omissão;
+  (b) `tools/produce_video.py:390-398` devolve `failureCode: null` quando o perfil falha por exceção
+  (`:689-698`) — a razão só existe como texto; (c) o Video Studio tem **uma loja por estação**
+  (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`) e uma asserção do tier lia esse
+  estado real, então operar o Studio na mesma worktree entre duas execuções de `--render` pintava o
+  gate de vermelho sem regressão — foi exatamente o que aconteceu acima; (d) o gate 7 de
+  empacotamento aprova com `checkedCount: 0` numa estação sem bundles.
+  **(c) foi corrigido nesta janela**, na asserção e não na loja: `test_studio_templates.test_05`
+  agora escopo por projeto + compara o conjunto de IDs do depósito antes/depois, com prova de
+  desacoplagem por template decoy (§10 da auditoria de QA). (a) e (b) seguem porque mudam semântica
+  de gate e exigem reexecução do tier pesado; (d) segue porque "estação sem bundles é ok, sem
+  problemas" é contrato com teste próprio (`tools/tests/test_publish_bundler.py:334`) — a cobertura
+  real vem de `test_11`/`test_12`, que correm no `--fast`. Numerados em
+  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens técnicos 1, 2, 6, 8 e 9, e fila humana 10–13.
+- **Revalidação depois da correção do teste:** `python tools/run_tests.py --fast --json` no head
+  `86157c5` → `{"ok": true, "total": 508, "passed": 507, "failed": 0, "errors": 0, "skipped": 1,
+  "durationSeconds": 459.182}` (`CP-07k-fast-after-test05-fix.json`) — mesmo total e mesmo skip
+  único do fechamento anterior, com a duração inflada pela execução concorrente de outros testes na
+  mesma estação. O `--render` foi **reexecutado no SHA corrigido e o número está na tabela acima**
+  (linha de gates), lido do JSON final; **não foi reexecutado em `6e8c125`**, que só muda CI e
+  testes, e o tier leve cobre esse conteúdo.
+
+- **Contrato de faixas reconfirmado na base anterior a `6e8c125`:** smoke 28 / fast 32 / render 24
+  (união 56),
+  derivado em `tools/run_tests.py:61-139` (`SMOKE_MODULES` = `FAST_MODULES` menos os 4
+  `HEAVY_CONTRACT_MODULES`). O **total de casos** não é contrato: sobe/desce com subTest dinâmico
+  (`tools/tests/test_publish_pack.py:144`) e com estado de disco da estação.
+- **Diagnóstico de ambiente medido:** Python 3.15.2 e Node 26.13.1 ativos (fora do
+  `engines >=22.12.0 <25.0.0` e do piso 3.12 do CI); FFmpeg/FFprobe 9.1-essentials na raiz
+  principal, alcançados pela worktree via `ensure_video_tools()`; `gh` ausente do PATH (o gh
+  portátil não está autenticado), então o estado do GitHub foi lido pela MCP/API, não por CLI.
+  Playwright/Chromium em `.workspace/tools/{pyvenv,pw-browsers}`.
+- **Pendência humana concentrada:** revisar e decidir a **PR #40** (recomendação da auditoria:
+  aprovar com ressalvas) e o **PR #74 do `Salao02`** (ler, fazer CI rodar no SHA `41dd4a08`,
+  decidir B2 editorial e M1/M3, só então ready → merge → deploy → conferir `/conheca-a-agenda` 200
+  → reconfirmar link da bio → publicar). Nenhuma dessas ações foi executada nem está autorizada por
+  esta missão.
+- **Próxima ação segura:** criar/ler os checks da PR Draft da N-003 no SHA final, integrar #40 e a
+  N-003 somente com autorização específica, e então atacar os itens 1–3 da fila N-003 (gate
+  `REQUIRE_RENDER`, `failureCode` de exceção, paridade Python × Ajv do A-09) com reexecução do tier
+  pesado na estação que possui FFmpeg.
+- **Portabilidade:** toda evidência transitória ficou em `<RAIZ>/.workspace/{logs,tmp}/n003/`
+  (fora do Git); nada foi criado fora de `<RAIZ>`; nenhum documento versionado grava caminho
+  absoluto de máquina. Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido
+  fora de `<RAIZ>`.
+
 ## N-001 — operação noturna de consolidação e pré-finalização (01/12/2026)
 
 - **Fonte desta operação:** branch `codex/nightly-consolidation-20261130` sobre

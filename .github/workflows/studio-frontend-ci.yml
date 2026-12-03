@@ -28,6 +28,7 @@ jobs:
   frontend-build-and-regression:
     name: ${{ matrix.os }} · Astryx Studio Frontend
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

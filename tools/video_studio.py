@@ -116,7 +116,7 @@ STUDIO_ROUTE_PUBLIC = '/booking/'
 STUDIO_ROUTE_MANAGER = '/gestor/'
 STUDIO_TENANT_UI = r'''<!-- STUDIO_TENANT_UI -->
 <style>
-#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}
+#studio-tenant-bar{position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font:12px/1.45 Arial,sans-serif;max-width:min(360px,calc(100vw - 24px));box-shadow:0 6px 24px rgba(0,0,0,.45);pointer-events:none}
 #studio-tenant-bar label{display:block;margin:4px 0}
 #studio-tenant-bar select{width:100%;background:#0b0f14;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:4px;pointer-events:auto}
 #studio-tenant-bar .studio-muted{color:#8b949e}

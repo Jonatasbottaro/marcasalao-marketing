@@ -8,9 +8,15 @@ on:
   release:
     types: [created]
 
+# Minimo necessario ao job: checkout le o conteudo e upload-artifact grava o artefato.
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   generate-previews:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
