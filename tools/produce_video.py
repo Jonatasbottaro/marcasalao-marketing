@@ -559,6 +559,35 @@ def acquire_export_lock(output_dir, timeout=300):
             time.sleep(0.2)
 
 
+def hyperframes_argv(args):
+    """Mapeia as opcoes do CLI para a entrada oficial HyperFrames (sem duplicar o adaptador)."""
+    if args.motion_plan:
+        raise render_local.InputFileError(
+            'motionPlan nao e suportado pelo motor HyperFrames; '
+            'use --renderer ffmpeg (renderer legado) para este pedido')
+    if args.preset:
+        raise render_local.InputFileError(
+            '--preset e exclusivo do renderer FFmpeg; use --renderer ffmpeg')
+    mapped = ['--input', args.input, '--root', args.root]
+    if args.profile:
+        mapped += ['--profile', args.profile]
+    if args.plan_only:
+        mapped += ['--skip-render']
+    if args.output_dir:
+        mapped += ['--output-dir', args.output_dir]
+    if args.staging:
+        mapped += ['--staging', args.staging]
+    if args.attempt_id:
+        mapped += ['--attempt-id', args.attempt_id]
+    if args.fence_file:
+        mapped += ['--fence-file', args.fence_file]
+    if args.clean:
+        mapped += ['--clean']
+    if args.json:
+        mapped += ['--json']
+    return mapped
+
+
 def main(argv=None):
     for _stream in (sys.stdout, sys.stderr):
         if hasattr(_stream, 'reconfigure'):
@@ -574,7 +603,10 @@ def main(argv=None):
     parser.add_argument('--motion-plan', default=None, help='Plano de motion (MotionPlan v1) com contorno por cena')
     parser.add_argument('--root', default=os.getcwd(), help='Raiz do projeto')
     parser.add_argument('--staging', default=None, help='Diretorio de staging exclusivo (opcional)')
-    parser.add_argument('--preset', default='veryfast', help='Preset do FFmpeg')
+    parser.add_argument('--preset', default=None, help='Preset do FFmpeg (renderer legado; padrao veryfast)')
+    parser.add_argument('--renderer', default='ffmpeg', choices=('ffmpeg', 'hyperframes'),
+                        help='Motor de render: ffmpeg (legado, padrao) ou hyperframes '
+                             '(MKT-VIDEO-003; delega a tools/render_hyperframes.py)')
     parser.add_argument('--clean', action='store_true',
                         help='VIDEO CLEAN (padrao de producao desde 26/11/2026): sem legendas '
                              'queimadas e sem SRT; roteiro de narracao TXT preservado')
@@ -582,6 +614,15 @@ def main(argv=None):
     parser.add_argument('--fence-file', default=None, help='Arquivo de cerca/reserva da fila (interno)')
     parser.add_argument('--json', action='store_true', help='Emite um unico resultado JSON no stdout')
     args = parser.parse_args(argv)
+
+    if args.renderer == 'hyperframes':
+        import render_hyperframes
+        try:
+            mapped = hyperframes_argv(args)
+        except render_local.InputFileError as exc:
+            print(f'Erro: {exc}', file=sys.stderr)
+            return 2
+        return render_hyperframes.main(mapped)
 
     root = os.path.realpath(args.root)
     input_path = os.path.realpath(args.input)
@@ -688,7 +729,7 @@ def main(argv=None):
                     continue
                 try:
                     results.append(export_profile(root, profile, project, media, output_dir,
-                                                  run_root, args.preset, args.staging,
+                                                  run_root, args.preset or 'veryfast', args.staging,
                                                   motion_plan=motion_plan_input,
                                                   attempt_id=args.attempt_id,
                                                   fence_file=args.fence_file,
