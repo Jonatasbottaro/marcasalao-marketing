@@ -535,18 +535,16 @@ export function WorksAndProjectsTab() {
               isCompact
             />
           ) : (
-            <div className="astryx-table-scroll">
-              <Table
-                id="works-table"
-                data={works}
-                columns={worksColumns}
-                idKey="id"
-                density="compact"
-                dividers="rows"
-                hasHover
-                textOverflow="wrap"
-              />
-            </div>
+            <Table
+              id="works-table"
+              data={works}
+              columns={worksColumns}
+              idKey="id"
+              density="compact"
+              dividers="rows"
+              hasHover
+              textOverflow="wrap"
+            />
           )}
         </Stack>
       </Card>
@@ -650,18 +648,16 @@ export function WorksAndProjectsTab() {
               collapsible={false}
             />
           ) : (
-            <div className="astryx-table-scroll">
-              <Table
-                id="projects-table"
-                data={projects}
-                columns={projectsColumns}
-                idKey="path"
-                density="compact"
-                dividers="rows"
-                hasHover
-                textOverflow="wrap"
-              />
-            </div>
+            <Table
+              id="projects-table"
+              data={projects}
+              columns={projectsColumns}
+              idKey="path"
+              density="compact"
+              dividers="rows"
+              hasHover
+              textOverflow="wrap"
+            />
           )}
 
           <form onSubmit={handleCreateProject}>

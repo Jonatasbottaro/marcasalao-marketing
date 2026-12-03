@@ -175,6 +175,9 @@ class TenantContractsTest(unittest.TestCase):
             [
                 "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3",
                 "cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888",
+                "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
+                # HF-007: NS-001 HF v1.1 (vendor com regra -text, hash unico por estacao).
+                "58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7",
             ],
         )
 
@@ -559,6 +562,48 @@ class TenantContractsTest(unittest.TestCase):
         mixed_surfaces = [scene["surface"] for scene in mixed["scenes"]]
         self.assertIn("public-booking", mixed_surfaces)
         self.assertIn("manager-agenda", mixed_surfaces)
+
+    INTERPRETED_KEYWORDS = {
+        "type", "const", "enum", "minLength", "maxLength", "pattern", "minimum",
+        "maximum", "minItems", "maxItems", "uniqueItems", "items", "required",
+        "properties", "additionalProperties", "title", "description", "$schema",
+        "$id", "default", "examples",
+    }
+
+    def _collect_unsupported_keywords(self, node, path, hits) -> None:
+        if not isinstance(node, dict):
+            return
+        for key in node:
+            if key not in self.INTERPRETED_KEYWORDS:
+                hits.setdefault(key, []).append(path)
+        for name, sub in (node.get("properties") or {}).items():
+            self._collect_unsupported_keywords(sub, f"{path}.properties.{name}", hits)
+        extra = node.get("additionalProperties")
+        if isinstance(extra, dict):
+            self._collect_unsupported_keywords(extra, f"{path}.additionalProperties", hits)
+        items = node.get("items")
+        if isinstance(items, dict):
+            self._collect_unsupported_keywords(items, f"{path}.items", hits)
+        elif isinstance(items, list):
+            for idx, sub in enumerate(items):
+                self._collect_unsupported_keywords(sub, f"{path}.items[{idx}]", hits)
+
+    def test_10_root_schemas_stay_within_the_interpreted_keyword_subset(self) -> None:
+        # `tenant_validator.validate_against_schema` le um subconjunto do JSON Schema.
+        # Um `$ref` ou `anyOf` acrescentado aos schemas dos tenants seria tratado como
+        # nome de propriedade e ignorado: o tenant continuaria aprovado com regras que
+        # ninguem verificou. A asserecao mantem o vocabulario dos schemas dentro do que
+        # o interpretador executa de fato.
+        for name in ("brand-kit.schema.json", "guardrails.schema.json"):
+            hits: dict[str, list[str]] = {}
+            self._collect_unsupported_keywords(self._load_json(f"schemas/{name}"), "$", hits)
+            self.assertEqual(
+                hits,
+                {},
+                f"schemas/{name} usa palavras-chave que tools/tenant_validator.py nao "
+                f"interpreta: "
+                + ", ".join(f"{k} em {v[:3]}" for k, v in sorted(hits.items())),
+            )
 
 
 if __name__ == "__main__":

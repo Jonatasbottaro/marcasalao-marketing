@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v11-c3" data-composition-duration="5">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v11 — Cena 3 Filtro</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v11-c3" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            --mint: #EDFCF7;
+            --surface: #F5FEFA;
+            --ink: #1F2A33;
+            --teal: #025C5D;
+            --muted: #5A6B72;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--mint);
+            color: var(--ink);
+            font-family: inherit;
+          }
+          .c3-head { position: absolute; left: 0; right: 0; top: 400px; text-align: center; }
+          .c3-line { overflow: hidden; padding-bottom: 8px; }
+          .c3-line span {
+            display: inline-block;
+            font-size: 78px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--teal);
+          }
+          .c3-panel {
+            position: absolute;
+            left: 70px;
+            top: 588px;
+            width: 940px;
+            height: 508px;
+            border-radius: 34px;
+            background: var(--surface);
+            border: 1px solid rgba(2, 92, 93, 0.07);
+            box-shadow: 0 26px 60px rgba(2, 92, 93, 0.12);
+            overflow: hidden;
+          }
+          /* Camada 1 — contexto: a barra de filtros real, 1:1 com o arquivo. */
+          .c3-context {
+            position: absolute;
+            left: 20px;
+            top: 24px;
+            width: 900px;
+            height: 284px;
+            overflow: hidden;
+            border-radius: 18px;
+          }
+          .c3-context img { display: block; width: 900px; height: 284px; }
+          /* Destaque discreto da região do profissional (moldura, não interface). */
+          .c3-focus {
+            position: absolute;
+            left: 462px;
+            top: 205px;
+            width: 400px;
+            height: 67px;
+            border-radius: 16px;
+            box-shadow: inset 0 0 0 3px rgba(2, 92, 93, 0.55);
+            transform-origin: center;
+          }
+          /* Conector: liga o campo destacado à ampliação logo abaixo. */
+          .c3-link {
+            position: absolute;
+            left: 681px;
+            top: 296px;
+            width: 3px;
+            height: 36px;
+            background: rgba(2, 92, 93, 0.30);
+            transform-origin: top center;
+          }
+          /* Camada 2 — ampliação da mesma captura: o recorte do campo
+             (400x67 nativos) ampliado 2,2x em Lanczos, exibido 1:1. */
+          .c3-detail {
+            position: absolute;
+            left: 30px;
+            top: 332px;
+            width: 880px;
+            height: 147px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 12px 28px rgba(2, 92, 93, 0.10), inset 0 0 0 2px rgba(2, 92, 93, 0.10);
+          }
+          .c3-detail img {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 880px;
+            height: 147px;
+            display: block;
+            transform-origin: 50% 50%;
+          }
+          .c3-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 1116px;
+            text-align: center;
+            font-size: 28px;
+            line-height: 1.2;
+            color: var(--muted);
+          }
+          .c3-caption span { display: inline-block; }
+        </style>
+
+        <div class="c3-head" id="c3-head">
+          <div class="c3-line"><span id="c3-h1">Filtre por</span></div>
+          <div class="c3-line"><span id="c3-h2">profissional</span></div>
+        </div>
+
+        <div class="c3-panel" id="c3-panel" data-hold aria-label="Filtros da agenda do ambiente de demonstração">
+          <div class="c3-context" id="c3-context">
+            <img id="c3-context-img" src="assets/filtros-agenda.png" alt="Barra de filtros da agenda do ambiente de demonstração" />
+            <div class="c3-focus" id="c3-focus"></div>
+          </div>
+          <div class="c3-link" id="c3-link"></div>
+          <div class="c3-detail" id="c3-detail" aria-label="Ampliação do filtro por profissional da mesma captura">
+            <img id="c3-detail-img" src="assets/filtro-detalhe.png" alt="Campo de seleção com o profissional Mariana Silva na agenda de demonstração" />
+          </div>
+        </div>
+        <div class="c3-caption" id="c3-caption"><span>Ambiente de demonstração</span></div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+
+            // Título já composto no primeiro quadro: o corte cai em cena legível.
+            tl.fromTo("#c3-panel", { y: 18 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0);
+            tl.fromTo("#c3-caption", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.2);
+
+            // Contexto já visível no primeiro quadro: a evidência sustenta o corte.
+            tl.fromTo("#c3-focus", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, 0.25);
+            tl.fromTo("#c3-link", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power2.out" }, 0.45);
+
+            // Ampliação: a mesma captura, com o campo do profissional em 2,2x.
+            tl.fromTo("#c3-detail", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.55);
+            tl.fromTo("#c3-detail-img", { scale: 1.045 }, { scale: 1, duration: 0.9, ease: "power2.out" }, 0.55);
+
+            // Leitura sustentada sem movimento de câmera (data-hold).
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v11-c3"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

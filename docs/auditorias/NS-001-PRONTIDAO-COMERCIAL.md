@@ -112,6 +112,51 @@ A NS-001 pode ser publicada e medida quando:
 
 **Sem isso, a NS-001 não deve receber tráfego pago.** Esta auditoria não publicou nada; apenas diagnostica a prontidão.
 
+## 10. Pacote de decisão re-verificado em 02/12/2026 (N-003)
+
+Estado lido pela API do GitHub às 01:25Z desta sessão, não de memória de sessão anterior:
+
+| Objeto | Valor verificado hoje |
+| --- | --- |
+| PR | [#74](https://github.com/Jonatasbottaro/Salao02/pull/74) — `open`, **`draft: true`**, `merged: false` |
+| Head | `41dd4a08614a7481d5a289386e2e0dc6feec0d80` (branch `fix/ns-001-landing-conversao`) |
+| Base | `main` @ `91bb5e0cb0d9412ed186737b6b2e1c1f51f49a58` |
+| `main` atual | `91bb5e0c` — **idêntico à base do PR**: a branch está em dia, não precisa de rebase |
+| `mergeable_state` | `clean` |
+| Commits / arquivos | 16 commits, 78 arquivos, +4.743 / −461 |
+| Check-runs na head | **0** (o commit `41dd4a08` é documental e carregou `[skip actions]`) |
+| Última atualização do PR | 26/11/2026 22:53:43Z — cinco dias sem movimento |
+
+Nada mudou em relação ao registro de 01/12; o que se confirma é que **continua nada tendo
+mudado**: nenhuma ação humana ocorreu, e a produção segue sem `/conheca-a-agenda`. Os três
+commits recentes da `main` do `Salao02` também terminam com `[skip actions]` — naquele
+repositório o histórico da `main` não tem evidência de CI, então "merge limpo" não significa
+"CI validada no SHA de destino".
+
+Ordem mínima de decisões (cada linha é uma ação **humana**; nenhuma foi executada nem está
+autorizada por esta missão):
+
+1. **Ler e revisar o conteúdo do PR #74.** A descrição afirma homologações (ops 19–21,
+   CI #187 em `e7b5e611`, 1.045 testes, build de produção) que **não foram reproduzidas nesta
+   estação** e que pertencem a um SHA anterior — resultado de CI de SHA anterior não aprova um
+   novo head.
+2. **Fazer a CI rodar no SHA corrente** (`41dd4a08`), empurrando um commit sem mudança na branch
+   do PR sem `[skip actions]`, ou aceitar explicitamente que a aprovação se dá sem CI nesse
+   head. Esta é a única pendência técnica da lista; o resto é decisão de produto.
+3. **Decidir B2 editorial**: a página servida hoje tem 20 ocorrências de "Meu Salão" e 0 de
+   "Marca Salão". Antes de mandar tráfego pago para lá, o titular precisa achar a transição
+   comercial → aplicativo compreensível (não é renomeação: MKT-BRAND-001 já decidiu).
+4. **Decidir M1/M3**: "5.000+ salões ativos", "100 mil agendamentos/mês" e o e-mail
+   `contato@melhorsalao.com.br` continuam no ar. Provar ou remover.
+5. **Somente então**: marcar o PR como pronto → merge → deploy → conferir `/conheca-a-agenda`
+   respondendo 200 → reconfirmar link da bio do Instagram → publicar/agendar a NS-001.
+
+Alternativas A–D (publicar apontando para a raiz, integrar primeiro, orgânico na raiz, manter
+como acervo) com esforço, risco e impacto comercial estão em
+[PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md](PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md)
+§5; a recomendação registrada ali (proposta **C** para não esperar o #74, com **B** como
+caminho de mensuração) permanece a mesma, e nada nesta seção a substitui.
+
 ---
 
 *Relatório de diagnóstico. Nenhuma alteração de código, produção, identidade global ou publicação foi feita nesta tarefa.*

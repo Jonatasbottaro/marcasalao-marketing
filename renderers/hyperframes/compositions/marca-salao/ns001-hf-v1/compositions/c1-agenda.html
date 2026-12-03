@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v1-c1" data-composition-duration="6">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v1 — Cena 1 Agenda</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v1-c1" data-duration="6" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #EDFCF7;
+            color: #1F2A33;
+            font-family: inherit;
+          }
+          .c1-window { position: absolute; left: 0; top: 380px; width: 1080px; height: 800px; overflow: hidden; }
+          .c1-strip { position: absolute; left: 0; top: 0; width: 1080px; height: 1600px; }
+          .c1-part { position: absolute; left: 0; width: 1080px; height: 800px; }
+          .c1-part-b { top: 800px; }
+          .c1-line-mask { position: absolute; left: 0; right: 0; top: 12px; overflow: hidden; padding: 8px 0 12px; text-align: center; }
+          .c1-heading { display: block; font-size: 84px; font-weight: 700; line-height: 1; color: #025C5D; }
+          .c1-proof { position: absolute; left: 90px; width: 900px; text-align: center; }
+          .c1-proof img { display: block; width: 900px; height: auto; }
+          .c1-proof-a { top: 205px; height: 434px; }
+          .c1-proof-b { top: 0; height: 210px; }
+          .c1-text { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; }
+          .c1-micro { font-size: 28px; font-weight: 400; color: #5A6B72; }
+          .c1-micro-a { top: 695px; }
+          .c1-micro-b { top: 770px; }
+          .c1-time { top: 280px; font-size: 200px; font-weight: 700; color: #025C5D; }
+          .c1-service { top: 505px; font-size: 64px; font-weight: 700; color: #1F2A33; }
+          .c1-chip-wrap { top: 625px; }
+          .c1-chip {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 999px;
+            background: #DBEAFE;
+            color: #1E3A8A;
+            font-size: 58px;
+            font-weight: 700;
+            line-height: 1;
+            opacity: 0;
+          }
+        </style>
+
+        <div class="c1-window" id="c1-window" aria-label="Agenda do ambiente de demonstração">
+          <div class="c1-strip" id="c1-strip">
+            <div class="c1-part c1-part-a">
+              <div class="c1-line-mask"><span class="c1-heading" id="c1-heading">Agenda organizada</span></div>
+              <div class="c1-proof c1-proof-a" id="c1-proof-a">
+                <img src="assets/agenda-semana.png" alt="Recorte da agenda semanal do ambiente de demonstração" />
+              </div>
+              <div class="c1-text c1-micro c1-micro-a" id="c1-micro-a">Captura real do ambiente de demonstração</div>
+            </div>
+            <div class="c1-part c1-part-b">
+              <div class="c1-proof c1-proof-b" id="c1-proof-b">
+                <img src="assets/cartao-confirmado.png" alt="Cartão de atendimento confirmado do ambiente de demonstração" />
+              </div>
+              <div class="c1-text c1-time" id="c1-time">09:00</div>
+              <div class="c1-text c1-service" id="c1-service">Mechas e Iluminação</div>
+              <div class="c1-text c1-chip-wrap"><span class="c1-chip" id="c1-chip">Confirmado</span></div>
+              <div class="c1-text c1-micro c1-micro-b" id="c1-micro-b">Dados reais do cenário de demonstração</div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c1-heading", { yPercent: 112 }, { yPercent: 0, duration: .7, ease: "power3.out" }, .05);
+            tl.fromTo("#c1-proof-a", { opacity: 0, scale: .97 }, { opacity: 1, scale: 1, duration: .8, ease: "power3.out" }, .25);
+            tl.fromTo("#c1-proof-a", { y: 0 }, { y: -8, duration: 2.25, ease: "none" }, .25);
+            tl.fromTo("#c1-micro-a", { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" }, .7);
+            tl.fromTo("#c1-strip", { y: 0 }, { y: -800, duration: .5, ease: "power2.inOut" }, 2.5);
+            tl.fromTo("#c1-proof-b", { y: 0 }, { y: -8, duration: 3.5, ease: "none" }, 2.5);
+            tl.fromTo("#c1-chip", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out" }, 3.0);
+            tl.fromTo("#c1-time", { scale: 1 }, { scale: 1.06, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.2);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v1-c1"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

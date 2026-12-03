@@ -1,0 +1,11 @@
+{
+  "duration": 6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c1-heading", "bySec": 0.9 },
+    { "kind": "before", "a": "#c1-heading", "b": "#c1-proof-a" },
+    { "kind": "appearsBy", "selector": "#c1-proof-a", "bySec": 1.2 },
+    { "kind": "appearsBy", "selector": "#c1-time", "bySec": 3.1 },
+    { "kind": "appearsBy", "selector": "#c1-chip", "bySec": 3.6 },
+    { "kind": "staysInFrame", "selector": "#c1-window" }
+  ]
+}

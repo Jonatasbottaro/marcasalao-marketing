@@ -1,0 +1,17 @@
+NS-001 HF v1.1 — roteiro de narração (PT-BR)
+Vídeo sem áudio (VIDEO CLEAN, MKT-VIDEO-002). A narração é gerada
+externamente pelo titular; este arquivo não é legenda queimada.
+Cenas e tempos idênticos ao master HF v1 (22 s).
+
+Cena 1 (00:00–00:06) — Agenda organizada
+Agenda organizada: cada atendimento mostra horário, serviço e status.
+
+Cena 2 (00:06–00:12) — Status do atendimento
+O status acompanha cada atendimento: confirmado antes do horário,
+concluído depois do serviço.
+
+Cena 3 (00:12–00:17) — Filtro por profissional
+Selecione o profissional e veja a agenda dele.
+
+Cena 4 (00:17–00:22) — Encerramento
+Conheça o Marca Salão e organize seus atendimentos.

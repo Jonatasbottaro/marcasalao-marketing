@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="ns001-hf-v1-c3" data-composition-duration="5">
+  <head><meta charset="UTF-8" /><title>NS-001 HF v1 — Cena 3 Filtro</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="ns001-hf-v1-c3" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #EDFCF7;
+            color: #1F2A33;
+            font-family: inherit;
+          }
+          .c3-line-mask { position: absolute; left: 0; right: 0; top: 462px; overflow: hidden; padding: 8px 0 12px; text-align: center; }
+          .c3-heading { display: block; font-size: 60px; font-weight: 700; line-height: 1; color: #025C5D; }
+          .c3-proof { position: absolute; left: 90px; top: 570px; width: 900px; height: 284px; text-align: center; }
+          .c3-proof img { display: block; width: 900px; height: auto; }
+          .c3-text { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; }
+          .c3-name { top: 900px; font-size: 92px; font-weight: 700; color: #025C5D; }
+          .c3-micro { top: 1075px; font-size: 28px; font-weight: 400; color: #5A6B72; }
+        </style>
+
+        <div class="c3-line-mask"><span class="c3-heading" id="c3-heading">Filtre por profissional</span></div>
+        <div class="c3-proof" id="c3-proof" aria-label="Filtros da agenda do ambiente de demonstração">
+          <img src="assets/filtros-agenda.png" alt="Área de filtros da agenda com profissional selecionado" />
+        </div>
+        <div class="c3-text c3-name" id="c3-name">Mariana Silva</div>
+        <div class="c3-text c3-micro" id="c3-micro">Ambiente de demonstração</div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c3-heading", { yPercent: 112 }, { yPercent: 0, duration: .6, ease: "power3.out" }, .05);
+            tl.fromTo("#c3-proof", { opacity: 0, scale: .97 }, { opacity: 1, scale: 1, duration: .7, ease: "power3.out" }, .2);
+            tl.fromTo("#c3-proof", { y: 0 }, { y: -8, duration: 4.1, ease: "none" }, .9);
+            tl.fromTo("#c3-name", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .6, ease: "power2.out" }, .9);
+            tl.fromTo("#c3-micro", { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" }, 1.2);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["ns001-hf-v1-c3"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
