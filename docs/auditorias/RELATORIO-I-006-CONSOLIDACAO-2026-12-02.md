@@ -1211,23 +1211,29 @@ precisam de rebase/merge da `main` antes de qualquer decisão de merge.
 ciclo é apenas: este relatório (PR #50), `JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` (#48) e as seis
 auditorias + parecer + relatório final da N-003 (#41). Todo o resto é local da estação:
 
-| Diretório | Arquivos | Tamanho | O que guarda |
+| Diretório | Arquivos | KiB alocados | O que guarda |
 | --- | --- | --- | --- |
-| `.workspace/logs/i006/` | 61 | 971 KB | censo de PRs, matriz de conflitos, corridas da árvore simulada, banda `--fast`/`--render` |
-| `.workspace/logs/i006-ci/` | 23 | 1.320 KB | JSONs de check-runs, runs, jobs e cópias dos workflows da `main` |
-| `.workspace/logs/i008/` | 93 | 2.188 KB | relatório do gate final + árvores reconciliadas + evidência da cadeia #41→#46→#47→#49 |
-| `.workspace/logs/i009/` | 46 | 667 KB | preparação da #46, deriva da #49, documentos resolvidos da simulação |
-| `.workspace/logs/i010/` | 86 | 1.546 KB | integração da #46 (pré/pin/pós, checks) |
-| `.workspace/logs/i011/` | 196 | 4.232 KB | fechamento da #47, Etapas A e B da #49, parecer de prontidão da #41, prontuário |
-| `.workspace/logs/i012/` | 35 | 809 KB | reconciliação da #41 e relatório pós-merge |
-| `.workspace/logs/i012-posmerge/` | 17 | 192 KB | banda dirigida, `fast-posmerge.json`, CI gate a gate |
-| `.workspace/logs/i013/` | — | — | evidência desta reconciliação (preflight, merge, validação, relatório) |
+| `.workspace/logs/i006/` | 61 | 971 | censo de PRs, matriz de conflitos, corridas da árvore simulada, banda `--fast`/`--render` |
+| `.workspace/logs/i006-ci/` | 23 | 1.320 | JSONs de check-runs, runs, jobs e cópias dos workflows da `main` |
+| `.workspace/logs/i008/` | 93 | 2.188 | relatório do gate final + árvores reconciliadas + evidência da cadeia #41→#46→#47→#49 |
+| `.workspace/logs/i009/` | 46 | 667 | preparação da #46, deriva da #49, documentos resolvidos da simulação |
+| `.workspace/logs/i010/` | 86 | 1.546 | integração da #46 (pré/pin/pós, checks) |
+| `.workspace/logs/i011/` | 196 | 4.232 | fechamento da #47, Etapas A e B da #49, parecer de prontidão da #41, prontuário |
+| `.workspace/logs/i012/` | 35 | 809 | reconciliação da #41 e relatório pós-merge |
+| `.workspace/logs/i012-posmerge/` | 17 | 192 | banda dirigida, `fast-posmerge.json`, CI gate a gate |
+| `.workspace/logs/i013/` | 3 | 40 | relatório da reconciliação, parecer e a proposta de promoção I-008…I-012 |
+| `.workspace/tmp/i013/` | 16 | 99 | preflight (`ls-remote`, PRs #50/#51), scripts e saídas de `merge-tree`, união de índices, verificação por chave, varredura de glifos e links |
+
+Método: contagem de arquivos por `find`, tamanho por `du -sk` (blocos alocados, que superestimam o
+conteúdo: somando `os.path.getsize` dos arquivos de `i011/` o total é 3.858.336 bytes, não
+4.232 KiB). Medido em 03/12/2026 nesta estação.
 
 Consequência registrada: um relatório que só existe em `.workspace/` não prova nada em outra
 estação. A promoção dos relatórios I-008…I-012 para `docs/auditorias/` foi **proposta**, não
 executada — a relação de documentos, tamanhos, dependências de indexação e riscos de duplicação está
-no relatório da operação I-013 (`<RAIZ>/.workspace/logs/i013/`), porque versionar ~380 KB de markdown
-de uma vez ampliaria este PR para além do que foi autorizado.
+em `<RAIZ>/.workspace/logs/i013/PROPOSTA-PROMOCAO-RELATORIOS-I008-I012-2026-12-03.md`, porque
+versionar os 10 relatórios de uma vez significaria **397.558 bytes / 4.851 linhas** adicionais
+contra as 1.286 desta PR — ampliaria a #50 para além do que foi autorizado.
 
 ### R.7 Referências ao incidente `JOB-PRESO-EM-RUNNING-I005` (verificação pedida)
 
@@ -1276,9 +1282,16 @@ Nada nesta seção apaga a medição original: as linhas 133–136 eram verdadei
 1. Corrigir as duas fontes vencidas do incidente (§R.7): o cabeçalho (linha 9) e a linha de CI
    (133–136) do relatório I-005, e a seção "I-005 — Fila do Video Studio" de
    `docs/contexto/PROXIMOS-PASSOS.md` — exige autorização específica.
-2. Promover os relatórios I-008…I-012 para `docs/auditorias/` (§R.6) — proposta elaborada na I-013,
-   execução não autorizada aqui.
+2. Promover os relatórios I-008…I-012 para `docs/auditorias/` (§R.6) — a proposta com os 10
+   documentos, bytes, linhas, dependências de indexação e riscos está em
+   `<RAIZ>/.workspace/logs/i013/PROPOSTA-PROMOCAO-RELATORIOS-I008-I012-2026-12-03.md`; execução não
+   autorizada nesta operação.
 3. Ativar required checks (§Q.6) — proposta, sem efeito.
 4. Decidir o destino das worktrees `i006-rec41`, `i006-docs` e `i041-tree`.
 5. Atualizar o checkout principal desta estação (`behind 220`): nenhuma leitura de conteúdo da `main`
    deve ser feita a partir dele enquanto estiver atrasado (§A).
+6. Nenhum gate automatizado cobre os índices documentais: a busca nos 58 módulos de `tools/tests/`
+   não acha nenhuma referência a `docs/README.md`, `MAPA-DOCUMENTAL.md`, `docs/auditorias/` ou
+   `DOCUMENTACAO.md` (a única citação a `docs/` é o fixture em
+   `tools/tests/test_tenant_contracts.py:91`). Índice quebrado não falha em CI — é exatamente a
+   lacuna que `docs/governanca/DOCUMENTACAO.md` §6 descreve como "proposta, não implementada".
