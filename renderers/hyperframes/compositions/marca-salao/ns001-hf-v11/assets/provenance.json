@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "ns-001-p001-marca-salao-v291",
+  "migration": "HF-007 — NS-001 HF v1.1 (refinamento visual nativo sobre o pacote HF v1)",
+  "packageVersion": "ns001-hf-v11",
+  "inheritedFrom": "ns001-hf-v1 (HF-006 Trilha B) — mesmos arquivos de mídia, byte a byte",
+  "v11Note": "Um único derivado novo: filtro-detalhe.png (ampliação Lanczos do campo do profissional, recortada do mesmo filtros-agenda.png já versionado). A cena 3 usa o recorte em dois enquadramentos — contexto e ampliação — ambos derivados da captura original.",
+  "generatedAt": "2026-12-02",
+  "tool": "ffmpeg 9.1-essentials (portátil da estação, .workspace/tools/ffmpeg) para os recortes herdados; Pillow 11 (resample LANCZOS) apenas para filtro-detalhe.png",
+  "method": "crop=w:h:x:y + scale=900:H:flags=lanczos + setsar=1, mesma semântica de tools/editorial_compose.py (scale_dims: altura par). FFmpeg usado apenas para preparo de mídia estática; o motion final é nativo da composição.",
+  "sources": [
+    {
+      "id": "cap-semana-scroll",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "dimensions": [665, 605]
+    },
+    {
+      "id": "cap-filtro-v24",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "dimensions": [1080, 1920]
+    },
+    {
+      "id": "arte-endcard-v291",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v291/fontes/CAP-06-endcard-v291.png",
+      "sha256": "4a82f4f55e2c6cbddd9259839fdef6495fdb80759a797b761332c28a76a08d55",
+      "dimensions": [1080, 1920],
+      "note": "Cópia byte a byte da arte aprovada (ramo ns001-v291); nenhum redraw."
+    }
+  ],
+  "derived": [
+    {
+      "file": "agenda-semana.png",
+      "sourceId": "cap-semana-scroll",
+      "region": { "x": 77, "y": 350, "w": 400, "h": 193 },
+      "scaled": [900, 434],
+      "sha256": "f222c293c357ea639ec0a5c479162f3e17e1a359a0fd71076b10b9a219ddfa27"
+    },
+    {
+      "file": "cartao-confirmado.png",
+      "sourceId": "cap-semana-scroll",
+      "region": { "x": 77, "y": 450, "w": 400, "h": 93 },
+      "scaled": [900, 210],
+      "sha256": "4b71210c269faa293fc78d2fc73ef1f898179ec61199837362d1a8ab8a88d62f"
+    },
+    {
+      "file": "cartao-concluido.png",
+      "sourceId": "cap-semana-scroll",
+      "region": { "x": 77, "y": 350, "w": 400, "h": 92 },
+      "scaled": [900, 208],
+      "sha256": "114d99c59f07dc4c63e08cff0879ca63d10c4bf5a344864baec3993830685a59"
+    },
+    {
+      "file": "filtros-agenda.png",
+      "sourceId": "cap-filtro-v24",
+      "region": { "x": 83, "y": 930, "w": 890, "h": 280 },
+      "scaled": [900, 284],
+      "sha256": "d5bb996e8a85151f92d8d9f2cf4549b31018e961e64f04c302f86604cab14be8"
+    },
+    {
+      "file": "filtro-detalhe.png",
+      "sourceId": "cap-filtro-v24",
+      "derivedFrom": "filtros-agenda.png",
+      "region": { "x": 462, "y": 205, "w": 400, "h": 67 },
+      "regionNote": "Campo de seleção do profissional (coordenadas no arquivo filtros-agenda.png, 900x284).",
+      "scaled": [880, 147],
+      "resample": "LANCZOS 2.2x",
+      "sha256": "4c4c11cfea94b92fd920d9443432e57d18e7e2db348a74b688a88e9a74fa0bfb",
+      "purpose": "Ampliação da cena 3 exibida 1:1, sem zoom CSS sobre bitmap (texto mais nítido que a ampliação em bilinear)."
+    },
+    {
+      "file": "endcard-v291.png",
+      "sourceId": "arte-endcard-v291",
+      "region": null,
+      "scaled": [1080, 1920],
+      "sha256": "4a82f4f55e2c6cbddd9259839fdef6495fdb80759a797b761332c28a76a08d55"
+    }
+  ],
+  "editorialSpec": "campanha-v291.editorial.json (ramo ns001-v291): cores, safe areas, regiões e textos normativos desta migração.",
+  "identityException": "G6/D-N3: petróleo #025C5D / menta #EDFCF7 preservados da NS-001 aprovada (v2.9.1); frame.md global intocado.",
+  "typography": "Arimo (OFL 1.1) vendorizada como 'Marca Salão Sans', métrica compatível com Arial — desvio declarado I-3, mesmo padrão do reel-v4."
+}
