@@ -175,8 +175,9 @@ canônicos do vendor (§13, item 3).
 
 **CI do PR #49.** Primeira execução (head `c583763`, run 46983034928): os seis checks falharam em
 ~1 s no passo «Contratos Python (schemas e tenants)» — `test_05b` fixa a allowlist exata do tenant
-e o hash da v1.1 não estava previsto (§13, item 7). Corrigido em `32e7614`. Execução final (head
-`79fe146`, runs 46996165629 e 46996165658): **6/6 verdes em ubuntu e windows**, incluindo
+e o hash da v1.1 não estava previsto (§13, item 7). Corrigido em `32e7614`. Execuções seguintes
+(runs 46996165629, 46996165658 e 47006588482/47006578172) e as dos commits de documentação que
+vêm depois: **6/6 verdes em ubuntu e windows** em todos os heads, incluindo
 «Validar contratos multi-tenant» — que roda `tools/tests/test_tenant_contracts.py` — e «Suíte
 Python com render obrigatório», que roda `tools/tests/test*.py` inteiro com `REQUIRE_RENDER=1`.
 
@@ -299,7 +300,7 @@ O que a inspeção mostra:
    não mexer em documento de arquitetura sem pedido).
 5. **Resolvido** (02/12/2026): PR #49 aberta como Draft — base
    `codex/hf006-hyperframes-production-consolidation` @ `68761d8`, head
-   `codex/ns001-hf-v11-visual-refinement`; 9 commits; CI 6/6 verde em `79fe146`.
+   `codex/ns001-hf-v11-visual-refinement`; 10 commits; CI 6/6 verde em ubuntu e windows.
 
 ## 15. Handoff
 
