@@ -98,5 +98,31 @@ class RendererVersionTest(unittest.TestCase):
         self.assertEqual(render_hyperframes.renderer_version(REPO_ROOT), installed)
 
 
+class BashResolutionTest(unittest.TestCase):
+    """I-015: sem bash o adaptador estourava FileNotFoundError opaco."""
+
+    def test_candidates_derivam_do_git_do_path(self):
+        fake_git = os.path.join(os.sep, 'fake', 'git', 'cmd', 'git.exe')
+        with mock.patch.object(render_hyperframes.shutil, 'which', side_effect=lambda name: fake_git if name == 'git' else None):
+            candidates = render_hyperframes._bash_candidates()
+        git_dir = os.path.dirname(os.path.dirname(os.path.realpath(fake_git)))
+        self.assertIn(os.path.join(git_dir, 'bin', 'bash.exe'), candidates)
+        self.assertIn(os.path.join(git_dir, 'usr', 'bin', 'bash.exe'), candidates)
+
+    def test_sem_bash_erra_com_causa_clara(self):
+        with mock.patch.object(render_hyperframes, '_bash_candidates', return_value=[]), \
+                mock.patch.object(render_hyperframes.shutil, 'which', return_value=None):
+            with self.assertRaises(render_hyperframes.render_local.InputFileError) as ctx:
+                render_hyperframes._resolve_bash()
+        self.assertIn('bash', str(ctx.exception))
+
+    def test_bash_check_nao_levanta_excecao(self):
+        with mock.patch.object(render_hyperframes, '_bash_candidates', return_value=[]), \
+                mock.patch.object(render_hyperframes.shutil, 'which', return_value=None):
+            ok, detail = render_hyperframes.bash_check()
+        self.assertFalse(ok)
+        self.assertIn('bash', detail)
+
+
 if __name__ == '__main__':
     unittest.main()

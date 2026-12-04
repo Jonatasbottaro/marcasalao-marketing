@@ -101,32 +101,60 @@ def select_profile(verdict, profile_id):
     raise render_local.InputFileError('nenhum perfil compilado no veredito da ponte')
 
 
-def _resolve_bash():
-    """C1 (HF-005.9): no Windows o `bash` do PATH pode resolver para o WSL
-    (C:/Windows/System32/bash.exe), que sem distribuicao imprime aviso e retorna 1
-    sem executar o wrapper. Prefere o Git bash; so cai no `bash` do PATH se nao for
-    o WSL. No Linux/macOS usa `bash` do PATH."""
-    if os.name != 'nt':
-        return shutil.which('bash') or 'bash'
+def _bash_candidates():
+    """Candidatos de bash em ordem de preferencia (I-015).
+
+    No Windows o `bash` do PATH pode resolver para o WSL, que sem distribuicao
+    imprime aviso e retorna 1 sem executar o wrapper; por isso o Git Bash vem
+    primeiro. O Git pode estar instalado fora de `Program Files` (por exemplo o
+    Git portatil empacotado com o harness), entao o proprio `git` do PATH e usado
+    para derivar `<Git>/bin/bash.exe` e `<Git>/usr/bin/bash.exe`.
+    """
     candidates = []
     env_bash = os.environ.get('BASH')
     if env_bash:
         candidates.append(env_bash)
-    candidates.extend([
-        r'C:\Program Files\Git\bin\bash.exe',
-        r'C:\Program Files (x86)\Git\bin\bash.exe',
-    ])
-    for candidate in candidates:
+    if os.name == 'nt':
+        candidates.extend([
+            r'C:\Program Files\Git\bin\bash.exe',
+            r'C:\Program Files (x86)\Git\bin\bash.exe',
+        ])
+        git_exe = shutil.which('git')
+        if git_exe:
+            git_dir = os.path.dirname(os.path.dirname(os.path.realpath(git_exe)))
+            candidates.extend([
+                os.path.join(git_dir, 'bin', 'bash.exe'),
+                os.path.join(git_dir, 'usr', 'bin', 'bash.exe'),
+            ])
+    return candidates
+
+
+def _resolve_bash():
+    """Resolve o shell usado pelo wrapper do adaptador, ou falha com causa clara.
+
+    Devolve o caminho do bash quando existe; sem bash, levanta InputFileError em
+    vez de deixar o subprocess estourar FileNotFoundError (erro opaco para quem
+    opera o Studio). No Linux/macOS usa `bash` do PATH.
+    """
+    for candidate in _bash_candidates():
         if candidate and os.path.isfile(candidate):
             return candidate
     found = shutil.which('bash')
-    if found and 'system32' not in found.lower():
+    if found and (os.name != 'nt' or 'system32' not in found.lower()):
         return found
-    for candidate in (r'C:\Program Files\Git\bin\bash.exe',
-                      r'C:\Program Files (x86)\Git\bin\bash.exe'):
-        if os.path.isfile(candidate):
-            return candidate
-    return found or 'bash'
+    raise render_local.InputFileError(
+        'bash do Git ausente: o motor HyperFrames executa o adaptador por um shell '
+        'POSIX. Instale Git for Windows (bash em <Git>/bin/bash.exe) ou defina a '
+        'variavel de ambiente BASH apontando para o bash.'
+    )
+
+
+def bash_check():
+    """(ok, detalhe) para o pre-voo, sem levantar excecao."""
+    try:
+        return True, f'bash disponivel: {_resolve_bash()}'
+    except render_local.InputFileError as exc:
+        return False, str(exc)
 
 
 def diagnostic_path(root):
