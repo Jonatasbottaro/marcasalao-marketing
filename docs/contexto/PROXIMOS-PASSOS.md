@@ -11,11 +11,11 @@ contradisserem esta, prevalece esta.
 O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016. O que fica à
 frente, em ordem de dependência:
 
-1. **Abrir a PR Draft** da branch `codex/i015-homologacao-operacional` (base `main`, head =
-   topo publicado da branch, que inclui `cb1f97f`). Bloqueada nesta estação por autenticação:
-   não há `gh`, não há `GITHUB_TOKEN`/`GH_TOKEN` e o navegador do agente está sem sessão no
-   GitHub. Título e corpo prontos em [HANDOFF.md](HANDOFF.md) §I-016; falta apenas o ato de
-   criar. Sem force-push, sem merge.
+1. **Revisar a PR #53** (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53>),
+   Draft, base `main`, head `codex/i015-homologacao-operacional`. Criada em 04/12/2026 após
+   autorização do titular; o CI foi apurado e corrigido na própria branch
+   (`bcdffdd`, `14375ba`) e os dois `render real` do head `14375ba` passaram. Merge é decisão
+   do titular: nada foi mesclado, sem force-push.
 2. **D1 (P1, ambiente) — render HyperFrames.** Continua impossível nesta estação: o motor exige
    shell POSIX e não há Git Bash nem WSL. Desbloqueio: instalar Git for Windows (ou apontar
    `BASH`) e então rodar uma produção real de `demo-marca-salao` — MP4 + narração TXT +

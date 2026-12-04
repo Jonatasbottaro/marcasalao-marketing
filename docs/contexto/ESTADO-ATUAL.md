@@ -12,14 +12,16 @@ foram escritas.
 
 Missão técnica sobre a branch `codex/i015-homologacao-operacional` (worktree
 `<RAIZ>/.workspace/worktrees/i015`), à frente de `origin/main` `1e8ef73`. Nada foi mesclado na
-`main`, nada publicado, agendado ou implantado; PR própria **ainda não criada** (ver
-"Pendências" abaixo).
+`main`, nada publicado, agendado ou implantado. A PR própria existe como **#53 em Draft**
+(base `main`), criada em 04/12/2026 após autorização do titular; CI apurado e corrigido (abaixo).
 
 | Objeto | Valor |
 | --- | --- |
 | Branch / worktree | `codex/i015-homologacao-operacional` / `<RAIZ>/.workspace/worktrees/i015` |
 | Base | `origin/main` `1e8ef73a` (merge da PR #52), ancestralidade conferida |
+| PR | **#53**, `draft: true`, `state: OPEN`, `mergeable: MERGEABLE`, base `main` |
 | Correção dos P3 | `cb1f97f` — `fix(studio): corrige D2, D3 e D4 pendentes da I-015` (10 arquivos, +317 / −27) |
+| Correções de CI | `bcdffdd` (testes de bash independentes de plataforma) e `14375ba` (item `bash` aceito no readiness do E2E de campanha) |
 | Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (correção) + commits de registro documental, cujo topo é sempre o HEAD publicado da branch |
 
 **D2 — salvar a partir da Etapa 3 apagava `ideaText` e briefing (corrigido).** Causa confirmada
@@ -52,9 +54,23 @@ da correção dos P3: 447). Faixas contratuais: `fast` 34, `smoke` 30. Módulos 
 **Não executados:** tiers `--fast` e `--render` (o render HyperFrames continua impossível nesta
 estação, D1) e o CI do push não foi conferido (sem `gh` e sem sessão de GitHub neste ambiente).
 
-**Pendências.** (1) PR Draft da branch não criada: a estação não tem `gh`, não há
-`GITHUB_TOKEN`/`GH_TOKEN` e o navegador está sem sessão no GitHub; título e corpo prontos estão
-no [HANDOFF](HANDOFF.md). (2) **D1 segue aberto**: sem bash não há render HyperFrames; agora
+**CI — o que reprovou e como ficou.** O primeiro run da branch já estava vermelho desde a I-015,
+embora a `main` em `1e8ef73` passasse. Foram três correções, todas de teste, nenhuma de produção:
+(1) `test_candidates_derivam_do_git_do_path` assumia Windows — a derivação a partir do `git` do
+PATH só existe no ramo `os.name == 'nt'`; passa a forçar esse ramo e ganhou um caso POSIX;
+(2) `test_sem_runtime_hyperframes_nao_exige_bash` assumia que
+`renderers/hyperframes/node_modules/hyperframes` não existe, mas o job instala o runtime — o
+predicado passou a normalizar separadores nos dois lados;
+(3) `test_campaign_studio_e2e.test_01_readiness_check_cli_json_and_utm_localhost_preservation`
+exigia exatamente os cinco ids centrais — no tier de render o CI tem o runtime instalado e o
+`--check` devolve seis. Resultado medido no head `14375ba`: run de push `47380373890` com
+**ubuntu `render real` aprovado em 38m11s e windows `render real` aprovado em 1h0m42s**; no run
+do evento `pull_request` (`47380387346`) o ubuntu aprovou em 1h1m0s e o windows ainda estava
+pendente no fechamento desta seção. Os demais checks (Astryx, HyperFrames) passaram nos dois
+sistemas. Localmente, `--fast` no head `bcdffdd`: 529 total / 528 aprovados / 1 skip / 0 falhas.
+
+**Pendências.** (1) A revisão da PR #53 é do titular — nada foi mesclado, e a `main` segue
+intocada. (2) **D1 segue aberto**: sem bash nesta estação não há render HyperFrames; agora
 o produto reprova na readiness em vez de prometer ambiente pronto. (3) **D5 segue aberto**
 (lote de exportação vem todo pré-marcado; P3 registrado na I-015, não alterado aqui).
 

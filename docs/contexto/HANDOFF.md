@@ -28,15 +28,25 @@ guia do painel do Video Studio.
   `node --check` e `git diff --check` limpos. No painel (porta 8792): Conta muda de
   "Clínica Vital" para "Marca Salão" ao abrir `demo-marca-salao`; salvar pela Etapa 3 no mesmo
   tick do "Reabrir" preserva `ideaText` e `briefing.objective`; editar e salvar persiste.
-  **Não executados:** `--fast`, `--render` (sem bash, D1) e o CI do push — sem `gh`/sessão, não
-  conferido.
-- **Pendências:** (1) PR Draft ainda **não criada** — ver "Próxima ação segura"; (2) **D1** aberto
+  **Não executados:** `--render` nesta estação (sem bash, D1); o CI foi apurado à parte, no item
+  de CI abaixo.
+- **CI — apurado e corrigido (04/12/2026):** a branch estava vermelha desde a I-015 enquanto a
+  `main` em `1e8ef73` passava. Três correções, só de teste: `bcdffdd`
+  (`test_candidates_derivam_do_git_do_path` assumia Windows;
+  `test_sem_runtime_hyperframes_nao_exige_bash` assumia runtime ausente, mas o job instala o
+  runtime) e `14375ba` (`test_campaign_studio_e2e.test_01...` exigia exatamente cinco ids e no
+  tier de render o `--check` devolve seis, com `bash`). Medido no head `14375ba`: run de push
+  `47380373890` com **ubuntu `render real` aprovado (38m11s) e windows `render real` aprovado
+  (1h0m42s)**; no run do evento `pull_request` (`47380387346`), ubuntu aprovado em 1h1m0s e
+  windows pendente no fechamento. Astryx e HyperFrames passaram nos dois sistemas. `--fast`
+  local no head `bcdffdd`: 529 / 528 aprovados / 1 skip / 0 falhas.
+- **Pendências:** (1) revisão da **PR #53** é do titular — nada mesclado; (2) **D1** aberto
   (ambiente sem bash: render HyperFrames impossível); (3) **D5** aberto (lote de exportação todo
   pré-marcado). Nenhuma delas foi contornada por relaxamento de teste.
-- **Próxima ação segura:** criar a PR Draft com o texto abaixo, base `main`, head
-  `codex/i015-homologacao-operacional`. Bloqueio atual: a estação não tem `gh`, não há
-  `GITHUB_TOKEN`/`GH_TOKEN` e o navegador está sem sessão no GitHub. Caminho de um clique:
-  <https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...codex/i015-homologacao-operacional?expand=1>
+- **Próxima ação segura:** revisar a **PR #53**
+  (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53>, Draft, base `main`, head
+  `codex/i015-homologacao-operacional`) e decidir sobre merge — decisão do titular. O texto
+  abaixo permanece como registro do corpo efetivamente usado na criação.
   → "Create draft pull request". Depois, revisar e **não** mesclar sem decisão do titular.
 
   **Título:** `fix(studio): corrige D2, D3 e D4 da homologação I-015 e torna a readiness honesta`
