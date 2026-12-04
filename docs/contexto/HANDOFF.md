@@ -1,5 +1,87 @@
 # Handoff: retomar o projeto
 
+## I-016 — correção dos P3 da homologação I-015 (04/12/2026)
+
+- **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`
+  em 04/12/2026. Branch `codex/i015-homologacao-operacional`, worktree
+  `<RAIZ>/.workspace/worktrees/i015`, à frente da `main` com `bf100e2`, `674f701`, `e2a4077`
+  (I-015), `cb1f97f` (correção dos P3) e commits de registro documental. Push normal, sem force;
+  `main` intocada; nada mesclado, publicado, agendado ou implantado.
+
+**O que mudou (`cb1f97f`):** 10 arquivos, +317 / −27.
+
+| Defeito | Correção | Arquivos |
+| --- | --- | --- |
+| D2 (P3) — salvar na Etapa 3 apagava `ideaText`/briefing | flag de hidratação + `canSyncFields()` + escrita só de campo presente; estado de outro trabalho invalidado; `savePlanning()` recusa gravar sem planejamento carregado | `tools/studio/ui-sync.js` (novo), `tools/studio/planning.js`, `tools/studio/index.html` |
+| D3 (P3) — cabeçalho "Conta" com o tenant do seletor | `syncHeaderTenant()` lê `#studio-tenant-select` e re-tenta até ~5 s até a lista de tenants chegar | `tools/studio/app.js` |
+| D4 (P3) — `--check` dizia "Ambiente pronto" sem bash | item `bash` em `check_readiness()` quando o runtime HyperFrames está instalado, via `render_hyperframes.bash_check()` | `tools/video_studio.py` |
+
+**O que mudou (registro documental):** este handoff, a seção I-016 em
+`ESTADO-ATUAL.md`, a fila em `PROXIMOS-PASSOS.md` e a linha de `items` no
+guia do painel do Video Studio.
+
+- **Validações reais (04/12/2026, HEAD `cb1f97f`, esta estação):**
+  `python tools/run_tests.py --smoke --json` → **459 total / 458 aprovados / 0 falhas / 0 erros /
+  1 skip / 125,7 s** (447 antes dos P3). Faixas: `fast` 34, `smoke` 30.
+  `test_studio_ui_sync` 9 OK, `test_studio_readiness` 15 OK, `test_run_tests` 47 OK.
+  `python tools/video_studio.py --check` → `ready: false`, seis itens, faltando apenas `bash`.
+  `node --check` e `git diff --check` limpos. No painel (porta 8792): Conta muda de
+  "Clínica Vital" para "Marca Salão" ao abrir `demo-marca-salao`; salvar pela Etapa 3 no mesmo
+  tick do "Reabrir" preserva `ideaText` e `briefing.objective`; editar e salvar persiste.
+  **Não executados:** `--render` nesta estação (sem bash, D1); o CI foi apurado à parte, no item
+  de CI abaixo.
+- **CI — apurado e corrigido (04/12/2026):** a branch estava vermelha desde a I-015 enquanto a
+  `main` em `1e8ef73` passava. Três correções, só de teste: `bcdffdd`
+  (`test_candidates_derivam_do_git_do_path` assumia Windows;
+  `test_sem_runtime_hyperframes_nao_exige_bash` assumia runtime ausente, mas o job instala o
+  runtime) e `14375ba` (`test_campaign_studio_e2e.test_01...` exigia exatamente cinco ids e no
+  tier de render o `--check` devolve seis, com `bash`). Medido no head `14375ba`: run de push
+  `47380373890` com **ubuntu `render real` aprovado (38m11s) e windows `render real` aprovado
+  (1h0m42s)**; no run do evento `pull_request` (`47380387346`), ubuntu aprovado em 1h1m0s e
+  windows pendente no fechamento. Astryx e HyperFrames passaram nos dois sistemas. `--fast`
+  local no head `bcdffdd`: 529 / 528 aprovados / 1 skip / 0 falhas.
+- **Pendências:** (1) revisão da **PR #53** é do titular — nada mesclado; (2) **D1** aberto
+  (ambiente sem bash: render HyperFrames impossível); (3) **D5** aberto (lote de exportação todo
+  pré-marcado). Nenhuma delas foi contornada por relaxamento de teste.
+- **Próxima ação segura:** revisar a **PR #53**
+  (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53>, Draft, base `main`, head
+  `codex/i015-homologacao-operacional`) e decidir sobre merge — decisão do titular. O texto
+  abaixo permanece como registro do corpo efetivamente usado na criação.
+  → "Create draft pull request". Depois, revisar e **não** mesclar sem decisão do titular.
+
+  **Título:** `fix(studio): corrige D2, D3 e D4 da homologação I-015 e torna a readiness honesta`
+
+  **Corpo:**
+
+  ```markdown
+  ## O que muda
+  Corrige os três P3 da homologação I-015, com teste de regressão para cada um.
+
+  - **D2** — salvar o planejamento a partir da Etapa 3 apagava `ideaText` e o briefing. Os
+    botões do stepper chamam `savePlanning()` e a leitura do DOM não checava hidratação nem
+    presença do campo. Agora há flag de hidratação, guarda `canSyncFields()` e escrita só de
+    campo presente (`tools/studio/ui-sync.js`); estado de outro trabalho é invalidado e
+    `savePlanning()` recusa gravar sem planejamento carregado.
+  - **D3** — o cabeçalho "Conta" e o selo HyperFrames seguiam o tenant selecionado antes. Passa
+    a refletir o tenant do trabalho aberto (id correto `#studio-tenant-select`, com re-tentativa
+    até a lista de tenants carregar).
+  - **D4** — `python tools/video_studio.py --check` dizia "Ambiente pronto" mesmo sem bash, que
+    o motor HyperFrames exige (`ENV_MISSING_BASH`). Agora o item `bash` aparece quando o
+    runtime HyperFrames está instalado e a readiness reprova de forma explícita.
+
+  ## Testes
+  - `python tools/run_tests.py --smoke --json` → 459 total / 458 aprovados / 0 falhas /
+    1 skip / 125,7 s (447 antes). Faixas contratuais: fast 34, smoke 30.
+  - Novo `tools/tests/test_studio_ui_sync.py` (9 casos), `ReadinessBashTest` em
+    `test_studio_readiness.py`, contrato de ids em `test_video_studio.py` e contagem em
+    `test_run_tests.py`.
+  - `--fast` e `--render` não executados nesta estação (render exige bash — D1). CI não conferido.
+
+  ## Fora de escopo
+  Nada foi mesclado, publicado, agendado ou implantado. D1 (bash/render) e D5 (lote
+  pré-marcado) continuam abertos e estão registrados em `docs/contexto/PROXIMOS-PASSOS.md`.
+  ```
+
 ## N-003 — operação noturna de consolidação e finalização (02/12/2026)
 
 - **Fonte desta operação:** branch `codex/n003-operational-readiness` **empilhada sobre a head da

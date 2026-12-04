@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -733,6 +734,46 @@ class TestStudioQueue(unittest.TestCase):
         studio.save_work({'workId': w1, 'captionsMode': 'burned'})
         snap_burned, _ = studio.queue._build_frozen_snapshot(w1, 'video', 'instagram-reels-video')
         self.assertEqual(snap_burned.get('captionsMode'), 'burned')
+
+
+class PreflightBashTest(unittest.TestCase):
+    """I-015: o pre-voo do HyperFrames tem de acusar a ausencia de bash."""
+
+    def _queue(self, tmp_root):
+        st = video_studio.Studio(ROOT, 0, auto_start_queue=False)
+        st.queue = studio_queue.StudioQueue(
+            st, auto_start=False, db_path=os.path.join(tmp_root, 'preflight-bash.sqlite')
+        )
+        return st
+
+    def test_bloqueia_hyperframes_sem_bash(self):
+        tmp_root = tempfile.mkdtemp(prefix='t_preflight_bash_', dir=os.path.join(ROOT, '.workspace', 'tmp'))
+        st = self._queue(tmp_root)
+        try:
+            with mock.patch.object(studio_queue.render_hyperframes, 'bash_check',
+                                   return_value=(False, 'bash do Git ausente: teste')):
+                checks, blockers, _, _ = st.queue._preflight_environment({'items': []}, 'hyperframes')
+            by_id = {c['id']: c for c in checks}
+            self.assertIn('env:bash', by_id)
+            self.assertEqual(by_id['env:bash']['status'], 'failed')
+            self.assertIn('ENV_MISSING_BASH', [b['code'] for b in blockers])
+        finally:
+            st.close()
+            shutil.rmtree(tmp_root, ignore_errors=True)
+
+    def test_passa_hyperframes_com_bash(self):
+        tmp_root = tempfile.mkdtemp(prefix='t_preflight_bash_', dir=os.path.join(ROOT, '.workspace', 'tmp'))
+        st = self._queue(tmp_root)
+        try:
+            with mock.patch.object(studio_queue.render_hyperframes, 'bash_check',
+                                   return_value=(True, 'bash disponivel: C:/fake/bash.exe')):
+                checks, blockers, _, _ = st.queue._preflight_environment({'items': []}, 'hyperframes')
+            by_id = {c['id']: c for c in checks}
+            self.assertEqual(by_id['env:bash']['status'], 'passed')
+            self.assertNotIn('ENV_MISSING_BASH', [b['code'] for b in blockers])
+        finally:
+            st.close()
+            shutil.rmtree(tmp_root, ignore_errors=True)
 
 
 if __name__ == '__main__':

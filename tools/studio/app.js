@@ -486,6 +486,26 @@ async function loadWorks() {
   updateBatchSelectionCount();
 }
 
+// I-016 (D3): o cabecalho 'Conta' seguia o tenant selecionado antes, mesmo com
+// um trabalho de outro tenant aberto (badge HyperFrames enganoso).
+function syncHeaderTenant(work, attempt) {
+  const select = document.getElementById('studio-tenant-select');
+  if (!select || !work || !work.tenantId) return;
+  const values = Array.from(select.options).map((opt) => opt.value);
+  const target = window.studioUiSync
+    ? window.studioUiSync.pickHeaderTenant(values, work.tenantId)
+    : null;
+  if (!target) {
+    // A lista de tenants chega depois do primeiro render; tenta de novo por ate ~5s.
+    const tries = attempt || 0;
+    if (tries < 20) setTimeout(() => syncHeaderTenant(work, tries + 1), 250);
+    return;
+  }
+  if (select.value === target) return;
+  select.value = target;
+  select.dispatchEvent(new Event('change'));
+}
+
 function applyOpenedWork(data) {
   currentWork = data.work;
   mStandaloneOverride = false;
@@ -530,6 +550,7 @@ function applyOpenedWork(data) {
   }
 
   renderActiveWorkBar();
+  syncHeaderTenant(currentWork);
   selectedSceneIndex = 0;
   activeVideoProfileId = (draft.profiles && draft.profiles[0]) || null;
   vLoadedPreviewUrl = null;

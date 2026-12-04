@@ -2,6 +2,7 @@
 
 (function () {
   let planningOverview = null;
+  let planningDomHydrated = false;
   let stagedSuggestionState = null;
   let planningFillMode = 'manual';
   let planningLoadSeq = 0;
@@ -154,8 +155,28 @@
     }
   }
 
+  function syncStage3Availability() {
+    // I-015: 'Aplicar cenas em Videos' vinha marcado mesmo sem cenas no roteiro,
+    // o que garantia 400 de validacao ao aplicar. Sem cenas/cards, desmarca e bloqueia.
+    const diff = planningOverview?.editorsDiff || {};
+    const rules = [
+      ['#p-apply-video', diff.video ? diff.video.hasScenes : null, 'Sem cenas no roteiro de planejamento para aplicar ao editor de Video.'],
+      ['#p-apply-carousel', diff.carousel ? diff.carousel.hasCards : null, 'Sem cards no planejamento para aplicar ao editor de Carrossel.'],
+    ];
+    for (const [sel, has, reason] of rules) {
+      const box = $(sel);
+      if (!box) continue;
+      const blocked = has === false;
+      box.disabled = blocked;
+      if (blocked) box.checked = false;
+      const label = box.closest('label');
+      if (label) label.title = blocked ? reason : '';
+    }
+  }
+
   function applyPlanningOverview(overview) {
     planningOverview = overview || null;
+    syncStage3Availability();
     updateWorkBarPlanningBadge(planningOverview);
     renderPlanningPanel();
     renderMotionPlanningSuggestions();
@@ -169,6 +190,13 @@
       renderPlanningPanel();
       renderMotionPlanningSuggestions();
       return null;
+    }
+    // D2: se o painel ainda mostra o trabalho anterior, o DOM nao representa este
+    // trabalho; zerar o estado evita gravar campos vazios (ou de outro trabalho).
+    if (planningOverview && planningOverview.work && planningOverview.work.id !== currentWork.id) {
+      planningOverview = null;
+      planningDomHydrated = false;
+      renderPlanningPanel();
     }
     const data = await api('/api/works/planning?id=' + encodeURIComponent(currentWork.id));
     if (seq === planningLoadSeq) {
@@ -930,6 +958,7 @@
     if ($('#p-media-count')) $('#p-media-count').textContent = String((planningOverview?.workMedia || []).length);
 
     if (pl) {
+      planningDomHydrated = true;
       $('#p-idea-text').value = pl.ideaText || '';
       $('#p-b-product').value = pl.briefingExtended?.product || '';
       $('#p-b-audience').value = pl.briefing?.audience || '';
@@ -963,26 +992,36 @@
   }
 
   function syncPlanningFromDOM() {
-    if (!planningOverview || !planningOverview.planning) return;
+    const syncApi = window.studioUiSync;
+    const state = { hydrated: planningDomHydrated, planning: planningOverview && planningOverview.planning };
+    // D2: sem hidratacao o DOM ainda esta no template vazio; sincronizar aqui
+    // gravaria ideaText/briefing vazios por cima do que esta no trabalho.
+    if (!syncApi || !syncApi.canSyncFields(state)) return;
     const pl = planningOverview.planning;
-    pl.ideaText = $('#p-idea-text')?.value || '';
-    pl.briefing = {
-      objective: ($('#p-b-objective')?.value || '').trim(),
-      audience: ($('#p-b-audience')?.value || '').trim(),
-      coreMessage: ($('#p-b-core')?.value || '').trim(),
-      supportEvidence: ($('#p-b-evidence')?.value || '').trim(),
-      hook: ($('#p-b-hook')?.value || '').trim(),
-      scriptSummary: ($('#p-b-script')?.value || '').trim(),
-      cta: ($('#p-b-cta')?.value || '').trim(),
-    };
+    // I-016 (D2): a Etapa 3 nao renderiza os campos da Etapa 1. Ler o DOM sem
+    // checar presenca gravava ideaText vazio e apagava o texto do trabalho.
+    sync.applyText(pl, 'ideaText', $('#p-idea-text'), false);
+    const brief = Object.assign({}, pl.briefing || {});
+    const briefFields = [
+      ['objective', '#p-b-objective', true],
+      ['audience', '#p-b-audience', true],
+      ['coreMessage', '#p-b-core', true],
+      ['supportEvidence', '#p-b-evidence', true],
+      ['hook', '#p-b-hook', true],
+      ['scriptSummary', '#p-b-script', true],
+      ['cta', '#p-b-cta', true],
+    ];
+    if (sync.applyFields(brief, briefFields, (sel) => document.querySelector(sel))) pl.briefing = brief;
+    const ext = Object.assign({}, pl.briefingExtended || {});
+    const extFields = [['product', '#p-b-product', true], ['tone', '#p-b-tone', true]];
+    let extTouched = sync.applyFields(ext, extFields, (sel) => document.querySelector(sel));
     const recProfiles = [];
     document.querySelectorAll('.p-profile-check:checked').forEach((chk) => recProfiles.push(chk.value));
-    pl.briefingExtended = {
-      product: ($('#p-b-product')?.value || '').trim(),
-      tone: ($('#p-b-tone')?.value || '').trim(),
-      recommendedProfiles: recProfiles,
-    };
-
+    if (document.querySelectorAll('.p-profile-check').length) {
+      ext.recommendedProfiles = recProfiles;
+      extTouched = true;
+    }
+    if (extTouched) pl.briefingExtended = ext;
     const qs = [];
     document.querySelectorAll('#p-questions-list [data-q-index]').forEach((row) => {
       qs.push({
@@ -1096,6 +1135,10 @@
   async function savePlanning(extraOpts) {
     if (!currentWork) { toast('Abra ou crie um trabalho primeiro.'); return null; }
     syncPlanningFromDOM();
+    if (!planningOverview || !planningOverview.planning) {
+      toast('Aguarde o planejamento carregar antes de salvar.');
+      return null;
+    }
     const pl = planningOverview.planning;
     const opts = extraOpts || {};
     const payload = {
@@ -1275,6 +1318,21 @@
   }
 
   async function applyPlanningSelected() {
+    // I-015: o erro da API era engolido pelo listener (.catch vazio) e a tela
+    // continuava mostrando apenas "Planejamento salvo no trabalho.".
+    try {
+      await applyPlanningSelectedInner();
+    } catch (err) {
+      const out = $('#p-apply-result');
+      if (out) {
+        out.innerHTML = '';
+        out.append(el('div', { class: 'alert-box err', text: `Aplicacao aos editores falhou: ${err.message}` }));
+      }
+      toast(`Aplicacao aos editores falhou: ${err.message}`);
+    }
+  }
+
+  async function applyPlanningSelectedInner() {
     if (!currentWork) { toast('Abra um trabalho primeiro.'); return; }
     const sel = collectStage3Selection();
     await savePlanning({ nextStage: 'apply' });

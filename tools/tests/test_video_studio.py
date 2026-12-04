@@ -690,14 +690,18 @@ class StudioWorkspaceLifecycleTest(StudioTestBase):
         self.assertEqual(status, 200)
         r = data["readiness"]
         self.assertIn("summary", r)
-        self.assertEqual([i["id"] for i in r["items"]], ["python", "node", "platformBuild", "ffmpeg", "ffprobe"])
+        ids = [i["id"] for i in r["items"]]
+        # I-016 (D4): 'bash' entra depois dos cinco centrais quando o adaptador
+        # HyperFrames esta instalado; a ordem dos cinco nao muda.
+        self.assertEqual(ids[:5], ["python", "node", "platformBuild", "ffmpeg", "ffprobe"])
+        self.assertLessEqual(set(ids[5:]), {"bash"})
         res = subprocess.run(
             [sys.executable, os.path.join(STUDIO_ROOT, "tools", "video_studio.py"),
              "--check", "--json", "--root", STUDIO_ROOT],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
         )
         parsed = json.loads(res.stdout)
-        self.assertEqual(len(parsed["items"]), 5)
+        self.assertIn(len(parsed["items"]), (5, 6))
         self.assertEqual(res.returncode, 0 if parsed["ready"] else 1)
 
     def test_register_project_validation_and_module_filtering(self):

@@ -54,6 +54,7 @@ import make_agenda_media
 import make_proof_assets
 import make_request_media
 import produce_video
+import render_hyperframes
 import render_local
 import srt_formatter
 import studio_queue
@@ -643,6 +644,22 @@ def check_readiness(root):
             'ok': False,
             'detail': 'FFprobe nao encontrado no PATH nem em .workspace/tools/ffmpeg/.',
             'instruction': 'Instale FFprobe no PATH ou rode "python tools/bootstrap_ffmpeg.py": ele coloca os binarios em <MAIN_ROOT>/.workspace/tools/ffmpeg, que e compartilhado entre as worktrees da estacao.',
+        })
+
+    # I-016 (D4): com o adaptador HyperFrames instalado, o motor depende de um
+    # shell POSIX. Sem este item o check dizia 'Ambiente pronto' e o job morria
+    # depois, ja na fila (ENV_MISSING_BASH).
+    hf_runtime_dir = os.path.join(root, 'renderers', 'hyperframes', 'node_modules', 'hyperframes')
+    if os.path.isdir(hf_runtime_dir):
+        bash_ok, bash_detail = render_hyperframes.bash_check()
+        items.append({
+            'id': 'bash',
+            'label': 'Git Bash (motor HyperFrames)',
+            'ok': bash_ok,
+            'detail': bash_detail,
+            'instruction': (None if bash_ok else
+                            'Instale Git for Windows (bash em <Git>/bin/bash.exe) ou defina a variavel BASH; '
+                            'o adaptador HyperFrames executa por um shell POSIX.'),
         })
 
     ready = all(item['ok'] for item in items)
