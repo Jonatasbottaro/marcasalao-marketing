@@ -119,7 +119,12 @@ class CampaignStudioEndToEndTest(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
-        self.assertEqual([i["id"] for i in data["items"]], ["python", "node", "platformBuild", "ffmpeg", "ffprobe"])
+        ids = [i["id"] for i in data["items"]]
+        # I-016 (D4): o check ganhou o item 'bash' quando o runtime HyperFrames esta
+        # instalado; os cinco ids centrais continuam na mesma ordem e o CI instala o
+        # runtime antes deste tier, entao a lista tem seis itens.
+        self.assertEqual(ids[:5], ["python", "node", "platformBuild", "ffmpeg", "ffprobe"])
+        self.assertLessEqual(set(ids[5:]), {"bash"})
         self.assertIn("frontendBuild", data)
         self.assertIn("recommendedCommands", data)
 
