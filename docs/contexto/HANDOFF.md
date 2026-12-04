@@ -4,15 +4,23 @@
 
 - **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`
   em 04/12/2026. Branch `codex/i015-homologacao-operacional`, worktree
-  `<RAIZ>/.workspace/worktrees/i015`, **4 commits à frente** da `main` (`bf100e2`, `674f701`,
-  `e2a4077` da I-015 + `cb1f97f` desta missão), 14 arquivos / +493 / −45. Push normal, sem
-  force; `main` intocada; nada mesclado, publicado, agendado ou implantado.
-- **O que mudou (`cb1f97f`):**
-  | Defeito | Correção | Arquivos |
-  | --- | --- | --- |
-  | D2 (P3) — salvar na Etapa 3 apagava `ideaText`/briefing | flag de hidratação + `canSyncFields()` + escrita só de campo presente; estado de outro trabalho invalidado; `savePlanning()` recusa gravar sem planejamento carregado | `tools/studio/ui-sync.js` (novo), `tools/studio/planning.js`, `tools/studio/index.html` |
-  | D3 (P3) — cabeçalho "Conta" com o tenant do seletor | `syncHeaderTenant()` lê `#studio-tenant-select` e re-tenta até ~5 s até a lista de tenants chegar | `tools/studio/app.js` |
-  | D4 (P3) — `--check` dizia "Ambiente pronto" sem bash | item `bash` em `check_readiness()` quando o runtime HyperFrames está instalado, via `render_hyperframes.bash_check()` | `tools/video_studio.py` |
+  `<RAIZ>/.workspace/worktrees/i015`, **5 commits à frente** da `main` (`bf100e2`, `674f701`,
+  `e2a4077` da I-015; `cb1f97f` desta missão; `bb43f84` do registro documental), **18 arquivos /
+  +641 / −56** no total da branch. Push normal, sem force; `main` intocada; nada mesclado,
+  publicado, agendado ou implantado.
+
+**O que mudou (`cb1f97f`):**
+
+| Defeito | Correção | Arquivos |
+| --- | --- | --- |
+| D2 (P3) — salvar na Etapa 3 apagava `ideaText`/briefing | flag de hidratação + `canSyncFields()` + escrita só de campo presente; estado de outro trabalho invalidado; `savePlanning()` recusa gravar sem planejamento carregado | `tools/studio/ui-sync.js` (novo), `tools/studio/planning.js`, `tools/studio/index.html` |
+| D3 (P3) — cabeçalho "Conta" com o tenant do seletor | `syncHeaderTenant()` lê `#studio-tenant-select` e re-tenta até ~5 s até a lista de tenants chegar | `tools/studio/app.js` |
+| D4 (P3) — `--check` dizia "Ambiente pronto" sem bash | item `bash` em `check_readiness()` quando o runtime HyperFrames está instalado, via `render_hyperframes.bash_check()` | `tools/video_studio.py` |
+
+**O que mudou (`bb43f84`):** registro documental — este handoff, a seção I-016 em
+`ESTADO-ATUAL.md`, a fila em `PROXIMOS-PASSOS.md` e a linha de `items` no
+guia do painel do Video Studio.
+
 - **Validações reais (04/12/2026, HEAD `cb1f97f`, esta estação):**
   `python tools/run_tests.py --smoke --json` → **459 total / 458 aprovados / 0 falhas / 0 erros /
   1 skip / 125,7 s** (447 antes dos P3). Faixas: `fast` 34, `smoke` 30.
