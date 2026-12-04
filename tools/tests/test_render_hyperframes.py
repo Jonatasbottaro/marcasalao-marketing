@@ -102,12 +102,25 @@ class BashResolutionTest(unittest.TestCase):
     """I-015: sem bash o adaptador estourava FileNotFoundError opaco."""
 
     def test_candidates_derivam_do_git_do_path(self):
+        # I-016: a derivacao a partir do `git` do PATH so existe no Windows; o
+        # `os.name` e forcado para exercitar esse ramo em qualquer runner.
         fake_git = os.path.join(os.sep, 'fake', 'git', 'cmd', 'git.exe')
-        with mock.patch.object(render_hyperframes.shutil, 'which', side_effect=lambda name: fake_git if name == 'git' else None):
+        with mock.patch.object(render_hyperframes.shutil, 'which', side_effect=lambda name: fake_git if name == 'git' else None), \
+                mock.patch.object(render_hyperframes.os, 'name', 'nt'):
             candidates = render_hyperframes._bash_candidates()
         git_dir = os.path.dirname(os.path.dirname(os.path.realpath(fake_git)))
         self.assertIn(os.path.join(git_dir, 'bin', 'bash.exe'), candidates)
         self.assertIn(os.path.join(git_dir, 'usr', 'bin', 'bash.exe'), candidates)
+
+    def test_no_linux_nao_inventa_caminho_de_git_bash(self):
+        # I-016: fora do Windows os candidatos derivados do Git nao se aplicam.
+        env = dict(render_hyperframes.os.environ)
+        env.pop('BASH', None)
+        with mock.patch.object(render_hyperframes.shutil, 'which', side_effect=lambda name: '/usr/bin/git' if name == 'git' else None), \
+                mock.patch.object(render_hyperframes.os, 'name', 'posix'), \
+                mock.patch.dict(render_hyperframes.os.environ, env, clear=True):
+            candidates = render_hyperframes._bash_candidates()
+        self.assertEqual(candidates, [])
 
     def test_sem_bash_erra_com_causa_clara(self):
         with mock.patch.object(render_hyperframes, '_bash_candidates', return_value=[]), \

@@ -188,8 +188,12 @@ class ReadinessBashTest(unittest.TestCase):
     def _check(self, bash_ok, runtime_present=True):
         real_isdir = os.path.isdir
 
+        hf_suffix = self.HF_DIR.replace('\\', '/')
+
         def fake_isdir(path):
-            if str(path).replace('/', '\\').endswith(self.HF_DIR):
+            # Normaliza os dois lados: no CI Linux o runtime existe de fato e o
+            # separador do caminho recebido nao e o mesmo do padrao.
+            if str(path).replace('\\', '/').endswith(hf_suffix):
                 return runtime_present
             return real_isdir(path)
 
