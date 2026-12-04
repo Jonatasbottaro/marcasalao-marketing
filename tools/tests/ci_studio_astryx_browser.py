@@ -252,7 +252,14 @@ def run_browser_regression():
                             return
                         if allow_expected_preflight_abort[0] and ('Failed to fetch' in text or 'ERR_FAILED' in text or 'NetworkError' in text):
                             return
-                        console_errors.append(text)
+                        # msg.text nao traz a URL: sem location nao se sabe qual porta/rota falhou.
+                        location = msg.location or {}
+                        entry = (
+                            f'{text} @{location.get("url") or "sem-url"}'
+                            f':{location.get("lineNumber")}:{location.get("columnNumber")}'
+                        )
+                        console_errors.append(entry)
+                        print(f'[ci_studio_astryx_browser][console-error] {entry}', flush=True)
 
             page.on('console', _on_console)
 
