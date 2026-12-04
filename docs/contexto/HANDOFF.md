@@ -4,12 +4,11 @@
 
 - **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`
   em 04/12/2026. Branch `codex/i015-homologacao-operacional`, worktree
-  `<RAIZ>/.workspace/worktrees/i015`, **5 commits à frente** da `main` (`bf100e2`, `674f701`,
-  `e2a4077` da I-015; `cb1f97f` desta missão; `bb43f84` do registro documental), **18 arquivos /
-  +641 / −56** no total da branch. Push normal, sem force; `main` intocada; nada mesclado,
-  publicado, agendado ou implantado.
+  `<RAIZ>/.workspace/worktrees/i015`, à frente da `main` com `bf100e2`, `674f701`, `e2a4077`
+  (I-015), `cb1f97f` (correção dos P3) e commits de registro documental. Push normal, sem force;
+  `main` intocada; nada mesclado, publicado, agendado ou implantado.
 
-**O que mudou (`cb1f97f`):**
+**O que mudou (`cb1f97f`):** 10 arquivos, +317 / −27.
 
 | Defeito | Correção | Arquivos |
 | --- | --- | --- |
@@ -17,7 +16,7 @@
 | D3 (P3) — cabeçalho "Conta" com o tenant do seletor | `syncHeaderTenant()` lê `#studio-tenant-select` e re-tenta até ~5 s até a lista de tenants chegar | `tools/studio/app.js` |
 | D4 (P3) — `--check` dizia "Ambiente pronto" sem bash | item `bash` em `check_readiness()` quando o runtime HyperFrames está instalado, via `render_hyperframes.bash_check()` | `tools/video_studio.py` |
 
-**O que mudou (`bb43f84`):** registro documental — este handoff, a seção I-016 em
+**O que mudou (registro documental):** este handoff, a seção I-016 em
 `ESTADO-ATUAL.md`, a fila em `PROXIMOS-PASSOS.md` e a linha de `items` no
 guia do painel do Video Studio.
 

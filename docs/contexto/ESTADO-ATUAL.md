@@ -11,17 +11,16 @@ foram escritas.
 ## I-016 — correção dos P3 da homologação I-015 (D2, D3, D4) — 04/12/2026
 
 Missão técnica sobre a branch `codex/i015-homologacao-operacional` (worktree
-`<RAIZ>/.workspace/worktrees/i015`), **5 commits à frente** de `origin/main` `1e8ef73` e
-`18 arquivos / +641 / −56` no total da branch. Nada foi mesclado na `main`, nada publicado,
-agendado ou implantado; PR própria **ainda não criada** (ver "Pendências" abaixo).
+`<RAIZ>/.workspace/worktrees/i015`), à frente de `origin/main` `1e8ef73`. Nada foi mesclado na
+`main`, nada publicado, agendado ou implantado; PR própria **ainda não criada** (ver
+"Pendências" abaixo).
 
 | Objeto | Valor |
 | --- | --- |
 | Branch / worktree | `codex/i015-homologacao-operacional` / `<RAIZ>/.workspace/worktrees/i015` |
 | Base | `origin/main` `1e8ef73a` (merge da PR #52), ancestralidade conferida |
-| HEAD publicado | `bb43f84` — `docs(contexto): registrar handoff da I-016 e o estado após os P3` |
-| Commit da correção | `cb1f97f` — `fix(studio): corrige D2, D3 e D4 pendentes da I-015` |
-| Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (correção) + `bb43f84` (registro) |
+| Correção dos P3 | `cb1f97f` — `fix(studio): corrige D2, D3 e D4 pendentes da I-015` (10 arquivos, +317 / −27) |
+| Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (correção) + commits de registro documental, cujo topo é sempre o HEAD publicado da branch |
 
 **D2 — salvar a partir da Etapa 3 apagava `ideaText` e briefing (corrigido).** Causa confirmada
 em código: os botões do stepper chamam `savePlanning({nextStage})`, e `syncPlanningFromDOM()`

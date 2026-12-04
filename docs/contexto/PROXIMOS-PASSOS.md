@@ -2,20 +2,20 @@
 
 Base deste índice: `origin/main` @ `1e8ef73a` (reconferida por `git fetch --prune` em
 04/12/2026; merge da PR #52). A fila vigente é a **I-016** abaixo, escrita sobre a branch
-`codex/i015-homologacao-operacional` (5 commits à frente da `main`, PR própria ainda não
-aberta). As seções datadas anteriores permanecem como registro da rodada em que foram
-escritas; onde contradisserem esta, prevalece esta.
+`codex/i015-homologacao-operacional` (à frente da `main`; PR própria ainda não aberta). As
+seções datadas anteriores permanecem como registro da rodada em que foram escritas; onde
+contradisserem esta, prevalece esta.
 
 ## I-016 — Fila após a correção dos P3 (04/12/2026)
 
 O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016. O que fica à
 frente, em ordem de dependência:
 
-1. **Abrir a PR Draft** da branch `codex/i015-homologacao-operacional` (base `main`, head
-   `bb43f84`). Bloqueada nesta estação por autenticação: não há `gh`, não há
-   `GITHUB_TOKEN`/`GH_TOKEN` e o navegador do agente está sem sessão no GitHub. Título e corpo
-   prontos em [HANDOFF.md](HANDOFF.md) §I-016; falta apenas o ato de criar. Sem force-push,
-   sem merge.
+1. **Abrir a PR Draft** da branch `codex/i015-homologacao-operacional` (base `main`, head =
+   topo publicado da branch, que inclui `cb1f97f`). Bloqueada nesta estação por autenticação:
+   não há `gh`, não há `GITHUB_TOKEN`/`GH_TOKEN` e o navegador do agente está sem sessão no
+   GitHub. Título e corpo prontos em [HANDOFF.md](HANDOFF.md) §I-016; falta apenas o ato de
+   criar. Sem force-push, sem merge.
 2. **D1 (P1, ambiente) — render HyperFrames.** Continua impossível nesta estação: o motor exige
    shell POSIX e não há Git Bash nem WSL. Desbloqueio: instalar Git for Windows (ou apontar
    `BASH`) e então rodar uma produção real de `demo-marca-salao` — MP4 + narração TXT +
