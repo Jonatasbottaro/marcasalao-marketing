@@ -154,8 +154,28 @@
     }
   }
 
+  function syncStage3Availability() {
+    // I-015: 'Aplicar cenas em Videos' vinha marcado mesmo sem cenas no roteiro,
+    // o que garantia 400 de validacao ao aplicar. Sem cenas/cards, desmarca e bloqueia.
+    const diff = planningOverview?.editorsDiff || {};
+    const rules = [
+      ['#p-apply-video', diff.video ? diff.video.hasScenes : null, 'Sem cenas no roteiro de planejamento para aplicar ao editor de Video.'],
+      ['#p-apply-carousel', diff.carousel ? diff.carousel.hasCards : null, 'Sem cards no planejamento para aplicar ao editor de Carrossel.'],
+    ];
+    for (const [sel, has, reason] of rules) {
+      const box = $(sel);
+      if (!box) continue;
+      const blocked = has === false;
+      box.disabled = blocked;
+      if (blocked) box.checked = false;
+      const label = box.closest('label');
+      if (label) label.title = blocked ? reason : '';
+    }
+  }
+
   function applyPlanningOverview(overview) {
     planningOverview = overview || null;
+    syncStage3Availability();
     updateWorkBarPlanningBadge(planningOverview);
     renderPlanningPanel();
     renderMotionPlanningSuggestions();
@@ -1275,6 +1295,21 @@
   }
 
   async function applyPlanningSelected() {
+    // I-015: o erro da API era engolido pelo listener (.catch vazio) e a tela
+    // continuava mostrando apenas "Planejamento salvo no trabalho.".
+    try {
+      await applyPlanningSelectedInner();
+    } catch (err) {
+      const out = $('#p-apply-result');
+      if (out) {
+        out.innerHTML = '';
+        out.append(el('div', { class: 'alert-box err', text: `Aplicacao aos editores falhou: ${err.message}` }));
+      }
+      toast(`Aplicacao aos editores falhou: ${err.message}`);
+    }
+  }
+
+  async function applyPlanningSelectedInner() {
     if (!currentWork) { toast('Abra um trabalho primeiro.'); return; }
     const sel = collectStage3Selection();
     await savePlanning({ nextStage: 'apply' });
