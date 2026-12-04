@@ -71,10 +71,10 @@ class ReadinessPayloadShapeTest(unittest.TestCase):
 
     def test_cinco_itens_centrais_na_ordem(self):
         # Contrato existente (test_campaign_studio_e2e): os cinco ids permanecem, na mesma ordem.
-        self.assertEqual(
-            [item['id'] for item in self.payload['items']],
-            ['python', 'node', 'platformBuild', 'ffmpeg', 'ffprobe'],
-        )
+        # I-016 (D4): 'bash' pode vir depois deles quando o runtime HyperFrames existe.
+        ids = [item['id'] for item in self.payload['items']]
+        self.assertEqual(ids[:5], ['python', 'node', 'platformBuild', 'ffmpeg', 'ffprobe'])
+        self.assertLessEqual(set(ids[5:]), {'bash'})
 
     def test_advisories_sao_aditivos_e_autodescritivos(self):
         self.assertIn('advisories', self.payload)
@@ -101,10 +101,12 @@ class ReadinessPayloadShapeTest(unittest.TestCase):
                                   side_effect=lambda name: name if name in ('node', 'ffmpeg', 'ffprobe') else None), \
                 mock.patch.object(video_studio, '_tool_version_safe', return_value='1.0.0'), \
                 mock.patch.object(render_local, 'ensure_video_tools'), \
+                mock.patch.object(video_studio.render_hyperframes, 'bash_check',
+                                  return_value=(True, 'bash disponivel: C:/fake/bash.exe')), \
                 mock.patch.object(video_studio, '_environment_advisories', return_value=fake):
             second = video_studio.check_readiness(WORKTREE)
         self.assertTrue(second['ready'])
-        self.assertEqual([i['ok'] for i in second['items']], [True] * 5)
+        self.assertTrue(all(i['ok'] for i in second['items']), second['items'])
         self.assertEqual(second['advisorySummary'], ['Simulado: advisory falso reprovado'])
         self.assertIn('Simulado: advisory falso reprovado', second['summary'])
 
@@ -176,6 +178,52 @@ class MainRootFfmpegTest(unittest.TestCase):
                 with self.assertRaises(render_local.build_video.DeliveryError) as ctx:
                     render_local.ensure_video_tools(os.path.join(tmp, 'worktree'))
         self.assertIn('bootstrap_ffmpeg', str(ctx.exception))
+
+
+class ReadinessBashTest(unittest.TestCase):
+    """I-016 (D4): o check de ambiente precisa refletir o bash exigido pelo HyperFrames."""
+
+    HF_DIR = os.path.join('renderers', 'hyperframes', 'node_modules', 'hyperframes')
+
+    def _check(self, bash_ok, runtime_present=True):
+        real_isdir = os.path.isdir
+
+        def fake_isdir(path):
+            if str(path).replace('/', '\\').endswith(self.HF_DIR):
+                return runtime_present
+            return real_isdir(path)
+
+        with mock.patch.object(sys, 'version_info', (3, 12, 0)), \
+                mock.patch.object(sys, 'version', '3.12.0'), \
+                mock.patch.object(video_studio, 'REQUIRED_PLATFORM_MODULES', ()), \
+                mock.patch.object(video_studio.shutil, 'which',
+                                  side_effect=lambda name: name if name in ('node', 'ffmpeg', 'ffprobe') else None), \
+                mock.patch.object(video_studio, '_tool_version_safe', return_value='1.0.0'), \
+                mock.patch.object(render_local, 'ensure_video_tools'), \
+                mock.patch.object(video_studio.render_hyperframes, 'bash_check',
+                                  return_value=(bash_ok, 'bash do Git ausente: teste' if not bash_ok else 'ok')), \
+                mock.patch.object(video_studio.os.path, 'isdir', side_effect=fake_isdir):
+            return video_studio.check_readiness(WORKTREE)
+
+    def test_bash_reprovado_derruba_o_ready(self):
+        payload = self._check(bash_ok=False)
+        item = next(i for i in payload['items'] if i['id'] == 'bash')
+        self.assertFalse(item['ok'])
+        self.assertTrue(item['instruction'])
+        self.assertFalse(payload['ready'])
+        self.assertIn('Git Bash', payload['summary'])
+
+    def test_bash_aprovado_mantem_o_ready(self):
+        payload = self._check(bash_ok=True)
+        item = next(i for i in payload['items'] if i['id'] == 'bash')
+        self.assertTrue(item['ok'])
+        self.assertIsNone(item['instruction'])
+        self.assertTrue(payload['ready'])
+
+    def test_sem_runtime_hyperframes_nao_exige_bash(self):
+        payload = self._check(bash_ok=False, runtime_present=False)
+        self.assertNotIn('bash', [i['id'] for i in payload['items']])
+        self.assertTrue(payload['ready'])
 
 
 if __name__ == '__main__':
