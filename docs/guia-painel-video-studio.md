@@ -97,7 +97,7 @@ O payload separa duas camadas, e a distinção é contratual:
 
 | Camada | O que é | Efeito em `ready` |
 | --- | --- | --- |
-| `items` | Os 5 pré-requisitos que travam o painel: `python`, `node`, `platformBuild`, `ffmpeg`, `ffprobe`. | `ready` é derivada **só** daqui. |
+| `items` | Pré-requisitos que travam o painel: `python`, `node`, `platformBuild`, `ffmpeg`, `ffprobe` e, quando o runtime HyperFrames está instalado, `bash` (shell POSIX exigido pelo motor). | `ready` é derivada **só** daqui, de todos os itens presentes. |
 | `advisories` | Versões e ferramentas que o painel tolera mas declara como não suportados: `pythonVersion`, `nodeEngines`, `hyperframesRuntime`, `ffmpegPortable`, `windowsPathBudget`. | Não alteram `ready`; resumem em `advisorySummary`. |
 
 Ou seja: um ambiente com `ready: true` ainda pode ter lacunas reais — leia as advisories antes de

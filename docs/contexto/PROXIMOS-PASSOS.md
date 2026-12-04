@@ -1,10 +1,31 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `f07c1c9a` (reconfirmada por `git fetch` em 02/12/2026,
-pilha HyperFrames integrada). A fila vigente é a **N-003** abaixo, escrita sobre a branch
-`codex/n003-operational-readiness` (empilhada na head da PR #40, `577f63ab`, ainda não
-integrada). As seções datadas anteriores permanecem como registro da rodada em que foram
+Base deste índice: `origin/main` @ `1e8ef73a` (reconferida por `git fetch --prune` em
+04/12/2026; merge da PR #52). A fila vigente é a **I-016** abaixo, escrita sobre a branch
+`codex/i015-homologacao-operacional` (4 commits à frente da `main`, PR própria ainda não
+aberta). As seções datadas anteriores permanecem como registro da rodada em que foram
 escritas; onde contradisserem esta, prevalece esta.
+
+## I-016 — Fila após a correção dos P3 (04/12/2026)
+
+O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016. O que fica à
+frente, em ordem de dependência:
+
+1. **Abrir a PR Draft** da branch `codex/i015-homologacao-operacional` (base `main`, head
+   `cb1f97f`). Bloqueada nesta estação por autenticação: não há `gh`, não há
+   `GITHUB_TOKEN`/`GH_TOKEN` e o navegador está sem sessão no GitHub. Título e corpo prontos em
+   [HANDOFF.md](HANDOFF.md) §I-016; falta apenas o ato de criar. Sem force-push, sem merge.
+2. **D1 (P1, ambiente) — render HyperFrames.** Continua impossível nesta estação: o motor exige
+   shell POSIX e não há Git Bash nem WSL. Desbloqueio: instalar Git for Windows (ou apontar
+   `BASH`) e então rodar uma produção real de `demo-marca-salao` — MP4 + narração TXT +
+   `delivery-manifest.json`, com `ffprobe` confirmando ausência de faixa de áudio.
+3. **D5 (P3) — lote de exportação vem todo pré-marcado.** `video` e `hyperframes` do mesmo
+   perfil entram marcados por padrão no modal "Exportar em lote", com risco de render
+   duplicado do mesmo destino. Não foi alterado nesta rodada (fora do escopo autorizado).
+4. **Vetor de *junction* como teste de regressão** do `diagnostic_path` — recomendação 5 do
+   plano de conclusão da I-015, ainda não executada.
+5. **P0 comercial do NS-001** (`/conheca-a-agenda` 404, PR #74 em Draft sem checks, UTMs que
+   não persistem) — inalterado por esta missão e continua sendo o bloqueio de ponta a ponta.
 
 ## N-003 — Fila de fechamento (02/12/2026)
 

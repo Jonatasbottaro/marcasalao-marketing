@@ -1,5 +1,70 @@
 # Handoff: retomar o projeto
 
+## I-016 — correção dos P3 da homologação I-015 (04/12/2026)
+
+- **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`
+  em 04/12/2026. Branch `codex/i015-homologacao-operacional`, worktree
+  `<RAIZ>/.workspace/worktrees/i015`, **4 commits à frente** da `main` (`bf100e2`, `674f701`,
+  `e2a4077` da I-015 + `cb1f97f` desta missão), 14 arquivos / +493 / −45. Push normal, sem
+  force; `main` intocada; nada mesclado, publicado, agendado ou implantado.
+- **O que mudou (`cb1f97f`):**
+  | Defeito | Correção | Arquivos |
+  | --- | --- | --- |
+  | D2 (P3) — salvar na Etapa 3 apagava `ideaText`/briefing | flag de hidratação + `canSyncFields()` + escrita só de campo presente; estado de outro trabalho invalidado; `savePlanning()` recusa gravar sem planejamento carregado | `tools/studio/ui-sync.js` (novo), `tools/studio/planning.js`, `tools/studio/index.html` |
+  | D3 (P3) — cabeçalho "Conta" com o tenant do seletor | `syncHeaderTenant()` lê `#studio-tenant-select` e re-tenta até ~5 s até a lista de tenants chegar | `tools/studio/app.js` |
+  | D4 (P3) — `--check` dizia "Ambiente pronto" sem bash | item `bash` em `check_readiness()` quando o runtime HyperFrames está instalado, via `render_hyperframes.bash_check()` | `tools/video_studio.py` |
+- **Validações reais (04/12/2026, HEAD `cb1f97f`, esta estação):**
+  `python tools/run_tests.py --smoke --json` → **459 total / 458 aprovados / 0 falhas / 0 erros /
+  1 skip / 125,7 s** (447 antes dos P3). Faixas: `fast` 34, `smoke` 30.
+  `test_studio_ui_sync` 9 OK, `test_studio_readiness` 15 OK, `test_run_tests` 47 OK.
+  `python tools/video_studio.py --check` → `ready: false`, seis itens, faltando apenas `bash`.
+  `node --check` e `git diff --check` limpos. No painel (porta 8792): Conta muda de
+  "Clínica Vital" para "Marca Salão" ao abrir `demo-marca-salao`; salvar pela Etapa 3 no mesmo
+  tick do "Reabrir" preserva `ideaText` e `briefing.objective`; editar e salvar persiste.
+  **Não executados:** `--fast`, `--render` (sem bash, D1) e o CI do push — sem `gh`/sessão, não
+  conferido.
+- **Pendências:** (1) PR Draft ainda **não criada** — ver "Próxima ação segura"; (2) **D1** aberto
+  (ambiente sem bash: render HyperFrames impossível); (3) **D5** aberto (lote de exportação todo
+  pré-marcado). Nenhuma delas foi contornada por relaxamento de teste.
+- **Próxima ação segura:** criar a PR Draft com o texto abaixo, base `main`, head
+  `codex/i015-homologacao-operacional`. Bloqueio atual: a estação não tem `gh`, não há
+  `GITHUB_TOKEN`/`GH_TOKEN` e o navegador está sem sessão no GitHub. Caminho de um clique:
+  <https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...codex/i015-homologacao-operacional?expand=1>
+  → "Create draft pull request". Depois, revisar e **não** mesclar sem decisão do titular.
+
+  **Título:** `fix(studio): corrige D2, D3 e D4 da homologação I-015 e torna a readiness honesta`
+
+  **Corpo:**
+
+  ```markdown
+  ## O que muda
+  Corrige os três P3 da homologação I-015, com teste de regressão para cada um.
+
+  - **D2** — salvar o planejamento a partir da Etapa 3 apagava `ideaText` e o briefing. Os
+    botões do stepper chamam `savePlanning()` e a leitura do DOM não checava hidratação nem
+    presença do campo. Agora há flag de hidratação, guarda `canSyncFields()` e escrita só de
+    campo presente (`tools/studio/ui-sync.js`); estado de outro trabalho é invalidado e
+    `savePlanning()` recusa gravar sem planejamento carregado.
+  - **D3** — o cabeçalho "Conta" e o selo HyperFrames seguiam o tenant selecionado antes. Passa
+    a refletir o tenant do trabalho aberto (id correto `#studio-tenant-select`, com re-tentativa
+    até a lista de tenants carregar).
+  - **D4** — `python tools/video_studio.py --check` dizia "Ambiente pronto" mesmo sem bash, que
+    o motor HyperFrames exige (`ENV_MISSING_BASH`). Agora o item `bash` aparece quando o
+    runtime HyperFrames está instalado e a readiness reprova de forma explícita.
+
+  ## Testes
+  - `python tools/run_tests.py --smoke --json` → 459 total / 458 aprovados / 0 falhas /
+    1 skip / 125,7 s (447 antes). Faixas contratuais: fast 34, smoke 30.
+  - Novo `tools/tests/test_studio_ui_sync.py` (9 casos), `ReadinessBashTest` em
+    `test_studio_readiness.py`, contrato de ids em `test_video_studio.py` e contagem em
+    `test_run_tests.py`.
+  - `--fast` e `--render` não executados nesta estação (render exige bash — D1). CI não conferido.
+
+  ## Fora de escopo
+  Nada foi mesclado, publicado, agendado ou implantado. D1 (bash/render) e D5 (lote
+  pré-marcado) continuam abertos e estão registrados em `docs/contexto/PROXIMOS-PASSOS.md`.
+  ```
+
 ## N-003 — operação noturna de consolidação e finalização (02/12/2026)
 
 - **Fonte desta operação:** branch `codex/n003-operational-readiness` **empilhada sobre a head da

@@ -1,11 +1,62 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `402670164d54a7fdf81e485aa26862ce9080d04f`
-(merge da PR #49, 2026-12-03T14:25:07Z), conferido por `git fetch --prune` + `git log
---first-parent --merges origin/main` nesta estação. Base anterior deste cabeçalho:
-`f07c1c9aceb3f9f453147dd854c47973b088ba50` (merge da PR #38, 2026-12-01T01:41:47Z). Seções
-abaixo disto são o estado vigente; seções anteriores permanecem como registro histórico da
-rodada em que foram escritas.
+Base verificada deste cabeçalho: `origin/main` @ `1e8ef73a2cffad170df147023f4e6bf19f409e2b`
+(merge da PR #52, 2026-12-04T07:43:04-03:00), conferido por `git fetch --prune` + `git log
+--first-parent --merges origin/main` nesta estação em 04/12/2026. Bases anteriores deste
+cabeçalho: `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03) e
+`f07c1c9aceb3f9f453147dd854c47973b088ba50` (merge da PR #38, 2026-12-01). Seções abaixo disto
+são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
+foram escritas.
+
+## I-016 — correção dos P3 da homologação I-015 (D2, D3, D4) — 04/12/2026
+
+Missão técnica sobre a branch `codex/i015-homologacao-operacional` (worktree
+`<RAIZ>/.workspace/worktrees/i015`), **4 commits à frente** de `origin/main` `1e8ef73` e
+`14 arquivos / +493 / −45` no total da branch. Nada foi mesclado na `main`, nada publicado,
+agendado ou implantado; PR própria **ainda não criada** (ver "Pendências" abaixo).
+
+| Objeto | Valor |
+| --- | --- |
+| Branch / worktree | `codex/i015-homologacao-operacional` / `<RAIZ>/.workspace/worktrees/i015` |
+| Base | `origin/main` `1e8ef73a` (merge da PR #52), ancestralidade conferida |
+| HEAD publicado | `cb1f97f8` — `fix(studio): corrige D2, D3 e D4 pendentes da I-015` |
+| Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (I-016) |
+
+**D2 — salvar a partir da Etapa 3 apagava `ideaText` e briefing (corrigido).** Causa confirmada
+em código: os botões do stepper chamam `savePlanning({nextStage})`, e `syncPlanningFromDOM()`
+lia o DOM sem saber se o painel já estava hidratado nem se o campo existia. Correção: flag
+`planningDomHydrated`, guarda `canSyncFields()` e escrita restrita a campos presentes
+(`applyText`/`applyFields`) em `tools/studio/ui-sync.js` novo; estado de outro trabalho é
+invalidado em `loadPlanningOverview()` e `savePlanning()` recusa gravar sem planejamento
+carregado. Verificado no painel: abrir `demo-marca-salao` e clicar "3. Aplicação aos editores"
+no mesmo tick do "Reabrir" mantém `ideaText` e `briefing.objective`; editar e salvar persiste.
+
+**D3 — cabeçalho "Conta"/selo HyperFrames com o tenant errado (corrigido).** `syncHeaderTenant()`
+lia `#studio-tenant` (id inexistente; o correto é `#studio-tenant-select`) e desistia quando a
+lista de tenants ainda não tinha chegado. Agora acerta o elemento e re-tenta por até ~5 s.
+Verificado: com "Clínica Vital" selecionada e `demo-marca-salao` aberto, a Conta passa a
+"Marca Salão" e o selo a "Motor HyperFrames: pronto para este tenant".
+
+**D4 — `--check` dizia "Ambiente pronto" sem bash (corrigido).** `check_readiness()` ganhou o
+item `bash` quando `renderers/hyperframes/node_modules/hyperframes` existe, usando
+`render_hyperframes.bash_check()`. Nesta estação o resultado passou a ser `ready: false` com
+ids `['python','node','platformBuild','ffmpeg','ffprobe','bash']` e resumo "Ambiente incompleto:
+faltam Git Bash (motor HyperFrames)." — a incompletude aparece antes da fila, não no job.
+
+**Testes executados nesta estação (04/12/2026, HEAD `cb1f97f`).** `python tools/run_tests.py
+--smoke --json` → **459 total / 458 aprovados / 0 falhas / 0 erros / 1 skip / 125,7 s** (antes
+da correção dos P3: 447). Faixas contratuais: `fast` 34, `smoke` 30. Módulos isolados:
+`test_studio_ui_sync` 9, `test_studio_readiness` 15, `test_run_tests` 47 — todos OK.
+`python tools/video_studio.py --check` executado (reprova por bash, como esperado).
+`node --check` limpo em `app.js`, `planning.js` e `ui-sync.js`; `git diff --check` limpo.
+**Não executados:** tiers `--fast` e `--render` (o render HyperFrames continua impossível nesta
+estação, D1) e o CI do push não foi conferido (sem `gh` e sem sessão de GitHub neste ambiente).
+
+**Pendências.** (1) PR Draft da branch não criada: a estação não tem `gh`, não há
+`GITHUB_TOKEN`/`GH_TOKEN` e o navegador está sem sessão no GitHub; título e corpo prontos estão
+no [HANDOFF](HANDOFF.md). (2) **D1 segue aberto**: sem bash não há render HyperFrames; agora
+o produto reprova na readiness em vez de prometer ambiente pronto. (3) **D5 segue aberto**
+(lote de exportação vem todo pré-marcado; P3 registrado na I-015, não alterado aqui).
 
 ## Integrações da `main` entre 02 e 03/12/2026 (#40, #48, #46, #47, #49)
 
