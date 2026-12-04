@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 
 import produce_carousel
 import produce_video
+import render_hyperframes
 import render_local
 import studio_review
 
@@ -2022,6 +2023,33 @@ class StudioQueue:
         has_bridge = bool((items_by_id.get('node') or {}).get('ok') and (items_by_id.get('platformBuild') or {}).get('ok'))
         has_ffprobe = bool((items_by_id.get('ffprobe') or {}).get('ok'))
         if modality == 'hyperframes':
+            # I-015: o adaptador roda por um shell POSIX; sem bash o job falhava
+            # com FileNotFoundError opaco depois de o pre-voo dizer "pronto".
+            bash_ok, bash_detail = render_hyperframes.bash_check()
+            if bash_ok:
+                checks.append({
+                    'id': 'env:bash',
+                    'label': 'Git Bash (adaptador HyperFrames)',
+                    'status': 'passed',
+                    'code': 'ENV_OK',
+                    'message': bash_detail,
+                })
+            else:
+                checks.append({
+                    'id': 'env:bash',
+                    'label': 'Git Bash (adaptador HyperFrames)',
+                    'status': 'failed',
+                    'code': 'ENV_MISSING_BASH',
+                    'message': bash_detail,
+                    'subject': 'bash',
+                    'action': 'Instale Git for Windows (bash em <Git>/bin/bash.exe) ou defina a variavel BASH.',
+                })
+                blockers.append({
+                    'code': 'ENV_MISSING_BASH',
+                    'message': bash_detail,
+                    'subject': 'bash',
+                    'action': 'Instale Git for Windows (bash em <Git>/bin/bash.exe) ou defina a variavel BASH.',
+                })
             hf_ok, hf_reason = hyperframes_runtime_ready(self.studio.root)
             if hf_ok:
                 checks.append({
