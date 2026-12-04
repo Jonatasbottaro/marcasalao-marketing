@@ -11,11 +11,10 @@ contradisserem esta, prevalece esta.
 O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016. O que fica à
 frente, em ordem de dependência:
 
-1. **Revisar a PR #53** (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53>),
-   Draft, base `main`, head `codex/i015-homologacao-operacional`. Criada em 04/12/2026 após
-   autorização do titular; o CI foi apurado e corrigido na própria branch
-   (`bcdffdd`, `14375ba`) e os dois `render real` do head `14375ba` passaram. Merge é decisão
-   do titular: nada foi mesclado, sem force-push.
+1. **I-016 encerrada e integrada.** A PR #53 foi mesclada pelo titular em 2026-12-04T19:20:22Z
+   (merge commit `b30e766`, base `main`, head `codex/i015-homologacao-operacional`), com o CI
+   da `main` verde no mesmo SHA: `render real` ubuntu 1h1m51s e windows 46m13s, Astryx verde nos
+   dois sistemas. Nada pendente nesta frente; D1 e D5 seguem abaixo, intactos.
 2. **D1 (P1, ambiente) — render HyperFrames.** Continua impossível nesta estação: o motor exige
    shell POSIX e não há Git Bash nem WSL. Desbloqueio: instalar Git for Windows (ou apontar
    `BASH`) e então rodar uma produção real de `demo-marca-salao` — MP4 + narração TXT +

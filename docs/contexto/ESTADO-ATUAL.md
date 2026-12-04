@@ -1,28 +1,30 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `1e8ef73a2cffad170df147023f4e6bf19f409e2b`
-(merge da PR #52, 2026-12-04T07:43:04-03:00), conferido por `git fetch --prune` + `git log
+Base verificada deste cabeçalho: `origin/main` @ `b30e76604f4d03a3e7f11a684b3f258eccc90071`
+(merge da PR #53, 2026-12-04T16:20:22-03:00), conferido por `git fetch --prune` + `git log
 --first-parent --merges origin/main` nesta estação em 04/12/2026. Bases anteriores deste
-cabeçalho: `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03) e
-`f07c1c9aceb3f9f453147dd854c47973b088ba50` (merge da PR #38, 2026-12-01). Seções abaixo disto
+cabeçalho: `1e8ef73a2cffad170df147023f4e6bf19f409e2b` (merge da PR #52, 2026-12-04) e
+`402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
 ## I-016 — correção dos P3 da homologação I-015 (D2, D3, D4) — 04/12/2026
 
 Missão técnica sobre a branch `codex/i015-homologacao-operacional` (worktree
-`<RAIZ>/.workspace/worktrees/i015`), à frente de `origin/main` `1e8ef73`. Nada foi mesclado na
-`main`, nada publicado, agendado ou implantado. A PR própria existe como **#53 em Draft**
-(base `main`), criada em 04/12/2026 após autorização do titular; CI apurado e corrigido (abaixo).
+`<RAIZ>/.workspace/worktrees/i015`), nascida sobre `origin/main` `1e8ef73`. A PR própria é a
+**#53** (base `main`), criada em 04/12/2026 após autorização do titular, com o CI apurado e
+corrigido (abaixo); o titular autorizou a retirada do Draft e o merge, concluídos às
+2026-12-04T19:20:22Z. Nada foi publicado, agendado ou implantado.
 
 | Objeto | Valor |
 | --- | --- |
 | Branch / worktree | `codex/i015-homologacao-operacional` / `<RAIZ>/.workspace/worktrees/i015` |
 | Base | `origin/main` `1e8ef73a` (merge da PR #52), ancestralidade conferida |
-| PR | **#53**, `draft: true`, `state: OPEN`, `mergeable: MERGEABLE`, base `main` |
+| PR | **#53**, `state: MERGED`, `isDraft: false`, base `main` |
+| Merge commit | `b30e76604f4d03a3e7f11a684b3f258eccc90071`, 2026-12-04T19:20:22Z, merge commit (precedente do repositório) |
 | Correção dos P3 | `cb1f97f` — `fix(studio): corrige D2, D3 e D4 pendentes da I-015` (10 arquivos, +317 / −27) |
 | Correções de CI | `bcdffdd` (testes de bash independentes de plataforma) e `14375ba` (item `bash` aceito no readiness do E2E de campanha) |
-| Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (correção) + commits de registro documental, cujo topo é sempre o HEAD publicado da branch |
+| Commits da branch | `bf100e2`, `674f701`, `e2a4077` (I-015) + `cb1f97f` (correção) + `bb43f84`, `5688e49`, `9ce825f`, `bcdffdd`, `14375ba`, `cdd8663` (registro documental e CI), preservados pelo merge |
 
 **D2 — salvar a partir da Etapa 3 apagava `ideaText` e briefing (corrigido).** Causa confirmada
 em código: os botões do stepper chamam `savePlanning({nextStage})`, e `syncPlanningFromDOM()`
@@ -51,8 +53,9 @@ da correção dos P3: 447). Faixas contratuais: `fast` 34, `smoke` 30. Módulos 
 `test_studio_ui_sync` 9, `test_studio_readiness` 15, `test_run_tests` 47 — todos OK.
 `python tools/video_studio.py --check` executado (reprova por bash, como esperado).
 `node --check` limpo em `app.js`, `planning.js` e `ui-sync.js`; `git diff --check` limpo.
-**Não executados:** tiers `--fast` e `--render` (o render HyperFrames continua impossível nesta
-estação, D1) e o CI do push não foi conferido (sem `gh` e sem sessão de GitHub neste ambiente).
+**Não executados nesta estação:** tiers `--fast` e `--render` (o render HyperFrames continua
+impossível aqui, D1) — e, à época, o CI do push não foi conferido por falta de `gh` e de
+sessão de GitHub; foi apurado depois, na seção de CI abaixo.
 
 **CI — o que reprovou e como ficou.** O primeiro run da branch já estava vermelho desde a I-015,
 embora a `main` em `1e8ef73` passasse. Foram três correções, todas de teste, nenhuma de produção:
@@ -69,10 +72,19 @@ do evento `pull_request` (`47380387346`) o ubuntu aprovou em 1h1m0s e o windows 
 pendente no fechamento desta seção. Os demais checks (Astryx, HyperFrames) passaram nos dois
 sistemas. Localmente, `--fast` no head `bcdffdd`: 529 total / 528 aprovados / 1 skip / 0 falhas.
 
-**Pendências.** (1) A revisão da PR #53 é do titular — nada foi mesclado, e a `main` segue
-intocada. (2) **D1 segue aberto**: sem bash nesta estação não há render HyperFrames; agora
-o produto reprova na readiness em vez de prometer ambiente pronto. (3) **D5 segue aberto**
-(lote de exportação vem todo pré-marcado; P3 registrado na I-015, não alterado aqui).
+**Pendências.** (1) A PR #53 foi **mesclada** pelo titular em 2026-12-04T19:20:22Z (merge commit
+`b30e766`), com o CI da `main` verde no mesmo SHA; a branch remota e o worktree `i015` foram
+preservados, sem force-push e sem apagar histórico. (2) **D1 segue aberto**: sem bash nesta
+estação não há render HyperFrames; agora o produto reprova na readiness em vez de prometer
+ambiente pronto. (3) **D5 segue aberto** (lote de exportação vem todo pré-marcado; P3
+registrado na I-015, não alterado aqui).
+
+**CI da `main` após o merge (`b30e766`).** Run de push `47407260555` (`render real`): ubuntu
+`success` em 1h1m51s (19:20:28Z→20:22:19Z) e windows `success` em 46m13s (19:20:28Z→20:06:41Z).
+Run `47407260496` (Astryx): `success` nos dois sistemas. O workflow `HyperFrames 0.9.103` **não
+roda em push** — o gatilho é só `pull_request` e `workflow_dispatch` — e passou nos dois
+sistemas na PR; `Validar contratos da platform` e `Validar piloto Temporal` são filtrados por
+caminho e não foram acionados. Ausência de check não é falha.
 
 ## Integrações da `main` entre 02 e 03/12/2026 (#40, #48, #46, #47, #49)
 

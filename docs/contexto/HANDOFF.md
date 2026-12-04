@@ -4,9 +4,12 @@
 
 - **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`
   em 04/12/2026. Branch `codex/i015-homologacao-operacional`, worktree
-  `<RAIZ>/.workspace/worktrees/i015`, à frente da `main` com `bf100e2`, `674f701`, `e2a4077`
-  (I-015), `cb1f97f` (correção dos P3) e commits de registro documental. Push normal, sem force;
-  `main` intocada; nada mesclado, publicado, agendado ou implantado.
+  `<RAIZ>/.workspace/worktrees/i015`, com `bf100e2`, `674f701`, `e2a4077` (I-015), `cb1f97f`
+  (correção dos P3) e seis commits de registro documental e de CI. Push normal, sem force;
+  nada publicado, agendado ou implantado.
+- **Integração:** PR **#53** mesclada pelo titular em 2026-12-04T19:20:22Z, merge commit
+  `b30e76604f4d03a3e7f11a684b3f258eccc90071` (10 commits preservados); branch remota e worktree
+  `i015` mantidos, sem force-push.
 
 **O que mudou (`cb1f97f`):** 10 arquivos, +317 / −27.
 
@@ -40,14 +43,14 @@ guia do painel do Video Studio.
   (1h0m42s)**; no run do evento `pull_request` (`47380387346`), ubuntu aprovado em 1h1m0s e
   windows pendente no fechamento. Astryx e HyperFrames passaram nos dois sistemas. `--fast`
   local no head `bcdffdd`: 529 / 528 aprovados / 1 skip / 0 falhas.
-- **Pendências:** (1) revisão da **PR #53** é do titular — nada mesclado; (2) **D1** aberto
-  (ambiente sem bash: render HyperFrames impossível); (3) **D5** aberto (lote de exportação todo
-  pré-marcado). Nenhuma delas foi contornada por relaxamento de teste.
-- **Próxima ação segura:** revisar a **PR #53**
-  (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53>, Draft, base `main`, head
-  `codex/i015-homologacao-operacional`) e decidir sobre merge — decisão do titular. O texto
-  abaixo permanece como registro do corpo efetivamente usado na criação.
-  → "Create draft pull request". Depois, revisar e **não** mesclar sem decisão do titular.
+- **Pendências:** (1) **D1** aberto (ambiente sem bash: render HyperFrames impossível);
+  (2) **D5** aberto (lote de exportação todo pré-marcado). Nenhuma delas foi contornada por
+  relaxamento de teste. A revisão e o merge da PR #53, antes pendentes, foram concluídos.
+- **Próxima ação segura:** atacar **D1** — instalar Git for Windows (ou apontar `BASH`) nesta
+  estação e rodar uma produção real de `demo-marca-salao` (MP4 + narração TXT +
+  `delivery-manifest.json`, com `ffprobe` confirmando ausência de faixa de áudio). A PR #53
+  **já foi mesclada** (`b30e766`) com o CI da `main` verde; nada mais depende dela.
+  O texto abaixo permanece como registro do corpo efetivamente usado na criação.
 
   **Título:** `fix(studio): corrige D2, D3 e D4 da homologação I-015 e torna a readiness honesta`
 
