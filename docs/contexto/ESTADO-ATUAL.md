@@ -1,15 +1,47 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `f8f12093a49cd02a463b8c8500ceb77bb446ed74`
-(merge da PR #55, 2026-12-05T02:05:11Z), conferido por `git fetch --prune` + API do GitHub
-nesta estação em 05/12/2026 (missão I-016F). Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466`
+(merge da PR #56, 2026-12-05T20:58:58Z), conferido por `git fetch --prune` + API do GitHub
+nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cabeçalho:
+`f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55, 2026-12-05T02:05:11Z),
 `b30e76604f4d03a3e7f11a684b3f258eccc90071` (merge da PR #53, 2026-12-04T19:20:22Z),
 `1e8ef73a2cffad170df147023f4e6bf19f409e2b` (merge da PR #52, 2026-12-04) e
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
+
+1. **PR #56 mesclada** pelo titular (autorização específica) em 2026-12-05T20:58:58Z como
+   merge commit `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (pais `f8f12093` + `3a454b12`;
+   **árvore do merge == árvore da head**; diff head..main: 0 arquivos). Un-Draft via GraphQL
+   `markPullRequestReadyForReview` com pré-flight: drift zero, head inalterado, 6/6 checks
+   verdes. Branch remota `docs/i016f-fechamento-homologacao` preservada.
+2. **CI da rodada, todo verde com `attempt=1` e zero reruns:** pré-merge no head `3a454b12`
+   — 6 checks (HyperFrames ubuntu 2,0 min / windows 8,1 min; render real ubuntu 51,0 e 51,5
+   min / windows 72,9 e 55,1 min; suítes PR `47561123549`, push `47561082755`, HF
+   `47561123542`). Pós-merge na `main` — run `47568523502` (push): render real ubuntu
+   61,6 min / windows 73,0 min, 2/2 success. O flake intermitente só-Windows não se
+   reproduziu em nenhum dos 12 jobs observados.
+3. **Ambiente encerrado com autorização:** worktree `i016f` removida (preflight de 4
+   condições, `git worktree remove` sem `--force`); worktree `i015` encerrada em seguida —
+   o patch não commitado do `env.sh` foi **preservado antes** em
+   `<RAIZ>/.workspace/archives/i015/` (diff +25 linhas, snapshot, manifesto com sha256;
+   `git apply --check` validou que continua re-aplicável) e a branch local
+   `codex/i015-homologacao-operacional` permanece em `cdd8663`, ancestral da `main`.
+   Dumps Crashpad e logs `i015/`, `i016/`, `i016d1/`, `i016d2/`, `i016f/` intocados;
+   checkout principal não modificado.
+4. **R3 encerrado por decisão do titular: preservar sem promover** — coerente com a
+   auditoria T1–T5 (patch redundante na cadeia produtiva). Pendências humanas remanescentes
+   desta frente: R1 (contexto não interativo — hipótese), R4 (aprovação comercial do
+   NS-001), R5 (required checks da `main`), R7 (D5 + vetor junction).
+
 ## I-016F — fechamento técnico das homologações I-015/I-016 (05/12/2026)
+
+> **Nota aditiva (05/12/2026, fechamento):** a restrição "PR Draft própria; sem merge"
+> desta seção descreve o escopo da fase de entrega. O titular autorizou un-Draft e merge
+> após a revisão, e a PR #56 foi **integrada** como `8cfaea8a` — ver a seção "I-016F —
+> integração da PR #56" acima. O texto original permanece como registro da rodada.
 
 Missão documental de consolidação sobre a branch `docs/i016f-fechamento-homologacao`
 (worktree `<RAIZ>/.workspace/worktrees/i016f`, base `f8f12093`). PR Draft própria;

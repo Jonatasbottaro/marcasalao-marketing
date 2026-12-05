@@ -1,5 +1,35 @@
 # Handoff: retomar o projeto
 
+## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
+
+- **Base:** `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da própria
+  PR #56, 2026-12-05T20:58:58Z), reconferida por `git fetch --prune` + API. Este handoff
+  fecha a rodada: nada pendente de execução técnica nesta frente.
+- **O que se integrou:** a PR Draft #56 (branch `docs/i016f-fechamento-homologacao`,
+  head `3a454b12`, 9 arquivos, +725/−12) recebeu autorização específica do titular,
+  foi un-Draft via GraphQL e mesclada via REST com SHA pinado — merge commit `8cfaea8a`,
+  2 pais, **árvore == árvore da head**, diff head..main 0 arquivos.
+- **CI (todo verde, `attempt=1`, zero reruns):** pré-merge 6/6 no head `3a454b12`
+  (HyperFrames ubuntu 2,0 / windows 8,1 min; render real ubuntu 51,0 e 51,5 / windows
+  72,9 e 55,1 min); pós-merge 2/2 no commit `8cfaea8a` (run `47568523502`: ubuntu
+  61,6 / windows 73,0 min). O flake intermitente só-Windows não ocorreu.
+- **Encerramento de ambiente (autorizado):** worktrees `i016f` e `i015` removidas sem
+  `--force` após preflight; patch não commitado do `env.sh` **preservado antes** em
+  `<RAIZ>/.workspace/archives/i015/` (diff, snapshot, manifesto com sha256,
+  `git apply --check` re-aplicável); branch local `codex/i015-homologacao-operacional`
+  preservada em `cdd8663` (ancestral da `main`); nenhuma branch removida; 6 dumps
+  Crashpad e logs `i015/`, `i016/`, `i016d1/`, `i016d2/`, `i016f/` intocados;
+  checkout principal não modificado (continua atrasado/sujo por decisão de estação).
+- **Riscos após o fechamento:** R1 (Chrome não interativo — hipótese, regra operacional
+  no runbook Windows), R4 (aprovação comercial inexistente; vídeo demo é prova técnica),
+  R5 (required checks da `main`), R7 (D5 + vetor junction). R2/R3/R6 encerrados ou
+  mitigados (R3 por preservação sem promoção).
+- **Próxima ação segura:** para produzir mídia, seguir
+  [../operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](../operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md)
+  em sessão desktop interativa; para causas maiores, ler §8–§9 do
+  [relatório final](../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md). Nenhuma
+  merge, publicação ou ativação de gate está autorizada por este registro.
+
 ## I-016F — fechamento técnico das homologações I-015/I-016 (05/12/2026)
 
 - **Base:** `origin/main` @ `f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55),
