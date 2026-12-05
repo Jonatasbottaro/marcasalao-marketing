@@ -1,12 +1,49 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `1e8ef73a` (reconferida por `git fetch --prune` em
-04/12/2026; merge da PR #52). A fila vigente é a **I-016** abaixo, escrita sobre a branch
-`codex/i015-homologacao-operacional` (à frente da `main`; PR própria ainda não aberta). As
-seções datadas anteriores permanecem como registro da rodada em que foram escritas; onde
-contradisserem esta, prevalece esta.
+Base deste índice: `origin/main` @ `f8f12093` (reconferida por `git fetch --prune` + API
+em 05/12/2026, missão I-016F; merge da PR #55). A fila vigente é a **I-016F** abaixo.
+A seção I-016 (04/12) foi escrita sobre a branch `codex/i015-homologacao-operacional`
+quando a PR própria ainda não existia; a **PR #53 foi criada e mesclada em
+2026-12-04T19:20:22Z** (merge `b30e766`) — a frase "PR própria ainda não aberta" do
+cabeçalho anterior era histórico apresentado como vigente e fica corrigida por esta
+nota. As seções datadas anteriores permanecem como registro da rodada em que foram
+escritas; onde contradisserem esta, prevalece esta.
+
+## I-016F — Fila após o fechamento técnico (05/12/2026)
+
+O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016F e no
+[relatório final](../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md). O que fica
+à frente, em ordem de dependência:
+
+1. **Revisão humana da PR Draft da I-016F** (branch `docs/i016f-fechamento-homologacao`,
+   base `main`). Merge e retirada do Draft exigem autorização do titular; a missão não
+   os executa.
+2. **R3 — destino do patch temporário do `env.sh`** (worktree i015, sem commit).
+   Auditado como **redundante** no caminho de produção (teste `EnvShNativeTempTest`).
+   Decisão do titular: manter como evidência ou descartar com autorização explícita.
+   Não promover sem necessidade comprovada.
+3. **R1 — Chrome em contexto não interativo** permanece não homologado (mecanismo exato
+   é hipótese). Se recorrer: instrumentar SessionId/window station/job object antes de
+   repetir tentativas; análise dos 6 dumps Crashpad preservados é opcional e exige
+   autorização. Regra operacional vigente: servidor em sessão desktop interativa
+   ([runbook Windows](../operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md)).
+4. **R7 — D5 (P3) e vetor junction** da I-015 seguem abertos (itens 3–4 da fila I-016
+   abaixo); correção exige nova frente autorizada.
+5. **R5 — governança da `main`** sem required checks/reviews (proteção opção C):
+   decisão independente do titular.
+6. **R4 — P0 comercial do NS-001** (`/conheca-a-agenda` 404, UTMs que não persistem) e
+   aprovação editorial/de marca de qualquer peça: inalterados por esta missão. O vídeo
+   demo da D2 é **prova técnica, não campanha aprovada**.
+7. **Encerramento eventual da worktree i015** (branch já mesclada): só com autorização,
+   preservando/transferindo antes o patch e as evidências dependentes.
 
 ## I-016 — Fila após a correção dos P3 (04/12/2026)
+
+> **Nota aditiva (05/12/2026, I-016F):** o item 2 abaixo ("falta apenas a produção
+> real") foi **concluído pela investigação D2 de 05/12**: job `e9dbea10e478` completed
+> em sessão desktop interativa, MP4 + narração TXT + manifesto validados, ffprobe sem
+> faixa de áudio — ver §I-016F do ESTADO-ATUAL e o relatório final. O texto original
+> é preservado como registro da rodada de 04/12.
 
 O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016. O que fica à
 frente, em ordem de dependência:

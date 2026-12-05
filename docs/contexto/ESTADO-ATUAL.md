@@ -1,14 +1,72 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `b30e76604f4d03a3e7f11a684b3f258eccc90071`
-(merge da PR #53, 2026-12-04T16:20:22-03:00), conferido por `git fetch --prune` + `git log
---first-parent --merges origin/main` nesta estação em 04/12/2026. Bases anteriores deste
-cabeçalho: `1e8ef73a2cffad170df147023f4e6bf19f409e2b` (merge da PR #52, 2026-12-04) e
+Base verificada deste cabeçalho: `origin/main` @ `f8f12093a49cd02a463b8c8500ceb77bb446ed74`
+(merge da PR #55, 2026-12-05T02:05:11Z), conferido por `git fetch --prune` + API do GitHub
+nesta estação em 05/12/2026 (missão I-016F). Bases anteriores deste cabeçalho:
+`b30e76604f4d03a3e7f11a684b3f258eccc90071` (merge da PR #53, 2026-12-04T19:20:22Z),
+`1e8ef73a2cffad170df147023f4e6bf19f409e2b` (merge da PR #52, 2026-12-04) e
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## I-016F — fechamento técnico das homologações I-015/I-016 (05/12/2026)
+
+Missão documental de consolidação sobre a branch `docs/i016f-fechamento-homologacao`
+(worktree `<RAIZ>/.workspace/worktrees/i016f`, base `f8f12093`). PR Draft própria;
+**sem merge, deploy, publicação ou agendamento**. Relatório canônico:
+[../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md);
+procedimento Windows:
+[../operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](../operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md).
+
+**O que ficou comprovado e registrado:**
+
+1. **Render real HyperFrames concluído** na investigação D2 (05/12): job `e9dbea10e478`,
+   trabalho `demo-marca-salao`, perfil `instagram-reels-video`, `completed` em ~40 s em
+   **sessão desktop interativa normal, sandbox ativo**. Check `90202ea9` `ok=true`,
+   `browserSkipped=false`; MP4 h264 1080×1920 30 fps 14 s **sem faixa de áudio**
+   (VIDEO CLEAN reverificado por ffprobe independente nesta missão); narração TXT e
+   manifesto com hashes conferidos (sha256 recomputados). Studio
+   `overallStatus=completed`, `completedCount=1`. A pendência "render real não
+   executado" da seção I-016 abaixo está **superada** por essa execução.
+2. **Diagnóstico Chrome em três camadas** (preservada a distinção): comprovado = render
+   concluído na sessão interativa; fortemente indicado = o contexto de execução do
+   processo servidor influencia a falha (`Target closed`, exit `0x80000003`
+   STATUS_BREAKPOINT nas 4 tentativas anteriores); **não comprovado** = o mecanismo
+   exato do contexto não interativo. Contextos não interativos **não homologados**.
+3. **Patch temporário do `env.sh` (worktree i015) auditado: REDUNDANTE** no caminho de
+   produção — o MSYS2 converte TEMP/TMP/TMPDIR automaticamente ao spawnar o node nativo
+   (testes controlados T1–T5). A afirmação "necessário" do complemento D2 foi retificada
+   por nota aditiva. Não promovido, não removido da i015; teste de regressão
+   `EnvShNativeTempTest` adicionado a `tools/tests/test_render_hyperframes.py`
+   (11 casos: 10 ok + 1 skip habitual).
+4. **Contagens reconciliadas sem contradição:** smoke 444 (baseline I-015) → 447
+   (pós C1–C3) → 458 → 459 (final I-016, `cb1f97f`); contratos pinam módulos, não casos.
+5. **Riscos R1–R7 registrados** no relatório final (Chrome não interativo; execução
+   Windows limitada; destino do patch; campanha comercial não aprovada; `main` sem
+   required checks; evidências locais não portáteis; D5 + vetor junction da I-015).
+6. **Correções documentais simples:** cabeçalho de `PROXIMOS-PASSOS` dizia "PR própria
+   ainda não aberta" (superado pelo merge da #53); nota datada no runbook HF-001
+   corrigindo a afirmação de que o `env.sh` sobrescreve HOME/USERPROFILE (o commitado
+   não redireciona).
+
+**Testes executados nesta missão (05/12, worktree i016f):** `test_render_hyperframes`
+11 casos (10 ok, 1 skip), `test_run_tests` 47 ok, probes T1–T5 da Fase B, recomputação
+de hashes e ffprobe. **Não executados:** tiers `--fast`/`--render` completos e qualquer
+novo render (proporcionalidade; render real já comprovado). Resultados de I-015/I-016
+citados acima são históricos, com seus SHAs próprios.
+
+**Pendências desta frente:** revisão/merge da PR Draft (autorização do titular); R3
+(destino do patch), R4 (aprovação comercial), R5 (required checks), R7 (D5/junction) —
+detalhes e responsáveis no relatório final §8–§9. Evidências brutas em
+`.workspace/logs/i015|i016d1|i016d2|i016f/` — locais, não sincronizam.
+
 ## I-016 — correção dos P3 da homologação I-015 (D2, D3, D4) — 04/12/2026
+
+> **Nota aditiva (05/12/2026, I-016F):** as frases desta seção de que o render real
+> "segue não executado nesta estação" descrevem o estado de 04/12 e foram **superadas**
+> pela investigação D2 de 05/12 (job `e9dbea10e478` completed em sessão interativa) —
+> ver a seção I-016F acima e o relatório final. O texto original é preservado como
+> registro da rodada.
 
 Missão técnica sobre a branch `codex/i015-homologacao-operacional` (worktree
 `<RAIZ>/.workspace/worktrees/i015`), nascida sobre `origin/main` `1e8ef73`. A PR própria é a
