@@ -31,8 +31,9 @@ guia do painel do Video Studio.
   `node --check` e `git diff --check` limpos. No painel (porta 8792): Conta muda de
   "Clínica Vital" para "Marca Salão" ao abrir `demo-marca-salao`; salvar pela Etapa 3 no mesmo
   tick do "Reabrir" preserva `ideaText` e `briefing.objective`; editar e salvar persiste.
-  **Não executados:** `--render` nesta estação (sem bash, D1); o CI foi apurado à parte, no item
-  de CI abaixo.
+  **Não executados:** `--render` nesta estação (produção de mídia fora do escopo autorizado);
+  o ambiente já dispõe de bash portátil em `<RAIZ>/.workspace/tools/gitbash` — ver D1 nas
+  pendências. O CI foi apurado à parte, no item de CI abaixo.
 - **CI — apurado e corrigido (04/12/2026):** a branch estava vermelha desde a I-015 enquanto a
   `main` em `1e8ef73` passava. Três correções, só de teste: `bcdffdd`
   (`test_candidates_derivam_do_git_do_path` assumia Windows;
@@ -43,14 +44,20 @@ guia do painel do Video Studio.
   (1h0m42s)**; no run do evento `pull_request` (`47380387346`), ubuntu aprovado em 1h1m0s e
   windows pendente no fechamento. Astryx e HyperFrames passaram nos dois sistemas. `--fast`
   local no head `bcdffdd`: 529 / 528 aprovados / 1 skip / 0 falhas.
-- **Pendências:** (1) **D1** aberto (ambiente sem bash: render HyperFrames impossível);
-  (2) **D5** aberto (lote de exportação todo pré-marcado). Nenhuma delas foi contornada por
-  relaxamento de teste. A revisão e o merge da PR #53, antes pendentes, foram concluídos.
-- **Próxima ação segura:** atacar **D1** — instalar Git for Windows (ou apontar `BASH`) nesta
-  estação e rodar uma produção real de `demo-marca-salao` (MP4 + narração TXT +
-  `delivery-manifest.json`, com `ffprobe` confirmando ausência de faixa de áudio). A PR #53
+- **Pendências:** (1) **D1 reavaliado** — não é bloqueio de ambiente: há Git Bash portátil em
+  `<RAIZ>/.workspace/tools/gitbash` (`bash.exe` 5.2.37, MINGW64) e, com `BASH` apontando para
+  ele, `python tools/video_studio.py --check --json` devolve `ready: true`; o que falta é a
+  produção real com render HyperFrames, que é produção de mídia e depende de autorização do
+  titular; (2) **D5** aberto (lote de exportação todo pré-marcado). Nenhuma delas foi contornada
+  por relaxamento de teste. A revisão e o merge da PR #53, antes pendentes, foram concluídos.
+- **Próxima ação segura:** com autorização do titular, rodar uma produção real de
+  `demo-marca-salao` com render HyperFrames nesta estação, usando
+  `BASH=<RAIZ>/.workspace/tools/gitbash/bin/bash.exe` — MP4 + narração TXT +
+  `delivery-manifest.json`, com `ffprobe` confirmando ausência de faixa de áudio. A PR #53
   **já foi mesclada** (`b30e766`) com o CI da `main` verde; nada mais depende dela.
-  O texto abaixo permanece como registro do corpo efetivamente usado na criação.
+  O texto abaixo permanece como registro do corpo efetivamente usado na criação; nele, a frase
+  sobre D1 reflete o que se sabia à época e foi superada pela reavaliação de 04/12/2026
+  (bash portátil disponível, `ready: true` com `BASH`).
 
   **Título:** `fix(studio): corrige D2, D3 e D4 da homologação I-015 e torna a readiness honesta`
 
