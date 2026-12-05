@@ -14,11 +14,15 @@ frente, em ordem de dependência:
 1. **I-016 encerrada e integrada.** A PR #53 foi mesclada pelo titular em 2026-12-04T19:20:22Z
    (merge commit `b30e766`, base `main`, head `codex/i015-homologacao-operacional`), com o CI
    da `main` verde no mesmo SHA: `render real` ubuntu 1h1m51s e windows 46m13s, Astryx verde nos
-   dois sistemas. Nada pendente nesta frente; D1 e D5 seguem abaixo, intactos.
-2. **D1 (P1, ambiente) — render HyperFrames.** Continua impossível nesta estação: o motor exige
-   shell POSIX e não há Git Bash nem WSL. Desbloqueio: instalar Git for Windows (ou apontar
-   `BASH`) e então rodar uma produção real de `demo-marca-salao` — MP4 + narração TXT +
-   `delivery-manifest.json`, com `ffprobe` confirmando ausência de faixa de áudio.
+   dois sistemas. Nada pendente nesta frente; D1 foi reavaliado (item 2) e D5 segue abaixo.
+2. **D1 (P1, ambiente) — render HyperFrames.** **Reavaliado em 04/12/2026:** não é bloqueio de
+   ambiente. Existe Git Bash portátil em `<RAIZ>/.workspace/tools/gitbash` (`bash.exe` 5.2.37,
+   MINGW64, criado em 02/12/2026); com `BASH` apontando para ele, `python tools/video_studio.py
+   --check --json` devolve `ready: true`. Falta apenas a produção real: rodar `demo-marca-salao`
+   com render HyperFrames — MP4 + narração TXT + `delivery-manifest.json`, com `ffprobe`
+   confirmando ausência de faixa de áudio. É produção de mídia e exige autorização do titular.
+   O `PATH` local não foi alterado; se a estação quiser dispensar a variável `BASH`, registrar o
+   bash portátil no `PATH` do processo da tarefa (nunca permanentemente).
 3. **D5 (P3) — lote de exportação vem todo pré-marcado.** `video` e `hyperframes` do mesmo
    perfil entram marcados por padrão no modal "Exportar em lote", com risco de render
    duplicado do mesmo destino. Não foi alterado nesta rodada (fora do escopo autorizado).

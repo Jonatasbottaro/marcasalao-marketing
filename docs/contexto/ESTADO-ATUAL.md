@@ -43,19 +43,21 @@ Verificado: com "Clínica Vital" selecionada e `demo-marca-salao` aberto, a Cont
 
 **D4 — `--check` dizia "Ambiente pronto" sem bash (corrigido).** `check_readiness()` ganhou o
 item `bash` quando `renderers/hyperframes/node_modules/hyperframes` existe, usando
-`render_hyperframes.bash_check()`. Nesta estação o resultado passou a ser `ready: false` com
-ids `['python','node','platformBuild','ffmpeg','ffprobe','bash']` e resumo "Ambiente incompleto:
-faltam Git Bash (motor HyperFrames)." — a incompletude aparece antes da fila, não no job.
+`render_hyperframes.bash_check()`. Sem `BASH` configurado, o resultado nesta estação é `ready: false`
+com ids `['python','node','platformBuild','ffmpeg','ffprobe','bash']` e resumo "Ambiente incompleto:
+faltam Git Bash (motor HyperFrames)." — a incompletude aparece antes da fila, não no job. Com
+`BASH` apontando para o bash portável descrito em D1, o mesmo comando devolve `ready: true`.
 
 **Testes executados nesta estação (04/12/2026, HEAD `cb1f97f`).** `python tools/run_tests.py
 --smoke --json` → **459 total / 458 aprovados / 0 falhas / 0 erros / 1 skip / 125,7 s** (antes
 da correção dos P3: 447). Faixas contratuais: `fast` 34, `smoke` 30. Módulos isolados:
 `test_studio_ui_sync` 9, `test_studio_readiness` 15, `test_run_tests` 47 — todos OK.
-`python tools/video_studio.py --check` executado (reprova por bash, como esperado).
+`python tools/video_studio.py --check` executado (reprova por bash sem `BASH`, como esperado).
 `node --check` limpo em `app.js`, `planning.js` e `ui-sync.js`; `git diff --check` limpo.
-**Não executados nesta estação:** tiers `--fast` e `--render` (o render HyperFrames continua
-impossível aqui, D1) — e, à época, o CI do push não foi conferido por falta de `gh` e de
-sessão de GitHub; foi apurado depois, na seção de CI abaixo.
+**Não executados nesta estação:** tiers `--fast` e `--render` — o tier de render não foi rodado
+aqui porque a rodada não incluía produção de mídia (D1), embora o bash portátil já exista em
+`<RAIZ>/.workspace/tools/gitbash` — e, à época, o CI do push não foi conferido por falta de
+`gh` e de sessão de GitHub; foi apurado depois, na seção de CI abaixo.
 
 **CI — o que reprovou e como ficou.** O primeiro run da branch já estava vermelho desde a I-015,
 embora a `main` em `1e8ef73` passasse. Foram três correções, todas de teste, nenhuma de produção:
@@ -74,10 +76,14 @@ sistemas. Localmente, `--fast` no head `bcdffdd`: 529 total / 528 aprovados / 1 
 
 **Pendências.** (1) A PR #53 foi **mesclada** pelo titular em 2026-12-04T19:20:22Z (merge commit
 `b30e766`), com o CI da `main` verde no mesmo SHA; a branch remota e o worktree `i015` foram
-preservados, sem force-push e sem apagar histórico. (2) **D1 segue aberto**: sem bash nesta
-estação não há render HyperFrames; agora o produto reprova na readiness em vez de prometer
-ambiente pronto. (3) **D5 segue aberto** (lote de exportação vem todo pré-marcado; P3
-registrado na I-015, não alterado aqui).
+preservados, sem force-push e sem apagar histórico. (2) **D1 reavaliado — não é mais bloqueio de
+ambiente.** A frase anterior ("sem bash nesta estação não há render HyperFrames") estava errada:
+existe um Git Bash portátil em `<RAIZ>/.workspace/tools/gitbash` (`bash.exe` 5.2.37, MINGW64,
+criado em 02/12/2026), só não registrado no `PATH` nem no registro do Windows. Conferido em
+04/12/2026: com `BASH` apontando para ele, `python tools/video_studio.py --check --json` devolve
+`ready: true` e o item `bash` fica `ok: true`. O que segue **não executado** nesta estação é um
+render HyperFrames real — produção de mídia, que depende de autorização do titular. (3) **D5
+segue aberto** (lote de exportação vem todo pré-marcado; P3 registrado na I-015, não alterado aqui).
 
 **CI da `main` após o merge (`b30e766`).** Run de push `47407260555` (`render real`): ubuntu
 `success` em 1h1m51s (19:20:28Z→20:22:19Z) e windows `success` em 46m13s (19:20:28Z→20:06:41Z).
