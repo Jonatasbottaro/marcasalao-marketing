@@ -60,6 +60,16 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   PRs #36–#38 existem e seguem Draft; CI verde nos SHAs finais das três PRs (10/10, 6/6,
   8/8); H.264 sintético e
   auditoria estrita de mídia bloqueados.
+- **Adendo I-016F (05/12/2026, branch `docs/i016f-fechamento-homologacao`):** fechamento
+  técnico das homologações I-015/I-016 — render real comprovado em sessão desktop
+  interativa (job `e9dbea10e478`, sandbox ativo, VIDEO CLEAN reverificado), patch
+  temporário do `env.sh` auditado como **redundante** (não promovido, preservado na
+  worktree i015, com teste de regressão), procedimento Windows versionado e riscos
+  R1–R7 registrados. Ver
+  [auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md)
+  e [operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md).
+  Contextos não interativos seguem **não homologados**; o vídeo demo é prova técnica,
+  não campanha aprovada. PR Draft própria; sem merge, deploy ou publicação.
 - **Estado técnico consolidado:** [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md).
 - **Inventário e situação de cada documento:** [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
 - **Regras de manutenção documental:** [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md).
@@ -115,6 +125,8 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens reconferidas na base deste índice |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
 | Operação do Studio (CLI + painel + ZIP) | [../tools/produce/README.md](../tools/produce/README.md) | Inclui multiformato, cortes, Motion, biblioteca |
+| Execução Windows do HyperFrames/Studio (procedimento validado) | [operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md) | Sessão desktop interativa obrigatória para render; diagnóstico Chrome/bash; contextos não interativos não homologados |
+| Fechamento das homologações I-015/I-016 (I-016F) | [auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md) | Render real comprovado, patch env.sh redundante, riscos R1–R7; evidências brutas locais em `.workspace/` |
 | Render local / adaptador / determinismo | [../tools/render/README.md](../tools/render/README.md) | Limites de determinismo documentados lá |
 | Portal de revisão | [../05-review-portal/README.md](../05-review-portal/README.md) | **Gerado** por `tools/review_dashboard.py`; não editar à mão |
 | Calendário editorial e matriz UTM | [../04-legendas/calendario-editorial.md](../04-legendas/calendario-editorial.md) | **Gerado** por `tools/campaign_calendar.py`; não editar à mão |

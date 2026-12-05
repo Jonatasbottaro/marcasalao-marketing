@@ -1,5 +1,7 @@
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -135,6 +137,45 @@ class BashResolutionTest(unittest.TestCase):
             ok, detail = render_hyperframes.bash_check()
         self.assertFalse(ok)
         self.assertIn('bash', detail)
+
+
+class EnvShNativeTempTest(unittest.TestCase):
+    """I-016F: processos nativos (Node/Chrome) nao resolvem caminhos MSYS (/c/...).
+
+    O env.sh commitado exporta TEMP em forma POSIX; o MSYS2 converte a variavel
+    ao spawnar o node nativo. Este teste fixa o invariante de que o TEMP chega
+    ao node em forma Windows e o mkdtemp do perfil funciona — sem precisar de
+    conversao manual via cygpath no env.sh.
+    """
+
+    def test_temp_chega_ao_node_em_forma_nativa(self):
+        if os.name != 'nt':
+            raise unittest.SkipTest('conversao MSYS so se aplica no Windows')
+        runtime = os.path.join(REPO_ROOT, 'renderers', 'hyperframes',
+                               'node_modules', 'hyperframes')
+        if not os.path.isdir(runtime):
+            raise unittest.SkipTest('runtime HyperFrames nao instalado nesta estacao')
+        try:
+            bash = render_hyperframes._resolve_bash()
+        except render_hyperframes.render_local.InputFileError as exc:
+            raise unittest.SkipTest(f'bash indisponivel: {exc}')
+        if not shutil.which('node'):
+            raise unittest.SkipTest('node indisponivel no PATH')
+        node_script = (
+            'const fs=require("fs"),os=require("os");'
+            'const d=fs.mkdtempSync(os.tmpdir()+"/i016f-probe-");'
+            'fs.rmdirSync(d);'
+            'console.log(JSON.stringify({temp:process.env.TEMP,tmpdir:os.tmpdir()}))'
+        )
+        script = ("source renderers/hyperframes/config/env.sh && node -e '"
+                  + node_script + "'")
+        result = subprocess.run([bash, '-c', script], cwd=REPO_ROOT,
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0,
+                         f'env.sh/node falhou: {result.stderr[-800:]}')
+        payload = json.loads(result.stdout.strip().splitlines()[-1])
+        self.assertRegex(payload['temp'], r'^[A-Za-z]:[\\/]')
+        self.assertRegex(payload['tmpdir'], r'^[A-Za-z]:[\\/]')
 
 
 if __name__ == '__main__':

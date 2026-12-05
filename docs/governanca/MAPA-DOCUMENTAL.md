@@ -294,3 +294,24 @@ HF-005.9 e não o estado atual. #36, #37 e #38 foram mescladas em 30/11–01/12 
 03/12 03:18Z), #47 (`4057729`, 03/12 11:44Z) e #49 (`402670164`, 03/12 14:25Z). A pilha
 `renderers/hyperframes/` está portanto integrada; o que segue aberto é a **aprovação
 editorial** — NS-001 HF v1 continua `internal-draft` e gates verdes não aprovam conteúdo.
+
+## 15. Adendo — I-016F: fechamento das homologações I-015/I-016 (05/12/2026)
+
+Rodada documental de fechamento na branch `docs/i016f-fechamento-homologacao` (worktree
+`<RAIZ>/.workspace/worktrees/i016f`, base `origin/main` `f8f12093`, merge da PR #55).
+Entrada canônica:
+[../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md` | Consolidação I-015 → I-016 → D2 → I-016F: resultado técnico, diagnóstico Chrome (comprovado/indicado/não comprovado), auditoria do patch env.sh, reconciliação 444/447/459, riscos R1–R7, parecer GO COM RESSALVAS | propria | **novo/vigente na branch** | evidências brutas citadas são locais (`.workspace/logs/i015|i016d1|i016d2|i016f/`), não versionadas |
+| `docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md` | Procedimento Windows validado: pré-requisitos com versões medidas, sessão desktop interativa, inicialização, produção, validação ffprobe/hashes, diagnóstico Target closed/STATUS_BREAKPOINT, limitações | propria | **novo/vigente na branch** | complementa o runbook HF-001 e o guia do painel; contextos não interativos não homologados; nunca desativar sandbox |
+| `tools/tests/test_render_hyperframes.py` | + `EnvShNativeTempTest`: invariante de que o TEMP chega ao node em forma Windows com o env.sh commitado (patch cygpath redundante) | propria | vigente na branch | módulo já existente na faixa fast; contratos de módulos inalterados |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md` | Estado, fila e retomada I-016F | propria | vigente | seções aditivas; cabeçalhos de base atualizados; "PR própria ainda não aberta" e "render real não executado" marcados como superados (D2/PR #53) |
+| `docs/README.md` | Entrada central | propria | vigente | adendo I-016F + duas linhas de fonte canônica |
+| `docs/migracao-hyperframes/RUNBOOK-OPERACIONAL.md` | Runbook HF-001 | propria | vigente + nota datada | correção: o env.sh commitado **não** sobrescreve HOME/USERPROFILE (a regra de não fazer source interativo permanece pelos demais exports) |
+
+Nenhum documento existente foi movido; contradições receberam nota datada sem apagar o
+registro original. Dumps Crashpad, patch temporário do env.sh (worktree i015), logs e a
+entrega demo permanecem em `.workspace/` — **não sincronizam por Git**; preservação e
+descarte exigem autorização do titular.

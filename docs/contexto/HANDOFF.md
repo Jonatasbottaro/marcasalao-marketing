@@ -1,5 +1,46 @@
 # Handoff: retomar o projeto
 
+## I-016F — fechamento técnico das homologações I-015/I-016 (05/12/2026)
+
+- **Base:** `origin/main` @ `f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55),
+  reconferida por `git fetch --prune` + API em 05/12/2026. Branch
+  `docs/i016f-fechamento-homologacao`, worktree `<RAIZ>/.workspace/worktrees/i016f`.
+  Push normal, sem force; PR **Draft própria**; nada mesclado, publicado, agendado ou
+  implantado por esta missão.
+- **O que mudou (documental + 1 teste):** criados
+  `docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md` (consolidação, diagnóstico
+  Chrome em três camadas, auditoria do patch, riscos R1–R7, parecer **GO COM RESSALVAS**)
+  e `docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md` (procedimento Windows validado);
+  `EnvShNativeTempTest` em `tools/tests/test_render_hyperframes.py`; notas aditivas em
+  `docs/README.md`, `MAPA-DOCUMENTAL.md` §15, `ESTADO-ATUAL.md` (cabeçalho + seção I-016F),
+  `PROXIMOS-PASSOS.md` (cabeçalho corrigido + fila I-016F) e nota datada no runbook HF-001
+  (env.sh commitado **não** redireciona HOME/USERPROFILE).
+- **Fatos consolidados:** render real comprovado na D2 (job `e9dbea10e478`, ~40 s, sessão
+  desktop interativa, sandbox ativo); VIDEO CLEAN reverificado por ffprobe independente
+  (1 vídeo / 0 áudio, 1080×1920 30 fps 14 s); hashes do MP4
+  (`52806609…`) e da narração (`ff7fc2d6…`) recomputados e conferidos; check `90202ea9`
+  todo ok; Studio `overallStatus=completed`. Patch temporário do env.sh (worktree i015)
+  classificado **redundante** por testes T1–T5 — não promovido, não removido; a afirmação
+  "necessário" do complemento D2 foi retificada por nota aditiva. Contagens 444/447/459
+  reconciliadas sem contradição (SHAs diferentes).
+- **Validações reais desta missão (05/12, worktree i016f):** `test_render_hyperframes`
+  11 casos (10 ok + 1 skip habitual de symlink), `test_run_tests` 47 ok, probes T1–T5,
+  sha256 + ffprobe. **Não executados:** `--fast`/`--render` completos e novo render
+  (proporcionalidade — render real já comprovado; checks de outro SHA não validam o
+  commit novo).
+- **Preservado (não tocar sem autorização):** worktree i015 intacta com o patch env.sh
+  sem commit; 6 dumps Crashpad e logs `i016d1/`/`i016d2/`; evidências `i015/`/`i016f/`;
+  checkout principal não tocado (defasado, sujo pré-existente de outra sessão); branch
+  remota da I-015 preservada.
+- **Pendências:** revisão/merge da PR Draft (titular); R3 destino do patch; R1 contextos
+  não interativos não homologados; R4 aprovação comercial (vídeo demo é prova técnica);
+  R5 required checks da `main`; R7 D5 + vetor junction. Todas detalhadas no relatório
+  final §8–§9.
+- **Próxima ação segura:** ler o relatório final e o runbook Windows; para produzir,
+  seguir o runbook em **sessão desktop interativa** com `BASH` apontando para o bash
+  portátil; para revisar a PR, usar o diff da branch `docs/i016f-fechamento-homologacao`.
+  Nenhuma ação de merge/publicação é autorizada por este handoff.
+
 ## I-016 — correção dos P3 da homologação I-015 (04/12/2026)
 
 - **Base:** `origin/main` @ `1e8ef73a` (merge da PR #52), reconferida por `git fetch --prune`

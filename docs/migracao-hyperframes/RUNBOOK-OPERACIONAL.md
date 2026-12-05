@@ -14,9 +14,16 @@ bash renderers/hyperframes/scripts/hf-project.sh <dir-do-projeto> <comando>
 ```
 
 - **Nunca** rodar `npx hyperframes` cru (usa caches fora de `<RAIZ>`).
-- **Nunca** fazer `source config/env.sh` em shell interativo: ele sobrescreve
-  `HOME`/`USERPROFILE` para confinar caches e **quebra a identidade Git da sessão**.
-  O env é propriedade dos wrappers.
+- **Nunca** fazer `source config/env.sh` em shell interativo: ele exporta caches,
+  `TEMP`/`TMP` e variáveis do motor para confinar a execução em `<RAIZ>`, alterando o
+  ambiente da sessão. O env é propriedade dos wrappers.
+  **Nota datada (05/12/2026, I-016F):** a redação anterior afirmava que o env.sh
+  sobrescreve `HOME`/`USERPROFILE` e "quebra a identidade Git da sessão". Isso não
+  corresponde ao `env.sh` commitado verificado nesta base: ele **não** redireciona
+  `HOME`/`USERPROFILE` (comentário normativo no próprio arquivo — o Chrome 158 trava
+  com perfil redirecionado); os caches são confinados por `HYPERFRAMES_CACHE_DIR`,
+  `TEMP`/`TMP` e `XDG_CACHE_HOME`. A regra de não fazer source interativo permanece
+  válida pelos demais exports.
 
 ## Ciclo de produção (caminho novo)
 
