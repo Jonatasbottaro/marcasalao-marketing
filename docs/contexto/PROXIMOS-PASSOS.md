@@ -1,7 +1,9 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `f8f12093` (reconferida por `git fetch --prune` + API
-em 05/12/2026, missão I-016F; merge da PR #55). A fila vigente é a **I-016F** abaixo.
+Base deste índice: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da
+PR #56, 2026-12-05T20:58:58Z; reconferida por `git fetch --prune` + API em 05/12/2026,
+fechamento da I-016F). Base anterior: `f8f12093` (merge da PR #55). A fila vigente é a
+**I-016F** abaixo, com os itens 1, 2 e 7 **concluídos** na rodada de integração.
 A seção I-016 (04/12) foi escrita sobre a branch `codex/i015-homologacao-operacional`
 quando a PR própria ainda não existia; a **PR #53 foi criada e mesclada em
 2026-12-04T19:20:22Z** (merge `b30e766`) — a frase "PR própria ainda não aberta" do
@@ -10,6 +12,16 @@ nota. As seções datadas anteriores permanecem como registro da rodada em que f
 escritas; onde contradisserem esta, prevalece esta.
 
 ## I-016F — Fila após o fechamento técnico (05/12/2026)
+
+> **Nota aditiva (05/12/2026, integração):** os itens **1** (revisão/merge da PR),
+> **2** (destino do patch — R3) e **7** (encerramento da worktree i015) foram
+> **concluídos na mesma tarde de 05/12** por autorização específica do titular:
+> PR #56 un-Draft + merge como `8cfaea8a` (CI pré 6/6 e pós-merge 2/2, todo verde
+> `attempt=1`, zero reruns); patch preservado sem promoção em
+> `<RAIZ>/.workspace/archives/i015/` (re-aplicável) e worktrees `i015`/`i016f`
+> removidas com preflight; branches remotas e evidências (dumps, logs) intocadas.
+> A fila vigente desta frente passa a ser **3–6**. Detalhe em
+> [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §"Integração da PR #56".
 
 O que a missão **já entregou** está em [ESTADO-ATUAL.md](ESTADO-ATUAL.md) §I-016F e no
 [relatório final](../auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md). O que fica
