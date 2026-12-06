@@ -1,14 +1,23 @@
-3ee2c3c52933a0813b27fa359b52197f9fdad3cefaec93c59fcfc8129689e158 *00-INDICE.md
-550a3f68c446dc3672ab4d3a5b171fdfce8d8e263e431125ef210328370b9b29 *01-briefing-e-plano.md
-1c5ff74362c690ecadd8928e32de5ce7630053d861b914a78d260d56e34a2f22 *02-roteiro-visual.md
-77cd5e0e272af4d7fca423a98b934cc5c8bc5e9a59fb23f92f9fb25ff8a67b75 *03-narracao.txt
-d649a4f920f6ad89b21cc154609c696d1e78b92fe55466f5b2f244658508dbc9 *04-mp4-candidato.status.md
-7510185800202e35cecb1f29955fbecfab3df970787acc90e565b66993e2d9bd *05-legenda-facebook.txt
-438c461ec59e4d60a66b8aed54f100ca3eaf3c710ffac51394d41f937d3bb327 *06-legenda-instagram.txt
-e79f6e44b7db6eeacfa421294283c8767e1ecad07db038ba8290c664d893b138 *07-cta-e-destinos.md
-e1d7c78a96f53e119b39126943a7527bcebc55e61b1f0c8ec86a2dc2a416eb4a *08-midias-e-licencas.md
-2826c1fda51872ee5436640bc11b753c888d256dabfeb11b527f6fd7fc5ab07e *09-manifesto.json
-8c0615c1d6daa870aedd2696148b823131ebc55b97ac6408023748ec6f3e6c58 *11-revisao-tecnica.md
-46193c8e75a6ec6f73e6a0b661244d753eadaf6aa014e644bb1ac81e15da0079 *12-checklist-aprovacao-humana.md
-460d47047b298df98673c99e1115e7ff83c212cc2d0385f3f90ff720235e2a15 *13-registro-de-restricoes.md
-87bd908114e713810925bbf5d71bd305d3b5912be030e0cdb344378d83de1eda *14-anexo-fluxo-studio-e-bloqueio-render.md
+# Manifesto de hashes do estado de trabalho em 05/12/2026.
+# Verificacao: sha256sum -c 10-hashes.sha256 (linhas com # sao ignoradas).
+# Portabilidade: hashes de TEXTO dependem do fim de linha da estacao
+# (core.autocrlf=true produz CRLF no checkout). A integridade canonica
+# dos textos e o blob do Git (idem em qualquer estacao); os MP4/PNG sao
+# binarios e byte-identicos em qualquer estacao. A igualdade das copias
+# do pacote com os canonicos foi provada por blob Git em 05/12/2026.
+# Nota: 03-narracao.txt e a copia da versao gerada pelo adaptador
+# (04-legendas/ na raiz), consolidada na Fase M.
+3ee2c3c52933a0813b27fa359b52197f9fdad3cefaec93c59fcfc8129689e158  00-INDICE.md
+550a3f68c446dc3672ab4d3a5b171fdfce8d8e263e431125ef210328370b9b29  01-briefing-e-plano.md
+1c5ff74362c690ecadd8928e32de5ce7630053d861b914a78d260d56e34a2f22  02-roteiro-visual.md
+4fb301fafef8a601f59552bb75a489472f38ac08e9c64aa10469963b8d459128  03-narracao.txt
+d649a4f920f6ad89b21cc154609c696d1e78b92fe55466f5b2f244658508dbc9  04-mp4-candidato.status.md
+7510185800202e35cecb1f29955fbecfab3df970787acc90e565b66993e2d9bd  05-legenda-facebook.txt
+438c461ec59e4d60a66b8aed54f100ca3eaf3c710ffac51394d41f937d3bb327  06-legenda-instagram.txt
+e79f6e44b7db6eeacfa421294283c8767e1ecad07db038ba8290c664d893b138  07-cta-e-destinos.md
+e1d7c78a96f53e119b39126943a7527bcebc55e61b1f0c8ec86a2dc2a416eb4a  08-midias-e-licencas.md
+2826c1fda51872ee5436640bc11b753c888d256dabfeb11b527f6fd7fc5ab07e  09-manifesto.json
+8c0615c1d6daa870aedd2696148b823131ebc55b97ac6408023748ec6f3e6c58  11-revisao-tecnica.md
+46193c8e75a6ec6f73e6a0b661244d753eadaf6aa014e644bb1ac81e15da0079  12-checklist-aprovacao-humana.md
+460d47047b298df98673c99e1115e7ff83c212cc2d0385f3f90ff720235e2a15  13-registro-de-restricoes.md
+87bd908114e713810925bbf5d71bd305d3b5912be030e0cdb344378d83de1eda  14-anexo-fluxo-studio-e-bloqueio-render.md
