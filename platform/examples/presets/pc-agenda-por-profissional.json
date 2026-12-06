@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-agenda-por-profissional",
+  "version": "1.0.0",
+  "name": "Agenda por profissional",
+  "category": "demonstracao-sistema",
+  "description": "Reel vertical de 45s que demonstra a agenda organizada por profissional no Marca Salao. Uma familia de pecas, N campanhas: o que muda de campanha para campanha sao os textos, o servico destacado e a captura de tela, nunca o HTML revisado.",
+  "status": "active",
+  "compatibility": {
+    "renderer": "hyperframes",
+    "minEngineVersion": "0.9.103",
+    "outputProfiles": [
+      {
+        "profileId": "facebook-reels-video",
+        "revision": 2
+      },
+      {
+        "profileId": "instagram-reels-video",
+        "revision": 2
+      },
+      {
+        "profileId": "youtube-shorts",
+        "revision": 3
+      }
+    ],
+    "capabilities": [
+      "composition-variables",
+      "native-project-render",
+      "still-preview",
+      "strict-variables",
+      "variables-file"
+    ],
+    "duration": {
+      "minMs": 40000,
+      "maxMs": 50000
+    }
+  },
+  "composition": {
+    "tenant": "marca-salao",
+    "project": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v11"
+  },
+  "scenes": [
+    {
+      "id": "abertura",
+      "name": "Abertura com a dor da agenda",
+      "narrativeFunction": "hook",
+      "durationMs": 6000
+    },
+    {
+      "id": "demonstracao",
+      "name": "Agenda filtrada por profissional",
+      "narrativeFunction": "demonstration",
+      "durationMs": 15000
+    },
+    {
+      "id": "prova",
+      "name": "Horarios livres do dia",
+      "narrativeFunction": "proof",
+      "durationMs": 12000
+    },
+    {
+      "id": "encerramento",
+      "name": "Chamada para conhecer o sistema",
+      "narrativeFunction": "cta",
+      "durationMs": 12000
+    }
+  ],
+  "parameters": [
+    {
+      "id": "titulo-abertura",
+      "label": "Titulo da abertura",
+      "type": "string",
+      "required": true,
+      "editable": true,
+      "maxLength": 60,
+      "scene": "abertura",
+      "errorMessage": "O titulo da abertura precisa ter ate 60 caracteres para caber no frame."
+    },
+    {
+      "id": "servico",
+      "label": "Servico em destaque",
+      "type": "enum",
+      "required": true,
+      "editable": true,
+      "scene": "demonstracao",
+      "options": [
+        {
+          "value": "corte",
+          "label": "Corte"
+        },
+        {
+          "value": "coloracao",
+          "label": "Coloracao"
+        },
+        {
+          "value": "hidratacao",
+          "label": "Hidratacao"
+        }
+      ],
+      "errorMessage": "Escolha um dos servicos previstos nesta preset."
+    },
+    {
+      "id": "captura-legivel",
+      "label": "Legenda da captura de tela",
+      "type": "string",
+      "required": false,
+      "editable": true,
+      "default": "Agenda do dia por profissional",
+      "maxLength": 80,
+      "scene": "demonstracao",
+      "errorMessage": "A legenda da captura deve ter ate 80 caracteres.",
+      "showForProfileIds": [
+        "facebook-reels-video",
+        "instagram-reels-video"
+      ]
+    },
+    {
+      "id": "numero-estilos",
+      "label": "Estilos registrados no periodo",
+      "type": "number",
+      "required": false,
+      "editable": true,
+      "default": 24,
+      "min": 1,
+      "max": 99,
+      "scene": "prova",
+      "errorMessage": "Informe um numero de estilos entre 1 e 99."
+    },
+    {
+      "id": "assinatura",
+      "label": "Assinatura de marca",
+      "type": "string",
+      "required": false,
+      "editable": false,
+      "default": "Marca Salao",
+      "maxLength": 24,
+      "scene": "encerramento",
+      "errorMessage": "A assinatura e fixa na preset e vem do brand-kit do tenant."
+    },
+    {
+      "id": "chamada-final",
+      "label": "Texto da chamada final",
+      "type": "string",
+      "required": true,
+      "editable": true,
+      "maxLength": 48,
+      "scene": "encerramento",
+      "errorMessage": "Use uma chamada de ate 48 caracteres sem prometer resultado.",
+      "showForProfileIds": [
+        "facebook-reels-video",
+        "instagram-reels-video",
+        "youtube-shorts"
+      ]
+    }
+  ],
+  "mediaSlots": [
+    {
+      "id": "captura-agenda",
+      "scene": "demonstracao",
+      "purpose": "Filmagem da agenda filtrada por profissional, no sistema real",
+      "acceptedTypes": [
+        "video"
+      ],
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "durationMs": {
+        "minMs": 5000,
+        "maxMs": 15000
+      },
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "source-framing",
+      "onMissing": "block",
+      "required": true
+    },
+    {
+      "id": "selo-tenant",
+      "scene": "encerramento",
+      "purpose": "Selo visual do tenant sobre o cartao final",
+      "acceptedTypes": [
+        "image"
+      ],
+      "recommended": {
+        "width": 1080,
+        "height": 1080
+      },
+      "aspectRatio": "1:1",
+      "allowedOrigins": [
+        "tenant-asset-library"
+      ],
+      "crop": "authored",
+      "onMissing": "authored-fallback",
+      "required": false
+    }
+  ]
+}

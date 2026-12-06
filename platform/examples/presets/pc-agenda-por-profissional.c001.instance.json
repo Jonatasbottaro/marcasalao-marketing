@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-agenda-por-profissional-c001",
+  "campaignId": "c-2026-12-agenda-por-profissional",
+  "presetId": "pc-agenda-por-profissional",
+  "presetVersion": "1.0.0",
+  "tenant": "marca-salao",
+  "profileIds": [
+    "facebook-reels-video",
+    "instagram-reels-video"
+  ],
+  "values": {
+    "titulo-abertura": "A agenda do dia, por profissional",
+    "servico": "corte",
+    "captura-legivel": "Horarios livres de cada profissional",
+    "numero-estilos": 32,
+    "chamada-final": "Conheca o sistema completo"
+  },
+  "media": [
+    {
+      "slotId": "captura-agenda",
+      "type": "video",
+      "path": "midia/captura-agenda.mp4",
+      "origin": "screen-capture"
+    }
+  ]
+}
