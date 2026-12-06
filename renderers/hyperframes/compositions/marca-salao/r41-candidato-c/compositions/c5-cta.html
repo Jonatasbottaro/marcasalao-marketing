@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="r41-candidato-c-c5" data-composition-duration="4">
+  <head><meta charset="UTF-8" /><title>R4.1 Candidato C — Cena 5 CTA</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="r41-candidato-c-c5" data-duration="4" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --primary: #F5C107;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 50% 30%, rgba(245,193,7,.10), transparent 40%),
+              radial-gradient(circle at 78% 78%, rgba(79,140,255,.13), transparent 36%),
+              var(--bg);
+          }
+          .c5-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .c5-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .c5-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .c5-stage { position: absolute; inset: 0; text-align: center; }
+          .c5-bar {
+            position: absolute; left: 430px; top: 640px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: center center;
+          }
+          .c5-mask { overflow: hidden; padding-bottom: 8px; }
+          .c5-pre {
+            position: absolute; left: 0; right: 0; top: 698px;
+          }
+          .c5-pre span { display: inline-block; font-size: 54px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+          .c5-name { position: absolute; left: 0; right: 0; top: 772px; }
+          .c5-name span { display: inline-block; font-size: 88px; font-weight: 700; color: var(--text); letter-spacing: -.04em; }
+          .c5-domain {
+            position: absolute; left: 0; right: 0; top: 970px;
+          }
+          .c5-domain span {
+            display: inline-block;
+            background: var(--primary); color: #121620;
+            font-size: 40px; font-weight: 700; letter-spacing: .02em;
+            padding: 22px 44px; border-radius: 999px;
+          }
+          .c5-line1 {
+            position: absolute; left: 0; right: 0; top: 1150px;
+            color: var(--muted); font-size: 32px; font-weight: 400;
+          }
+          .c5-line2 {
+            position: absolute; left: 0; right: 0; top: 1220px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="c5-header" id="c5-header" data-layout-allow-safe-zone>
+          <span class="c5-header-label">MARCA SALAO</span>
+          <span class="c5-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="c5-stage" id="c5-stage">
+          <div class="c5-bar" id="c5-bar"></div>
+          <div class="c5-mask c5-pre" data-layout-allow-overflow><span id="c5-pre">Conheça o</span></div>
+          <div class="c5-mask c5-name" data-layout-allow-overflow><span id="c5-name">Marca Salão</span></div>
+          <div class="c5-domain"><span id="c5-domain">marcasalao.com.br</span></div>
+          <div class="c5-line1" id="c5-line1" data-layout-allow-safe-zone>Agendamento online para salões de beleza</div>
+          <div class="c5-line2" id="c5-line2" data-layout-allow-safe-zone>Imagens de ambiente de demonstração</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c5-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, .35);
+            tl.fromTo("#c5-pre", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, .45);
+            tl.fromTo("#c5-name", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: "power3.out" }, .6);
+            tl.fromTo("#c5-domain", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .55, ease: "back.out(1.7)" }, 1.4);
+            tl.fromTo("#c5-line1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" }, 1.8);
+            tl.fromTo("#c5-line2", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power1.out" }, 2.1);
+            tl.to("#c5-domain", { opacity: .75, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.5);
+            tl.to("#c5-stage", { y: -60, opacity: 0, duration: .4, ease: "power2.inOut" }, 3.6);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["r41-candidato-c-c5"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

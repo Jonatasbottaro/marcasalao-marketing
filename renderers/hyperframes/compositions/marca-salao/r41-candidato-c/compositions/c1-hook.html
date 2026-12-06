@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="r41-candidato-c-c1" data-composition-duration="4">
+  <head><meta charset="UTF-8" /><title>R4.1 Candidato C — Cena 1 Hook</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="r41-candidato-c-c1" data-duration="4" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --accent: #28B463;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 78% 30%, rgba(79,140,255,.14), transparent 36%),
+              radial-gradient(circle at 14% 78%, rgba(245,193,7,.07), transparent 34%),
+              var(--bg);
+          }
+          .c1-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .c1-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .c1-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .c1-stage { position: absolute; inset: 0; }
+          .c1-kicker {
+            position: absolute; left: 120px; top: 288px;
+            color: var(--primary); font-size: 30px; font-weight: 700; letter-spacing: .14em;
+          }
+          .c1-mask { overflow: hidden; padding-bottom: 6px; }
+          .c1-mask span {
+            display: inline-block;
+            font-size: 84px; line-height: 1.08; font-weight: 700; letter-spacing: -.03em;
+            color: var(--text);
+          }
+          .c1-line-a { position: absolute; left: 120px; top: 342px; }
+          .c1-line-b { position: absolute; left: 120px; top: 452px; }
+          .c1-line-c { position: absolute; left: 120px; top: 562px; }
+          .c1-hl { position: relative; display: inline-block; z-index: 0; color: var(--primary); }
+          .c1-hl::after {
+            content: "";
+            position: absolute; left: 0; right: 0; bottom: -14px; height: 12px;
+            border-radius: 2px; background: var(--primary);
+            transform: scaleX(var(--hf-highlight-scale, 0));
+            transform-origin: left center;
+          }
+          .c1-bar {
+            position: absolute; left: 120px; top: 712px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .c1-band {
+            position: absolute; left: 90px; top: 762px;
+            width: 900px; height: 284px;
+            border: 1px solid rgba(181,192,210,.22);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 30px 70px rgba(0,0,0,.4);
+          }
+          .c1-band img { position: absolute; left: 0; top: 0; width: 900px; height: 284px; display: block; }
+          .c1-note {
+            position: absolute; left: 120px; top: 1096px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="c1-header" id="c1-header" data-layout-allow-safe-zone>
+          <span class="c1-header-label">MARCA SALAO</span>
+          <span class="c1-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="c1-stage" id="c1-stage">
+          <div class="c1-kicker" id="c1-kicker" data-layout-allow-safe-zone>AGENDA POR PROFISSIONAL</div>
+          <div class="c1-mask c1-line-a" data-layout-allow-overflow><span id="c1-line-a">Cada profissional,</span></div>
+          <div class="c1-mask c1-line-b" data-layout-allow-overflow><span id="c1-line-b"><span class="c1-hl" id="c1-hl">sua semana</span></span></div>
+          <div class="c1-mask c1-line-c" data-layout-allow-overflow><span id="c1-line-c">organizada.</span></div>
+          <div class="c1-bar" id="c1-bar"></div>
+          <div class="c1-band" id="c1-band" aria-label="Filtros da agenda — ambiente de demonstração">
+            <img src="assets/filtros-agenda.png" alt="Filtros de período da agenda Studio Bella" />
+          </div>
+          <div class="c1-note" id="c1-note" data-layout-allow-safe-zone>Ambiente de demonstração — Studio Bella</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c1-kicker", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, ease: "power3.out" }, .15);
+            tl.fromTo("#c1-line-a", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, ease: "power3.out" }, .3);
+            tl.fromTo("#c1-line-b", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: "power3.out" }, .48);
+            tl.fromTo("#c1-line-c", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: "power3.out" }, .62);
+            tl.fromTo("#c1-hl", { "--hf-highlight-scale": 0 }, { "--hf-highlight-scale": 1, duration: .6, ease: "power2.out" }, 1.35);
+            tl.fromTo("#c1-band", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: "power3.out" }, .7);
+            tl.fromTo("#c1-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, .95);
+            tl.fromTo("#c1-note", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power1.out" }, 1.9);
+            tl.to("#c1-bar", { scaleX: .72, duration: .5, ease: "sine.inOut" }, 2.5);
+            tl.to("#c1-bar", { scaleX: 1, duration: .5, ease: "sine.inOut" }, 3.0);
+            tl.to("#c1-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 3.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["r41-candidato-c-c1"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

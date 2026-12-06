@@ -1,0 +1,20 @@
+R4.1 — Candidato C — Motion Comercial (Agenda por profissional)
+Marca Salão — reel vertical 9:16, 25 s, VIDEO CLEAN
+
+Narração PT-BR para uso externo (o MP4 sai sem áudio; a locução é gerada em ferramenta externa). Textos gráficos editoriais (títulos, chips, CTA) permanecem queimados na composição e não fazem parte da locução. Este arquivo é a cópia canônica do pacote; o mesmo texto vive em renderers/hyperframes/compositions/marca-salao/r41-candidato-c/narracao.txt (contrato do projeto nativo).
+
+| Cena | Janela da cena | Texto | Palavras | Locução estimada* |
+| --- | --- | --- | --- | --- |
+| 1 — Hook | 0,0–4,0 s | Quantos atendimentos por profissional nesta semana? A agenda responde. | 9 | ≈ 3,0 s |
+| 2 — Agenda por profissional | 4,0–10,0 s | A semana inteira filtrada por período. Cada profissional com seus atendimentos em ordem. | 13 | ≈ 4,3 s |
+| 3 — Busca e filtros | 10,0–15,0 s | Busque pelo cliente e selecione o profissional em campos amplos e legíveis. | 12 | ≈ 4,0 s |
+| 4 — Status | 15,0–21,0 s | Confirmações e concluídos ficam evidentes na agenda — você reconhece o status de longe. | 13 | ≈ 4,3 s |
+| 5 — CTA | 21,0–25,0 s | Conheça o Marca Salão em marcasalao.com.br. | 6 | ≈ 2,0 s |
+
+*Estimativa a 3,0 palavras/s (~180 palavras/min, locução comercial PT-BR); cada fala cabe na janela da cena com folga de 0,7–1,7 s para respiração e pulsos visuais. Total falado ≈ 17,9 s em 25 s de vídeo.
+
+Notas editoriais:
+- Sem promessas não comprovadas, sem menção a cadastro grátis/teste grátis/Plano Start.
+- CTA neutra "Conheça o Marca Salão" + marcasalao.com.br (URL gráfica no endcard; sem botão clicável simulado).
+- Ambiente de demonstração: capturas do Studio Bella com marcação "Ambiente de demonstração" na composição.
+- VIDEO CLEAN: MP4 sem faixa de áudio; este TXT é o material de locução separado.

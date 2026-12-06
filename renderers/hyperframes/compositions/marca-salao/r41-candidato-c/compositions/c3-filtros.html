@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="r41-candidato-c-c3" data-composition-duration="5">
+  <head><meta charset="UTF-8" /><title>R4.1 Candidato C — Cena 3 Filtros</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="r41-candidato-c-c3" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 80% 26%, rgba(79,140,255,.13), transparent 34%),
+              radial-gradient(circle at 12% 80%, rgba(245,193,7,.06), transparent 32%),
+              var(--bg);
+          }
+          .c3-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .c3-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .c3-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .c3-stage { position: absolute; inset: 0; }
+          .c3-title {
+            position: absolute; left: 120px; top: 430px;
+            font-size: 44px; font-weight: 700; letter-spacing: -.01em; color: var(--text);
+          }
+          .c3-sub {
+            position: absolute; left: 120px; top: 494px;
+            font-size: 30px; font-weight: 400; color: var(--muted);
+          }
+          .c3-panel {
+            position: absolute; left: 100px;
+            border: 1px solid rgba(181,192,210,.24);
+            border-radius: 20px; overflow: hidden;
+            background: #F5FEFA;
+            box-shadow: 0 26px 60px rgba(0,0,0,.4);
+          }
+          .c3-panel img { position: absolute; left: 0; top: 0; width: 880px; display: block; }
+          .c3-panel-busca { top: 580px; width: 880px; height: 154px; }
+          .c3-panel-filtro { top: 800px; width: 880px; height: 147px; }
+          .c3-sweep {
+            position: absolute; left: 120px; top: 752px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .c3-ring { position: absolute; left: 84px; top: 774px; width: 912px; height: 178px;
+            border: 3px solid var(--primary); border-radius: 26px; opacity: 0; }
+          .c3-note {
+            position: absolute; left: 120px; top: 1030px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="c3-header" id="c3-header" data-layout-allow-safe-zone>
+          <span class="c3-header-label">MARCA SALAO</span>
+          <span class="c3-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="c3-stage" id="c3-stage">
+          <div class="c3-title" id="c3-title" data-layout-allow-safe-zone>Busque e filtre em segundos</div>
+          <div class="c3-sub" id="c3-sub" data-layout-allow-safe-zone>Campos amplos e legíveis.</div>
+          <div class="c3-panel c3-panel-busca" id="c3-panel-busca" aria-label="Campo de busca de cliente — ambiente de demonstração">
+            <img src="assets/busca-detalhe.png" alt="Campo Buscar cliente ampliado" />
+          </div>
+          <div class="c3-panel c3-panel-filtro" id="c3-panel-filtro" aria-label="Seleção de profissional — ambiente de demonstração">
+            <img src="assets/filtro-detalhe.png" alt="Seleção de profissional ampliado" />
+          </div>
+          <div class="c3-sweep" id="c3-sweep"></div>
+          <div class="c3-ring" id="c3-ring"></div>
+          <div class="c3-note" id="c3-note" data-layout-allow-safe-zone>Ambiente de demonstração — Studio Bella</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c3-title", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, .35);
+            tl.fromTo("#c3-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" }, .55);
+            tl.fromTo("#c3-panel-busca", { y: 70, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .7, ease: "power3.out" }, .85);
+            tl.fromTo("#c3-panel-filtro", { y: 70, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .7, ease: "power3.out" }, 1.1);
+            tl.fromTo("#c3-sweep", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 2.2);
+            tl.fromTo("#c3-ring", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(1.7)" }, 3.0);
+            tl.to("#c3-ring", { opacity: .5, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.8);
+            tl.to("#c3-sweep", { scaleX: .72, duration: .45, ease: "sine.inOut" }, 4.0);
+            tl.to("#c3-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 4.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["r41-candidato-c-c3"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
