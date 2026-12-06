@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="r41-candidato-c-main-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121620;
+        font-family: "Marca Salão Sans", Arial, sans-serif;
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="r41-candidato-c-main"
+      data-start="0"
+      data-duration="25"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="r41-c1-slot"
+        class="clip"
+        data-composition-id="r41-candidato-c-c1"
+        data-composition-src="compositions/c1-hook.html"
+        data-start="0"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="r41-c2-slot"
+        class="clip"
+        data-composition-id="r41-candidato-c-c2"
+        data-composition-src="compositions/c2-agenda.html"
+        data-start="4"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="r41-c3-slot"
+        class="clip"
+        data-composition-id="r41-candidato-c-c3"
+        data-composition-src="compositions/c3-filtros.html"
+        data-start="10"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="r41-c4-slot"
+        class="clip"
+        data-composition-id="r41-candidato-c-c4"
+        data-composition-src="compositions/c4-status.html"
+        data-start="15"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="r41-c5-slot"
+        class="clip"
+        data-composition-id="r41-candidato-c-c5"
+        data-composition-src="compositions/c5-cta.html"
+        data-start="21"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 25 });
+      tl.seek(0);
+      window.__timelines["r41-candidato-c-main"] = tl;
+    </script>
+  </body>
+</html>

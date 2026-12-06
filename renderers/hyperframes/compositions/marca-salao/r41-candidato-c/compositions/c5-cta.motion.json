@@ -1,0 +1,9 @@
+{
+  "duration": 4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c5-pre", "bySec": 1.1 },
+    { "kind": "appearsBy", "selector": "#c5-name", "bySec": 1.4 },
+    { "kind": "appearsBy", "selector": "#c5-domain", "bySec": 2.0 },
+    { "kind": "before", "a": "#c5-pre", "b": "#c5-domain" }
+  ]
+}

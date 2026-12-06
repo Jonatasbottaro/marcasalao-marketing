@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-id="r41-candidato-c-c2" data-composition-duration="6">
+  <head><meta charset="UTF-8" /><title>R4.1 Candidato C — Cena 2 Agenda</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="r41-candidato-c-c2" data-duration="6" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 22% 24%, rgba(79,140,255,.12), transparent 34%),
+              radial-gradient(circle at 86% 82%, rgba(245,193,7,.06), transparent 32%),
+              var(--bg);
+          }
+          .c2-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .c2-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .c2-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .c2-stage { position: absolute; inset: 0; }
+          .c2-bar {
+            position: absolute; left: 120px; top: 272px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .c2-title {
+            position: absolute; left: 120px; top: 300px;
+            font-size: 44px; font-weight: 700; letter-spacing: -.01em; color: var(--text);
+          }
+          .c2-sub {
+            position: absolute; left: 120px; top: 364px;
+            font-size: 30px; font-weight: 400; color: var(--muted);
+          }
+          .c2-panel {
+            position: absolute; left: 45px; top: 480px;
+            width: 990px; height: 710px;
+            border: 1px solid rgba(181,192,210,.24);
+            border-radius: 24px; overflow: hidden;
+            background: #F5FEFA;
+            box-shadow: 0 36px 80px rgba(0,0,0,.44);
+          }
+          .c2-panel img { position: absolute; left: 0; top: 0; width: 990px; height: 710px; display: block; }
+          .c2-ring {
+            position: absolute; border: 3px solid var(--primary); border-radius: 16px;
+            opacity: 0;
+          }
+          .c2-ring-semana { left: 674px; top: 490px; width: 150px; height: 60px; }
+          .c2-ring-pro { left: 478px; top: 597px; width: 420px; height: 96px; }
+          .c2-note {
+            position: absolute; left: 120px; top: 1212px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="c2-header" id="c2-header" data-layout-allow-safe-zone>
+          <span class="c2-header-label">MARCA SALAO</span>
+          <span class="c2-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="c2-stage" id="c2-stage">
+          <div class="c2-bar" id="c2-bar"></div>
+          <div class="c2-title" id="c2-title" data-layout-allow-safe-zone>A semana de cada profissional</div>
+          <div class="c2-sub" id="c2-sub" data-layout-allow-safe-zone>Filtre por período e acompanhe os atendimentos.</div>
+          <div class="c2-panel" id="c2-panel" aria-label="Agenda do salão — ambiente de demonstração">
+            <img src="assets/agenda-filtro-sem-header.png" alt="Agenda por profissional Studio Bella com filtro de período" />
+            <div class="c2-ring c2-ring-semana" id="c2-ring-semana"></div>
+            <div class="c2-ring c2-ring-pro" id="c2-ring-pro"></div>
+          </div>
+          <div class="c2-note" id="c2-note" data-layout-allow-safe-zone>Ambiente de demonstração — Studio Bella</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#c2-title", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, .35);
+            tl.fromTo("#c2-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" }, .55);
+            tl.fromTo("#c2-panel", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out" }, .75);
+            tl.fromTo("#c2-ring-semana", { opacity: 0, scale: .72 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.7)" }, 2.0);
+            tl.fromTo("#c2-ring-pro", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.7)" }, 2.6);
+            tl.to("#c2-ring-semana", { opacity: .55, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.3);
+            tl.to("#c2-ring-pro", { opacity: .55, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.9);
+            tl.fromTo("#c2-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 4.65);
+            tl.to("#c2-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 5.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["r41-candidato-c-c2"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

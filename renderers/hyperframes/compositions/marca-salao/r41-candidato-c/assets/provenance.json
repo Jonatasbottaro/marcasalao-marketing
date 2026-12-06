@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "r4-agenda-por-profissional",
+  "mission": "R4.1 — Refinamento criativo, motion design e elevação da qualidade comercial (candidato C sobre o candidato B)",
+  "packageVersion": "r41-candidato-c",
+  "inheritedFrom": "pacote R4 candidato B (02-reels-shorts/r4-agenda-por-profissional) — mesmas fontes de captura; spec editorial campanha-r4.editorial.json",
+  "generatedAt": "2026-12-06",
+  "tool": "ffmpeg 9.1-essentials portátil da estação (.workspace/tools/ffmpeg), flags lanczos + setsar=1",
+  "method": "crop=w:h:x:y + scale=W:H:flags=lanczos + setsar=1 (método NS-001 HF v1.1). FFmpeg apenas para preparo de mídia estática; o motion final é nativo da composição (GSAP seekable).",
+  "identity": "Paleta canônica de vídeo do tenant marca-salao (frame.md): bg #121620, surface #222C40, primary #F5C107, secondary #4F8CFF, accent #28B463, texto #F5F7FA/#B4C0D2, headerBg #0E121C. Nenhuma mistura com paleta de feed; sem teal/menta (identidade NS-001 exclusiva).",
+  "typography": "Arimo (OFL 1.1) vendorizada como 'Marca Salão Sans', byte a byte do pacote ns001-hf-v11 — desvio declarado do tenant.",
+  "sources": [
+    {
+      "id": "cap-semana-scroll",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "dimensions": [665, 605]
+    },
+    {
+      "id": "cap-filtro-v24",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "dimensions": [1080, 1920]
+    }
+  ],
+  "derived": [
+    {
+      "file": "filtros-agenda.png",
+      "sourceId": "cap-filtro-v24",
+      "region": { "x": 83, "y": 930, "w": 890, "h": 280 },
+      "scaled": [900, 284],
+      "purpose": "Banda de prova da cena 1 (filtros de período).",
+      "sha256": "d5bb996e8a85151f92d8d9f2cf4549b31018e961e64f04c302f86604cab14be8"
+    },
+    {
+      "file": "agenda-filtro-sem-header.png",
+      "sourceId": "cap-filtro-v24",
+      "region": { "x": 48, "y": 520, "w": 990, "h": 710 },
+      "scaled": [990, 710],
+      "purpose": "Captura ampliada da cena 2, recorte nativo 1:1 abaixo do cabeçalho do app (F-P2: sem menu e sem sino). Exibe 'Studio Bella – Demonstração' (F-P3).",
+      "sha256": "b2bb5b6d61ec3e8b76640ea75d9ab6e4e5e620318a9a36951b339fd2da08b096"
+    },
+    {
+      "file": "busca-detalhe.png",
+      "sourceId": "cap-filtro-v24",
+      "region": { "x": 118, "y": 1128, "w": 400, "h": 70 },
+      "scaled": [880, 154],
+      "resample": "LANCZOS 2.2x",
+      "purpose": "Ampliação do campo 'Buscar cliente' na cena 3, exibida 1:1 sem zoom CSS sobre bitmap.",
+      "sha256": "8a48f9b68b4b8d46e95785db063411e645ea75afe54fd9587ae74a400d338613"
+    },
+    {
+      "file": "filtro-detalhe.png",
+      "sourceId": "cap-filtro-v24",
+      "derivedFrom": "filtros-agenda.png",
+      "region": { "x": 462, "y": 205, "w": 400, "h": 67 },
+      "regionNote": "Campo de seleção do profissional (coordenadas no arquivo filtros-agenda.png, 900x284) — mesma derivação do NS-001 HF v1.1.",
+      "scaled": [880, 147],
+      "resample": "LANCZOS 2.2x",
+      "purpose": "Ampliação do campo de seleção de profissional na cena 3.",
+      "sha256": "17b44628b6f86b5ef1b475c3d4ddee6e7f97f22f212532e417f8c360360c7244"
+    },
+    {
+      "file": "cartao-confirmado-topo.png",
+      "sourceId": "cap-semana-scroll",
+      "region": { "x": 77, "y": 450, "w": 309, "h": 48 },
+      "scaled": [900, 140],
+      "resample": "LANCZOS 2.91x",
+      "purpose": "Topo do cartão confirmado na cena 4 (09:00 - 12:30, Mechas e Iluminação). Recorte de 48 px remove a linha 'Cliente não identificado' (F-P1).",
+      "sha256": "cf7dbd138f71ec7389a758ceb2379af2d2a6a96320b0b72dc38e1b2459b30fbd"
+    },
+    {
+      "file": "cartao-concluido-topo.png",
+      "sourceId": "cap-semana-scroll",
+      "region": { "x": 77, "y": 350, "w": 309, "h": 47 },
+      "scaled": [900, 137],
+      "resample": "LANCZOS 2.91x",
+      "purpose": "Topo do cartão concluído na cena 4 (16:30 - 19:00, Coloração Completa). Recorte de 47 px remove a linha 'Cliente não identificado' (F-P1).",
+      "sha256": "beb3642ec5f585063b56a738c704121c497e2d06f4dd8a502f89d966cbce7f20"
+    }
+  ],
+  "editorialSpec": "02-reels-shorts/r4-agenda-por-profissional/campanha-r4.editorial.json (mesma campanha R4 do candidato B; identidade de vídeo canônica intocada).",
+  "fixes": {
+    "F-P1": "Linha 'Cliente não identificado' removida por recorte (48/47 px) nos dois cartões da cena 4.",
+    "F-P2": "Cena 2 usa recorte abaixo do cabeçalho do app — sem menu hambúrguer e sem sino de notificações.",
+    "F-P3": "Mariana Silva preservada como fixture; marcação 'Ambiente de demonstração' presente na captura ('Studio Bella – Demonstração') e em microcopy em todas as cenas com captura.",
+    "F-B1": "Sem chips de pagamento no pacote."
+  }
+}

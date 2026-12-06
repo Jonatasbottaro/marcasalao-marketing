@@ -1,0 +1,17 @@
+{
+  "duration": 25,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c1-kicker", "bySec": 0.7 },
+    { "kind": "appearsBy", "selector": "#c1-band", "bySec": 1.6 },
+    { "kind": "before", "a": "#c1-band", "b": "#c2-panel" },
+    { "kind": "before", "a": "#c2-panel", "b": "#c3-panel-busca" },
+    { "kind": "before", "a": "#c3-panel-busca", "b": "#c4-card1" },
+    { "kind": "appearsBy", "selector": "#c4-card2", "bySec": 17.2 },
+    { "kind": "appearsBy", "selector": "#c5-domain", "bySec": 23.0 },
+    { "kind": "staysInFrame", "selector": "#c1-header" },
+    { "kind": "staysInFrame", "selector": "#c2-header" },
+    { "kind": "staysInFrame", "selector": "#c3-header" },
+    { "kind": "staysInFrame", "selector": "#c4-header" },
+    { "kind": "staysInFrame", "selector": "#c5-header" }
+  ]
+}

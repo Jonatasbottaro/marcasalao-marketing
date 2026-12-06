@@ -1,0 +1,10 @@
+{
+  "duration": 6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#c2-title", "bySec": 1.0 },
+    { "kind": "appearsBy", "selector": "#c2-panel", "bySec": 1.7 },
+    { "kind": "appearsBy", "selector": "#c2-ring-semana", "bySec": 2.6 },
+    { "kind": "appearsBy", "selector": "#c2-ring-pro", "bySec": 3.2 },
+    { "kind": "before", "a": "#c2-title", "b": "#c2-panel" }
+  ]
+}
