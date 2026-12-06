@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "clientId": "marca-salao",
+  "campaignId": "r4-agenda-por-profissional",
+  "brand": {
+    "name": "Marca Salão",
+    "primaryColor": "#F5C107",
+    "backgroundColor": "#121620",
+    "textColor": "#F5F7FA",
+    "mutedColor": "#B4C0D2",
+    "paletteProvenance": "Tokens canônicos de VÍDEO do tenant: tenants/marca-salao/frame.md (frontmatter colors: background #121620, primary #F5C107, textPrimary #F5F7FA, textMuted #B4C0D2) e tenants/marca-salao/brand-kit.json (palette, mesmos valores). O adaptador HyperFrames consome exatamente estes valores em resolveVideoTokens; o preparo de mídia usa os mesmos hex para que o fundo de origem das cenas coincida com o card de marca e o scrim do render. Nenhuma cor foi inventada nesta campanha.",
+    "statusColorsProvenance": "frame.md frontmatter colors.status: confirmed #28B463, waiting #F5B041, done #8291AA. São as cores de status do sistema de vídeo (contraste sobre #121620), não as cores amostradas da interface clara.",
+    "identityExceptionNote": "As artes aprovadas da NS-001 v2.9.1 e a composição nativa ns001-hf-v11 usam verde-petróleo #025C5D e menta #EDFCF7 (identityException em renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/provenance.json). frame.md §'Não fazer' veda misturar a paleta escura do vídeo com o teal/menta da arte de feed no mesmo quadro, e §'Arte de feed (companheiro)' separa os dois sistemas. Por isso esta campanha NÃO compõe as artes menta dentro do vídeo; as artes permanecem preservadas e a escolha de qual sistema é canônico para vídeo é pendência de decisão do titular (P1 de 00-briefings/campanhas/NS-001/AUDITORIA-IDENTIDADE-VISUAL.md).",
+    "functionalColors": {
+      "Confirmado": {
+        "text": "#28B463",
+        "surface": "#121620"
+      },
+      "Concluído": {
+        "text": "#8291AA",
+        "surface": "#121620"
+      }
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "assetScopes": [
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/",
+    "02-reels-shorts/r4-agenda-por-profissional/fontes/"
+  ],
+  "safeAreas": {
+    "instagram-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation",
+      "note": "Mesma aproximação da v2.8 (rect útil 64,268 950x979). Para orgânico é aproximação; validar na interface real antes de publicar."
+    },
+    "facebook-reels-video": {
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "basis": "meta-reels-ads-approximation",
+      "note": "Mesma referência Meta Reels da v2.8; aproximação para orgânico."
+    },
+    "youtube-shorts": {
+      "top": 0.12,
+      "bottom": 0.25,
+      "left": 0.06,
+      "right": 0.08,
+      "basis": "youtube-shorts-approximation",
+      "note": "Aproximação própria (controles à direita e na base). Validar na interface real antes de publicar."
+    }
+  },
+  "evidence": [
+    {
+      "id": "cap-03-agenda-filtro",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "kind": "captura-real-com-poster",
+      "source": "Arte 1080x1920 aprovada pelo titular para a cena de filtro da NS-001 (v2.4/v2.6/v2.7). Contém a interface real do ambiente de demonstração Studio Bella sobre um canvas menta de arte de feed.",
+      "verification": "Região e textos conferidos nesta sessão (05/12/2026) por recorte e inspeção visual (.workspace/tmp/r4/qc/cap03-appcrop.png). O recorte abaixo isola apenas a moldura do app: o canvas menta da arte fica FORA do quadro, o que mantém a regra de frame.md de não misturar a paleta de feed com a sobreposição escura de vídeo.",
+      "regions": {
+        "app-agenda-filtro": {
+          "x": 48,
+          "y": 440,
+          "w": 990,
+          "h": 790
+        }
+      },
+      "regionNotes": {
+        "app-agenda-filtro": "Moldura do app: cabeçalho com menu/notificações/avatar 'GS', cartão 'AGENDA DO SALÃO / Studio Bella – Demonstração / Acompanhe os atendimentos por período, profissional e status. / Exportar CSV', e a barra de período com '23 De Nov – 29 De Nov 2026', 'Hoje', o seletor Dia/Semana/Mês em Semana, 'Buscar cliente' e o seletor de profissional com 'Mariana Silva' escolhido. Sem cartão de atendimento, sem qualquer elemento de pagamento."
+      },
+      "values": [
+        "Studio Bella – Demonstração",
+        "Acompanhe os atendimentos por período, profissional e status.",
+        "23 De Nov – 29 De Nov 2026",
+        "Hoje",
+        "Dia",
+        "Semana",
+        "Mês",
+        "Buscar cliente",
+        "Mariana Silva",
+        "Exportar CSV"
+      ]
+    },
+    {
+      "id": "cap-02-semana",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "kind": "captura-real",
+      "source": "Captura in-app 665x605 da agenda em visão Semana do ambiente de demonstração Studio Bella, sessão autenticada local de 25/11/2026. Fonte versionada em editorial-v27/fontes/, reutilizada pela R4 sem recaptura.",
+      "verification": "Regiões e valores conferidos nesta sessão (05/12/2026) por recorte e inspeção visual quadro a quadro (.workspace/tmp/r4/qc/card-confirmado-full.png, card-narrow.png, card-confirmado-limpo.png, contexto-semana.png). Os textos listados são exatamente os legíveis na captura.",
+      "regions": {
+        "filtros-top": {
+          "x": 64,
+          "y": 100,
+          "w": 549,
+          "h": 150
+        },
+        "cartao-confirmado-limpo": {
+          "x": 77,
+          "y": 450,
+          "w": 309,
+          "h": 93
+        },
+        "cartao-concluido-limpo": {
+          "x": 77,
+          "y": 350,
+          "w": 309,
+          "h": 92
+        }
+      },
+      "regionNotes": {
+        "filtros-top": "Linha de busca ('Buscar cliente') + seletor 'Todos os profissionais' + seletor 'Todos status' + cabeçalho 'Semana De 23/11 A 29/11'. Termina antes do primeiro cartão.",
+        "cartao-confirmado-limpo": "Cartão 09:00 - 12:30 / Mechas e Iluminação / Cliente não identificado. A largura 309 (em vez de 496) recorta a coluna de chips do cartão.",
+        "cartao-concluido-limpo": "Cartão 16:30 - 19:00 / Coloração Completa / Cliente não identificado. Mesma restrição de largura.",
+        "motivoDoCorte": "Na interface real cada cartão exibe, ao lado do status, um indicador de pagamento ('A pagar'/'Pago'). tenants/marca-salao/guardrails.json veda elementos de pagamento em mídia (forbiddenUiElements). O recorte estreito é tratamento editorial: não altera o produto, não altera o guardrail e não mostra o que foi ocultado. O valor de status ('Confirmado'/'Concluído') continua listado em values porque é verificável na mesma captura integral; a cena que o enuncia usa texto editorial, não o chip recortado. Pendência de decisão do titular registrada em .workspace/logs/r4/fase-d-pecas.md."
+      },
+      "values": [
+        "Buscar cliente",
+        "Todos os profissionais",
+        "Todos status",
+        "Semana De 23/11 A 29/11",
+        "09:00 - 12:30",
+        "Mechas e Iluminação",
+        "Confirmado",
+        "16:30 - 19:00",
+        "Coloração Completa",
+        "Concluído",
+        "Cliente não identificado"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "arte-endcard-v291",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/fontes/arte-endcard-v291.png",
+      "sha256": "4a82f4f55e2c6cbddd9259839fdef6495fdb80759a797b761332c28a76a08d55",
+      "kind": "arte-aprovada",
+      "note": "Endcard NS-001 v2.9.1, cópia byte a byte de renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/endcard-v291.png (mesmo SHA-256). Registrado como referência de identidade; NÃO entra na composição desta campanha (motivo em brand.identityExceptionNote)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "r4-m1-hook",
+      "component": "product-proof",
+      "durationMs": 5000,
+      "proof": {
+        "evidenceId": "cap-02-semana",
+        "region": "filtros-top",
+        "width": 900,
+        "y": 560,
+        "drift": 6
+      }
+    },
+    {
+      "id": "r4-m2-agenda-filtro",
+      "component": "product-proof",
+      "durationMs": 6000,
+      "proof": {
+        "evidenceId": "cap-03-agenda-filtro",
+        "region": "app-agenda-filtro",
+        "width": 900,
+        "y": 400,
+        "drift": 6
+      }
+    },
+    {
+      "id": "r4-m3-recortes",
+      "component": "product-proof",
+      "durationMs": 5000,
+      "parts": [
+        {
+          "component": "product-proof",
+          "startMs": 0,
+          "endMs": 5000,
+          "proof": {
+            "evidenceId": "cap-02-semana",
+            "region": "filtros-top",
+            "width": 900,
+            "y": 430,
+            "drift": 6
+          }
+        },
+        {
+          "component": "product-proof",
+          "startMs": 600,
+          "endMs": 5000,
+          "proof": {
+            "evidenceId": "cap-02-semana",
+            "region": "cartao-confirmado-limpo",
+            "width": 900,
+            "y": 760,
+            "drift": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "r4-m4-cartoes",
+      "component": "status-sequence",
+      "durationMs": 4000,
+      "states": [
+        {
+          "status": "Confirmado",
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-confirmado-limpo",
+          "time": "09:00 - 12:30",
+          "service": "Mechas e Iluminação"
+        },
+        {
+          "status": "Concluído",
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-concluido-limpo",
+          "time": "16:30 - 19:00",
+          "service": "Coloração Completa"
+        }
+      ],
+      "layout": {
+        "proofWidth": 900,
+        "proofY": 420,
+        "statusSize": 120,
+        "statusY": 820,
+        "lineSize": 40,
+        "lineY": 1010,
+        "microcopy": {
+          "text": "Ambiente de demonstração",
+          "size": 26,
+          "y": 1130
+        }
+      }
+    },
+    {
+      "id": "r4-m5-cta",
+      "component": "product-proof",
+      "durationMs": 5000,
+      "proof": {
+        "evidenceId": "cap-03-agenda-filtro",
+        "region": "app-agenda-filtro",
+        "width": 900,
+        "y": 400,
+        "drift": 6
+      }
+    }
+  ]
+}
