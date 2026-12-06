@@ -1,0 +1,14 @@
+{
+  "duration": 4,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#s1-kicker", "bySec": 0.7 },
+    { "kind": "appearsBy", "selector": "#s1-line-a", "bySec": 1.15 },
+    { "kind": "appearsBy", "selector": "#s1-line-b", "bySec": 1.4 },
+    { "kind": "appearsBy", "selector": "#s1-line-c", "bySec": 1.55 },
+    { "kind": "appearsBy", "selector": "#s1-band", "bySec": 1.7 },
+    { "kind": "appearsBy", "selector": "#s1-note", "bySec": 2.4 },
+    { "kind": "before", "a": "#s1-line-a", "b": "#s1-band" },
+    { "kind": "before", "a": "#s1-band", "b": "#s1-note" },
+    { "kind": "staysInFrame", "selector": "#s1-header" }
+  ]
+}

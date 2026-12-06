@@ -1,0 +1,122 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-id="pc-saas-showcase-s3"
+  data-composition-duration="5"
+  data-composition-variables='[
+    { "id": "recursos-titulo", "type": "string", "role": "content", "label": "Título dos recursos", "description": "Título da cena de recursos. 30 caracteres ou menos.", "default": "Dois pontos da tela", "maxLength": 30 },
+    { "id": "recursos-texto", "type": "string", "role": "content", "label": "Texto auxiliar", "description": "Frase de apoio abaixo do título. 46 caracteres ou menos.", "default": "Mostre o fluxo sem esconder o detalhe.", "maxLength": 46 },
+    { "id": "recurso-a-rotulo", "type": "string", "role": "content", "label": "Rótulo do recurso A", "description": "Etiqueta da primeira captura. 18 caracteres ou menos.", "default": "Filtro rápido", "maxLength": 18 },
+    { "id": "recurso-b-rotulo", "type": "string", "role": "content", "label": "Rótulo do recurso B", "description": "Etiqueta da segunda captura. 18 caracteres ou menos.", "default": "Detalhe do card", "maxLength": 18 },
+    { "id": "captura-recurso-a", "type": "string", "role": "content", "label": "Mídia de detalhe A", "description": "Caminho da primeira imagem de detalhe. O src autoral é o fallback.", "default": "assets/captura-placeholder.png" },
+    { "id": "captura-recurso-b", "type": "string", "role": "content", "label": "Mídia de detalhe B", "description": "Caminho da segunda imagem de detalhe. O src autoral é o fallback.", "default": "assets/captura-placeholder-b.png" }
+  ]'
+>
+  <head><meta charset="UTF-8" /><title>PC SaaS Product Showcase — Cena 3 Recursos</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-s3" data-duration="5" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 82% 22%, rgba(79,140,255,.13), transparent 34%),
+              radial-gradient(circle at 18% 84%, rgba(245,193,7,.07), transparent 32%),
+              var(--bg);
+          }
+          .s3-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s3-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .s3-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .s3-stage { position: absolute; inset: 0; }
+          .s3-bar {
+            position: absolute; left: 120px; top: 272px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .s3-title { position: absolute; left: 120px; top: 300px; font-size: 44px; font-weight: 700; color: var(--text); }
+          .s3-sub { position: absolute; left: 120px; top: 364px; font-size: 30px; color: var(--muted); }
+          .s3-card {
+            position: absolute; left: 204px; width: 672px; height: 378px;
+            border: 1px solid rgba(181,192,210,.22);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 28px 64px rgba(0,0,0,.4);
+          }
+          /* duas janelas 16:9 empilhadas cabem na área segura vertical (288–1248 px) mantendo os rótulos legíveis */
+          .s3-card-a { top: 400px; }
+          .s3-card-b { top: 800px; }
+          .s3-card img { position: absolute; left: 0; top: 0; width: 672px; height: 378px; display: block; object-fit: cover; }
+          .s3-ring {
+            position: absolute; left: 150px; top: 130px; width: 440px; height: 110px;
+            border: 3px solid var(--primary); border-radius: 14px; opacity: 0;
+          }
+          .s3-chip {
+            position: absolute; left: 24px; bottom: 24px;
+            background: rgba(14,18,28,.86); color: var(--text);
+            border: 1px solid rgba(181,192,210,.28);
+            font-size: 34px; font-weight: 700; letter-spacing: -.01em;
+            padding: 12px 30px; border-radius: 999px;
+          }
+        </style>
+
+        <header class="s3-header" id="s3-header" data-layout-allow-safe-zone>
+          <span class="s3-header-label">MARCA SALAO</span>
+          <span class="s3-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="s3-stage" id="s3-stage" data-layout-allow-overflow>
+          <div class="s3-bar" id="s3-bar"></div>
+          <div class="s3-title" id="s3-title" data-layout-allow-safe-zone data-var-text="recursos-titulo">Dois pontos da tela</div>
+          <div class="s3-sub" id="s3-sub" data-layout-allow-safe-zone data-var-text="recursos-texto">Mostre o fluxo sem esconder o detalhe.</div>
+          <div class="s3-card s3-card-a" id="s3-card-a" aria-label="Primeira mídia de detalhe">
+            <img id="s3-img-a" src="assets/captura-placeholder.png" data-var-src="captura-recurso-a" alt="Recurso A" />
+            <div class="s3-chip" id="s3-rotulo-a" data-var-text="recurso-a-rotulo">Filtro rápido</div>
+          </div>
+          <div class="s3-card s3-card-b" id="s3-card-b" aria-label="Segunda mídia de detalhe">
+            <img id="s3-img-b" src="assets/captura-placeholder-b.png" data-var-src="captura-recurso-b" alt="Recurso B" />
+            <div class="s3-ring" id="s3-ring"></div>
+            <div class="s3-chip" id="s3-rotulo-b" data-var-text="recurso-b-rotulo">Detalhe do card</div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#s3-title", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, .3);
+            tl.fromTo("#s3-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" }, .5);
+            tl.fromTo("#s3-card-a", { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "power3.out" }, .7);
+            tl.fromTo("#s3-rotulo-a", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "power2.out" }, 1);
+            tl.fromTo("#s3-card-b", { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "power3.out" }, 1.15);
+            tl.fromTo("#s3-rotulo-b", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "power2.out" }, 1.45);
+            tl.fromTo("#s3-ring", { opacity: 0, scale: .84 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.7)" }, 2.4);
+            tl.to("#s3-ring", { opacity: .5, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.1);
+            tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 3.4);
+            tl.to("#s3-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 4.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-s3"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

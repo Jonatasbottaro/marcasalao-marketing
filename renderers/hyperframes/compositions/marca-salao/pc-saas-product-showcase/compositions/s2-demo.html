@@ -1,0 +1,126 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-id="pc-saas-showcase-s2"
+  data-composition-duration="6"
+  data-composition-variables='[
+    { "id": "demo-titulo", "type": "string", "role": "content", "label": "Título da demonstração", "description": "Título da cena de demonstração. 30 caracteres ou menos.", "default": "A rotina em uma tela", "maxLength": 30 },
+    { "id": "demo-subtitulo", "type": "string", "role": "content", "label": "Subtítulo da demonstração", "description": "Frase de apoio abaixo do título. 46 caracteres ou menos.", "default": "Filtre por período e veja o atendimento.", "maxLength": 46 },
+    { "id": "demo-texto", "type": "string", "role": "content", "label": "Texto demonstrativo", "description": "Nota discreta abaixo da captura. 52 caracteres ou menos.", "default": "Ambiente de demonstração — dados fictícios", "maxLength": 52 },
+    { "id": "destaque-x", "type": "number", "role": "style", "label": "Destaque — deslocamento X", "description": "Posição horizontal, em pixels da captura, do retângulo de destaque dentro do painel. O valor autoral é o fallback.", "default": 200, "min": 0, "max": 540, "unit": "px" },
+    { "id": "destaque-y", "type": "number", "role": "style", "label": "Destaque — deslocamento Y", "description": "Posição vertical, em pixels da captura, do retângulo de destaque dentro do painel. O valor autoral é o fallback.", "default": 118, "min": 0, "max": 440, "unit": "px" },
+    { "id": "captura-principal", "type": "string", "role": "content", "label": "Captura principal", "description": "Caminho da captura de tela que ocupa o painel da demonstração. O src autoral é o fallback.", "default": "assets/captura-placeholder.png" }
+  ]'
+>
+  <head><meta charset="UTF-8" /><title>PC SaaS Product Showcase — Cena 2 Demonstração</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-s2" data-duration="6" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 22% 24%, rgba(79,140,255,.12), transparent 34%),
+              radial-gradient(circle at 86% 82%, rgba(245,193,7,.06), transparent 32%),
+              var(--bg);
+          }
+          .s2-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s2-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .s2-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .s2-stage { position: absolute; inset: 0; }
+          .s2-bar {
+            position: absolute; left: 120px; top: 272px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .s2-title {
+            position: absolute; left: 120px; top: 300px;
+            font-size: 44px; font-weight: 700; letter-spacing: -.01em; color: var(--text);
+          }
+          .s2-sub {
+            position: absolute; left: 120px; top: 364px;
+            font-size: 30px; font-weight: 400; color: var(--muted);
+          }
+          .s2-panel {
+            position: absolute; left: 60px; top: 470px;
+            width: 960px; height: 540px;
+            border: 1px solid rgba(181,192,210,.24);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 36px 80px rgba(0,0,0,.44);
+          }
+          .s2-panel img {
+            position: absolute; left: 0; top: 0; width: 960px; height: 540px;
+            display: block; object-fit: cover; transform-origin: center center;
+          }
+          /* O retângulo de destaque vive no sistema de coordenadas do painel:
+             overflow hidden corta qualquer combinação válida de x/y. */
+          .s2-ring {
+            position: absolute;
+            left: calc(var(--destaque-x, 200) * 1px);
+            top: calc(var(--destaque-y, 118) * 1px);
+            width: 420px; height: 96px;
+            border: 3px solid var(--primary); border-radius: 16px;
+            opacity: 0;
+          }
+          .s2-note {
+            position: absolute; left: 120px; top: 1080px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="s2-header" id="s2-header" data-layout-allow-safe-zone>
+          <span class="s2-header-label">MARCA SALAO</span>
+          <span class="s2-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="s2-stage" id="s2-stage" data-layout-allow-overflow>
+          <div class="s2-bar" id="s2-bar"></div>
+          <div class="s2-title" id="s2-title" data-layout-allow-safe-zone data-var-text="demo-titulo">A rotina em uma tela</div>
+          <div class="s2-sub" id="s2-sub" data-layout-allow-safe-zone data-var-text="demo-subtitulo">Filtre por período e veja o atendimento.</div>
+          <div class="s2-panel" id="s2-panel" aria-label="Painel de demonstração da preset">
+            <img id="s2-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura principal" data-layout-allow-overflow />
+            <div class="s2-ring" id="s2-ring"></div>
+          </div>
+          <div class="s2-note" id="s2-note" data-layout-allow-safe-zone data-var-text="demo-texto">Ambiente de demonstração — dados fictícios</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#s2-title", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: "power3.out" }, .35);
+            tl.fromTo("#s2-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" }, .55);
+            tl.fromTo("#s2-panel", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out" }, .75);
+            tl.fromTo("#s2-capture", { scale: 1 }, { scale: 1.06, duration: 1.8, ease: "sine.inOut" }, 1.8);
+            tl.fromTo("#s2-ring", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.7)" }, 2.6);
+            tl.to("#s2-ring", { opacity: .55, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.4);
+            tl.fromTo("#s2-note", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power1.out" }, 4);
+            tl.fromTo("#s2-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 4.65);
+            tl.to("#s2-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 5.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-s2"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

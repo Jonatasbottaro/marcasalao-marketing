@@ -48,3 +48,10 @@ renderers/hyperframes/compositions/marca-salao/r41-candidato-c/vendor/*.js -text
 renderers/hyperframes/compositions/marca-salao/r41-candidato-c/**/*.html text eol=lf
 renderers/hyperframes/compositions/marca-salao/r41-candidato-c/**/*.json text eol=lf
 renderers/hyperframes/compositions/marca-salao/r41-candidato-c/*.txt text eol=lf
+
+# R4.2 Fase G: o preset pc-saas-product-showcase repete o risco de ACH-01 do candidato C — o hash
+# canonico do projeto nativo trata os bytes do GSAP vendorizado como significativos. -text impede a
+# normalizacao por core.autocrlf e o LF incondicional fixa o texto, para o hash valer em qualquer estacao.
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/vendor/*.js -text
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.html text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.json text eol=lf
