@@ -31,6 +31,26 @@ revisão. Fonte de arquitetura: `docs/planejamento/R42-ARQUITETURA-PRESETS.md` (
 `preset-contract.ts` declara **69** códigos de falha de definição, **27** de instância e
 **4** códigos de camada não provada (`preset-contract.ts:302`, `:374`, `:404`).
 
+### 1.1 Nomes sugeridos pela missão → artefatos da v1
+
+A §10 lista nove nomes "ilustrativos" e manda adaptá-los ao padrão real do projeto (linhas
+611–627). A adaptação foi feita assim, e nada foi criado só para batizar:
+
+| Nome da missão | Onde vive na v1 |
+|---|---|
+| `PresetDefinition` | mesmo nome — o documento de topo (`preset-contract.ts:176`) |
+| `PresetVersion` | não virou tipo: é o campo `version` semver (`:31`) e o par `(id, version)` que a instância pinha (§8) |
+| `PresetMetadata` | os campos de topo `id`/`version`/`name`/`category`/`description`/`status`; um subobjeto seria uma segunda fonte de verdade para o mesmo dado |
+| `PresetParameter` | `PRESET_PARAMETER_FIELDS` (`:213`) |
+| `PresetScene` | `PRESET_SCENE_FIELDS` (`:210`) |
+| `PresetMediaSlot` | `PRESET_MEDIA_SLOT_FIELDS` (`:244`) |
+| `PresetInstance` | mesmo nome — o documento de instância (`:279`) |
+| `PresetValidationResult` | `PresetValidationReport` (`validation-report.ts:204`), no formato compartilhado pelas outras fatias do `platform/` |
+| `PresetBuildResult` | **não criado**: resultado de build pertence à camada de render (Fases G/H), e a linha 627 da missão pede expressamente para não criar abstrações desnecessárias |
+
+O `renderer` que a missão mostra entre os metadados (linha 642) foi movido para `compatibility`
+(§3): ele só faz sentido junto da `revision` e das capacidades que o acompanham.
+
 ## 2. `PresetDefinition` v1 — metadados (F.1)
 
 Campos de topo, ordem fixa, `additionalProperties: false` (`preset-contract.ts:176`):
