@@ -1,0 +1,129 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-id="pc-saas-showcase-s1"
+  data-composition-duration="4"
+  data-composition-variables='[
+    { "id": "hook-categoria", "type": "string", "role": "content", "label": "Categoria da abertura", "description": "Etiqueta curta acima do título. Caixa alta; 26 caracteres ou menos para manter uma linha.", "default": "ROTINA DA EQUIPE", "maxLength": 26 },
+    { "id": "hook-titulo", "type": "string", "role": "content", "label": "Título principal", "description": "Primeira linha do título. 20 caracteres ou menos: a linha não quebra dentro da máscara.", "default": "Cada pessoa do time", "maxLength": 20 },
+    { "id": "hook-destaque", "type": "string", "role": "content", "label": "Texto de destaque", "description": "Segunda linha, recebendo o sublinhado de destaque. 20 caracteres ou menos.", "default": "com a semana em dia", "maxLength": 20 },
+    { "id": "hook-subtitulo", "type": "string", "role": "content", "label": "Subtítulo", "description": "Terceira linha do título. 22 caracteres ou menos.", "default": "Abra a visão do dia.", "maxLength": 22 },
+    { "id": "midia-abertura", "type": "string", "role": "content", "label": "Mídia de introdução", "description": "Caminho da imagem exibida na faixa da abertura. O src autoral é o fallback.", "default": "assets/captura-placeholder.png" }
+  ]'
+>
+  <head><meta charset="UTF-8" /><title>PC SaaS Product Showcase — Cena 1 Abertura</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-s1" data-duration="4" data-fps="30">
+        <style>
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #8E9DB4;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: inherit;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 78% 30%, rgba(79,140,255,.14), transparent 36%),
+              radial-gradient(circle at 14% 78%, rgba(245,193,7,.07), transparent 34%),
+              var(--bg);
+          }
+          .s1-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s1-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: .04em; }
+          .s1-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: .06em;
+          }
+          .s1-stage { position: absolute; inset: 0; }
+          .s1-kicker {
+            position: absolute; left: 120px; top: 288px;
+            color: var(--primary); font-size: 30px; font-weight: 700; letter-spacing: .14em;
+          }
+          .s1-mask { overflow: hidden; padding-bottom: 6px; }
+          .s1-mask span {
+            display: inline-block;
+            font-size: 76px; line-height: 1.08; font-weight: 700; letter-spacing: -.03em;
+            color: var(--text);
+          }
+          .s1-line-a { position: absolute; left: 120px; top: 348px; }
+          .s1-line-b { position: absolute; left: 120px; top: 452px; }
+          .s1-line-c { position: absolute; left: 120px; top: 556px; }
+          .s1-hl { position: relative; display: inline-block; z-index: 0; color: var(--primary); }
+          .s1-hl::after {
+            content: "";
+            position: absolute; left: 0; right: 0; bottom: -14px; height: 12px;
+            border-radius: 2px; background: var(--primary);
+            transform: scaleX(var(--hf-highlight-scale, 0));
+            transform-origin: left center;
+          }
+          .s1-bar {
+            position: absolute; left: 120px; top: 700px;
+            width: 220px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform: scaleX(0); transform-origin: left center;
+          }
+          .s1-band {
+            position: absolute; left: 60px; top: 760px;
+            width: 960px; height: 540px;
+            border: 1px solid rgba(181,192,210,.22);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 30px 70px rgba(0,0,0,.4);
+          }
+          .s1-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
+          .s1-note {
+            position: absolute; left: 120px; top: 1360px;
+            color: var(--faint); font-size: 28px; letter-spacing: .02em;
+          }
+        </style>
+
+        <header class="s1-header" id="s1-header" data-layout-allow-safe-zone>
+          <span class="s1-header-label">MARCA SALAO</span>
+          <span class="s1-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div class="s1-stage" id="s1-stage" data-layout-allow-overflow>
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-var-text="hook-categoria">ROTINA DA EQUIPE</div>
+          <div class="s1-mask s1-line-a" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-a" data-var-text="hook-titulo">Cada pessoa do time</span></div>
+          <div class="s1-mask s1-line-b" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-b"><span class="s1-hl" id="s1-hl" data-var-text="hook-destaque">com a semana em dia</span></span></div>
+          <div class="s1-mask s1-line-c" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-c" data-var-text="hook-subtitulo">Abra a visão do dia.</span></div>
+          <div class="s1-bar" id="s1-bar"></div>
+          <div class="s1-band" id="s1-band" aria-label="Faixa de abertura da preset">
+            <img id="s1-band-img" src="assets/captura-placeholder.png" data-var-src="midia-abertura" alt="Mídia de introdução" />
+          </div>
+          <div class="s1-note" id="s1-note" data-layout-allow-safe-zone>Ambiente de demonstração — dados fictícios</div>
+        </div>
+
+        <script>
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo("#s1-kicker", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, ease: "power3.out" }, .15);
+            tl.fromTo("#s1-line-a", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, ease: "power3.out" }, .3);
+            tl.fromTo("#s1-line-b", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: "power3.out" }, .48);
+            tl.fromTo("#s1-line-c", { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: "power3.out" }, .62);
+            tl.fromTo("#s1-hl", { "--hf-highlight-scale": 0 }, { "--hf-highlight-scale": 1, duration: .6, ease: "power2.out" }, 1.35);
+            tl.fromTo("#s1-band", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: "power3.out" }, .7);
+            tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, .95);
+            tl.fromTo("#s1-note", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power1.out" }, 1.9);
+            tl.to("#s1-bar", { scaleX: .72, duration: .5, ease: "sine.inOut" }, 2.5);
+            tl.to("#s1-bar", { scaleX: 1, duration: .5, ease: "sine.inOut" }, 3.0);
+            tl.to("#s1-stage", { y: -140, opacity: 0, duration: .35, ease: "power3.in" }, 3.65);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-s1"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "presetId": "pc-saas-product-showcase",
+  "presetVersion": "1.0.0",
+  "mission": "R4.2 — Presets comerciais reutilizáveis (Fase G: primeira preset implementada)",
+  "packageVersion": "pc-saas-product-showcase",
+  "generatedAt": "2026-12-06",
+  "tool": "ffmpeg 9.1-essentials portátil da estação (.workspace/tools/ffmpeg), PNG determinístico por lavfi color + drawbox (sem seed, sem ruído, sem tempo)",
+  "method": "PLACEHOLDER AUTORAL: nenhuma captura de campanha anterior foi copiada para este pacote. Os três PNG abaixo são fundos neutros gerados por filtro, servindo apenas de fallback declarado nos bindings data-var-src. A mídia real de cada campanha entra na instanciação (PresetInstance.media) pelos slots definidos na preset.",
+  "identity": "Paleta canônica de vídeo do tenant marca-salao (tenants/marca-salao/frame.md): bg #121620, surface #222C40, primary #F5C107, secondary #4F8CFF, accent #28B463, texto #F5F7FA/#B4C0D2, headerBg #0E121C. Cabeçalho fixo 'MARCA SALAO' + selo 'AGENDAMENTO ONLINE' conforme components.headerOverlay.",
+  "typography": "Arimo (OFL 1.1) vendorizada como 'Marca Salão Sans', cópia byte a byte do pacote r41-candidato-c — desvio declarado do tenant (frame.md diz Arial), herdado da referência aprovada.",
+  "reference": "Estrutura de host e gramática de motion tomados como referência de renderers/hyperframes/compositions/marca-salao/r41-candidato-c (candidato C, §3.4/§3.5 da missao R4.2). Nenhuma string de texto, nenhum asset e nenhum id daquela campanha foi copiado: o template é neutro (§11, G.4).",
+  "generated": [
+    {
+      "file": "captura-placeholder.png",
+      "dimensions": [1920, 1080],
+      "aspectRatio": "16:9",
+      "purpose": "Fallback autoral dos slots midia-abertura, captura-principal e captura-recurso-a.",
+      "sha256": "9f9aa350ffd9cb36bc331ef13eaee32cc60592b2914f033824aa79910e0d685f"
+    },
+    {
+      "file": "captura-placeholder-b.png",
+      "dimensions": [1920, 1080],
+      "aspectRatio": "16:9",
+      "purpose": "Fallback autoral do slot captura-recurso-b, com tom de superfície distinto para que os dois cards da cena de recursos não compartilhem a mesma entrada de mídia.",
+      "sha256": "dcbac717b9cdf19ceb3d4bd7108c157b14a7310611791106bc6e058bf90c9736"
+    },
+    {
+      "file": "selo-placeholder.png",
+      "dimensions": [1080, 1080],
+      "aspectRatio": "1:1",
+      "purpose": "Fallback autoral do slot selo-encerramento.",
+      "sha256": "5a21323daa9b1bf394dee5f8a2fe7486315d540159c292c2cdf50230a239bc7f"
+    }
+  ],
+  "vendor": [
+    {
+      "file": "vendor/gsap.min.js",
+      "sha256": "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc",
+      "provenance": "cópia byte a byte de r41-candidato-c/vendor/gsap.min.js"
+    },
+    {
+      "file": "vendor/arimo-latin-400-normal.woff2",
+      "sha256": "c1f056f51c99a65aca53a0a80e71e67916dd7a8ed2423cd11f52193241440b20",
+      "provenance": "cópia byte a byte de r41-candidato-c/vendor/arimo-latin-400-normal.woff2"
+    },
+    {
+      "file": "vendor/arimo-latin-700-normal.woff2",
+      "sha256": "181215e08de9ce411e8c9e628eea6ea8bfa45de2a955ee57fc970dd8a080a3f6",
+      "provenance": "cópia byte a byte de r41-candidato-c/vendor/arimo-latin-700-normal.woff2"
+    }
+  ],
+  "mediaPolicy": {
+    "audioTrack": false,
+    "burnedCaptions": false,
+    "narration": "A narração é por campanha e vive fora do MP4 (04-legendas/), conforme MKT-VIDEO-002 / VIDEO CLEAN. Este pacote não contém faixa de narração.",
+    "campaignStrings": "Nenhum título de campanha anterior, nome de pessoa, nome de estabelecimento, status de atendimento, horário nem data aparece no template; a varredura mecânica e as exceções de identidade estão registradas em R42-FASE-G.md §4."
+  }
+}
