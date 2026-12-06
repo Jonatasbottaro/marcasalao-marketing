@@ -73,6 +73,9 @@ Situação: `vigente` · `historico` · `proposta` · `duplicado` · `conflitant
 | `docs/planejamento/R001-changelog.md` | Changelog da revisão R001 | historico | histórico | — | mantido |
 | `docs/planejamento/TEMPORAL-01-*.md` | Especificação do piloto | historico | histórico (implementado) | `orchestration/temporal/README.md` | banner |
 | `docs/planejamento/TEMPORAL-02-*.md` | PRD de validação no Temporal | proposta | proposta em revisão (fatias integradas) | `docs/contexto/ESTADO-ATUAL.md` | banner de estado parcial |
+| `docs/planejamento/R42-MISSAO-presets-comerciais.md` | Missão R4.2: presets comerciais em 22 fases | proposta | em execução na branch `feat/r42-presets-comerciais` (Fase B concluída em 06/12/2026) | `docs/planejamento/R42-DRIVER.md` | fonte das `instructions` da fila; nada integrado à `main` |
+| `docs/planejamento/R42-DRIVER.md` | Contrato do driver local (seleção, trava, evidência, re-semeadura) | propria | vigente para a missão R4.2 | automação agendada R4.2; `.workspace/logs/r42/DRIVER.md` (cópia de execução) | cópia local não sincroniza; alterar as duas juntas |
+| `docs/planejamento/R42-CONTEXTO-TECNICO.md` | Contexto técnico verificado (Fase B) e significado canônico de F-P1/F-P2/F-P3 | propria | vigente | Fases C..V da missão R4.2 | registra a divergência de nomenclatura da R4.1 sem editar os materiais históricos |
 | `docs/designs/README.md`, `SITEMAP.md`, `GUIA-EGM.md`, `RODADA-NOTURNA-*.md` | Especificações aprovadas via EGM | propria | vigente | `.agents/plugins/egm/` | mantidos |
 | `docs/hermes/README.md` + 12 documentos datados | Prompts e configuração Hermes/Postiz | historico | histórico (out–nov/2026), regras vigentes em AGENTS | `marcas/*/comfyui/` | mantidos como histórico |
 | `docs/historico/README.md` + 13 aceites | Registros de sessão e aceite | historico | histórico | — | mantidos |
