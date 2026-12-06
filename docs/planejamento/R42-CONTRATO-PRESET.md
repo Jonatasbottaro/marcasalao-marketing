@@ -89,8 +89,17 @@ declarações semanticamente iguais trivialmente auditável.
 
 | Campo | Regra | Código |
 |---|---|---|
-| `tenant` | kebab-case, **dentro da allowlist de tenants com projeto HyperFrames** (`preset-contract.ts:150`) | `PRESET_COMPOSITION_TENANT_INVALID` |
-| `project` | caminho relativo, sem barra inicial, sem `..`, segmentos kebab, prefixado por `renderers/hyperframes/compositions/<tenant>/` (`preset-contract.ts:143`) | `PRESET_COMPOSITION_PROJECT_INVALID`, `PRESET_COMPOSITION_PROJECT_SCOPE_INVALID` |
+| `tenant` | kebab-case (`validate-preset.ts:351`) | `PRESET_COMPOSITION_TENANT_INVALID` |
+| `project` | caminho relativo, sem barra inicial, sem `..`, segmentos kebab, prefixado por `renderers/hyperframes/compositions/<tenant>/` (`preset-contract.ts:143`, `validate-preset.ts:358`) | `PRESET_COMPOSITION_PROJECT_INVALID`, `PRESET_COMPOSITION_PROJECT_SCOPE_INVALID` |
+
+A allowlist `PRESET_ALLOWLISTED_HYPERFRAMES_TENANTS` (`preset-contract.ts:150`) **não é condição de
+recusa**: ela decide quanto ao `tenant` apenas se a pendência da camada de guardrails continua
+aberta. Um tenant dentro da lista sai do contrato sem esse aviso; um tenant fora dela — kebab
+válido, caminho no escopo certo — **passa** e leva `TENANT_HYPERFRAMES_ALLOWLIST_NOT_CHECKED` em
+`unverified` (`validate-preset.ts:813`). Verificado nesta estação com `tenant:
+"multitrack-hub"` (aceito, aviso presente) e `tenant: "Marca Salao"` (recusado,
+`PRESET_COMPOSITION_TENANT_INVALID`). Quem autoriza um tenant a renderizar continua sendo
+`tenants/<tenant>/guardrails.json` e o pipeline, não esta camada (§16).
 
 A definição **nunca contém HTML**: ela referencia o projeto nativo pelo caminho exatamente como
 o adaptador recebe em `--native-project`
@@ -215,7 +224,7 @@ teto, `aspectRatio` que não é a proporção reduzida, `required: true` com `on
 | `MEDIA_FILE_NOT_CHECKED` | o arquivo de mídia não foi aberto: resolução, duração real, presença em staging | Fase G/H (preparo de mídia) |
 | `VARIABLES_NOT_DECLARED_IN_COMPOSITION` | se os ids de parâmetro existem no HTML da composição | Fase G (instância real) |
 | `NATIVE_PROJECT_HASH_NOT_CHECKED` | o hash do projeto nativo referenciado | pipeline de render |
-| `TENANT_HYPERFRAMES_ALLOWLIST_NOT_CHECKED` | a seção `hyperframes` em `tenants/<tenant>/guardrails.json` | guardrails do tenant |
+| `TENANT_HYPERFRAMES_ALLOWLIST_NOT_CHECKED` | a seção `hyperframes` em `tenants/<tenant>/guardrails.json` — só aparece para tenant **fora** da allowlist do contrato (§4) | guardrails do tenant |
 
 Soma-se a isso `PRESET_PENDING_SOURCE_RULE` (aviso por pendência nominal de fonte que alcança os
 perfis — hoje `P-FB-03` no Facebook e `P-YT-03` no Shorts) e
@@ -254,9 +263,11 @@ teto de 90 000 ms que sai das regras do catálogo para os perfis declarados. 6 p
 (`titulo-abertura`, `servico` enum, `captura-legivel`, `numero-estilos`, `assinatura` travada,
 `chamada-final`), 2 slots (`captura-agenda` vídeo 16:9 obrigatório com `block`; `selo-tenant`
 imagem 1:1 opcional com `authored-fallback`). A instância
-`pc-agenda-por-profissional-c001` pinha a versão 1.0.0, usa 2 dos 3 perfis, preenche 5 valores
-(o travado vem do padrão) e vincula 1 mídia, deixando `selo-tenant` em `fallbackSlotIds`. Os dois
-arquivos passam nas duas camadas (espelho ajv e core) — é o que
+`pc-agenda-por-profissional-c001` pinha a versão 1.0.0, usa 2 dos 3 perfis, declara **5** chaves em
+`values` e vincula 1 mídia, deixando `selo-tenant` em `fallbackSlotIds`. O relatório mostra
+`valueCount: 6`: o validador injeta o padrão do parâmetro travado (`assinatura`) no conjunto
+resolvido (`validate-preset.ts:947`), então o número é o conjunto efetivo, não a contagem de chaves
+do arquivo. Os dois arquivos passam nas duas camadas (espelho ajv e core) — é o que
 `tests/contracts/preset-schema.test.ts` e `tests/preset-cli-process.test.ts` conferem.
 
 O slot de vídeo do exemplo é 16:9 porque a **fonte** (a captura de tela do sistema) é 16:9 e o
@@ -295,6 +306,8 @@ ou `marcasalao.com.br`, e (b) a citação de `marca-salao` existe **somente** em
 | `tests/preset-validation.test.ts` | 19/19 |
 | `tests/contracts/preset-schema.test.ts` | 11/11 |
 | `tests/preset-cli-process.test.ts` | 10/10 |
+| `node dist/src/validate-preset-cli.js --preset examples/presets/pc-agenda-por-profissional.json --instance examples/presets/pc-agenda-por-profissional.c001.instance.json --json` | exit `0`, 18 chaves, `durationCeilingMs: 90000` (R-FB-06), `fallbackSlotIds: ["selo-tenant"]` |
+| mesma CLI com `tenant: "multitrack-hub"` | exit `0` com `TENANT_HYPERFRAMES_ALLOWLIST_NOT_CHECKED` em `unverified` (§4) |
 
 Nenhum render foi executado nesta fase (a Fase F não produz vídeo), portanto a política VIDEO
 CLEAN não foi exercida — nada de áudio foi gerado.
@@ -313,3 +326,6 @@ CLEAN não foi exercida — nada de áudio foi gerado.
   não homologado; reabrir exige validar o perfil no catálogo, não editar o contrato.
 - Instanciador (E.3): o contrato já fixa o que ele recebe (definição pinada) e o que devolve
   (`PresetInstance` válida), mas nenhuma função de instanciação foi escrita.
+- Quais tenants podem renderizar: a camada de presets referencia um tenant kebab num caminho do
+  escopo nativo e registra a pendência quando ele não está na sua allowlist (§4). A autorização
+  efetiva mora em `tenants/<tenant>/guardrails.json` e no pipeline.
