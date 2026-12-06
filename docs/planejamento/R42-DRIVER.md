@@ -73,12 +73,108 @@ O ledger do TaskFlow é estado de estação, não arquivo do projeto: vive em `<
 
 A fila é contrato, não memória: ao criar, subdividir ou fechar item fora dessa lista, atualizar a tabela no mesmo commit que documenta a mudança.
 
+### Classes de evidência na re-semeadura
+
+Nem tudo que existe na estação de origem existe na nova. Antes de fechar qualquer item, classificar:
+
+| Classe | Onde vive | Viaja entre estações | Valor como prova |
+| --- | --- | --- | --- |
+| **Versionada** | árvore do Git (`docs/`, `platform/`, `tools/`, `04-legendas/`, etc.) | sim, por `git push`/`pull` | prova executável na nova estação |
+| **Local de estação** | `<RAIZ>/.workspace/**` (logs, runs, fases, tmp, entregas, worktrees) | **não** — `.workspace/` é ignorada e não sincroniza | legível só na estação onde foi escrita |
+| **Estado do harness** | `<HOME>/.qoder/**` (ledger do TaskFlow, cache MCP, sessões) | não | nada; reconstruir ou declarar bloqueio |
+
+Regras decorrentes:
+
+1. Documento de planejamento **não** é evidência de execução. A existência de
+   `docs/planejamento/R42-MISSAO-*.md` ou de um contrato de driver não autoriza fechar fase alguma.
+2. Um item pode ser fechado como `completed` na estação nova **somente** com evidência versionada
+   verificável ali (commit alcançável na branch, arquivo rastreado, teste executado naquela
+   estação) **mais** o revalidamento das condições específicas da fase naquela máquina
+   (existência da worktree, ferramentas portáteis, mídia em `.workspace/entregas/`, estado de PR).
+3. Evidência só local (`fases/<letra>.md`, `runs/*.md`, MP4 em `entregas/`) não comprova nada para
+   outra estação. Se ela for necessária em outro computador, promover para o diretório versionado
+   correto no mesmo commit da fase; senão, declarar explicitamente que é local.
+4. Na dúvida entre "já feito" e "não comprovável aqui", o estado é `pending`. Nunca fechar por
+   presunção a partir de um log local alheio.
+
+## Autorizações registradas do titular
+
+| Data | Autorização | Alcance |
+| --- | --- | --- |
+| 06/12/2026 | Push antecipado de `feat/r42-presets-comerciais` | persistência remota do planejamento e portabilidade do driver; **sem** PR, **sem** merge, force-push proibido |
+| 06/12/2026 | Continuidade da fila | o driver pode executar as fases previstas na missão R4.2 original, na ordem e dependências da fila, **sem** nova autorização por fase, enquanto permanecer no escopo autorizado |
+
+Limites que a continuidade não altera: uma fase por run, no máximo 1 render por run, PR Draft só
+na Fase U, e as proibições permanentes abaixo continuam absolutas.
+
 ## Trava contra sobreposição
 
-- Arquivo `.workspace/tmp/r42/RUN.lock` com `sessionId`, `taskId`, `UTC` de início.
-- Trava viva com menos de 90 min: abortar silenciosamente o novo run (outra execução em andamento).
-- Trava com mais de 90 min: reivindicar sobrescrevendo o arquivo e registrar a reivindicação no log do run. Nunca matar processo alheio.
-- Remover a trava ao concluir o run.
+A trava é um protocolo de posse, não um arquivo com timestamp. Idade **nunca** é, sozinha, prova de abandono.
+
+### Formato
+
+Arquivo `<RAIZ>/.workspace/tmp/r42/RUN.lock`, chave `valor` por linha:
+
+| Campo | Conteúdo |
+| --- | --- |
+| `sessionId` | o `session_id` real injetado pelo hook desta execução |
+| `runId` | UUID gerado por este run (a identidade de posse efetiva) |
+| `taskId` | item reivindicado no TaskFlow |
+| `attemptId` | attempt devolvido por `taskflow_start`/`taskflow_claim` |
+| `startedUtc` | início do run |
+| `heartbeatUtc` | renovado durante a execução (ver heartbeat) |
+| `host` | nome da máquina + `<RAIZ>` resolvido |
+
+`sessionId` sozinho não identifica a posse: a mesma sessão pode rerodar. A posse é o par
+(`sessionId`, `runId`), e só o `runId` distingue duas execuções da mesma sessão.
+
+### Aquisição atômica
+
+1. Escrever com criação exclusiva — flag `wx` em Node (`fs.writeFileSync(p, corpo, {flag:"wx"})`),
+   `set -C` / `noclobber` em Bash, ou `open(..., "x")` em Python. Nunca `>` simples, nunca
+   `Write`/overwrite de arquivo existente.
+2. Se a criação exclusiva falhar porque o arquivo já existe → a trava está tomada; tratar como
+   conteúdo vivo e aplicar a seção de reivindicação. Não tentar "ver e escrever depois": há janela
+   de corrida entre ler e escrever.
+3. Após criar, **reler o arquivo** e confirmar que o `runId` lido é o próprio. Se não for, outra
+   execução venceu a corrida: registrar em `<UTC>-skip-lock.md` e encerrar. Isso é o que impede
+   duas execuções simultâneas de avançarem juntas.
+
+### Heartbeat
+
+Renovar `heartbeatUtc` a cada passo relevante e, no mínimo, a cada 10 min, **somente se a releitura
+ainda mostrar o próprio `runId`**. Se mostrar outro, a posse foi perdida: interromper escrita de
+artefatos, registrar a perda no log do run e encerrar sem remover a trava alheia.
+
+### Liberação
+
+- Ao finalizar normalmente (`completed`, `blocked` ou `failed`) e também em todo caminho de erro
+  tratado: liberar no passo final, antes do handoff.
+- Liberação é condicional a posse: ler o arquivo; remover apenas se `runId` == o próprio.
+  Usar o `runId` lido como guarda, não o caminho — duas execuções compartilham o mesmo caminho.
+- Trava de `runId` diferente **nunca** é removida, mesmo que antiga, mesmo que o dono pareça morto.
+- Em crash sem liberação, a trava fica e é tratada pela reivindicação segura abaixo; o próximo run
+  registra que houve interrupção anormal (`heartbeatUtc` congelado) no log.
+
+### Reivindicação segura de trava órfã
+
+Idade > 90 min é **condição necessária, não suficiente**. Antes de reivindicar, reunir todas as
+corroborações disponíveis:
+
+1. `heartbeatUtc` parado há mais de 3 intervalos de heartbeat.
+2. `taskflow_status` não mostra nenhum item da fila `R4.2 —` em `running` para aquele
+   `sessionId`/`attemptId`.
+3. Nenhuma sessão ativa do harness com aquele `sessionId` (catálogo de sessões de chat; estado
+   `ready`/ocupado conta como ativa).
+4. O `host`/`<RAIZ>` da trava coincide com esta máquina. Trava de outra estação **não** é
+   reivindicada: `.workspace/` não sincroniza, então ela é resíduo local daquela estação — e,
+   se persistir, registrar e seguir sem tocar no trabalho remoto.
+
+Faltando qualquer corroboração, **não reivindicar**: gravar `<UTC>-skip-lock.md` com o que falta e
+encerrar. Nunca matar processo alheio; nunca editar o lock de outro dono "para destravar".
+
+Reivindicada com sucesso: registrar no log do run o `runId` anterior, os campos lidos e quais
+corroborações sustentaram a decisão — e só então criar o novo lock por via atômica.
 
 ## Isolamento de estação e Git
 
