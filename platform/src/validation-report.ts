@@ -192,3 +192,50 @@ export const BEAT_PLAN_VALID_SUMMARY = 'Beat plan is valid.'
 export function beatPlanInvalidSummary(errorCount: number): string {
     return `Beat plan is invalid: ${errorCount} error(s).`
 }
+
+/**
+ * Relatorio estruturado da camada de presets comerciais (R4.2, Fase F). Mesmas
+ * regras de determinismo deste arquivo: sem timestamp, sem caminho absoluto, sem
+ * ID aleatorio, ordem estavel e codigos estaveis. `unverified` lista o que esta
+ * camada **nao** consegue provar sozinha (variaveis declaradas no HTML, hash do
+ * projeto nativo, allowlist do tenant, arquivo de midia); nunca e afirmacao de
+ * conformidade, e por isso sai como aviso, nao como erro.
+ */
+export interface PresetValidationReport {
+    valid: boolean
+    errors: ValidationIssue[]
+    warnings: ValidationIssue[]
+    summary: string
+    /** id da definicao, quando disponivel como string. */
+    presetId: string | null
+    /** version da definicao, quando disponivel como string. */
+    presetVersion: string | null
+    /** status declarado, quando valido; null quando ausente ou invalido. */
+    status: string | null
+    /** IDs dos perfis homologados aceitos, em ordem lexica. */
+    profileIds: readonly string[]
+    /** Contagem estrutural de cenas/parametros/slots (0 quando malformados). */
+    sceneCount: number
+    parameterCount: number
+    mediaSlotCount: number
+    /** Teto de duracao derivado das regras oficiais; null sem definicao aceita. */
+    durationCeilingMs: number | null
+    /** Regras oficiais que produzem o teto acima. */
+    durationCeilingRuleIds: readonly string[]
+    /** Pendencias nominais de fonte que ainda alcancam os perfis. */
+    pendingRuleIds: readonly string[]
+    /** id da instancia, quando `--instance` foi informado e a definicao passou. */
+    instanceId: string | null
+    /** Valores aceitos na instancia (0 quando ausente ou invalida). */
+    valueCount: number
+    /** Slots opcionais sem midia na instancia: o render usa o fallback autoral. */
+    fallbackSlotIds: readonly string[]
+    /** Camadas externas que continuam sem prova, em ordem lexica. */
+    unverified: readonly string[]
+}
+
+export const PRESET_VALID_SUMMARY = 'Preset contract is valid.'
+
+export function presetInvalidSummary(errorCount: number): string {
+    return `Preset contract is invalid: ${errorCount} error(s).`
+}

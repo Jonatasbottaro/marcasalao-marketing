@@ -1,0 +1,458 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PresetDefinition",
+  "description": "Contrato declarativo de PresetDefinition v1 (R4.2, Fase F): familia de pecas reutilizavel com variaveis e slots. Regras cruzadas (proporcao reduzida, referencia de cena, trava de edicao, teto de duracao do catalogo) ficam em platform/src/validate-preset.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "name",
+    "category",
+    "description",
+    "status",
+    "compatibility",
+    "composition",
+    "scenes",
+    "parameters",
+    "mediaSlots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Unica versao de contrato suportada nesta fatia."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^pc-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identificador da preset no namespace proprio pc- (nao confunde com defaultPreset do brand-kit)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Versao semantica MAJOR.MINOR.PATCH; a campanha pinha id + version."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Rotulo legivel da familia de pecas."
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Agrupamento do catalogo, em kebab-case."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600,
+      "description": "O que a preset entrega e para que tipo de campanha."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "experimental",
+        "discontinued"
+      ],
+      "description": "Estado do ciclo de vida; discontinued nao entra em trabalho novo."
+    },
+    "compatibility": {
+      "$ref": "#/definitions/compatibility"
+    },
+    "composition": {
+      "$ref": "#/definitions/composition"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "Cenas da familia, na ordem narrativa; a soma dos tempos cai na janela de duracao.",
+      "items": {
+        "$ref": "#/definitions/scene"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "description": "Campos configuraveis que a instancia pode preencher.",
+      "items": {
+        "$ref": "#/definitions/parameter"
+      }
+    },
+    "mediaSlots": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "Vagas de midia que a campanha pode trocar; lista vazia e legitima (preset so de texto).",
+      "items": {
+        "$ref": "#/definitions/mediaSlot"
+      }
+    }
+  },
+  "definitions": {
+    "kebabId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "durationWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minMs",
+        "maxMs"
+      ],
+      "properties": {
+        "minMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 900000,
+          "description": "Piso do contrato, em milissegundos."
+        },
+        "maxMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 900000,
+          "description": "Teto declarado; o teto real vem das regras oficiais dos perfis."
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "renderer",
+        "minEngineVersion",
+        "outputProfiles",
+        "capabilities",
+        "duration"
+      ],
+      "properties": {
+        "renderer": {
+          "type": "string",
+          "const": "hyperframes",
+          "description": "Motor unico homologado (MKT-VIDEO-003)."
+        },
+        "minEngineVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Versao minima do runtime hyperframes; nunca acima do pino do checkout."
+        },
+        "outputProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Perfis do catalogo de saida, com a revisao esperada; resolvidos e nao homologados ficam em PRESET_PROFILE_NOT_HOMOLOGATED.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profileId",
+              "revision"
+            ],
+            "properties": {
+              "profileId": {
+                "$ref": "#/definitions/kebabId"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Revisao do perfil no catalogo; divergencia e erro de pino."
+              }
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "description": "Capacidades do motor de que a preset depende.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "native-project-render",
+              "composition-variables",
+              "strict-variables",
+              "variables-file",
+              "still-preview"
+            ]
+          }
+        },
+        "duration": {
+          "$ref": "#/definitions/durationWindow"
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant",
+        "project"
+      ],
+      "properties": {
+        "tenant": {
+          "$ref": "#/definitions/kebabId",
+          "description": "Tenant dono do projeto nativo de referencia."
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._/-]*$",
+          "description": "Caminho relativo do projeto nativo HyperFrames, exatamente como o adaptador recebe em --native-project. O prefixo renderers/hyperframes/compositions/<tenant>/ e a forma kebab de cada segmento sao conferidos pelo validador; a preset nunca contem HTML."
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "narrativeFunction",
+        "durationMs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/kebabId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "narrativeFunction": {
+          "type": "string",
+          "enum": [
+            "hook",
+            "context",
+            "problem",
+            "demonstration",
+            "explanation",
+            "proof",
+            "transition",
+            "cta",
+            "closing"
+          ]
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "type",
+        "required",
+        "errorMessage",
+        "scene",
+        "editable"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/kebabId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "enum"
+          ],
+          "description": "color existe no motor mas e vedado na v1: identidade vem do brand-kit do tenant."
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "false trava o valor no padrao da definicao."
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "label"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            }
+          }
+        },
+        "errorMessage": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 240
+        },
+        "scene": {
+          "$ref": "#/definitions/kebabId"
+        },
+        "showForProfileIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/definitions/kebabId"
+          }
+        }
+      }
+    },
+    "mediaSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scene",
+        "purpose",
+        "acceptedTypes",
+        "recommended",
+        "aspectRatio",
+        "allowedOrigins",
+        "crop",
+        "onMissing",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/kebabId"
+        },
+        "scene": {
+          "$ref": "#/definitions/kebabId"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "acceptedTypes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          }
+        },
+        "recommended": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 7680
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 7680
+            }
+          }
+        },
+        "aspectRatio": {
+          "type": "string",
+          "pattern": "^\\d{1,4}:\\d{1,4}$"
+        },
+        "durationMs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "minMs",
+            "maxMs"
+          ],
+          "properties": {
+            "minMs": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 60000
+            },
+            "maxMs": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 900000
+            }
+          }
+        },
+        "allowedOrigins": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "description": "Procedencias admitidas (ex.: arquivo local, captura do sistema, biblioteca do tenant).",
+          "items": {
+            "$ref": "#/definitions/kebabId"
+          }
+        },
+        "crop": {
+          "type": "string",
+          "enum": [
+            "source-framing",
+            "authored"
+          ]
+        },
+        "onMissing": {
+          "type": "string",
+          "enum": [
+            "block",
+            "authored-fallback"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

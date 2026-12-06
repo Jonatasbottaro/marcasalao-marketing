@@ -606,10 +606,27 @@ test('o nucleo de composicao nao contem referencia a projetos ou fornecedores', 
         'capcut',
     ]
 
+    // Excecao cirurgica: a camada de presets (R4.2, Fase F) declara o motor homologado
+    // (MKT-VIDEO-003) e o tenant dono do projeto nativo, entao cita o nome do motor e o
+    // identificador do tenant. A liberacao e por arquivo E por agulha, igual a copia em
+    // tests/beat-plan-validation.test.ts; nenhuma ferramenta de fornecedor sai da lista
+    // estrita e os demais arquivos do nucleo seguem intactos.
+    const presetLayerBasenames = new Set([
+        'preset-contract.ts',
+        'validate-preset.ts',
+        'validate-preset-cli.ts',
+        'preset-definition.schema.json',
+        'preset-instance.schema.json',
+    ])
+    const presetLayerNeedles = new Set(['hyperframes', 'marca-salao'])
     for (const directory of coreScanDirectories) {
         for (const file of coreSourceFiles(directory)) {
             const content = readFileSync(file, 'utf8').toLowerCase()
+            const isPresetLayer = presetLayerBasenames.has(path.basename(file))
             for (const needle of forbidden) {
+                if (isPresetLayer && presetLayerNeedles.has(needle)) {
+                    continue
+                }
                 assert.ok(
                     !content.includes(needle),
                     `Referencia proibida "${needle}" encontrada em ${file}`,
