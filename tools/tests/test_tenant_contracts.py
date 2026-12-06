@@ -178,6 +178,8 @@ class TenantContractsTest(unittest.TestCase):
                 "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
                 # HF-007: NS-001 HF v1.1 (vendor com regra -text, hash unico por estacao).
                 "58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7",
+                # R4.1: candidato C (projeto nativo novo, mesmo contrato aditivo da allowlist).
+                "5496f905ff6f03ff070732164fbc1bfe3aa3ce06a9733554990ef204fee924d9",
             ],
         )
 
