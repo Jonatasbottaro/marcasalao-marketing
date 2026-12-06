@@ -172,6 +172,16 @@ export const PRESET_LIMITS = {
     maxLength: { min: 1, max: 500 },
 } as const
 
+/**
+ * Teto de bytes por tipo de midia (H.3 da missao R4.2), aplicado pela camada de
+ * verificacao fisica (`preset-media-verify.ts`). O contrato de dados nao abre
+ * arquivo; o teto vive aqui para nao haver segunda fonte de verdade.
+ */
+export const PRESET_MEDIA_MAX_BYTES: Record<PresetMediaType, number> = {
+    image: 20_000_000,
+    video: 200_000_000,
+}
+
 /** Campos de topo da definicao, em ordem fixa. */
 export const PRESET_DEFINITION_TOP_LEVEL_FIELDS = [
     'schemaVersion',

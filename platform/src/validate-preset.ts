@@ -136,9 +136,10 @@ function isRelativePath(value: unknown): value is string {
 /**
  * Caminho de midia da instancia: relativo ao staging da tentativa, com barras
  * normalizadas e sem segmento `.` ou `..`. A existencia do arquivo e a
- * procedencia real continuam fora desta camada (`MEDIA_FILE_NOT_CHECKED`).
+ * procedencia real continuam fora desta camada (`MEDIA_FILE_NOT_CHECKED`) — a
+ * verificacao fisica vive em `preset-media-verify.ts`, que reutiliza esta regra.
  */
-function isStagingMediaPath(value: unknown): value is string {
+export function isStagingMediaPath(value: unknown): value is string {
     if (!isRelativePath(value) || value.includes('\\')) return false
     return value.split('/').every((segment) => segment.length > 0 && segment !== '.' && segment !== '..')
 }
