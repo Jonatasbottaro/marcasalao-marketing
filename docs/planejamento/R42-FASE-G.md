@@ -111,7 +111,7 @@ de marca têm fallback autoral para que o projeto nativo continue renderizável 
 G.4 veda que fiquem permanentes no preset: "Agenda por profissional", "Mariana Silva", "Ana Souza",
 "Studio Bella", "Confirmado", "Concluído", horários, datas da demonstração e títulos específicos.
 
-Método: `node .workspace/tmp/r42/fase-g/verify-g2.mjs` percorre os 16 arquivos do projeto (fora
+Método: o script `verify-g2.mjs` (seção 11) percorre os 16 arquivos do projeto (fora
 `vendor/`), extrai `data-composition-variables` de cada `<html>`, confere a identidade
 parâmetro↔variável e depois varre **HTML, sidecars, `provenance.json` e os dois JSON de preset**
 contra uma lista de agulhas normalizada (sem acentos, sem caixa):
@@ -216,8 +216,8 @@ template. Estado real desta v1:
 
 ## 8. Gates técnicos executados
 
-Comandos rodados nesta estação, com as saídas reais capturadas em
-`.workspace/tmp/r42/fase-g/` (`gates.txt`, `gates2.txt`, `lint2.json`, `check3.json`). A v1 declara
+Comandos rodados nesta estação, com as saídas reais capturadas no diretório local da tarefa
+(`<RAIZ>/.workspace/…`, estação-local e fora do Git — ver §11). A v1 declara
 `capabilities` de preview/variables (`pc-saas-product-showcase.json:17-23`).
 
 | Gate | Comando | Resultado |
@@ -227,7 +227,7 @@ Comandos rodados nesta estação, com as saídas reais capturadas em
 | Marca / VIDEO CLEAN | `python .agents/skills/brand-visual-compliance/scripts/validate-brand.py --tenant tenants/marca-salao --composition <arquivo>` | **6/6 OK** — "conformidade tecnica de marca e VIDEO CLEAN verificada" para o host e as cinco cenas |
 | Lint do motor | `hyperframes lint <projeto>` (CLI 0.9.103 absoluta) | **exit 0** — `ok true`, `errorCount/warningCount/infoCount 0/0/0`, `filesScanned 6`, nenhuma composição desmontada |
 | Check com Chrome | `hyperframes check --strict --samples 15 --at-transitions <projeto>` | **exit 0** — `lint`, `runtime`, `layout`, `motion`, `contrast` com `0/0/0`; `contrast` 24/24 aprovados; único achado restante é `craft film_silent` + `audio audio_none`, que são a política VIDEO CLEAN, não defeito |
-| Identidade de contrato | `node .workspace/tmp/r42/fase-g/verify-g2.mjs` | **exit 0** — §4 e §5 |
+| Identidade de contrato | `node <tarefa>/verify-g2.mjs` | **exit 0** — §4 e §5 |
 | Regressão da plataforma | typecheck + suíte `platform` | typecheck limpo; contratos **335/335**; suíte completa **1057 tests / 1050 pass / 0 fail / 7 skipped** |
 
 Os 20 valores da instância validada são os 18 autorais + os 2 travados, injetados do `default` pelo
@@ -247,7 +247,7 @@ léxica):
 - **19 arquivos, 240 591 bytes**
 - `c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a`
 
-O roteiro de cálculo está em `.workspace/tmp/r42/fase-g/native_sha.py` (réplica local do digest) e
+O roteiro de cálculo é uma réplica local de `native_project_inventory` (`native_sha.py`, na pasta da tarefa) e
 foi conferido reproduzindo o hash já conhecido do candidato C, antes de medir o projeto novo.
 
 **Este hash não foi adicionado a `tenants/marca-salao/guardrails.json`.** A allowlist continua com
@@ -260,7 +260,7 @@ nesta estação, então o blob versionado precisa coincidir com o arquivo medido
 `ACH-01` que a R4.1 tratou para o candidato C. Foram acrescentadas ao `.gitattributes` três regras
 espelhando as do candidato C: `-text` para `vendor/*.js` (o GSAP vendorizado contém CR) e
 `text eol=lf` para `**/*.html` e `**/*.json` do projeto. Prova: `git rev-parse :<caminho>` +
-`git cat-file -s` para os 19 arquivos (`.workspace/tmp/r42/fase-g/blob_check.mjs`) — **todos os
+`git cat-file -s` para os 19 arquivos (`blob_check.mjs`, na pasta da tarefa) — **todos os
 blobs têm exatamente os bytes do disco**, então o hash `c1efc9a4…` é reproduzível em clone limpo.
 Alterar `.gitattributes` é mudança em arquivo de governança versionado e fica exposta nesta branch
 para revisão; nenhuma outra regra do arquivo foi tocada.
@@ -304,6 +304,13 @@ Chrome rodou **com sandbox** (nenhuma flag de desativação), no máximo uma exe
 fase, e os artefatos de `.hyperframes/` do projeto são descartáveis — a estação que quiser repetir
 o `check` só precisa saber que o hash canônico do projeto não muda enquanto esses artefatos ficarem
 fora da árvore versionada.
+
+Os três roteiros usados como prova (`verify-g2.mjs` da §4/§5, `native_sha.py` e `blob_check.mjs` da
+§9) **não são versionados**: ficaram na pasta local da tarefa e foram preservados como evidência em
+`<RAIZ>/.workspace/logs/r42/fases/G-evidencia/`, que o Git não sincroniza. O método de cada um está
+descrito nas seções acima e é reprodutível; se a Fase H precisar do mesmo varredor como gate
+recorrente, a decisão de transformá-lo em ferramenta versionada (com teste) é dela, não consequência
+desta fase.
 
 ## 12. Pendências levadas para as próximas fases
 
