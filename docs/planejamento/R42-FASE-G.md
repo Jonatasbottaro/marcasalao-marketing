@@ -1,7 +1,7 @@
 # R4.2 Fase G — primeiro preset implementado: `pc-saas-product-showcase` v1.0.0
 
 Registro da §11 da missão (`docs/planejamento/R42-MISSAO-presets-comerciais.md`, linhas
-710–865: G.1 estrutura narrativa, G.2 duração, G.3 motion design, G.4 flexibilidade editorial).
+719–870: G.1 estrutura narrativa, G.2 duração, G.3 motion design, G.4 flexibilidade editorial).
 Base: branch `feat/r42-presets-comerciais`, worktree `.workspace/worktrees/r42`, HEAD inicial
 `28563c1`. `<RAIZ>` é o `git rev-parse --show-toplevel` da estação; todos os caminhos abaixo são
 relativos a ela. Estado: **experimental** — os gates técnicos passaram, mas não houve render de
