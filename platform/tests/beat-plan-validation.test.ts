@@ -1038,11 +1038,14 @@ const TENANT_POLICY_SOURCE_FILES = [
     'validate-execution-tenant-compatibility.ts',
 ]
 
-/** Camada de presets comerciais (R4.2, Fase F): contrato + validador + CLI. */
+/** Camada de presets comerciais (R4.2, Fase F contrato + validador; Fase H parametrizacao). */
 const PRESET_SOURCE_FILES = [
     'preset-contract.ts',
     'validate-preset.ts',
     'validate-preset-cli.ts',
+    'preset-variables.ts',
+    'preset-media-verify.ts',
+    'preset-composition-verify.ts',
 ]
 const PRESET_SCHEMA_FILES = ['preset-definition.schema.json', 'preset-instance.schema.json']
 

@@ -342,6 +342,9 @@ test('o nucleo nao contem condicional nem referencia a projetos especificos', ()
         'preset-contract.ts',
         'validate-preset.ts',
         'validate-preset-cli.ts',
+        'preset-variables.ts',
+        'preset-media-verify.ts',
+        'preset-composition-verify.ts',
         'preset-definition.schema.json',
         'preset-instance.schema.json',
     ])

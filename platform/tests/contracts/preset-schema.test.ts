@@ -544,6 +544,9 @@ test('a excecao de pureza da camada de presets nao virou cheque em branco', () =
         'src/preset-contract.ts',
         'src/validate-preset.ts',
         'src/validate-preset-cli.ts',
+        'src/preset-variables.ts',
+        'src/preset-media-verify.ts',
+        'src/preset-composition-verify.ts',
         'schemas/preset-definition.schema.json',
         'schemas/preset-instance.schema.json',
     ]
