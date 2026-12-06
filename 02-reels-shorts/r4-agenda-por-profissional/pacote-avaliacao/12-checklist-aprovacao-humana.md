@@ -11,24 +11,30 @@ Pacote R4-MARCA-SALAO-PRIMEIRA-CAMPANHA (05/12/2026; atualizado 06/12/2026 com o
 | # | Item | O que conferir | Evidência | ☐ |
 | --- | --- | --- | --- | --- |
 | 1 | Mensagem comercial | Hook-pergunta conecta com a dor (semana por profissional); promessa restrita ao que a interface mostra; sem claims proibidos (lembrete, automação, faturamento, no-show); ambiente de demonstração identificado | [11-revisao-tecnica.md](11-revisao-tecnica.md) §I.3 (gate de marca exit 0); [07-cta-e-destinos.md](07-cta-e-destinos.md) | ☐ |
-| 2 | Identidade visual | Paleta canônica de vídeo (`#121620`/`#F5C107`/`#F5F7FA`/`#B4C0D2`), sem mistura com petróleo/menta de feed; header `MARCA SALAO` + badge; Arial do tenant | `revisao-de-identidade.md`; pendência P1 da auditoria NS-001 continua aberta (item C1 abaixo) | ☐ |
-| 3 | Qualidade das cenas | Áreas seguras com 0 violações (`midia/composition-report.json`); deriva 6 px; cortes secos; contraste ok; correção F-P4 de cor aplicada e provada (YAVG 91,9051→94,9681) | [11-revisao-tecnica.md](11-revisao-tecnica.md) §I.1/I.2 e §6 | ☐ |
-| 4 | Narração | TXT separado por cena e tempos (0–5–11–16–20–25 s), pt-BR sem glifos estranhos; nenhum áudio gerado no editor (política VIDEO CLEAN) | [03-narracao.txt](03-narracao.txt) | ☐ |
-| 5 | CTA | "Conheça o Marca Salão" neutra no vídeo; domínio oficial verificado HTTP 200 em 05/12; sem botão clicável simulado; chamada por rede correta nos rascunhos | [07-cta-e-destinos.md](07-cta-e-destinos.md) | ☐ |
+| 2 | Identidade visual | Paleta canônica de vídeo (`#121620`/`#F5C107`/`#F5F7FA`/`#B4C0D2`), sem mistura com petróleo/menta de feed; header `MARCA SALAO` + badge; Arial do tenant | `revisao-de-identidade.md`; **no candidato B o header + badge aparecem nas 5 cenas** ([`quadros-amostra/hyperframes/`](quadros-amostra/hyperframes/)); pendência P1 da auditoria NS-001 continua aberta | ☐ |
+| 3 | Qualidade das cenas | Áreas seguras com 0 violações (`midia/composition-report.json`); deriva 6 px; contraste ok; correção F-P4 de cor aplicada e provada (YAVG 91,9051→94,9681) | [11-revisao-tecnica.md](11-revisao-tecnica.md) §I.1/I.2 e §6; **cena 4 legível no candidato B** com placas Confirmado (16,5 s) e Concluído (19,5 s) | ☐ |
+| 4 | Narração | TXT separado por cena e tempos (0–5–11–16–20–25 s), pt-BR sem glifos estranhos; nenhum áudio gerado no editor (política VIDEO CLEAN) | [03-narracao.txt](03-narracao.txt); 0 faixas de áudio medidas nos dois MP4 | ☐ |
+| 5 | CTA | "Conheça o Marca Salão" neutra no vídeo; domínio oficial verificado HTTP 200 em 05/12; sem botão clicável simulado; chamada por rede correta nos rascunhos | [07-cta-e-destinos.md](07-cta-e-destinos.md); **`marcasalao.com.br` visível na cena 5 do candidato B** | ☐ |
 | 6 | Mídias e licenças | 100% owned (capturas próprias + derivados locais); sem material de terceiros; proveniência conferida em disco (script exit 0); dados pessoais inexistentes (fixture fictícia) | [08-midias-e-licencas.md](08-midias-e-licencas.md); `09-manifesto.json` | ☐ |
-| 7 | Arquivos finais | MP4 candidato **existe** (render de 06/12/2026 pela Fila do Studio): conferir geometria/fps/áudio já medidos e as 4 ressalvas visuais; demais arquivos íntegros e com hash verificado | [04-mp4-candidato.status.md](04-mp4-candidato.status.md); [`quadros-amostra/`](quadros-amostra/); [10-hashes.sha256](10-hashes.sha256) | ☐ |
+| 7 | Arquivos finais | **dois MP4 candidatos** (Fila 06:47 e motor HyperFrames 07:01), geometria/fps/áudio medidos nos dois; conferir o candidato B como peça; demais arquivos íntegros e com hash verificado | [04-mp4-candidato.status.md](04-mp4-candidato.status.md); [`quadros-amostra/hyperframes/`](quadros-amostra/hyperframes/); [10-hashes.sha256](10-hashes.sha256) | ☐ |
 | 8 | Publicação não autorizada | Confirmar que nada foi publicado/agendado; publicação só após aprovação explícita registrada abaixo, pelo fluxo autorizado (Postiz/guard) | [13-registro-de-restricoes.md](13-registro-de-restricoes.md) | ☐ |
 
-## Ressalvas do MP4 candidato (render de 06/12/2026)
+## Os dois MP4 candidatos (renders de 06/12/2026)
 
-O arquivo cumpre os critérios técnicos (1080×1920, 30 fps, 25,000 s, H.264, **zero faixas de áudio**, SHA-256 igual ao do manifesto). A inspeção dos 5 quadros em [`quadros-amostra/`](quadros-amostra/) encontrou quatro diferenças em relação ao roteiro aprovado — o render veio do adaptador `local-pipeline-render` (concat FFmpeg + títulos), não da composição HTML do Studio:
+| | A · Fila (`local-pipeline`) 06:47 | **B · motor HyperFrames 07:01** |
+| --- | --- | --- |
+| Técnica | 1080×1920, 30 fps, 25,000 s, H.264, **0 áudio** | idem (perfil Constrained Baseline) |
+| Cabeçalho `MARCA SALAO` + badge | ausente | **presente nas 5 cenas** |
+| Sublines e domínio no CTA | ausentes | **presentes** (`marcasalao.com.br` na cena 5) |
+| Placas de status da cena 4 | ilegíveis | **Confirmado (16,5 s) e Concluído (19,5 s)** |
+| Microcopy "Ambiente de demonstração" | ausente | **presente** (cenas 2 e 4) |
+| Revelações/esvanecidos | cortes secos | presentes (o frame de 18 s é meio de transição, não defeito) |
 
-1. **Sem cabeçalho de marca** `MARCA SALAO` + badge → pesa no item 2.
-2. **Sem sublines; CTA sem `marcasalao.com.br`** → pesa no item 5.
-3. **Cena 4 ilegível** (cartão escuro mínimo, sem tipografia de status) → reprova o critério "placas de status na cena 4" do item 3.
-4. **Sem movimento** (cortes secos + esvanecido no CTA) → o item 3 cobre áreas seguras/deriva, não animação.
+**Consequência:** o candidato **B é a peça para a sua revisão**; A permanece como material de reprodutibilidade e plano B operacional, caso o motor de navegador volte a falhar. Detalhes, hashes e quadros em [04-mp4-candidato.status.md](04-mp4-candidato.status.md).
 
-Efeito sobre as decisões abertas: **F-P1** ("Cliente não identificado") **não aparece neste MP4** — o texto está legível só na cena 3; na cena 4 o cartão não é legível. **F-P2** (sino) e **F-P3** (nome da fixture) devem ser reavaliados sobre os quadros, não só sobre as mídias de cena.
+**Correção de registro:** as "4 ressalvas" atribuídas ao MP4 em 06/12 pela manhã eram do **adaptador**, não da campanha — o render do motor as resolve. Uma delas estava errada de origem: "sem movimento" não viola nada, porque o pedido aprovado define `motionIntent: "none"` nas 5 cenas.
+
+**O que passa a pesar na decisão editorial:** no candidato B lê-se com clareza o que antes só se adivinhava — o **sino** de notificações no topo da cena 2 (F-P2), o nome fictício **"Mariana Silva"** como profissional (F-P3) e **"Cliente não identificado"** nos cartões das cenas 3 e 4 (F-P1).
 
 ## Decisões editoriais pendentes (Fase F, abertas para o titular)
 
@@ -42,14 +48,14 @@ Efeito sobre as decisões abertas: **F-P1** ("Cliente não identificado") **não
 
 **GO PARA REVISÃO HUMANA**, com duas ressalvas objetivas:
 
-1. O MP4 candidato **existe desde 06/12/2026** (render do titular pela Fila do Studio, adaptador `local-pipeline-render`) e é VIDEO CLEAN nos números medidos. A versão construída sobre a composição HTML do Studio — com cabeçalho de marca, sublines e movimento — segue dependente do motor de navegador, bloqueado nesta estação (anexo 14, 10 hipóteses refutadas). Todos os sub-gates não-navegador passaram; a verificação integral com navegador passou em 22:41 de 05/12 (composição pré-normalização).
+1. **Não há mais pendência de render.** Existem dois MP4 candidatos, ambos VIDEO CLEAN nos números medidos: o da Fila (06:47, `local-pipeline`) e o do motor HyperFrames (07:01, composição real). O bloqueio de Chrome de 05/12 **não se reproduziu** na tentativa única autorizada — a causa-raiz continua não estabelecida, então o candidato da Fila permanece como plano B se o abort voltar. Todos os sub-gates não-navegador passaram; a verificação integral com navegador passou em 22:41 de 05/12 (composição pré-normalização) e o export de 06/12 rodou 103 s com `returncode` 0, sem cache de check emprestado.
 2. As decisões F-P1/F-P2/F-P3 e a pendência de identidade P1 seguem abertas e são humanas.
 
 Base do parecer: gates técnicos verdes (marca, lint, layout, motion, contraste, craft), revisão de 5 dimensões concluída ([11-revisao-tecnica.md](11-revisao-tecnica.md)), única correção elegível (F-P4) aplicada e provada, proveniência íntegra, vídeo 100% owned e VIDEO CLEAN.
 
 ## Recomendação editorial (não substitui a decisão comercial)
 
-Sequência sugerida: conferir os 5 quadros de [`quadros-amostra/`](quadros-amostra/) e o MP4 real (áudio zero já medido; falta julgar legibilidade cena a cena, em especial a 4) → decidir se o candidato atual basta ou se a peça deve sair do motor HyperFrames com cabeçalho de marca, sublines e movimento → decidir F-P1/F-P2/F-P3 (se corrigir F-P1, é uma mudança simples no manifesto e na mídia da cena 4) → aprovar/ajustar legendas → decidir identidade P1 → só então avaliar publicação. A recomendação editorial é da sessão autônoma; a decisão comercial é exclusiva do titular.
+Sequência sugerida: assistir ao **candidato B** (`deliveries/hyperframes/…`, 25 s) e conferir os 7 quadros de [`quadros-amostra/hyperframes/`](quadros-amostra/hyperframes/) → decidir F-P1 (texto "Cliente não identificado", agora legível nas cenas 3 e 4), F-P2 (sino na cena 2) e F-P3 (nome "Mariana Silva" na cena 2) → aprovar/ajustar legendas → decidir identidade P1 → só então avaliar publicação. O candidato A não precisa de decisão: é material de reprodutibilidade e plano B de render. A recomendação editorial é da sessão autônoma; a decisão comercial é exclusiva do titular.
 
 ## Registro de aprovação
 

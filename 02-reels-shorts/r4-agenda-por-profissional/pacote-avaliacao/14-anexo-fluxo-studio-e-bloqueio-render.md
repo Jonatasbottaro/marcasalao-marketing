@@ -109,3 +109,45 @@ Se o Chrome abortar de novo mesmo na sessão interativa: seguir §7 do runbook
 - Processos encerrados pelo agente: apenas os probes Chrome criados pelo próprio
   agente (`cdp-probe`, 23:11) e o browser do conector chrome-devtools. O Chrome órfão
   21196 (outra sessão) foi preservado intacto.
+
+## 6. Registro da tentativa de 06/12/2026 — **o motor HyperFrames passou** (1 tentativa, autorizada)
+
+O titular autorizou exatamente uma tentativa pelo caminho do botão "Exportar" para testar
+se o Chrome da estação voltou. Executada **uma** vez, sem retry. **Resultado: sucesso.**
+O bloqueio da §2 não se reproduziu.
+
+| Evidência | Valor |
+| --- | --- |
+| `jobId` | `0fffa766412e` |
+| Chamada | `POST /api/export` com o mesmo corpo que o botão dispara (`request` = draft do work, `outputDir` = `…/deliveries/hyperframes`, `profile` = `instagram-reels-video`, `kind` = `video`, `workId` = `r4-agenda-por-profissional`, `captionsMode` = `clean`) |
+| `startedAt` → `finishedAt` | 2026-12-06T10:00:06Z → 10:01:49Z (**103 s**) |
+| `status` / `returncode` | `completed` / `0` |
+| `renderer` | `{"adapter": "hyperframes", "version": "0.9.103"}` |
+| `inspection` | 1 vídeo / **0 áudio**, h264, 1080×1920, 30 fps, yuv420p, 25,0 s |
+| Arquivo | `…/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c…-primary-output.mp4` — 1.549.129 B, SHA-256 `0c1518fd347c43b3669cdf04d42ef684ee84341db86f268b0bb2547eeefab60d` |
+| Estado persistido | `.workspace/studio/export-status/21113ce31a102ea9.json` (substituiu o `failed` de 05/12 do mesmo destino) |
+| ffprobe próprio | `nb_frames=750`, `avg_frame_rate=30/1`, `duration=25.000000`, `profile=Constrained Baseline`, 0 fluxos de áudio |
+
+**Salvaguarda contra falso positivo.** O achado da §3 advertia que
+`.hyperframes/cache/check.json` pode dar "pass" emprestado de cache antigo. Ele **não
+existia nem antes nem depois** da tentativa (estat + hash conferidos pela sessão), logo
+não houve cache de verificação envolvido: os 103 s são tempo real de render.
+
+**Leitura honesta.**
+
+1. A causa-raiz do abort de 05/12 (`Target.setDiscoverTargets` / `0x80000003`) **continua
+   não estabelecida**. As 10 hipóteses refutadas permanecem refutadas; o que mudou entre
+   23:05 de 05/12 e 07:01 de 06/12 não foi isolado. "Não se reproduziu" não é "corrigido".
+2. Se o abort voltar, a **Fila** (`local-pipeline-render`) segue como plano B comprovado —
+   foi ela que produziu o primeiro candidato do pacote.
+3. Consequência editorial: o MP4 do motor **substitui** o da Fila como peça de revisão,
+   porque é a composição real do Studio — traz o cabeçalho `MARCA SALAO` + badge, as
+   sublines, o domínio no CTA, as placas **Confirmado**/**Concluído** e o microcopy
+   "Ambiente de demonstração" da cena 4. As ressalvas do candidato anterior estavam no
+   adaptador, não na campanha.
+4. Correção de um erro meu: escrevi que o candidato da Fila pecava por "sem movimento".
+   O pedido aprovado define `motionIntent: "none"` nas 5 cenas (conferido no
+   `pedido-…video-request.json`), de modo que cortes secos **não** violam o roteiro. O que
+   a composição tem são revelações/esvanecimentos próprios, visíveis só no render do motor.
+5. Estado deixado nesta rodada: servidor do Studio **encerrado** pelo agente após a
+   tentativa (porta 8795 livre); evidências de quadro em `quadros-amostra/hyperframes/`.

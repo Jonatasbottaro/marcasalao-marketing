@@ -1,76 +1,75 @@
 # 04 · MP4 candidato — status
 
-Pacote R4-MARCA-SALAO-PRIMEIRA-CAMPANHA. Aberto em 05/12/2026 como PENDENTE; **atualizado em 06/12/2026** após o render.
+Pacote R4-MARCA-SALAO-PRIMEIRA-CAMPANHA. Aberto 05/12/2026 como PENDENTE; primeira peça em 06/12/2026 06:47 (Fila); **segunda peça em 06/12/2026 07:01 (motor HyperFrames)** — e é esta a peça para a sua revisão.
 
-## Estado: EXISTE — candidato renderizado, com ressalvas visuais
+## Estado: EXISTE — dois candidatos, e o do motor substitui o da Fila
 
-O MP4 foi produzido às **06:47 (local) de 06/12/2026** pela **Fila do Video Studio** (via "Renderizar na Fila"), não pelo botão "Exportar". Ele cumpre todos os critérios técnicos de geometria, fps e ausência de áudio; a inspeção de quadro encontrou quatro diferenças em relação ao roteiro aprovado, listadas abaixo. O candidato é, portanto, **aceitável como material de revisão** e **não** é peça aprovada: a conferência visual é do titular.
-
-## O arquivo
-
-| Campo | Valor |
-| --- | --- |
-| Caminho (relativo à raiz da worktree R4) | `.workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4` |
-| Bytes | 497.645 |
-| SHA-256 | `185524eca00eb6da55367e5283d0778fa4f83f7c6f1b5ec7b745b4f57ef0a2b5` |
-| Manifesto de entrega | `delivery-manifest.json` na mesma pasta (`attemptId` `att-b5caf92ed17c`, `batch-92bf948f15`, `item-ac444bf48b`, `idempotencyKey` `r4-render-2026-12-06`) |
-| Sincronização | **Não sincroniza por Git** — vive em `.workspace/`. O MP4 não é versionado nesta branch (regra da missão; precedente `02-reels-shorts/deliveries/`). A evidência visual versionada são os 5 quadros em [`quadros-amostra/`](quadros-amostra/). |
-
-## Geometria, fps e faixas de áudio — medidos por ffprobe próprio
-
-Medição independente do arquivo (não a transcrição do manifesto), com o FFmpeg embutido do projeto (`.workspace/tools/ffmpeg/ffprobe.exe` na raiz principal):
-
-| Critério da missão | Medido | Resultado |
+| | Candidato A · Fila | **Candidato B · motor HyperFrames** |
 | --- | --- | --- |
-| 1080×1920 (9:16) | `width=1080`, `height=1920` | ok |
-| 30 fps | `avg_frame_rate=30/1`, 750 frames lidos | ok |
-| duração ≈ 25 s | `duration=25.000000` (750 ÷ 30 exato) | ok |
-| codec H.264 | `codec_name=h264` (High), `pix_fmt=yuv420p` | ok |
-| **zero faixas de áudio** (VIDEO CLEAN) | `nb_streams=1`; contagem de fluxos de áudio `0` | ok |
-| íntegro / rastreável | SHA-256 do arquivo = SHA-256 registrado no manifesto | ok |
+| Quando | 06/12/2026 06:47 | **06/12/2026 07:01** |
+| Como | "Renderizar na Fila" → `local-pipeline-render` | caminho do botão **"Exportar"** → `hyperframes` 0.9.103 |
+| O que é | concat FFmpeg das mídias + título de cada cena | a composição real do Studio (cenas, camadas, textos, revelações) |
+| Duração do render | 9 s | 103 s |
+| Bytes | 497.645 | **1.549.129** |
+| SHA-256 | `185524eca00eb6da55367e5283d0778fa4f83f7c6f1b5ec7b745b4f57ef0a2b5` | `0c1518fd347c43b3669cdf04d42ef684ee84341db86f268b0bb2547eeefab60d` |
+| Pasta | `.workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/` | `.workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/` |
+| Prova persistida | `delivery-manifest.json` (`attemptId` `att-b5caf92ed17c`, `batch-92bf948f15`, `item-ac444bf48b`) | `.workspace/studio/export-status/21113ce31a102ea9.json` (`jobId` `0fffa766412e`, `returncode` 0) |
+| Nome do arquivo | `execution-v1-db8a853c…-primary-output.mp4` | `execution-v1-db8a853c…-primary-output.mp4` (mesmo `packageId`, diretórios diferentes) |
+| Serve para | material de reprodutibilidade e plano B | **revisão visual e decisão comercial** |
 
-Nenhum áudio foi gerado, nenhum `.srt` foi criado, nenhuma legenda narrativa foi queimada — a política VIDEO CLEAN está satisfeita no arquivo.
+Os dois arquivos ficam em `.workspace/` e **não sincronizam por Git**; a evidência visual versionada está em [`quadros-amostra/`](quadros-amostra/) (candidato A) e [`quadros-amostra/hyperframes/`](quadros-amostra/hyperframes/) (candidato B).
 
-## Proveniência do render: qual motor produziu
+## Geometria, fps e faixas de áudio — medidos por ffprobe próprio nos dois
 
-- O manifesto registra `"adapter": "local-pipeline-render"`: a Fila executa `tools/render_pipeline.py`, que concatena em FFmpeg as **mídias de cena já normalizadas** (correção F-P4) e aplica os overlays de texto do plano (`...-text-overlay-plan.json`, 5 entradas).
-- **Não** é o motor de navegador HyperFrames. O bloqueio de Chrome documentado em 05/12 (`Target.setDiscoverTargets`, 10 hipóteses refutadas — [14-anexo-fluxo-studio-e-bloqueio-render.md](14-anexo-fluxo-studio-e-bloqueio-render.md)) **continua em pé** e não foi exercitado por esta via; a tentativa de 05/12 pelo botão "Exportar" falhou com `HF_CHECK_FAILED` (código 4) e não foi refeita.
-- Consequência editorial: este MP4 é a peça montada pelo pipeline local, não a composição HTML do Studio. É por isso que os overlays ricos da composição (cabeçalho de marca, sublines, movimento) não aparecem no arquivo.
+Medição independente dos arquivos (não a transcrição dos manifestos), com o FFmpeg embutido do projeto (`.workspace/tools/ffmpeg/ffprobe.exe` na raiz principal):
 
-## O que o MP4 mostra (5 quadros conferidos)
+| Critério da missão | Candidato A | Candidato B |
+| --- | --- | --- |
+| 1080×1920 (9:16) | ok | **ok** |
+| 30 fps | `30/1`, 750 frames | `30/1`, 750 frames |
+| duração ≈ 25 s | `25.000000` | `25.000000` |
+| codec H.264 | `h264` High, `yuv420p` | `h264` Constrained Baseline, `yuv420p` |
+| **zero faixas de áudio** | 1 vídeo / 0 áudio | **1 vídeo / 0 áudio** |
+| íntegro / rastreável | SHA-256 = manifesto | SHA-256 = export-status |
 
-| Tempo | Cena | Quadro | O que aparece |
+Nenhum áudio gerado, nenhum `.srt`, nenhuma legenda narrativa queimada — VIDEO CLEAN cumprido nos dois. O perfil de codificação diferente (High vs Constrained Baseline) é do motor de render, não da peça.
+
+## O que o candidato B mostra (quadros conferidos)
+
+| Tempo | Cena | Quadro | Conteúdo |
 | --- | --- | --- | --- |
-| 2 s | 1 · hook | [`c1-hook-2s.png`](quadros-amostra/c1-hook-2s.png) | título "Cada profissional, sua semana" + grade da agenda |
-| 8 s | 2 · filtro por profissional | [`c2-filtro-profissional-8s.png`](quadros-amostra/c2-filtro-profissional-8s.png) | título + agenda do profissional selecionado |
-| 13 s | 3 · busca/profissional/status | [`c3-recortes-13s.png`](quadros-amostra/c3-recortes-13s.png) | título + painel de busca/filtros + cartão de horário |
-| 18 s | 4 · cartões | [`c4-cartoes-18s.png`](quadros-amostra/c4-cartoes-18s.png) | título + campo escuro com dois cartões mínimos |
-| 23 s | 5 · CTA | [`c5-cta-23s.png`](quadros-amostra/c5-cta-23s.png) | título "Conheça o Marca Salão" + grade |
+| 2 s | 1 · hook | [`c1-hook-2s.png`](quadros-amostra/hyperframes/c1-hook-2s.png) | cabeçalho `MARCA SALAO` + badge `AGENDAMENTO ONLINE`, headline "Cada profissional, sua semana", subline "A agenda do salão organizada por quem atende" |
+| 8 s | 2 · filtro | [`c2-filtro-profissional-8s.png`](quadros-amostra/hyperframes/c2-filtro-profissional-8s.png) | agenda real "Studio Bella – Demonstração", período 23–29 Nov 2026, profissional selecionado, headline + subline "Ambiente de demonstração — Studio Bella" |
+| 13 s | 3 · recortes | [`c3-recortes-13s.png`](quadros-amostra/hyperframes/c3-recortes-13s.png) | busca + "Todos os profissionais" + "Todos status" + "Semana De 23/11 A 29/11", headline + subline "Três recortes para achar o atendimento" |
+| 16,5 s | 4 · cartões | [`c4-cartoes-confirmado-16-5s.png`](quadros-amostra/hyperframes/c4-cartoes-confirmado-16-5s.png) | placa **Confirmado** em verde + "09:00 - 12:30 · Mech… e Iluminação" + microcopy "Ambiente de demonstração" |
+| 18 s | 4 · cartões | [`c4-cartoes-crossfade-18s.png`](quadros-amostra/hyperframes/c4-cartoes-crossfade-18s.png) | meio do esvanecido entre as duas placas (aparência escurecida — é transição, não defeito) |
+| 19,5 s | 4 · cartões | [`c4-cartoes-concluido-19-5s.png`](quadros-amostra/hyperframes/c4-cartoes-concluido-19-5s.png) | placa **Concluído** + "16:30 - 19:00 · Coloração Completa" + "Ambiente de demonstração" |
+| 23 s | 5 · CTA | [`c5-cta-23s.png`](quadros-amostra/hyperframes/c5-cta-23s.png) | "Conheça o Marca Salão" + subline **`marcasalao.com.br`** |
 
-Fundo escuro `#121620`, tipografia clara, textos gráficos preservados, sem legenda queimada — conforme o padrão.
-
-## Ressalvas do candidato (4) — o que falta em relação ao roteiro aprovado
-
-1. **Sem cabeçalho de marca.** O header `MARCA SALAO` + badge previsto na identidade do tenant não aparece em nenhum quadro. Afeta o item 2 do checklist ([12-checklist-aprovacao-humana.md](12-checklist-aprovacao-humana.md)).
-2. **Sem sublines e sem domínio no CTA.** Cada cena tem apenas o título; a cena 5 não mostra `marcasalao.com.br`. Afeta o item 5 (CTA) e a leitura de destino no vídeo.
-3. **Cena 4 ilegível.** Aos 18 s a área de conteúdo é um cartão escuro de poucas dezenas de pixels no canto, sem tipografia de status. O critério "placas de status na cena 4" está **reprovado neste candidato**. Nota útil: a decisão **F-P1** ("Cliente não identificado") **não se aplica a este MP4** — o cartão com esse texto aparece na cena 3; na cena 4 ele não é legível.
-4. **Sem movimento.** Cortes secos entre cenas e um esvanecido no CTA; nenhuma das intenções de movimento do roteiro (push-in, match-cut) está no arquivo.
-
-## Critérios de aceitação — resultado consolidado
+## Critérios de aceitação — resultado no candidato B
 
 | Critério | Estado |
 | --- | --- |
-| ffprobe: 1080×1920, 30 fps, ≈25 s, H.264, zero faixas de áudio | **atendido** (medido acima) |
-| Legibilidade dos textos gráficos em todas as cenas | **parcial** — cena 4 reprovada |
-| Placas de status na cena 4 | **reprovado neste candidato** |
-| Nenhum claim proibido visível | **atendido** nos 5 quadros |
-| Ambiente de demonstração identificado | **atendido** na cena 3 ("Cliente não identificado"); na cena 4 não é legível |
-| Conferência visual humana | **pendente** — é a decisão do titular |
+| ffprobe: 1080×1920, 30 fps, ≈25 s, H.264, zero faixas de áudio | **atendido** |
+| Legibilidade dos textos gráficos em todas as cenas | **atendido** (a cena 4 só parece escura no frame de 18 s, que é o meio de um esvanecido) |
+| Placas de status na cena 4 | **atendido** — Confirmado (16,5 s) e Concluído (19,5 s) |
+| Cabeçalho de marca e sublines | **atendido** |
+| Domínio no CTA | **atendido** (`marcasalao.com.br` na cena 5) |
+| Nenhum claim proibido visível | **atendido** nos 7 quadros |
+| Ambiente de demonstração identificado | **atendido** — texto "Ambiente de demonstração" na cena 4 e "Studio Bella – Demonstração" na cena 2 |
+| Conferência visual humana | **pendente — é a sua decisão** |
 
-## Como obter a versão HyperFrames (opcional)
+## Ressalvas que permanecem
 
-Se o titular quiser a peça com a composição HTML do Studio (cabeçalho, sublines, movimento), o caminho é o do anexo 14: servidor local → work "R4 — Agenda por profissional (primeira campanha)" → aba "Editar e prévia" → botão **"Exportar"**, com saída em `deliveries/hyperframes/`. Esse botão usa o motor de navegador e **esbarra no mesmo bloqueio de Chrome de 05/12** nesta estação; não foi re-testado aqui para não repetir renders indiscriminados em contexto não interativo.
+1. **F-P1, F-P2 e F-P3 agora são visíveis na peça real.** O sino de notificações aparece no topo da cena 2, o nome fictício "Mariana Silva" aparece como profissional na cena 2, e "Cliente não identificado" aparece nos cartões das cenas 3 e 4. No candidato A esses textos quase não se liam; no B, lê-se. São decisões suas, não defeitos técnicos.
+2. **F-B1** segue valendo: os recortes mantêm a coluna de chips de pagamento fora do quadro.
+3. **Cenas 1 e 5 são cartões de marca em tela cheia** — a mídia de prova dessas cenas não aparece no vídeo (comportamento do gerador, já registrado no roteiro).
+4. **Amostragem**: os quadros são fotogramas em tempos fixos; a fluidez dos esvanecidos só se julga assistindo ao arquivo.
+
+## Por que o bloqueio de 05/12 não voltou
+
+A tentativa de 06/12 07:01 passou com `returncode` 0 e sem cache de verificação emprestado (`.hyperframes/cache/check.json` não existia antes nem depois). Isso **não** estabelece a causa-raiz do abort de 05/12 nem prova que ela foi corrigida — apenas que não se reproduziu nesta execução. O registro completo, com as 10 hipóteses refutadas e esta evidência, está na §6 de [14-anexo-fluxo-studio-e-bloqueio-render.md](14-anexo-fluxo-studio-e-bloqueio-render.md).
 
 ## Registro no checklist
 
-O resultado do render e estas ressalvas estão refletidos em [12-checklist-aprovacao-humana.md](12-checklist-aprovacao-humana.md) (itens 3, 5, 7 e no parecer).
+Itens 2, 3, 5 e 7 e o parecer de [12-checklist-aprovacao-humana.md](12-checklist-aprovacao-humana.md) refletem o candidato B.

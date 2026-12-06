@@ -7,24 +7,33 @@
 # do pacote com os canonicos foi provada por blob Git em 05/12/2026.
 # Nota: 03-narracao.txt e a copia da versao gerada pelo adaptador
 # (04-legendas/ na raiz), consolidada na Fase M.
-# Nota 06/12/2026: os 5 PNG de quadros-amostra/ sao a evidencia visual do
-# MP4 candidato renderizado nesse dia; o MP4 em si nao e versionado.
-023c2eb201daebbb235a07a468be73c1352d6e291bf965773f9452ef6e872c2d  00-INDICE.md
+# Nota 06/12/2026: quadros-amostra/ sao os 5 frames do candidato A (Fila,
+# local-pipeline, 06:47); quadros-amostra/hyperframes/ sao os 7 frames do
+# candidato B (motor hyperframes, 07:01), a peca para revisao. Os MP4 em si
+# ficam em .workspace/studio/ e nao sao versionados.
+eefca178977fa0baf63453e7582120bbe685551e8a539ff14676a208168d3887  00-INDICE.md
 550a3f68c446dc3672ab4d3a5b171fdfce8d8e263e431125ef210328370b9b29  01-briefing-e-plano.md
-36b0806c908f64961c32b49771d3edd775da969d70de8669dd16af45d72ee400  02-roteiro-visual.md
+4abe669d74690f299bd56c6bb05b12643ab1cf8f2c8e132f55833fd08b10aff5  02-roteiro-visual.md
 4fb301fafef8a601f59552bb75a489472f38ac08e9c64aa10469963b8d459128  03-narracao.txt
-21728f26ec9c4a313c6c2e38c9e81f97102d80869f02a3d6ec65f35195da9c39  04-mp4-candidato.status.md
+797c47b44e54477f59710893469c6cb25d942e5ae0f3ba3ba46bc96e5a92fb70  04-mp4-candidato.status.md
 7510185800202e35cecb1f29955fbecfab3df970787acc90e565b66993e2d9bd  05-legenda-facebook.txt
 438c461ec59e4d60a66b8aed54f100ca3eaf3c710ffac51394d41f937d3bb327  06-legenda-instagram.txt
 e79f6e44b7db6eeacfa421294283c8767e1ecad07db038ba8290c664d893b138  07-cta-e-destinos.md
 e1d7c78a96f53e119b39126943a7527bcebc55e61b1f0c8ec86a2dc2a416eb4a  08-midias-e-licencas.md
 2826c1fda51872ee5436640bc11b753c888d256dabfeb11b527f6fd7fc5ab07e  09-manifesto.json
 8c0615c1d6daa870aedd2696148b823131ebc55b97ac6408023748ec6f3e6c58  11-revisao-tecnica.md
-3c333023a22779b230ec2495112e527f9a35087bd3a4f7e83b2be604ab8f5556  12-checklist-aprovacao-humana.md
+18a47416a887a794a51c063daa2cdb2682ea0f7a6f422ea450f2243db9287e4d  12-checklist-aprovacao-humana.md
 460d47047b298df98673c99e1115e7ff83c212cc2d0385f3f90ff720235e2a15  13-registro-de-restricoes.md
-87bd908114e713810925bbf5d71bd305d3b5912be030e0cdb344378d83de1eda  14-anexo-fluxo-studio-e-bloqueio-render.md
+bb6aeca6c366fba9e81c01ee772f33505217c50ca40ce725f1c6b9e56b3f56d9  14-anexo-fluxo-studio-e-bloqueio-render.md
 88ef9cf0053ecddba77b0f71e358028d5c71452ed105143900471135997d571e  quadros-amostra/c1-hook-2s.png
 bef8a975e67eb70c67099db33b153977a6e632d74f00b39b448bcf19a5eb7cb3  quadros-amostra/c2-filtro-profissional-8s.png
 bf1fa6b577f7667dc54dbde83743b704d7260a841134a6c51d394a5544ddabee  quadros-amostra/c3-recortes-13s.png
 063f054f06410b797366201070632be58fa83e610b7738eac8bc229f8a45910f  quadros-amostra/c4-cartoes-18s.png
 6320a80265d261b3abd1a7826ae83793d8a149315ad99e3096d74cca6e6a5c8d  quadros-amostra/c5-cta-23s.png
+6f18a63088623610f44f3559a689e86739ff8ef1ef7a2ac7ba2a95e42156102c  quadros-amostra/hyperframes/c1-hook-2s.png
+f34112a0e4052650d43fed2e6c3a7e09217cba3c45bb495e182e991ac22964b2  quadros-amostra/hyperframes/c2-filtro-profissional-8s.png
+c90a8caaf11608e9cac2a76766b3e70cccab528f12c49a1172071ea15280e51f  quadros-amostra/hyperframes/c3-recortes-13s.png
+0dddbc48624fd2f3ead645b3c186c2d276071b2a95d6170340a5d4b524480ed6  quadros-amostra/hyperframes/c4-cartoes-concluido-19-5s.png
+bab25ff30a294587de26ed2749762f0b9e3e02f76df22f00a24b82d3727a4664  quadros-amostra/hyperframes/c4-cartoes-confirmado-16-5s.png
+bce1b7a20960c294a8432b49f087a7c92e4c958d07421da2eac63a670ab17d5f  quadros-amostra/hyperframes/c4-cartoes-crossfade-18s.png
+8fe1982a141765a255ccfa11a1f03426409544fff1a3eacaa29f0a8c876210b3  quadros-amostra/hyperframes/c5-cta-23s.png

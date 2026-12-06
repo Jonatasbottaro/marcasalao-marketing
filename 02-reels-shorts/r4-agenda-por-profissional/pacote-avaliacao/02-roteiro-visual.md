@@ -20,20 +20,21 @@ Trilho 2 — cabeçalho fixo `MARCA SALAO` + badge `AGENDAMENTO ONLINE` em todo 
 - Nas cenas 1 e 5 o gerador desenha card de marca em tela cheia sobre a mídia: a mídia dessas cenas não é vista no render (comportamento conhecido e registrado na direção; m5 permaneceu em mídia normalizada mesmo assim, por rastreabilidade).
 - Recorte editorial dos cartões (c3/c4): coluna de chips de pagamento fora do quadro, por `guardrails.json` (decisão F-B1 pendente do titular).
 
-## O que o MP4 candidato (render de 06/12/2026) mostra e o que não mostra
+## O que cada MP4 candidato mostra em relação a este roteiro
 
-O candidato disponível foi produzido pelo adaptador `local-pipeline-render` (Fila do Studio), que compõe **mídia de cena + headline**. Ele não executa a composição HTML do gerador descrita em "Estrutura de trilhos". Consequências, conferidas quadro a quadro em [`quadros-amostra/`](quadros-amostra/) (detalhes em [04-mp4-candidato.status.md](04-mp4-candidato.status.md)):
+Dois renders em 06/12/2026, por motores diferentes: **A** = Fila (`local-pipeline-render`, concat FFmpeg + título por cena); **B** = botão "Exportar" (motor `hyperframes` 0.9.103, a composição real descrita abaixo).
 
-| Elemento do roteiro | No MP4 candidato |
-| --- | --- |
-| Headline das 5 cenas | presente e legível (cenas 1, 2, 3, 5) |
-| Trilho 2 — cabeçalho `MARCA SALAO` + badge `AGENDAMENTO ONLINE` | **ausente** |
-| Sublines (incl. "Ambiente de demonstração — Studio Bella", cena 2) | **ausentes** |
-| Microcopy "Ambiente de demonstração", cena 4 | **ausente** e a mídia da cena 4 está ilegível no quadro (cartão escuro mínimo, sem tipografia de status) |
-| Subline do CTA `marcasalao.com.br` (cena 5) | **ausente** — a chamada fica só na legenda |
-| Cortes secos / `motionIntent: none` | atendido (cortes secos; deriva de 6 px embutida na mídia) |
+| Elemento do roteiro | A · Fila | **B · motor HyperFrames** |
+| --- | --- | --- |
+| Headline das 5 cenas | presente | **presente** |
+| Trilho 2 — cabeçalho `MARCA SALAO` + badge `AGENDAMENTO ONLINE` | ausente | **presente nas 5 cenas** |
+| Sublines (incl. "Ambiente de demonstração — Studio Bella", cena 2) | ausentes | **presentes** |
+| Microcopy "Ambiente de demonstração", cena 4 | ausente (cartão ilegível) | **presente e legível** |
+| Placas de status da cena 4 | não reproduzidas | **Confirmado (16,5 s) e Concluído (19,5 s)** |
+| Subline do CTA `marcasalao.com.br` (cena 5) | ausente | **presente** |
+| Cortes secos / `motionIntent: none` nos 5 beats | atendido | atendido; a composição ainda tem revelações/esvanecidos próprios entre os elementos e as duas placas da cena 4 |
 
-Ou seja: a identificação de ambiente de demonstração — que no roteiro é texto gráfico — **não está no vídeo** do candidato; ela só é dedutível do conteúdo da interface (cena 3 mostra "Cliente não identificado"). Se o titular quiser o candidato comercial com cabeçalho, sublines e microcopy, o caminho é o render pela composição HTML (motor de navegador HyperFrames, ainda bloqueado nesta estação — anexo 14).
+Nota de registro: o frame de 18 s cai no meio de um esvanecido e parece escuro — é transição, não defeito; os frames de 16,5 s e 19,5 s mostram as duas placas legíveis. E "sem movimento" no candidato A **não** é violação: o pedido aprovado define `motionIntent: "none"` nas 5 cenas. Quadros de referência: [`quadros-amostra/`](quadros-amostra/) (A) e [`quadros-amostra/hyperframes/`](quadros-amostra/hyperframes/) (B).
 
 ## Narração externa
 
