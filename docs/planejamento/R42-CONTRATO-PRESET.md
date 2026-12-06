@@ -15,10 +15,10 @@ revisão. Fonte de arquitetura: `docs/planejamento/R42-ARQUITETURA-PRESETS.md` (
 
 | Artefato | Papel | Âncora |
 |---|---|---|
-| `platform/src/preset-contract.ts` | Vocabulário, limites, tipos e códigos do contrato (543 linhas, sem lógica) | `:21`–`:543` |
+| `platform/src/preset-contract.ts` | Vocabulário, limites, tipos e códigos do contrato (548 linhas, sem lógica) | `preset-contract.ts:21`–`:548` |
 | `platform/src/validate-preset.ts` | Validador puro: `validatePresetDefinition`, `validatePresetInstance`, `reportPresetContract` | `:705`, `:851`, `:1040` |
 | `platform/src/validate-preset-cli.ts` | CLI `content:validate-preset` (exit 0/1/2, saída JSON ou texto) | `:57`–`:93` |
-| `platform/src/validation-report.ts` | Forma do relatório `PresetValidationReport` (campos fixos, determinístico) | `:204`–`:238` |
+| `platform/src/validation-report.ts` | Forma do relatório `PresetValidationReport` (campos fixos, determinístico) | `:204`–`:235` |
 | `platform/schemas/preset-definition.schema.json` | Espelho declarativo draft-07 da **forma** da definição | 458 linhas |
 | `platform/schemas/preset-instance.schema.json` | Espelho declarativo draft-07 da **forma** da instância | 111 linhas |
 | `platform/examples/presets/pc-agenda-por-profissional.json` | Exemplo oficial de definição (v1, 3 perfis verticais) | — |
@@ -29,7 +29,7 @@ revisão. Fonte de arquitetura: `docs/planejamento/R42-ARQUITETURA-PRESETS.md` (
 | `platform/tests/preset-cli-process.test.ts` | 10 testes do processo da CLI (exit codes, sanitização) | — |
 
 `preset-contract.ts` declara **69** códigos de falha de definição, **27** de instância e
-**4** códigos de camada não provada (`:297`, `:369`, `:399`).
+**4** códigos de camada não provada (`preset-contract.ts:302`, `:374`, `:404`).
 
 ## 2. `PresetDefinition` v1 — metadados (F.1)
 
@@ -38,12 +38,12 @@ Campos de topo, ordem fixa, `additionalProperties: false` (`preset-contract.ts:1
 | Campo | Tipo | Obrig. | Regra | Código de recusa |
 |---|---|---|---|---|
 | `schemaVersion` | inteiro | sim | único valor suportado: `1` | `PRESET_SCHEMA_VERSION_UNSUPPORTED` |
-| `id` | string | sim | namespace próprio `pc-` + kebab-case (`:28`) | `PRESET_ID_INVALID` |
-| `version` | string | sim | semver `MAJOR.MINOR.PATCH` (`:31`) | `PRESET_VERSION_INVALID` |
+| `id` | string | sim | namespace próprio `pc-` + kebab-case (`preset-contract.ts:28`) | `PRESET_ID_INVALID` |
+| `version` | string | sim | semver `MAJOR.MINOR.PATCH` (`preset-contract.ts:31`) | `PRESET_VERSION_INVALID` |
 | `name` | string | sim | 2–120 caracteres | `PRESET_NAME_INVALID` |
 | `category` | string | sim | kebab-case, 2–60 | `PRESET_CATEGORY_INVALID` |
 | `description` | string | sim | 10–600 caracteres | `PRESET_DESCRIPTION_INVALID` |
-| `status` | enum | sim | `active` \| `experimental` \| `discontinued` (`:41`) | `PRESET_STATUS_INVALID` |
+| `status` | enum | sim | `active` \| `experimental` \| `discontinued` (`preset-contract.ts:41`) | `PRESET_STATUS_INVALID` |
 | `compatibility` | objeto | sim | §3 | ver §3 |
 | `composition` | objeto | sim | §4 | ver §4 |
 | `scenes` | array | sim | 1–12 itens, ordem narrativa | §5 |
@@ -69,15 +69,15 @@ Campos exatos (`preset-contract.ts:192`); nenhum outro é aceito.
 
 | Requisito da missão | Campo que o expressa | Regra verificada |
 |---|---|---|
-| Versão mínima do runtime | `minEngineVersion` | semver e **nunca acima do pino do checkout** `0.9.103` (`:52`) → `PRESET_ENGINE_VERSION_ABOVE_PIN` |
-| Formatos suportados | `outputProfiles[].profileId` | só perfis **existentes, de vídeo e homologados** (`:60`) → `PRESET_PROFILE_UNKNOWN`, `PRESET_PROFILE_NOT_VIDEO`, `PRESET_PROFILE_NOT_HOMOLOGATED` |
+| Versão mínima do runtime | `minEngineVersion` | semver e **nunca acima do pino do checkout** `0.9.103` (`preset-contract.ts:52`) → `PRESET_ENGINE_VERSION_ABOVE_PIN` |
+| Formatos suportados | `outputProfiles[].profileId` | só perfis **existentes, de vídeo e homologados** (`preset-contract.ts:60`) → `PRESET_PROFILE_UNKNOWN`, `PRESET_PROFILE_NOT_VIDEO`, `PRESET_PROFILE_NOT_HOMOLOGATED` |
 | Resolução / FPS | não são campos | vêm do catálogo (`findOutputProfile`), que é a única fonte; a preset não redeclara pixels |
 | Duração | `duration.minMs`/`maxMs` | janela dentro do piso do contrato **e** abaixo do teto derivado das regras oficiais → `PRESET_DURATION_ABOVE_CEILING` (§9) |
-| Capacidades necessárias | `capabilities` | subconjunto não vazio de `native-project-render`, `composition-variables`, `strict-variables`, `variables-file`, `still-preview` (`:71`) |
+| Capacidades necessárias | `capabilities` | subconjunto não vazio de `native-project-render`, `composition-variables`, `strict-variables`, `variables-file`, `still-preview` (`preset-contract.ts:71`) |
 | Dependências | `composition` (§4) | a dependência real da preset é o projeto nativo, não uma lista de pacotes |
 | Limitações | estrutura + `status` | expressas pelo que o contrato **recusa** (perfis fora da lista homologada, `color` vedado, `durationMs` só em vídeo) e por `experimental`; **não** existe campo livre de texto de limitação porque seria impossível de verificar |
 
-`renderer` é constante `'hyperframes'` (`:45`, decisão MKT-VIDEO-003), com `revision` de cada
+`renderer` é constante `'hyperframes'` (`preset-contract.ts:45`, decisão MKT-VIDEO-003), com `revision` de cada
 perfil conferida **exatamente** contra o catálogo: divergência é erro de pino
 (`PRESET_PROFILE_REVISION_INVALID`), não aviso.
 
@@ -89,8 +89,8 @@ declarações semanticamente iguais trivialmente auditável.
 
 | Campo | Regra | Código |
 |---|---|---|
-| `tenant` | kebab-case, **dentro da allowlist de tenants com projeto HyperFrames** (`:150`) | `PRESET_COMPOSITION_TENANT_INVALID` |
-| `project` | caminho relativo, sem barra inicial, sem `..`, segmentos kebab, prefixado por `renderers/hyperframes/compositions/<tenant>/` (`:143`) | `PRESET_COMPOSITION_PROJECT_INVALID`, `PRESET_COMPOSITION_PROJECT_SCOPE_INVALID` |
+| `tenant` | kebab-case, **dentro da allowlist de tenants com projeto HyperFrames** (`preset-contract.ts:150`) | `PRESET_COMPOSITION_TENANT_INVALID` |
+| `project` | caminho relativo, sem barra inicial, sem `..`, segmentos kebab, prefixado por `renderers/hyperframes/compositions/<tenant>/` (`preset-contract.ts:143`) | `PRESET_COMPOSITION_PROJECT_INVALID`, `PRESET_COMPOSITION_PROJECT_SCOPE_INVALID` |
 
 A definição **nunca contém HTML**: ela referencia o projeto nativo pelo caminho exatamente como
 o adaptador recebe em `--native-project`
@@ -101,7 +101,7 @@ provada aqui (§8).
 
 Item: `id` (kebab), `name` (2–80), `narrativeFunction` (enum de 9: `hook`, `context`,
 `problem`, `demonstration`, `explanation`, `proof`, `transition`, `cta`, `closing`),
-`durationMs` (inteiro 500–60 000). `preset-contract.ts:210`, `:124`.
+`durationMs` (inteiro 500–60 000). `preset-contract.ts:210`, `preset-contract.ts:124`.
 
 Regras cruzadas do validador: ids únicos (`PRESET_SCENE_ID_DUPLICATE`) e a **soma das cenas
 dentro de `compatibility.duration`** (`validate-preset.ts:761-764` →
@@ -110,13 +110,13 @@ mantém a soma abaixo do teto do catálogo (§9).
 
 ## 6. `parameters` — campos configuráveis (F.3)
 
-Campos conhecidos (`:213`): `id`, `label`, `type`, `required`, `default`, `maxLength`, `min`,
+Campos conhecidos (`preset-contract.ts:213`): `id`, `label`, `type`, `required`, `default`, `maxLength`, `min`,
 `max`, `options`, `errorMessage`, `scene`, `showForProfileIds`, `editable`. Obrigatórios
-(`:230`): `id`, `label`, `type`, `required`, `errorMessage`, `scene`, `editable`.
+(`preset-contract.ts:230`): `id`, `label`, `type`, `required`, `errorMessage`, `scene`, `editable`.
 
 | Requisito da missão | Campo | Regra verificada |
 |---|---|---|
-| Tipo | `type` | `string` \| `number` \| `boolean` \| `enum` (`:87`); **`color` é vedado na v1** (`:91`) — identidade visual vem do brand-kit do tenant |
+| Tipo | `type` | `string` \| `number` \| `boolean` \| `enum` (`preset-contract.ts:87`); **`color` é vedado na v1** (`preset-contract.ts:91`) — identidade visual vem do brand-kit do tenant |
 | Obrigatoriedade | `required` | booleano; valor obrigatório ausente na instância → `PRESET_INSTANCE_REQUIRED_VALUE_MISSING` |
 | Comprimento máximo | `maxLength` | 1–500 (`PRESET_LIMITS.maxLength`); só faz sentido em texto |
 | Valores padrão | `default` | precisa bater com `type`; e é **obrigatório** quando `editable: false` |
@@ -133,21 +133,21 @@ selo). Nenhum parâmetro abre texto livre de estilo.
 
 ## 7. `mediaSlots` — vagas de mídia (F.4)
 
-Campos conhecidos (`:244`): `id`, `scene`, `purpose`, `acceptedTypes`, `recommended`,
+Campos conhecidos (`preset-contract.ts:244`): `id`, `scene`, `purpose`, `acceptedTypes`, `recommended`,
 `aspectRatio`, `durationMs`, `allowedOrigins`, `crop`, `onMissing`, `required`. Obrigatórios
-(`:259`): todos menos `durationMs`.
+(`preset-contract.ts:259`): todos menos `durationMs`.
 
 | Requisito da missão | Campo | Regra verificada |
 |---|---|---|
 | Identificador | `id` | kebab, único na preset (`PRESET_MEDIA_SLOT_ID_DUPLICATE`) |
 | Finalidade | `purpose` | 4–160 caracteres |
-| Tipos aceitos | `acceptedTypes` | `image` \| `video`, 1–2 itens, únicos e em ordem léxica (`:94`) |
+| Tipos aceitos | `acceptedTypes` | `image` \| `video`, 1–2 itens, únicos e em ordem léxica (`preset-contract.ts:94`) |
 | Dimensões recomendadas | `recommended.width`/`height` | inteiros 64–7680 px |
 | Proporção | `aspectRatio` | `\d{1,4}:\d{1,4}` **igual à proporção reduzida de `recommended`** → `PRESET_MEDIA_SLOT_ASPECT_RATIO_INVALID` (forma) / `PRESET_MEDIA_SLOT_ASPECT_RATIO_MISMATCH` (descompasso) |
 | Duração, quando aplicável | `durationMs.minMs`/`maxMs` | **só pode existir em slot de vídeo** (`PRESET_MEDIA_SLOT_DURATION_NOT_APPLICABLE`); faixa 500–60 000 ms de piso e ≤900 000 ms de teto (`PRESET_MEDIA_SLOT_DURATION_INVALID`) |
 | Requisitos de proveniência | `allowedOrigins` | 1–12 identificadores kebab, únicos, em ordem léxica (`PRESET_MEDIA_SLOT_ORIGINS_INVALID`). Rótulo **aberto** por desenho: a instância nunca expressa URL, só o `origin` declarado pelo cadastro |
-| Estratégia de recorte | `crop` | `source-framing` \| `authored` (`:112`) |
-| Comportamento na ausência | `onMissing` | `block` \| `authored-fallback` (`:120`) |
+| Estratégia de recorte | `crop` | `source-framing` \| `authored` (`preset-contract.ts:112`) |
+| Comportamento na ausência | `onMissing` | `block` \| `authored-fallback` (`preset-contract.ts:120`) |
 | Obrigatoriedade | `required` | `true` exige `onMissing: 'block'` — slot obrigatório não pode cair em fallback (`PRESET_MEDIA_SLOT_REQUIRED_CONFLICT`) |
 
 "Não aceitar silenciosamente mídias incompatíveis" fica na instância (§10): tipo, extensão,
@@ -156,7 +156,7 @@ caminho é validado como caminho relativo de staging sem traversal.
 
 ## 8. `PresetInstance` v1 — a campanha pinada (F.5)
 
-Campos de topo (`:279`): `schemaVersion`, `id`, `campaignId`, `presetId`, `presetVersion`,
+Campos de topo (`preset-contract.ts:279`): `schemaVersion`, `id`, `campaignId`, `presetId`, `presetVersion`,
 `tenant`, `profileIds`, `values`, `media`.
 
 | Regra | Código |
@@ -208,7 +208,7 @@ teto, `aspectRatio` que não é a proporção reduzida, `required: true` com `on
 ## 11. Camadas que ficam sem prova (honestidade do veredito)
 
 `reportPresetContract` emite avisos e o campo `unverified` (ordem léxica) para o que a Fase F
-**não** pode afirmar sozinha (`preset-contract.ts:399`):
+**não** pode afirmar sozinha (`preset-contract.ts:404`):
 
 | Código | O que falta | Dono |
 |---|---|---|
