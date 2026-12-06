@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "r41-candidato-c-motion-comercial",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "R4.1 — Candidato C — Motion Comercial (refinamento do candidato B, agenda por profissional) — VIDEO CLEAN",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "media": [
+    {
+      "id": "r41-m1-filtros",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/filtros-agenda.png",
+      "type": "image",
+      "origin": "recorte CAP-03 filtros-agenda — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "r41-m2-agenda",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/agenda-filtro-sem-header.png",
+      "type": "image",
+      "origin": "recorte CAP-03 agenda-filtro-sem-header (sem cabeçalho do app) — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "r41-m3-busca",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/busca-detalhe.png",
+      "type": "image",
+      "origin": "ampliação LANCZOS 2.2x do campo Buscar cliente (CAP-03) — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "r41-m3b-filtro",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/filtro-detalhe.png",
+      "type": "image",
+      "origin": "ampliação LANCZOS 2.2x do campo de seleção de profissional (CAP-03 via filtros-agenda) — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "r41-m4-confirmado",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/cartao-confirmado-topo.png",
+      "type": "image",
+      "origin": "recorte CAP-02 cartao-confirmado-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    },
+    {
+      "id": "r41-m4b-concluido",
+      "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/cartao-concluido-topo.png",
+      "type": "image",
+      "origin": "recorte CAP-02 cartao-concluido-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+      "license": "owned"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "r41-c1-hook",
+      "durationMs": 4000,
+      "mediaId": "r41-m1-filtros",
+      "title": "Cada profissional, sua semana organizada",
+      "caption": "A agenda do salão por quem atende",
+      "narration": "Quantos atendimentos por profissional nesta semana? A agenda responde.",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r41-c2-agenda",
+      "durationMs": 6000,
+      "mediaId": "r41-m2-agenda",
+      "title": "A semana de cada profissional",
+      "caption": "Filtre por período e acompanhe os atendimentos. Ambiente de demonstração — Studio Bella",
+      "narration": "A semana inteira filtrada por período. Cada profissional com seus atendimentos em ordem.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r41-c3-filtros",
+      "durationMs": 5000,
+      "mediaId": "r41-m3-busca",
+      "title": "Busque e filtre em segundos",
+      "caption": "Campos amplos e legíveis. Ambiente de demonstração — Studio Bella",
+      "narration": "Busque pelo cliente e selecione o profissional em campos amplos e legíveis.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r41-c4-status",
+      "durationMs": 6000,
+      "mediaId": "r41-m4-confirmado",
+      "title": "Status que você reconhece",
+      "caption": "Horário e serviço em cada atendimento. Ambiente de demonstração — Studio Bella",
+      "narration": "Confirmações e concluídos ficam evidentes na agenda — você reconhece o status de longe.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r41-c5-cta",
+      "durationMs": 4000,
+      "mediaId": "r41-m2-agenda",
+      "title": "Conheça o Marca Salão",
+      "caption": "marcasalao.com.br",
+      "narration": "Conheça o Marca Salão em marcasalao.com.br.",
+      "narrativeFunction": "cta",
+      "motionIntent": "none"
+    }
+  ]
+}
