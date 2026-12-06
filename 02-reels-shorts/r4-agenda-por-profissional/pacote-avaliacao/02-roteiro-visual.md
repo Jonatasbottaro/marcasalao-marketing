@@ -20,6 +20,21 @@ Trilho 2 — cabeçalho fixo `MARCA SALAO` + badge `AGENDAMENTO ONLINE` em todo 
 - Nas cenas 1 e 5 o gerador desenha card de marca em tela cheia sobre a mídia: a mídia dessas cenas não é vista no render (comportamento conhecido e registrado na direção; m5 permaneceu em mídia normalizada mesmo assim, por rastreabilidade).
 - Recorte editorial dos cartões (c3/c4): coluna de chips de pagamento fora do quadro, por `guardrails.json` (decisão F-B1 pendente do titular).
 
+## O que o MP4 candidato (render de 06/12/2026) mostra e o que não mostra
+
+O candidato disponível foi produzido pelo adaptador `local-pipeline-render` (Fila do Studio), que compõe **mídia de cena + headline**. Ele não executa a composição HTML do gerador descrita em "Estrutura de trilhos". Consequências, conferidas quadro a quadro em [`quadros-amostra/`](quadros-amostra/) (detalhes em [04-mp4-candidato.status.md](04-mp4-candidato.status.md)):
+
+| Elemento do roteiro | No MP4 candidato |
+| --- | --- |
+| Headline das 5 cenas | presente e legível (cenas 1, 2, 3, 5) |
+| Trilho 2 — cabeçalho `MARCA SALAO` + badge `AGENDAMENTO ONLINE` | **ausente** |
+| Sublines (incl. "Ambiente de demonstração — Studio Bella", cena 2) | **ausentes** |
+| Microcopy "Ambiente de demonstração", cena 4 | **ausente** e a mídia da cena 4 está ilegível no quadro (cartão escuro mínimo, sem tipografia de status) |
+| Subline do CTA `marcasalao.com.br` (cena 5) | **ausente** — a chamada fica só na legenda |
+| Cortes secos / `motionIntent: none` | atendido (cortes secos; deriva de 6 px embutida na mídia) |
+
+Ou seja: a identificação de ambiente de demonstração — que no roteiro é texto gráfico — **não está no vídeo** do candidato; ela só é dedutível do conteúdo da interface (cena 3 mostra "Cliente não identificado"). Se o titular quiser o candidato comercial com cabeçalho, sublines e microcopy, o caminho é o render pela composição HTML (motor de navegador HyperFrames, ainda bloqueado nesta estação — anexo 14).
+
 ## Narração externa
 
 Arquivo de entrega: [03-narracao.txt](03-narracao.txt) — texto para ferramenta externa de TTS, organizado por cena e tempos (política VIDEO CLEAN: o MP4 não tem faixa de áudio e não recebe narração gerada no editor).
