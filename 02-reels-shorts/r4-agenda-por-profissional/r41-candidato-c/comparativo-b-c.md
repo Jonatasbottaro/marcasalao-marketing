@@ -19,7 +19,7 @@
 | 8 | Transições | Cortes secos entre cenas | Clear & enter consistente: saída completa ~0,2 s antes da fronteira, título entrante inicia +0,35 s e completa até +1,0 s (sidecars `appearsBy`) | Continuidade percebida sem falso flicker |
 | 9 | Clareza comercial | Aparência de tutorial institucional; mensagens descritivas do app | Narrativa de benefício: pergunta→agenda→busca→status→CTA; uma mensagem por cena | Mensagem de produto, não de funcionalidade |
 | 10 | CTA | “Conheça o Marca Salão” + domínio em texto cinza, sem destaque (t=23s) | Barra + “Conheça o” + nome 88 px + pílula amarela com domínio + subline de categoria (t=23s) | CTA identificável de longe; o domínio já existia no B — a melhoria é destaque e escala |
-| 11 | Qualidade técnica | h264 High, yuv420p, 0 áudio, 25 s (9/10) | h264 Constrained Baseline, yuv420p, 0 áudio, 25,000 s; SHA-256 = manifesto; lint/check/motion/brand exit 0; animation-map 144/144 | Mantido 9/10 (diferença de perfil é do motor, não da peça) |
+| 11 | Qualidade técnica | h264 Constrained Baseline (level 40), yuv420p, 750 frames, 25,000 s, 0 áudio, 494 kbps (9/10) | h264 Constrained Baseline (level 40), yuv420p, 750 frames, 25,000 s, 0 áudio, 677 kbps; SHA-256 = manifesto; lint 0 erros/0 avisos; check rc 0; motion 6 sidecars/37 asserções; brand rc 0; animation-map 144/144 | Mesma geometria, mesmo perfil e mesmo número de frames — o bitrate maior (+37 %) acompanha o conteúdo adicional por quadro, não um encode pior. Mantido 9/10. |
 
 ## 2. Metas qualitativas (avaliação editorial pré-revisão humana)
 
