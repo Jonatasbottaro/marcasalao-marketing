@@ -73,6 +73,22 @@ O ledger do TaskFlow é estado de estação, não arquivo do projeto: vive em `<
 
 A fila é contrato, não memória: ao criar, subdividir ou fechar item fora dessa lista, atualizar a tabela no mesmo commit que documenta a mudança.
 
+### Sub-itens da Fase N (T-054)
+
+A §18 tem cinco verificações (N.1–N.5) e um único teto de render por execução não cabe em
+uma delas. A fase foi decomposta em três itens filhos com `parentId` no T-054 da estação, e o
+pai só fecha quando os três fecham:
+
+| ID (estação de origem) | Etapa | Título | Depende de | Complexidade | § missão |
+| --- | --- | --- | --- | --- | --- |
+| T-063 | N.1–N.3 | R4.2 — Fase N.1-N.3: duas instâncias do mesmo preset | T-053 (M) | high | §18 N.1–N.3 |
+| T-064 | N.4 | R4.2 — Fase N.4: fluxo do operador no navegador | T-063 | medium | §18 N.4 |
+| T-065 | N.5 | R4.2 — Fase N.5: dez cenários negativos | T-064 | high | §18 N.5 |
+
+A linha anterior desta tabela registrou apenas "T-054 · §18" enquanto os filhos já existiam no
+ledger; a correção veio no commit da Fase N.1–N.3, e é essa a regra que a frase acima protege —
+quem consultar a fila entre estações precisa ver a decomposição, não só o pai.
+
 ### Classes de evidência na re-semeadura
 
 Nem tudo que existe na estação de origem existe na nova. Antes de fechar qualquer item, classificar:
