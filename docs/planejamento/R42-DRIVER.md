@@ -81,9 +81,9 @@ pai só fecha quando os três fecham:
 
 | ID (estação de origem) | Etapa | Título | Depende de | Complexidade | § missão |
 | --- | --- | --- | --- | --- | --- |
-| T-063 | N.1–N.3 | R4.2 — Fase N.1-N.3: duas instâncias do mesmo preset | T-053 (M) | high | §18 N.1–N.3 |
-| T-064 | N.4 | R4.2 — Fase N.4: fluxo do operador no navegador | T-063 | medium | §18 N.4 |
-| T-065 | N.5 | R4.2 — Fase N.5: dez cenários negativos | T-064 | high | §18 N.5 |
+| T-063 | N.1–N.3 | R4.2 — Fase N.1-N.3: duas instâncias do mesmo preset | — (pai T-054) | high | §18 N.1–N.3 |
+| T-064 | N.4 | R4.2 — Fase N.4: fluxo operacional pelo Studio | T-063 | medium | §18 N.4 |
+| T-065 | N.5 | R4.2 — Fase N.5: testes negativos de campo | T-063 | medium | §18 N.5 |
 
 A linha anterior desta tabela registrou apenas "T-054 · §18" enquanto os filhos já existiam no
 ledger; a correção veio no commit da Fase N.1–N.3, e é essa a regra que a frase acima protege —
