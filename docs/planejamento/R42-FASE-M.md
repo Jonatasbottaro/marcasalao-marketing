@@ -59,7 +59,7 @@ escopo tomada nesta fase**:
 
 | Tipo de trabalho | Quem decide o motor | Modalidade de outro motor |
 |---|---|---|
-|preset-bound (nasceu de modelo comercial — `work.preset.presetId` ou `work.preset.engine`) | o preset, carimbado na criação e persistido no `work.json` pela Fase L | **recusada** com `renderer_modality_conflict`, nos dois sentidos: pedir `video`/`motion` a um preset HyperFrames e pedir `hyperframes` a um preset de adaptador local |
+| preset-bound (nasceu de modelo comercial — `work.preset.presetId` ou `work.preset.engine`) | o preset, carimbado na criação e persistido no `work.json` pela Fase L | **recusada** com `renderer_modality_conflict`, nos dois sentidos: pedir `video`/`motion` a um preset HyperFrames e pedir `hyperframes` a um preset de adaptador local |
 | comum | a modalidade que o operador escolheu na fila | não há conflito: a modalidade **define** o motor congelado |
 
 Motivo: `create_work` dá `hyperframes` como padrão a **todo** trabalho novo do tenant preparado
@@ -101,7 +101,7 @@ e a §17 não pede). A equivalência visual entre as duas saídas pertence às f
 | Gate | Resultado |
 |---|---|
 | `python -m unittest tools.tests.test_studio_engine_consistency` | 10 testes, 0 falhas, 0 erros (~29 s) |
-| `python tools/run_tests.py --fast` | **555 testes · 0 falhas · 0 erros · 3 pulados · ~400 s · 36 módulos** — `APROVADO` |
+| `python tools/run_tests.py --fast` | **555 testes · 0 falhas · 0 erros · 3 pulados · 355,6 s · 36 módulos** — `APROVADO` (reexecutado após a correção de limpeza do §6, com o mesmo resultado) |
 | `npm run typecheck` e `npm test` (platform) | typecheck sem saída (0) · 1138 · 1131 pass · 0 fail · 7 skipped, idêntico às Fases I, J, K e L |
 | `python tools/ci_studio_presets_proof.py` (regressão K/L) | `studio-presets CI HTTP proof ok` · `validateExitCode: 0`, `exportBlock: TENANT_ALLOWLIST`, `environment: ready`, **`guardrailsUnchanged: true`** — o diff toca só fila, painel e testes |
 | `npm run --silent content:presets` | 1 preset, identidade `c1efc9a4…`, projeto nativo `not-allowlisted` — inalterado |
@@ -114,22 +114,36 @@ Studio em disco e stuba a CLI da platform, sem servidor nem render), então
 `test_31_fast_preserva_36_modulos_e_smoke_32`. É atualização de contrato com a razão datada no
 comentário, não afrouxamento de gate.
 
-## 6. Superfície tocada nesta fase
+## 6. Defeito encontrado e corrigido antes do fechamento
+
+A primeira versão do módulo novo coletava `self.work_ids` **sem nunca limpar**. Como `_work` cria
+projeto e trabalho pelo `Studio` real (que escreve em `.workspace/studio/works/` e
+`.workspace/studio/projects/`, não no diretório temporário do teste), cada execução deixava
+42 trabalhos e 42 projetos de teste para trás no runtime da estação — lixo silencioso que a banda
+`--fast` não reporta. O `test_studio_queue.py` já fazia esse despejo em `tearDown`; o padrão foi
+copiado para `_remove_works`, e a ordem de registro dos `addCleanup` foi ajustada para que o Studio
+feche **antes** de a árvore ser removida (`addCleanup` roda em LIFO). Depois da correção: 10 testes
+verdes, `--fast` 555/0/0/3 reexecutado, e zero entradas `eng-*` sobrando em `works/` nem em
+`projects/`.
+
+Nenhum asserter foi removido nem enfraquecido; a mudança é só limpeza de artefato de teste.
+
+## 7. Superfície tocada nesta fase
 
 | Arquivo | Estado | Papel |
 |---|---|---|
 | `tools/studio_queue.py` | +154/−13 | `MODALITY_RENDERERS`, `MANIFEST_RENDERERS`, `preset_bound`, `declared_renderer`, `renderer_modality_conflict`, `manifest_renderer`, `renderer_promotion_conflict`, `export_tool_for_modality`; snapshot com motor congelado; bloqueio em `plan_batch`; invariante no executor; recusa de promoção com código |
-| `tools/tests/test_studio_engine_consistency.py` | novo (351 linhas, 10 testes) | as cinco confirmações de M.3 mais normalização, trabalho comum e clareza da mensagem |
+| `tools/tests/test_studio_engine_consistency.py` | novo (367 linhas, 10 testes) | as cinco confirmações de M.3 mais normalização, trabalho comum e clareza da mensagem |
 | `tools/studio/presets.js` | +2 | o painel declara o motor da composição e o motivo do bloqueio |
 | `tools/run_tests.py`, `tools/tests/test_run_tests.py` | +1/−0 e +6/−3 | módulo na banda fast e contrato 36/32 |
-| `docs/planejamento/R42-FASE-M.md` | novo (150 linhas) | este registro |
+| `docs/planejamento/R42-FASE-M.md` | novo (174 linhas) | este registro |
 
 Nenhum arquivo de `platform/`, `presets/`, `renderers/`, `tenants/`,
 `studio_presets.py` ou `render_*.py` foi alterado: a autoridade do contrato, os guardrails e os
 adaptadores de render permanecem exatamente onde as fases anteriores os deixaram. Nenhuma validação,
 threshold ou teste existente foi enfraquecido — todas as mudanças adicionam recusa ou registro.
 
-## 7. Pendências declaradas
+## 8. Pendências declaradas
 
 | ID | Pendência | Dono da decisão |
 |---|---|---|
@@ -140,11 +154,21 @@ threshold ou teste existente foi enfraquecido — todas as mudanças adicionam r
 | R-1 (Fase J §12) | parâmetros e slots vivem nas sub-composições; a parametrização completa só se declara com a prova de render da Fase P | Fase P |
 | Consistência com o caminho de exportação direta | a exportação direta (`video_studio.py:2541-2620`) já era dirigida pelo motor do trabalho; não foi unificada por função comum para não tocar a rota de entrega nesta fase | R4.3 |
 
-## 8. Transporte e portabilidade
+## 9. Transporte e portabilidade
 
-Nenhum arquivo do projeto foi escrito fora de `<RAIZ>`. As capturas não existem nesta fase (nenhuma
-prova de navegador foi executada); os logs de gate ficaram em `<RAIZ>/.workspace/logs/r42/runs/` e
-`TEMP`/`TMP` dos runs foram redirecionados para `<RAIZ>/.workspace/tmp/r42-fast/`. O módulo de teste
+Nenhum arquivo do projeto **permanece** fora de `<RAIZ>`, mas houve um desvio corrigido durante o
+run: um lote de evidências usou `$OLDPWD/../../../.workspace/logs/r42/runs/` como destino e o shell
+não tinha `OLDPWD` definido, então os dois arquivos foram criados em
+`C:/Users/Usuario/.workspace/logs/r42/runs/` (pasta pessoal do usuário). Ao constatar, os arquivos
+foram **movidos** para `<RAIZ>/.workspace/logs/r42/runs/` e a árvore vazia `C:/Users/Usuario/.workspace/`
+foi removida; continha apenas esses dois arquivos deste run. As evidências seguintes usaram caminho
+absoluto.
+
+Nenhuma captura existe nesta fase (nenhuma prova de navegador foi
+executada); os logs de gate ficaram em `<RAIZ>/.workspace/logs/r42/runs/` como
+`2026-12-07T0429Z-T-053-M-{unidade,k-regressao,platform-checks,npm-test,fast,fast-2}.txt`, com
+`TEMP`/`TMP` dos runs redirecionados para `<RAIZ>/.workspace/tmp/r42-fast/` — o mesmo diretório que
+o `mkdtemp` do módulo novo usa por `dir=` explícito, em vez do `%TEMP%` do sistema. O módulo de teste
 usa o próprio arquivo para resolver a raiz do repositório e não depende de caminho de máquina.
 Exceção de transporte do harness, declarada: arquivos de sessão e de saída de tarefa do próprio
 harness permanecem onde ele os cria e não contêm material do projeto.
