@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "preset-template-registry",
+  "entries": [
+    {
+      "presetId": "pc-saas-product-showcase",
+      "presetVersion": "1.0.0",
+      "tenant": "marca-salao",
+      "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase",
+      "engineVersion": "0.9.103",
+      "contentSha256": "c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a",
+      "rawSha256": "c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a",
+      "files": 19,
+      "registeredIn": "a29bbf4b1f673e8a3820909a95374c54344f51f2",
+      "evidence": "docs/planejamento/R42-FASE-I.md"
+    }
+  ]
+}

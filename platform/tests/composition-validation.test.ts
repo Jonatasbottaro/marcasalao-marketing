@@ -618,6 +618,7 @@ test('o nucleo de composicao nao contem referencia a projetos ou fornecedores', 
         'preset-variables.ts',
         'preset-media-verify.ts',
         'preset-composition-verify.ts',
+        'preset-integrity.ts',
         'preset-definition.schema.json',
         'preset-instance.schema.json',
     ])

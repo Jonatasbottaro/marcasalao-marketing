@@ -1046,6 +1046,7 @@ const PRESET_SOURCE_FILES = [
     'preset-variables.ts',
     'preset-media-verify.ts',
     'preset-composition-verify.ts',
+    'preset-integrity.ts',
 ]
 const PRESET_SCHEMA_FILES = ['preset-definition.schema.json', 'preset-instance.schema.json']
 
