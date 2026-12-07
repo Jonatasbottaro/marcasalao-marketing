@@ -20,6 +20,7 @@ import {
     type PresetParameter,
     type PresetScene,
 } from '../src/preset-contract.js'
+import { PRESET_CATALOG_DIRECTORY } from '../src/preset-catalog.js'
 import { verifyPresetComposition, type PresetCompositionVerifyFailureCode } from '../src/preset-composition-verify.js'
 import { validatePresetDefinition } from '../src/validate-preset.js'
 
@@ -110,7 +111,7 @@ function htmlWithDeclarations(declarations: unknown, extraBody = ''): string {
 }
 
 test('projeto real pc-saas-product-showcase passa com a definicao versionada', () => {
-    const definitionInput = JSON.parse(readFileSync(path.join(REPO_ROOT, 'platform', 'examples', 'presets', 'pc-saas-product-showcase.json'), 'utf8')) as unknown
+    const definitionInput = JSON.parse(readFileSync(path.join(REPO_ROOT, PRESET_CATALOG_DIRECTORY, 'pc-saas-product-showcase', '1.0.0.json'), 'utf8')) as unknown
     const validation = validatePresetDefinition(definitionInput)
     assert.equal(validation.ok, true, 'definicao versionada precisa validar')
     if (!validation.ok) return

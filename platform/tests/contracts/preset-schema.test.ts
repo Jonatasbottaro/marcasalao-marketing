@@ -533,7 +533,7 @@ test('os exemplos oficiais passam no espelho e no core, nas duas camadas', () =>
  *
  * Os varredores "o nucleo ... nao contem referencia a projetos nem a fornecedores"
  * (tests/beat-plan-validation.test.ts, tests/composition-validation.test.ts) liberam
- * estes cinco arquivos a citar o motor homologado e o tenant dono do projeto nativo:
+ * os arquivos desta camada a citar o motor homologado e o tenant dono do projeto nativo:
  * sem isso o contrato de compatibilidade (F.2) nao poderia ser escrito em src/. A
  * liberacao e por arquivo e por agulha, entao o que ela abre e conferido aqui — as
  * ferramentas de fornecedor continuam de fora da camada, e o identificador de tenant
@@ -548,6 +548,8 @@ test('a excecao de pureza da camada de presets nao virou cheque em branco', () =
         'src/preset-media-verify.ts',
         'src/preset-composition-verify.ts',
         'src/preset-integrity.ts',
+        'src/preset-catalog.ts',
+        'src/preset-catalog-cli.ts',
         'schemas/preset-definition.schema.json',
         'schemas/preset-instance.schema.json',
     ]
