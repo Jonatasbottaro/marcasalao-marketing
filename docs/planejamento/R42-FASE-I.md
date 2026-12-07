@@ -213,6 +213,13 @@ ordem, são asserção de regressão.
 
 ## 7. O que não foi provado
 
+- Cobertura dos códigos: os 26 testes exercitam os bloqueios que a camada espera encontrar agora
+  (digest, registro, motor, tenant, mídia, parâmetros, deriva, allowlist, campo desconhecido,
+  metadado volátil). Dos 23 códigos de `PresetIntegrityFailureCode`, exatamente um não tem caso
+  próprio: `PRESET_INTEGRITY_MEDIA_SET_MISMATCH`. Para atingi-lo é preciso reescrever
+  `mediaSetSha256` **e** recomputar o `integrityDigest`, e a projeção interna do digest não é
+  exposta — um manifesto adulterado nesse campo cai antes em `PRESET_INTEGRITY_DIGEST_MISMATCH`.
+  O ramo é defesa em profundidade para um chamador que assine o documento por conta própria.
 - Nenhuma execução em Linux: a estabilidade entre estações é garantida pelo **pin de linha**
   (2 projetos) e pela projeção de conteúdo (os demais), não por uma medição em dois SOs.
 - Nenhum render: não há MP4, não há amostra, e a equivalência de composição materializada é
