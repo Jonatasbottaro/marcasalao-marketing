@@ -28,6 +28,14 @@ Restaram três escolhas de arquitetura, todas no sentido de **não duplicar**:
 | A preset aparece como **aba nova sobre o sistema visual existente**, não como redesign | a critério da fase é "sem redesenhar o Studio"; o painel já é `index.html` + `app.js` + módulos IIFE que estendem `setMode`/`applyOpenedWork` | `tools/studio/presets.js` no mesmo padrão de `planning.js`/`media.js`; nenhum `frontend/dist` (o bundle React não existe nesta worktree) |
 | **Nenhuma materialização** na loja do Studio (D-E4 da Fase E) | `.workspace/` não sincroniza entre estações; o snapshot de templates não grava `renderer`/`nativeProject` | a fonte continua sendo `presets/<id>/<versão>.json`; o que se grava por trabalho é a instância declarativa (`preset-instance.json` + `preset-narracao.txt`) |
 
+**Nota de 07/12 (Fase L), para esta tabela não virar fato falso:** a cláusula "nenhum cálculo de hash
+no módulo" valeu até a Fase L. `tools/studio_presets.py` passou a ter `_digest_of()` (`:787`), que
+resume **o arquivo de instância do próprio trabalho** para alimentar `preset.manifestSha256` e
+detectar registro ≠ disco. Nenhum hash de projeto nativo é calculado no Python: a autoridade de
+`contentSha256` continua na `platform/`, e o **item 0 da §9.2 da Fase I segue não eliminado** —
+`native_project_inventory` (`tools/video_studio.py:924`) e o consumo cru em `studio_queue.py:439`
+permanecem, como registrado em `R42-FASE-L.md` §10 e no parecer da Fase K.
+
 ## 2. Superfície criada
 
 | Arquivo | Estado | Papel |
