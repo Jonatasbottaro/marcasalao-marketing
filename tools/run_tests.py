@@ -85,6 +85,7 @@ FAST_MODULES = (
     "test_static_cards",
     "test_studio_astryx_frontend",
     "test_studio_connections",
+    "test_studio_engine_consistency",
     "test_studio_mcp",
     "test_studio_preset_identity",
     "test_studio_readiness",

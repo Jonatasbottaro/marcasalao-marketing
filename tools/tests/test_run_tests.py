@@ -478,7 +478,7 @@ class SmokePartitionTest(unittest.TestCase):
             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
         )
 
-    def test_31_fast_preserva_35_modulos_e_smoke_31(self) -> None:
+    def test_31_fast_preserva_36_modulos_e_smoke_32(self) -> None:
         # N-001 (01/12/2026): test_studio_readiness entrou classificado em FAST_MODULES;
         # nao e modulo pesado, entao smoke sobe junto. Contagem = contrato de banda.
         # N-003 (02/12/2026): test_ci_workflows entrou por motivo igual — leve, nao
@@ -487,8 +487,11 @@ class SmokePartitionTest(unittest.TestCase):
         # entao fast 33->34 e smoke 29->30.
         # R4.2 L (07/12/2026): test_studio_preset_identity entrou leve (funcoes puras, sem
         # servidor nem CLI da platform), entao fast 34->35 e smoke 30->31.
-        self.assertEqual(len(self.partition["fast"]), 35, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 31, "smoke deve ter 31 modulos")
+        # R4.2 M (07/12/2026): test_studio_engine_consistency entrou leve - cria Studio em
+        # disco e stuba a CLI da platform, mas nao renderiza nem sobe servidor, entao
+        # fast 35->36 e smoke 31->32.
+        self.assertEqual(len(self.partition["fast"]), 36, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 32, "smoke deve ter 32 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))
