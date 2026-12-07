@@ -67,12 +67,14 @@ class EngineConsistencyTest(unittest.TestCase):
         self.tmp_root = tempfile.mkdtemp(prefix='t_studio_engine_',
                                          dir=os.path.join(ROOT, '.workspace', 'tmp'))
         self.work_ids = []
+        self.project_files = []
         self.studios = []
         patcher = mock.patch.object(video_studio.Studio, 'list_profiles',
                                     side_effect=lambda *a, **k: _listing())
         patcher.start()
         self.addCleanup(patcher.stop)
-        for cleanup in (self._close_studios, self._remove_tmp):
+        # addCleanup roda em LIFO: primeiro fecha o Studio, depois limpa a arvore de runtime.
+        for cleanup in (self._remove_tmp, self._remove_works, self._close_studios):
             self.addCleanup(cleanup)
 
     def _close_studios(self):
@@ -84,6 +86,18 @@ class EngineConsistencyTest(unittest.TestCase):
 
     def _remove_tmp(self):
         shutil.rmtree(self.tmp_root, ignore_errors=True)
+
+    def _remove_works(self):
+        """O Studio cria em .workspace/studio/, nao no tmp_root: sem isto a suíte acumula lixo."""
+        for wid in self.work_ids:
+            shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid),
+                          ignore_errors=True)
+        for pfile in self.project_files:
+            if os.path.exists(pfile):
+                try:
+                    os.remove(pfile)
+                except OSError:
+                    pass
 
     def _studio(self):
         st = video_studio.Studio(ROOT, 0, auto_start_queue=False)
@@ -100,6 +114,8 @@ class EngineConsistencyTest(unittest.TestCase):
         """
         self.work_ids.append(work_id)
         shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', work_id), ignore_errors=True)
+        self.project_files.append(os.path.join(ROOT, '.workspace', 'studio', 'projects',
+                                               f'eng-{work_id}.project.json'))
         brand = 'marca-salao' if template == 'marca-salao' else 'multitrack-hub'
         proj_res = studio.create_project({
             'schemaVersion': 1,
