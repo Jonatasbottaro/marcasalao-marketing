@@ -2358,7 +2358,7 @@ class Studio:
     def create_template_variations(self, body):
         return studio_templates.create_variations(self, body)
 
-    # ---- modelos comerciais (presets da R4.2, Fase K) ----
+    # ---- modelos comerciais (presets da R4.2, Fases K e L) ----
     # O Studio e consumidor da camada platform/: a projecao vem da CLI do catalogo e a
     # conferencia da instancia vem da CLI de validacao. Nenhuma regra e duplicada aqui.
     def list_presets(self):
@@ -2369,6 +2369,9 @@ class Studio:
 
     def use_preset(self, body):
         return studio_presets.instantiate(self, body)
+
+    def save_preset_instance(self, body):
+        return studio_presets.save_instance(self, body)
 
     def get_work_preset(self, work_id):
         return studio_presets.work_preset_state(self, work_id)
@@ -3868,6 +3871,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.save_template(body)})
             elif path == '/api/presets/use':
                 self.send_json(200, {'ok': True, **studio.use_preset(body)})
+            elif path == '/api/presets/save':
+                self.send_json(200, {'ok': True, **studio.save_preset_instance(body)})
             elif path == '/api/presets/validate':
                 self.send_json(200, {'ok': True, **studio.validate_work_preset(body)})
             elif path == '/api/connections/save':
