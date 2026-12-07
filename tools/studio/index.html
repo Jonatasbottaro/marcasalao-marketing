@@ -50,6 +50,7 @@
 
     <nav id="mode-nav">
       <button id="mode-home-btn" class="mode-btn active">Trabalhos &amp; Projetos</button>
+      <button id="mode-presets-btn" class="mode-btn">Modelos comerciais</button>
       <button id="mode-planning-btn" class="mode-btn">Planejamento</button>
       <button id="mode-media-btn" class="mode-btn">Mídias</button>
       <button id="mode-video-btn" class="mode-btn">Vídeos</button>
@@ -1011,6 +1012,39 @@
       </div>
     </section>
   </div>
+
+  <!-- ================= Modelos comerciais (R4.2 Fase K) ================= -->
+  <div id="mode-presets" hidden>
+    <section id="sec-preset-library">
+      <h2>Modelos comerciais</h2>
+      <p class="muted">
+        O catálogo versionado é a única fonte dos modelos. Aplicar um modelo cria um trabalho editável;
+        a exportação continua saindo pela Fila de Produção.
+      </p>
+      <div class="row-actions">
+        <button id="preset-btn-refresh" class="secondary">Recarregar catálogo</button>
+        <span id="preset-summary" class="muted"></span>
+      </div>
+      <div id="preset-error-box" class="alert-box err" hidden></div>
+      <div id="preset-cards"></div>
+    </section>
+
+    <section id="sec-preset-work">
+      <h2>Instância do modelo no trabalho</h2>
+      <p class="muted">
+        Painel das cinco cenas do trabalho aberto: campos, espaços de mídia, narração e estado de validação.
+        Não substitui a aba Motion nem a linha do tempo completa.
+      </p>
+      <div class="row-actions">
+        <label class="inline-check">Trabalho
+          <select id="preset-work-select"></select>
+        </label>
+        <button id="preset-btn-work-refresh" class="secondary">Atualizar painel</button>
+        <button id="preset-btn-validate" class="secondary">Revalidar instância</button>
+      </div>
+      <div id="preset-work-panel"></div>
+    </section>
+  </div>
   </main>
 
   <div id="toast"></div>
@@ -1018,11 +1052,13 @@
   <div id="batch-dialog-root"></div>
   <div id="template-dialog-root"></div>
   <div id="conn-dialog-root"></div>
+  <div id="preset-dialog-root"></div>
 
   <script src="/static/ui-sync.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/planning.js"></script>
   <script src="/static/media.js"></script>
+  <script src="/static/presets.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>

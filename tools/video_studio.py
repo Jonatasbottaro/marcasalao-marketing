@@ -64,6 +64,7 @@ import image_adapters
 import llm_adapter
 import studio_media
 import studio_planning
+import studio_presets
 import studio_review
 import studio_connections
 import studio_templates
@@ -2357,6 +2358,24 @@ class Studio:
     def create_template_variations(self, body):
         return studio_templates.create_variations(self, body)
 
+    # ---- modelos comerciais (presets da R4.2, Fase K) ----
+    # O Studio e consumidor da camada platform/: a projecao vem da CLI do catalogo e a
+    # conferencia da instancia vem da CLI de validacao. Nenhuma regra e duplicada aqui.
+    def list_presets(self):
+        return studio_presets.list_presets(self)
+
+    def get_preset(self, preset_id, version=None):
+        return {'preset': studio_presets.preset_detail(self, preset_id, version)}
+
+    def use_preset(self, body):
+        return studio_presets.instantiate(self, body)
+
+    def get_work_preset(self, work_id):
+        return studio_presets.work_preset_state(self, work_id)
+
+    def validate_work_preset(self, body):
+        return studio_presets.validate_work_instance(self, (body or {}).get('workId'))
+
     # ---- rascunhos avulsos (compatibilidade) ----
     def save_draft(self, path_rel, request):
         target = self.confine_workspace(path_rel)
@@ -3630,6 +3649,13 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.get_connections()})
             elif path == '/api/templates/get':
                 self.send_json(200, {'ok': True, **studio.get_template(query.get('id', [''])[0])})
+            elif path == '/api/presets':
+                self.send_json(200, {'ok': True, **studio.list_presets()})
+            elif path == '/api/presets/get':
+                self.send_json(200, {'ok': True, **studio.get_preset(
+                    query.get('id', [''])[0], query.get('version', [None])[0])})
+            elif path == '/api/works/preset':
+                self.send_json(200, {'ok': True, **studio.get_work_preset(query.get('workId', [''])[0])})
             elif path == '/api/queue':
                 self.send_json(200, {'ok': True, **studio.queue.list_queue(
                     status=query.get('status', [None])[0],
@@ -3756,6 +3782,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.send_error_json(400, exc.message, {'code': exc.code})
         except studio_connections.ConnectionError_ as exc:
             self.send_error_json(400, exc.message, {'code': exc.code})
+        except studio_presets.PresetLayerError as exc:
+            self.send_error_json(studio_presets.http_status(exc.code), exc.message,
+                                 {'code': exc.code, 'presetDetails': exc.details})
         except studio_templates.TemplateConflictError as exc:
             self.send_error_json(409, exc.message, {'code': exc.code})
         except studio_queue.QueueConflictError as exc:
@@ -3837,6 +3866,10 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.hyperframes_preview(body)})
             elif path == '/api/templates/save':
                 self.send_json(200, {'ok': True, **studio.save_template(body)})
+            elif path == '/api/presets/use':
+                self.send_json(200, {'ok': True, **studio.use_preset(body)})
+            elif path == '/api/presets/validate':
+                self.send_json(200, {'ok': True, **studio.validate_work_preset(body)})
             elif path == '/api/connections/save':
                 self.send_json(200, {'ok': True, **studio.save_connection(body)})
             elif path == '/api/connections/credential':
@@ -3983,6 +4016,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.send_error_json(400, exc.message, {'code': exc.code})
         except studio_connections.ConnectionError_ as exc:
             self.send_error_json(400, exc.message, {'code': exc.code})
+        except studio_presets.PresetLayerError as exc:
+            self.send_error_json(studio_presets.http_status(exc.code), exc.message,
+                                 {'code': exc.code, 'presetDetails': exc.details})
         except studio_templates.TemplateConflictError as exc:
             self.send_error_json(409, exc.message, {'code': exc.code})
         except studio_queue.QueueConflictError as exc:
