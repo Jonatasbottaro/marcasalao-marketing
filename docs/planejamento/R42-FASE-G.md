@@ -36,6 +36,11 @@ projeto permanece imutável; a campanha entra por `PresetInstance`.
 | `.../assets/provenance.json` | proveniência dos três PNG, dos três arquivos vendorizados, da paleta, da tipografia e da política de mídia |
 | `.../vendor/gsap.min.js` + `arimo-latin-400/700-normal.woff2` | dependências copiadas byte a byte do pacote do candidato C (hashes em `provenance.json:vendor`) |
 
+Realocação posterior (Fase J, 06/12/2026): a `PresetDefinition` desta tabela passou a viver em
+`presets/pc-saas-product-showcase/1.0.0.json`, o diretório que o catálogo `content:presets` varre; o
+arquivo não mudou de conteúdo, só de caminho (`git mv` puro, byte a byte). A instância de exemplo
+permanece em `platform/examples/presets/`. Convenção e motivo em [R42-FASE-J.md](R42-FASE-J.md).
+
 Nenhum arquivo novo foi criado sob `platform/src`, `platform/schemas` ou `platform/tests`: as suítes
 de inventário fechado da Fase F proíbem arquivos fora do conjunto declarado, e a Fase G não precisou
 delas — o preset é dados + projeto nativo, validado pelo CLI que a Fase F já expõe.
