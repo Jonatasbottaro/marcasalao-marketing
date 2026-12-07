@@ -1,4 +1,4 @@
-/* Área "Modelos comerciais" (R4.2 Fase K): catálogo de presets, aplicação num trabalho e
+/* Área "Modelos comerciais" (R4.2 Fases K e L): catálogo de presets, aplicação num trabalho e
    painel da instância. Consome só as rotas /api/presets* e a biblioteca de mídia existente —
    nenhuma regra de validação é reimplementada aqui. */
 
@@ -8,6 +8,7 @@
   let presetWorks = [];
   let panelState = null;
   let panelSeq = 0;
+  let panelEdit = null;
   let libraryByWork = {};
   let librarySeq = 0;
   let dialogState = null;
@@ -631,6 +632,7 @@
     const seq = ++panelSeq;
     if (!workId) {
       panelState = null;
+      panelEdit = null;
       host.innerHTML = '';
       host.append(el('p', { class: 'muted', text: 'Escolha um trabalho criado por modelo, ou use "Utilizar modelo" num cartão acima.' }));
       return;
@@ -639,10 +641,12 @@
       const data = await api('/api/works/preset?workId=' + encodeURIComponent(workId));
       if (seq !== panelSeq) return;
       panelState = data;
+      panelEdit = null;
       renderWorkPanel();
     } catch (err) {
       if (seq !== panelSeq) return;
       panelState = null;
+      panelEdit = null;
       host.innerHTML = '';
       host.append(el('div', { class: 'alert-box err', text: err.message }),
         technicalBlock(null, 'GET /api/works/preset'));
@@ -674,6 +678,9 @@
       ),
     );
     const scenes = panelState.scenes || [];
+    host.append(sec('Identidade gravada no trabalho'));
+    host.append(identityCard());
+
     host.append(sec('Cenas do modelo'));
     if (scenes.length > 5) {
       host.append(el('p', { class: 'muted', text: `O painel mostra as cinco primeiras de ${scenes.length} cenas; a linha do tempo completa continua na aba Motion.` }));
@@ -682,6 +689,10 @@
     for (const sc of scenes.slice(0, 5)) grid.append(sceneCard(sc));
     host.append(grid);
 
+    host.append(sec('Continuar edição da instância'));
+    host.append(editBlock());
+    fillPanelSlots(panelState.workId).catch(() => {});
+
     host.append(sec('Prévias distinguidas'));
     host.append(el('div', { class: 'review-card' }, previewChips(panelState.preview) || el('span', { class: 'muted', text: 'sem dados de prévia' })));
 
@@ -689,8 +700,14 @@
     host.append(exportBlock(exportInfo));
 
     host.append(sec('Validação e mensagens'));
-    const v = panelState.validation;
-    const msgHost = el('div', {});
+    const msgHost = el('div', { id: 'preset-validation-block' });
+    renderValidation(msgHost);
+    host.append(msgHost);
+  }
+
+  function renderValidation(msgHost) {
+    const v = panelState ? panelState.validation : null;
+    msgHost.innerHTML = '';
     if (v) {
       msgHost.append(el('div', { class: 'alert-box ' + (v.valid ? 'ok' : 'err') },
         el('div', { text: v.summary || (v.valid ? 'Instância válida contra a definição pinada.' : 'A camada TypeScript recusou a instância.') }),
@@ -699,10 +716,204 @@
       for (const e of v.errors || []) msgHost.append(el('div', { class: 'alert-box err', text: typeof e === 'string' ? e : `${e.path || e.code}: ${e.message || ''}` }));
       for (const w of v.warnings || []) msgHost.append(el('div', { class: 'alert-box warn', text: typeof w === 'string' ? w : `${w.path || w.code}: ${w.message || ''}` }));
     }
-    for (const m of panelState.messages || []) {
+    for (const m of (panelState && panelState.messages) || []) {
       msgHost.append(el('div', { class: 'preset-message' }, el('div', { text: m.message }), technicalBlock(m.code, m.technical)));
     }
-    host.append(msgHost);
+  }
+
+  // L.1: tudo que o trabalho precisa lembrar ao reabrir — vem do work.json, não de memória de tela.
+  function identityCard() {
+    const info = panelState.identity || {};
+    const p = panelState.preset || {};
+    const short = (v) => (v ? `${String(v).slice(0, 12)}…` : 'não registrado');
+    const box = el('div', { class: 'review-card' });
+    box.append(el('div', { class: 'preset-card-badges' },
+      el('span', { class: 'badge muted', text: `trabalho ${info.workId || panelState.workId}` }),
+      el('span', { class: 'badge ' + (info.state === 'regravado' ? 'info' : 'muted'), text: `estado ${info.state || 'sem registro'}` }),
+      el('span', { class: 'badge muted', text: `revisão ${info.revision || 0}` }),
+      el('span', { class: 'badge ' + (info.matches ? 'ok' : 'warn'), text: info.matches ? 'arquivo conforme o registro' : 'arquivo divergente do registro' }),
+    ));
+    box.append(el('p', { class: 'muted', text: `Tenant ${info.workTenant || 'não declarado'} · modelo ${p.presetId} v${p.version || '?'} · instância ${info.instanceTenant || '—'} · última gravação ${info.savedAt || '—'}` }));
+    box.append(el('p', { class: 'muted' },
+      el('span', { text: 'Composição: ' }), el('code', { text: info.composition || '—' }),
+      el('span', { text: ' · manifesto ' }), el('code', { text: short(info.manifestSha256) })));
+    const v = info.validation;
+    if (v) {
+      box.append(el('p', { class: 'muted', text: `Validado ${v.valid ? 'sem erros' : 'com erros'} por ${v.by} em ${v.at} (saída ${v.exitCode}, ${v.valueCount} valores).` }));
+    }
+    const hist = (info.history || []).slice().reverse();
+    if (!hist.length) {
+      box.append(el('p', { class: 'muted', text: 'Sem histórico de gravação neste trabalho.' }));
+    } else {
+      box.append(el('h4', { text: `Histórico de gravações (${hist.length})` }));
+      box.append(el('div', { class: 'table-scroll' }, el('table', {},
+        el('thead', {}, el('tr', {}, ...['Quando', 'Ação', 'Rev.', 'O que continha', 'Manifesto'].map((h) => el('th', { text: h })))),
+        el('tbody', {}, ...hist.map((h) => {
+          const s = h.summary || {};
+          return el('tr', {},
+            el('td', { text: h.at || '—' }),
+            el('td', { text: h.action || '—' }),
+            el('td', { text: String(h.revision || '—') }),
+            el('td', { text: `${(s.profiles || []).join('/')} · ${s.valueCount || 0} valores · mídias: ${(s.filledSlots || []).join(', ') || 'nenhuma'} · narração: ${(s.narratedScenes || []).join(', ') || 'nenhuma'}` }),
+            el('td', {}, el('code', { text: short(h.manifestSha256) })),
+          );
+        })),
+      )));
+    }
+    for (const w of panelState.warnings || []) box.append(el('div', { class: 'alert-box warn', text: w }));
+    return box;
+  }
+
+  // L.2: mesma construção do diálogo de criação (fieldNode/slotNode), só que pré-preenchida.
+  function editBlock() {
+    const st = { fields: {}, slots: {}, narration: {}, scenes: [] };
+    panelEdit = st;
+    const box = el('div', { class: 'review-card' });
+    box.append(el('p', { class: 'muted', text: 'Salvar substitui a instância deste trabalho depois que a camada do contrato aceita o arquivo novo; em recusa a instância anterior continua igual. Formatos, motor e projeto nativo não mudam aqui — para outro conjunto de formatos, crie um trabalho novo a partir do modelo.' }));
+    box.append(el('label', { class: 'preset-field' },
+      el('span', { text: 'Ler mídias de' }),
+      panelSourceSelect(),
+      el('div', { class: 'preset-field-meta' }, el('span', { class: 'muted', id: 'preset-panel-lib-note', text: 'carregando biblioteca…' })),
+    ));
+    for (const sc of panelState.scenes || []) {
+      st.scenes.push(sc.sceneId);
+      const nodes = [];
+      for (const f of sc.fields || []) {
+        const current = f.value !== undefined && f.value !== null ? f.value : f.defaultValue;
+        nodes.push(fieldNode({ ...f, defaultValue: current }, st));
+      }
+      for (const s of sc.slots || []) nodes.push(slotNode(s, st));
+      const area = el('textarea', { rows: '2', id: 'preset-panel-narr-' + sc.sceneId });
+      area.value = sc.narration || '';
+      st.narration[sc.sceneId] = area;
+      nodes.push(el('label', { class: 'preset-field' },
+        el('span', { text: 'Narração desta cena (texto separado; o vídeo sai sem faixa de áudio)' }), area));
+      box.append(sceneBlock({ id: sc.sceneId, name: sc.name }, nodes));
+    }
+    box.append(el('div', { class: 'row-actions' },
+      el('button', { type: 'button', class: 'primary', text: 'Salvar alterações', onclick: (ev) => savePanel(ev.target) }),
+      el('button', { type: 'button', class: 'secondary', text: 'Descartar edição', onclick: () => refreshPanel() }),
+      el('span', { class: 'muted', text: 'Nada é renderizado, publicado ou agendado por aqui.' }),
+    ));
+    return box;
+  }
+
+  function panelSourceSelect() {
+    const sel = el('select', { id: 'preset-panel-source' });
+    const own = panelState.workId;
+    const seen = new Set();
+    sel.append(el('option', { value: '', text: '— só as mídias já gravadas —' }));
+    if (own) {
+      sel.append(el('option', { value: own, text: `${own} (este trabalho)` }));
+      seen.add(own);
+    }
+    for (const w of presetWorks) {
+      if (seen.has(w.id)) continue;
+      seen.add(w.id);
+      sel.append(el('option', { value: w.id, text: `${w.name || w.id} (${w.id})` }));
+    }
+    sel.value = own || '';
+    sel.addEventListener('change', () => fillPanelSlots(sel.value).catch((e) => {
+      const note = $('#preset-panel-lib-note');
+      if (note) note.textContent = 'falha ao ler a biblioteca: ' + e.message;
+    }));
+    return sel;
+  }
+
+  async function fillPanelSlots(sourceId) {
+    const st = panelEdit;
+    if (!st || !panelState) return;
+    const note = $('#preset-panel-lib-note');
+    let options = [];
+    try {
+      if (sourceId) {
+        const lib = await loadLibrary(sourceId);
+        options = [...lib.assets, ...lib.files];
+      }
+    } catch (err) {
+      if (note) note.textContent = 'falha ao ler a biblioteca: ' + err.message;
+      return;
+    }
+    const bound = {};
+    for (const sc of panelState.scenes || []) {
+      for (const s of sc.slots || []) bound[s.slotId] = s;
+    }
+    for (const [slotId, entry] of Object.entries(st.slots)) {
+      const cur = bound[slotId] || {};
+      // A mídia gravada continua oferecida mesmo fora da biblioteca escolhida, para a edição não apagá-la.
+      const list = cur.path && !options.some((o) => o.path === cur.path)
+        ? [{ path: cur.path, label: 'gravado nesta instância', origin: cur.origin }, ...options]
+        : options;
+      fillSlotOptions(list, entry);
+      if (cur.path) entry.select.value = cur.path;
+      entry.onchange();
+    }
+    if (note) {
+      note.textContent = `${options.length} arquivo(s) em ${sourceId || 'nenhuma biblioteca'}; as mídias já gravadas continuam selecionadas.`;
+    }
+  }
+
+  function panelSaveError(data, status) {
+    const host = $('#preset-work-panel');
+    if (!host) return;
+    host.querySelector('.preset-save-error')?.remove();
+    const det = data.presetDetails || {};
+    const box = el('div', { class: 'alert-box err preset-save-error' },
+      el('div', { text: data.error || `HTTP ${status}` }),
+      technicalBlock(data.code, JSON.stringify({
+        status,
+        fields: (det.fieldIssues || []).filter((f) => f && !f.ok).map((f) => f.message),
+        slots: (det.slotIssues || []).filter((s) => s && !s.ok).map((s) => s.message),
+        errors: det.errors || [],
+      })),
+      el('p', { class: 'muted', text: 'A instância gravada continua a mesma e nada foi retirado do formulário.' }),
+    );
+    host.insertAdjacentElement('afterbegin', box);
+  }
+
+  async function savePanel(btn) {
+    const st = panelEdit;
+    if (!st || !panelState) { toast('Recarregue o painel antes de salvar.'); return; }
+    const values = {};
+    for (const [fid, input] of Object.entries(st.fields)) {
+      if (input.disabled) continue;
+      if (input.value === '' || input.value === null || input.value === undefined) continue;
+      values[fid] = input.value;
+    }
+    const media = [];
+    for (const [slotId, entry] of Object.entries(st.slots)) {
+      if (!entry.select.value) continue;
+      const opt = (entry.byId || {})[entry.select.value] || {};
+      media.push({ slotId, path: entry.select.value, origin: opt.origin || undefined });
+    }
+    const narration = {};
+    for (const [sid, area] of Object.entries(st.narration)) {
+      if ((area.value || '').trim()) narration[sid] = area.value.trim();
+    }
+    const body = { workId: panelState.workId, values, media, narration, coveredScenes: st.scenes };
+    btn.disabled = true;
+    let res;
+    try {
+      res = await apiDetailed('/api/presets/save', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+    } catch (err) {
+      btn.disabled = false;
+      toast('Falha de comunicação com o Studio: ' + err.message);
+      return;
+    }
+    btn.disabled = false;
+    const data = res.data || {};
+    if (!res.ok) {
+      panelSaveError(data, res.status);
+      toast('A edição não foi salva; a instância anterior continua valendo.');
+      return;
+    }
+    panelState = data;
+    panelEdit = null;
+    renderWorkPanel();
+    fillPanelSlots(data.workId).catch(() => {});
+    toast(`Instância salva na revisão ${(data.identity || {}).revision || '?'}.`);
   }
 
   function sceneCard(sc) {
@@ -801,15 +1012,14 @@
     if (!res.ok) {
       panelState = panelState || {};
       panelState.validation = { valid: false, summary: data.error || `HTTP ${res.status}`, errors: [], warnings: [], exitCode: null };
-      renderWorkPanel();
-      const box = $('#preset-work-panel');
-      if (box) box.insertAdjacentElement('afterbegin', el('div', { class: 'alert-box err' },
-        el('div', { text: data.error || `HTTP ${res.status}` }), technicalBlock(data.code, JSON.stringify(data.presetDetails || {}))));
+      const host = $('#preset-validation-block');
+      if (host) renderValidation(host); else renderWorkPanel();
       return;
     }
     panelState = panelState || {};
     panelState.validation = data;
-    renderWorkPanel();
+    const host = $('#preset-validation-block');
+    if (host) renderValidation(host); else renderWorkPanel();
     toast(data.valid ? 'Instância válida pela camada TypeScript.' : 'A validação retornou erros; veja o painel.');
   }
 

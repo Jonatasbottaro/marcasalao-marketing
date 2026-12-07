@@ -1,4 +1,4 @@
-"""Camada de consumo do catalogo de presets comerciais no Video Studio (R4.2 Fase K).
+"""Camada de consumo do catalogo de presets comerciais no Video Studio (R4.2 Fases K e L).
 
 O Python e CONSUMIDOR da camada `platform/`: a projecao do catalogo vem de
 `preset-catalog-cli.js` (Fase J) e a conferencia da instancia vem de
@@ -10,8 +10,14 @@ Este modulo nao renderiza, nao publica, nao agenda e nao altera guardrails. A cr
 trabalho passa pelo fluxo oficial `VideoStudio.create_work`; a exportacao continua sendo a
 Fila de Producao existente. A narracao fica em TXT separado, por cenas e tempos, conforme a
 decisao MKT-VIDEO-002 (VIDEO CLEAN).
+
+A Fase L (§16) acrescentou a reabertura: a identidade do trabalho (L.1) fica no proprio
+`work.json` que o Studio ja usava — nenhum banco paralelo —, a regravacao da instancia
+(`save_instance`) valida o arquivo novo antes de substituir o anterior, e o vinculo de
+tenant e conferido na leitura para que trabalho de outro tenant nunca seja adotado (L.3).
 """
 
+import hashlib
 import json
 import os
 import re
@@ -29,6 +35,9 @@ PRESET_AREA_LABEL = 'Modelos comerciais'
 
 # K.5: quatro planos diferentes. Miniatura nunca e prova de reproducao.
 PREVIEW_KINDS = ('thumbnail', 'staticPreview', 'animatedPreview', 'finalRender')
+
+# L.1: o historico e um registro curto do que foi gravado, nao uma auditoria completa.
+PRESET_HISTORY_LIMIT = 20
 
 _KEBAB_RE = re.compile(r'^[a-z][a-z0-9]*(-[a-z0-9]+)*$')
 _VIDEO_EXT = ('mp4', 'mov', 'webm')
@@ -94,6 +103,9 @@ _UNAVAILABLE_CODES = frozenset({
     'PRESET_LAYER_BAD_OUTPUT',
 })
 _SERVER_CODES = frozenset({'PRESET_PERSISTENCE_FAILED', 'PRESET_INSTANCE_UNREADABLE'})
+# L.3: o vinculo existe mas pertence a outro tenant, ou a instancia do disco mudou por fora —
+# conflito de posse/versao, nao demanda malformada.
+_CONFLICT_CODES = frozenset({'PRESET_WORK_TENANT_CONFLICT', 'PRESET_INSTANCE_STALE'})
 # K.7: "nao existe" nao e falha do servidor nem recusa de demanda: e 404 com frase propria.
 _NOT_FOUND_CODES = frozenset({
     'PRESET_NOT_FOUND',
@@ -110,6 +122,8 @@ def http_status(code):
         return 500
     if code in _NOT_FOUND_CODES:
         return 404
+    if code in _CONFLICT_CODES:
+        return 409
     return 400
 
 
@@ -627,6 +641,11 @@ def instance_path_of(work):
     return f"{work['paths']['workDir']}/preset-instance.json"
 
 
+def instance_staging_path_of(work):
+    """L.2/L.3: arquivo onde a instancia nova e conferida ANTES de substituir a gravada."""
+    return f"{work['paths']['workDir']}/preset-instance.next.json"
+
+
 def narration_path_of(work):
     return f"{work['paths']['workDir']}/preset-narration.json"
 
@@ -689,6 +708,146 @@ def narration_text_lines(narration):
     return '\n'.join(lines)
 
 
+def check_submission(studio, entry, body):
+    """Confere formatos, parametros e midias de uma submissao do operador.
+
+    Mesma rotina para a criacao (K.2) e para a regravacao (L.2): a edicao nao tem
+    conjunto de regras proprio, entao nao existe segunda autoridade a deriva.
+    """
+    profiles, problems = _profile_selection(entry, body.get('profileIds') or body.get('formats'))
+    # L.2: a regravacao pode cobrir parte das cenas; o que nao foi mostrado vem da instancia gravada,
+    # entao obrigar valor ali seria recusar uma edicao legitima.
+    covered = body.get('coveredScenes')
+    if covered is not None and not isinstance(covered, (list, tuple)):
+        raise PresetLayerError(
+            'PRESET_PAYLOAD_INVALID',
+            'A lista de cenas renderizadas deve ser um conjunto de ids de cena; nada foi gravado.',
+        )
+    shown = {str(s) for s in covered} if covered is not None else None
+    fields = {f.get('id'): f for f in entry.get('fields') or []}
+    field_results, values = [], {}
+    raw_values = body.get('values') if isinstance(body.get('values'), dict) else {}
+    for fid, raw in raw_values.items():
+        field = fields.get(fid)
+        if field is None:
+            field_results.append({'id': fid, 'ok': False, 'message': f'{fid} nao e um parametro deste modelo.'})
+            continue
+        if not field.get('editable', True):
+            field_results.append({'id': fid, 'ok': False,
+                                  'message': f'{field.get("label") or fid}: vem do brand kit do tenant e nao e '
+                                             'editavel por campanha.'})
+            continue
+        checked = _validate_value(field, raw)
+        field_results.append(checked)
+        if checked.get('ok') and 'value' in checked:
+            values[fid] = checked['value']
+    missing_required = [f for f in entry.get('fields') or []
+                        if f.get('required') and f.get('editable', True) and f.get('id') not in values
+                        and (shown is None or f.get('scene') in shown)]
+    for field in missing_required:
+        problems.append(_validate_value(field, None)['message'])
+
+    declared_slots = entry.get('media') or []
+    by_slot = {s.get('slotId'): s for s in declared_slots}
+    slot_results, media = [], []
+    seen_slots = set()
+    for item in body.get('media') or []:
+        slot_id = item.get('slotId') if isinstance(item, dict) else None
+        slot = by_slot.get(slot_id)
+        if slot is None:
+            slot_results.append({'ok': False, 'slotId': slot_id,
+                                 'message': f'{slot_id}: nao e um espaco de midia deste modelo '
+                                            f'(disponiveis: {", ".join(by_slot)}).'})
+            continue
+        seen_slots.add(slot_id)
+        res = _slot_projection(studio, slot, item.get('path'), item.get('origin'))
+        slot_results.append(res)
+        if res.get('ok') and not res.get('skipped'):
+            media.append({'slotId': res['slotId'], 'type': res['type'], 'path': res['path'], 'origin': res['origin']})
+    for slot in declared_slots:
+        if slot.get('slotId') in seen_slots:
+            continue
+        if shown is not None and slot.get('scene') not in shown:
+            continue  # fora das cenas mostradas: a midia vem da instancia gravada, nao da edicao
+        slot_results.append(_slot_projection(studio, slot, None, None))
+
+    blocking = problems + [r['message'] for r in field_results if not r.get('ok')] \
+        + [r['message'] for r in slot_results if not r.get('ok')]
+    return {
+        'profiles': profiles,
+        'values': values,
+        'media': media,
+        'fieldResults': field_results,
+        'slotResults': slot_results,
+        'blocking': blocking,
+        'coveredScenes': [str(s) for s in covered] if covered is not None else None,
+    }
+
+
+def _digest_of(abs_path):
+    with open(render_local.fs_path(abs_path), 'rb') as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def _submission_summary(entry, submission, narration):
+    """Fato gravado no historico: o que a submissao continha, nao o que ela virou depois."""
+    filled_slots = [m['slotId'] for m in submission['media']]
+    written = [s['sceneId'] for s in narration['scenes'] if s['text']]
+    return {
+        'profiles': list(submission['profiles']),
+        'valueCount': len(submission['values']),
+        'filledSlots': filled_slots,
+        'emptySlots': [s.get('slotId') for s in entry.get('media') or [] if s.get('slotId') not in filled_slots],
+        'narratedScenes': written,
+    }
+
+
+def _stamp_identity(entry, work, submission, narration, digest, validation, action):
+    """L.1: identidade persistente do vinculo com o modelo, gravada no proprio work.json.
+
+    Nenhum campo derivado (prontude de cena, bloqueio de exportacao) e copiado para ca:
+    isso e lido do disco a cada `work_preset_state`, entao nao ha como desandarem.
+    """
+    preset = work['preset']
+    revision = int(preset.get('revision') or 0) + 1
+    now = video_studio.now_iso()
+    preset['state'] = 'instanciado' if action == 'criado' else 'regravado'
+    preset['revision'] = revision
+    preset['savedAt'] = now
+    preset['manifestSha256'] = digest
+    preset['lastValidation'] = {
+        'at': now,
+        'by': 'validate-preset-cli',
+        'valid': bool(validation.get('valid')),
+        'exitCode': validation.get('exitCode'),
+        'valueCount': validation.get('valueCount'),
+    }
+    history = list(preset.get('history') or [])
+    history.append({
+        'at': now,
+        'action': action,
+        'revision': revision,
+        'manifestSha256': digest,
+        'summary': _submission_summary(entry, submission, narration),
+    })
+    preset['history'] = history[-PRESET_HISTORY_LIMIT:]
+
+
+def _work_tenant_guard(work, preset, entry=None):
+    """L.3: trabalho de outro tenant nao e adotado nem aberto para edicao pelo modelo."""
+    declared = ((preset.get('integrity') or {}).get('tenant')
+                or ((entry or {}).get('integrity') or {}).get('tenant'))
+    current = work.get('tenantId')
+    if declared and current and current != declared:
+        raise PresetLayerError(
+            'PRESET_WORK_TENANT_CONFLICT',
+            f'Este trabalho esta registrado para o tenant "{current}", mas o modelo gravado nele pertence a '
+            f'"{declared}". Nada foi aberto para edicao nem realocado: recrie o trabalho a partir do modelo '
+            'no tenant correto.',
+            details={'workId': work.get('id'), 'workTenant': current, 'presetTenant': declared},
+        )
+
+
 def instantiate(studio, body):
     """Aplica o modelo: valida na entrada, cria o trabalho pelo fluxo oficial e persiste a instancia."""
     if not isinstance(body, dict):
@@ -714,63 +873,18 @@ def instantiate(studio, body):
             'ou escolha outro modelo.',
         )
 
-    profiles, problems = _profile_selection(entry, body.get('profileIds') or body.get('formats'))
-    fields = {f.get('id'): f for f in entry.get('fields') or []}
-    field_results, values = [], {}
-    raw_values = body.get('values') if isinstance(body.get('values'), dict) else {}
-    for fid, raw in raw_values.items():
-        field = fields.get(fid)
-        if field is None:
-            field_results.append({'id': fid, 'ok': False, 'message': f'{fid} nao e um parametro deste modelo.'})
-            continue
-        if not field.get('editable', True):
-            field_results.append({'id': fid, 'ok': False,
-                                  'message': f'{field.get("label") or fid}: vem do brand kit do tenant e nao e '
-                                             'editavel por campanha.'})
-            continue
-        checked = _validate_value(field, raw)
-        field_results.append(checked)
-        if checked.get('ok') and 'value' in checked:
-            values[fid] = checked['value']
-    missing_required = [f for f in entry.get('fields') or []
-                        if f.get('required') and f.get('editable', True) and f.get('id') not in values]
-    for field in missing_required:
-        problems.append(_validate_value(field, None)['message'])
-
-    declared_slots = entry.get('media') or []
-    by_slot = {s.get('slotId'): s for s in declared_slots}
-    slot_results, media = [], []
-    seen_slots = set()
-    for item in body.get('media') or []:
-        slot_id = item.get('slotId') if isinstance(item, dict) else None
-        slot = by_slot.get(slot_id)
-        if slot is None:
-            slot_results.append({'ok': False, 'slotId': slot_id,
-                                 'message': f'{slot_id}: nao e um espaco de midia deste modelo '
-                                            f'(disponiveis: {", ".join(by_slot)}).'})
-            continue
-        seen_slots.add(slot_id)
-        res = _slot_projection(studio, slot, item.get('path'), item.get('origin'))
-        slot_results.append(res)
-        if res.get('ok') and not res.get('skipped'):
-            media.append({'slotId': res['slotId'], 'type': res['type'], 'path': res['path'], 'origin': res['origin']})
-    for slot in declared_slots:
-        if slot.get('slotId') in seen_slots:
-            continue
-        res = _slot_projection(studio, slot, None, None)
-        slot_results.append(res)
-
-    blocking = problems + [r['message'] for r in field_results if not r.get('ok')] \
-        + [r['message'] for r in slot_results if not r.get('ok')]
-    if blocking:
+    submission = check_submission(studio, entry, body)
+    if submission['blocking']:
         raise PresetLayerError(
             'PRESET_INSTANCE_INVALID',
-            'O modelo nao foi aplicado: ' + ' '.join(blocking),
-            details={'profiles': profiles, 'fieldIssues': field_results, 'slotIssues': slot_results},
+            'O modelo nao foi aplicado: ' + ' '.join(submission['blocking']),
+            details={'profiles': submission['profiles'], 'fieldIssues': submission['fieldResults'],
+                     'slotIssues': submission['slotResults']},
         )
 
     narration = build_narration(entry, body.get('narration') if isinstance(body.get('narration'), dict) else {})
-    manifest = instance_document(entry, work_id, tenant_id, profiles, values, media)
+    manifest = instance_document(entry, work_id, tenant_id, submission['profiles'],
+                                 submission['values'], submission['media'])
     project_rel = (body.get('project') or '').strip() or _project_for_tenant(studio, tenant_id)
     created = studio.create_work({
         'id': work_id,
@@ -790,7 +904,7 @@ def instantiate(studio, body):
         'category': entry.get('category'),
         'status': entry.get('status'),
         'definitionPath': entry.get('definitionPath'),
-        'profileIds': profiles,
+        'profileIds': submission['profiles'],
         'engine': {'renderer': (entry.get('engine') or {}).get('renderer'),
                    'pinnedVersion': (entry.get('engine') or {}).get('pinnedEngineVersion')},
         'sceneCount': (entry.get('structure') or {}).get('sceneCount'),
@@ -803,6 +917,7 @@ def instantiate(studio, body):
             'authorization': integrity.get('authorization'),
             'nativeProject': integrity.get('project'),
             'nativeProjectScope': integrity.get('nativeProjectScope'),
+            'tenant': integrity.get('tenant') or tenant_id,
             'evidence': integrity.get('evidence'),
         },
         'createdAt': video_studio.now_iso(),
@@ -810,11 +925,8 @@ def instantiate(studio, body):
     try:
         video_studio.atomic_write_json(studio.confine_workspace(instance_path_of(work)), manifest)
         video_studio.atomic_write_json(studio.confine_workspace(narration_path_of(work)), narration)
-        target = studio.confine_workspace(narration_text_path_of(work))
-        os.makedirs(render_local.fs_path(os.path.dirname(target)), exist_ok=True)
-        with open(render_local.fs_path(target), 'w', encoding='utf-8', newline='\n') as handle:
-            handle.write(narration_text_lines(narration))
-        video_studio.atomic_write_json(studio.confine_workspace(work['paths']['workFile']), work)
+        _write_narration_text(studio, work, narration)
+        digest = _digest_of(studio.confine_workspace(instance_path_of(work)))
     except (OSError, ValueError) as exc:
         raise PresetLayerError(
             'PRESET_PERSISTENCE_FAILED',
@@ -822,12 +934,246 @@ def instantiate(studio, body):
             'tente novamente; o arquivo de log tecnica do servidor tem o detalhe.',
             details={'error': str(exc), 'workId': work_id},
         )
+    # L.1: a identidade gravada no trabalho so e escrita depois da conferencia da camada,
+    # para que `lastValidation` seja fato observado e nao promessa sobre o conteudo do arquivo.
+    validation = _validate_manifest(studio, work['preset']['definitionPath'], instance_path_of(work))
+    _stamp_identity(entry, work, submission, narration, digest, validation, 'criado')
+    try:
+        video_studio.atomic_write_json(studio.confine_workspace(work['paths']['workFile']), work)
+    except (OSError, ValueError) as exc:
+        raise PresetLayerError(
+            'PRESET_PERSISTENCE_FAILED',
+            'A instancia foi gravada, mas o trabalho nao pode ser atualizado com o vinculo do modelo. '
+            'Reabra o trabalho e confira a area "Modelos comerciais".',
+            details={'error': str(exc), 'workId': work_id},
+        )
     return {
         'work': work,
         'instance': manifest,
         'narration': narration,
-        'validation': _validate_manifest(studio, work['preset']['definitionPath'], instance_path_of(work)),
+        'validation': validation,
     }
+
+
+def _write_narration_text(studio, work, narration):
+    """Roteiro em TXT separado (VIDEO CLEAN) — mesma escrita na criacao e na regravacao."""
+    target = studio.confine_workspace(narration_text_path_of(work))
+    os.makedirs(render_local.fs_path(os.path.dirname(target)), exist_ok=True)
+    with open(render_local.fs_path(target), 'w', encoding='utf-8', newline='\n') as handle:
+        handle.write(narration_text_lines(narration))
+
+
+def _discard_stage(abs_path):
+    """Remove apenas o arquivo de conferencia da edicao; a instancia gravada nao e tocada."""
+    try:
+        os.remove(render_local.fs_path(abs_path))
+    except OSError:
+        pass
+
+
+def _issue_lines(errors):
+    """Textos curtos da recusa da camada, para o painel nao mostrar so "invalido"."""
+    lines = []
+    for item in errors or []:
+        if isinstance(item, dict):
+            code = item.get('code') or 'CONTRATO'
+            message = item.get('message') or ''
+            where = item.get('path') or ''
+            lines.append(f'{code}: {message} ({where})' if where else f'{code}: {message}')
+        else:
+            lines.append(str(item))
+    return lines
+
+
+def _read_instance(studio, work):
+    """Instancia gravada como esta no disco; {} quando o arquivo ainda nao existe."""
+    target = studio.confine_workspace(instance_path_of(work))
+    if not os.path.isfile(render_local.fs_path(target)):
+        return {}
+    try:
+        with open(render_local.fs_path(target), 'r', encoding='utf-8') as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as exc:
+        raise PresetLayerError(
+            'PRESET_INSTANCE_UNREADABLE',
+            'A instancia gravada no trabalho esta ilegivel; nada foi sobrescrito. Confira o arquivo antes '
+            'de salvar de novo.',
+            details={'error': str(exc), 'path': instance_path_of(work)},
+        )
+    return data if isinstance(data, dict) else {}
+
+
+def _merge_submission(entry, persisted, submission):
+    """L.2/L.3: a edicao so substitui o que ela mostra; o resto da instancia continua valendo.
+
+    `submission['coveredScenes']` lista as cenas que a formulacao renderizou. Sem a lista,
+    assume-se reescrita completa — o mesmo contrato da criacao. Campos nao editaveis (brand kit
+    do tenant) nunca vem do formulario e sao preservados do arquivo gravado.
+    """
+    fields = {f.get('id'): f for f in entry.get('fields') or []}
+    slot_scenes = {s.get('slotId'): s.get('scene') for s in entry.get('media') or []}
+    values = dict(persisted.get('values') or {})
+    kept = [m for m in persisted.get('media') or [] if isinstance(m, dict) and m.get('slotId') in slot_scenes]
+    covered = submission.get('coveredScenes')
+    if covered is not None:
+        shown = {str(s) for s in covered}
+        for fid, field in fields.items():
+            if field.get('scene') in shown and field.get('editable', True):
+                values.pop(fid, None)
+        kept = [m for m in kept if slot_scenes.get(m['slotId']) not in shown]
+    else:
+        values, kept = {}, []
+    values.update(submission['values'])
+    for fid, value in (persisted.get('values') or {}).items():
+        if not fields.get(fid, {}).get('editable', True):
+            values.setdefault(fid, value)
+    for item in submission['media']:
+        kept = [m for m in kept if m['slotId'] != item['slotId']]
+    return values, kept + list(submission['media'])
+
+
+def _read_narration(studio, work):
+    """Roteiro gravado como esta no disco; {} quando falta ou esta ilegivel (o painel regravar)."""
+    target = studio.confine_workspace(narration_path_of(work))
+    if not os.path.isfile(render_local.fs_path(target)):
+        return {}
+    try:
+        with open(render_local.fs_path(target), 'r', encoding='utf-8') as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _narration_texts(entry, persisted, covered, submitted):
+    """L.2: texto por cena — a edicao manda nas cenas que mostrou, o arquivo vale nas demais.
+
+    Sem isto, salvar a edicao de uma cena apagaria a narracao das outras, e o roteiro em TXT
+    separado (VIDEO CLEAN) perderia texto ja aprovado sem nenhum pedido.
+    """
+    shown = {str(s) for s in covered} if covered is not None else None
+    prev = {s.get('sceneId'): s.get('text') for s in (persisted or {}).get('scenes') or []}
+    texts = {}
+    for scene in (entry.get('structure') or {}).get('scenes') or []:
+        sid = scene.get('id')
+        if shown is None or sid in shown:
+            texts[sid] = submitted.get(sid, '')
+        else:
+            texts[sid] = prev.get(sid) or submitted.get(sid, '')
+    return texts
+
+
+def save_instance(studio, body):
+    """L.2: regrava a instancia de um trabalho do modelo, conferindo antes de substituir.
+
+    A edicao e escrita em `preset-instance.next.json` e validada la; o arquivo definitivo so e
+    substituido quando a camada TypeScript aceita. Em recusa a instancia anterior permanece
+    byte a byte e apenas o arquivo de conferencia e removido (L.3). Renderer, projeto e as demais
+    chaves do trabalho nao sao reescritos por esta rota.
+    """
+    if not isinstance(body, dict):
+        raise PresetLayerError('PRESET_PAYLOAD_INVALID', 'Dados da edicao invalidos; nada foi gravado.')
+    opened = _open_work_or_missing(studio, (body.get('workId') or '').strip())
+    work = opened['work']
+    preset = work.get('preset') if isinstance(work.get('preset'), dict) else None
+    if not preset:
+        raise PresetLayerError(
+            'PRESET_WORK_UNLINKED',
+            'Este trabalho nao foi criado por um modelo comercial, entao nao ha edicao de instancia aqui.',
+            details={'workId': work['id']},
+        )
+    entry = find_preset(studio, preset['presetId'], preset.get('version'))
+    _work_tenant_guard(work, preset, entry)
+    definition_rel = preset.get('definitionPath') or entry.get('definitionPath')
+    if not definition_rel or not os.path.isfile(render_local.fs_path(studio.confine(definition_rel))):
+        raise PresetLayerError(
+            'PRESET_DEFINITION_MISSING',
+            'O arquivo do modelo nao esta neste computador; a edicao nao pode ser conferida.',
+            details={'presetId': preset.get('presetId'), 'definitionPath': definition_rel},
+        )
+
+    payload = dict(body)
+    # A area do painel ja traz os formatos marcados; sem eles a recusa seria contra o operador.
+    if not (payload.get('profileIds') or payload.get('formats')):
+        payload['profileIds'] = preset.get('profileIds') or []
+    submission = check_submission(studio, entry, payload)
+    if submission['blocking']:
+        raise PresetLayerError(
+            'PRESET_INSTANCE_INVALID',
+            'A edicao nao foi gravada: ' + ' '.join(submission['blocking']),
+            details={'workId': work['id'], 'profiles': submission['profiles'],
+                     'fieldIssues': submission['fieldResults'], 'slotIssues': submission['slotResults']},
+        )
+
+    instance_abs = studio.confine_workspace(instance_path_of(work))
+    persisted_doc = _read_instance(studio, work)
+    narration = build_narration(entry, _narration_texts(
+        entry, _read_narration(studio, work), submission['coveredScenes'],
+        payload.get('narration') if isinstance(payload.get('narration'), dict) else {}))
+    # L.3: se o arquivo mudou por fora desde o ultimo salvamento, a edicao da tela esta vencida.
+    recorded = preset.get('manifestSha256')
+    if recorded and os.path.isfile(render_local.fs_path(instance_abs)) and _digest_of(instance_abs) != recorded:
+        raise PresetLayerError(
+            'PRESET_INSTANCE_STALE',
+            'A instancia gravada mudou fora deste formulario desde o ultimo salvamento. Nada foi '
+            'substituido: reabra o trabalho e refaca a edicao sobre o conteudo atual.',
+            details={'workId': work['id'], 'recorded': recorded, 'actual': _digest_of(instance_abs)},
+        )
+    values, media = _merge_submission(entry, persisted_doc, submission)
+    manifest = instance_document(entry, work['id'], work.get('tenantId') or persisted_doc.get('tenant')
+                                 or 'marca-salao', submission['profiles'], values, media)
+    submission = dict(submission, values=values, media=media)
+    instance_path = instance_path_of(work)
+    stage_path = instance_staging_path_of(work)
+    stage_abs = studio.confine_workspace(stage_path)
+    try:
+        video_studio.atomic_write_json(stage_abs, manifest)
+    except (OSError, ValueError) as exc:
+        _discard_stage(stage_abs)
+        raise PresetLayerError(
+            'PRESET_PERSISTENCE_FAILED',
+            'A edicao nao pode ser preparada para conferencia. A instancia gravada continua intacta.',
+            details={'error': str(exc), 'workId': work['id']},
+        )
+    validation = _validate_manifest(studio, definition_rel, stage_path)
+    if not validation.get('valid'):
+        _discard_stage(stage_abs)
+        raise PresetLayerError(
+            'PRESET_INSTANCE_REJECTED',
+            'O contrato recusou a edicao e a instancia anterior foi preservada: '
+            + ' '.join(_issue_lines(validation.get('errors'))),
+            details={'workId': work['id'], 'errors': validation.get('errors') or [],
+                     'exitCode': validation.get('exitCode')},
+        )
+    try:
+        os.replace(render_local.fs_path(stage_abs), render_local.fs_path(instance_abs))
+        video_studio.atomic_write_json(studio.confine_workspace(narration_path_of(work)), narration)
+        _write_narration_text(studio, work, narration)
+        digest = _digest_of(instance_abs)
+    except (OSError, ValueError) as exc:
+        _discard_stage(stage_abs)
+        raise PresetLayerError(
+            'PRESET_PERSISTENCE_FAILED',
+            'A edicao passou na conferencia mas nao pode ser gravada por completo. Reabra o trabalho e '
+            'confira a area "Modelos comerciais" antes de salvar de novo.',
+            details={'error': str(exc), 'workId': work['id']},
+        )
+    _stamp_identity(entry, work, submission, narration, digest, validation, 'editado')
+    try:
+        video_studio.atomic_write_json(studio.confine_workspace(work['paths']['workFile']), work)
+    except (OSError, ValueError) as exc:
+        raise PresetLayerError(
+            'PRESET_PERSISTENCE_FAILED',
+            'A instancia foi salva, mas o historico do trabalho nao pode ser atualizado. Reabra o trabalho '
+            'e confira a area "Modelos comerciais".',
+            details={'error': str(exc), 'workId': work['id']},
+        )
+    state = work_preset_state(studio, work['id'])
+    state['validation'] = validation
+    state['saved'] = {'at': (work['preset'].get('lastValidation') or {}).get('at'),
+                      'revision': work['preset'].get('revision'),
+                      'manifestSha256': work['preset'].get('manifestSha256')}
+    return state
 
 
 def _validate_manifest(studio, definition_rel, manifest_rel):
@@ -875,6 +1221,7 @@ def work_preset_state(studio, work_id):
     if not preset:
         return {'hasPreset': False, 'workId': work_id}
     entry = find_preset(studio, preset['presetId'], preset.get('version'))
+    _work_tenant_guard(work, preset, entry)
     manifest_abs = studio.confine_workspace(instance_path_of(work))
     persisted = os.path.isfile(render_local.fs_path(manifest_abs))
     instance = {}
@@ -918,6 +1265,7 @@ def work_preset_state(studio, work_id):
                 'maxValue': field.get('maxValue'),
                 'limitMessage': field.get('limitMessage'),
                 'defaultValue': field.get('defaultValue'),
+                'enumValues': field.get('enumValues') or [],
                 'value': values.get(field.get('id')),
                 'state': 'filled' if filled else ('missing' if field.get('required') else 'default'),
             })
@@ -935,6 +1283,7 @@ def work_preset_state(studio, work_id):
                 'allowedOrigins': slot.get('allowedOrigins') or [],
                 'onMissing': slot.get('onMissing'),
                 'path': (bound or {}).get('path'),
+                'origin': (bound or {}).get('origin'),
                 'state': 'filled' if bound else ('missing' if slot.get('required') else 'optional'),
             })
         scenes.append({
@@ -949,12 +1298,44 @@ def work_preset_state(studio, work_id):
                            or any(s['state'] == 'missing' for s in slots) else 'ready'),
         })
     engine_state = _engine_projection(studio, entry)
+    # L.1/L.3: o painel mostra o que esta gravado e avisa quando o disco deixou de bater com o registro.
+    actual_digest = _digest_of(manifest_abs) if persisted else None
+    recorded_digest = preset.get('manifestSha256')
+    staging_present = os.path.isfile(render_local.fs_path(studio.confine_workspace(instance_staging_path_of(work))))
+    warnings = []
+    if persisted and recorded_digest and actual_digest != recorded_digest:
+        warnings.append('O arquivo da instancia mudou fora do editor desde o ultimo salvamento. Revalide a '
+                        'instancia antes de exportar.')
+    if staging_present:
+        warnings.append('Existe um arquivo de conferencia pendente da ultima edicao. Salve de novo ou descarte '
+                        'a edicao para limpar o estado.')
+    if not persisted and recorded_digest:
+        warnings.append('O trabalho guarda o vinculo do modelo, mas o arquivo da instancia nao esta nesta '
+                        'estacao. Nada foi recriado por conta propria.')
     return {
         'hasPreset': True,
         'workId': work_id,
         'preset': preset,
         'persisted': persisted,
         'instance': instance,
+        'identity': {
+            'workId': work_id,
+            'workTenant': work.get('tenantId'),
+            'presetTenant': (preset.get('integrity') or {}).get('tenant'),
+            'instanceTenant': instance.get('tenant'),
+            # L.1: referência da composição é o projeto nativo pinado no trabalho, não um caminho livre.
+            'composition': (work.get('renderer') or {}).get('nativeProject')
+                           or (preset.get('integrity') or {}).get('nativeProject'),
+            'state': preset.get('state'),
+            'revision': preset.get('revision'),
+            'savedAt': preset.get('savedAt'),
+            'manifestSha256': recorded_digest,
+            'actualSha256': actual_digest,
+            'matches': bool(persisted) and (recorded_digest is None or recorded_digest == actual_digest),
+            'history': preset.get('history') or [],
+            'validation': preset.get('lastValidation'),
+        },
+        'warnings': warnings,
         'scenes': scenes,
         'formats': [_format_line(f) for f in entry.get('formats') or []],
         'preview': _preview_projection(entry),
@@ -976,6 +1357,7 @@ def validate_work_instance(studio, work_id):
             f'O trabalho {work_id} nao foi criado a partir de um modelo comercial; abra um modelo em '
             f'"{PRESET_AREA_LABEL}" antes de validar.',
         )
+    _work_tenant_guard(work, preset)
     if not os.path.isfile(render_local.fs_path(studio.confine_workspace(instance_path_of(work)))):
         raise PresetLayerError(
             'PRESET_INSTANCE_NOT_PERSISTED',
