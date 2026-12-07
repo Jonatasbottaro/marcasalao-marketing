@@ -799,11 +799,25 @@ export function verifyPresetInstanceManifest(
         if (context.tenantPolicy.scope !== 'internal-draft') {
             return fail('PRESET_INTEGRITY_INPUT_INVALID', 'tenantPolicy.scope', `Escopo de projeto nativo nao reconhecido: ${context.tenantPolicy.scope}.`)
         }
+        // A autoridade e a projecao de conteudo, nao qualquer das duas. O gate de producao
+        // (`hf_adapter.mjs:359` sobre `native-project.mjs:212`) sempre recalcula a projecao de
+        // conteudo ao comparar a allowlist; aceitar o raw desta estacao assinalaria
+        // "allowlisted" um template que o proprio gate recusaria com
+        // NATIVE_PROJECT_HASH_NOT_ALLOWED — falsa seguranca na camada que existe para dar
+        // seguranca. O raw continua assinando o manifesto (prova de deriva de estacao) e o
+        // registro so o grava quando coincide com o conteudo.
         const listed = context.tenantPolicy.allowlist.includes(manifest.template.contentSha256)
-        const rawListed = context.tenantPolicy.allowlist.includes(manifest.template.rawSha256)
-        templateAuthorization = listed || rawListed ? 'allowlisted' : 'not-allowlisted'
-        if (templateAuthorization === 'not-allowlisted') {
-            return fail('PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED', manifest.template.project, 'O template nao esta na allowlist do tenant. Acrescentar hash e decisao do titular: a missao veta que esta camada o faca.')
+        templateAuthorization = listed ? 'allowlisted' : 'not-allowlisted'
+        if (!listed) {
+            const rawOnly = manifest.template.rawSha256 !== manifest.template.contentSha256
+                && context.tenantPolicy.allowlist.includes(manifest.template.rawSha256)
+            return fail(
+                'PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED',
+                manifest.template.project,
+                rawOnly
+                    ? 'Somente o hash cru desta estacao esta na allowlist. A autoridade e a projecao de conteudo, que e a que o adaptador recalcula no render: este projeto seria recusado pelo gate.'
+                    : 'O template nao esta na allowlist do tenant. Acrescentar hash e decisao do titular: a missao veta que esta camada o faca.',
+            )
         }
         checked.push('tenant-allowlist')
     } else {

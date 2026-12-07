@@ -675,6 +675,40 @@ test('I.4: digest adulterado ou metadado volatil infiltrado reprova antes de qua
     assert.equal(codeOf(verifyPresetInstanceManifest(infiltrado, { registry })), 'PRESET_INTEGRITY_VOLATILE_FIELD', 'metadado de trabalho nao entra na projecao de integridade')
 })
 
+test('I.2: o agregado de midias e reconferido mesmo quando o documento e re-assinado', () => {
+    // Ramo que a Fase I declarava inalcancavel. `integrityTextOf` e privado, mas as pecas da
+    // projecao sao exportadas (`canonicalJsonText` + `sha256Hex`), entao um chamador externo
+    // pode re-assinar os dois digests de um corpo adulterado: e exatamente o que um fluxo
+    // compilado a partir do modulo faz. Aqui a adulteracao e a lista de midias, deixando o
+    // `mediaSetSha256` original — os digests batem e o agregado tem de reprovar.
+    const inventory = syntheticProject('agregado-midia')
+    const registry = registryWith(inventory)
+    const manifest = manifestOf(inventory)
+    const captura = manifest.media[0]
+    assert.ok(captura !== undefined, 'o manifesto da instancia sintetico tem a midia do slot captura')
+    const { integrityDigest: _assinado, documentSha256: _documento, work, ...body } = manifest
+    const mediaSuja = [{ ...captura, sha256: sha256Hex('outros-bytes-de-captura') }]
+    const corpoAdulterado = { ...body, media: mediaSuja }
+    const integrityDigest = sha256Hex(canonicalJsonText(corpoAdulterado))
+    const documentSha256 = sha256Hex(canonicalJsonText({ ...corpoAdulterado, work, integrityDigest }))
+    const tampered = { ...corpoAdulterado, work, integrityDigest, documentSha256 } as PresetInstanceManifest
+
+    assert.equal(tampered.mediaSetSha256, manifest.mediaSetSha256, 'o agregado registrado ficou para tras, como num manifesto editsado')
+    assert.notEqual(tampered.mediaSetSha256, mediaSetCanonicalSha256(mediaSuja), 'a lista adulterada nao reproduz o agregado')
+
+    // Se a re-assinatura estivesse errada, o ramo alcançado seria DIGEST_MISMATCH; o codigo
+    // abaixo e a prova de que os dois digests foram aceitos e o agregado reprovo depois.
+    const recusado = rejected(tampered, { registry })
+    assert.equal(recusado.code, 'PRESET_INTEGRITY_MEDIA_SET_MISMATCH')
+    assert.equal(recusado.subject, 'mediaSetSha256')
+    assert.match(recusado.message, /agregado/)
+
+    // O controle positivo: a mesma instancia sem adulteracao passa e declara `media-set`.
+    const limpo = verifyPresetInstanceManifest(manifest, { registry })
+    assert.ok(limpo.ok, `manifesto integro recusado: ${limpo.ok ? '' : limpo.message}`)
+    if (limpo.ok) assert.ok(limpo.value.checked.includes('media-set'))
+})
+
 test('I.4: template sem procedencia, com deriva ou de outro tenant reprova', () => {
     const inventory = syntheticProject('procedencia')
     const registry = registryWith(inventory)
@@ -745,6 +779,26 @@ test('I.4: motor errado, escopo de desconhecido e allowlist fora do tenant repro
     )
     const blocked = rejected(manifest, { registry, tenantPolicy: { scope: 'internal-draft', allowlist: ['0'.repeat(64)] } })
     assert.match(blocked.message, /decisao do titular/)
+
+    // Projecao que autoriza: o gate de producao compara a projecao de CONTEUDO
+    // (`native-project.mjs:212` -> `hf_adapter.mjs:359`). Numa estacao sem pin de linha o raw
+    // difere; se ele bastasse, esta camada diria "allowlisted" a um template que o gate
+    // recusaria. Entao: so o conteudo autoriza, e o cru sozinho reprova com mensagem propria.
+    const crlf = syntheticProject('autoridade-conteudo', { lineEndings: 'crlf' })
+    const manifestoCrlf = manifestOf(crlf)
+    assert.notEqual(manifestoCrlf.template.rawSha256, manifestoCrlf.template.contentSha256, 'estacao CRLF: as duas projecoes diferem')
+    const soComConteudo = verifyPresetInstanceManifest(manifestoCrlf, {
+        registry: registryWith(crlf),
+        tenantPolicy: { scope: 'internal-draft', allowlist: [crlf.contentSha256] },
+    })
+    assert.ok(soComConteudo.ok, `conteudo na allowlist deveria autorizar: ${soComConteudo.ok ? '' : soComConteudo.message}`)
+    if (soComConteudo.ok) assert.equal(soComConteudo.value.templateAuthorization, 'allowlisted')
+    const soComRaw = rejected(manifestoCrlf, {
+        registry: registryWith(crlf),
+        tenantPolicy: { scope: 'internal-draft', allowlist: [crlf.rawSha256] },
+    })
+    assert.equal(soComRaw.code, 'PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED')
+    assert.match(soComRaw.message, /projecao de conteudo/, 'a recusa diz qual projeao e a autoridade')
 })
 
 test('I.4: midia, parametros e deriva relidos que nao batem reprova', () => {
