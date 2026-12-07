@@ -962,6 +962,8 @@
     box.append(el('div', { class: 'preset-card-badges' },
       ...(info.profiles || []).map((f) => el('span', { class: 'badge ' + (f.resolved ? 'ok' : 'warn'), text: `${f.profileId} · ${f.exportState || 'sem exportação observada'}${(f.pendingRuleIds || []).length ? ' · regras pendentes' : ''}` })),
     ));
+    const eng = (panelState.preset || {}).engine || {};
+    box.append(el('p', { class: 'muted', text: `Motor da composição: ${eng.renderer || '—'}${eng.pinnedVersion ? ` ${eng.pinnedVersion}` : ''}. A fila só enfileira peças desse motor; uma modalidade de outro motor aparece bloqueada com o motivo.` }));
     if (info.queueError) box.append(el('div', { class: 'alert-box warn', text: info.queueError }));
     box.append(el('div', { class: 'muted', text: `Fila deste trabalho: ${counts.queued || 0} na fila · ${counts.running || 0} em execução · ${counts.completed || 0} concluídos · ${counts.failed || 0} falhos` }));
     const attempts = info.attempts || [];

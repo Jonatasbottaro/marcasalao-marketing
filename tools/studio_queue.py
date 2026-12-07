@@ -49,6 +49,83 @@ MODALITY_LABELS = {
     'hyperframes': 'HyperFrames',
 }
 
+# Fase M (missao R4.2, secao 17): a fila congela no snapshot o motor que vai produzir a peca.
+# Em trabalho de modelo comercial o motor ja vem do preset e a modalidade alheia e bloqueada;
+# em trabalho comum a modalidade escolhida pelo operador e a decisao do motor. Carrossel nao
+# produz composicao de video, entao nao entra na tabela.
+MODALITY_RENDERERS = {
+    'video': 'ffmpeg',
+    'motion': 'ffmpeg',
+    'hyperframes': 'hyperframes',
+}
+# `adapter` gravado no manifesto de entrega por cada motor (tools/render_hyperframes.py:42 e
+# tools/render_pipeline.py:49). A promocao so certifica entrega do motor congelado no snapshot.
+MANIFEST_RENDERERS = {
+    'hyperframes': 'hyperframes',
+    'ffmpeg': 'local-pipeline-render',
+}
+
+
+def preset_bound(work):
+    """O trabalho nasceu de um modelo comercial: a identidade da composicao pertence a um motor."""
+    preset = work.get('preset') if isinstance(work.get('preset'), dict) else {}
+    return bool(preset.get('presetId') or preset.get('engine'))
+
+
+def declared_renderer(work):
+    """Motor que o trabalho declara usar para composicoes de video ('ffmpeg' quando ausente)."""
+    renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {}
+    return str(renderer.get('adapter') or 'ffmpeg').strip().lower()
+
+
+def renderer_modality_conflict(work_id, modality, adapter):
+    """Motivo de recusa quando a modalidade pede um motor diferente do que o trabalho declara (M.2)."""
+    expected = MODALITY_RENDERERS.get(modality)
+    if expected is None or adapter == expected:
+        return None
+    if adapter == 'hyperframes':
+        return (
+            f'trabalho {work_id} declara o motor HyperFrames. A modalidade {modality} produz pelo '
+            'adaptador local, que nao representa a mesma composicao. Enfileire a modalidade HyperFrames.'
+        )
+    return (
+        f'trabalho {work_id} nao declara o motor HyperFrames (motor atual: {adapter}). Escolha o motor '
+        'no trabalho antes de enfileirar a modalidade HyperFrames.'
+    )
+
+
+def manifest_renderer(manifest):
+    """Identidade do motor declarada no manifesto de entrega (formas dos dois adaptadores)."""
+    renderer = manifest.get('renderer') if isinstance(manifest.get('renderer'), dict) else {}
+    return str(renderer.get('adapter') or manifest.get('adapter') or '').strip().lower()
+
+
+def renderer_promotion_conflict(snapshot, manifest):
+    """Motivo de recusa quando a entrega promove outro motor (M.3, nenhum fallback oculto)."""
+    snap_renderer = snapshot.get('renderer') if isinstance(snapshot.get('renderer'), dict) else {}
+    adapter = snap_renderer.get('adapter')
+    expected = MANIFEST_RENDERERS.get(adapter)
+    if expected is None:
+        return None
+    found = manifest_renderer(manifest)
+    if not found:
+        return (f"snapshot congela o motor '{adapter}', mas o manifesto de entrega nao declara motor.")
+    if found != expected:
+        return (
+            f"snapshot congela o motor '{adapter}' (manifesto esperado '{expected}'), "
+            f"mas a entrega declara '{found}'."
+        )
+    return None
+
+
+def export_tool_for_modality(modality):
+    """Ferramenta que produz a modalidade; o motor correspondente ja foi validado no snapshot (M.1)."""
+    if modality == 'carousel':
+        return 'produce_carousel.py'
+    if modality == 'hyperframes':
+        return 'render_hyperframes.py'
+    return 'produce_video.py'
+
 
 def hyperframes_runtime_ready(root):
     """Verifica a presenca do runtime HyperFrames pinado e do adaptador (HF-001)."""
@@ -395,6 +472,15 @@ class StudioQueue:
             raise ValueError(f'trabalho {work_id} sem projeto configurado')
         cat = self._catalog_for_project(project_rel)
         wpaths = work.get('paths') or self.studio.work_paths(work_id)
+        # M.1/M.2: em trabalho de modelo comercial o motor vem do preset; em trabalho comum a
+        # modalidade escolhida na fila define o motor e o snapshot congela essa definicao.
+        renderer_adapter = declared_renderer(work)
+        frozen_renderer = MODALITY_RENDERERS.get(modality, renderer_adapter)
+        if preset_bound(work):
+            conflict = renderer_modality_conflict(work_id, modality, renderer_adapter)
+            if conflict:
+                raise ValueError(conflict)
+            frozen_renderer = renderer_adapter
 
         if modality == 'carousel':
             if profile_id not in cat['carousel']:
@@ -482,6 +568,9 @@ class StudioQueue:
             'mediaOrigins': media_origins,
             'draftFingerprint': draft_fp,
         }
+        if modality != 'carousel':
+            # M.1: a fila declara o motor que vai produzir a peca; o manifesto confirma na promocao.
+            snapshot['renderer'] = {'adapter': frozen_renderer}
         if modality == 'hyperframes':
             # O adaptador exige tenant real (guardrails por marca); congela a
             # resolucao do Studio (tenantId do trabalho -> brandTheme do projeto)
@@ -489,7 +578,6 @@ class StudioQueue:
             tenant_id = self.studio._resolve_tenant_id(work_id=work_id, project_rel=project_rel)
             if not tenant_id:
                 raise ValueError(f'trabalho {work_id} sem tenant resolvivel para render HyperFrames')
-            snapshot['renderer'] = {'adapter': 'hyperframes'}
             if native_snapshot:
                 snapshot['renderer'].update({'mode': 'native', 'nativeProject': native_snapshot['path']})
                 snapshot['nativeProject'] = native_snapshot
@@ -568,6 +656,12 @@ class StudioQueue:
             v_req = opened.get('videoRequest')
             c_req = opened.get('carouselRequest')
             m_plan = opened.get('motionPlan')
+            # M.1/M.2: o plano declara o motor do trabalho. So o modelo comercial tem motor preso;
+            # em trabalho comum a modalidade escolhida define o motor e por isso nunca e bloqueada.
+            work_adapter = declared_renderer(work)
+            from_model = preset_bound(work)
+            video_engine_reason = renderer_modality_conflict(wid, 'video', work_adapter) if from_model else None
+            motion_engine_reason = renderer_modality_conflict(wid, 'motion', work_adapter) if from_model else None
 
             options = []
             # Videos
@@ -623,7 +717,10 @@ class StudioQueue:
                 selected_in_req = isinstance(v_req, dict) and pid in (v_req.get('profiles') or [])
                 local_ok = bool(pmeta.get('availability') == 'allowed' and pmeta.get('localExportVideo'))
                 p_entry = v_profile_map.get(pid)
-                if not local_ok:
+                if video_engine_reason:
+                    avail = False
+                    reason = video_engine_reason
+                elif not local_ok:
                     avail = False
                     reason = pmeta.get('blockReason') or (pmeta.get('localExport') or {}).get('video', {}).get('reason') or 'Perfil indisponivel para video local.'
                 elif not v_check_ok:
@@ -752,7 +849,10 @@ class StudioQueue:
                 is_vertical = pmeta.get('aspectRatio') == '9:16'
                 local_ok = bool(pmeta.get('localExportMotion'))
                 m_entry = m_profile_map.get(pid)
-                if not is_vertical:
+                if motion_engine_reason:
+                    avail = False
+                    reason = motion_engine_reason
+                elif not is_vertical:
                     avail = False
                     reason = f'Motion local exige perfil vertical 9:16 ({pid} e {pmeta.get("aspectRatio")}).'
                 elif not local_ok:
@@ -789,8 +889,7 @@ class StudioQueue:
                 })
 
             # HyperFrames (somente quando o trabalho seleciona o motor explicitamente)
-            renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {}
-            if renderer.get('adapter') == 'hyperframes':
+            if work_adapter == 'hyperframes':
                 hf_ok, hf_reason = hyperframes_runtime_ready(self.studio.root)
                 for pid, pmeta in cat['all'].items():
                     if pmeta.get('mediaKind') != 'video':
@@ -835,6 +934,8 @@ class StudioQueue:
                 'title': work.get('title') or wid,
                 'project': project_rel,
                 'updatedAt': work.get('updatedAt'),
+                'renderer': work_adapter,
+                'presetBound': from_model,
                 'allowlist': (cat.get('project') or {}).get('outputProfiles'),
                 'options': options,
             })
@@ -1439,6 +1540,10 @@ class StudioQueue:
             return None
         if manifest.get('attemptId') != attempt_id:
             return None
+        snap = json.loads(item_row['snapshot_json'])
+        # M.3: a promocao so vale se o manifesto declara o motor congelado no snapshot da fila.
+        if renderer_promotion_conflict(snap, manifest):
+            return None
         artifacts = manifest.get('artifacts') or {}
         # VIDEO CLEAN (MKT-VIDEO-002): entregas clean nao produzem SRT;
         # o roteiro de narracao TXT permanece obrigatorio.
@@ -1463,7 +1568,6 @@ class StudioQueue:
             except (OSError, ValueError):
                 needs_index = True
         if needs_index:
-            snap = json.loads(item_row['snapshot_json'])
             req_id = (snap.get('request') or {}).get('id') or item_row['work_id']
             produce_video.reconcile_index_from_manifests(out_abs, req_id)
         return {
@@ -1472,6 +1576,33 @@ class StudioQueue:
             'manifestSha256': render_local.sha256_file(manifest_abs),
             'result': {'status': 'completed', 'profiles': [{'profileId': profile_id, 'status': 'completed'}]},
         }
+
+    def _promotion_refusal_reason(self, item_row, attempt_row):
+        """Distingue recusa por motor divergente (M.2) da recusa generica por promocao ilegivel."""
+        if not attempt_row or item_row['modality'] == 'carousel':
+            return None
+        fs = render_local.fs_path
+        try:
+            manifest_abs = os.path.join(
+                self.studio.confine_workspace(item_row['output_dir']),
+                item_row['profile_id'], 'delivery-manifest.json',
+            )
+            if not os.path.isfile(fs(manifest_abs)):
+                return None
+            with open(fs(manifest_abs), 'r', encoding='utf-8') as handle:
+                manifest = json.load(handle)
+        except (OSError, ValueError):
+            return None
+        if manifest.get('attemptId') != attempt_row['attempt_id']:
+            return None
+        snap = json.loads(item_row['snapshot_json'])
+        conflict = renderer_promotion_conflict(snap, manifest)
+        if not conflict:
+            return None
+        return 'RENDERER_MISMATCH', (
+            f'{conflict} A entrega nao e promovida para nao apresentar saida de outro motor '
+            'como se fosse a composicao escolhida.'
+        )
 
     def _record_review_for_item(self, item_row, attempt_id, result_payload):
         snap = json.loads(item_row['snapshot_json'])
@@ -1725,12 +1856,19 @@ class StudioQueue:
                 json.dump(staged_request, handle, ensure_ascii=False, indent=2)
 
             output_abs = self.studio.confine_workspace(item_row['output_dir'])
-            if item_row['modality'] == 'carousel':
-                tool_name = 'produce_carousel.py'
-            elif item_row['modality'] == 'hyperframes':
-                tool_name = 'render_hyperframes.py'
-            else:
-                tool_name = 'produce_video.py'
+            # M.1: a fila so invoca a ferramenta do motor congelado no snapshot. Divergencia nao e
+            # tratada como fallback silencioso: nenhuma composicao de outro motor e produzida.
+            snap_renderer = snap.get('renderer') if isinstance(snap.get('renderer'), dict) else {}
+            expected_renderer = MODALITY_RENDERERS.get(item_row['modality'])
+            frozen_adapter = str(snap_renderer.get('adapter') or '').strip().lower()
+            if expected_renderer is not None and frozen_adapter and frozen_adapter != expected_renderer:
+                self._finish_failed_item(
+                    item_row, attempt_row, 'failed', 'RENDERER_MISMATCH',
+                    f"snapshot congela o motor '{frozen_adapter}' para a modalidade {item_row['modality']} "
+                    f"(motor esperado: '{expected_renderer}'). Nenhuma ferramenta alternativa foi invocada.",
+                )
+                return
+            tool_name = export_tool_for_modality(item_row['modality'])
             cmd = [
                 sys.executable,
                 os.path.join(self.studio.tools, tool_name),
@@ -1818,8 +1956,11 @@ class StudioQueue:
 
             proven = self._verify_attempt_promotion(item_row, attempt_row)
             if proven is None:
+                refusal = self._promotion_refusal_reason(item_row, attempt_row)
                 self._finish_failed_item(
-                    item_row, attempt_row, 'failed', 'MANIFEST_VERIFICATION_FAILED',
+                    item_row, attempt_row, 'failed',
+                    refusal[0] if refusal else 'MANIFEST_VERIFICATION_FAILED',
+                    refusal[1] if refusal else
                     'Promocao concluida sem manifesto ou artefatos verificaveis para esta tentativa.',
                 )
                 return
