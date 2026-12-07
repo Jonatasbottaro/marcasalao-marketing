@@ -213,13 +213,21 @@ ordem, são asserção de regressão.
 
 ## 7. O que não foi provado
 
-- Cobertura dos códigos: os 26 testes exercitam os bloqueios que a camada espera encontrar agora
+- Cobertura dos códigos: os testes exercitam os bloqueios que a camada espera encontrar agora
   (digest, registro, motor, tenant, mídia, parâmetros, deriva, allowlist, campo desconhecido,
-  metadado volátil). Dos 23 códigos de `PresetIntegrityFailureCode`, exatamente um não tem caso
-  próprio: `PRESET_INTEGRITY_MEDIA_SET_MISMATCH`. Para atingi-lo é preciso reescrever
-  `mediaSetSha256` **e** recomputar o `integrityDigest`, e a projeção interna do digest não é
-  exposta — um manifesto adulterado nesse campo cai antes em `PRESET_INTEGRITY_DIGEST_MISMATCH`.
-  O ramo é defesa em profundidade para um chamador que assine o documento por conta própria.
+  metadado volátil). **[Emenda de 07/12/2026 — errata 1]** A redação original dizia "Dos 23
+  códigos de `PresetIntegrityFailureCode`"; o tipo tem **18** códigos — os 23 são a soma com os 5
+  de `PresetIntegrityUnverifiedCode`. **[Emenda de 07/12/2026 — errata 2]** Dizia também que, para
+  atingir `PRESET_INTEGRITY_MEDIA_SET_MISMATCH`, seria preciso recomputar o `integrityDigest` e
+  que "a projeção interna do digest não é exposta", de modo que o manifesto adulterado "cai antes"
+  em `PRESET_INTEGRITY_DIGEST_MISMATCH`. `integrityTextOf` é de fato privado
+  (`platform/src/preset-integrity.ts:504`), mas as peças da projeção são exportadas
+  (`canonicalJsonText` e `sha256Hex`): um chamador externo reconstrói o corpo sem `work`, re-assina
+  `integrityDigest` e `documentSha256` e chega ao ramo do agregado. O ramo não é inalcançável — é o
+  caminho real de quem chama a camada a partir do próprio módulo — e passou a ter caso próprio
+  (`I.2: o agregado de midias e reconferido mesmo quando o documento e re-assinado`). Medido por
+  varredura (`<RAIZ>/.workspace/tmp/r42/correcoes/coverage_probe.mjs`): **os 18 códigos de falha e
+  os 5 de `unverified` têm agora caso no teste**, nenhum deles citado por engano.
 - Nenhuma execução em Linux: a estabilidade entre estações é garantida pelo **pin de linha**
   (2 projetos) e pela projeção de conteúdo (os demais), não por uma medição em dois SOs.
 - Nenhum render: não há MP4, não há amostra, e a equivalência de composição materializada é
@@ -243,6 +251,22 @@ npm run --silent content:validate-preset -- \
 node "<RAIZ>/.workspace/tmp/r42/fase-i/final_evidence.mjs"
 ```
 
+**[Emenda de 07/12/2026 — caminho realocado]** A segunda linha do bloco acima é o comando da
+estação na época da Fase I. A Fase J deslocou a definição para o catálogo
+(`git mv platform/examples/presets/pc-saas-product-showcase.json` →
+`presets/pc-saas-product-showcase/1.0.0.json`, renomeio byte a byte; ver
+[R42-FASE-J.md](R42-FASE-J.md) §2), então o comando equivalente hoje é:
+
+```bash
+npm run --silent content:validate-preset -- \
+  --preset ../presets/pc-saas-product-showcase/1.0.0.json \
+  --instance examples/presets/pc-saas-product-showcase.c001.instance.json
+```
+
+A instância de exemplo continua em `platform/examples/presets/`: é material de contrato, não
+preset instalada. O registro das Fases G, H e I conserva os caminhos da época por serem registros
+históricos; o caminho vigente está aqui e no `MAPA-DOCUMENTAL.md`.
+
 ## 9. Pendências levadas para as próximas fases
 
 1. **Fase J (catálogo):** decidir como o catálogo apresenta `contentSha256` (identidade) e
@@ -257,3 +281,49 @@ node "<RAIZ>/.workspace/tmp/r42/fase-i/final_evidence.mjs"
 5. **Estação Linux:** rodar a suíte em Linux/CI para fechar I.3 com medição, não por construção.
 6. **Registro:** quando uma instância real for materializada, trocar a entrada única do
    `platform/registry/preset-templates.json` por um registro com `derivedComposition` real.
+
+## 10. Emenda de 07/12/2026 — duas erratas, o teste do agregado e a projeção que autoriza
+
+Executada pela sessão de revisão `6dc80e5d-2e38-8666-bdf1-fe3a54abf888` sob autorização explícita
+do titular ("correção das duas erratas documentais da Fase I", "inclusão do teste negativo
+específico para `MEDIA_SET_MISMATCH`" e "tratamento … da projeção content versus raw durante a
+integração"), com trava `RUN.lock` própria (`runId=ba87d536-8453-428a-9815-accd71d8b15a`) tomada
+depois de a Fase J ter liberado a sua e **sem** reivindicar item da fila. Nada aqui reabre a fase:
+as erratas corrigem afirmações falsas do §7, o teste fecha a lacuna que o §7 declarava, e a
+mudança de código **restringe** aceitação — nenhum mecanismo de segurança foi enfraquecido.
+
+1. **Erratas do §7** (texto corrigido in place, com marcação): o tipo
+   `PresetIntegrityFailureCode` tem 18 códigos, não 23; e a projeção do digest é alcançável por
+   fora porque `canonicalJsonText` e `sha256Hex` são exportados. O §7 agora registra o fato medido:
+   18 códigos de falha + 5 de `unverified`, todos com caso no teste.
+2. **Teste novo** (`platform/tests/preset-integrity.test.ts`):
+   `I.2: o agregado de midias e reconferido mesmo quando o documento e re-assinado` monta um
+   manifesto íntegro, adultera `media[0].sha256` mantendo `mediaSetSha256`, re-assina
+   `integrityDigest` (corpo sem `work`) e `documentSha256` (corpo com `work`) e exige
+   `PRESET_INTEGRITY_MEDIA_SET_MISMATCH` em `subject = mediaSetSha256`. A suíte da camada passou de
+   26/26 para **27/27**; a completa, de 1137/1130 (ponta da Fase J) para **1138 testes, 1131
+   passaram, 0 falhas, 7 pulados**, exit 0.
+3. **Content × raw na allowlist** (`preset-integrity.ts`, bloco final de
+   `verifyPresetInstanceManifest`): a conferência aceitava `listed || rawListed`. Isso contradiz o
+   §2.1 deste mesmo documento — "a projeção de conteúdo … é quem confronta a allowlist" — e o gate
+   real: `native-project.mjs:212` sempre calcula a projeção de conteúdo e `hf_adapter.mjs:359` é o
+   único ponto que decide se um render acontece. Numa estação sem pin de linha, `raw` difere; se
+   ele bastasse, esta camada diria "allowlisted" a um template que o adaptador recusaria no
+   render, ou seja, daria ao operador uma segurança inexistente — exatamente o tipo de falsa
+   promessa que a §13 veda. Agora **só `contentSha256` autoriza**; quando o cru coincide e o de
+   conteúdo não, a recusa diz por quê. Caso coberto por teste no bloco
+   `I.4: motor errado, escopo de desconhecido e allowlist fora do tenant reprova`, com projeto
+   sintético em CRLF (`raw ≠ content`): `[content]` → `allowlisted`; `[raw]` →
+   `PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED`.
+4. **Portabilidade afetada?** Não. Das cinco entradas da allowlist, nenhuma é "cru apenas": as de
+   projetos com pin de linha têm `raw == content`, e `reel-v4` tem as duas projeções que a
+   estação produz (conteúdo de checkout `cc36aeab…` e conteúdo commitado `cd733af0…`). O teste
+   `I.3: projetos antigos sem pin de linha ainda caem na allowlist pela projecao de conteudo`
+   continua verde, e `git diff -- tenants/` segue vazio. O alinhamento é com o gate, não com a
+   decisão do titular: **`c1efc9a4…` permanece fora da allowlist** e a preset real continua
+   reportada como bloqueada.
+5. **Consequência para a Fase K:** o instanciador e a Fila de Produção passam a consultar a mesma
+   projeção que o adaptador calcula, então uma instância aceita por
+   `verifyPresetInstanceManifest` não pode mais ser rejeitada por divergência de projeção entre a
+   camada de dados e o gate. A pendência 1 do §9 (como o catálogo apresenta as duas hashes) já foi
+   resolvida na Fase J (uma coluna humana, `--json` com as duas).

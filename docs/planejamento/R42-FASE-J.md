@@ -196,3 +196,38 @@ npm run --silent content:validate-preset -- \
    `presets/<id>/<versão>.json` e, depois, a entrada no registro — o teste J.6 já cobre esse
    caminho com checkouts sintéticos.
 5. **Allowlist:** `c1efc9a4…` permanece fora; cabe ao titular, não ao catálogo.
+
+## 12. Nota de revisão de 07/12/2026 — risco R-1 para a Fase K (âmbito das variáveis)
+
+Acréscimo da sessão de revisão `6dc80e5d-2e38-8666-bdf1-fe3a54abf888` (autorização do titular para
+"tratamento do risco R-1 … durante a integração"), registrado aqui porque é a pendência imediata do
+catálogo para a Fase K. Não altera o código nem os gates desta fase.
+
+**Fato medido nesta estação.** O host `index.html` de
+`renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase` declara **zero**
+`data-composition-variables`; as 28 declarações (23 parâmetros + 5 slots) vivem uma por arquivo
+nas cinco subcomposições (`compositions/s1-abertura.html` … `s5-encerramento.html`). O verificador
+da Fase H (`preset-composition-verify.ts`) percorre **todos** os HTML do projeto e agrega as
+declarações globalmente, por isso a preset passa em H sem que o host tenha variável alguma — a
+verificação é de existência de declaração, não de âmbito de aplicação.
+
+**Por que isso importa em K.** A documentação do motor coloca em dois planos diferentes:
+`--variables` / `--variables-file` são overrides da **raiz** (o projeto passado a `render`), e o
+override por instância de uma subcomposição é `data-variable-values` no **host**. O segundo
+caminho reescreve bytes de `index.html` → muda o hash de conteúdo → cai no gate
+`NATIVE_PROJECT_HASH_NOT_ALLOWED` (`hf_adapter.mjs:359`), porque o hash aprovado do projeto é o da
+árvore tal como está. A cascata raiz → subcomposição **não é documentada** como comportamento do
+`--variables-file`. Logo: entregar as variáveis da instância ao motor pode resultar em (a) render
+sem as substituições pretendidas, silenciosamente, ou (b) bloqueio de hash se a árvore for
+materializada.
+
+**O que a Fase K deve fazer com isto.** Não declarar a parametrização como concluída antes de
+uma prova de render. A camada já tem o instrumento certo para o bloqueio: `buildPresetVariables`
+(Fase H) produz o objeto `{id: valor}` e o manifesto registra `derivedComposition` (Fase I), então
+o fluxo seguro é instanciar → materializar **sem tocar no template** → verificar o hash da árvore
+derivada → confessar em evidência se as substituições chegaram às subcomposições. Se não chegarem,
+os caminhos legítimos são decisão do titular, não do instanciador: (i) autorizar uma composição
+derivada e registrar seu hash, ou (ii) aprovar uma revisão do template que declare as variáveis no
+host. Qualquer um dos dois muda identidade de projeto e por isso exige aprovação explícita. O
+honesto nesta estação é a restrição estar escrita e o gate continuar fechando; a prova material é
+da Fase P.
