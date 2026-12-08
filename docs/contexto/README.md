@@ -1,5 +1,7 @@
 # Contexto compartilhado do projeto
 
+> **Entrada de continuidade vigente (08/12/2026):** [INICIO-AQUI](../INICIO-AQUI.md), [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) e [plano de finalização](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md). Requisitos aprovados não equivalem a implementação homologada.
+
 Este diretório é o ponto de entrada para continuar o trabalho entre computadores, Codex e outros agentes. O objetivo é recuperar fatos do repositório sem depender de uma conversa anterior.
 
 ## Ordem de leitura
