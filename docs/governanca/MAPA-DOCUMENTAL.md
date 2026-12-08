@@ -1,5 +1,7 @@
 # Mapa documental consolidado
 
+> **Adendo 08/12/2026:** [INICIO-AQUI](../INICIO-AQUI.md) é a entrada única para IDEs; [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) é a fonte normativa de HyperFrames First e [FINALIZACAO-HYPERFRAMES-FIRST](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md) é a prioridade de produto. Preservar caminhos com consumidores e documentos históricos.
+
 Inventário da documentação versionada na base `main` @
 `05ca7fa10209c648c5ea9cfb5d8a358214c8c396` (2026-11-22), com categoria, situação, fonte
 canônica relacionada e ação desta consolidação. Política de manutenção:
