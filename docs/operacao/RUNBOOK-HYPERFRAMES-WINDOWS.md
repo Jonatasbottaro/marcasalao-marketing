@@ -63,6 +63,15 @@ items `python`, `node`, `platformBuild`, `ffmpeg`, `ffprobe`, `bash`. Sem bash, 
 é `ready: false` com resumo "Ambiente incompleto: faltam Git Bash (motor HyperFrames)." —
 a incompletude aparece **antes** da fila (correção D4 da I-016), não no job.
 
+> **Medição de 08/12/2026 (HF-FIRST-01) nesta estação:** dois fatores independentes
+> reproduzem o aborto do Chrome (`0x80000003`) mesmo em sessão interativa Console:
+> (1) **Node v22.23.5** de `.workspace/tools/node22` no `PATH` do processo que sobe o
+> servidor e (2) o **bash portátil** `.workspace/tools/gitbash/bin/bash.exe` definido em
+> `BASH`. A configuração que passou no `hyperframes check --no-cache` e no render foi
+> Node do sistema **v26.13.1** com `BASH` **não definido** (o resolvedor cai no Git Bash do
+> harness). Isso não invalida o caminho portátil em outras estações: é evidência desta
+> estação, medida com `--no-cache` — resultado em cache não exercita o Chrome.
+
 Notas:
 
 - `--check` valida ambiente local; não comprova render completo (para isso existe a faixa
@@ -187,12 +196,17 @@ decisão humana separada; nenhum check verde a substitui.
 | `Protocol error (Target.setDiscoverTargets): Target closed` + `Chrome exited with code 2147483651` | **Chrome** (startup) | `2147483651 = 0x80000003 = STATUS_BREAKPOINT`: aborto muito cedo, antes de criar o perfil (perfis residuais contêm só `Crashpad/`). Verificar se o servidor foi iniciado em sessão desktop interativa (§3); reiniciar o servidor em sessão interativa e repetir **uma** tentativa |
 | Check falha intermitente na mesma estação | **Chrome** (contexto) | Consistente com contextos alternados de lançamento do processo servidor (D2 observou 2 checks ok entre falhas). Conferir `quser`/SessionId do processo que subiu o servidor |
 | `HF_CHECK_FAILED` (adapter exit 4) | Check do motor | Ler o relatório em `artifacts/checks/<uuid>.json` do trabalho; o erro do browser aparece lá. Não reprocessar em FFmpeg por conta própria (MKT-VIDEO-003: fallback é decisão humana) |
+| `HF_CHECK_FAILED` com `Target closed` + `2147483651` **reprodutível** (não intermitente) | **Node/Bash do processo servidor** | Medido em 08/12/2026: Node v22.23.5 (`.workspace/tools/node22`) e/ou bash portátil (`.workspace/tools/gitbash`) no processo que sobe o servidor. Subir o servidor com o Node do sistema e sem `BASH`; repetir **uma** tentativa com `check --no-cache` |
 | FFmpeg/FFprobe não encontrados | Ambiente | `python tools/bootstrap_ffmpeg.py`; em worktree, a raiz principal também é consultada |
 
 Regras de diagnóstico:
 
 - **Nunca desativar o sandbox** para "fazer passar": o caminho homologado usa sandbox
   ativo, e desativá-lo mascararia a causa real.
+- **Resultado de `hyperframes check` em cache não prova nada sobre o Chrome.** A ferramenta
+  responde "Nothing changed since the pass at …; Run with --no-cache"; ao investigar
+  falha de navegador, repetir sempre com `--no-cache`, senão a tentativa "passa" sem
+  lançar o Chrome (observado em 08/12/2026).
 - Distinguir falha de bash (ambiente, antes do job) de falha de navegador (dentro do
   check/render). Os logs do job e os relatórios de check separam as duas camadas.
 - Se a falha de Chrome recorrer em sessão interativa: preservar os relatórios de check,

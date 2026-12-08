@@ -1,5 +1,41 @@
 # Handoff: retomar o projeto
 
+## Handoff técnico — HF-FIRST-01 (08/12/2026)
+
+- **Onde está o trabalho:** branch `feat/hf-first-01-studio-functional`, worktree
+  `<RAIZ>/.workspace/worktrees/hf01`, base `origin/feat/r42-presets-comerciais` @ `1b2cdbe`
+  + 12 commits de documentação cherry-picked. Commits desta missão são **locais**: não há
+  push, merge ou PR. `main` não foi tocada.
+- **O que foi provado:** a primeira jornada funcional do Studio funciona de ponta a ponta
+  com o motor HyperFrames — trabalho `demo-marca-salao` → prévia → planejamento →
+  exportação pela fila → entrega 1080×1920/30 fps/14 s com **1 stream de vídeo e 0 áudio**
+  → revisão técnica vinculada à versão → pacote ZIP `demo-marca-salao-pkg-8211067d26`
+  verificado → fechar e reabrir preservando tudo. Detalhes e hashes em
+  [ESTADO-ATUAL](ESTADO-ATUAL.md).
+- **Como subir o servidor nesta estação** (medido em 08/12/2026): usar o Node do sistema
+  (v26.13.1) e **não** definir `BASH`; `.workspace/tools/node22` e o bash portátil
+  `.workspace/tools/gitbash` reproduzem o aborto do Chrome (`0x80000003`) e derrubam o
+  `hyperframes check`. Ao investigar falha de navegador, repetir com `--no-cache`.
+  Exemplo: `env -u BASH python tools/video_studio.py --port 8791 --root <RAIZ da worktree>`.
+- **Correções de interface desta missão:** link/inspetor de SRT só aparecem quando o
+  manifesto declara o artefato; tabela de trabalhos ganhou a coluna HyperFrames (legado e
+  Astryx). Teste `tools/tests/test_studio_hyperframes_ui.py` (4 testes) + 13 testes de UI
+  existentes verdes. O bundle Astryx foi reconstruído localmente e **não é versionado**:
+  outra estação precisa rodar `npm run build` em `tools/studio/frontend`.
+- **Bloqueios que exigem o titular:** (1) hash nativo `c1efc9a4…` do preset
+  `pc-saas-product-showcase` fora da allowlist do tenant — render de preset bloqueado;
+  (2) não há mídia com origem admitida (`screen-capture`/`tenant-asset-library`) para os
+  slots do preset — a aplicação do modelo é recusada e não deve ser contornada com
+  procedência inventada.
+- **Divergência conhecida:** a prévia do Studio usa `produce_video.render_assembly_preview`
+  (FFmpeg) e a entrega usa o adaptador HyperFrames; a prévia não é amostra do motor.
+- **Próxima atividade sugerida:** decidir a allowlist do preset e providenciar mídia
+  admitida; em paralelo, avaliar prévia pelo motor nativo. Fila completa em
+  [PROXIMOS-PASSOS](PROXIMOS-PASSOS.md).
+- **Evidências locais desta estação** (não sincronizam por Git):
+  `.workspace/logs/hf01/DIAGNOSTICO-EXPORTACAO-HF-CHECK.md`, entregas e pacote em
+  `.workspace/studio/works/demo-marca-salao/`.
+
 ## Handoff documental — HyperFrames First (08/12/2026)
 
 Base remota consultada: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`; R4.2 +50/−0 commits. Direção aprovada em [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md); entrada [INICIO-AQUI](../INICIO-AQUI.md). Próxima ação: primeira jornada funcional conforme [plano](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md), em área isolada. Esta atualização é exclusivamente documental na branch `docs/hyperframes-first-finalizacao`; sem teste local, alteração de código, merge ou publicação comercial. Trabalho local da MKT-FINAL-00B ainda não inspecionado.

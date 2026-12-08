@@ -13,6 +13,36 @@ cabeçalho anterior era histórico apresentado como vigente e fica corrigida por
 nota. As seções datadas anteriores permanecem como registro da rodada em que foram
 escritas; onde contradisserem esta, prevalece esta.
 
+## HF-FIRST-01 — fila após a primeira jornada (08/12/2026)
+
+Base: branch `feat/hf-first-01-studio-functional` (worktree `.workspace/worktrees/hf01`).
+A primeira jornada funcional do Studio foi executada até pacote ZIP verificado; o que segue
+são as atividades que dependem de decisão do titular ou de trabalho próprio. Nada aqui
+autoriza publicar, agendar, mesclar ou alterar a `main`.
+
+1. **Decisão do titular sobre a allowlist do preset** — incluir (ou não) o hash nativo
+   `c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a` em
+   `tenants/marca-salao/guardrails.json`. Sem isso, `pc-saas-product-showcase` continua
+   "bloqueado até a allowlist do tenant" e nenhum render de preset sai.
+2. **Mídia admitida para os slots de preset** — os slots exigem origem `screen-capture` ou
+   `tenant-asset-library`; a biblioteca de demonstração só tem `synthetic-demo` 540×960.
+   Providenciar capturas reais do produto (ou ativo de biblioteca do tenant) antes de
+   tentar aplicar o modelo. Não rotular fixture sintética como captura.
+3. **Prévia pelo motor nativo** — hoje `_run_preview_job` usa
+   `produce_video.render_assembly_preview` (FFmpeg) enquanto a entrega sai pelo adaptador
+   HyperFrames. Avaliar prévia pelo próprio motor (render reduzido via adaptador ou
+   `hyperframes preview`) sem construir timeline própria (MKT-VIDEO-004).
+4. **Narração do projeto nativo do preset** — `pc-saas-product-showcase` não tem arquivo de
+   narração; o adaptador recusa com `NATIVE_NARRATION_MISSING`.
+5. **Ponte de variáveis e fila para presets** — `--variables-file` não chega ao motor e a
+   fila não enfileira trabalhos de preset (`_build_frozen_snapshot` exige `videoRequest` com
+   cenas).
+6. **Default de `captionsMode` na criação guiada** — o demo guiado cria o trabalho com
+   `burned`; a fila força `clean` em `hyperframes`, mas a interface deve refletir a
+   política VIDEO CLEAN já na criação.
+7. **Manter o gate de interface** — `tools/tests/test_studio_hyperframes_ui.py` cobre as três
+   correções (SRT condicional ao manifesto e coluna HyperFrames na tabela de trabalhos).
+
 ## I-016F — Fila após o fechamento técnico (05/12/2026)
 
 > **Nota aditiva (05/12/2026, integração):** os itens **1** (revisão/merge da PR),

@@ -54,6 +54,41 @@ O painel mostra "Ambiente pronto ✓" quando o FFmpeg local e as dependências e
 - **Proveniência.** Mídia do fluxo ComfyUI passa pelo validador (`marcasalao_media_guard.py`); não contorne o gate.
 - **Portabilidade.** Tudo dentro do checkout; auxiliares em `<RAIZ>/.workspace/`; alinhamento por Git.
 
+## Primeira jornada HyperFrames validada (HF-FIRST-01, 08/12/2026)
+
+Jornada executada de ponta a ponta nesta estação, com o motor HyperFrames como produtor de vídeo:
+trabalho `demo-marca-salao` → prévia → planejamento → exportação pela fila → entrega →
+revisão técnica → pacote ZIP verificado → fechar e reabrir. É **prova técnica**, não aprovação
+editorial ou comercial.
+
+| Etapa | Resultado medido |
+| --- | --- |
+| Entrega de vídeo | MP4 h264 1080×1920, 30 fps, 14,000 s, **1 stream de vídeo / 0 áudio** (VIDEO CLEAN) |
+| Narração | TXT separado, por cena/tempo; nenhum áudio gerado; SRT não é produzido no modo limpo |
+| Revisão | Decisão registrada fica vinculada à versão da entrega (`deliveryVersionId` + fingerprints) |
+| Pacote | ZIP `demo-marca-salao-pkg-8211067d26` gerado e verificado |
+| Persistência | Fechar e reabrir o trabalho preserva rascunhos, mídias, entregas e revisão |
+
+Três correções de interface saíram desta jornada e estão cobertas por
+`tools/tests/test_studio_hyperframes_ui.py`:
+
+- o link **"Baixar SRT"** e o botão **"Inspecionar legendas (.srt)"** só aparecem quando o
+  manifesto da entrega declara o artefato — antes apontavam para um arquivo inexistente;
+- a tabela de trabalhos passou a mostrar a coluna **HyperFrames** (entregas do motor), no painel
+  legado e no Astryx.
+
+**Subir o servidor nesta estação:** usar o Node do sistema e **não** definir `BASH`
+(`env -u BASH python tools/video_studio.py --port 8791 --root <RAIZ>`). Medido em 08/12/2026:
+`.workspace/tools/node22` e o bash portátil `.workspace/tools/gitbash` reproduzem o aborto do
+Chrome (`0x80000003`) e derrubam o `hyperframes check`; resultado em cache não lança o Chrome,
+então use `--no-cache` ao investigar. Detalhes em
+[runbook Windows](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md).
+
+Duas divergências conhecidas, ainda sem decisão: a **prévia** do painel usa FFmpeg
+(`produce_video.render_assembly_preview`) e não é amostra do motor HyperFrames; e a
+**demonstração guiada** cria a peça com `captionsMode: burned` por padrão, exigindo marcar
+"Vídeo limpo" manualmente para cumprir MKT-VIDEO-002.
+
 ## Onde ficam os arquivos
 
 - Trabalhos: `<RAIZ>/.workspace/studio/works/<id>/` (documento do trabalho, rascunhos, mídias).

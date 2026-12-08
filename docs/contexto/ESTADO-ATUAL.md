@@ -12,6 +12,67 @@ nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cab
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-01 — primeira jornada funcional do Studio (08/12/2026)
+
+Base de trabalho: branch `feat/hf-first-01-studio-functional` em worktree
+`<RAIZ>/.workspace/worktrees/hf01`, sobre `origin/feat/r42-presets-comerciais` @ `1b2cdbe`
+mais 12 commits de documentação cherry-picked. **Nenhum push, nenhum merge, `main`
+intacta.** A entrega abaixo é técnica e sintética: não é campanha aprovada nem publicação.
+
+1. **Jornada completa executada no painel local** (servidor `127.0.0.1:8791`): trabalho
+   `demo-marca-salao` (tenant `marca-salao`, `renderer.adapter = hyperframes`,
+   `captionsMode = clean`) → prévia → planejamento → exportação pela Fila de Produção →
+   entrega HyperFrames → revisão → pacote ZIP → fechar e reabrir.
+2. **Entrega HyperFrames 0.9.103** (job `994c0bde4ff0`, `completed`, rc 0):
+   MP4 h264 1080×1920 yuv420p 30 fps, 420 frames, 14,000 s, 437.908 bytes,
+   sha256 `52806609b3870375a577a16c37b18097a40a9b0fb697bd8599149469331a5090`,
+   **1 stream de vídeo e 0 de áudio** (VIDEO CLEAN); narração em TXT separado
+   (408 bytes, sha256 `ff7fc2d654427e37319281e095c9dc1da3c71f49784505d3ca84e6773a8e8f0d`);
+   `delivery-manifest.json` com `adapter hyperframes`, `version 0.9.103`,
+   `captionsMode clean`, hashes e `ffprobe` embutido.
+3. **Revisão registrada como decisão humana vinculada à versão**: `dec-a1f796079a`,
+   `approved_for_local_delivery`, 2026-12-08T21:15:49Z, presa a
+   `hyperframes-instagram-reels-video-v1-2be76774`, `draftFingerprint d584415e…` e
+   `artifactsFingerprint 2be76774…`. A nota gravada declara que é revisão **técnica** de
+   demonstração sintética, não aprovação comercial. O estado de revisão vive em
+   `review-state.json` do trabalho — o `delivery-manifest.json` não carrega revisão.
+4. **Pacote ZIP de entrega**: `demo-marca-salao-pkg-8211067d26`, 257.064 bytes,
+   sha256 `eb2baff35ed94690d2598dd22c96ff547ce713f1c4e7a8c7f6cf97be03385029`,
+   1 peça, 0 canais, 4 arquivos; verificação técnica do próprio painel acusou integridade.
+5. **Fechar e reabrir** preservou `captionsMode clean`, `renderer hyperframes`, a decisão
+   de revisão e o pacote promovido.
+6. **Três correções de interface desta missão** (verificadas em navegador real):
+   - card de entrega só oferece "Baixar SRT" quando o manifesto declara o artefato `srt`
+     (antes o link respondia 404 em VIDEO CLEAN);
+   - card de peça da revisão só oferece "Inspecionar legendas (.srt)" quando há artefato
+     `srt`;
+   - tabela de trabalhos passou a expor a coluna **HyperFrames** (legado e Astryx): a
+     entrega do motor principal aparecia como "sem entrega" em todas as colunas.
+   Teste novo `tools/tests/test_studio_hyperframes_ui.py` (4 testes, verde) e as suítes
+   `test_studio_astryx_frontend` + `test_studio_ui_sync` (13 testes, verde). O bundle
+   Astryx foi reconstruído localmente (`tools/studio/frontend/dist`, não versionado).
+7. **Diagnóstico de estação** (runbook §2 e §7 atualizados): `HF_CHECK_FAILED` (adapter
+   exit 4) era causado por dois fatores independentes — Node v22.23.5 de
+   `.workspace/tools/node22` e o bash portátil `.workspace/tools/gitbash` no processo que
+   sobe o servidor. Configuração que passa: Node do sistema v26.13.1 com `BASH` não
+   definido. Resultado de `hyperframes check` em cache não exercita o Chrome: investigar
+   sempre com `--no-cache`.
+8. **Impedimentos medidos e não contornados**:
+   - preset `pc-saas-product-showcase`: hash nativo `c1efc9a4…` **ausente** da
+     `nativeProjectSha256Allowlist` de `tenants/marca-salao/guardrails.json` — o próprio
+     painel exibe "bloqueado até a allowlist do tenant"; decisão do titular;
+   - aplicação do preset recusada por falta de mídia admitida: os slots exigem origem
+     `screen-capture`/`tenant-asset-library` e a única biblioteca disponível
+     (`demo-marca-salao`) tem 5 arquivos `synthetic-demo` 540×960 ("origem não admitida");
+     fabricar procedência para fixtures sintéticas não é permitido;
+   - projeto nativo do preset não tem arquivo de narração (`NATIVE_NARRATION_MISSING`);
+   - `--variables-file` não chega ao motor e a fila não enfileira trabalhos de preset;
+   - a **prévia do Studio não usa o motor HyperFrames**: `_run_preview_job` chama
+     `produce_video.render_assembly_preview` (FFmpeg, `scale_factor=0.5`), enquanto a
+     entrega sai pelo adaptador HyperFrames — divergência prévia × entrega.
+   - o demo guiado cria o trabalho com `captionsMode: burned`; a fila corrige para `clean`
+     na modalidade `hyperframes` (`tools/studio_queue.py:551-553`), mas a UI induz erro.
+
 ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
 
 1. **PR #56 mesclada** pelo titular (autorização específica) em 2026-12-05T20:58:58Z como
