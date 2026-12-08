@@ -34,7 +34,17 @@
   [PROXIMOS-PASSOS](PROXIMOS-PASSOS.md).
 - **Evidências locais desta estação** (não sincronizam por Git):
   `.workspace/logs/hf01/DIAGNOSTICO-EXPORTACAO-HF-CHECK.md`, entregas e pacote em
-  `.workspace/studio/works/demo-marca-salao/`.
+  `.workspace/studio/works/demo-marca-salao/`, e a evidência de navegador copiada para
+  `.workspace/logs/hf01/playwright/` (4 logs de console + 19 snapshots de acessibilidade de
+  08/12). Não há capturas de imagem da jornada: a validação em navegador foi feita por
+  snapshot de acessibilidade e log de console, não por screenshot.
+- **Exceção de transporte a resolver:** o conector Playwright MCP grava snapshots e logs de
+  console no cache do próprio plugin, fora de `<RAIZ>`
+  (`<HOME>/.qoder/plugins/cache/qoder-marketplace/playwright/1.0.0/.playwright-mcp/`). Os
+  arquivos desta sessão foram copiados para dentro da raiz; os originais permanecem no cache
+  e **não** foram removidos (ação destrutiva fora da raiz, decisão do titular). Enquanto o
+  conector não tiver diretório de saída configurável para dentro de `.workspace/`, usar o
+  navegador in-app ou aceitar a exceção declarada.
 
 ## Handoff documental — HyperFrames First (08/12/2026)
 
