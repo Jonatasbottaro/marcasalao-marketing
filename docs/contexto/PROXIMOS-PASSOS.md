@@ -1,5 +1,7 @@
 # Próximos passos
 
+> **Prioridade de produto aprovada em 08/12/2026:** seguir [FINALIZACAO-HYPERFRAMES-FIRST](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md), começando por uma jornada funcional no Studio sobre base limpa, reutilizando HF-001, HF-004 e R4.2. A fila histórica abaixo preserva seus gates e dependências; não autoriza remoção, publicação ou merge.
+
 Base deste índice: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da
 PR #56, 2026-12-05T20:58:58Z; reconferida por `git fetch --prune` + API em 05/12/2026,
 fechamento da I-016F). Base anterior: `f8f12093` (merge da PR #55). A fila vigente é a
