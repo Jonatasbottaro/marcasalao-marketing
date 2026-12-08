@@ -1,5 +1,9 @@
 # Regras do projeto Marca Salão Marketing
 
+## Direção vigente do produto — 08/12/2026
+
+Antes de iniciar trabalho, ler [docs/INICIO-AQUI.md](docs/INICIO-AQUI.md). A decisão [MKT-VIDEO-004](docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) estabelece HyperFrames First: reutilizar recursos nativos, preservar diferenciais de marketing e os três modos aprovados (guiado, criativo IA e avançado). Não reconstruir funções nativas sem lacuna comprovada. Consultar o [plano de finalização](docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md). Autorizações, segurança e VIDEO CLEAN permanecem vigentes.
+
 ## Continuidade técnica
 
 Ao retomar trabalho técnico, leia [docs/contexto/README.md](docs/contexto/README.md), depois o estado atual, os próximos passos e o handoff indicados no índice. O índice central de toda a documentação é [docs/README.md](docs/README.md); a política de manutenção documental e o mapa de fontes canônicas estão em [docs/governanca/DOCUMENTACAO.md](docs/governanca/DOCUMENTACAO.md) e [docs/governanca/MAPA-DOCUMENTAL.md](docs/governanca/MAPA-DOCUMENTAL.md); o mapa de CI, gates locais e padrão de PRs está em [docs/governanca/CI-E-PRS.md](docs/governanca/CI-E-PRS.md). Confira branch, commit e PRs no Git antes de propor implementação: alterações em uma branch não estão automaticamente integradas na main. Use o contexto como registro de fatos, preservando as regras e o escopo autorizado desta tarefa.
