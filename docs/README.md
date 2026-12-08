@@ -1,5 +1,7 @@
 # Documentação do Marca Salão Marketing — ponto de entrada central
 
+> **Direção vigente (08/12/2026):** comece em [INICIO-AQUI.md](INICIO-AQUI.md). A decisão [MKT-VIDEO-004](decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) e o [plano de finalização](planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md) orientam as próximas entregas. As seções históricas abaixo mantêm suas bases e datas.
+
 Este é o **ponto de entrada único** da documentação versionada do projeto, para qualquer
 IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras operacionais
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
