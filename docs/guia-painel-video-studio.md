@@ -1,5 +1,7 @@
 # Guia de uso diário do Video Studio (painel local)
 
+> **Evolução aprovada (08/12/2026):** [MKT-VIDEO-004](decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) define produção guiada, criação livre com IA e HyperFrames avançado, com reutilização nativa. São requisitos a reconciliar com o código; o manual abaixo descreve o fluxo anteriormente documentado, não comprova implementação integral dos três modos.
+
 Manual curto para o titular produzir imagens, carrosséis e Reels pelo painel, **sem FFmpeg manual e sem
 depender de um agente por criativo**. Tudo roda local, em `127.0.0.1`; nada é publicado.
 
