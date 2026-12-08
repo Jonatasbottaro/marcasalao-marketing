@@ -1,5 +1,7 @@
 # Marca Salão Marketing
 
+> **Direção de produto:** [HyperFrames First](docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Para retomar o desenvolvimento em qualquer IDE, comece em [docs/INICIO-AQUI.md](docs/INICIO-AQUI.md).
+
 Repositório de marketing do Marca Salão, com fluxos também organizados para a Multitrack
 Hub e um núcleo reutilizável de produção de conteúdo. **A documentação tem um ponto de
 entrada central: [docs/README.md](docs/README.md).** Este README é apenas a apresentação
