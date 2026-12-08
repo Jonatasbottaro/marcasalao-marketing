@@ -1,5 +1,9 @@
 # Handoff: retomar o projeto
 
+## Handoff documental — HyperFrames First (08/12/2026)
+
+Base remota consultada: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`; R4.2 +50/−0 commits. Direção aprovada em [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md); entrada [INICIO-AQUI](../INICIO-AQUI.md). Próxima ação: primeira jornada funcional conforme [plano](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md), em área isolada. Esta atualização é exclusivamente documental na branch `docs/hyperframes-first-finalizacao`; sem teste local, alteração de código, merge ou publicação comercial. Trabalho local da MKT-FINAL-00B ainda não inspecionado.
+
 ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
 
 - **Base:** `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da própria
