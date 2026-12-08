@@ -385,6 +385,12 @@ export function WorksAndProjectsTab() {
       renderCell: (w) => renderDeliveryStatus(w.summary?.motionValidCount, w.summary?.motionLastStatus),
     },
     {
+      key: 'hyperframes',
+      header: 'HyperFrames',
+      width: proportional(0.9, { minWidth: 100 }),
+      renderCell: (w) => renderDeliveryStatus(w.summary?.hyperframesValidCount, w.summary?.hyperframesLastStatus),
+    },
+    {
       key: 'updatedAt',
       header: 'Atualizado',
       width: proportional(1, { minWidth: 130 }),
