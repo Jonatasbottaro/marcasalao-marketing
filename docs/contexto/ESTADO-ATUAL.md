@@ -1,5 +1,7 @@
 # Estado atual do projeto
 
+> **Decisão de produto de 08/12/2026:** [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) aprovada: HyperFrames First e três modalidades do Studio. A comparação remota desta rodada usou main `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` e R4.2 +50/−0 commits. Não houve execução local de testes nesta atualização documental. As bases e resultados históricos abaixo permanecem datados.
+
 Base verificada deste cabeçalho: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466`
 (merge da PR #56, 2026-12-05T20:58:58Z), conferido por `git fetch --prune` + API do GitHub
 nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cabeçalho:
