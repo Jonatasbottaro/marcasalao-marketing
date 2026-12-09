@@ -522,9 +522,72 @@ esquerda, que é a única leitura correta desse formato.
 | `backup-pre-format-2026-12-08.bundle` | 117.120.269 | `982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96` | ok (rc 0) | 175 |
 | `backup-complementar-2026-12-09.bundle` | 26.431.427 | `c87e0229a2d1e7cb46714308212650bfffad981f54a43a4e11b9df33c0138903` | ok (rc 0) | 2 |
 
-O complementar é delta: exige `6568f5fe…` e `09f1038a…`, presentes no principal. Nenhum dos dois
-cobre commits posteriores a `eafbf7eb…`; um segundo bundle complementar é gerado depois desta
-publicação e deve ser copiado junto.
+O complementar é delta: exige `6568f5fe…` e `09f1038a…`, que dentro do principal são
+respectivamente `refs/heads/integration/qoder-continuity` e
+`refs/heads/backup/pre-format-2026-12-08`. Ele anuncia 2 pontas:
+`docs/restauracao-pos-formatacao-2026-12-08` em `eafbf7eb…` e
+`backup/studio-restante-2026-12-08` em `4061ba6f…`.
+
+#### Composição das 175 pontas do bundle principal
+
+Medido com `git bundle list-heads` sobre o arquivo:
+
+| Namespace | Pontas |
+| --- | --- |
+| `refs/heads/*` | 46 |
+| `refs/remotes/origin/*` | 83 |
+| `worktrees/<nome>/HEAD` | 36 |
+| `refs/t3/orchestration-v2/checkpoints/*/ordinal/*` | 7 |
+| `refs/hf007/pr48` | 1 |
+| `refs/tags/v0.1-demo-link-agendamento` | 1 |
+| `HEAD` | 1 |
+
+#### Restauração testada nesta estação
+
+Estes comandos foram executados sobre um repositório recém-criado e reproduziram o resultado
+descrito abaixo. `<RAIZ>` é o valor de `git rev-parse --show-toplevel` na sua estação.
+
+```sh
+git init -q --bare <RAIZ>/.workspace/tmp/restaura-prova.git
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fetch -q \
+  <RAIZ>/.workspace/archives/pacote-externo-2026-12-09/bundles/backup-pre-format-2026-12-08.bundle \
+  "+refs/heads/*:refs/heads/*" "+refs/remotes/*:refs/remotes/*"
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fetch -q \
+  <RAIZ>/.workspace/archives/pacote-externo-2026-12-09/bundles/backup-complementar-2026-12-09.bundle \
+  "+refs/heads/*:refs/heads/*"
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fsck --connectivity-only
+```
+
+Resultado medido: **132 refs** — 48 `refs/heads/*` (46 do principal + 2 do complementar), 83
+`refs/remotes/origin/*` e 1 tag; 14 delas são `refs/heads/backup/*`. O `fsck` não reporta quebra de
+integridade, apenas o aviso de `HEAD` apontando para uma branch inexistente em repositório nuvem.
+
+Duas armadilhas reais desse procedimento:
+
+- **83 das pontas não são branches locais**: vivem em `refs/remotes/origin/*`. Um fetch que mapeie só
+  `refs/heads/*` devolve 46 refs e parece ter perdido metade do trabalho. Os dois refspecs acima não
+  são opcionais.
+- As 36 refs `worktrees/*/HEAD` e as 7 `refs/t3/…/checkpoints/*` não entram num clone comum: as
+  primeiras são estado local de `.git/worktrees/`, e os checkpoints do Taskflow não são branches de
+  código. O conteúdo versionado que ambos referenciam está nas refs de branch restauradas.
+
+#### Cobertura medida e o bundle que ainda falta
+
+Testada ponta a ponta com `git merge-base --is-ancestor` contra cada uma das 86 `refs/heads/*` do
+remoto: **83 cobertas** pelos dois bundles, **3 não cobertas**.
+
+| Ref não coberta | Por quê |
+| --- | --- |
+| `main` | o principal congela `refs/heads/main` em `7f1c7ffd…` e `refs/remotes/origin/main` em `6568f5fe…`, ambos anteriores aos merges de 09/12 |
+| `docs/consolidacao-final-2026-12-09` | criada nesta rodada, depois da captura |
+| `backup/mkt-backup-01b-2026-12-09` | criada nesta rodada, depois da captura |
+
+Um terceiro bundle delta cobre exatamente essas três pontas, com os pré-requisitos já satisfeitos
+pela cadeia 1 → 2, e é gerado **depois** do merge da PR #62. Até que ele exista e seja verificado,
+esses três refs existem apenas no remoto do GitHub: nenhuma cópia offline deste pacote os cobre.
 
 ### Dados do Video Studio
 
