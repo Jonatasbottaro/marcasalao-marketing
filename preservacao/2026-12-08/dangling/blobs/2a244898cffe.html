@@ -1,0 +1,93 @@
+<!--
+  Hook scene — Marca Salão HF-004
+  Card de marca em fundo #121620 com badge, headline e subline centrados
+-->
+<div
+  id="hook"
+  class="clip"
+  data-start="0" 
+  data-duration="4" 
+  data-track-index="0"
+  data-composition-id="hook"
+  data-composition-src="hook.html"
+  data-composition-variables='[
+    { "id": "badge", "type": "string", "role": "content", "label": "Badge", "default": "AGENDAMENTO ONLINE" },
+    { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Sua agenda, mais organizada." },
+    { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "Veja o dia do seu salão com clareza." },
+    { "id": "bgColor", "type": "color", "role": "style", "label": "Background", "default": "#121620" },
+    { "id": "primaryColor", "type": "color", "role": "style", "label": "Primary", "default": "#F5C107" }
+  ]'
+>
+  <style>
+    .hf-hook-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #121620;
+    }
+    .hf-hook-badge {
+      background: #F5C107;
+      color: #121620;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+    }
+    .hf-hook-headline {
+      color: #F5F7FA;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 64px;
+      line-height: 1.15;
+      max-width: 80%;
+      margin-bottom: 16px;
+    }
+    .hf-hook-subline {
+      color: #B4C0D2;
+      font-family: Arial;
+      font-weight: bold;
+      font-size: 36px;
+      line-height: 1.3;
+      max-width: 80%;
+    }
+  </style>
+
+  <div class="hf-hook-card">
+    <div class="hf-hook-badge" id="badgeEl">AGENDAMENTO ONLINE</div>
+    <h2 class="hf-hook-headline" id="headlineEl">Sua agenda, mais organizada.</h2>
+    <p class="hf-hook-subline" id="sublineEl">Veja o dia do seu salão com clareza.</p>
+  </div>
+
+  <script>
+    (function() {
+      var vars = window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+      var root = document.getElementById('hook');
+      root.style.setProperty('--bg-color', vars.bgColor || '#121620');
+      root.style.setProperty('--primary-color', vars.primaryColor || '#F5C107');
+      
+      document.getElementById('badgeEl').textContent = vars.badge || 'AGENDAMENTO ONLINE';
+      document.getElementById('headlineEl').textContent = vars.headline || 'Sua agenda, mais organizada.';
+      document.getElementById('sublineEl').textContent = vars.subline || 'Veja o dia do seu salão com clareza.';
+    })();
+  </script>
+
+  <!-- Timeline registration for hook -->
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines['hook'] = {
+      start: 0,
+      end: 4,
+      duration: 4,
+      elements: ['hook']
+    };
+  </script>
+  -->
+</div>

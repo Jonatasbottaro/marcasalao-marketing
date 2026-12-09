@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      .hf-carrossel-badge {
+        background: #F5C107;
+        color: #121620;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        margin-bottom: 16px;
+      }
+      .hf-carrossel-headline {
+        color: #F5F7FA;
+        font-family: Arial;
+        font-weight: bold;
+        font-size: 48px;
+        line-height: 1.15;
+        max-width: 80%;
+        margin-bottom: 16px;
+      }
+      .hf-carrossel-subline {
+        color: #B4C0D2;
+        font-family: Arial;
+        font-weight: bold;
+        font-size: 28px;
+        line-height: 1.3;
+        max-width: 80%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="carrossel-4-cards"
+      class="clip"
+      data-start="0" 
+      data-duration="12" 
+      data-track-index="0"
+      data-composition-id="carrossel-4-cards"
+      data-width="1920"
+      data-height="1080"
+      data-composition-src="carrossel-4-cards.html"
+      data-composition-variables='
+        [
+          { "id": "badge", "type": "string", "role": "content", "label": "Badge", "default": "MARCA SALÃO" },
+          { "id": "headline", "type": "string", "role": "content", "label": "Headline", "default": "Organize sua agenda" },
+          { "id": "subline", "type": "string", "role": "content", "label": "Subline", "default": "Veja todos os atendimentos em um só lugar" },
+          { "id": "image1", "type": "string", "role": "content", "label": "Image 1", "default": "assets/carrossel/semana.jpg" },
+          { "id": "image2", "type": "string", "role": "content", "label": "Image 2", "default": "assets/carrossel/dia.jpg" },
+          { "id": "image3", "type": "string", "role": "content", "label": "Image 3", "default": "assets/carrossel/detalhes.jpg" },
+          { "id": "image4", "type": "string", "role": "content", "label": "Image 4", "default": "assets/carrossel/status.jpg" },
+          { "id": "speed", "type": "number", "role": "style", "label": "Speed", "default": 1, "min": 0.25, "max": 3, "step": 0.05 },
+          { "id": "background", "type": "color", "role": "style", "label": "Background", "default": "#121620" }
+        ]'
+    >
+      <style>
+        .hf-carrossel-container {
+          position: absolute;
+          inset: 0;
+          background: var(--background, #121620);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding-top: 80px;
+        }
+        .hf-carrossel-header {
+          text-align: center;
+          margin-bottom: 40px;
+        }
+        .hf-carrossel-badge {
+          background: #F5C107;
+          color: #121620;
+          padding: 8px 16px;
+          border-radius: 4px;
+          font-weight: bold;
+          font-size: 14px;
+          letter-spacing: 0.06em;
+          margin-bottom: 16px;
+          display: inline-block;
+        }
+        .hf-carrossel-headline {
+          color: #F5F7FA;
+          font-family: Arial;
+          font-weight: bold;
+          font-size: 48px;
+          line-height: 1.15;
+          max-width: 80%;
+          margin-bottom: 16px;
+        }
+        .hf-carrossel-subline {
+          color: #B4C0D2;
+          font-family: Arial;
+          font-weight: bold;
+          font-size: 28px;
+          line-height: 1.3;
+          max-width: 80%;
+        }
+      </style>
+      
+      <!-- Header -->
+      <div class="hf-carrossel-header" id="header">
+        <div class="hf-carrossel-badge" id="badgeEl">MARCA SALÃO</div>
+        <h2 class="hf-carrossel-headline" id="headlineEl">Organize sua agenda</h2>
+        <p class="hf-carrossel-subline" id="sublineEl">Veja todos os atendimentos em um só lugar</p>
+      </div>
+      
+      <!-- Carousel via sub-composition -->
+      <div id="carousel-sub" data-composition-src="carousel-circle-4.html" 
+           data-composition-id="carousel-circle-4"
+           data-start="0" 
+           data-duration="12" 
+           data-track-index="0"
+           style="position: absolute; top: 300px; left: 50%; transform: translateX(-50%); width: 1920px; height: 1080px;">
+      </div>
+      
+      <script>
+        (function() {
+          var vars = window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+          
+          document.getElementById('badgeEl').textContent = vars.badge || 'MARCA SALÃO';
+          document.getElementById('headlineEl').textContent = vars.headline || 'Organize sua agenda';
+          document.getElementById('sublineEl').textContent = vars.subline || 'Veja todos os atendimentos em um só lugar';
+        })();
+      </script>
+      
+      <script>
+        window.__timelines = window.__timelines || {};
+        window.__timelines['carrossel-4-cards'] = {
+          start: 0,
+          end: 12,
+          duration: 12,
+          elements: ['carrossel-4-cards', 'carousel-circle-4']
+        };
+      </script>
+    </div>
+  </body>
+</html>
