@@ -1,0 +1,33 @@
+{
+  "branch": "origin/backup/studio-restante-2026-12-08",
+  "divergentes": [
+    {
+      "caminhoNoBranch": "op24/projects/tq-tq-frz-16296.project.json",
+      "origemLocal": "<RAIZ>\\.workspace\\worktrees\\op24\\.workspace\\studio\\projects\\tq-tq-frz-16296.project.json",
+      "existe": true,
+      "bytesOriginais": 613,
+      "sha256Original": "11b599d429a8707057abe5c765c4c1b71ea782070fc84609f9002f3c3a5237fe",
+      "sha256EsperadoManifestoLocal": "11b599d429a8707057abe5c765c4c1b71ea782070fc84609f9002f3c3a5237fe",
+      "confereComManifestoLocal": true,
+      "bytesPublicados": 592,
+      "sha256Publicado": "fadea4f87c6576f63d6dbd39019530895941a3af0c3c8ce8b96977bc216a23dc",
+      "identicoSemCR": true,
+      "identicoIgnorandoTodoCR": true,
+      "destinoNoPacote": "originais-cr/studio-restante/op24/projects/tq-tq-frz-16296.project.json"
+    },
+    {
+      "caminhoNoBranch": "principal/works/piloto-operacional-001/drafts/video.request.json",
+      "origemLocal": "<RAIZ>\\.workspace\\studio\\works\\piloto-operacional-001\\drafts\\video.request.json",
+      "existe": true,
+      "bytesOriginais": 2645,
+      "sha256Original": "d08af02d378ec5e002719c70d755e986af2ffa2c063ce86b803bcf8891dd1090",
+      "sha256EsperadoManifestoLocal": "d08af02d378ec5e002719c70d755e986af2ffa2c063ce86b803bcf8891dd1090",
+      "confereComManifestoLocal": true,
+      "bytesPublicados": 2557,
+      "sha256Publicado": "574c92ae8d60f2b92414da55ca290055bea55804e5a46bb97a65af2d47ec533d",
+      "identicoSemCR": true,
+      "identicoIgnorandoTodoCR": true,
+      "destinoNoPacote": "originais-cr/studio-restante/principal/works/piloto-operacional-001/drafts/video.request.json"
+    }
+  ]
+}

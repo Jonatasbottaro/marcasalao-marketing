@@ -1,0 +1,58 @@
+[
+  {
+    "path": "logs/i008/i008-stack-table.txt",
+    "localBytes": 2841,
+    "blobBytes": 2833,
+    "crNoLocal": 8,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/i008/i008-transfer.txt",
+    "localBytes": 5723,
+    "blobBytes": 5714,
+    "crNoLocal": 9,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/mkt-final-00/l/suites-reload.jsonl",
+    "localBytes": 7340,
+    "blobBytes": 7226,
+    "crNoLocal": 114,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/n003/clean-run-meta.txt",
+    "localBytes": 175,
+    "blobBytes": 174,
+    "crNoLocal": 1,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/pre-format-backup/01-INVENTARIO-GIT.md",
+    "localBytes": 15506,
+    "blobBytes": 15468,
+    "crNoLocal": 38,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/r42/fases/G-evidencia/gates.txt",
+    "localBytes": 1547,
+    "blobBytes": 1541,
+    "crNoLocal": 6,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  },
+  {
+    "path": "logs/r42/runs/2026-12-07T1723Z-Q03-N.0-fast.txt",
+    "localBytes": 502,
+    "blobBytes": 496,
+    "crNoLocal": 6,
+    "identicoSemCR": true,
+    "identicoBruto": false
+  }
+]

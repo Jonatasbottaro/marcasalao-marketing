@@ -1,0 +1,1099 @@
+{
+  "branch": "backup/pre-format-2026-12-08",
+  "filesInTree": 5318,
+  "filesScanned": 4377,
+  "filesSkippedBinaryOrLarge": 941,
+  "countsByPattern": {
+    "telefone_br": 5292,
+    "authorization_header": 48,
+    "atribuicao_segredo": 33,
+    "email": 1127,
+    "cpf": 5085,
+    "chave_privada": 1,
+    "url_autenticada": 14,
+    "token_github_classico": 2
+  },
+  "filesWithAnyHit": 784,
+  "hitsByPattern": {
+    "telefone_br": [
+      {
+        "path": ".agents/skills/embedded-captions/scripts/make-theme.cjs",
+        "line": 522,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/embedded-captions/scripts/make-theme.cjs",
+        "line": 1778,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/embedded-captions/scripts/make-theme.cjs",
+        "line": 1965,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/embedded-captions/scripts/make-theme.cjs",
+        "line": 5026,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/embedded-captions/scripts/make-theme.cjs",
+        "line": 5242,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/embedded-captions/themes/scoreboard.json",
+        "line": 31,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes-animation/adapters/html-in-canvas-patterns.md",
+        "line": 240,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes-animation/examples/proof-logo-chain.html",
+        "line": 634,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes-animation/rules/hacker-flip-3d.md",
+        "line": 49,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes-animation/techniques.md",
+        "line": 74,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes-registry/references/templates.md",
+        "line": 251,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes/scripts/bake-basemap.mjs",
+        "line": 161,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/hyperframes/scripts/bake-basemap.mjs",
+        "line": 161,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/heygen-voice.test.mjs",
+        "line": 207,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/heygen-voice.test.mjs",
+        "line": 208,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/heygen-voice.test.mjs",
+        "line": 213,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/heygen-voice.test.mjs",
+        "line": 214,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/music-to-video/references/motion-primitives/slot-machine-reveal/scene.html",
+        "line": 68,
+        "severity": "media"
+      },
+      {
+        "path": ".workspace/devlogs/etapa5-agente6.md",
+        "line": 111,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/static-manifest.json",
+        "line": 50,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/static-manifest.json",
+        "line": 50,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/multitrack-hub/camp-shorts-rateios-002/static-manifest.json",
+        "line": 12,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/static-manifest.json",
+        "line": 12,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/derivatives.json",
+        "line": 39,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/manifest.json",
+        "line": 77,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/manifest.json",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/derivatives.json",
+        "line": 39,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/derivatives.json",
+        "line": 190,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/manifest.json",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 99,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 334,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 426,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 641,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/manifest.json",
+        "line": 89,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/manifest.json",
+        "line": 89,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/derivatives.json",
+        "line": 6,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/derivatives.json",
+        "line": 11,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/derivatives.json",
+        "line": 14,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/manifest.json",
+        "line": 52,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/prova-reutilizacao/composition-report.json",
+        "line": 457,
+        "severity": "media"
+      }
+    ],
+    "authorization_header": [
+      {
+        "path": ".agents/skills/media-use/audio/references/captions/transcript-handling.md",
+        "line": 71,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/references/captions/transcript-handling.md",
+        "line": 84,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+        "line": 88,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+        "line": 231,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 85,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 127,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 151,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 154,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+        "line": 64,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+        "line": 87,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+        "line": 100,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+        "line": 515,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+        "line": 637,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+        "line": 139,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+        "line": 152,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+        "line": 170,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/tools.md",
+        "line": 70,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md",
+        "line": 169,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md",
+        "line": 219,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md",
+        "line": 16,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md",
+        "line": 122,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/references/invocations-ws-protocol.md",
+        "line": 37,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md",
+        "line": 65,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/quota/references/ptu-guide.md",
+        "line": 64,
+        "severity": "alta"
+      },
+      {
+        "path": "docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md",
+        "line": 29,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i008/i008-gates.sh",
+        "line": 19,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i008/i008-gates2.sh",
+        "line": 15,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i008/i008-gates3.sh",
+        "line": 14,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i008/i008-refresh.sh",
+        "line": 14,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/PRONTUARIO-46.sh",
+        "line": 42,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/i009-api.sh",
+        "line": 14,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+        "line": 9,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+        "line": 10,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+        "line": 12,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+        "line": 14,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i009/watch49.sh",
+        "line": 8,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i010/i010-irmao47.sh",
+        "line": 12,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i010/i010-merge.sh",
+        "line": 16,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i010/i010-merge2.sh",
+        "line": 17,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/i010/i010-merge2.sh",
+        "line": 38,
+        "severity": "alta"
+      }
+    ],
+    "atribuicao_segredo": [
+      {
+        "path": ".agents/skills/media-use/audio/scripts/gemini-pipeline.test.mjs",
+        "line": 27,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+        "line": 232,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.mjs",
+        "line": 258,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 142,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 159,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 201,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 219,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 236,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+        "line": 389,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/audio/scripts/lyria-recipe.py",
+        "line": 125,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/media-use/scripts/lib/telemetry.mjs",
+        "line": 201,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/calibrate_grader.py",
+        "line": 225,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/check_training.py",
+        "line": 180,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/cleanup.py",
+        "line": 259,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/convert_dataset.py",
+        "line": 248,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/evaluate_model.py",
+        "line": 205,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/generate_distillation_data.py",
+        "line": 166,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/monitor_training.py",
+        "line": 134,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/score_dataset.py",
+        "line": 123,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/microsoft-foundry/finetuning/scripts/submit_training.py",
+        "line": 195,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/video-use/helpers/transcribe.py",
+        "line": 228,
+        "severity": "alta"
+      },
+      {
+        "path": ".agents/skills/video-use/helpers/transcribe_batch.py",
+        "line": 87,
+        "severity": "alta"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 855,
+        "severity": "alta"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 870,
+        "severity": "alta"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 920,
+        "severity": "alta"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-process.test.ts",
+        "line": 82,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py",
+        "line": 750,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py",
+        "line": 650,
+        "severity": "alta"
+      },
+      {
+        "path": "tools/ci_studio_video_api_proof.py",
+        "line": 301,
+        "severity": "alta"
+      },
+      {
+        "path": "tools/studio_connections.py",
+        "line": 571,
+        "severity": "alta"
+      },
+      {
+        "path": "tools/tests/test_studio_connections.py",
+        "line": 274,
+        "severity": "alta"
+      },
+      {
+        "path": "tools/tests/test_studio_connections.py",
+        "line": 439,
+        "severity": "alta"
+      },
+      {
+        "path": "tools/tests/test_studio_video_api.py",
+        "line": 570,
+        "severity": "alta"
+      }
+    ],
+    "email": [
+      {
+        "path": ".agents/skills/music-to-video/references/motion-primitives/assets/gsap.min.js",
+        "line": 7,
+        "severity": "media"
+      },
+      {
+        "path": ".agents/skills/talking-head-recut/assets/vendor/gsap.min.js",
+        "line": 7,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/roteiro_demo_link_agendamento.md",
+        "line": 21,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 13,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 70,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 150,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+        "line": 98,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+        "line": 98,
+        "severity": "media"
+      },
+      {
+        "path": "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+        "line": 314,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+        "line": 5,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+        "line": 5,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+        "line": 41,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+        "line": 54,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md",
+        "line": 24,
+        "severity": "media"
+      },
+      {
+        "path": "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md",
+        "line": 24,
+        "severity": "media"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 628,
+        "severity": "media"
+      },
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 633,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 592,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 601,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 634,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 640,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 641,
+        "severity": "media"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 641,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/composition-validation.test.ts",
+        "line": 360,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 212,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 213,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 214,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 233,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 235,
+        "severity": "media"
+      },
+      {
+        "path": "platform/tests/path-url-validation.test.ts",
+        "line": 129,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 13,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 70,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+        "line": 150,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+        "line": 314,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/staged-vs-head.patch",
+        "line": 1254,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/staged-vs-head.patch",
+        "line": 1714,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/tools/tests/test_release_audit.py",
+        "line": 165,
+        "severity": "media"
+      },
+      {
+        "path": "preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md",
+        "line": 297,
+        "severity": "media"
+      }
+    ],
+    "cpf": [
+      {
+        "path": ".workspace/devlogs/etapa6-agente5.md",
+        "line": 126,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/marca-salao/camp-saas-demo-marca-salao-001/static-manifest.json",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/static-manifest.json",
+        "line": 28,
+        "severity": "media"
+      },
+      {
+        "path": "01-insta-stories/deliveries/meu-salao/camp-saas-demo-meu-salao-001/static-manifest.json",
+        "line": 50,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/derivatives.json",
+        "line": 209,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/derivatives.json",
+        "line": 6,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/derivatives.json",
+        "line": 11,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/derivatives.json",
+        "line": 14,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/manifest.json",
+        "line": 52,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/derivatives.json",
+        "line": 163,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/manifest.json",
+        "line": 71,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 89,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 232,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 329,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 411,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/factory-report.json",
+        "line": 426,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/derivatives.json",
+        "line": 119,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/manifest.json",
+        "line": 77,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/derivatives.json",
+        "line": 39,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/derivatives.json",
+        "line": 6,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/derivatives.json",
+        "line": 11,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/derivatives.json",
+        "line": 14,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/manifest.json",
+        "line": 52,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/manifest.json",
+        "line": 89,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/derivatives.json",
+        "line": 102,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v1/INDICE-ENTREGA.md",
+        "line": 22,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/prova-reutilizacao/composition-report.json",
+        "line": 457,
+        "severity": "media"
+      },
+      {
+        "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/prova-reutilizacao/composition-report.json",
+        "line": 457,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/checklist-publicacao.json",
+        "line": 20,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/checklist-publicacao.json",
+        "line": 30,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/checklist-publicacao.json",
+        "line": 40,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/checklist-publicacao.json",
+        "line": 20,
+        "severity": "media"
+      },
+      {
+        "path": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/checklist-publicacao.json",
+        "line": 50,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 734,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1055,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1181,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1267,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1399,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1455,
+        "severity": "media"
+      },
+      {
+        "path": "05-review-portal/index.html",
+        "line": 1479,
+        "severity": "media"
+      }
+    ],
+    "chave_privada": [
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 688,
+        "severity": "critica"
+      }
+    ],
+    "url_autenticada": [
+      {
+        "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+        "line": 633,
+        "severity": "alta"
+      },
+      {
+        "path": "platform/README.md",
+        "line": 641,
+        "severity": "alta"
+      },
+      {
+        "path": "platform/tests/composition-validation.test.ts",
+        "line": 360,
+        "severity": "alta"
+      },
+      {
+        "path": "platform/tests/contract-corpus.ts",
+        "line": 213,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt",
+        "line": 3364,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt",
+        "line": 3365,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt",
+        "line": 3356,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt",
+        "line": 3357,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt",
+        "line": 3364,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt",
+        "line": 3365,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt",
+        "line": 3364,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt",
+        "line": 3365,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt",
+        "line": 3356,
+        "severity": "alta"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt",
+        "line": 3357,
+        "severity": "alta"
+      }
+    ],
+    "token_github_classico": [
+      {
+        "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py",
+        "line": 750,
+        "severity": "critica"
+      },
+      {
+        "path": "preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py",
+        "line": 650,
+        "severity": "critica"
+      }
+    ]
+  },
+  "emailDomains": {
+    "gmail.com": 5,
+    "example.com": 5,
+    "example.invalid": 2,
+    "github.com": 2,
+    "greensock.com": 1,
+    "marcasalao.local": 1,
+    "email.com": 1,
+    "melhorsalao.com.br": 1,
+    "b.com": 1,
+    "local..feat": 1
+  },
+  "uniqueEmails": 20,
+  "note": "Nenhum valor sensivel e impresso: apenas padrao, caminho e linha."
+}

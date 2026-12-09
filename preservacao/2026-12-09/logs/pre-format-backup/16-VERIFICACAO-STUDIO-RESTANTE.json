@@ -1,0 +1,10 @@
+{
+  "branch": "origin/backup/studio-restante-2026-12-08",
+  "prefixo": "preservacao/2026-12-08/studio-restante/",
+  "entradasManifesto": 6227,
+  "conferidasComSucesso": 6227,
+  "ausentesNaBranch": [],
+  "divergencias": [],
+  "bytesLidos": 72412188,
+  "sha256DoManifesto": "8e3bedec87cd1ebf0e844e55823addd116bd0bdd9a0f907adbca647c68896982"
+}

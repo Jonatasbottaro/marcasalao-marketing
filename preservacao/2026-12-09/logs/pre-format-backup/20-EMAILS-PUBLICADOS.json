@@ -1,0 +1,1198 @@
+{
+  "metodo": "git grep -I -n por ref, sem deduplicacao de blob entre refs",
+  "notaDeCorrecao": "A versao anterior deste arquivo deduplicava blobs e atribuia cada arquivo a primeira ref que o continha, o que fez origin/main parecer sem ocorrencias. Esta versao mede cada ref isoladamente.",
+  "dominiosConsiderados": [
+    "melhorsalao.com.br",
+    "gmail.com",
+    "marcasalao.local",
+    "github.com"
+  ],
+  "refsAuditadas": [
+    "origin/backup/hf004-dirty-2026-12-08",
+    "origin/backup/i001-pr40-dirty-2026-12-08",
+    "origin/backup/i006-rec41-2026-12-08",
+    "origin/backup/i041-index-2026-12-08",
+    "origin/backup/main-dirty-2026-12-08",
+    "origin/backup/n003-dirty-2026-12-08",
+    "origin/backup/n003-head-2026-12-08",
+    "origin/backup/orphan-i008-2026-12-08",
+    "origin/backup/orphan-i009-2026-12-08",
+    "origin/backup/pre-format-2026-12-08",
+    "origin/backup/qoder-continuity-2026-12-08",
+    "origin/backup/r42-dirty-2026-12-08",
+    "origin/backup/sim-i006-compat-2026-12-08",
+    "origin/backup/studio-restante-2026-12-08",
+    "origin/docs/restauracao-pos-formatacao-2026-12-08",
+    "origin/feat/hf-first-01-studio-functional",
+    "origin/feat/r42-presets-comerciais",
+    "origin/main"
+  ],
+  "refsComOcorrencia": [
+    "origin/backup/hf004-dirty-2026-12-08",
+    "origin/backup/i001-pr40-dirty-2026-12-08",
+    "origin/backup/i006-rec41-2026-12-08",
+    "origin/backup/i041-index-2026-12-08",
+    "origin/backup/main-dirty-2026-12-08",
+    "origin/backup/n003-dirty-2026-12-08",
+    "origin/backup/n003-head-2026-12-08",
+    "origin/backup/orphan-i008-2026-12-08",
+    "origin/backup/orphan-i009-2026-12-08",
+    "origin/backup/pre-format-2026-12-08",
+    "origin/backup/qoder-continuity-2026-12-08",
+    "origin/backup/r42-dirty-2026-12-08",
+    "origin/backup/sim-i006-compat-2026-12-08",
+    "origin/backup/studio-restante-2026-12-08",
+    "origin/docs/restauracao-pos-formatacao-2026-12-08",
+    "origin/feat/hf-first-01-studio-functional",
+    "origin/feat/r42-presets-comerciais",
+    "origin/main"
+  ],
+  "totalDeOcorrenciasPorEnderecoMascarado": {
+    "jon************@gmail.com": 1000,
+    "git*@github.com": 880,
+    "nor****@github.com": 148,
+    "con****@melhorsalao.com.br": 101,
+    "mul**********@gmail.com": 72,
+    "mar*********@gmail.com": 54,
+    "pro*********@gmail.com": 18,
+    "mui**********@gmail.com": 18,
+    "rel************@marcasalao.local": 4
+  },
+  "porRef": {
+    "origin/backup/hf004-dirty-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/i001-pr40-dirty-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/i006-rec41-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/i041-index-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/main-dirty-2026-12-08": {
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/n003-dirty-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/n003-head-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/orphan-i008-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/orphan-i009-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/pre-format-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 16,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/staged-vs-head.patch",
+          "preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md",
+          "preservacao/2026-12-08/logs/i006/pr41-files.json",
+          "preservacao/2026-12-08/logs/i011/i041-files.json"
+        ]
+      },
+      "git*@github.com": {
+        "ocorrencias": 440,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/a02/pr-36.json",
+          "preservacao/2026-12-08/logs/a02/pr-37.json",
+          "preservacao/2026-12-08/logs/a02/pr-38.json",
+          "preservacao/2026-12-08/logs/a02/repo.json",
+          "preservacao/2026-12-08/logs/a02/retarget-37.json",
+          "preservacao/2026-12-08/logs/a02/retarget-38.json",
+          "preservacao/2026-12-08/logs/hf005/github-repo-default-branch.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-body-update-round2.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-meta-now.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-meta-updated.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-body-update-round2.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-meta-now.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-meta-updated.json",
+          "preservacao/2026-12-08/logs/hf005/pr38-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr38-meta-final.json",
+          "preservacao/2026-12-08/logs/i004/pulls-open.json",
+          "preservacao/2026-12-08/logs/i006/pr-41-now.json",
+          "preservacao/2026-12-08/logs/i006/pr-50-now.json",
+          "preservacao/2026-12-08/logs/i006/pr-docs.json",
+          "preservacao/2026-12-08/logs/i008/i008-open-prs.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr-final.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr39.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr40.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr41-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr41-v2.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr44.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr45.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr46-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr47-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr48.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr49-2.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr49.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr50-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr41.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr46.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr47.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr49.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr50.json",
+          "preservacao/2026-12-08/logs/i008/i008-repo.json",
+          "preservacao/2026-12-08/logs/i008/pr41-full.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-41.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-46.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-47.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-49.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-50.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr48.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr49-recheck.json",
+          "preservacao/2026-12-08/logs/i009/i009-repo.json",
+          "preservacao/2026-12-08/logs/i009/i009-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-draft-off.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-me-repo-perms.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-repo.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-41.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-46.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-47.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-49.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-50.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr49-recheck.json",
+          "preservacao/2026-12-08/logs/i011/i011-timeline49.json",
+          "preservacao/2026-12-08/logs/i011/i011A-antes-47.json",
+          "preservacao/2026-12-08/logs/i011/i011A-depois-47.json",
+          "preservacao/2026-12-08/logs/i011/i011A-depois-49.json",
+          "preservacao/2026-12-08/logs/i011/i011A-retarget.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-antes.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-final.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-antes.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-final.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pre-merge.json",
+          "preservacao/2026-12-08/logs/i011/i011Z-pr47.json",
+          "preservacao/2026-12-08/logs/i011/i011Z-pr49.json",
+          "preservacao/2026-12-08/logs/i011/i041-pr-after.json",
+          "preservacao/2026-12-08/logs/i011/i041-pr.json",
+          "preservacao/2026-12-08/logs/i011/i049A-patch-base.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr-preflight-1.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr-preflight-2.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr49-final.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr49.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049A-repo.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr41-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr49-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr50-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i012/patch-body-response.json",
+          "preservacao/2026-12-08/logs/i012/pos-pr41.json",
+          "preservacao/2026-12-08/logs/i012/pos-pr50.json",
+          "preservacao/2026-12-08/logs/i012/pr41-final.json",
+          "preservacao/2026-12-08/logs/i012/pr41-now.json",
+          "preservacao/2026-12-08/logs/i012/preflight-pr41.json",
+          "preservacao/2026-12-08/logs/i012/preflight-pr50.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-body-etapaA-resposta.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-estados-221xZ.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-patch-response.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-pos-undraft.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr51-pos-undraft.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr51-pre-221xZ.json",
+          "preservacao/2026-12-08/logs/i014/preflight-merge-52.json",
+          "preservacao/2026-12-08/logs/n002/pr-patch-response.json",
+          "preservacao/2026-12-08/logs/n003/pr40-now.json",
+          "preservacao/2026-12-08/logs/n003/prs-all-v3.json",
+          "preservacao/2026-12-08/logs/n003/prs-open-final.json",
+          "preservacao/2026-12-08/logs/n003/prs-open-v3.json",
+          "preservacao/2026-12-08/logs/n003/prs-open.json"
+        ]
+      },
+      "jon************@gmail.com": {
+        "ocorrencias": 500,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/hf005/run-46404949312.json",
+          "preservacao/2026-12-08/logs/hf005/run-46404959056.json",
+          "preservacao/2026-12-08/logs/hf005/run-46405173143.json",
+          "preservacao/2026-12-08/logs/hf005/run-46405185132.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410687632.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410696531.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410696561.json",
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json",
+          "preservacao/2026-12-08/logs/i006/pr41-head-runs.json",
+          "preservacao/2026-12-08/logs/i008/i008-render-runs-history.json",
+          "preservacao/2026-12-08/logs/i008/pr41-commits.json",
+          "preservacao/2026-12-08/logs/i009/i009-BASEBRANCH49-68761d8b4.json",
+          "preservacao/2026-12-08/logs/i009/i009-branch-50.json",
+          "preservacao/2026-12-08/logs/i009/i009-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-mergecommit.txt",
+          "preservacao/2026-12-08/logs/i010/i010-pos-branch46.json",
+          "preservacao/2026-12-08/logs/i010/raw-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/i011-47-checksuites.json",
+          "preservacao/2026-12-08/logs/i011/i011-47-commits.json",
+          "preservacao/2026-12-08/logs/i011/i011-47-runs.json",
+          "preservacao/2026-12-08/logs/i011/i011-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i011A-ghmerge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-46merge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-main-commit.json",
+          "preservacao/2026-12-08/logs/i011/i011B-run-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i041-commits.json",
+          "preservacao/2026-12-08/logs/i011/i049B-merge-commit.json",
+          "preservacao/2026-12-08/logs/i011/i049B-run-poll.json",
+          "preservacao/2026-12-08/logs/i011/i049B-runs-main.json",
+          "preservacao/2026-12-08/logs/i012-posmerge/runs-live.json",
+          "preservacao/2026-12-08/logs/i013/i013-antiga-run-47202266771.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json",
+          "preservacao/2026-12-08/logs/n003/checks-suites-6e8c125.json",
+          "preservacao/2026-12-08/logs/n003/run-46890133233.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505463.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505478.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505494.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505495.json",
+          "preservacao/2026-12-08/logs/pre-format-backup/03-INVENTARIO-STASHES.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "nor****@github.com": {
+        "ocorrencias": 74,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json",
+          "preservacao/2026-12-08/logs/i009/RELATORIO-I-009-PREPARACAO-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i010/RELATORIO-I-010-INTEGRACAO-46-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i010/i010-mergecommit.txt",
+          "preservacao/2026-12-08/logs/i010/raw-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-FECHAMENTO-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/i011-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i011A-ghmerge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-46merge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-main-commit.json",
+          "preservacao/2026-12-08/logs/i011/i011B-run-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i049B-merge-commit.json",
+          "preservacao/2026-12-08/logs/i011/i049B-run-poll.json",
+          "preservacao/2026-12-08/logs/i011/i049B-runs-main.json",
+          "preservacao/2026-12-08/logs/i012-posmerge/runs-live.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      },
+      "rel************@marcasalao.local": {
+        "ocorrencias": 2,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json"
+        ]
+      }
+    },
+    "origin/backup/qoder-continuity-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/r42-dirty-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/sim-i006-compat-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/backup/studio-restante-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 16,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md",
+          "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/staged-vs-head.patch",
+          "preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md",
+          "preservacao/2026-12-08/logs/i006/pr41-files.json",
+          "preservacao/2026-12-08/logs/i011/i041-files.json"
+        ]
+      },
+      "git*@github.com": {
+        "ocorrencias": 440,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/a02/pr-36.json",
+          "preservacao/2026-12-08/logs/a02/pr-37.json",
+          "preservacao/2026-12-08/logs/a02/pr-38.json",
+          "preservacao/2026-12-08/logs/a02/repo.json",
+          "preservacao/2026-12-08/logs/a02/retarget-37.json",
+          "preservacao/2026-12-08/logs/a02/retarget-38.json",
+          "preservacao/2026-12-08/logs/hf005/github-repo-default-branch.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-body-update-round2.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-meta-now.json",
+          "preservacao/2026-12-08/logs/hf005/pr36-meta-updated.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-body-update-round2.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-meta-now.json",
+          "preservacao/2026-12-08/logs/hf005/pr37-meta-updated.json",
+          "preservacao/2026-12-08/logs/hf005/pr38-after-renderer-fix.json",
+          "preservacao/2026-12-08/logs/hf005/pr38-meta-final.json",
+          "preservacao/2026-12-08/logs/i004/pulls-open.json",
+          "preservacao/2026-12-08/logs/i006/pr-41-now.json",
+          "preservacao/2026-12-08/logs/i006/pr-50-now.json",
+          "preservacao/2026-12-08/logs/i006/pr-docs.json",
+          "preservacao/2026-12-08/logs/i008/i008-open-prs.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr-final.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr39.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr40.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr41-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr41-v2.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr44.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr45.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr46-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr47-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr48.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr49-2.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr49.json",
+          "preservacao/2026-12-08/logs/i008/i008-pr50-3.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr41.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr46.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr47.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr49.json",
+          "preservacao/2026-12-08/logs/i008/i008-refresh-pr50.json",
+          "preservacao/2026-12-08/logs/i008/i008-repo.json",
+          "preservacao/2026-12-08/logs/i008/pr41-full.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-41.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-46.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-47.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-49.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr-50.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr48.json",
+          "preservacao/2026-12-08/logs/i009/i009-pr49-recheck.json",
+          "preservacao/2026-12-08/logs/i009/i009-repo.json",
+          "preservacao/2026-12-08/logs/i009/i009-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-FINAL-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-draft-off.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-me-repo-perms.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-pr-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-pos-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-41.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-49.json",
+          "preservacao/2026-12-08/logs/i010/i010-pr-50.json",
+          "preservacao/2026-12-08/logs/i010/i010-repo.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-41.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-46.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-47.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-49.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr-50.json",
+          "preservacao/2026-12-08/logs/i011/i011-pr49-recheck.json",
+          "preservacao/2026-12-08/logs/i011/i011-timeline49.json",
+          "preservacao/2026-12-08/logs/i011/i011A-antes-47.json",
+          "preservacao/2026-12-08/logs/i011/i011A-depois-47.json",
+          "preservacao/2026-12-08/logs/i011/i011A-depois-49.json",
+          "preservacao/2026-12-08/logs/i011/i011A-retarget.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-antes.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr47-final.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-antes.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr49-final.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i011/i011B-pre-merge.json",
+          "preservacao/2026-12-08/logs/i011/i011Z-pr47.json",
+          "preservacao/2026-12-08/logs/i011/i011Z-pr49.json",
+          "preservacao/2026-12-08/logs/i011/i041-pr-after.json",
+          "preservacao/2026-12-08/logs/i011/i041-pr.json",
+          "preservacao/2026-12-08/logs/i011/i049A-patch-base.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr-preflight-1.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr-preflight-2.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr49-final.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr49.json",
+          "preservacao/2026-12-08/logs/i011/i049A-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049A-repo.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr41-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr41-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr49-depois.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr50-antes.json",
+          "preservacao/2026-12-08/logs/i011/i049B-pr50-depois.json",
+          "preservacao/2026-12-08/logs/i012/patch-body-response.json",
+          "preservacao/2026-12-08/logs/i012/pos-pr41.json",
+          "preservacao/2026-12-08/logs/i012/pos-pr50.json",
+          "preservacao/2026-12-08/logs/i012/pr41-final.json",
+          "preservacao/2026-12-08/logs/i012/pr41-now.json",
+          "preservacao/2026-12-08/logs/i012/preflight-pr41.json",
+          "preservacao/2026-12-08/logs/i012/preflight-pr50.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-body-etapaA-resposta.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-estados-221xZ.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-patch-response.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr50-pos-undraft.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr51-pos-undraft.json",
+          "preservacao/2026-12-08/logs/i013/i013-pr51-pre-221xZ.json",
+          "preservacao/2026-12-08/logs/i014/preflight-merge-52.json",
+          "preservacao/2026-12-08/logs/n002/pr-patch-response.json",
+          "preservacao/2026-12-08/logs/n003/pr40-now.json",
+          "preservacao/2026-12-08/logs/n003/prs-all-v3.json",
+          "preservacao/2026-12-08/logs/n003/prs-open-final.json",
+          "preservacao/2026-12-08/logs/n003/prs-open-v3.json",
+          "preservacao/2026-12-08/logs/n003/prs-open.json"
+        ]
+      },
+      "jon************@gmail.com": {
+        "ocorrencias": 500,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/hf005/run-46404949312.json",
+          "preservacao/2026-12-08/logs/hf005/run-46404959056.json",
+          "preservacao/2026-12-08/logs/hf005/run-46405173143.json",
+          "preservacao/2026-12-08/logs/hf005/run-46405185132.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410687632.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410696531.json",
+          "preservacao/2026-12-08/logs/hf005/run-46410696561.json",
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json",
+          "preservacao/2026-12-08/logs/i006/pr41-head-runs.json",
+          "preservacao/2026-12-08/logs/i008/i008-render-runs-history.json",
+          "preservacao/2026-12-08/logs/i008/pr41-commits.json",
+          "preservacao/2026-12-08/logs/i009/i009-BASEBRANCH49-68761d8b4.json",
+          "preservacao/2026-12-08/logs/i009/i009-branch-50.json",
+          "preservacao/2026-12-08/logs/i009/i009-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-38.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-40.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-46.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-47.json",
+          "preservacao/2026-12-08/logs/i010/i010-hw-timeline-48.json",
+          "preservacao/2026-12-08/logs/i010/i010-mergecommit.txt",
+          "preservacao/2026-12-08/logs/i010/i010-pos-branch46.json",
+          "preservacao/2026-12-08/logs/i010/raw-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/i011-47-checksuites.json",
+          "preservacao/2026-12-08/logs/i011/i011-47-commits.json",
+          "preservacao/2026-12-08/logs/i011/i011-47-runs.json",
+          "preservacao/2026-12-08/logs/i011/i011-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i011A-ghmerge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-46merge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-main-commit.json",
+          "preservacao/2026-12-08/logs/i011/i011B-run-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i041-commits.json",
+          "preservacao/2026-12-08/logs/i011/i049B-merge-commit.json",
+          "preservacao/2026-12-08/logs/i011/i049B-run-poll.json",
+          "preservacao/2026-12-08/logs/i011/i049B-runs-main.json",
+          "preservacao/2026-12-08/logs/i012-posmerge/runs-live.json",
+          "preservacao/2026-12-08/logs/i013/i013-antiga-run-47202266771.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json",
+          "preservacao/2026-12-08/logs/n003/checks-suites-6e8c125.json",
+          "preservacao/2026-12-08/logs/n003/run-46890133233.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505463.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505478.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505494.json",
+          "preservacao/2026-12-08/logs/n003/run-46895505495.json",
+          "preservacao/2026-12-08/logs/pre-format-backup/03-INVENTARIO-STASHES.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "nor****@github.com": {
+        "ocorrencias": 74,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json",
+          "preservacao/2026-12-08/logs/i009/RELATORIO-I-009-PREPARACAO-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i010/RELATORIO-I-010-INTEGRACAO-46-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i010/i010-mergecommit.txt",
+          "preservacao/2026-12-08/logs/i010/raw-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-FECHAMENTO-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md",
+          "preservacao/2026-12-08/logs/i011/i011-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i011A-ghmerge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-46merge.json",
+          "preservacao/2026-12-08/logs/i011/i011B-branch-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-main-commit.json",
+          "preservacao/2026-12-08/logs/i011/i011B-run-main.json",
+          "preservacao/2026-12-08/logs/i011/i011B-runs-main.json",
+          "preservacao/2026-12-08/logs/i011/i049B-merge-commit.json",
+          "preservacao/2026-12-08/logs/i011/i049B-run-poll.json",
+          "preservacao/2026-12-08/logs/i011/i049B-runs-main.json",
+          "preservacao/2026-12-08/logs/i012-posmerge/runs-live.json",
+          "preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      },
+      "rel************@marcasalao.local": {
+        "ocorrencias": 2,
+        "arquivos": [
+          "preservacao/2026-12-08/logs/i006-ci/runs_main_push.json"
+        ]
+      }
+    },
+    "origin/docs/restauracao-pos-formatacao-2026-12-08": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/feat/hf-first-01-studio-functional": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/feat/r42-presets-comerciais": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    },
+    "origin/main": {
+      "con****@melhorsalao.com.br": {
+        "ocorrencias": 5,
+        "arquivos": [
+          "docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md",
+          "docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md",
+          "docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md"
+        ]
+      },
+      "mar*********@gmail.com": {
+        "ocorrencias": 3,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MARCA-SALAO.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md"
+        ]
+      },
+      "mui**********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md"
+        ]
+      },
+      "mul**********@gmail.com": {
+        "ocorrencias": 4,
+        "arquivos": [
+          "docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md",
+          "docs/hermes/2026-10-18/GUIA-COMPLETO.md",
+          "docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md"
+        ]
+      },
+      "pro*********@gmail.com": {
+        "ocorrencias": 1,
+        "arquivos": [
+          "04-legendas/roteiro_demo_link_agendamento.md"
+        ]
+      }
+    }
+  }
+}

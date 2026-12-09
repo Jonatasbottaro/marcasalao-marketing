@@ -1,0 +1,58 @@
+{
+  "commit": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+  "gitattributesNaBranch": ".gitattributes",
+  "coreAutocrlfDoClone": "true",
+  "divergenciasTestadas": 399,
+  "byteExatasAposCheckout": 392,
+  "aindaDivergentes": [
+    {
+      "path": "logs/i008/i008-stack-table.txt",
+      "sha256_esperado": "7651c17d4830e2f6345ff64a6314e19fb1022fc0e721b1edd990e4fb82c6f097",
+      "sha256_checkout": "49c5d5efa0bdcc83dce503be27350184a0e55c325a010e2524b5c04dac5ab5d8",
+      "bytes_esperados": 2841,
+      "bytes_checkout": 2877
+    },
+    {
+      "path": "logs/i008/i008-transfer.txt",
+      "sha256_esperado": "2c6f25c7fd92451c89adf387ef3b1c386a144bbdbdfc1177eb4e12bc6d0a866c",
+      "sha256_checkout": "5fd86b410e7402d23cb2beeeaf06d5fed9524917b1a04fb25e8710f28443529e",
+      "bytes_esperados": 5723,
+      "bytes_checkout": 5794
+    },
+    {
+      "path": "logs/mkt-final-00/l/suites-reload.jsonl",
+      "sha256_esperado": "48c77f09f23f32ef6c3546ad9fac2fb5451e198d903d858e0bf3c8676c5a1c07",
+      "sha256_checkout": "1417e85c850872be0570c947945dc62caf059e61228de5b124cbe456224e0257",
+      "bytes_esperados": 7340,
+      "bytes_checkout": 7344
+    },
+    {
+      "path": "logs/n003/clean-run-meta.txt",
+      "sha256_esperado": "c2c92588528ee2760b595d42906cd8fce0e06dbe79fbe62299cd657dff7dad56",
+      "sha256_checkout": "a957ab72865bbec0bb53a2b183c90c45e5e0ae83ee2c56e8ed0e05935c9d692f",
+      "bytes_esperados": 175,
+      "bytes_checkout": 178
+    },
+    {
+      "path": "logs/pre-format-backup/01-INVENTARIO-GIT.md",
+      "sha256_esperado": "3dc3ab677000c85114531ea82b320b68f71cc7bcb6c8394bac11e41b0946908f",
+      "sha256_checkout": "52270b7b35d126b8b571aee92aaaa993e46451feffb306a4dea9f2156b1319b2",
+      "bytes_esperados": 15506,
+      "bytes_checkout": 15699
+    },
+    {
+      "path": "logs/r42/fases/G-evidencia/gates.txt",
+      "sha256_esperado": "a725999b0b72050727f6953f04fe4c830ea2cbdd4b7c3f4e4c6fd6eb99bd3a43",
+      "sha256_checkout": "8661e8475a1c3895463d92037ebdb76f9e94f210a5753cb887ba09d5ec1e58a8",
+      "bytes_esperados": 1547,
+      "bytes_checkout": 1564
+    },
+    {
+      "path": "logs/r42/runs/2026-12-07T1723Z-Q03-N.0-fast.txt",
+      "sha256_esperado": "18017c2cd58c60ecd7b3f2d39ed86e87a2a3054b2c16967d8f71b321099437fd",
+      "sha256_checkout": "9be9519e62a362d54b7f696ee1710f3cffb7df4241f4ec790b489f8c827cc63c",
+      "bytes_esperados": 502,
+      "bytes_checkout": 506
+    }
+  ]
+}

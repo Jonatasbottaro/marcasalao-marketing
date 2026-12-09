@@ -1,0 +1,716 @@
+{
+  "candidatos": 4710,
+  "textoVarrido": 4020,
+  "binariosIgnorados": 690,
+  "contagemPorPadrao": {
+    "authorization_header": 82,
+    "token_github_classico": 2,
+    "atribuicao_segredo": 4
+  },
+  "hits": [
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371123.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371123.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371123.sanitized.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371354.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371354.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502371354.sanitized.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502417805.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502417805.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502417805.sanitized.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502418084.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502418084.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141502418084.sanitized.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498478.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498478.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498478.sanitized.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498688.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498688.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141603498688.sanitized.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141637153884.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141637153884.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141637154228.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141637154228.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141647943516.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141647943516.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141647943849.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141647943849.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141655441146.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141655441146.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141655441394.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141655441394.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703621756.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703621756.log.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703622196.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703622196.log.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703631277.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/job-141703631277.log.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/pr36-ubuntu-46354601009.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/pr37-new-141636615054.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/pr37-new-141636615054.sanitized.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/pr37-new-141636615429.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/pr37-new-141636615429.sanitized.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/run-46410687632-job-141820504538-failed.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "hf005/run-46410687632-job-141820504538-failed.raw.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i004/hf007-ubuntu-fail.log",
+      "linha": 93,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i013/i013-antiga-job-144596829318-ubuntu-sucesso.log",
+      "linha": 91,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i013/i013-antiga-job-144596829841-windows-falho.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i013/i013-rerun-job-144626127163-windows-sucesso.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i014/ci-astryx-windows-pr-47246721310.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i016/ci-ubuntu-47350241494.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i016/ci-ubuntu-render-bcdffdd.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i016/ci-ubuntu-render-cdd8663.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "i016/ci-windows-render-cdd8663.log",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "mkt-final-00/l/varredura-30.log",
+      "linha": 5,
+      "padrao": "token_github_classico",
+      "severidade": "alta",
+      "tamanhoMatch": 25
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "n002/ci-job-143148847944.log",
+      "linha": 91,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "n002/ci-job-143148848946.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "op20/app.log",
+      "linha": 66,
+      "padrao": "atribuicao_segredo",
+      "severidade": "media",
+      "tamanhoMatch": 18
+    },
+    {
+      "alvo": ".workspace/logs",
+      "rel": "qoder-context/context-state.json",
+      "linha": 196,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 22
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/astryx-fail.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/c2c3-22bdb80-ubuntu.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/c2c3-85dd55c-ubuntu.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/c2c3-ubuntu.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-bashfix-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-diag-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-diag-win2.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-fix-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-node24-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-node26-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-pydiag-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "hf005/hf-c1-stdout-win.log",
+      "linha": 80,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i008/gate_detail.py",
+      "linha": 56,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 21
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i012/watch-ci.sh",
+      "linha": 6,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 21
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i012/watch-close.sh",
+      "linha": 9,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 21
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i012/watch-postmerge-ci.sh",
+      "linha": 9,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 21
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i013/job-144596829841.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "i013/job-46324440913-windows.log",
+      "linha": 78,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/breaker-status.json",
+      "linha": 20,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 23
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/breaker-status.json",
+      "linha": 54,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 22
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/breaker-status.json",
+      "linha": 71,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 25
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/cand-breaker-status.json",
+      "linha": 20,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 23
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/cand-breaker-status.json",
+      "linha": 54,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 22
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/cand-breaker-status.json",
+      "linha": 71,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 25
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/cand-history-read.json",
+      "linha": 115,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 23
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "m/cand-history-read.json",
+      "linha": 244,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 23
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "mktbackup/varre_segredos.py",
+      "linha": 38,
+      "padrao": "token_github_classico",
+      "severidade": "alta",
+      "tamanhoMatch": 40
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "op20/browser-homolog.cjs",
+      "linha": 17,
+      "padrao": "atribuicao_segredo",
+      "severidade": "media",
+      "tamanhoMatch": 21
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "op21/prehydration-guard.cjs",
+      "linha": 11,
+      "padrao": "atribuicao_segredo",
+      "severidade": "media",
+      "tamanhoMatch": 29
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "op22/setup-action.yml",
+      "linha": 5,
+      "padrao": "atribuicao_segredo",
+      "severidade": "media",
+      "tamanhoMatch": 19
+    },
+    {
+      "alvo": ".workspace/tmp",
+      "rel": "op22/logs/ubuntu-render-real.log",
+      "linha": 94,
+      "padrao": "authorization_header",
+      "severidade": "media",
+      "tamanhoMatch": 20
+    }
+  ]
+}

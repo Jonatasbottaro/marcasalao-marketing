@@ -1,0 +1,368 @@
+{
+  "PRINCIPAL": {
+    "caminho": "<RAIZ>",
+    "modificados": 3,
+    "naoRastreados": 7,
+    "exemplosMod": [
+      "05-review-portal/index.html",
+      "05-review-portal/portal-data.json",
+      "tools/render_local.py"
+    ],
+    "exemplosNaoRast": [
+      ".qoder/",
+      "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/",
+      "04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+      "04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+      "04-legendas/ns001_roteiro_001_v2_studio_bella.srt",
+      "04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt",
+      "skills-lock.json"
+    ],
+    "erro": ""
+  },
+  "backup-f00c": {
+    "caminho": "<RAIZ>/.workspace/worktrees/backup-f00c",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "backup-i041": {
+    "caminho": "<RAIZ>/.workspace/worktrees/backup-i041",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "backup-tree": {
+    "caminho": "<RAIZ>/.workspace/worktrees/backup-tree",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "f00": {
+    "caminho": "<RAIZ>/.workspace/worktrees/f00",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "f00c": {
+    "caminho": "<RAIZ>/.workspace/worktrees/f00c",
+    "modificados": 8,
+    "naoRastreados": 27,
+    "exemplosMod": [
+      "docs/README.md",
+      "docs/arquitetura-fabrica.md",
+      "docs/contexto/ESTADO-ATUAL.md",
+      "docs/governanca/MAPA-DOCUMENTAL.md",
+      "docs/guia-operacional-titular.md",
+      "docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md",
+      "tools/run_tests.py",
+      "tools/tests/test_run_tests.py"
+    ],
+    "exemplosNaoRast": [
+      "docs/continuidade/",
+      "docs/operacao/QODER-RUNBOOK.md",
+      "schemas/qoder-continuity-runner-report.schema.json",
+      "schemas/qoder-foundation-attestation-revocation.schema.json",
+      "schemas/qoder-foundation-attestation.schema.json",
+      "schemas/qoder-foundation-backlog.schema.json",
+      "schemas/qoder-foundation-blockers.schema.json",
+      "schemas/qoder-foundation-control-plane.schema.json",
+      "schemas/qoder-foundation-history.schema.json",
+      "schemas/qoder-foundation-runlock.schema.json"
+    ],
+    "erro": ""
+  },
+  "f00r": {
+    "caminho": "<RAIZ>/.workspace/worktrees/f00r",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "hf001": {
+    "caminho": "<RAIZ>/.workspace/worktrees/hf001",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "hf004": {
+    "caminho": "<RAIZ>/.workspace/worktrees/hf004",
+    "modificados": 3,
+    "naoRastreados": 0,
+    "exemplosMod": [
+      "04-legendas/calendario-editorial.json",
+      "05-review-portal/index.html",
+      "05-review-portal/portal-data.json"
+    ],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "hf005": {
+    "caminho": "<RAIZ>/.workspace/worktrees/hf005",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "hf006": {
+    "caminho": "<RAIZ>/.workspace/worktrees/hf006",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "hf01": {
+    "caminho": "<RAIZ>/.workspace/worktrees/hf01",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i001": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i001",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i001-pr40": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i001-pr40",
+    "modificados": 1,
+    "naoRastreados": 0,
+    "exemplosMod": [
+      "docs/guia-painel-video-studio.md"
+    ],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i005": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i005",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i006-compat": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i006-compat",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i006-docs": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i006-docs",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i006-post48": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i006-post48",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i006-pr49": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i006-pr49",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i006-rec41": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i006-rec41",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i008-stack": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i008-stack",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i009-tree": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i009-tree",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i010-main": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i010-main",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i011-s47": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i011-s47",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "i041-tree": {
+    "caminho": "<RAIZ>/.workspace/worktrees/i041-tree",
+    "modificados": 27,
+    "naoRastreados": 0,
+    "exemplosMod": [
+      ".github/workflows/local-render-validation.yml",
+      ".github/workflows/platform-validation.yml",
+      ".github/workflows/studio-frontend-ci.yml",
+      ".github/workflows/video-preview.yml",
+      "docs/arquitetura-fabrica.md",
+      "docs/auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md",
+      "docs/auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md",
+      "docs/auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md"
+    ],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "n001": {
+    "caminho": "<RAIZ>/.workspace/worktrees/n001",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "n003": {
+    "caminho": "<RAIZ>/.workspace/worktrees/n003",
+    "modificados": 13,
+    "naoRastreados": 0,
+    "exemplosMod": [
+      "tools/derivative_formats.py",
+      "tools/editorial_qa.py",
+      "tools/factory_cli.py",
+      "tools/preset_runner.py",
+      "tools/publish_pack.py",
+      "tools/release_audit.py",
+      "tools/tenant_validator.py",
+      "tools/tests/test_derivative_formats.py"
+    ],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "n004": {
+    "caminho": "<RAIZ>/.workspace/worktrees/n004",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "ns001-hf-v11": {
+    "caminho": "<RAIZ>/.workspace/worktrees/ns001-hf-v11",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "ns001-v29": {
+    "caminho": "<RAIZ>/.workspace/worktrees/ns001-v29",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "ns001-v291": {
+    "caminho": "<RAIZ>/.workspace/worktrees/ns001-v291",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "ns001v2": {
+    "caminho": "<RAIZ>/.workspace/worktrees/ns001v2",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "op24": {
+    "caminho": "<RAIZ>/.workspace/worktrees/op24",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "op26": {
+    "caminho": "<RAIZ>/.workspace/worktrees/op26",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "r4": {
+    "caminho": "<RAIZ>/.workspace/worktrees/r4",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "r41": {
+    "caminho": "<RAIZ>/.workspace/worktrees/r41",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  },
+  "r42": {
+    "caminho": "<RAIZ>/.workspace/worktrees/r42",
+    "modificados": 2,
+    "naoRastreados": 2,
+    "exemplosMod": [
+      "platform/src/preset-media-verify.ts",
+      "platform/tests/preset-media-verify.test.ts"
+    ],
+    "exemplosNaoRast": [
+      "tools/ci_studio_preset_flow_ui_proof.py",
+      "tools/ci_studio_preset_negative_proof.py"
+    ],
+    "erro": ""
+  },
+  "restore-doc": {
+    "caminho": "<RAIZ>/.workspace/worktrees/restore-doc",
+    "modificados": 0,
+    "naoRastreados": 0,
+    "exemplosMod": [],
+    "exemplosNaoRast": [],
+    "erro": ""
+  }
+}

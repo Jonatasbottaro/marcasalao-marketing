@@ -1,0 +1,1121 @@
+{
+  "arquivosNaoPublicados": 3382,
+  "arquivosTextoVarridos": 2683,
+  "arquivosBinariosNaoVarridos": 699,
+  "contagemPorPadrao": {
+    "telefone_br": 925,
+    "cpf": 347,
+    "caminho_absoluto_estacao": 3
+  },
+  "arquivosComAlgumHit": 348,
+  "emailsDistintos": 0,
+  "dominiosDeEmail": {},
+  "maiorCaminhoDestino": 253,
+  "maiorCaminhoDestinoRelativo": "preservacao/2026-12-08/studio-restante/i006-rec41/works/t-mf-video/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-video-video-instagram-reels-video-instagram-reels-video-t-mf-video-video-instagram-reels-video-beats-execution-report.json",
+  "arquivosComHit": {
+    "hf001/export-status/208099ae1303f8a9.json": {
+      "telefone_br": 9
+    },
+    "hf001/export-status/20ae804a4c395a59.json": {
+      "telefone_br": 9
+    },
+    "hf001/export-status/21ca29ef5b814265.json": {
+      "telefone_br": 3
+    },
+    "hf001/export-status/3bc44f1748709901.json": {
+      "telefone_br": 3
+    },
+    "hf001/export-status/3cae0fb71db94767.json": {
+      "telefone_br": 10
+    },
+    "hf001/export-status/4b41c672431f8c44.json": {
+      "telefone_br": 9
+    },
+    "hf001/export-status/5e9715b362e38a07.json": {
+      "telefone_br": 10
+    },
+    "hf001/export-status/6d00e0b24324431d.json": {
+      "telefone_br": 3
+    },
+    "hf001/export-status/748c77f04ef2ba3e.json": {
+      "telefone_br": 3
+    },
+    "hf001/export-status/85e782020513abc1.json": {
+      "telefone_br": 9
+    },
+    "hf001/export-status/e18da88eeee06bc9.json": {
+      "telefone_br": 2
+    },
+    "hf001/export-status/e7c0ad922acd6552.json": {
+      "telefone_br": 3
+    },
+    "hf001/export-status/fb961b332e7374c0.json": {
+      "telefone_br": 3,
+      "cpf": 3
+    },
+    "hf001/works/ci-hf-queue-work/deliveries/hyperframes/index.json": {
+      "telefone_br": 6
+    },
+    "hf001/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-101/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-104/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-106/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-107/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-110/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-114/review-state.json": {
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-14/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/index.json": {
+      "telefone_br": 9,
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 3
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-execution-report.json": {
+      "telefone_br": 11
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374.execution-package.json": {
+      "telefone_br": 5
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 2
+    },
+    "hf001/works/demo-marca-salao-2/deliveries/video/youtube-video-horizontal/execution-v1-95fb57df9751d27cc2b51de41b20c0d6871dfed19e15f99673d7dcb759fb6bbd-execution-report.json": {
+      "cpf": 2
+    },
+    "hf001/works/demo-marca-salao-2/review-state.json": {
+      "telefone_br": 4
+    },
+    "hf001/works/demo-marca-salao-23/media-library.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 4
+    },
+    "hf001/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-29/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-31/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-32/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-36/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-4/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-42/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-47/media-library.json": {
+      "telefone_br": 3,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-49/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-50/media-library.json": {
+      "cpf": 4
+    },
+    "hf001/works/demo-marca-salao-55/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-56/media-library.json": {
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-57/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-58/media-library.json": {
+      "cpf": 2
+    },
+    "hf001/works/demo-marca-salao-59/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-59/review-state.json": {
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-60/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-60/review-state.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-65/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-66/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-72/media-library.json": {
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao-74/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-8/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/demo-marca-salao-80/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-81/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-83/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-85/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-87/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-89/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao-9/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-93/media-library.json": {
+      "cpf": 3
+    },
+    "hf001/works/demo-marca-salao-96/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/demo-marca-salao/deliveries/video/facebook-reels-video/delivery-manifest.json": {
+      "telefone_br": 3
+    },
+    "hf001/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-execution-report.json": {
+      "telefone_br": 3
+    },
+    "hf001/works/demo-marca-salao/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/demo-marca-salao/deliveries/video/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/hf002-studio-proof/deliveries/hyperframes/index.json": {
+      "cpf": 3
+    },
+    "hf001/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf001/works/hf002-studio-proof/review-state.json": {
+      "cpf": 1
+    },
+    "hf001/works/hf005-interface-proof-v2/previews/instagram-reels-video.preview.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/t-mf-fail/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/t-mf-fail/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-fail-video-instagram-reels-video-instagram-reels-video-t-mf-fail-video-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf001/works/t-mf-fail/review-state.json": {
+      "cpf": 1
+    },
+    "hf001/works/t-mf-video/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/t-mf-video/deliveries/video/youtube-video-horizontal/execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87-execution-report.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/t-mf-video/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/t-mf-zip/deliveries/package/index.json": {
+      "cpf": 1
+    },
+    "hf001/works/t-mf-zip/deliveries/package/package-manifest.json": {
+      "cpf": 1
+    },
+    "hf001/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf001/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json": {
+      "cpf": 1
+    },
+    "hf001/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 2
+    },
+    "hf001/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json": {
+      "cpf": 2
+    },
+    "hf001/works/t-mf-zip/planning.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/t-mf-zip/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json": {
+      "telefone_br": 9
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 4
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 4
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf001/works/t-rc-test-revisao-draft-outda/review-state.json": {
+      "telefone_br": 12,
+      "cpf": 2
+    },
+    "hf004/export-status/07a04cec1ad9bd7e.json": {
+      "telefone_br": 9
+    },
+    "hf004/export-status/4c447db686dabd3d.json": {
+      "cpf": 10
+    },
+    "hf004/export-status/576b28b881d44339.json": {
+      "cpf": 9
+    },
+    "hf004/export-status/5e9715b362e38a07.json": {
+      "telefone_br": 10
+    },
+    "hf004/export-status/68a0b5a77c2b03a5.json": {
+      "telefone_br": 10
+    },
+    "hf004/export-status/8a31d43eacc0b5f2.json": {
+      "telefone_br": 10
+    },
+    "hf004/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "hf004/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "hf004/export-status/e58ca95677b8f07c.json": {
+      "telefone_br": 9,
+      "cpf": 9
+    },
+    "hf004/export-status/f24654d6276d8acd.json": {
+      "telefone_br": 10
+    },
+    "hf004/export-status/f6d03c4859cccea3.json": {
+      "cpf": 3
+    },
+    "hf004/export-status/fc02ebed0168911f.json": {
+      "cpf": 9
+    },
+    "hf004/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/index.json": {
+      "cpf": 9
+    },
+    "hf004/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 3
+    },
+    "hf004/works/hf004-native-e2e-20261128-170058-24420/deliveries/package/package-manifest.json": {
+      "cpf": 5
+    },
+    "hf004/works/hf004-native-e2e-20261128-170058-24420/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 6
+    },
+    "hf004/works/hf004-native-e2e-20261128-170342-19160/deliveries/package/index.json": {
+      "telefone_br": 2
+    },
+    "hf004/works/hf004-native-e2e-20261128-170342-19160/deliveries/package/package-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/hf004-native-e2e-20261128-170342-19160/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    },
+    "hf004/works/t-mf-fail/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 2,
+      "cpf": 2
+    },
+    "hf004/works/t-mf-fail/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-fail-video-instagram-reels-video-instagram-reels-video-t-mf-fail-video-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf004/works/t-mf-fail/review-state.json": {
+      "telefone_br": 1,
+      "cpf": 2
+    },
+    "hf004/works/t-mf-video/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/t-mf-video/deliveries/video/youtube-video-horizontal/execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87-execution-report.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/t-mf-video/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/t-mf-zip/deliveries/package/index.json": {
+      "cpf": 1
+    },
+    "hf004/works/t-mf-zip/deliveries/package/package-manifest.json": {
+      "cpf": 2
+    },
+    "hf004/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf004/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json": {
+      "cpf": 1
+    },
+    "hf004/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 2
+    },
+    "hf004/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json": {
+      "cpf": 2
+    },
+    "hf004/works/t-mf-zip/planning.json": {
+      "telefone_br": 2
+    },
+    "hf004/works/t-mf-zip/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/deliveries/package/index.json": {
+      "telefone_br": 2,
+      "cpf": 1
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json": {
+      "telefone_br": 7,
+      "cpf": 2
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 4
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 4
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf004/works/t-rc-test-revisao-draft-outda/review-state.json": {
+      "telefone_br": 10,
+      "cpf": 3
+    },
+    "hf005/export-status/5e9715b362e38a07.json": {
+      "telefone_br": 10
+    },
+    "hf005/export-status/70371f3cb76529f8.json": {
+      "telefone_br": 1
+    },
+    "hf005/export-status/88e3ce7c0e4844b4.json": {
+      "telefone_br": 9
+    },
+    "hf005/export-status/8eb790875bd01bea.json": {
+      "cpf": 9
+    },
+    "hf005/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "hf005/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "hf005/export-status/9c706f0f12844394.json": {
+      "telefone_br": 7,
+      "caminho_absoluto_estacao": 3
+    },
+    "hf005/export-status/e49230832b8874cf.json": {
+      "telefone_br": 11
+    },
+    "hf005/works/demo-marca-salao-11/media-library.json": {
+      "telefone_br": 3
+    },
+    "hf005/works/demo-marca-salao-14/drafts/carousel.request.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-14/drafts/video.request.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-14/media-library.json": {
+      "telefone_br": 5
+    },
+    "hf005/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/demo-marca-salao-19/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/demo-marca-salao-20/media-library.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    },
+    "hf005/works/demo-marca-salao-25/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-27/review-state.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-29/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-3/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-32/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/demo-marca-salao-38/media-library.json": {
+      "telefone_br": 4,
+      "cpf": 3
+    },
+    "hf005/works/demo-marca-salao-47/media-library.json": {
+      "telefone_br": 3,
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-49/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/demo-marca-salao-50/media-library.json": {
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-52/media-library.json": {
+      "cpf": 4
+    },
+    "hf005/works/demo-marca-salao-55/media-library.json": {
+      "telefone_br": 2,
+      "cpf": 2
+    },
+    "hf005/works/demo-marca-salao-56/media-library.json": {
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-58/media-library.json": {
+      "cpf": 2
+    },
+    "hf005/works/demo-marca-salao-59/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-59/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-59/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 1
+    },
+    "hf005/works/demo-marca-salao-6/media-library.json": {
+      "cpf": 3
+    },
+    "hf005/works/t-mf-carousel/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-fail/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/t-mf-fail/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-fail-video-instagram-reels-video-instagram-reels-video-t-mf-fail-video-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/t-mf-fail/review-state.json": {
+      "cpf": 1
+    },
+    "hf005/works/t-mf-imgreq-c/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-imgreq/media-library.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-mth-work/review-state.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-video/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-video/deliveries/video/youtube-video-horizontal/execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87-execution-report.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-mf-video/review-state.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/t-mf-zip/deliveries/package/package-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "hf005/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf005/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json": {
+      "cpf": 1
+    },
+    "hf005/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 2
+    },
+    "hf005/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json": {
+      "cpf": 2
+    },
+    "hf005/works/t-mf-zip/planning.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/t-rc-test-edicao-persiste-sal/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/t-rc-test-importacao-mp4-em-b/media-library.json": {
+      "telefone_br": 4
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/deliveries/package/index.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json": {
+      "telefone_br": 7
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 4,
+      "cpf": 1
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 4
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/t-rc-test-revisao-draft-outda/review-state.json": {
+      "telefone_br": 10,
+      "cpf": 1
+    },
+    "hf005/works/t-rc-test-source-media-range/media-library.json": {
+      "telefone_br": 2
+    },
+    "hf005/works/t-single3-e2e/deliveries/video/index.json": {
+      "cpf": 3
+    },
+    "hf005/works/t-single3-e2e/deliveries/video/youtube-shorts/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "hf005/works/t-single3-e2e/review-state.json": {
+      "cpf": 2
+    },
+    "hf005/works/t-single4-e2e/deliveries/video/index.json": {
+      "telefone_br": 3
+    },
+    "hf005/works/t-single4-e2e/deliveries/video/youtube-shorts/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "hf005/works/t-single4-e2e/review-state.json": {
+      "telefone_br": 1
+    },
+    "i005/export-status/2579811f5548a8cb.json": {
+      "telefone_br": 9
+    },
+    "i005/export-status/5a651b7776dab2c7.json": {
+      "telefone_br": 9
+    },
+    "i005/export-status/76521be2f7e6843d.json": {
+      "cpf": 9
+    },
+    "i005/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i005/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i005/export-status/a797d5c824ed8e8c.json": {
+      "cpf": 9
+    },
+    "i005/export-status/c92ddf1ac1383988.json": {
+      "telefone_br": 10,
+      "cpf": 10
+    },
+    "i005/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 2
+    },
+    "i005/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-execution-report.json": {
+      "telefone_br": 2
+    },
+    "i005/works/tq-mix-ms-17976/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 1
+    },
+    "i005/works/tq-rec-7656/deliveries/carousel/carousel-manifest.json": {
+      "telefone_br": 2
+    },
+    "i005/works/tq-rec-7656/review-state.json": {
+      "telefone_br": 3,
+      "cpf": 1
+    },
+    "i006-post48/export-status/707114efc88e7d61.json": {
+      "telefone_br": 1
+    },
+    "i006-post48/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i006-post48/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i006-post48/export-status/df3afef550aacc2c.json": {
+      "telefone_br": 9
+    },
+    "i006-rec41/export-status/086f056a741d873d.json": {
+      "cpf": 9
+    },
+    "i006-rec41/export-status/4ec708d923024b79.json": {
+      "telefone_br": 9
+    },
+    "i006-rec41/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i006-rec41/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i006-rec41/works/demo-marca-salao-11/media-library.json": {
+      "telefone_br": 3
+    },
+    "i006-rec41/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-19/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-20/media-library.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    },
+    "i006-rec41/works/demo-marca-salao-25/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b-execution-report.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/demo-marca-salao-28/media-library.json": {
+      "cpf": 1
+    },
+    "i006-rec41/works/demo-marca-salao-29/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/demo-marca-salao-3/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i006-rec41/works/demo-marca-salao-32/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-33/media-library.json": {
+      "cpf": 3
+    },
+    "i006-rec41/works/demo-marca-salao-42/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-46/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/demo-marca-salao-47/media-library.json": {
+      "telefone_br": 3,
+      "cpf": 4
+    },
+    "i006-rec41/works/demo-marca-salao-50/media-library.json": {
+      "cpf": 1
+    },
+    "i006-rec41/works/demo-marca-salao-52/media-library.json": {
+      "cpf": 1
+    },
+    "i006-rec41/works/demo-marca-salao-6/media-library.json": {
+      "cpf": 3
+    },
+    "i006-rec41/works/demo-marca-salao/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-carousel/review-state.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-fail/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 2
+    },
+    "i006-rec41/works/t-mf-fail/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-fail-video-instagram-reels-video-instagram-reels-video-t-mf-fail-video-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i006-rec41/works/t-mf-fail/review-state.json": {
+      "cpf": 2
+    },
+    "i006-rec41/works/t-mf-imgreq-c/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-imgreq/media-library.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-video/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-video/deliveries/video/youtube-video-horizontal/execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87-execution-report.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-video/review-state.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-mf-zip/deliveries/package/package-manifest.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    },
+    "i006-rec41/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "i006-rec41/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json": {
+      "cpf": 1
+    },
+    "i006-rec41/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 2
+    },
+    "i006-rec41/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json": {
+      "cpf": 2
+    },
+    "i006-rec41/works/t-mf-zip/planning.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/t-rc-test-edicao-persiste-sal/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/t-rc-test-importacao-mp4-em-b/media-library.json": {
+      "telefone_br": 4
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json": {
+      "telefone_br": 7
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 4
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 4
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/media-library.json": {
+      "telefone_br": 2
+    },
+    "i006-rec41/works/t-rc-test-revisao-draft-outda/review-state.json": {
+      "telefone_br": 11
+    },
+    "i006-rec41/works/t-rc-test-source-media-range/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i008-stack/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i008-stack/export-status/c5bd128f396c5e7f.json": {
+      "telefone_br": 9,
+      "cpf": 9
+    },
+    "i008-stack/works/demo-marca-salao-11/media-library.json": {
+      "telefone_br": 3
+    },
+    "i008-stack/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/works/demo-marca-salao-19/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/works/demo-marca-salao-20/media-library.json": {
+      "cpf": 3
+    },
+    "i008-stack/works/demo-marca-salao-25/media-library.json": {
+      "telefone_br": 1
+    },
+    "i008-stack/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "i008-stack/works/demo-marca-salao-3/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i008-stack/works/demo-marca-salao-6/media-library.json": {
+      "cpf": 3
+    },
+    "i008-stack/works/t-rc-test-edicao-persiste-sal/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/works/t-rc-test-importacao-mp4-em-b/media-library.json": {
+      "telefone_br": 4
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json": {
+      "telefone_br": 7
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 4
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 4
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/media-library.json": {
+      "telefone_br": 2
+    },
+    "i008-stack/works/t-rc-test-revisao-draft-outda/review-state.json": {
+      "telefone_br": 13
+    },
+    "i008-stack/works/t-rc-test-source-media-range/media-library.json": {
+      "telefone_br": 2
+    },
+    "i011-s47/export-status/0d58c11ecd37a822.json": {
+      "telefone_br": 9
+    },
+    "i011-s47/export-status/7a9225c452c18ebe.json": {
+      "telefone_br": 9
+    },
+    "i011-s47/export-status/8dffeb177813034c.json": {
+      "cpf": 9
+    },
+    "i011-s47/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i011-s47/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i011-s47/export-status/cf13978d2fb06dfb.json": {
+      "telefone_br": 9
+    },
+    "i011-s47/works/demo-marca-salao-11/media-library.json": {
+      "telefone_br": 3
+    },
+    "i011-s47/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "i011-s47/works/demo-marca-salao-19/media-library.json": {
+      "telefone_br": 2
+    },
+    "i011-s47/works/demo-marca-salao-20/media-library.json": {
+      "cpf": 3
+    },
+    "i011-s47/works/demo-marca-salao-25/media-library.json": {
+      "telefone_br": 1
+    },
+    "i011-s47/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 2
+    },
+    "i011-s47/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "i011-s47/works/demo-marca-salao-3/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i011-s47/works/demo-marca-salao-6/media-library.json": {
+      "cpf": 3
+    },
+    "i041-tree/export-status/7a0085f0770f8c8f.json": {
+      "telefone_br": 9
+    },
+    "i041-tree/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "i041-tree/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "i041-tree/works/demo-marca-salao-11/media-library.json": {
+      "telefone_br": 3
+    },
+    "i041-tree/works/demo-marca-salao-17/media-library.json": {
+      "telefone_br": 2
+    },
+    "i041-tree/works/demo-marca-salao-19/media-library.json": {
+      "telefone_br": 2
+    },
+    "i041-tree/works/demo-marca-salao-20/media-library.json": {
+      "cpf": 3
+    },
+    "i041-tree/works/demo-marca-salao-25/media-library.json": {
+      "telefone_br": 1
+    },
+    "i041-tree/works/demo-marca-salao-26/media-library.json": {
+      "telefone_br": 2
+    },
+    "i041-tree/works/demo-marca-salao-27/media-library.json": {
+      "telefone_br": 1
+    },
+    "i041-tree/works/demo-marca-salao-27/review-state.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i041-tree/works/demo-marca-salao-3/media-library.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "i041-tree/works/demo-marca-salao-6/media-library.json": {
+      "cpf": 3
+    },
+    "op24/export-status/286ddde225fa7644.json": {
+      "cpf": 9
+    },
+    "op24/export-status/90d33e44e729a388.json": {
+      "telefone_br": 8
+    },
+    "op24/export-status/9626c9b958710f08.json": {
+      "telefone_br": 9
+    },
+    "op24/export-status/cbe9a96c24e3a359.json": {
+      "telefone_br": 20
+    },
+    "op24/export-status/ee1c5ea74137ba1c.json": {
+      "telefone_br": 9
+    },
+    "op24/works/demo-marca-salao/deliveries/video/facebook-reels-video/delivery-manifest.json": {
+      "telefone_br": 2
+    },
+    "op24/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-execution-report.json": {
+      "telefone_br": 2
+    },
+    "op24/works/demo-marca-salao/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "op24/works/demo-marca-salao/deliveries/video/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-execution-report.json": {
+      "cpf": 1
+    },
+    "op24/works/demo-marca-salao/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "op24/works/demo-marca-salao/review-state.json": {
+      "telefone_br": 5,
+      "cpf": 3
+    },
+    "op24/works/t-mf-carousel/review-state.json": {
+      "telefone_br": 1
+    },
+    "op24/works/t-mf-fail/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "op24/works/t-mf-fail/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-fail-video-instagram-reels-video-instagram-reels-video-t-mf-fail-video-instagram-reels-video-beats-execution-report.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "op24/works/t-mf-fail/review-state.json": {
+      "cpf": 1
+    },
+    "op24/works/t-mf-imgreq-c/media-library.json": {
+      "telefone_br": 1
+    },
+    "op24/works/t-mf-imgreq/media-library.json": {
+      "telefone_br": 1
+    },
+    "op24/works/t-mf-video/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "op24/works/t-mf-video/deliveries/video/youtube-video-horizontal/execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87-execution-report.json": {
+      "telefone_br": 1
+    },
+    "op24/works/t-mf-zip/deliveries/carousel/carousel-manifest.json": {
+      "telefone_br": 1,
+      "cpf": 1
+    },
+    "op24/works/t-mf-zip/deliveries/package/package-manifest.json": {
+      "cpf": 1
+    },
+    "op24/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "cpf": 1
+    },
+    "op24/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json": {
+      "cpf": 1
+    },
+    "op24/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json": {
+      "cpf": 2
+    },
+    "op24/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json": {
+      "cpf": 2
+    },
+    "op24/works/t-mf-zip/planning.json": {
+      "telefone_br": 2
+    },
+    "op24/works/t-mf-zip/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 2
+    },
+    "r4/works/r4-agenda-por-profissional/deliveries/hyperframes/index.json": {
+      "telefone_br": 3
+    },
+    "r4/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 1
+    },
+    "r4/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/delivery-manifest.json": {
+      "telefone_br": 2,
+      "cpf": 1
+    },
+    "r4/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-asset-manifest.json": {
+      "telefone_br": 1
+    },
+    "r4/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-execution-report.json": {
+      "telefone_br": 2,
+      "cpf": 1
+    },
+    "r4/works/r4-agenda-por-profissional/review-state.json": {
+      "telefone_br": 5
+    },
+    "r41/works/r41-candidato-c/review-state.json": {
+      "telefone_br": 2,
+      "cpf": 3
+    }
+  }
+}

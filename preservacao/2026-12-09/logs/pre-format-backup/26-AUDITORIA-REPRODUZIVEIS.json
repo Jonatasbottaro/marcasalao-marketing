@@ -1,0 +1,29 @@
+{
+  "totalClassificadosReproduzivel": 6546,
+  "jaPublicadosEmAlgumaRef": 0,
+  "arquivosAusentesDoDisco": 0,
+  "naoPublicados": 6546,
+  "naoPublicadosEmDiretorioDeCache": 6544,
+  "naoPublicadosForaDeCache": 2,
+  "bytesNaoPublicadosForaDeCache": 99494525,
+  "porDiretorioDeTopo": {
+    "op22": {
+      "arquivos": 2,
+      "bytes": 99494525
+    }
+  },
+  "listaForaDeCache": [
+    {
+      "rel": "op22/ffmpeg-linux-x64.tar.gz",
+      "bytes": 58330337,
+      "ext": ".gz",
+      "classificadoComoCache": false
+    },
+    {
+      "rel": "op22/ffmpeg-6.0.1.tar.xz",
+      "bytes": 41164188,
+      "ext": ".xz",
+      "classificadoComoCache": false
+    }
+  ]
+}

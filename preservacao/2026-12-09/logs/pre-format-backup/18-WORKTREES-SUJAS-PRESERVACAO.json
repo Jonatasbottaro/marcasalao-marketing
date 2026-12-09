@@ -1,0 +1,44 @@
+{
+  "PRINCIPAL": {
+    "branch": "backup/main-dirty-2026-12-08",
+    "arquivosConsiderados": 12,
+    "preservados": 12,
+    "naoPreservados": []
+  },
+  "f00c": {
+    "branch": "backup/qoder-continuity-2026-12-08",
+    "arquivosConsiderados": 38,
+    "preservados": 38,
+    "naoPreservados": []
+  },
+  "hf004": {
+    "branch": "backup/hf004-dirty-2026-12-08",
+    "arquivosConsiderados": 3,
+    "preservados": 3,
+    "naoPreservados": []
+  },
+  "i001-pr40": {
+    "branch": "backup/i001-pr40-dirty-2026-12-08",
+    "arquivosConsiderados": 1,
+    "preservados": 1,
+    "naoPreservados": []
+  },
+  "i041-tree": {
+    "branch": "backup/i041-index-2026-12-08",
+    "arquivosConsiderados": 27,
+    "preservados": 27,
+    "naoPreservados": []
+  },
+  "n003": {
+    "branch": "backup/n003-dirty-2026-12-08",
+    "arquivosConsiderados": 13,
+    "preservados": 13,
+    "naoPreservados": []
+  },
+  "r42": {
+    "branch": "backup/r42-dirty-2026-12-08",
+    "arquivosConsiderados": 4,
+    "preservados": 4,
+    "naoPreservados": []
+  }
+}

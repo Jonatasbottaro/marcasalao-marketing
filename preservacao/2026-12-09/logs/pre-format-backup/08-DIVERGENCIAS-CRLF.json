@@ -1,0 +1,34 @@
+{
+  "divergencias": 399,
+  "explicadasPorCRLF": 392,
+  "naoExplicadas": [
+    {
+      "path": "logs/i008/i008-stack-table.txt",
+      "delta": 8
+    },
+    {
+      "path": "logs/i008/i008-transfer.txt",
+      "delta": 9
+    },
+    {
+      "path": "logs/mkt-final-00/l/suites-reload.jsonl",
+      "delta": 114
+    },
+    {
+      "path": "logs/n003/clean-run-meta.txt",
+      "delta": 1
+    },
+    {
+      "path": "logs/pre-format-backup/01-INVENTARIO-GIT.md",
+      "delta": 38
+    },
+    {
+      "path": "logs/r42/fases/G-evidencia/gates.txt",
+      "delta": 6
+    },
+    {
+      "path": "logs/r42/runs/2026-12-07T1723Z-Q03-N.0-fast.txt",
+      "delta": 6
+    }
+  ]
+}

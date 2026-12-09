@@ -1,0 +1,1356 @@
+{
+  "refsAuditadas": [
+    "origin/backup/hf004-dirty-2026-12-08",
+    "origin/backup/i001-pr40-dirty-2026-12-08",
+    "origin/backup/i006-rec41-2026-12-08",
+    "origin/backup/i041-index-2026-12-08",
+    "origin/backup/main-dirty-2026-12-08",
+    "origin/backup/n003-dirty-2026-12-08",
+    "origin/backup/n003-head-2026-12-08",
+    "origin/backup/orphan-i008-2026-12-08",
+    "origin/backup/orphan-i009-2026-12-08",
+    "origin/backup/pre-format-2026-12-08",
+    "origin/backup/qoder-continuity-2026-12-08",
+    "origin/backup/r42-dirty-2026-12-08",
+    "origin/backup/sim-i006-compat-2026-12-08",
+    "origin/backup/studio-restante-2026-12-08",
+    "origin/docs/restauracao-pos-formatacao-2026-12-08",
+    "origin/feat/hf-first-01-studio-functional",
+    "origin/feat/r42-presets-comerciais",
+    "origin/main"
+  ],
+  "resumoPorRef": {
+    "origin/backup/hf004-dirty-2026-12-08": {
+      "arquivos": 2664,
+      "bytes": 99984674
+    },
+    "origin/backup/i001-pr40-dirty-2026-12-08": {
+      "arquivos": 2681,
+      "bytes": 100439372
+    },
+    "origin/backup/i006-rec41-2026-12-08": {
+      "arquivos": 2691,
+      "bytes": 100694104
+    },
+    "origin/backup/i041-index-2026-12-08": {
+      "arquivos": 2740,
+      "bytes": 102020099
+    },
+    "origin/backup/main-dirty-2026-12-08": {
+      "arquivos": 2348,
+      "bytes": 95933569
+    },
+    "origin/backup/n003-dirty-2026-12-08": {
+      "arquivos": 2689,
+      "bytes": 100655418
+    },
+    "origin/backup/n003-head-2026-12-08": {
+      "arquivos": 2689,
+      "bytes": 100645978
+    },
+    "origin/backup/orphan-i008-2026-12-08": {
+      "arquivos": 2740,
+      "bytes": 102049167
+    },
+    "origin/backup/orphan-i009-2026-12-08": {
+      "arquivos": 2740,
+      "bytes": 102049246
+    },
+    "origin/backup/pre-format-2026-12-08": {
+      "arquivos": 5318,
+      "bytes": 156925592
+    },
+    "origin/backup/qoder-continuity-2026-12-08": {
+      "arquivos": 2775,
+      "bytes": 102763381
+    },
+    "origin/backup/r42-dirty-2026-12-08": {
+      "arquivos": 2889,
+      "bytes": 107524894
+    },
+    "origin/backup/sim-i006-compat-2026-12-08": {
+      "arquivos": 2740,
+      "bytes": 102046843
+    },
+    "origin/backup/studio-restante-2026-12-08": {
+      "arquivos": 11548,
+      "bytes": 231015602
+    },
+    "origin/docs/restauracao-pos-formatacao-2026-12-08": {
+      "arquivos": 2749,
+      "bytes": 102305897
+    },
+    "origin/feat/hf-first-01-studio-functional": {
+      "arquivos": 2891,
+      "bytes": 107491819
+    },
+    "origin/feat/r42-presets-comerciais": {
+      "arquivos": 2887,
+      "bytes": 107459591
+    },
+    "origin/main": {
+      "arquivos": 2745,
+      "bytes": 102253901
+    }
+  },
+  "blobsDistintos": 8489,
+  "blobsTextoVarridos": 7331,
+  "blobsBinariosIgnorados": 1158,
+  "contagemPorPadrao": {
+    "url_autenticada": 2,
+    "authorization_header": 122,
+    "atribuicao_segredo": 38,
+    "bearer_solto": 6,
+    "caminho_absoluto_estacao": 1957,
+    "email": 1109,
+    "chave_privada": 1,
+    "token_github_classico": 2
+  },
+  "hitsAltaSeveridade": [
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+      "linha": 688,
+      "padrao": "chave_privada",
+      "tamanhoMatch": 27
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py",
+      "linha": 750,
+      "padrao": "token_github_classico",
+      "tamanhoMatch": 25
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py",
+      "linha": 650,
+      "padrao": "token_github_classico",
+      "tamanhoMatch": 25
+    }
+  ],
+  "hitsMediaSeveridade": [
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/hyperframes/scripts/locate.mjs",
+      "linha": 228,
+      "padrao": "url_autenticada",
+      "tamanhoMatch": 101
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/captions/transcript-handling.md",
+      "linha": 71,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/captions/transcript-handling.md",
+      "linha": 84,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/requirements.md",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/requirements.md",
+      "linha": 21,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/tts.md",
+      "linha": 68,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.mjs",
+      "linha": 46,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 88,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 83,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 88,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth_test.py",
+      "linha": 27,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 231,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 232,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 231,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 237,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.mjs",
+      "linha": 259,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.mjs",
+      "linha": 310,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 85,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 127,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 151,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 154,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 142,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 159,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 201,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 219,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 236,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 389,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 596,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/scripts/lib/telemetry.mjs",
+      "linha": 201,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/common.py",
+      "linha": 79,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 18
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py",
+      "linha": 106,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py",
+      "linha": 139,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py",
+      "linha": 165,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/deploy_model.py",
+      "linha": 176,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/evaluate_model.py",
+      "linha": 211,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/finetuning/scripts/evaluate_model.py",
+      "linha": 216,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 64,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 87,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 100,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 515,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 515,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 519,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 637,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 28
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+      "linha": 692,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+      "linha": 139,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+      "linha": 152,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md",
+      "linha": 170,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/tools.md",
+      "linha": 70,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/tools.md",
+      "linha": 165,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md",
+      "linha": 169,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/create/references/use-toolbox-in-hosted-agent.md",
+      "linha": 219,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 28
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md",
+      "linha": 16,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md",
+      "linha": 122,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/references/invocations-ws-protocol.md",
+      "linha": 37,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md",
+      "linha": 65,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/microsoft-foundry/quota/references/ptu-guide.md",
+      "linha": 64,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/motion-graphics/grounding/locate.mjs",
+      "linha": 216,
+      "padrao": "url_autenticada",
+      "tamanhoMatch": 101
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/video-use/helpers/transcribe.py",
+      "linha": 228,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": ".agents/skills/video-use/helpers/transcribe_batch.py",
+      "linha": 87,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md",
+      "linha": 29,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+      "linha": 855,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 25
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+      "linha": 870,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 25
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+      "linha": 920,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 28
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts",
+      "linha": 964,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 26
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-process.test.ts",
+      "linha": 82,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 37
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "orchestration/temporal/tests/composition-validation/composition-validation-result.test.ts",
+      "linha": 172,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/ci_studio_video_api_proof.py",
+      "linha": 301,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/produce/README.md",
+      "linha": 541,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/studio_connections.py",
+      "linha": 571,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/studio_video_api.py",
+      "linha": 410,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/studio_video_api.py",
+      "linha": 466,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/tests/test_studio_connections.py",
+      "linha": 274,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 33
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/tests/test_studio_connections.py",
+      "linha": 439,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 34
+    },
+    {
+      "ref": "origin/backup/hf004-dirty-2026-12-08",
+      "path": "tools/tests/test_studio_video_api.py",
+      "linha": 570,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 34
+    },
+    {
+      "ref": "origin/backup/i001-pr40-dirty-2026-12-08",
+      "path": "docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md",
+      "linha": 385,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/requirements.md",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/requirements.md",
+      "linha": 21,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/references/tts.md",
+      "linha": 66,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.mjs",
+      "linha": 40,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 53,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 48,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs",
+      "linha": 53,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 191,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 192,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 191,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/gemini-tts.test.mjs",
+      "linha": 197,
+      "padrao": "bearer_solto",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.mjs",
+      "linha": 72,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.mjs",
+      "linha": 97,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 64,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs",
+      "linha": 79,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": ".agents/skills/media-use/scripts/lib/telemetry.mjs",
+      "linha": 163,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/main-dirty-2026-12-08",
+      "path": "tools/ci_studio_video_api_proof.py",
+      "linha": 301,
+      "padrao": "atribuicao_segredo",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/build_backlog.py",
+      "linha": 338,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json",
+      "linha": 17,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json.prev",
+      "linha": 17,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 57,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 93,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 25
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 131,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 165,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+      "linha": 182,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 25
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+      "linha": 57,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+      "linha": 81,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+      "linha": 119,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+      "linha": 153,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/CURRENT-STATE.json.prev",
+      "linha": 25,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/HANDOFF.md",
+      "linha": 29,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+      "linha": 7,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+      "linha": 12,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-run8.json",
+      "linha": 8,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i008/i008-gates.sh",
+      "linha": 19,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i008/i008-gates2.sh",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i008/i008-gates3.sh",
+      "linha": 14,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i008/i008-refresh.sh",
+      "linha": 14,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/PRONTUARIO-46.sh",
+      "linha": 42,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/i009-api.sh",
+      "linha": 14,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+      "linha": 9,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+      "linha": 10,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+      "linha": 12,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/i009-poll49.sh",
+      "linha": 14,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i009/watch49.sh",
+      "linha": 8,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-irmao47.sh",
+      "linha": 12,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-merge.sh",
+      "linha": 16,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-merge2.sh",
+      "linha": 17,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-merge2.sh",
+      "linha": 38,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-postmerge.sh",
+      "linha": 13,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-preflight.sh",
+      "linha": 14,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-preflight2.sh",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/i010-reviewgate.sh",
+      "linha": 10,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i010/watch-main.sh",
+      "linha": 7,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md",
+      "linha": 316,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i011/i011-preflight.sh",
+      "linha": 99,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i011/i049A-write.sh",
+      "linha": 12,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/i011/i049B-ci-watch.sh",
+      "linha": 7,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/01-ESTADO-ATUAL-CONSOLIDADO.md",
+      "linha": 110,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/01-ESTADO-ATUAL-CONSOLIDADO.md",
+      "linha": 133,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/01-ESTADO-ATUAL-CONSOLIDADO.md",
+      "linha": 213,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/15-HANDOFF-QODER06.md",
+      "linha": 36,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-context/context-state.json",
+      "linha": 196,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/03-BACKLOG-CONSOLIDADO.json",
+      "linha": 17,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/04-CONTRATO-CONTINUIDADE.md",
+      "linha": 58,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 26
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/08-PROPOSTA-PROMPT-QODER03.md",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/08-PROPOSTA-PROMPT-QODER03.md",
+      "linha": 91,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 23
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/09-HANDOFF.md",
+      "linha": 56,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/10-ATIVACAO-QODER03.md",
+      "linha": 15,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/10-ATIVACAO-QODER03.md",
+      "linha": 53,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/foundation-state.json",
+      "linha": 49,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/foundation-state.json",
+      "linha": 113,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 19
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2343Z-nada-a-fazer.md",
+      "linha": 40,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 24
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2343Z-nada-a-fazer.md",
+      "linha": 44,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 37
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0345Z-skip-dominio-sessao-ativa.md",
+      "linha": 126,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 26
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md",
+      "linha": 57,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 26
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md",
+      "linha": 130,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 38
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/qoder-quality/10-CONTRATO-DEVELOPMENT-QUALITY.md",
+      "linha": 46,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 20
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/r42/fases/J.md",
+      "linha": 30,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 31
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1732Z-Q03-N.0-revalidacao.md",
+      "linha": 5,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 27
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T2043Z-n5-matriz-negativa.md",
+      "linha": 10,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 27
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T2043Z-n5-matriz-negativa.md",
+      "linha": 64,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 30
+    },
+    {
+      "ref": "origin/backup/pre-format-2026-12-08",
+      "path": "preservacao/2026-12-08/logs/r42/runs/2026-12-07T2043Z-n5-matriz-negativa.md",
+      "linha": 104,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 33
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-catalog.ts",
+      "linha": 181,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 28
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-catalog.ts",
+      "linha": 383,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-catalog.ts",
+      "linha": 388,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 17
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-catalog.ts",
+      "linha": 535,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 21
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-integrity.ts",
+      "linha": 665,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 28
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-integrity.ts",
+      "linha": 797,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 66
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "platform/src/preset-integrity.ts",
+      "linha": 810,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "tools/ci_studio_preset_negative_proof.py",
+      "linha": 494,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 22
+    },
+    {
+      "ref": "origin/backup/r42-dirty-2026-12-08",
+      "path": "tools/studio/presets.js",
+      "linha": 153,
+      "padrao": "authorization_header",
+      "tamanhoMatch": 17
+    }
+  ],
+  "dominiosDeEmail": {
+    "greensock.com": 1,
+    "cq.staz": 1,
+    "ie.ex": 1,
+    "rbcqpb.mt": 1,
+    "e.uf": 1,
+    "3.ngl": 1,
+    "ktlu.pr": 1,
+    "lu.df": 1,
+    "s..sxj7.rrx": 1,
+    "qcp.lk": 1,
+    "lsp.erhg": 1,
+    "mi.rnb": 1,
+    "rjhqeiybsn1mauh.wr": 1,
+    "ow-.julnf": 1,
+    "l8l.pkiaqv": 1,
+    "jbms.kgkjdu": 1,
+    "4irrrn0coj.trqv": 1,
+    "j.gkss": 1,
+    "hwpu7zc1.hiuk": 1,
+    "q.iqn": 1,
+    "udr.iftnl": 1,
+    "cqx.cmcouhpp.ries": 1,
+    "d27.ofj": 1,
+    "n.iqp": 1,
+    "qnh.lpn4.vi": 1,
+    "-.gz": 1,
+    "zc.kq": 1,
+    "snwh.fr": 1,
+    "h.qrb": 1,
+    "d.zt": 1,
+    "jc.uohd": 1,
+    "wpcjooc.ar": 1,
+    "ex.idf": 1,
+    "gmail.com": 5,
+    "melhorsalao.com.br": 1,
+    "example.com": 5,
+    "b.com": 1,
+    "example.invalid": 2,
+    "email.com": 1,
+    "github.com": 2,
+    "marcasalao.local": 1,
+    "local..feat": 1,
+    "exemplo.com": 1
+  },
+  "emailsDistintos": 53
+}

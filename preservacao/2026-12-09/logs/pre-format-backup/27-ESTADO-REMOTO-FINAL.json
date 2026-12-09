@@ -1,0 +1,1376 @@
+{
+  "capturadoEm": "2026-12-09T03:53:38Z",
+  "mainRemota": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+  "totalBranchesRemotas": 84,
+  "branchesRemotas": [
+    {
+      "branch": "backup/hf004-dirty-2026-12-08",
+      "sha": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "shaLocal": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/i001-pr40-dirty-2026-12-08",
+      "sha": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "shaLocal": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/i006-rec41-2026-12-08",
+      "sha": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "shaLocal": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/i041-index-2026-12-08",
+      "sha": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "shaLocal": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/main-dirty-2026-12-08",
+      "sha": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "shaLocal": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/n003-dirty-2026-12-08",
+      "sha": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "shaLocal": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/n003-head-2026-12-08",
+      "sha": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/orphan-i008-2026-12-08",
+      "sha": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "shaLocal": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/orphan-i009-2026-12-08",
+      "sha": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "shaLocal": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/pre-format-2026-12-08",
+      "sha": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "shaLocal": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/qoder-continuity-2026-12-08",
+      "sha": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "shaLocal": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/r42-dirty-2026-12-08",
+      "sha": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "shaLocal": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/sim-i006-compat-2026-12-08",
+      "sha": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "shaLocal": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "backup/studio-restante-2026-12-08",
+      "sha": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+      "shaLocal": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/ai-memory-integration",
+      "sha": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa1-piloto-ns002",
+      "sha": "da7d565523f157c89cca44ba540b30183a424adc",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa2-agente1-arquitetura-tenants",
+      "sha": "b67212c7624501be6a6806a992250d611033205b",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa2-agente2-preset-runner",
+      "sha": "4688ff60d89fb38cbc49e3b05996e8bac233a2a7",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa2-agente3-escala-ci",
+      "sha": "fb586c7ffbdcaac92abc0c414c76e80c8dd7c311",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa3-agente3-publish-utm",
+      "sha": "0383006aa5ab46d163c61e071b64768f9d363091",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/etapa3-agente4-novo-nicho-sync",
+      "sha": "1382d973aaaece98ee4fe7256857fdba550b7cc1",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/fase1-conformidade-editorial",
+      "sha": "43fcac84c134d5a5d15a549b8867cc659a596063",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/hf006-hyperframes-production-consolidation",
+      "sha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "shaLocal": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/hf006-trilha-a",
+      "sha": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "shaLocal": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/hyperframes-core-migration",
+      "sha": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "shaLocal": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/hyperframes-creative-hf004",
+      "sha": "42555049cd21e732e6817d465eddb35576370981",
+      "shaLocal": "42555049cd21e732e6817d465eddb35576370981",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/hyperframes-hardening-hf005",
+      "sha": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "shaLocal": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/i005-queue-liveness",
+      "sha": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "shaLocal": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/i015-homologacao-operacional",
+      "sha": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "shaLocal": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/n003-operational-readiness",
+      "sha": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "correspondencia": "DIVERGENTE"
+    },
+    {
+      "branch": "codex/n004-campaign-readiness",
+      "sha": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "shaLocal": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/nightly-consolidation-20261130",
+      "sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "shaLocal": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/ns001-hf-v11-visual-refinement",
+      "sha": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "shaLocal": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/ns001-v29-controlled-production",
+      "sha": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "shaLocal": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/ns001-v291-visual-refinement",
+      "sha": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "shaLocal": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/operacao-resultado-24",
+      "sha": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "shaLocal": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/operacao-resultado-26",
+      "sha": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "shaLocal": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "codex/scene-framing-preview-v1",
+      "sha": "097a4609a13828a4e7af1455543736d68972a923",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-astryx-browser-cancel-fix",
+      "sha": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-astryx-package-zip-v1",
+      "sha": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-astryx-pilot-v1",
+      "sha": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-astryx-queue-v1",
+      "sha": "a24cb3525608e722e90295891484facc29c3dd99",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-batch-preflight-ui-v1",
+      "sha": "e891932dedff9024b1f6915a21aade8a737c9a23",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-connections-v1",
+      "sha": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-delivery-package-verification",
+      "sha": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-mcp-planning-v1",
+      "sha": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-production-preflight-v1",
+      "sha": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-production-queue-v1",
+      "sha": "c73e0b358d17064ab3a6561dad94644959110e01",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-video-api-v1",
+      "sha": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-video-proof-geometry-v1",
+      "sha": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-work-backup-v1",
+      "sha": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/studio-work-templates-v1",
+      "sha": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "codex/utm-ab-recommendations",
+      "sha": "533cc4ca929968a4aecf60cb34cb36c214fe3211",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+      "sha": "df1487958d4a421b37d5be737a418f1067a8fd73",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+      "sha": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/future-reanimate-001",
+      "sha": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/handoff-pos-merge-pr29",
+      "sha": "675e2c49d47fe2f77af65dcc25d403232b283947",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/hyperframes-first-finalizacao",
+      "sha": "fdb9709192351e0aa17c1847040d97ae82bcb736",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/i006-consolidacao",
+      "sha": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "shaLocal": "b026efdadbc90a955a53145af3145948b9dedb27",
+      "correspondencia": "DIVERGENTE"
+    },
+    {
+      "branch": "docs/i016-d1-bash-portatil",
+      "sha": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "shaLocal": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "docs/i016-registro-merge-53",
+      "sha": "f6553e8341e873e351451462d681f5a2e981f773",
+      "shaLocal": "f6553e8341e873e351451462d681f5a2e981f773",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "docs/i016f-fechamento-homologacao",
+      "sha": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "shaLocal": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "docs/i016f-fechamento-pos-merge",
+      "sha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "shaLocal": "895da82686afe9bf740172c23996195ebb5abc24",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "docs/mensuracao-campanhas-ns001-ns002",
+      "sha": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/ns-001-kit-editorial",
+      "sha": "82e6e2a2536a6734989a0376ba2e19718d1a6523",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/ns-002-agendamento-online",
+      "sha": "0f1f09a08b756bd0bf4ef06a360d75b9f6024f12",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/piloto-producao-ns001",
+      "sha": "e4f2c2772075b8ae1e038a2a53dbc5019ab59a59",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/proposta-temporal-02-producao",
+      "sha": "8a8be86330d8cca28e941819b49792dd39123ad7",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/prova-campanha-ns001-ns002",
+      "sha": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "docs/restauracao-pos-formatacao-2026-12-08",
+      "sha": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "shaLocal": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "docs/validacao-destinos-ns001-ns002",
+      "sha": "a85d17c27a916222630400760e8622854ec7646c",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "feat/hf-first-01-studio-functional",
+      "sha": "f60a960f6514ce345132a127273b58198522c629",
+      "shaLocal": "f60a960f6514ce345132a127273b58198522c629",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "feat/ns-001-homologacao-editorial",
+      "sha": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "feat/ns-001-resultado02-producao",
+      "sha": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "feat/ns001-studio-bella-v2",
+      "sha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "shaLocal": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "feat/r4-primeira-campanha-piloto",
+      "sha": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "shaLocal": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "feat/r41-candidato-c-motion-comercial",
+      "sha": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "feat/r41-refinamento-motion-comercial",
+      "sha": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "shaLocal": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "feat/r42-presets-comerciais",
+      "sha": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "shaLocal": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "fix/i014-astryx-console-location",
+      "sha": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "shaLocal": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "correspondencia": "SINCRONIZADA"
+    },
+    {
+      "branch": "fix/release-check-portabilidade",
+      "sha": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "main",
+      "sha": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+      "shaLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "correspondencia": "DIVERGENTE"
+    },
+    {
+      "branch": "wip/prova-campanha-checkout-principal",
+      "sha": "ba3d2bfce315731501ec832bf975eed2f0471f46",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    },
+    {
+      "branch": "wip/prova-campanha-conclusao-worktree",
+      "sha": "c4fda91b7dfa6e98e38ea286a2fedddfb55dc61a",
+      "shaLocal": null,
+      "correspondencia": "SEM_LOCAL"
+    }
+  ],
+  "branchesLocaisSemRemoto": [
+    "docs/i013-pr50-reconcile",
+    "i012-pr41",
+    "integration/i006-pr41-reconcile",
+    "integration/qoder-continuity",
+    "integration/r42-consolidation",
+    "sim/i006-compat"
+  ],
+  "totalPRs": 60,
+  "prs": [
+    {
+      "numero": 1,
+      "titulo": "Configurar ai-memory e memória de regras, decisões, procedimentos e campanhas",
+      "estado": "open",
+      "draft": true,
+      "base": "main",
+      "head": "codex/ai-memory-integration",
+      "headSha": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": null,
+      "criadoEm": "2026-11-01T01:40:05Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/1"
+    },
+    {
+      "numero": 2,
+      "titulo": "docs: registra historico das apresentacoes do sistema",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/historico-apresentacoes-salao02",
+      "headSha": "72060b43ea50ab216c995c2ebfa47bdb8347dfd7",
+      "merged": null,
+      "mergedAt": "2026-11-02T21:36:01Z",
+      "mergeCommitSha": "dd12a85c4810efb975a4e57aabda74e227947d1a",
+      "criadoEm": "2026-11-02T20:57:07Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/2"
+    },
+    {
+      "numero": 3,
+      "titulo": "docs: registra continuidade do merge do PR 2",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/continuidade-merge-pr2",
+      "headSha": "398eb3884970f80299f7d3f83da8e9f29d2bde22",
+      "merged": null,
+      "mergedAt": "2026-11-02T22:01:12Z",
+      "mergeCommitSha": "f63b325d8a9f0df95db67506c0d74870bf1dbf88",
+      "criadoEm": "2026-11-02T21:49:52Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/3"
+    },
+    {
+      "numero": 4,
+      "titulo": "docs: registra continuidade do merge do PR 3",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/continuidade-merge-pr2",
+      "headSha": "98848d25efb1d9bf512d61b3c21d1e79902653c3",
+      "merged": null,
+      "mergedAt": "2026-11-02T22:21:10Z",
+      "mergeCommitSha": "a93ff1fd892a4f657a6c2ff5497bf50fdbb0d972",
+      "criadoEm": "2026-11-02T22:10:01Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/4"
+    },
+    {
+      "numero": 5,
+      "titulo": "docs: registra continuidade do merge do PR 4",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/continuidade-merge-pr2",
+      "headSha": "0a117513e319dff48af0e70c94fd8803bd353fd0",
+      "merged": null,
+      "mergedAt": "2026-11-02T22:41:26Z",
+      "mergeCommitSha": "ee18bfa08aa155ed41fecd99e6acf45b37ac3511",
+      "criadoEm": "2026-11-02T22:28:27Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/5"
+    },
+    {
+      "numero": 6,
+      "titulo": "Contratos da platform: tipos, schemas, validadores e gate de CI",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/corrige-contratos-validacao",
+      "headSha": "b0988cb767a1420cb53de086a15968f173383183",
+      "merged": null,
+      "mergedAt": "2026-11-06T22:04:07Z",
+      "mergeCommitSha": "0c97c2a4918e425a9d405dfb9ba0952e0212d181",
+      "criadoEm": "2026-11-06T17:32:19Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/6"
+    },
+    {
+      "numero": 7,
+      "titulo": "Centralizar contexto e continuidade do projeto de marketing",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/atualiza-contexto-projeto",
+      "headSha": "f94eff28aef956533039d707db1a22b23c9d8981",
+      "merged": null,
+      "mergedAt": "2026-11-08T17:17:18Z",
+      "mergeCommitSha": "fbd222d996527f6cf226051a8526f932accd7e5e",
+      "criadoEm": "2026-11-06T18:43:36Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/7"
+    },
+    {
+      "numero": 8,
+      "titulo": "Biblioteca de midia por trabalho conectada ao Planejamento (VisualAnchor v1 + ImageRequest v1)",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/media-library-v1",
+      "headSha": "46f5d93003fc3a6b3726d4dce3320fb6dc26d8d0",
+      "merged": null,
+      "mergedAt": "2026-11-14T17:12:24Z",
+      "mergeCommitSha": "5d9a900c63a772c0956374fe5757d7140c793ae1",
+      "criadoEm": "2026-11-14T17:12:12Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/8"
+    },
+    {
+      "numero": 9,
+      "titulo": "Exportacao multiformato no Studio local (YouTube horizontal 16:9 e Carrossel 4:5)",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/multi-format-export-v1",
+      "headSha": "6c48f20d92551046a027bb4d361ace657c9fe625",
+      "merged": null,
+      "mergedAt": "2026-11-14T19:14:29Z",
+      "mergeCommitSha": "bff2e4690dc283579b7da91348917b58e3fdede1",
+      "criadoEm": "2026-11-14T18:46:17Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/9"
+    },
+    {
+      "numero": 10,
+      "titulo": "Edição de gravações e cortes por cena no Video Studio",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/recording-cuts-v1",
+      "headSha": "cb4c7e55c2a069e4bbfd6c2a137d2e66d5ea9f91",
+      "merged": null,
+      "mergedAt": "2026-11-14T21:59:18Z",
+      "mergeCommitSha": "74e9b54727ac56f0522b0b6d32f09eea6a07916a",
+      "criadoEm": "2026-11-14T21:34:35Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/10"
+    },
+    {
+      "numero": 11,
+      "titulo": "feat(studio): enquadramento por cena e destino com previa da montagem",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/scene-framing-preview-v1",
+      "headSha": "097a4609a13828a4e7af1455543736d68972a923",
+      "merged": null,
+      "mergedAt": "2026-11-15T03:17:18Z",
+      "mergeCommitSha": "cfb0e62ec15ad7609f32108e2e458da6bb2a3e46",
+      "criadoEm": "2026-11-15T02:50:53Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/11"
+    },
+    {
+      "numero": 12,
+      "titulo": "feat(studio): producao em lote com fila local persistente e largura do player na Revisao",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-production-queue-v1",
+      "headSha": "c73e0b358d17064ab3a6561dad94644959110e01",
+      "merged": null,
+      "mergedAt": "2026-11-15T06:23:22Z",
+      "mergeCommitSha": "801025aceeb444dadb75c688f4a4498f2af3019a",
+      "criadoEm": "2026-11-15T05:54:56Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/12"
+    },
+    {
+      "numero": 13,
+      "titulo": "Modelos reutilizáveis e variações em série no Video Studio",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-work-templates-v1",
+      "headSha": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+      "merged": null,
+      "mergedAt": "2026-11-15T13:59:50Z",
+      "mergeCommitSha": "3f4600b186465356d7b1699080a9e22b3fe5f028",
+      "criadoEm": "2026-11-15T13:07:16Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/13"
+    },
+    {
+      "numero": 14,
+      "titulo": "Conexões de texto e imagem no Video Studio (cofre, seleção por projeto, histórico)",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-connections-v1",
+      "headSha": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+      "merged": null,
+      "mergedAt": "2026-11-15T18:20:10Z",
+      "mergeCommitSha": "9c90f674c026e3667220705246fa63809cc7ad3f",
+      "criadoEm": "2026-11-15T17:43:06Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/14"
+    },
+    {
+      "numero": 15,
+      "titulo": "Video Studio: clipes por API texto para video (Gemini Omni Flash)",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-video-api-v1",
+      "headSha": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+      "merged": null,
+      "mergedAt": "2026-11-15T22:39:01Z",
+      "mergeCommitSha": "17179665b55496b3d4531d855c876c2951441f7f",
+      "criadoEm": "2026-11-15T22:06:28Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/15"
+    },
+    {
+      "numero": 16,
+      "titulo": "Prova de clipes por API: geometria real 720x1280 4s com tolerancia pelo FPS da fixture",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-video-proof-geometry-v1",
+      "headSha": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+      "merged": null,
+      "mergedAt": "2026-11-16T00:28:02Z",
+      "mergeCommitSha": "1316154969349e14346fed2d49da2e5b107187ef",
+      "criadoEm": "2026-11-15T23:54:28Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/16"
+    },
+    {
+      "numero": 17,
+      "titulo": "feat(studio): entrada MCP de Planejamento com reconferencia sob lock",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-mcp-planning-v1",
+      "headSha": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+      "merged": null,
+      "mergedAt": "2026-11-16T16:20:48Z",
+      "mergeCommitSha": "4976c2365900237c12ba013cb0ccb93eac4aeb95",
+      "criadoEm": "2026-11-16T04:00:55Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/17"
+    },
+    {
+      "numero": 18,
+      "titulo": "Codex/studio astryx pilot v1",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-astryx-pilot-v1",
+      "headSha": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+      "merged": null,
+      "mergedAt": "2026-11-16T14:35:01Z",
+      "mergeCommitSha": "b4f886971a9d996a1cd0e3bcf93cddfc143420f3",
+      "criadoEm": "2026-11-16T14:34:40Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/18"
+    },
+    {
+      "numero": 19,
+      "titulo": "Codex/studio astryx queue v1",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-astryx-queue-v1",
+      "headSha": "860da4bb3b8bdab04433cdfd48ee5883a9ff424d",
+      "merged": null,
+      "mergedAt": "2026-11-16T16:45:18Z",
+      "mergeCommitSha": "1a1af38118efc8de0cb61fd45dd7c2029e987b84",
+      "criadoEm": "2026-11-16T16:45:04Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/19"
+    },
+    {
+      "numero": 20,
+      "titulo": "test(studio): remove cancel da regressao Astryx e loga erros HTTP",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-astryx-browser-cancel-fix",
+      "headSha": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+      "merged": null,
+      "mergedAt": "2026-11-16T17:44:12Z",
+      "mergeCommitSha": "7e31cb7300f291fbcc85821900dfbaf837123ee7",
+      "criadoEm": "2026-11-16T17:09:51Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/20"
+    },
+    {
+      "numero": 21,
+      "titulo": "feat(studio): painel ZIP da Revisão em React/Astryx + correção na troca de trabalho",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-astryx-package-zip-v1",
+      "headSha": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+      "merged": null,
+      "mergedAt": "2026-11-17T14:38:34Z",
+      "mergeCommitSha": "22a0d4a87f81f4c0f972705ab545a3d8e12adf94",
+      "criadoEm": "2026-11-16T20:21:13Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/21"
+    },
+    {
+      "numero": 22,
+      "titulo": "feat(studio): pré-voo de produção e correção da disponibilidade na Fila",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-production-preflight-v1",
+      "headSha": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+      "merged": null,
+      "mergedAt": "2026-11-17T11:17:22Z",
+      "mergeCommitSha": "b0a06ae7ad84cd86791a9ab7fe3e0ba2dd403c59",
+      "criadoEm": "2026-11-17T02:00:50Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/22"
+    },
+    {
+      "numero": 23,
+      "titulo": "feat(studio-ui): pré-voo no diálogo Exportar em lote",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-batch-preflight-ui-v1",
+      "headSha": "e891932dedff9024b1f6915a21aade8a737c9a23",
+      "merged": null,
+      "mergedAt": "2026-11-17T11:17:55Z",
+      "mergeCommitSha": "b17f9e0f911995abe3e55eece265ea754d029b28",
+      "criadoEm": "2026-11-17T02:52:51Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/23"
+    },
+    {
+      "numero": 24,
+      "titulo": "docs(mensuracao): kit operacional para NS-001 e NS-002",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/mensuracao-campanhas-ns001-ns002",
+      "headSha": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+      "merged": null,
+      "mergedAt": "2026-11-18T05:27:20Z",
+      "mergeCommitSha": "9016952ac989a5f904a5dc3af24099589c07abcc",
+      "criadoEm": "2026-11-17T14:19:29Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/24"
+    },
+    {
+      "numero": 25,
+      "titulo": "feat(studio): backup e restauracao de um trabalho salvo do Video Studio",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-work-backup-v1",
+      "headSha": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+      "merged": null,
+      "mergedAt": "2026-11-17T17:48:28Z",
+      "mergeCommitSha": "d9084f2501070faa5a0e936e0caf817beb2a79bb",
+      "criadoEm": "2026-11-17T14:37:20Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/25"
+    },
+    {
+      "numero": 26,
+      "titulo": "feat(studio): verificação técnica do pacote ZIP de entrega",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/studio-delivery-package-verification",
+      "headSha": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+      "merged": null,
+      "mergedAt": "2026-11-18T05:27:16Z",
+      "mergeCommitSha": "6388ba91d297a325bc666348dce79644384f9fa4",
+      "criadoEm": "2026-11-17T16:24:45Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/26"
+    },
+    {
+      "numero": 27,
+      "titulo": "docs(campanhas): validação de destinos da NS-001 e NS-002",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/validacao-destinos-ns001-ns002",
+      "headSha": "a85d17c27a916222630400760e8622854ec7646c",
+      "merged": null,
+      "mergedAt": "2026-11-18T05:27:23Z",
+      "mergeCommitSha": "8d2583dbcd09b3497809ccad3d5c033114d3db1a",
+      "criadoEm": "2026-11-17T17:38:42Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/27"
+    },
+    {
+      "numero": 28,
+      "titulo": "feat(campanhas): ferramenta de prova e pilotos NS-001 e NS-002",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/prova-campanha-ns001-ns002",
+      "headSha": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+      "merged": null,
+      "mergedAt": "2026-11-18T07:04:26Z",
+      "mergeCommitSha": "584f8429442c5236db0dbfea5d0bbeca64ec180a",
+      "criadoEm": "2026-11-17T17:39:02Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/28"
+    },
+    {
+      "numero": 29,
+      "titulo": "fix(release): portabilidade FFmpeg/FFprobe e estabilização dos gates",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "fix/release-check-portabilidade",
+      "headSha": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+      "merged": null,
+      "mergedAt": "2026-11-24T14:30:49Z",
+      "mergeCommitSha": "bcabc0096e563a3bf28626962e8e783d23cd5338",
+      "criadoEm": "2026-11-23T18:47:20Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/29"
+    },
+    {
+      "numero": 30,
+      "titulo": "build(deps): bump the astryx group across 1 directory with 2 updates",
+      "estado": "open",
+      "draft": false,
+      "base": "main",
+      "head": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+      "headSha": "df1487958d4a421b37d5be737a418f1067a8fd73",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "85c6968605d0b5cd5ba0f80fe1d568378c553351",
+      "criadoEm": "2026-11-23T23:27:59Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/30"
+    },
+    {
+      "numero": 31,
+      "titulo": "docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-001)",
+      "estado": "open",
+      "draft": true,
+      "base": "main",
+      "head": "docs/handoff-pos-merge-pr29",
+      "headSha": "675e2c49d47fe2f77af65dcc25d403232b283947",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": null,
+      "criadoEm": "2026-11-24T15:28:36Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/31"
+    },
+    {
+      "numero": 32,
+      "titulo": "docs(editorial): prepara homologação da campanha NS-001",
+      "estado": "closed",
+      "draft": true,
+      "base": "main",
+      "head": "feat/ns-001-homologacao-editorial",
+      "headSha": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "merged": null,
+      "mergedAt": "2026-11-24T21:53:35Z",
+      "mergeCommitSha": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "criadoEm": "2026-11-24T16:44:07Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/32"
+    },
+    {
+      "numero": 33,
+      "titulo": "feat(producao): revisão NS-001-P001 v2 Studio Bella (branch isolada)",
+      "estado": "closed",
+      "draft": true,
+      "base": "main",
+      "head": "feat/ns001-studio-bella-v2",
+      "headSha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "merged": null,
+      "mergedAt": "2026-11-30T23:18:38Z",
+      "mergeCommitSha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "criadoEm": "2026-11-25T11:26:44Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/33"
+    },
+    {
+      "numero": 34,
+      "titulo": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional (Op 24/25)",
+      "estado": "open",
+      "draft": true,
+      "base": "feat/ns001-studio-bella-v2",
+      "head": "codex/operacao-resultado-24",
+      "headSha": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "77af66d5c65957c0c9928009a541b8654a63944a",
+      "criadoEm": "2026-11-27T13:06:22Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/34"
+    },
+    {
+      "numero": 35,
+      "titulo": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)",
+      "estado": "open",
+      "draft": true,
+      "base": "codex/operacao-resultado-24",
+      "head": "codex/operacao-resultado-26",
+      "headSha": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "45c5a8cbb7b221adc76ee2f1ebcce0dd655146d1",
+      "criadoEm": "2026-11-27T14:41:22Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/35"
+    },
+    {
+      "numero": 36,
+      "titulo": "HF-001 — migração e infraestrutura HyperFrames",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/hyperframes-core-migration",
+      "headSha": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "merged": null,
+      "mergedAt": "2026-11-30T23:18:36Z",
+      "mergeCommitSha": "3235d8386fec386c9f1cdb0699173e56929b873e",
+      "criadoEm": "2026-11-29T15:00:37Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/36"
+    },
+    {
+      "numero": 37,
+      "titulo": "HF-004 — Creative Engine, campanha v4, skills e templates",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/hyperframes-creative-hf004",
+      "headSha": "42555049cd21e732e6817d465eddb35576370981",
+      "merged": null,
+      "mergedAt": "2026-12-01T00:30:40Z",
+      "mergeCommitSha": "a9b49a43ffc535b29c9aca8ead65f72b201d0637",
+      "criadoEm": "2026-11-29T15:00:40Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/37"
+    },
+    {
+      "numero": 38,
+      "titulo": "HF-005 — hardening de rede, Chrome e prontidão de integração",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/hyperframes-hardening-hf005",
+      "headSha": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "merged": null,
+      "mergedAt": "2026-12-01T01:41:47Z",
+      "mergeCommitSha": "f07c1c9aceb3f9f453147dd854c47973b088ba50",
+      "criadoEm": "2026-11-29T15:00:42Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/38"
+    },
+    {
+      "numero": 39,
+      "titulo": "chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in /tools/studio/frontend",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0",
+      "headSha": "fa82362e2b7bac93e3b2cf451b8e557d497c5d61",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "08a1e649a8f489ba1bac27441a51629ef6d1025b",
+      "criadoEm": "2026-11-30T23:27:16Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/39"
+    },
+    {
+      "numero": 40,
+      "titulo": "chore: consolidar contexto, onboarding e preparação operacional pós-HyperFrames",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/nightly-consolidation-20261130",
+      "headSha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "merged": null,
+      "mergedAt": "2026-12-02T18:05:10Z",
+      "mergeCommitSha": "a89604c5b5a861e9a2e80a74135e1a876ec038e8",
+      "criadoEm": "2026-12-01T04:09:57Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40"
+    },
+    {
+      "numero": 41,
+      "titulo": "N-003: estabilização operacional, validações e preparação da v1",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/n003-operational-readiness",
+      "headSha": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "merged": null,
+      "mergedAt": "2026-12-03T18:51:07Z",
+      "mergeCommitSha": "3538cf80303e4333f7e5b4a8812b244fc6eca5e1",
+      "criadoEm": "2026-12-02T13:48:37Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/41"
+    },
+    {
+      "numero": 43,
+      "titulo": "docs(homologacao): pacote N-004 de prontidão de campanhas",
+      "estado": "open",
+      "draft": true,
+      "base": "main",
+      "head": "codex/n004-campaign-readiness",
+      "headSha": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "d2c6089be8b2e99f7d8a32e0bcffd21365fc24fd",
+      "criadoEm": "2026-12-02T14:04:08Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/43"
+    },
+    {
+      "numero": 44,
+      "titulo": "feat(campaign): NS-001 v2.9 — produção controlada e QA visual",
+      "estado": "open",
+      "draft": true,
+      "base": "codex/n004-campaign-readiness",
+      "head": "codex/ns001-v29-controlled-production",
+      "headSha": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "126b8a1ae403ceff4b7c4adb4c467d7749a09eca",
+      "criadoEm": "2026-12-02T14:22:17Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/44"
+    },
+    {
+      "numero": 45,
+      "titulo": "feat(campaign): NS-001 v2.9.1 — refinamento visual",
+      "estado": "open",
+      "draft": true,
+      "base": "codex/ns001-v29-controlled-production",
+      "head": "codex/ns001-v291-visual-refinement",
+      "headSha": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "3a7309cbb76c17b6033bce1d002a6b5bd80e40fd",
+      "criadoEm": "2026-12-02T15:19:14Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/45"
+    },
+    {
+      "numero": 46,
+      "titulo": "HF-006 Trilha A — auditoria do pipeline e roteamento explícito de motor",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/hf006-trilha-a",
+      "headSha": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "merged": null,
+      "mergedAt": "2026-12-03T03:18:04Z",
+      "mergeCommitSha": "ffb397add251feca7b08769727aaa9851b11d4ce",
+      "criadoEm": "2026-12-02T17:07:46Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46"
+    },
+    {
+      "numero": 47,
+      "titulo": "HF-006 Trilha B — composição nativa NS-001 HF v1 + gates G7",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/hf006-hyperframes-production-consolidation",
+      "headSha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "merged": null,
+      "mergedAt": "2026-12-03T11:44:34Z",
+      "mergeCommitSha": "40577294164ce15367227170c9726ab6902eea93",
+      "criadoEm": "2026-12-02T17:08:17Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47"
+    },
+    {
+      "numero": 48,
+      "titulo": "fix(fila): I-005 - liquida item preso em running quando a finalizacao aborta",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/i005-queue-liveness",
+      "headSha": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "merged": null,
+      "mergedAt": "2026-12-02T23:01:18Z",
+      "mergeCommitSha": "823d75198ee367ad5b0da4390677a54ff4daac1c",
+      "criadoEm": "2026-12-02T20:51:01Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/48"
+    },
+    {
+      "numero": 49,
+      "titulo": "feat(ns001): HF v1.1 — refinamento visual nativo (hierarquia, evidência, endcard)",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/ns001-hf-v11-visual-refinement",
+      "headSha": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "merged": null,
+      "mergedAt": "2026-12-03T14:25:07Z",
+      "mergeCommitSha": "402670164d54a7fdf81e485aa26862ce9080d04f",
+      "criadoEm": "2026-12-02T22:15:09Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/49"
+    },
+    {
+      "numero": 50,
+      "titulo": "docs(I-006): relatório de consolidação da main e das PRs #41/#46/#47/#48/#49",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/i006-consolidacao",
+      "headSha": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "merged": null,
+      "mergedAt": "2026-12-03T22:35:40Z",
+      "mergeCommitSha": "279c23a4697247e9bcb64718fc2a8a3d320ea92d",
+      "criadoEm": "2026-12-02T23:22:47Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/50"
+    },
+    {
+      "numero": 51,
+      "titulo": "docs: registrar roadmap futuro Reanimate (MKT-FUTURE-REANIMATE-001)",
+      "estado": "open",
+      "draft": true,
+      "base": "main",
+      "head": "docs/future-reanimate-001",
+      "headSha": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "c0767363cbadb6c8493e9c3011833feb85974732",
+      "criadoEm": "2026-12-03T20:33:04Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/51"
+    },
+    {
+      "numero": 52,
+      "titulo": "test(astryx): registrar a URL do recurso nos erros de console do gate",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "fix/i014-astryx-console-location",
+      "headSha": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "merged": null,
+      "mergedAt": "2026-12-04T10:43:04Z",
+      "mergeCommitSha": "1e8ef73a2cffad170df147023f4e6bf19f409e2b",
+      "criadoEm": "2026-12-04T01:49:21Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/52"
+    },
+    {
+      "numero": 53,
+      "titulo": "fix(studio): corrige D2, D3 e D4 da homologacao I-015 e torna a readiness honesta",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "codex/i015-homologacao-operacional",
+      "headSha": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "merged": null,
+      "mergedAt": "2026-12-04T19:20:22Z",
+      "mergeCommitSha": "b30e76604f4d03a3e7f11a684b3f258eccc90071",
+      "criadoEm": "2026-12-04T15:10:16Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/53"
+    },
+    {
+      "numero": 54,
+      "titulo": "docs(contexto): registrar o merge da PR #53 e o CI da main",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/i016-registro-merge-53",
+      "headSha": "f6553e8341e873e351451462d681f5a2e981f773",
+      "merged": null,
+      "mergedAt": "2026-12-04T22:43:41Z",
+      "mergeCommitSha": "4351d206ac7d103d97c4847cbb0a48d881962c93",
+      "criadoEm": "2026-12-04T21:26:50Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/54"
+    },
+    {
+      "numero": 55,
+      "titulo": "docs(contexto): corrigir a premissa do D1 — há bash portátil no workspace",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/i016-d1-bash-portatil",
+      "headSha": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "merged": null,
+      "mergedAt": "2026-12-05T02:05:11Z",
+      "mergeCommitSha": "f8f12093a49cd02a463b8c8500ceb77bb446ed74",
+      "criadoEm": "2026-12-05T00:49:16Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/55"
+    },
+    {
+      "numero": 56,
+      "titulo": "docs(i016f): fechamento das homologações I-015/I-016 + runbook Windows",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/i016f-fechamento-homologacao",
+      "headSha": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "merged": null,
+      "mergedAt": "2026-12-05T20:58:58Z",
+      "mergeCommitSha": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+      "criadoEm": "2026-12-05T19:42:18Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/56"
+    },
+    {
+      "numero": 57,
+      "titulo": "docs(contexto): integracao da PR #56, CI pos-merge e encerramento das worktrees",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/i016f-fechamento-pos-merge",
+      "headSha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "merged": null,
+      "mergedAt": "2026-12-05T23:52:15Z",
+      "mergeCommitSha": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+      "criadoEm": "2026-12-05T22:23:28Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/57"
+    },
+    {
+      "numero": 58,
+      "titulo": "R4 — primeira campanha comercial candidata (pacote para avaliação)",
+      "estado": "open",
+      "draft": true,
+      "base": "main",
+      "head": "feat/r4-primeira-campanha-piloto",
+      "headSha": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "3c64356663b6236a1f95c908e021eb2b2826ee61",
+      "criadoEm": "2026-12-06T02:51:56Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/58"
+    },
+    {
+      "numero": 59,
+      "titulo": "R4.1 — Candidato C — Motion Comercial (refinamento do B, empilhado na #58)",
+      "estado": "open",
+      "draft": true,
+      "base": "feat/r4-primeira-campanha-piloto",
+      "head": "feat/r41-refinamento-motion-comercial",
+      "headSha": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "078fbd521a172b2e09cfa6fee521006054ff56d5",
+      "criadoEm": "2026-12-06T14:11:12Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/59"
+    },
+    {
+      "numero": 60,
+      "titulo": "build(deps-dev): bump vite from 8.3.8 to 8.4.1 in /tools/studio/frontend",
+      "estado": "open",
+      "draft": false,
+      "base": "main",
+      "head": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+      "headSha": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+      "merged": null,
+      "mergedAt": null,
+      "mergeCommitSha": "7d81396b33460032c3ad8cd83a0ef8f8cf97b20f",
+      "criadoEm": "2026-12-07T23:26:31Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/60"
+    },
+    {
+      "numero": 61,
+      "titulo": "docs(backup): restauracao pos-formatacao, direcao HF-FIRST-01 e estado da BK-001",
+      "estado": "closed",
+      "draft": false,
+      "base": "main",
+      "head": "docs/restauracao-pos-formatacao-2026-12-08",
+      "headSha": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "merged": null,
+      "mergedAt": "2026-12-09T03:50:59Z",
+      "mergeCommitSha": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+      "criadoEm": "2026-12-09T02:44:18Z",
+      "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/61"
+    }
+  ],
+  "checkRunsDaMain": [
+    {
+      "nome": "windows-latest · render real",
+      "status": "in_progress",
+      "conclusao": null,
+      "app": "github-actions"
+    },
+    {
+      "nome": "ubuntu-latest · render real",
+      "status": "in_progress",
+      "conclusao": null,
+      "app": "github-actions"
+    }
+  ]
+}

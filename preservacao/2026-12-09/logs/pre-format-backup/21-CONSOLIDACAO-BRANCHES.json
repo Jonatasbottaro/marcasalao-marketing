@@ -1,0 +1,1789 @@
+{
+  "mainRemota": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+  "branches": [
+    {
+      "branch": "backup/hf004-dirty-2026-12-08",
+      "shaLocal": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "shaRemoto": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 176,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/i001-pr40-dirty-2026-12-08",
+      "shaLocal": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "shaRemoto": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 83,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/i006-rec41-2026-12-08",
+      "shaLocal": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "shaRemoto": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 61,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/i041-index-2026-12-08",
+      "shaLocal": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "shaRemoto": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 51,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/main-dirty-2026-12-08",
+      "shaLocal": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "shaRemoto": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 252,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/n003-dirty-2026-12-08",
+      "shaLocal": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "shaRemoto": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 18,
+      "behindMain": 83,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/n003-head-2026-12-08",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "shaRemoto": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 17,
+      "behindMain": 83,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/orphan-i008-2026-12-08",
+      "shaLocal": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "shaRemoto": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 4,
+      "behindMain": 39,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/orphan-i009-2026-12-08",
+      "shaLocal": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "shaRemoto": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 5,
+      "behindMain": 37,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/pre-format-2026-12-08",
+      "shaLocal": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "shaRemoto": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 2,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/qoder-continuity-2026-12-08",
+      "shaLocal": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "shaRemoto": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/r42-dirty-2026-12-08",
+      "shaLocal": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "shaRemoto": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 51,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "backup/sim-i006-compat-2026-12-08",
+      "shaLocal": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "shaRemoto": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 4,
+      "behindMain": 42,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/hf006-hyperframes-production-consolidation",
+      "shaLocal": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "shaRemoto": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 89,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/hf006-trilha-a",
+      "shaLocal": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "shaRemoto": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 97,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/hyperframes-core-migration",
+      "shaLocal": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "shaRemoto": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 200,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/hyperframes-creative-hf004",
+      "shaLocal": "42555049cd21e732e6817d465eddb35576370981",
+      "shaRemoto": "42555049cd21e732e6817d465eddb35576370981",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 176,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/hyperframes-hardening-hf005",
+      "shaLocal": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "shaRemoto": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 104,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/i005-queue-liveness",
+      "shaLocal": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "shaRemoto": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 79,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/i015-homologacao-operacional",
+      "shaLocal": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "shaRemoto": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 12,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/n003-operational-readiness",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "shaRemoto": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "correspondencia": "DIVERGENTE",
+      "aheadRemoto": 17,
+      "behindRemoto": 50,
+      "aheadMain": 17,
+      "behindMain": 83,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/n004-campaign-readiness",
+      "shaLocal": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "shaRemoto": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 10,
+      "behindMain": 101,
+      "prsAbertas": [
+        {
+          "numero": 43,
+          "base": "main",
+          "draft": true,
+          "titulo": "docs(homologacao): pacote N-004 de prontidão de campanhas",
+          "mergeable": "UNKNOWN",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "codex/nightly-consolidation-20261130",
+      "shaLocal": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "shaRemoto": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 83,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/ns001-hf-v11-visual-refinement",
+      "shaLocal": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "shaRemoto": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 77,
+      "prsAbertas": []
+    },
+    {
+      "branch": "codex/ns001-v29-controlled-production",
+      "shaLocal": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "shaRemoto": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 11,
+      "behindMain": 101,
+      "prsAbertas": [
+        {
+          "numero": 44,
+          "base": "codex/n004-campaign-readiness",
+          "draft": true,
+          "titulo": "feat(campaign): NS-001 v2.9 — produção controlada e QA visual",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "codex/ns001-v291-visual-refinement",
+      "shaLocal": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "shaRemoto": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 15,
+      "behindMain": 101,
+      "prsAbertas": [
+        {
+          "numero": 45,
+          "base": "codex/ns001-v29-controlled-production",
+          "draft": true,
+          "titulo": "feat(campaign): NS-001 v2.9.1 — refinamento visual",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "codex/operacao-resultado-24",
+      "shaLocal": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "shaRemoto": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 231,
+      "prsAbertas": [
+        {
+          "numero": 34,
+          "base": "feat/ns001-studio-bella-v2",
+          "draft": true,
+          "titulo": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional (Op 24/25)",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · Node 22",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "ubuntu-latest · Astryx Studio Frontend",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "ubuntu-latest · Node 24",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · Astryx Studio Frontend",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · Node 22",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · Node 24",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "codex/operacao-resultado-26",
+      "shaLocal": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "shaRemoto": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 228,
+      "prsAbertas": [
+        {
+          "numero": 35,
+          "base": "codex/operacao-resultado-24",
+          "draft": true,
+          "titulo": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "FAILURE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "docs/i006-consolidacao",
+      "shaLocal": "b026efdadbc90a955a53145af3145948b9dedb27",
+      "shaRemoto": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "correspondencia": "REMOTO_NA_FRENTE",
+      "aheadRemoto": 0,
+      "behindRemoto": 49,
+      "aheadMain": 0,
+      "behindMain": 74,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/i013-pr50-reconcile",
+      "shaLocal": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 0,
+      "behindMain": 25,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/i016-d1-bash-portatil",
+      "shaLocal": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "shaRemoto": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 8,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/i016-registro-merge-53",
+      "shaLocal": "f6553e8341e873e351451462d681f5a2e981f773",
+      "shaRemoto": "f6553e8341e873e351451462d681f5a2e981f773",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 10,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/i016f-fechamento-homologacao",
+      "shaLocal": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "shaRemoto": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 3,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/i016f-fechamento-pos-merge",
+      "shaLocal": "895da82686afe9bf740172c23996195ebb5abc24",
+      "shaRemoto": "895da82686afe9bf740172c23996195ebb5abc24",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 1,
+      "prsAbertas": []
+    },
+    {
+      "branch": "docs/restauracao-pos-formatacao-2026-12-08",
+      "shaLocal": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "shaRemoto": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 1,
+      "behindMain": 0,
+      "prsAbertas": [
+        {
+          "numero": 61,
+          "base": "main",
+          "draft": false,
+          "titulo": "docs(backup): restauracao pos-formatacao, direcao HF-FIRST-01 e estado da BK-001",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "IN_PROGRESS",
+              "conclusao": ""
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "IN_PROGRESS",
+              "conclusao": ""
+            },
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "IN_PROGRESS",
+              "conclusao": ""
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "IN_PROGRESS",
+              "conclusao": ""
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "CodeRabbit",
+              "status": "COMPLETED",
+              "conclusao": "SKIPPED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "feat/hf-first-01-studio-functional",
+      "shaLocal": "f60a960f6514ce345132a127273b58198522c629",
+      "shaRemoto": "f60a960f6514ce345132a127273b58198522c629",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 65,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "feat/ns001-studio-bella-v2",
+      "shaLocal": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "shaRemoto": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 236,
+      "prsAbertas": []
+    },
+    {
+      "branch": "feat/r4-primeira-campanha-piloto",
+      "shaLocal": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "shaRemoto": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 7,
+      "behindMain": 0,
+      "prsAbertas": [
+        {
+          "numero": 58,
+          "base": "main",
+          "draft": true,
+          "titulo": "R4 — primeira campanha comercial candidata (pacote para avaliação)",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "feat/r41-refinamento-motion-comercial",
+      "shaLocal": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "shaRemoto": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 13,
+      "behindMain": 0,
+      "prsAbertas": [
+        {
+          "numero": 59,
+          "base": "feat/r4-primeira-campanha-piloto",
+          "draft": true,
+          "titulo": "R4.1 — Candidato C — Motion Comercial (refinamento do B, empilhado na #58)",
+          "mergeable": "MERGEABLE",
+          "checks": [
+            {
+              "nome": "ubuntu-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "ubuntu-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · HyperFrames 0.9.103",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            },
+            {
+              "nome": "windows-latest · render real",
+              "status": "COMPLETED",
+              "conclusao": "SUCCESS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "branch": "feat/r42-presets-comerciais",
+      "shaLocal": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "shaRemoto": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 50,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "fix/i014-astryx-console-location",
+      "shaLocal": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "shaRemoto": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "correspondencia": "SINCRONIZADA",
+      "aheadRemoto": 0,
+      "behindRemoto": 0,
+      "aheadMain": 0,
+      "behindMain": 23,
+      "prsAbertas": []
+    },
+    {
+      "branch": "i012-pr41",
+      "shaLocal": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 0,
+      "behindMain": 33,
+      "prsAbertas": []
+    },
+    {
+      "branch": "integration/i006-pr41-reconcile",
+      "shaLocal": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 1,
+      "behindMain": 61,
+      "prsAbertas": []
+    },
+    {
+      "branch": "integration/qoder-continuity",
+      "shaLocal": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 0,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "integration/r42-consolidation",
+      "shaLocal": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 50,
+      "behindMain": 0,
+      "prsAbertas": []
+    },
+    {
+      "branch": "main",
+      "shaLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "shaRemoto": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+      "correspondencia": "REMOTO_NA_FRENTE",
+      "aheadRemoto": 0,
+      "behindRemoto": 252,
+      "aheadMain": 0,
+      "behindMain": 252,
+      "prsAbertas": []
+    },
+    {
+      "branch": "sim/i006-compat",
+      "shaLocal": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "shaRemoto": null,
+      "correspondencia": "SEM_REMOTO",
+      "aheadRemoto": null,
+      "behindRemoto": null,
+      "aheadMain": 4,
+      "behindMain": 42,
+      "prsAbertas": []
+    }
+  ],
+  "prsAbertas": [
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/restauracao-pos-formatacao-2026-12-08",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "number": 61,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48215469760/job/148002040180",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-09T02:44:25Z",
+          "status": "IN_PROGRESS",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48214416841/job/147998472026",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-09T02:36:18Z",
+          "status": "IN_PROGRESS",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-09T02:47:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48215469744/job/148002040761",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-09T02:44:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48215469760/job/148002040610",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-09T02:44:25Z",
+          "status": "IN_PROGRESS",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48214416841/job/147998472465",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-09T02:36:18Z",
+          "status": "IN_PROGRESS",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-09T02:54:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48215469744/job/148002041240",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-09T02:44:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-09T02:44:29Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://app.coderabbit.ai/change-stack/Jonatasbottaro/marcasalao-marketing/pull/61",
+          "name": "CodeRabbit",
+          "startedAt": "2026-12-09T02:44:30Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "docs(backup): restauracao pos-formatacao, direcao HF-FIRST-01 e estado da BK-001"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "number": 60,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:30:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406424/job/147065968120",
+          "name": "ubuntu-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:29:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944395150/job/147065929039",
+          "name": "ubuntu-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:36Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:29:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406173/job/147065970286",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:18:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406219/job/147065968794",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:28:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944395179/job/147065930161",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-07T23:26:36Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:30:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406424/job/147065967729",
+          "name": "windows-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:30:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944395150/job/147065929679",
+          "name": "windows-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:36Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:34:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406173/job/147065969840",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:10:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944406219/job/147065968401",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:41:16Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944395179/job/147065929557",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-07T23:26:36Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:26:40Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://app.coderabbit.ai/change-stack/Jonatasbottaro/marcasalao-marketing/pull/60",
+          "name": "CodeRabbit",
+          "startedAt": "2026-12-07T23:26:40Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "build(deps-dev): bump vite from 8.3.8 to 8.4.1 in /tools/studio/frontend"
+    },
+    {
+      "baseRefName": "feat/r4-primeira-campanha-piloto",
+      "headRefName": "feat/r41-refinamento-motion-comercial",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 59,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T14:44:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47662385842/job/146122624251",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-06T14:41:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T15:32:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47662385807/job/146122624096",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-06T14:41:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T14:50:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47662385842/job/146122624497",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-06T14:41:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T15:55:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47662385807/job/146122624297",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-06T14:41:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "R4.1 — Candidato C — Motion Comercial (refinamento do B, empilhado na #58)"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feat/r4-primeira-campanha-piloto",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 58,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T10:09:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47636704178/job/146041452351",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-06T10:07:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-06T10:14:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47636704178/job/146041452536",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-06T10:07:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        }
+      ],
+      "title": "R4 — primeira campanha comercial candidata (pacote para avaliação)"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/future-reanimate-001",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 51,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T20:36:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197152270/job/144578319175",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-03T20:33:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T21:36:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197152155/job/144578319009",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-03T20:33:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T21:36:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197124650/job/144578222063",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-03T20:33:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T20:40:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197152270/job/144578320043",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-03T20:33:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T21:46:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197152155/job/144578319986",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-03T20:33:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T21:46:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47197124650/job/144578221224",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-03T20:33:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "docs: registrar roadmap futuro Reanimate (MKT-FUTURE-REANIMATE-001)"
+    },
+    {
+      "baseRefName": "codex/ns001-v29-controlled-production",
+      "headRefName": "codex/ns001-v291-visual-refinement",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 45,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:21:58Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46913139943/job/143573756630",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T15:19:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:59:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46913139929/job/143573756360",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T15:19:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:35:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46908994453/job/143558947737",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T14:58:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:28:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46913139943/job/143573757118",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T15:19:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T16:04:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46913139929/job/143573756251",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T15:19:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:45:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46908994453/job/143558947295",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T14:58:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "feat(campaign): NS-001 v2.9.1 — refinamento visual"
+    },
+    {
+      "baseRefName": "codex/n004-campaign-readiness",
+      "headRefName": "codex/ns001-v29-controlled-production",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 44,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:25:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46901808055/job/143533152120",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T14:22:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:59:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46901808054/job/143533146148",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T14:22:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:51:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46899786688/job/143525903751",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T14:11:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:31:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46901808055/job/143533151418",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T14:22:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:20:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46901808054/job/143533146965",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T14:22:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:22:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46899786688/job/143525904356",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T14:11:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "feat(campaign): NS-001 v2.9 — produção controlada e QA visual"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "codex/n004-campaign-readiness",
+      "isDraft": true,
+      "mergeable": "UNKNOWN",
+      "number": 43,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:07:11Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46898373392/job/143520877430",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T14:04:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:54:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46898373348/job/143520876933",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T14:04:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:28:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46895763461/job/143511588962",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-02T13:50:13Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T14:11:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46898373392/job/143520878232",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-02T14:04:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:01:46Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46898373348/job/143520877857",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T14:04:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T15:01:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46895763461/job/143511588399",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-02T13:50:13Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "docs(homologacao): pacote N-004 de prontidão de campanhas"
+    },
+    {
+      "baseRefName": "codex/operacao-resultado-24",
+      "headRefName": "codex/operacao-resultado-26",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 35,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T17:01:05Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46038302529/job/140639251365",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-27T17:00:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T17:00:58Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46038294161/job/140639224274",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-27T17:00:28Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T17:01:39Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46038302529/job/140639250978",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-27T17:00:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T17:01:15Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46038294161/job/140639223838",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-27T17:00:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)"
+    },
+    {
+      "baseRefName": "feat/ns001-studio-bella-v2",
+      "headRefName": "codex/operacao-resultado-24",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "number": 34,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:00Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156283/job/140543312189",
+          "name": "ubuntu-latest · Node 22",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:37Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156185/job/140543311604",
+          "name": "ubuntu-latest · Astryx Studio Frontend",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:05Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156318/job/140543311883",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:01Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010150020/job/140543289654",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-27T13:47:34Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:12Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156283/job/140543311900",
+          "name": "ubuntu-latest · Node 24",
+          "startedAt": "2026-11-27T13:47:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:49:37Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156185/job/140543310983",
+          "name": "windows-latest · Astryx Studio Frontend",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:51Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156318/job/140543311322",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:49:17Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010150020/job/140543290154",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-27T13:47:35Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:34Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156283/job/140543312114",
+          "name": "windows-latest · Node 22",
+          "startedAt": "2026-11-27T13:47:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-27T13:48:57Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46010156283/job/140543312215",
+          "name": "windows-latest · Node 24",
+          "startedAt": "2026-11-27T13:47:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        }
+      ],
+      "title": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional (Op 24/25)"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/handoff-pos-merge-pr29",
+      "isDraft": true,
+      "mergeable": "CONFLICTING",
+      "number": 31,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-24T16:05:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45425970844/job/138557943775",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-24T15:28:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-24T15:59:46Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45425884920/job/138557632093",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-11-24T15:28:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-24T16:13:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45425970844/job/138557944399",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-24T15:28:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-24T16:03:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45425884920/job/138557632701",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-11-24T15:28:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        }
+      ],
+      "title": "docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-001)"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "number": 30,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:27:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447022/job/147066112559",
+          "name": "ubuntu-latest · Node 22",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:30:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456079/job/147066143864",
+          "name": "ubuntu-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:30:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447102/job/147066113213",
+          "name": "ubuntu-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:29:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456156/job/147066144658",
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-07T23:26:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:05:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456105/job/147066144738",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-07T23:27:17Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:18:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447126/job/147066114012",
+          "name": "ubuntu-latest · render real",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:27:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447022/job/147066113126",
+          "name": "ubuntu-latest · Node 24",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:31:37Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456079/job/147066143404",
+          "name": "windows-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:27:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:31:13Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447102/job/147066112629",
+          "name": "windows-latest · Astryx Studio Frontend",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar interface Astryx do Video Studio"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:34:21Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456156/job/147066145536",
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "startedAt": "2026-12-07T23:27:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar motor HyperFrames"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:40:33Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944456105/job/147066144465",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-07T23:27:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-08T00:27:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447126/job/147066113255",
+          "name": "windows-latest · render real",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar render local de prova"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:27:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447022/job/147066113122",
+          "name": "windows-latest · Node 22",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:27:52Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47944447022/job/147066113347",
+          "name": "windows-latest · Node 24",
+          "startedAt": "2026-12-07T23:26:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar contratos da platform"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-07T23:26:57Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://app.coderabbit.ai/change-stack/Jonatasbottaro/marcasalao-marketing/pull/30",
+          "name": "CodeRabbit",
+          "startedAt": "2026-12-07T23:26:57Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "build(deps): bump the astryx group across 1 directory with 2 updates"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "codex/ai-memory-integration",
+      "isDraft": true,
+      "mergeable": "CONFLICTING",
+      "number": 1,
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-01T01:56:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/41263098230/job/124720195216",
+          "name": "memory",
+          "startedAt": "2026-11-01T01:56:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Validar estrutura de memória"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-01T01:56:08Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+          "name": "CodeRabbit",
+          "startedAt": "2026-11-01T01:56:08Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "Configurar ai-memory e memória de regras, decisões, procedimentos e campanhas"
+    }
+  ]
+}

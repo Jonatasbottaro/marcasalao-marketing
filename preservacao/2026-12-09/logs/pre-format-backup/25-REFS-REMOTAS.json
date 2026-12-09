@@ -1,0 +1,435 @@
+{
+  "medidoEm": "2026-12-09T03:41:51Z",
+  "metodo": "git ls-remote --heads origin (evidencia de push independente da mensagem)",
+  "totalRefsRemotas": 84,
+  "refsRemotas": {
+    "backup/hf004-dirty-2026-12-08": {
+      "shaRemoto": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "shaLocal": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/i001-pr40-dirty-2026-12-08": {
+      "shaRemoto": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "shaLocal": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/i006-rec41-2026-12-08": {
+      "shaRemoto": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "shaLocal": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/i041-index-2026-12-08": {
+      "shaRemoto": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "shaLocal": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/main-dirty-2026-12-08": {
+      "shaRemoto": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "shaLocal": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/n003-dirty-2026-12-08": {
+      "shaRemoto": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "shaLocal": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/n003-head-2026-12-08": {
+      "shaRemoto": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/orphan-i008-2026-12-08": {
+      "shaRemoto": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "shaLocal": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/orphan-i009-2026-12-08": {
+      "shaRemoto": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "shaLocal": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/pre-format-2026-12-08": {
+      "shaRemoto": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "shaLocal": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/qoder-continuity-2026-12-08": {
+      "shaRemoto": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "shaLocal": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/r42-dirty-2026-12-08": {
+      "shaRemoto": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "shaLocal": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/sim-i006-compat-2026-12-08": {
+      "shaRemoto": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "shaLocal": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "estado": "SINCRONIZADA"
+    },
+    "backup/studio-restante-2026-12-08": {
+      "shaRemoto": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+      "shaLocal": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/ai-memory-integration": {
+      "shaRemoto": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa1-piloto-ns002": {
+      "shaRemoto": "da7d565523f157c89cca44ba540b30183a424adc",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa2-agente1-arquitetura-tenants": {
+      "shaRemoto": "b67212c7624501be6a6806a992250d611033205b",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa2-agente2-preset-runner": {
+      "shaRemoto": "4688ff60d89fb38cbc49e3b05996e8bac233a2a7",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa2-agente3-escala-ci": {
+      "shaRemoto": "fb586c7ffbdcaac92abc0c414c76e80c8dd7c311",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa3-agente3-publish-utm": {
+      "shaRemoto": "0383006aa5ab46d163c61e071b64768f9d363091",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/etapa3-agente4-novo-nicho-sync": {
+      "shaRemoto": "1382d973aaaece98ee4fe7256857fdba550b7cc1",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/fase1-conformidade-editorial": {
+      "shaRemoto": "43fcac84c134d5a5d15a549b8867cc659a596063",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/hf006-hyperframes-production-consolidation": {
+      "shaRemoto": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "shaLocal": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/hf006-trilha-a": {
+      "shaRemoto": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "shaLocal": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/hyperframes-core-migration": {
+      "shaRemoto": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "shaLocal": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/hyperframes-creative-hf004": {
+      "shaRemoto": "42555049cd21e732e6817d465eddb35576370981",
+      "shaLocal": "42555049cd21e732e6817d465eddb35576370981",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/hyperframes-hardening-hf005": {
+      "shaRemoto": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "shaLocal": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/i005-queue-liveness": {
+      "shaRemoto": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "shaLocal": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/i015-homologacao-operacional": {
+      "shaRemoto": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "shaLocal": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/n003-operational-readiness": {
+      "shaRemoto": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "shaLocal": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "estado": "DIVERGENTE"
+    },
+    "codex/n004-campaign-readiness": {
+      "shaRemoto": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "shaLocal": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/nightly-consolidation-20261130": {
+      "shaRemoto": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "shaLocal": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/ns001-hf-v11-visual-refinement": {
+      "shaRemoto": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "shaLocal": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/ns001-v29-controlled-production": {
+      "shaRemoto": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "shaLocal": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/ns001-v291-visual-refinement": {
+      "shaRemoto": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "shaLocal": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/operacao-resultado-24": {
+      "shaRemoto": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "shaLocal": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/operacao-resultado-26": {
+      "shaRemoto": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "shaLocal": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "estado": "SINCRONIZADA"
+    },
+    "codex/scene-framing-preview-v1": {
+      "shaRemoto": "097a4609a13828a4e7af1455543736d68972a923",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-astryx-browser-cancel-fix": {
+      "shaRemoto": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-astryx-package-zip-v1": {
+      "shaRemoto": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-astryx-pilot-v1": {
+      "shaRemoto": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-astryx-queue-v1": {
+      "shaRemoto": "a24cb3525608e722e90295891484facc29c3dd99",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-batch-preflight-ui-v1": {
+      "shaRemoto": "e891932dedff9024b1f6915a21aade8a737c9a23",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-connections-v1": {
+      "shaRemoto": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-delivery-package-verification": {
+      "shaRemoto": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-mcp-planning-v1": {
+      "shaRemoto": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-production-preflight-v1": {
+      "shaRemoto": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-production-queue-v1": {
+      "shaRemoto": "c73e0b358d17064ab3a6561dad94644959110e01",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-video-api-v1": {
+      "shaRemoto": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-video-proof-geometry-v1": {
+      "shaRemoto": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-work-backup-v1": {
+      "shaRemoto": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/studio-work-templates-v1": {
+      "shaRemoto": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "codex/utm-ab-recommendations": {
+      "shaRemoto": "533cc4ca929968a4aecf60cb34cb36c214fe3211",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e": {
+      "shaRemoto": "df1487958d4a421b37d5be737a418f1067a8fd73",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1": {
+      "shaRemoto": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/future-reanimate-001": {
+      "shaRemoto": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/handoff-pos-merge-pr29": {
+      "shaRemoto": "675e2c49d47fe2f77af65dcc25d403232b283947",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/hyperframes-first-finalizacao": {
+      "shaRemoto": "fdb9709192351e0aa17c1847040d97ae82bcb736",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/i006-consolidacao": {
+      "shaRemoto": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "shaLocal": "b026efdadbc90a955a53145af3145948b9dedb27",
+      "estado": "DIVERGENTE"
+    },
+    "docs/i016-d1-bash-portatil": {
+      "shaRemoto": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "shaLocal": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "estado": "SINCRONIZADA"
+    },
+    "docs/i016-registro-merge-53": {
+      "shaRemoto": "f6553e8341e873e351451462d681f5a2e981f773",
+      "shaLocal": "f6553e8341e873e351451462d681f5a2e981f773",
+      "estado": "SINCRONIZADA"
+    },
+    "docs/i016f-fechamento-homologacao": {
+      "shaRemoto": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "shaLocal": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "estado": "SINCRONIZADA"
+    },
+    "docs/i016f-fechamento-pos-merge": {
+      "shaRemoto": "895da82686afe9bf740172c23996195ebb5abc24",
+      "shaLocal": "895da82686afe9bf740172c23996195ebb5abc24",
+      "estado": "SINCRONIZADA"
+    },
+    "docs/mensuracao-campanhas-ns001-ns002": {
+      "shaRemoto": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/ns-001-kit-editorial": {
+      "shaRemoto": "82e6e2a2536a6734989a0376ba2e19718d1a6523",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/ns-002-agendamento-online": {
+      "shaRemoto": "0f1f09a08b756bd0bf4ef06a360d75b9f6024f12",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/piloto-producao-ns001": {
+      "shaRemoto": "e4f2c2772075b8ae1e038a2a53dbc5019ab59a59",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/proposta-temporal-02-producao": {
+      "shaRemoto": "8a8be86330d8cca28e941819b49792dd39123ad7",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/prova-campanha-ns001-ns002": {
+      "shaRemoto": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "docs/restauracao-pos-formatacao-2026-12-08": {
+      "shaRemoto": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "shaLocal": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "estado": "SINCRONIZADA"
+    },
+    "docs/validacao-destinos-ns001-ns002": {
+      "shaRemoto": "a85d17c27a916222630400760e8622854ec7646c",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "feat/hf-first-01-studio-functional": {
+      "shaRemoto": "f60a960f6514ce345132a127273b58198522c629",
+      "shaLocal": "f60a960f6514ce345132a127273b58198522c629",
+      "estado": "SINCRONIZADA"
+    },
+    "feat/ns-001-homologacao-editorial": {
+      "shaRemoto": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "feat/ns-001-resultado02-producao": {
+      "shaRemoto": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "feat/ns001-studio-bella-v2": {
+      "shaRemoto": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "shaLocal": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "estado": "SINCRONIZADA"
+    },
+    "feat/r4-primeira-campanha-piloto": {
+      "shaRemoto": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "shaLocal": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "estado": "SINCRONIZADA"
+    },
+    "feat/r41-candidato-c-motion-comercial": {
+      "shaRemoto": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "feat/r41-refinamento-motion-comercial": {
+      "shaRemoto": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "shaLocal": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "estado": "SINCRONIZADA"
+    },
+    "feat/r42-presets-comerciais": {
+      "shaRemoto": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "shaLocal": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "estado": "SINCRONIZADA"
+    },
+    "fix/i014-astryx-console-location": {
+      "shaRemoto": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "shaLocal": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "estado": "SINCRONIZADA"
+    },
+    "fix/release-check-portabilidade": {
+      "shaRemoto": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "main": {
+      "shaRemoto": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+      "shaLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "estado": "DIVERGENTE"
+    },
+    "wip/prova-campanha-checkout-principal": {
+      "shaRemoto": "ba3d2bfce315731501ec832bf975eed2f0471f46",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    },
+    "wip/prova-campanha-conclusao-worktree": {
+      "shaRemoto": "c4fda91b7dfa6e98e38ea286a2fedddfb55dc61a",
+      "shaLocal": null,
+      "estado": "SEM_LOCAL"
+    }
+  },
+  "branchesSoLocais": {
+    "docs/i013-pr50-reconcile": "2337ef93906115c50adce9165f7a74b2670a38f7",
+    "i012-pr41": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+    "integration/i006-pr41-reconcile": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+    "integration/qoder-continuity": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+    "integration/r42-consolidation": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+    "sim/i006-compat": "7c0753928c636a60b3a2f77e5632fd1964a76526"
+  }
+}
