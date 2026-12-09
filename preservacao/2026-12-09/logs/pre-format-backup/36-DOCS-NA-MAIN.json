@@ -1,0 +1,166 @@
+{
+  "base": "origin/main",
+  "shaBase": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+  "documentos": {
+    "docs/INICIO-AQUI.md": {
+      "presente": true,
+      "blob": "53cce5225071754301579f7749519e59732dafcf",
+      "sha256": "702b669b38bf74644d44b12388cc0d4accac053d299abda40438994c56841687",
+      "bytes": 3012,
+      "linhas": 23
+    },
+    "docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md": {
+      "presente": true,
+      "blob": "0bca6d44126549d77d54a769e5811d15e07956f3",
+      "sha256": "cf2bb243d2473f8aae69b6847fc3c69f60059f32af97966db9b7e19e38daf21e",
+      "bytes": 4107,
+      "linhas": 25
+    },
+    "docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md": {
+      "presente": true,
+      "blob": "83d68b820fdd0e834614f748ddfcac6d39a28ddd",
+      "sha256": "f25f86ef30fee88fc86ec8f67a734ff9b15f51bb5b45d6c05fe5248a41ac6aaa",
+      "bytes": 4607,
+      "linhas": 34
+    },
+    "docs/operacao/RESTAURACAO-POS-FORMATACAO.md": {
+      "presente": true,
+      "blob": "4a84d5a90fc3712ba9d696b2a85284a58b158747",
+      "sha256": "d054517f9221e2c6beeb6f21831619a58b488904244777bf492bac6c31060263",
+      "bytes": 22529,
+      "linhas": 453
+    },
+    "docs/governanca/DOCUMENTACAO.md": {
+      "presente": true,
+      "blob": "55a707942cc75d501ae171ef1feab93530c0f621",
+      "sha256": "f7e8361c7bbec50366d361b2d324464e0bc225d38d7fd52621c59198a06fd0b3",
+      "bytes": 6193,
+      "linhas": 97
+    },
+    "docs/governanca/MAPA-DOCUMENTAL.md": {
+      "presente": true,
+      "blob": "6ada8245feed1e27d22d2f98fa29bf022b126a3c",
+      "sha256": "a884ea7cbd55b87b27c7c072bf44d9cf13a3fa923472c9f1d3d37a164c43242d",
+      "bytes": 41649,
+      "linhas": 341
+    },
+    "docs/governanca/CI-E-PRS.md": {
+      "presente": true,
+      "blob": "0852de566a1372b407b1efa2ff672185b009f96d",
+      "sha256": "6dd8fd3a382bd85516eaac46ab48a0ddb390f0d8effe019dddb9dc05d80bcb00",
+      "bytes": 37801,
+      "linhas": 495
+    },
+    "docs/README.md": {
+      "presente": true,
+      "blob": "376109317008054b78b54e7b18b618561225a2b3",
+      "sha256": "b40f8426b5be80d451c5dd22a7e7706ac742ccea5f93fe70d193f3b9b8fd6861",
+      "bytes": 25646,
+      "linhas": 207
+    },
+    "docs/contexto/README.md": {
+      "presente": true,
+      "blob": "5bcc02035e710bf25ff70c27aebbbc8a1cecaaea",
+      "sha256": "9b16a123df34929fa6a0d0860a8f2f52006fa2497415bba4daf4a1c4be370277",
+      "bytes": 7188,
+      "linhas": 74
+    },
+    "docs/contexto/ESTADO-ATUAL.md": {
+      "presente": true,
+      "blob": "f708b6f4c28ac3b38bd9f5f09815b023cadcd438",
+      "sha256": "33ca4bb9f3aeb41a5a2d7fc25fe3014dba479a6b8d187efc4b900fe17a51d7c7",
+      "bytes": 325936,
+      "linhas": 2612
+    },
+    "docs/contexto/PROXIMOS-PASSOS.md": {
+      "presente": true,
+      "blob": "45f084ae76b0db04918a6476fa1f60ea9d22af86",
+      "sha256": "520e4c28375eff1a6a12981106f24ccb1c576f48a2092b26f2b48a7346c43709",
+      "bytes": 119567,
+      "linhas": 1059
+    },
+    "docs/contexto/HANDOFF.md": {
+      "presente": true,
+      "blob": "2d9cbce8e52dfd59c38de7eed8a0f975b62a5d32",
+      "sha256": "84bb9755006e1939c8ccabd6f28749ba13b0ca4da9f2c86f18aef35acd55fa58",
+      "bytes": 69270,
+      "linhas": 854
+    },
+    "AGENTS.md": {
+      "presente": true,
+      "blob": "d344741d24985f13919d7971c3a17d1ed6c0d99c",
+      "sha256": "29152daff12fd1de1a93afeb23baafd0566346b4e8e6c1c7e570b5d88dfc715a",
+      "bytes": 25435,
+      "linhas": 206
+    },
+    "README.md": {
+      "presente": true,
+      "blob": "306c55bfb1628b0f8586fd42cae5eb6b3e0671b0",
+      "sha256": "0899b929bf76a6f7ae682da0ffcd13abf7d3f134a065dcab7ab98f26d1aca33f",
+      "bytes": 9063,
+      "linhas": 142
+    },
+    "WORKFLOW.md": {
+      "presente": true,
+      "blob": "9fa74d90a9e720000bb61f9003f885cf8c1d4dbf",
+      "sha256": "029f35bad9b19cd42013f855601a5148bb61b98849b24951897b199d006032b0",
+      "bytes": 8488,
+      "linhas": 130
+    }
+  },
+  "referencias": {
+    "AGENTS.md": {},
+    "README.md": {
+      "SHA curto": [
+        "f07c1c9a"
+      ]
+    },
+    "docs/README.md": {
+      "PR #": [
+        "#36",
+        "#37",
+        "#38",
+        "#40",
+        "#41",
+        "#46",
+        "#47",
+        "#48",
+        "#49",
+        "#50",
+        "#52",
+        "#53",
+        "#54",
+        "#55",
+        "#56",
+        "#57"
+      ],
+      "MKT-BACKUP": [
+        "MKT-BACKUP-01"
+      ],
+      "RESTAURACAO": [
+        "RESTAURACAO-POS-FORMATACAO"
+      ],
+      "SHA curto": [
+        "1e8ef73a",
+        "279c23a4",
+        "3235d838",
+        "402670164",
+        "402670164d54",
+        "46344488611",
+        "577f63ab",
+        "6568f5fe",
+        "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+        "8cfaea8a",
+        "a9b49a43",
+        "e9dbea10e478"
+      ]
+    },
+    "docs/contexto/README.md": {
+      "PR #": [
+        "#36",
+        "#37",
+        "#38"
+      ]
+    }
+  }
+}

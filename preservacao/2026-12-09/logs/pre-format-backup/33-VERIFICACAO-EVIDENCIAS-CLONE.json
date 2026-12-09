@@ -1,0 +1,13 @@
+{
+  "branch": "backup/mkt-backup-01b-2026-12-09",
+  "remoto": "abbdaa7b3ac3fd2e27c5d0bd9edcd2a519ab7c46\trefs/heads/backup/mkt-backup-01b-2026-12-09",
+  "clone": "abbdaa7b3ac3fd2e27c5d0bd9edcd2a519ab7c46",
+  "corresponde": true,
+  "entradasManifesto": 39,
+  "arquivosNaBranch": 39,
+  "ok": 39,
+  "divergentes": 0,
+  "ausentes": 0,
+  "semEntradaNoManifesto": [],
+  "metodo": "git cat-file blob no clone de recuperacao, sha256 recomputado"
+}

@@ -1,0 +1,457 @@
+{
+  "fetchRc": 0,
+  "bundlesExistentes": [
+    {
+      "bundle": "bundle1",
+      "caminho": "backup-pre-format-2026-12-08.bundle",
+      "refs": 175
+    },
+    {
+      "bundle": "bundle2",
+      "caminho": "backup-complementar-2026-12-09.bundle",
+      "refs": 2
+    }
+  ],
+  "refsRemotasTotais": 86,
+  "cobertas": [
+    {
+      "sha": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+      "ref": "refs/heads/backup/hf004-dirty-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+      "ref": "refs/heads/backup/i001-pr40-dirty-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+      "ref": "refs/heads/backup/i006-rec41-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+      "ref": "refs/heads/backup/i041-index-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+      "ref": "refs/heads/backup/main-dirty-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "73ee588032d2151a0a2bfc069169c68503b4beda",
+      "ref": "refs/heads/backup/n003-dirty-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+      "ref": "refs/heads/backup/n003-head-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+      "ref": "refs/heads/backup/orphan-i008-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "84256f1f095ae5f15b90b57d44c4250580e88108",
+      "ref": "refs/heads/backup/orphan-i009-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+      "ref": "refs/heads/backup/pre-format-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+      "ref": "refs/heads/backup/qoder-continuity-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+      "ref": "refs/heads/backup/r42-dirty-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+      "ref": "refs/heads/backup/sim-i006-compat-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+      "ref": "refs/heads/backup/studio-restante-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+      "ref": "refs/heads/codex/ai-memory-integration",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "da7d565523f157c89cca44ba540b30183a424adc",
+      "ref": "refs/heads/codex/etapa1-piloto-ns002",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "b67212c7624501be6a6806a992250d611033205b",
+      "ref": "refs/heads/codex/etapa2-agente1-arquitetura-tenants",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "4688ff60d89fb38cbc49e3b05996e8bac233a2a7",
+      "ref": "refs/heads/codex/etapa2-agente2-preset-runner",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fb586c7ffbdcaac92abc0c414c76e80c8dd7c311",
+      "ref": "refs/heads/codex/etapa2-agente3-escala-ci",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "0383006aa5ab46d163c61e071b64768f9d363091",
+      "ref": "refs/heads/codex/etapa3-agente3-publish-utm",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "1382d973aaaece98ee4fe7256857fdba550b7cc1",
+      "ref": "refs/heads/codex/etapa3-agente4-novo-nicho-sync",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "43fcac84c134d5a5d15a549b8867cc659a596063",
+      "ref": "refs/heads/codex/fase1-conformidade-editorial",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "ref": "refs/heads/codex/hf006-hyperframes-production-consolidation",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "ref": "refs/heads/codex/hf006-trilha-a",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "ref": "refs/heads/codex/hyperframes-core-migration",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "42555049cd21e732e6817d465eddb35576370981",
+      "ref": "refs/heads/codex/hyperframes-creative-hf004",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "ref": "refs/heads/codex/hyperframes-hardening-hf005",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "ref": "refs/heads/codex/i005-queue-liveness",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+      "ref": "refs/heads/codex/i015-homologacao-operacional",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+      "ref": "refs/heads/codex/n003-operational-readiness",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "a24ec8496122f4128fd051093a29397512bb60b9",
+      "ref": "refs/heads/codex/n004-campaign-readiness",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "ref": "refs/heads/codex/nightly-consolidation-20261130",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "ref": "refs/heads/codex/ns001-hf-v11-visual-refinement",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+      "ref": "refs/heads/codex/ns001-v29-controlled-production",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+      "ref": "refs/heads/codex/ns001-v291-visual-refinement",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "ref": "refs/heads/codex/operacao-resultado-24",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "ref": "refs/heads/codex/operacao-resultado-26",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "097a4609a13828a4e7af1455543736d68972a923",
+      "ref": "refs/heads/codex/scene-framing-preview-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+      "ref": "refs/heads/codex/studio-astryx-browser-cancel-fix",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+      "ref": "refs/heads/codex/studio-astryx-package-zip-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+      "ref": "refs/heads/codex/studio-astryx-pilot-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "a24cb3525608e722e90295891484facc29c3dd99",
+      "ref": "refs/heads/codex/studio-astryx-queue-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "e891932dedff9024b1f6915a21aade8a737c9a23",
+      "ref": "refs/heads/codex/studio-batch-preflight-ui-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+      "ref": "refs/heads/codex/studio-connections-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+      "ref": "refs/heads/codex/studio-delivery-package-verification",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+      "ref": "refs/heads/codex/studio-mcp-planning-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+      "ref": "refs/heads/codex/studio-production-preflight-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "c73e0b358d17064ab3a6561dad94644959110e01",
+      "ref": "refs/heads/codex/studio-production-queue-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+      "ref": "refs/heads/codex/studio-video-api-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+      "ref": "refs/heads/codex/studio-video-proof-geometry-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+      "ref": "refs/heads/codex/studio-work-backup-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+      "ref": "refs/heads/codex/studio-work-templates-v1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "533cc4ca929968a4aecf60cb34cb36c214fe3211",
+      "ref": "refs/heads/codex/utm-ab-recommendations",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "df1487958d4a421b37d5be737a418f1067a8fd73",
+      "ref": "refs/heads/dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+      "ref": "refs/heads/dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+      "ref": "refs/heads/docs/future-reanimate-001",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "675e2c49d47fe2f77af65dcc25d403232b283947",
+      "ref": "refs/heads/docs/handoff-pos-merge-pr29",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "fdb9709192351e0aa17c1847040d97ae82bcb736",
+      "ref": "refs/heads/docs/hyperframes-first-finalizacao",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "2337ef93906115c50adce9165f7a74b2670a38f7",
+      "ref": "refs/heads/docs/i006-consolidacao",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+      "ref": "refs/heads/docs/i016-d1-bash-portatil",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "f6553e8341e873e351451462d681f5a2e981f773",
+      "ref": "refs/heads/docs/i016-registro-merge-53",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+      "ref": "refs/heads/docs/i016f-fechamento-homologacao",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "ref": "refs/heads/docs/i016f-fechamento-pos-merge",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+      "ref": "refs/heads/docs/mensuracao-campanhas-ns001-ns002",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "82e6e2a2536a6734989a0376ba2e19718d1a6523",
+      "ref": "refs/heads/docs/ns-001-kit-editorial",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "0f1f09a08b756bd0bf4ef06a360d75b9f6024f12",
+      "ref": "refs/heads/docs/ns-002-agendamento-online",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "e4f2c2772075b8ae1e038a2a53dbc5019ab59a59",
+      "ref": "refs/heads/docs/piloto-producao-ns001",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "8a8be86330d8cca28e941819b49792dd39123ad7",
+      "ref": "refs/heads/docs/proposta-temporal-02-producao",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+      "ref": "refs/heads/docs/prova-campanha-ns001-ns002",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+      "ref": "refs/heads/docs/restauracao-pos-formatacao-2026-12-08",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "a85d17c27a916222630400760e8622854ec7646c",
+      "ref": "refs/heads/docs/validacao-destinos-ns001-ns002",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "f60a960f6514ce345132a127273b58198522c629",
+      "ref": "refs/heads/feat/hf-first-01-studio-functional",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "ref": "refs/heads/feat/ns-001-homologacao-editorial",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+      "ref": "refs/heads/feat/ns-001-resultado02-producao",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "ref": "refs/heads/feat/ns001-studio-bella-v2",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+      "ref": "refs/heads/feat/r4-primeira-campanha-piloto",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "ref": "refs/heads/feat/r41-candidato-c-motion-comercial",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+      "ref": "refs/heads/feat/r41-refinamento-motion-comercial",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "ref": "refs/heads/feat/r42-presets-comerciais",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "e0945c33d144af0841537054b3e982b3a7258b24",
+      "ref": "refs/heads/fix/i014-astryx-console-location",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+      "ref": "refs/heads/fix/release-check-portabilidade",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "ba3d2bfce315731501ec832bf975eed2f0471f46",
+      "ref": "refs/heads/wip/prova-campanha-checkout-principal",
+      "motivo": "igual a um head dos bundles"
+    },
+    {
+      "sha": "c4fda91b7dfa6e98e38ea286a2fedddfb55dc61a",
+      "ref": "refs/heads/wip/prova-campanha-conclusao-worktree",
+      "motivo": "igual a um head dos bundles"
+    }
+  ],
+  "naoCobertas": [
+    {
+      "sha": "abbdaa7b3ac3fd2e27c5d0bd9edcd2a519ab7c46",
+      "ref": "refs/heads/backup/mkt-backup-01b-2026-12-09"
+    },
+    {
+      "sha": "3535737addf5d81e0c3f6a21b21d0d5223258be2",
+      "ref": "refs/heads/docs/consolidacao-final-2026-12-09"
+    },
+    {
+      "sha": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+      "ref": "refs/heads/main"
+    }
+  ],
+  "tagsRemotas": 1,
+  "tags": [
+    {
+      "ref": "refs/tags/v0.1-demo-link-agendamento",
+      "sha": "7a70ce21cdea0fb4013b20c8b2782f6a84d434c4",
+      "tipo": "commit (leve, sem object tag)",
+      "cobertura": "ancestral de 6568f5fe (refs/heads/main no bundle1) -> conteudo ja presente",
+      "como": "git merge-base --is-ancestor 7a70ce21... 6568f5fe... -> rc 0"
+    }
+  ]
+}

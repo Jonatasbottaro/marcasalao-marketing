@@ -30249,2457 +30249,2457 @@
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "1b624b006c86564dfd61fc9742d3d20d3d5418839c9f13cf0bff314689428d29"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "530e6efc8537835163228c6d9cd408ba7c915b0c9dd15f8901692f109a5ef179"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "879ef78395f7716e285bf89594f53357af944b56457d9490291867b409a8f140"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "f9d3c9d4e14caafd334a9e1bca528febca3c72b33886a5aa84fcc70e512a2a3b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "34910902973df45458a2374f130960c4700fe4cf39d919d77123381b0afcbae6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws1/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "f1c43b420ce62bb4e689dcd7959b464ce02e49003b86958c42d7c3ecf5d1b533"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "e74beb261613bec8ab21d62c4af7e49879176975fbd6ca8f7c55c504e62a4a1b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "66b382c7e72e73e1cf1c86e0a8a8f1bb1475e92857f3aa95878bf2051d1c7d3f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "44d683137ca25a30470285d4c4c4f173225fbda3cadcf59d3807777fcc3d1833"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "4a6355be1165a93767e082a68c7793d96fbeb658ee4f4999c0972a03a8540d0b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "1a69f5b0dcc5e3cbf05fa85c3811ed8cdcd6ceb63988ca9bd4128a59b05f3048"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/5049d9f4/ws2/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "0acaace230a01f7dc507e3d4e504fca707bcb158f1f1609785196d1d1620888f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "e5808c5700fc4439625d52f2044353de50531b6d83b7eb2bca2aa69687922c2b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "b761b606d940ff4ba1496dd75a62bbd5f14b225e85fd3161d440444d6a5da00c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "0ec59713bf6322a685ef72bd561dcb6464f0c7231c6a36f1f1f809f5ce6c02a2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "4d218c7b6ba4988f1821339c2c9ac5f598864db842278914d948e52263bb5528"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "787a82223a929ddfa0109c00d5c2ceb80620a20ffc6bb9c53fa6d6e2a45ea1da"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws1/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "af22cbe3db99c7332c360b250d31cec9757650d46614339283957fb8789d6cd3"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "90fc0a66abc12b0d46051365276ea54f56a56cea078750ff90c32715944be9c9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "8b0ae21104a80fb17305329bd350853112b5865aa8fc3b83e72bc7f161be9fbd"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "64b60863cbcbe142e4c637a823e2561c4787b66227f29a3ad7898b583274ae22"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "85899de3017962e6b3f799aec495e9da6eab0fc5d477f77f490bafc18200bc34"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "b54ec2d9cc3b77a846e85720e99783cb1ae4f175293d4598ae091ebc2accf762"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/6f01f1a3/ws2/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "1c25f5d8798ffa9ab31b92636fa2d511ce6fab7b0d53663328d49b24f2fca019"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "684383fdf361553c4b985f8b379a9a7b9a6124709f6d6ec037e153614d5d612c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "1e8be107f4f7c6cd1cbf6b8239def807073d4f802c20ca583b1c69a00bcd8b48"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "549bd5231ca5fcf98ac2ed6177f33beea5596d634c927b764f6080d62c9b6b00"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "112284006ddf1439866e572bb6f8685b5a15aad7c3e4c23d1fb15698c044f585"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "933c2d7124122a6b9521a2ef93b60a78a20c72c0ff296349c193b66fd02325af"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws1/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "1f7a480395c0a1ed93044b98d47cebbf06de54229a2ee90c9b87eddc87af154d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/build_video.cpython-315.pyc",
       "bytes": 16763,
       "ext": ".pyc",
       "sha256": "bc4266733c2bb2efa0f7d39d4e9a8e25b4ff8f26ebba18a4c5bfd4671be19159"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25271,
       "ext": ".pyc",
       "sha256": "c0d307bf06b2e9c0a562b61c85dc865e2a1bc16b40276f0b5988400a414912a8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18538,
       "ext": ".pyc",
       "sha256": "a2683c1d472d9c89d3bc1ae4626d4affe1a9c82023db4acc29b0c24fb7232d8b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/render_local.cpython-315.pyc",
       "bytes": 55319,
       "ext": ".pyc",
       "sha256": "a001ed9bc9a2ed5f1945f2dabc84352dabcffafd3816519f59c9b83422c7cb73"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57598,
       "ext": ".pyc",
       "sha256": "5f8efb67e8ea0e00b48b0b89f7c1b89700cd421915b1fa76f3b5c4ca8f345b2d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/e2e-cs/d701eabd/ws2/tools/srt_validate.cpython-315.pyc",
       "bytes": 5041,
       "ext": ".pyc",
       "sha256": "e3ac01be5499e8afe0739bc316adc3258f0f3143f63d8964dad83a99a6e04c36"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/build_video.cpython-315.pyc",
       "bytes": 16781,
       "ext": ".pyc",
       "sha256": "21d940218ddb610112fac38cb8df689312a0ee31dc84f2e1fd5cf78989fc1381"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25289,
       "ext": ".pyc",
       "sha256": "80b81d1663e1d13640473a7bf3b2f416e79c1363353107f545774682d5fef5b7"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18556,
       "ext": ".pyc",
       "sha256": "7f4841fbe28d5929dd519fafb830ade73c4ed7450f4d975a5c3cd9855e8aeec1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/render_local.cpython-315.pyc",
       "bytes": 55337,
       "ext": ".pyc",
       "sha256": "2d80e8a4091056b1f4d2fa2abc60c08c12ff8e4a21142d8f31d4b29427f594af"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57616,
       "ext": ".pyc",
       "sha256": "0cd40090ee8108a67037617365f789dd3fdb0f35c46e3c9e4a666e4006cbaaa1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-72tmnblo/tools/srt_validate.cpython-315.pyc",
       "bytes": 5059,
       "ext": ".pyc",
       "sha256": "94eadf08946fd2d939fa889aaabe6f48f4db44c4f36fd47110abe95aaf46cd8a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/build_video.cpython-315.pyc",
       "bytes": 16781,
       "ext": ".pyc",
       "sha256": "3132fcf8e4b3234ea234113eaa18c92c829129f4ed26e0f7a20ea65373639b18"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25289,
       "ext": ".pyc",
       "sha256": "3fd33d87b57db36648d9572dbdbfb254e0c82ff1ca2fd7fdabd2cf0083d09499"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18556,
       "ext": ".pyc",
       "sha256": "3b36f10904573192c833c2d5be5cfdf9ed77ec088a94f3af92492dc48c7cff83"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/render_local.cpython-315.pyc",
       "bytes": 55337,
       "ext": ".pyc",
       "sha256": "901a71892c494f880a3dcc3020b649fd25f1466289a94d9e74305cb17be4478e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57616,
       "ext": ".pyc",
       "sha256": "46e358bc94858062d2a55072b582f934b6b7cfeafbe84c59f8803e727eeaf7ff"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws1-hjiage55/tools/srt_validate.cpython-315.pyc",
       "bytes": 5059,
       "ext": ".pyc",
       "sha256": "3e36e400af43335898ebccb85f07ada3ffe515020f18e40ae8bc9b697c75d9cd"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/build_video.cpython-315.pyc",
       "bytes": 16788,
       "ext": ".pyc",
       "sha256": "ecb6ebf4143a2503cf385ae01823b5fa71a1a8b2dbed4adeebcd3c9282381412"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25296,
       "ext": ".pyc",
       "sha256": "b020198f95397bb58c99db80dd5efa5841dca0ad15e56eb4ab897d9f1c0b9705"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18563,
       "ext": ".pyc",
       "sha256": "320bbb7f4e23478986cd9c078e1b63b62ba5fee6e8d7937a482db493ee472b68"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/render_local.cpython-315.pyc",
       "bytes": 55344,
       "ext": ".pyc",
       "sha256": "b9ebdd018bcb1d2515e897b0b75da3f50ef2ac8834aae57b60a7418cf8308168"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57623,
       "ext": ".pyc",
       "sha256": "651fbed907a4a58f5fdc409d7a34f413784583c3a2158ddfc38dc74a136d63ab"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-nyspot6w/tools/srt_validate.cpython-315.pyc",
       "bytes": 5066,
       "ext": ".pyc",
       "sha256": "b8bafd2a04c66ba4231acef3bc4d113a9eb26bd56d4886e6167bba6741a663cb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/build_video.cpython-315.pyc",
       "bytes": 16788,
       "ext": ".pyc",
       "sha256": "831e6949d3151fea15a6242f15553f1a018dff745598dcfbc612cf356668eedf"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25296,
       "ext": ".pyc",
       "sha256": "504200416647358797561eacd227fc3945ca430814e0151e4bee41e4d2ccb2fc"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18563,
       "ext": ".pyc",
       "sha256": "a6e040da9718da9827d6e90ad0a2dc26f24678734cf256efbc33d6c23bce68a7"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/render_local.cpython-315.pyc",
       "bytes": 55344,
       "ext": ".pyc",
       "sha256": "311ac19b15ea1684160cbc72f08e3e93be5135fb75776a78674eed0826a1b057"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57623,
       "ext": ".pyc",
       "sha256": "48390d15a0b85bf33a356fa59a94ddcd51e961a0ff58fdcfd67b4f09547a3e74"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/tmp/studio-work-backup/tests/ws2-accept-y9ry6j7g/tools/srt_validate.cpython-315.pyc",
       "bytes": 5066,
       "ext": ".pyc",
       "sha256": "7d58eb561c7e44e4fa972b8f79f83cb630111547f136bbeddff3e7e4ceb22a7e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/build_video.cpython-315.pyc",
       "bytes": 16755,
       "ext": ".pyc",
       "sha256": "ac7beb64218e118739418ad00edd04773a72ef8dabf1627c7fe01f1986bb2da2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/campaign_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/campaign_proof.cpython-315.pyc",
       "bytes": 90565,
       "ext": ".pyc",
       "sha256": "1752d95e88e8edf75e2e862d3b498b1efc9af8ed00b8a585deb93c6a7ad4c4d6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/carousel_layout.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/carousel_layout.cpython-315.pyc",
       "bytes": 12577,
       "ext": ".pyc",
       "sha256": "80bd5ff1c01d220ab65e58f3c00c5f8f6f839905baaec291d8328015e770588b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/ci_recording_cuts_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/ci_recording_cuts_proof.cpython-315.pyc",
       "bytes": 28310,
       "ext": ".pyc",
       "sha256": "fd7a73e309e1d47f64dd97650d14d253cb32e0852058cef22d43c38741ce89a4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/delivery_package.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/delivery_package.cpython-315.pyc",
       "bytes": 31003,
       "ext": ".pyc",
       "sha256": "db8f437586946643b16c2a3968608fcd932c0605f431b89ba4c7041cfbd32195"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/delivery_verify.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/delivery_verify.cpython-315.pyc",
       "bytes": 28995,
       "ext": ".pyc",
       "sha256": "755d0420a49200cd7ccbabcd1098ccda333a8655c76bb98bea01f5cad8bdb437"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/editorial_qa.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/editorial_qa.cpython-315.pyc",
       "bytes": 43729,
       "ext": ".pyc",
       "sha256": "45a22f0b9a82469665f763da16cd590b5858a87e43cb3ec83bf47eb7aef684b9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/image_adapters.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/image_adapters.cpython-315.pyc",
       "bytes": 29596,
       "ext": ".pyc",
       "sha256": "e6a58f8f62b61fd6c462afa1dd7d8d25f0733f9862a06bfcb29b3a864c5c7aeb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/llm_adapter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/llm_adapter.cpython-315.pyc",
       "bytes": 20751,
       "ext": ".pyc",
       "sha256": "36a794c1eedd1d02291a45d74d9fd658414c023a81c754146ed293018fd8dba8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_agenda_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_agenda_media.cpython-315.pyc",
       "bytes": 6081,
       "ext": ".pyc",
       "sha256": "7029476adc7b610e3593acfbc45c047752fcc1c66737826a5a57534dc89cdeee"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_proof_assets.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_proof_assets.cpython-315.pyc",
       "bytes": 17606,
       "ext": ".pyc",
       "sha256": "de1bcee8f966981a22f0b120b246f8b0d383968822cd1454690a05e12dae5071"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_request_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/make_request_media.cpython-315.pyc",
       "bytes": 6838,
       "ext": ".pyc",
       "sha256": "e28d182ef6a6f18cd5bcb7e7d05ee8be4ec45191041b45bfac3d912d01539eaa"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25263,
       "ext": ".pyc",
       "sha256": "b57227d559c81d4fc6ea5b95a1190769ad618b361d8939d872453ea08310ccbe"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/produce_carousel.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/produce_carousel.cpython-315.pyc",
       "bytes": 23950,
       "ext": ".pyc",
       "sha256": "6cd3e81b55fa2f07cc293569eb48655b69b600016f65487ad068d4c765350221"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/produce_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/produce_video.cpython-315.pyc",
       "bytes": 45735,
       "ext": ".pyc",
       "sha256": "486ba1d7c2658257ef4d258c3c0bb038de7738186bf478246dab218208bd56c3"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18530,
       "ext": ".pyc",
       "sha256": "4e8570af08f8c468b2bdf2fbe8f3af1a10b3ea9c4e6576a52ad3522f8ce71c79"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/render_local.cpython-315.pyc",
       "bytes": 55311,
       "ext": ".pyc",
       "sha256": "6fb5797ca288ba63b72b49a567f7d27cb128bdbb7c2bd92ecb0b36185da60370"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57590,
       "ext": ".pyc",
       "sha256": "15fdba92ca0743102f8d0fb69e0ccc224444271191bb2097c4505b43aa0bb0f4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/srt_formatter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/srt_formatter.cpython-315.pyc",
       "bytes": 32159,
       "ext": ".pyc",
       "sha256": "4e73cbdee29b6faad606715be6aacf067451584d51a7e1d6510d2a224fe74d25"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/srt_validate.cpython-315.pyc",
       "bytes": 5033,
       "ext": ".pyc",
       "sha256": "05cab69589a33f6b0cdbaed04cfd3b04f15af0e4d565a564776b28a4b6c52292"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_connections.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_connections.cpython-315.pyc",
       "bytes": 42632,
       "ext": ".pyc",
       "sha256": "5fcec4c18667545d58c52df6968360dc6446f489594308d42ca529573a88bd85"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_media.cpython-315.pyc",
       "bytes": 92760,
       "ext": ".pyc",
       "sha256": "58db60e78cf81782315fd980586047ff8a3dbdd8749713851cbeeff667b79442"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_planning.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_planning.cpython-315.pyc",
       "bytes": 110881,
       "ext": ".pyc",
       "sha256": "9d8e79e45e17e32fd8557b809c554874bbf288ca04e9b01b5e5af6dc8328cf1c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_queue.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_queue.cpython-315.pyc",
       "bytes": 144525,
       "ext": ".pyc",
       "sha256": "b851c0c7a30e5e9f5fe474e96886d35a4dc88810b8025904b904b3a804e99d32"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_review.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_review.cpython-315.pyc",
       "bytes": 67878,
       "ext": ".pyc",
       "sha256": "d9150c3ad1e1e6abe708b45387c0298bfee5eb94c8b6f11bfbcf561300695aba"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_templates.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_templates.cpython-315.pyc",
       "bytes": 47832,
       "ext": ".pyc",
       "sha256": "4dff2ad4cc5271869c3f29b64420cf6a194b885c3c170c6a1f2b56c85cc7a8fd"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_video_api.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/studio_video_api.cpython-315.pyc",
       "bytes": 60790,
       "ext": ".pyc",
       "sha256": "724e1e6d7b98e17309ec8e241288e2fd4ea959f2345cf133a5939f5b9067351c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26236,
       "ext": ".pyc",
       "sha256": "459e11cc9d9b4ad20263481aa28844198bfac6ac39a1162ae41491fb540a7294"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/video_studio.cpython-315.pyc",
       "bytes": 240287,
       "ext": ".pyc",
       "sha256": "ef33c5d67d15250bf1e876244da6d17fc382de56e76086626abe23b63ed5fa7f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_build_video.cpython-315.pyc",
       "bytes": 18252,
       "ext": ".pyc",
       "sha256": "c1bd610b7fe8d9a43cf1151bab288db7df11f0e9da00e4ddae7b3e471985519b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_multi_format.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_multi_format.cpython-315.pyc",
       "bytes": 51719,
       "ext": ".pyc",
       "sha256": "4f6c69d34a0de44da0d7d99e1571220e0e6ef170dfde93e73e81da3f0c362e11"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_scene_framing_preview.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_scene_framing_preview.cpython-315.pyc",
       "bytes": 45080,
       "ext": ".pyc",
       "sha256": "2ee628212fb1d27304f171859893a10a54e0607af3472a68c754ba628f9afd0c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001/tools/tests/test_video_studio.cpython-315.pyc",
       "bytes": 153420,
       "ext": ".pyc",
       "sha256": "619a3733de565d294516419fd24c26b9affbfbdab76154294b466da28adafc17"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/build_video.cpython-315.pyc",
       "bytes": 16799,
       "ext": ".pyc",
       "sha256": "a4ac650829619e4ccc2778faf85e05dbf49092b55df0c8f989b5c0621052a0ee"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18574,
       "ext": ".pyc",
       "sha256": "7a9b332f384afecab02f2e8a775d024cccdd6fe76e51a886e4dff752eb562bde"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/render_local.cpython-315.pyc",
       "bytes": 55355,
       "ext": ".pyc",
       "sha256": "287dd3d0896798c90ea9747d97c21b1baefeddbead4a4cc18209f31ba6cf6e57"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/srt_validate.cpython-315.pyc",
       "bytes": 5077,
       "ext": ".pyc",
       "sha256": "8057bf3194eaa904ae15284199b7414c366bef6068bb18b2f37f79a45045ae76"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-q6_8wok5/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26280,
       "ext": ".pyc",
       "sha256": "473a84731b7594af57d9696731d9422f473a7fabe134d06568fbaa8ea44b6134"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/build_video.cpython-315.pyc",
       "bytes": 16799,
       "ext": ".pyc",
       "sha256": "46924eff79c3b5f5fc6478292125a38a23a0cf32827d1afb1fece5b19aa66c43"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18574,
       "ext": ".pyc",
       "sha256": "56c086fe6cc829f11adb209a7d378bf77315233d949aaae03530d42a87b7acca"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/render_local.cpython-315.pyc",
       "bytes": 55355,
       "ext": ".pyc",
       "sha256": "ce0d9893bd60aa0fec8f4a024f9c5274cd8d71077d3420a8db03fbbee10ba4a6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/srt_validate.cpython-315.pyc",
       "bytes": 5077,
       "ext": ".pyc",
       "sha256": "6adf0fae111c98b0e93a47e0e30bf850f34238e56ac0e5e3f1d68c4d31a30498"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/publish-bundler-all-zo5twp2t/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26280,
       "ext": ".pyc",
       "sha256": "c720e4391901b065569e928ca02d781755c6f09e6baa0929e9ea32592dd92691"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/failing-y1l7b3sy/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/failing-y1l7b3sy/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "abe84cbcd924cf10d32efd8cd94368009cf1aaa9e0db9277b74f6a3693f9ab3d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/failing-_nadlmjp/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/failing-_nadlmjp/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "5a7c9ce21cf1b736bcb3cc479ecd5c43b15dd12ab9a9dadb89ad36e8965aab38"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-vuj1hl47/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-vuj1hl47/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "c6dd19f80f096110d7b9b99cd4dc18db85e9da4f3d1c6f88af03b270841f0c7e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-vuj1hl47/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-vuj1hl47/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "d1bbe1a902a4f3be316c00c29fc67d5b0996f61a121ec405365ae06e99e2f3f0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-z0k1l4je/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-z0k1l4je/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "f11f6c6bade2e12ed408fe81f0c15160be87a6377d405acb768e2230fb06b33b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-z0k1l4je/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/.workspace/tmp/test_run_tests/shared-archives-z0k1l4je/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "eaedff0f9dd7c913dd373fd54392f9c6cab66ff10a66d016c6b7528d30575ac9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/approval_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/approval_cli.cpython-315.pyc",
       "bytes": 57665,
       "ext": ".pyc",
       "sha256": "29668871d731d753f7bf67737a0872890eb196890f47d5c09133658a8c6c110b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/archives_guard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/archives_guard.cpython-315.pyc",
       "bytes": 12839,
       "ext": ".pyc",
       "sha256": "f3d488871323fc7d9a5e68fdb89fbb3153cfaae39010c30e6d3d54ab632f4af4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/bootstrap_ffmpeg.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/bootstrap_ffmpeg.cpython-315.pyc",
       "bytes": 21053,
       "ext": ".pyc",
       "sha256": "8e386558a9eb6a47141b98f1e079ec76d6fe30fb325e9ca0d4b3c7b2f696b4e2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/build_video.cpython-315.pyc",
       "bytes": 16755,
       "ext": ".pyc",
       "sha256": "43de45c6d699e35fc74a5a8f53301e670c48bcb013f7fef9e5a9167b97e61a8b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/campaign_calendar.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/campaign_calendar.cpython-315.pyc",
       "bytes": 72580,
       "ext": ".pyc",
       "sha256": "7bf26b6f77b6991eafe31e4f5bcea92fbe2cf5bc8ba30b907b0ac4a4e7dab31e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/campaign_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/campaign_proof.cpython-315.pyc",
       "bytes": 90565,
       "ext": ".pyc",
       "sha256": "4a1778343c77b4b962e8a287728d67ba5263a7cb495ca7e2834e945d13571a37"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/carousel_layout.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/carousel_layout.cpython-315.pyc",
       "bytes": 12577,
       "ext": ".pyc",
       "sha256": "fcb70bfb0bd5ec81813c3913c2ffe1f94ef62f31a93e1430f4485e99f574637d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/ci_recording_cuts_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/ci_recording_cuts_proof.cpython-315.pyc",
       "bytes": 28310,
       "ext": ".pyc",
       "sha256": "2de589a390dab8de7b8b598e3a047dadc3f1ac10b70116db7fba2f6f304e79ae"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/delivery_package.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/delivery_package.cpython-315.pyc",
       "bytes": 31003,
       "ext": ".pyc",
       "sha256": "ebfc40924e94f5222395842b8eb13b6352e1d04550c405a57bf96b5235b1d3cf"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/delivery_verify.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/delivery_verify.cpython-315.pyc",
       "bytes": 28995,
       "ext": ".pyc",
       "sha256": "d010fcde4b1b00cf5c794a23965045d6006654e0832316ca6926db50b4b43067"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/derivative_formats.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/derivative_formats.cpython-315.pyc",
       "bytes": 59736,
       "ext": ".pyc",
       "sha256": "67194dc0bf118a5863968815d77a7df6805e03727559d35552365671fc670270"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/devlog_sync.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/devlog_sync.cpython-315.pyc",
       "bytes": 23758,
       "ext": ".pyc",
       "sha256": "abfa9f04bb4e987e630e8c8bdd558c20ad8d72073cab6a423027614fc46bc605"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/editorial_compose.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/editorial_compose.cpython-315.pyc",
       "bytes": 67401,
       "ext": ".pyc",
       "sha256": "a99756e4def284b2a32af4fa707ec7df8a3bf8d49c8d0e4e1f2d50b3445197d4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/editorial_qa.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/editorial_qa.cpython-315.pyc",
       "bytes": 43729,
       "ext": ".pyc",
       "sha256": "6268740b05dbe3ee473dc45128222748d6ca9351d386ef7bc9c853b97a345144"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/executive_summary.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/executive_summary.cpython-315.pyc",
       "bytes": 57683,
       "ext": ".pyc",
       "sha256": "e664926d3c9f56acefa37378b7c6be6b67a55c7099008ccc21017b9d33119227"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/factory_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/factory_cli.cpython-315.pyc",
       "bytes": 71426,
       "ext": ".pyc",
       "sha256": "691c70fd0e85948d3697bc0d90ddbbd3d1142eb0d67068212a63806f30bbb24a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/handoff_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/handoff_bundler.cpython-315.pyc",
       "bytes": 53634,
       "ext": ".pyc",
       "sha256": "451377b54a10db7af53e89337affaa1ede98c80c6a7500f54b642bc1dc17c947"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/image_adapters.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/image_adapters.cpython-315.pyc",
       "bytes": 29596,
       "ext": ".pyc",
       "sha256": "b031ee8f54bcf3ad529d5438b3007aca5723b3345712a4a71ebe4ca9e5bd62cf"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/llm_adapter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/llm_adapter.cpython-315.pyc",
       "bytes": 20751,
       "ext": ".pyc",
       "sha256": "3276112953991e092554df314f42e75da14bd9dd38c53433408ed4e8762f6b28"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_agenda_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_agenda_media.cpython-315.pyc",
       "bytes": 6081,
       "ext": ".pyc",
       "sha256": "56a5e9327f25c26023ead2ca3bb993470538e46e898ac77c34a22acf16942ace"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_proof_assets.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_proof_assets.cpython-315.pyc",
       "bytes": 17606,
       "ext": ".pyc",
       "sha256": "70f84d958bb32decf8590dce5274ec55476cd89e64a09b5b2781068220395dc4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_request_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/make_request_media.cpython-315.pyc",
       "bytes": 6838,
       "ext": ".pyc",
       "sha256": "6b5a10e66322ac6d13020c35d1e89f4cb4406dacbfb6bd4f343bd783c9bee00d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/ns002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/ns002_pilot.cpython-315.pyc",
       "bytes": 58132,
       "ext": ".pyc",
       "sha256": "ef52a2258779c9c06651041edd69879882cf1475b47dd1199fc06184810652c0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25263,
       "ext": ".pyc",
       "sha256": "d33951d0d33c9c0f1ec7f4845870c21d0e0bc1e3c6c05d3d8e45d8b8c17eead0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/preset_runner.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/preset_runner.cpython-315.pyc",
       "bytes": 86679,
       "ext": ".pyc",
       "sha256": "43668f1d776ee0356a0a6d3012154ebec36d243e9d088e08007cceb9c659d7c5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/produce_carousel.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/produce_carousel.cpython-315.pyc",
       "bytes": 23950,
       "ext": ".pyc",
       "sha256": "01cba8402f5067331c21152f6d437c70bc6db28d10ed8907ccf88c1f9d02a1ee"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/produce_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/produce_video.cpython-315.pyc",
       "bytes": 45735,
       "ext": ".pyc",
       "sha256": "ada737cf3eb7a2562db2153962e3d92712eb4d9d517143e7602ae749e17023b1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/publish_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/publish_bundler.cpython-315.pyc",
       "bytes": 44366,
       "ext": ".pyc",
       "sha256": "a1b3fe4141910af5ca49992f57f9ec94f7deb180813e1c7868ecccea31019b37"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/publish_pack.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/publish_pack.cpython-315.pyc",
       "bytes": 30544,
       "ext": ".pyc",
       "sha256": "1698f691093ea3283624ef999fd3b0f990fe850ab7adfb04b98a59b9586e3af5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18530,
       "ext": ".pyc",
       "sha256": "c8b397e4354f7b421e3fa6c19ae805a0309648c2e52b16d671d1319e352fbab8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/release_audit.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/release_audit.cpython-315.pyc",
       "bytes": 56769,
       "ext": ".pyc",
       "sha256": "b0ed60cd68325305acc927b78e9d4d27c395f51b449833e29a4cc0207329630b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/release_check.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/release_check.cpython-315.pyc",
       "bytes": 27384,
       "ext": ".pyc",
       "sha256": "e560cc209e674ad06ce525716d681b6df8ac276d854851f6803fac789b454e2e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/render_local.cpython-315.pyc",
       "bytes": 55311,
       "ext": ".pyc",
       "sha256": "66778f1725e845de69c8ac88705b02fceebabe71296107c5aa192e12613493b4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57590,
       "ext": ".pyc",
       "sha256": "03e9ef909c25ab7803349ec2e2589906fd96a7ed68ca4f09a4151b7a4ac1b2b1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/review_dashboard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/review_dashboard.cpython-315.pyc",
       "bytes": 131895,
       "ext": ".pyc",
       "sha256": "13708fe61072cbee64cd6e116f7a72b188156be073cb77e6de04cb1a5ff5f5ab"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/run_tests.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/run_tests.cpython-315.pyc",
       "bytes": 20439,
       "ext": ".pyc",
       "sha256": "4fd995e9958c1e060e5ed46b9367602e8750d0d1bcf2e1ca58d7c246186eb67a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/srt_formatter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/srt_formatter.cpython-315.pyc",
       "bytes": 32159,
       "ext": ".pyc",
       "sha256": "6547225f49b1191dfef806eb8025e11b0edd686c68794fae2f19f532f0218126"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/srt_validate.cpython-315.pyc",
       "bytes": 5033,
       "ext": ".pyc",
       "sha256": "bf5c2b187b28619c178c97bbd4af41173fe29ae54f678a365a83817e555151de"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/static_cards.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/static_cards.cpython-315.pyc",
       "bytes": 54862,
       "ext": ".pyc",
       "sha256": "7c1c6d95101e9ebe6cfc25350c66cfe1da63ae23d676ea2c550944fcc0a2cb30"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_connections.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_connections.cpython-315.pyc",
       "bytes": 42632,
       "ext": ".pyc",
       "sha256": "2881a34bec2d9fd2a0c92fc3033647387434ad14748849c4ffd7516ef04b3fc7"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_media.cpython-315.pyc",
       "bytes": 92760,
       "ext": ".pyc",
       "sha256": "ed5a96044a621ff23f39c3002c7db7eb4619d1726559599e6a92691f137c1ab6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_planning.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_planning.cpython-315.pyc",
       "bytes": 110881,
       "ext": ".pyc",
       "sha256": "58b8a666694eca5a57bb78a63f5b8f670f507dc1463f9ff652a0088b10baf8d8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_queue.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_queue.cpython-315.pyc",
       "bytes": 149114,
       "ext": ".pyc",
       "sha256": "6d6234535a8f01eb7c0681f0a518dcd06fbd544c7662d5ad6ae05a46633a9f5b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_review.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_review.cpython-315.pyc",
       "bytes": 68662,
       "ext": ".pyc",
       "sha256": "b32c5bb76e07cf99e685987bda3f88a28d6edaa2758ddc9779098cc1f2541214"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_templates.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_templates.cpython-315.pyc",
       "bytes": 47832,
       "ext": ".pyc",
       "sha256": "d6498a40b95f96da84c37ca3e4ae647babb6987648e911925b41cd47b0160270"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_video_api.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/studio_video_api.cpython-315.pyc",
       "bytes": 60790,
       "ext": ".pyc",
       "sha256": "21d0e3c383328a243c7d2161a1fec2abf27d68b84a0aeab1c4fe6f5d308fd360"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tenant_scaffolder.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tenant_scaffolder.cpython-315.pyc",
       "bytes": 42410,
       "ext": ".pyc",
       "sha256": "d963b142d4af6ae889a0449158a7ef9cc02ace50c23e7549e29b07940450cc40"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26715,
       "ext": ".pyc",
       "sha256": "adddae65bb6d1db777b2163cb24b6cb898f32f394f2e111ee1349c9d5d1593bc"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/utm_report_importer.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/utm_report_importer.cpython-315.pyc",
       "bytes": 86873,
       "ext": ".pyc",
       "sha256": "6ec9e148031793f9494d4976afdc77c179ebae72b1a7081f09403d550f42a0e0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/utm_simulator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/utm_simulator.cpython-315.pyc",
       "bytes": 41846,
       "ext": ".pyc",
       "sha256": "ee7bde5ca40627ad81adfb679b546bfca07fb3cb9c11b0fd78ae4e5f447deb73"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/video_studio.cpython-315.pyc",
       "bytes": 249435,
       "ext": ".pyc",
       "sha256": "ea0d9dd35f99ced663e5c9cf04f4bbbb2982ad6b3ad7df0207b6741ca951ab56"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/workspace_doctor.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/workspace_doctor.cpython-315.pyc",
       "bytes": 103724,
       "ext": ".pyc",
       "sha256": "d4124b2ab630b8d8e8170689203c4471fe628659c7ba7de5d9f7e9d9f0ee04c6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_approval_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_approval_cli.cpython-315.pyc",
       "bytes": 27308,
       "ext": ".pyc",
       "sha256": "1de7911f106b899a8153d3ed51dc5ee8c109cffc3dbab6f31e8fe142efce1559"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_bootstrap_ffmpeg.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_bootstrap_ffmpeg.cpython-315.pyc",
       "bytes": 21405,
       "ext": ".pyc",
       "sha256": "fa8d4346f1a73b531307bc5fed8fd5462f47f33f2736a601a1ea42c7d15d5e85"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_build_video.cpython-315.pyc",
       "bytes": 18252,
       "ext": ".pyc",
       "sha256": "8cc2afb1bc00ee388b4cbdd9aa49760d61e7440bfaf38fe2c4f2f2bc0d78a6e8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_bundle_attribution.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_bundle_attribution.cpython-315.pyc",
       "bytes": 16308,
       "ext": ".pyc",
       "sha256": "31d1a04547a15db89961be59421d56549bb00e26bb24dce48f4fc85ce8f3a5de"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_campaign_calendar.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_campaign_calendar.cpython-315.pyc",
       "bytes": 39581,
       "ext": ".pyc",
       "sha256": "cda91a5b8c34da79b2f37bf142d0759803584cf92ab4845c854a3077f30a2704"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_delivery_verify.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_delivery_verify.cpython-315.pyc",
       "bytes": 21302,
       "ext": ".pyc",
       "sha256": "40ace1339a6b9c4649d9483ecd69f1ed393324da21d69b44baba1a5ed4ac8a16"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_devlog_sync.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_devlog_sync.cpython-315.pyc",
       "bytes": 22108,
       "ext": ".pyc",
       "sha256": "e40fd2ad60377d212e84bd249212b6d694bc16989b6f8181ca278416a350d627"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_editorial_compose.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_editorial_compose.cpython-315.pyc",
       "bytes": 23034,
       "ext": ".pyc",
       "sha256": "6057ed5749908f67449a6d3217fa980542a496b311e059196561e446fb6e3d02"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_editorial_qa.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_editorial_qa.cpython-315.pyc",
       "bytes": 44493,
       "ext": ".pyc",
       "sha256": "f56dd44c44d909f795128beb9d395c3f7b0952bf9681116529b53fabb89d68d8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_executive_summary.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_executive_summary.cpython-315.pyc",
       "bytes": 57497,
       "ext": ".pyc",
       "sha256": "0ca1487f9ef9dd4ffb1125b7f026a6f9a276a99e800c8cf59a768410fc754207"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_handoff_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_handoff_bundler.cpython-315.pyc",
       "bytes": 39990,
       "ext": ".pyc",
       "sha256": "df46a642f7d2737e16a19bbca23f456d068d8a7d27d4a2f80ea93c5d0f87e2c4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_hook_promotion_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_hook_promotion_cli.cpython-315.pyc",
       "bytes": 24649,
       "ext": ".pyc",
       "sha256": "82cca8d2cdb95277462dbb89a8be08a9596e7a756a389ec2214491b6900a4ab7"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_multi_format.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_multi_format.cpython-315.pyc",
       "bytes": 51719,
       "ext": ".pyc",
       "sha256": "7eca0d3da343a9dc700ac94b37a159514d9b158b0bd86f86a5fa2b491b492418"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_ns002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_ns002_pilot.cpython-315.pyc",
       "bytes": 12472,
       "ext": ".pyc",
       "sha256": "0dfc5fba10596726559e40a6dc805e242489873da8b93f8212ab0da82918be0b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_publish_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_publish_bundler.cpython-315.pyc",
       "bytes": 35770,
       "ext": ".pyc",
       "sha256": "195efb64c4848e61263feab8b1607eb8e02c97c7f31700b6d4f285c13732507c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_publish_pack.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_publish_pack.cpython-315.pyc",
       "bytes": 28567,
       "ext": ".pyc",
       "sha256": "65ff380c4476a87447d5da9213ec251a7a93a1dd6296daaf6e076e3a39b38ecb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_recording_cuts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_recording_cuts.cpython-315.pyc",
       "bytes": 50776,
       "ext": ".pyc",
       "sha256": "a18031c31824c29725c9c3f409260eabddc2938a2554dbd7925f7a2dcfbf75b2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_release_audit.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_release_audit.cpython-315.pyc",
       "bytes": 56087,
       "ext": ".pyc",
       "sha256": "ea6af30d1e79e864981061af891cface507fd0cba6ed730b1537be3d97ceefab"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_review_dashboard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_review_dashboard.cpython-315.pyc",
       "bytes": 65361,
       "ext": ".pyc",
       "sha256": "c8aca67ad87c3e012c8875f97e496c9f84b79bc1c6ad24661d1da858ca64ae4c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_run_tests.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_run_tests.cpython-315.pyc",
       "bytes": 69197,
       "ext": ".pyc",
       "sha256": "445e26f977a6153338ff844f0696c6645758652cc11d2c384890d392b313f062"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_scene_framing_preview.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_scene_framing_preview.cpython-315.pyc",
       "bytes": 45080,
       "ext": ".pyc",
       "sha256": "5b5b3484c04be1649a7287e623fd971142a905ff43ce5ca991c1c3d1e2ca37d5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_srt_formatter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_srt_formatter.cpython-315.pyc",
       "bytes": 32369,
       "ext": ".pyc",
       "sha256": "c9586cb9c70b4dcf6804f189c7cbbb111eb8ab4a2811b02ddd7c9ca2ef83699d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5833,
       "ext": ".pyc",
       "sha256": "2e06fe136f818f3e4af97ccd30caa12f4cbc9980561a86916332d1645149ca8b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_static_cards.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_static_cards.cpython-315.pyc",
       "bytes": 31709,
       "ext": ".pyc",
       "sha256": "f250638788031e7edd67400328051498cca375cbba4c964176e19ddef651ec17"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_astryx_frontend.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_astryx_frontend.cpython-315.pyc",
       "bytes": 11537,
       "ext": ".pyc",
       "sha256": "a8c87da7577dad9aa094854a3e18c5937b3ccc2c6d93d59d7b447c16738d9903"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_connections.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_connections.cpython-315.pyc",
       "bytes": 36929,
       "ext": ".pyc",
       "sha256": "da686c0b55d9fbdf9b3013591e9bdc70d4506f4c8b5c2c8d6d98e4b335088536"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_mcp.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_studio_mcp.cpython-315.pyc",
       "bytes": 46148,
       "ext": ".pyc",
       "sha256": "ed131adcb7d82a8b35d303cb621c54d309efb0414bc34c5b030c52719808490c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_tenant_contracts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_tenant_contracts.cpython-315.pyc",
       "bytes": 33799,
       "ext": ".pyc",
       "sha256": "1ae37b1bcfeae9d8691d470b8512016f86fd81857a48638aded84a938738b53a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_tenant_scaffolder.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_tenant_scaffolder.cpython-315.pyc",
       "bytes": 22327,
       "ext": ".pyc",
       "sha256": "654d9906f857fec264808917f7ff862769cce96200926c2bad35e118be49dcf8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_utm_report_importer.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_utm_report_importer.cpython-315.pyc",
       "bytes": 61975,
       "ext": ".pyc",
       "sha256": "a406f9f6350f17526c5e86233bdc910e5cfffa9a003d420424b2058feff94dca"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_utm_simulator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_utm_simulator.cpython-315.pyc",
       "bytes": 28132,
       "ext": ".pyc",
       "sha256": "ec06ab5fc24084051c9305f8669a57af4038f3fd22fef8939813d329ba4e7aa4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_video_studio.cpython-315.pyc",
       "bytes": 175831,
       "ext": ".pyc",
       "sha256": "d1581423239053c5aac46975654bd0b5530159e6dcb59f60cdbd5202249cf36a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_workspace_doctor.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_workspace_doctor.cpython-315.pyc",
       "bytes": 54478,
       "ext": ".pyc",
       "sha256": "a54c66d51662a3417d5717ea2223e1275fb8122fbb3c3540c0a568a953ad3a5e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_workspace_doctor_repair.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004/tools/tests/test_workspace_doctor_repair.cpython-315.pyc",
       "bytes": 49248,
       "ext": ".pyc",
       "sha256": "833594d801e0ed64468cf5d21b8d7f01a6dd3f4f1356199a8d3256030c62a07c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/build_video.cpython-315.pyc",
       "bytes": 16799,
       "ext": ".pyc",
       "sha256": "e2ff54f1d7f2aff5bca6b34b217a0dde8d8c153283c58c77ce2d206e15d87450"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18574,
       "ext": ".pyc",
       "sha256": "413961b529d32959ccc9d7fd7ae1b8cace1147f7ce454a821299fbcd305b3030"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/render_local.cpython-315.pyc",
       "bytes": 55355,
       "ext": ".pyc",
       "sha256": "5d74c6e6994d3344031515cffc2833495b69249b71abfedd88dab88e8aad93db"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/srt_validate.cpython-315.pyc",
       "bytes": 5077,
       "ext": ".pyc",
       "sha256": "81ca26f8c5adccbd6077955dc970e326f6496041bc646549f89ab22482ee31bb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-jijcuhwn/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26759,
       "ext": ".pyc",
       "sha256": "aaa096a5fa9ffa10b8d0e9d023bc74b64ac1991c6bcc8993d3531ed66a377e68"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/build_video.cpython-315.pyc",
       "bytes": 16799,
       "ext": ".pyc",
       "sha256": "60a2d82a608917012bc2a3954108f1fcd36f5705a838ed1b06d32e9d4190bae4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18574,
       "ext": ".pyc",
       "sha256": "6b2a4908639f5bc95d0701e90470a75464cfbac5edaa0ec228cd6429fe44fe54"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/render_local.cpython-315.pyc",
       "bytes": 55355,
       "ext": ".pyc",
       "sha256": "a88bd0113c2c5273c7af01c3e81d4ee580332ed8d1a594affcd3bb7ded55107f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/srt_validate.cpython-315.pyc",
       "bytes": 5077,
       "ext": ".pyc",
       "sha256": "1fcb02f1fce247756176b1e1213b8a951573ac94fddb1674e5eacf4ac7a5bc2c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-pkt5nxju/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26759,
       "ext": ".pyc",
       "sha256": "ef529b69203479903aa0d9e79ab537a7cdde918c7795d1a77abafdb36a421fcb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/build_video.cpython-315.pyc",
       "bytes": 16799,
       "ext": ".pyc",
       "sha256": "cc14282a8725459288143182c830df82df1977870ed5c2533135ad47e5810187"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18574,
       "ext": ".pyc",
       "sha256": "2693d3ffec7e84303c29713db0c1d270c2f238e6d050598bc203606a1b7ad4d4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/render_local.cpython-315.pyc",
       "bytes": 55355,
       "ext": ".pyc",
       "sha256": "314bcec540b5c9d1040ff31722eafd1a21ddccb0d722b87c8e2a76727dc8e581"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/srt_validate.cpython-315.pyc",
       "bytes": 5077,
       "ext": ".pyc",
       "sha256": "46aa1655476f37c3e33745995c5f43080a4536b2b5dda2de60acd2a2aecae607"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/publish-bundler-all-ypadtgb6/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26759,
       "ext": ".pyc",
       "sha256": "98386723f8a064c404b9b0496e3020430610680128b0d043dfad46a2cef0c69d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-5bxmzpic/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-5bxmzpic/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "49013fd0b347321f7ac94af54536402a97f3490c352f12a2c254ccff99a316fe"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-d9s4ajoz/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-d9s4ajoz/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "df081fdab26dfbf7cd21e0c3b6d5c95c4b2f06fdd5d84dfa77eed0bb6090430b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-dt5vz_j6/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-dt5vz_j6/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "e4c6aaa117715751bf898c975f7d9f88596498b42b161f7a309da8690003e6fc"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-mj6mc4u1/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-mj6mc4u1/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "415fcfb12e90809d0bc9903d4eb1f34dae1cc51b62c326a6c3228ea4183f1186"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-n6arf46r/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-n6arf46r/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "ebbea3e0ea33e71d55455494097305f600d60a9e2ddf06cb7cb8e39b5002f42a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-osx3lo66/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-osx3lo66/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "090c5dd61b7e2ad7e580fd60dea0785b55f3308d97addd6a54a90ba71bc6369a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-ut8wm_gn/tools/tests/test_sempre_falha.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/failing-ut8wm_gn/tools/tests/test_sempre_falha.cpython-315.pyc",
       "bytes": 783,
       "ext": ".pyc",
       "sha256": "dd054767a3cffa3421987fd91767f61a4c666362bdce82e5baa4af11bd8a2f26"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-5p3pkkot/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-5p3pkkot/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "c24e528a31ceb6f0d22dc38dfbd2b4564456452e8b1f94ab4f98453e7d4a4c37"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-5p3pkkot/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-5p3pkkot/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "036146a30ea9c9fbaa888d443efbe487c6153b97c9f9d7cdc004bb8b10d71064"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-hkmefi5w/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-hkmefi5w/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "d4ff7bf2ba80cb0dcc1151ba60d32630ff8ecdcd05810e38838683a02fd78db3"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-hkmefi5w/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-hkmefi5w/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "39fd628f3ba44b92522d238009b919fd4a3ad06cab90430266c74062a946cc51"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-kk_87kke/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-kk_87kke/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "c10c391b5ecb61e292ce4ffa0af83e4fe7d2e028ce90f15a77537bab660ee78a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-kk_87kke/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-kk_87kke/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "635758804799ac607b6415206a48b185e1ae1d86aef8046080c3636010dd8ddb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-miqe_ggz/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-miqe_ggz/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "9c9555308fe3ea4ddb0355f500263c06f885e86141b4227fc001fd23184b0c53"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-miqe_ggz/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-miqe_ggz/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "491fb6108ae09bdec5e9248ff418f55589b204bd71d756a08a8c5360d758aa57"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-su3e36ky/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-su3e36ky/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "61434f14dc7843d804066072371dc57471356039e542be51c367e1ea27a64a26"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-su3e36ky/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-su3e36ky/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "3e6268eca16b3078fe32e4c47a40c2c8de926f8fed66136a071214003ec0c529"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-yb4zafpv/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-yb4zafpv/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "09b78dd07f791d6932f5eff569268be5caa1945a445e016ffb83739a354d9743"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-yb4zafpv/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-yb4zafpv/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "7a914d4830af7c9fbef5b87d66b279a8063b857c4df73f0db63cecd5a4aeca85"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-_spngors/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-_spngors/tools/srt_validate.cpython-315.pyc",
       "bytes": 5088,
       "ext": ".pyc",
       "sha256": "e29e9dc13a2901a175493377baa4708abf81dfa655a5b0564ead4c2542685fc6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-_spngors/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/.workspace/tmp/test_run_tests/shared-archives-_spngors/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5888,
       "ext": ".pyc",
       "sha256": "d4e5632f36618b9a4d63fe81aee082221e36ea49baed95eba9a91001acf18fea"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/approval_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/approval_cli.cpython-315.pyc",
       "bytes": 57665,
       "ext": ".pyc",
       "sha256": "df886c1eaf2a0c071b74d5f507715c50a99c33ae88bbc0f1e463aa046ed9be3d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/archives_guard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/archives_guard.cpython-315.pyc",
       "bytes": 12839,
       "ext": ".pyc",
       "sha256": "473a60d59fb6f7ab4655f8d0da20a4d3a62353f1af72cbccca6acda5e6d2d4a6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/assemble_v3_delivery.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/assemble_v3_delivery.cpython-315.pyc",
       "bytes": 24355,
       "ext": ".pyc",
       "sha256": "cf281ca39651f25bec52b39d1b09e181cc29b7a145a4b5e97e0e03cc60202e6d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/audio_tts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/audio_tts.cpython-315.pyc",
       "bytes": 23877,
       "ext": ".pyc",
       "sha256": "9aaf32ff878c62c6a47bf5a49ef46b95f3aeda82a1305b3e45d1a49e0a8f78f2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/bootstrap_ffmpeg.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/bootstrap_ffmpeg.cpython-315.pyc",
       "bytes": 21053,
       "ext": ".pyc",
       "sha256": "d61bbb07fd2e53a28f93263f13bf93200bbeb82bacfa7de808f434b57de16820"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/build_video.cpython-315.pyc",
       "bytes": 16755,
       "ext": ".pyc",
       "sha256": "ac40bbebd8e9636aee6c3c192b98a4e6c1c68a877d358e9239d134cf5523a6f5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/campaign_calendar.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/campaign_calendar.cpython-315.pyc",
       "bytes": 72580,
       "ext": ".pyc",
       "sha256": "b42d28ade4bcf874043795cb891e6687eddc079a0540b576291a9f7a312bf30e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/campaign_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/campaign_proof.cpython-315.pyc",
       "bytes": 90565,
       "ext": ".pyc",
       "sha256": "7aec850db34c6da651badb62e0b2b52cbc8eaaaf36cab1938bc416d9d9aa895a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/carousel_layout.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/carousel_layout.cpython-315.pyc",
       "bytes": 12577,
       "ext": ".pyc",
       "sha256": "99dfb45c771be84bdfceeec4aeee308ff82f9d1e1d89a6f18d93b3f746b11c74"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_media_library_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_media_library_proof.cpython-315.pyc",
       "bytes": 23763,
       "ext": ".pyc",
       "sha256": "db0edafd5da6d924b924ffeb8cb1f607f03aea9f36ed3efd66ecd6aa7a200af2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_multi_format_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_multi_format_proof.cpython-315.pyc",
       "bytes": 19569,
       "ext": ".pyc",
       "sha256": "516d2b3cb0e6828034e319ac080602c9f1acf6beeb9aa88a4e6d9a37934376af"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_recording_cuts_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_recording_cuts_proof.cpython-315.pyc",
       "bytes": 28310,
       "ext": ".pyc",
       "sha256": "e27e4c73f1e631dad90089b0bdb6af9fcf90cbeffd7ef5cf0248ac9ea98069a5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_scene_framing_preview_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_scene_framing_preview_proof.cpython-315.pyc",
       "bytes": 35382,
       "ext": ".pyc",
       "sha256": "c64989c91e60d18e2f03970a1088fb904899c2b2ba31c23c653987f383397816"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_queue_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_queue_proof.cpython-315.pyc",
       "bytes": 14309,
       "ext": ".pyc",
       "sha256": "7518e0c3f5dd75491a50d76e86e80a3d53410bd4c4354b39c71c8041d6fda1e4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_templates_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_templates_proof.cpython-315.pyc",
       "bytes": 30170,
       "ext": ".pyc",
       "sha256": "247471fed8ce3bf6783ad447f0d8e0484008a02b4585fb367df7cb4f545e1b03"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_video_api_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ci_studio_video_api_proof.cpython-315.pyc",
       "bytes": 43095,
       "ext": ".pyc",
       "sha256": "8154b57d07017ed89954b4cd1a5c08b31fa78d6cdc874faa846d878d807ca4db"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/commercial_text.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/commercial_text.cpython-315.pyc",
       "bytes": 9373,
       "ext": ".pyc",
       "sha256": "573fcc4568d664d528f77ee8117f997fa2559f204e09ab9577babc6a88cdd3b4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/delivery_package.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/delivery_package.cpython-315.pyc",
       "bytes": 31003,
       "ext": ".pyc",
       "sha256": "24a0d0a6cf7152a3892a862fc2a843b48b7af7e7a2ea684724b5c80e1c45ab6a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/delivery_verify.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/delivery_verify.cpython-315.pyc",
       "bytes": 28995,
       "ext": ".pyc",
       "sha256": "47a9d7047d3b23d5197a25b84c347d972cdaad7024c671343c6e90ef538fe6b8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/derivative_formats.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/derivative_formats.cpython-315.pyc",
       "bytes": 59736,
       "ext": ".pyc",
       "sha256": "a4b561549d8c84eb86b5c93b5b9874d0ad24f3afaf83adaa92541ac5517c0f36"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/devlog_sync.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/devlog_sync.cpython-315.pyc",
       "bytes": 23758,
       "ext": ".pyc",
       "sha256": "11f73bcecd9e5d967d7f1a89ffeb567b5a21eac2b1d5261851d014dcb81cc959"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/editorial_compose.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/editorial_compose.cpython-315.pyc",
       "bytes": 67401,
       "ext": ".pyc",
       "sha256": "7df7e78497e0b31681d41be464d6e6abdb3b013566ecabdadf4a41fd9e33055a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/editorial_qa.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/editorial_qa.cpython-315.pyc",
       "bytes": 43729,
       "ext": ".pyc",
       "sha256": "b4c4b9bd0087c491f2752291af286e1cdcf4fe45ca69b44493c34b6194777d93"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/executive_summary.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/executive_summary.cpython-315.pyc",
       "bytes": 57683,
       "ext": ".pyc",
       "sha256": "51dfad709f3bf21e2b9fde6ad05b480e1000da00ae9e7dae1d45e3f912c0cf9d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/factory_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/factory_cli.cpython-315.pyc",
       "bytes": 71426,
       "ext": ".pyc",
       "sha256": "cad70c17b4539be020e937cc97e6f5f97c88c69663afa482827ad2cc112f1aaf"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/handoff_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/handoff_bundler.cpython-315.pyc",
       "bytes": 53634,
       "ext": ".pyc",
       "sha256": "a117cc6d436ad40552ab065f5d4e969a3e16050f1ecb06a32795ba5790b96c6b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/image_adapters.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/image_adapters.cpython-315.pyc",
       "bytes": 29596,
       "ext": ".pyc",
       "sha256": "d730af6c6b510ecaf94dcc966506e5e9551a1ea2fb4be1fde5c5b27a43d4a10c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/llm_adapter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/llm_adapter.cpython-315.pyc",
       "bytes": 20751,
       "ext": ".pyc",
       "sha256": "58c12fbe3d6ced4123fd6c34d8059ad7bc41d61f144d272f5f544a52931b1b4b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_agenda_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_agenda_media.cpython-315.pyc",
       "bytes": 6081,
       "ext": ".pyc",
       "sha256": "974e058050e382e160f3df7fe7f0a99869c9337d739da24a5ca862a38cf27b18"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_proof_assets.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_proof_assets.cpython-315.pyc",
       "bytes": 17606,
       "ext": ".pyc",
       "sha256": "d10325e8dc327332a45d0c1bb1d6b8b0d19af64621e7de2e22afcd7f0772db7f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_request_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/make_request_media.cpython-315.pyc",
       "bytes": 6838,
       "ext": ".pyc",
       "sha256": "2195b5a23251c6fa3f91e8797cca570b35956187244879d33aebf33629617e06"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ns002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/ns002_pilot.cpython-315.pyc",
       "bytes": 58132,
       "ext": ".pyc",
       "sha256": "fb6712791529355a9e44d6d2074e19ff2ff8ef020f01d8b205733b6495c7f34f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/prepare_asset_manifest.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/prepare_asset_manifest.cpython-315.pyc",
       "bytes": 25263,
       "ext": ".pyc",
       "sha256": "98a698208b61ca2a22ced1460afa30f3c96b5290c34e5c7e23838c6bb8f86d3b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/preset_runner.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/preset_runner.cpython-315.pyc",
       "bytes": 86679,
       "ext": ".pyc",
       "sha256": "35a30914bc28129e9ec0b9decb153c3652a3f53127ba9a0cb0d30a0e7e8deac9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_carousel.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_carousel.cpython-315.pyc",
       "bytes": 23950,
       "ext": ".pyc",
       "sha256": "221a7e5ffd5aab22c085fa8fccb33af39c7613f3512f62c55e84cc103ea2eff9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_v3.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_v3.cpython-315.pyc",
       "bytes": 24393,
       "ext": ".pyc",
       "sha256": "c5b115845e45aeac2b51b0bddc61a505dc9ad8d40a53a8ecc1fe136ba79a7b85"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/produce_video.cpython-315.pyc",
       "bytes": 45735,
       "ext": ".pyc",
       "sha256": "c3100c47e9435f1e3fc6c12bf8411e367c9042c619ae81adf7240d8a15e6b8fd"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/publish_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/publish_bundler.cpython-315.pyc",
       "bytes": 44366,
       "ext": ".pyc",
       "sha256": "b0aa92e6130e1a7258ff472f371e92f10ad31ca63ecdae5ee48f0d67b2821565"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/publish_pack.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/publish_pack.cpython-315.pyc",
       "bytes": 30544,
       "ext": ".pyc",
       "sha256": "4a07fe9e53d33d055d6bd30b2935bf1eb0b7376ac6419b1636b766a64b0b703f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/r002_pilot.cpython-315.pyc",
       "bytes": 18530,
       "ext": ".pyc",
       "sha256": "da8bf80f407b1c2414107a17139c4169cbe00700fc149b1c9baee0a1a00e762f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/release_audit.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/release_audit.cpython-315.pyc",
       "bytes": 56769,
       "ext": ".pyc",
       "sha256": "be6f36c720079d19b8a303c7ba865bc6f43bef5726c537500f271f7d2ab40814"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/release_check.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/release_check.cpython-315.pyc",
       "bytes": 28154,
       "ext": ".pyc",
       "sha256": "a79f4731c0a519a451f63ad9587bf64e2418fdc1cae5f39de61e0d8887a8d6cb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_hyperframes.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_hyperframes.cpython-315.pyc",
       "bytes": 36213,
       "ext": ".pyc",
       "sha256": "3f322f5fc7ddb03dd942708fa1841f3efd1465999f982769e79878ac988f279d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_local.cpython-315.pyc",
       "bytes": 55311,
       "ext": ".pyc",
       "sha256": "a1cbda30685b87a0635268cb2a133a30f351cb64011fd776ab1c3a30dab15d86"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/render_pipeline.cpython-315.pyc",
       "bytes": 57590,
       "ext": ".pyc",
       "sha256": "ffd8f09007a08b4e66b85914fc43889c24fe9999a427d0abbe79ef684939ab83"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/review_dashboard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/review_dashboard.cpython-315.pyc",
       "bytes": 132448,
       "ext": ".pyc",
       "sha256": "6b52cacd21a13a698b69366d0d9f9027b46e9e3d70ad5b2ce0108c39b78d47a0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/run_tests.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/run_tests.cpython-315.pyc",
       "bytes": 20464,
       "ext": ".pyc",
       "sha256": "8749025454594c5a6d24c3727c402c72bb769de605d2c849dd3b2d34ce088a53"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/srt_formatter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/srt_formatter.cpython-315.pyc",
       "bytes": 32159,
       "ext": ".pyc",
       "sha256": "f766fa732636a807a365f91b8f7151c6748f348b479c4610ea376be69e0bad75"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/srt_validate.cpython-315.pyc",
       "bytes": 5033,
       "ext": ".pyc",
       "sha256": "7eca9b56f2385d06b7e8e4c3c9c3a55bbb21353e6fbbe17722fe942f248c7f56"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/static_cards.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/static_cards.cpython-315.pyc",
       "bytes": 54862,
       "ext": ".pyc",
       "sha256": "c3ff8b670362ccfa79a9e26f695993d5197ac9cc79c312b3ec8f5823f41e2ac5"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_connections.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_connections.cpython-315.pyc",
       "bytes": 42632,
       "ext": ".pyc",
       "sha256": "91d6eb74bc63237ab0473152d257fb0e4d872881b09744d1c37b6264565f2742"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_media.cpython-315.pyc",
       "bytes": 92760,
       "ext": ".pyc",
       "sha256": "cebf78562845e159bd4491e541f0dbf60517558756c8f6cb2dfeca4ee1d829e9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_planning.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_planning.cpython-315.pyc",
       "bytes": 110881,
       "ext": ".pyc",
       "sha256": "039615d842f08f93612e81ecb04b3bd6f6e100059025d181ae9ce2156ec99bf6"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_preflight.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_preflight.cpython-315.pyc",
       "bytes": 9630,
       "ext": ".pyc",
       "sha256": "5d0ba70de6d215e5a82f9a117d14ae7d81eb33ffcd1804edfb6baf4c990891ef"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_queue.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_queue.cpython-315.pyc",
       "bytes": 149114,
       "ext": ".pyc",
       "sha256": "223516b90bc39ab45c4e2e2f24f975e4fb1ade0d32ab5265df047c8171dc3666"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_review.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_review.cpython-315.pyc",
       "bytes": 69719,
       "ext": ".pyc",
       "sha256": "4d52bda7226d28144087611585e6c3206f1e6ef0a7761453b94491678532c56c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_templates.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_templates.cpython-315.pyc",
       "bytes": 47832,
       "ext": ".pyc",
       "sha256": "ff49d91e7a96c253f7c19fe2dfa8a2bfe3ee27004bddbb911596159580ff37aa"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_video_api.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_video_api.cpython-315.pyc",
       "bytes": 60790,
       "ext": ".pyc",
       "sha256": "fc2599f5d37e97c59190b29b8f0be03742965596920e87aa14b984ee8f9b88d1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_work_backup.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/studio_work_backup.cpython-315.pyc",
       "bytes": 56045,
       "ext": ".pyc",
       "sha256": "6959d87d802757c08c419036bf34a9a4ae52bc118e3dcc9d28a93425a9303dd8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tenant_scaffolder.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tenant_scaffolder.cpython-315.pyc",
       "bytes": 42410,
       "ext": ".pyc",
       "sha256": "aee6b096862020f9499d5ba3bcdbd4abda1f9f11ab3b73ea7df53b1a13e42326"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tenant_validator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tenant_validator.cpython-315.pyc",
       "bytes": 26715,
       "ext": ".pyc",
       "sha256": "4d81980c49f2e2eb6ddff22484c5054f089ff13e24d3f708f6246fca78b2631c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/utm_report_importer.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/utm_report_importer.cpython-315.pyc",
       "bytes": 86873,
       "ext": ".pyc",
       "sha256": "f9847b9bf29eece0fefdb1635d0c7d8c981e54dfe5ddd5f7e54b5bde843fc8b0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/utm_simulator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/utm_simulator.cpython-315.pyc",
       "bytes": 41846,
       "ext": ".pyc",
       "sha256": "02c6aa9999ec14f919a6b41183bce133e0e9758da611be2a594b5f36efee6cba"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/video_studio.cpython-315.pyc",
       "bytes": 249435,
       "ext": ".pyc",
       "sha256": "f6809c87016263a9019ca468e46fcdc7d9984983010167b80e4a80330f5fa219"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/workspace_doctor.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/workspace_doctor.cpython-315.pyc",
       "bytes": 103724,
       "ext": ".pyc",
       "sha256": "470082c52bc67c25566aabe78e86a4100aa4fb9abce56d4d7f141162a40e615e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_approval_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_approval_cli.cpython-315.pyc",
       "bytes": 27308,
       "ext": ".pyc",
       "sha256": "d12d640f1279f65360ca7613f9a35e402ba95c2f8b83ec2193c42b7a756279f9"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_audio_tts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_audio_tts.cpython-315.pyc",
       "bytes": 19645,
       "ext": ".pyc",
       "sha256": "8fed747041616aef36c1085c6e69b0d8a11bc424f3d6e66e053000ba2d36effd"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_bootstrap_ffmpeg.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_bootstrap_ffmpeg.cpython-315.pyc",
       "bytes": 21405,
       "ext": ".pyc",
       "sha256": "8db9b1e5c0ffceb48f5fe4b1bbfab57000597f7c59c10128267825583aa8d2f0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_build_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_build_video.cpython-315.pyc",
       "bytes": 18252,
       "ext": ".pyc",
       "sha256": "2897a6b931cae8e64e73bc91b78efa2b0af36bedbe95f831e45ede9fbfc57227"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_bundle_attribution.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_bundle_attribution.cpython-315.pyc",
       "bytes": 16308,
       "ext": ".pyc",
       "sha256": "5083f4a1d25d56961ade89bfb0ef8f4f7f777f13a4c1c172f4aaba4715758eb1"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_calendar.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_calendar.cpython-315.pyc",
       "bytes": 41840,
       "ext": ".pyc",
       "sha256": "15b2abd952857e13cae8c8b0f8bda6dd156713b0b6b3c4c6c27c010e030c2439"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_proof.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_proof.cpython-315.pyc",
       "bytes": 26317,
       "ext": ".pyc",
       "sha256": "6b9324d21c0f38ace2793ed8fb27bc27bca791f927cf183750d71a57f19f0652"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_studio_e2e.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_campaign_studio_e2e.cpython-315.pyc",
       "bytes": 37916,
       "ext": ".pyc",
       "sha256": "6ec4c257806e70266eb86cc3fb2abf51e6e7e5307e3e66137a64f8e4fd16f80b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_delivery_verify.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_delivery_verify.cpython-315.pyc",
       "bytes": 21302,
       "ext": ".pyc",
       "sha256": "72cb808806638aaef1521e3c444635ed5001191d3f61c56d281accc3584ac26c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_derivative_formats.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_derivative_formats.cpython-315.pyc",
       "bytes": 45484,
       "ext": ".pyc",
       "sha256": "ec2b13ef66da6f7b0fae0b5ba56a580670fded0b4e1318715d1686a8d722729a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_devlog_sync.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_devlog_sync.cpython-315.pyc",
       "bytes": 22108,
       "ext": ".pyc",
       "sha256": "f16f0084e0655ea2343291e7a0e47ace583b0d086e8a4596d1c4e021282be755"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_compose.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_compose.cpython-315.pyc",
       "bytes": 23034,
       "ext": ".pyc",
       "sha256": "78b3db4e0acb64d5b8fe5c6cfb2713573153c3671329a25b650348d966252cc2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_compose_render.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_compose_render.cpython-315.pyc",
       "bytes": 12197,
       "ext": ".pyc",
       "sha256": "073c41674c2a3e4aaa296d16b9b50bf2f928e95183f820f980f2a28de1968b05"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_qa.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_editorial_qa.cpython-315.pyc",
       "bytes": 44493,
       "ext": ".pyc",
       "sha256": "dbb7afa92189f236584c8343b47196facff9a36597eb813f482f5e5978d792e0"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_executive_summary.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_executive_summary.cpython-315.pyc",
       "bytes": 57497,
       "ext": ".pyc",
       "sha256": "1b2e3f7c1ca0a1effb91e27422dacda99acc19bd7dd0f08d078362e2815fe473"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_factory_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_factory_cli.cpython-315.pyc",
       "bytes": 28599,
       "ext": ".pyc",
       "sha256": "de708ddc92a9e895086a40dd6010001c0812379e48734a00c791d252b3ca9f85"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_handoff_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_handoff_bundler.cpython-315.pyc",
       "bytes": 39990,
       "ext": ".pyc",
       "sha256": "b8a9d9cc054b975cb5395b61c50854090877d9c07fa5c43705670671d2aa813c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_hook_promotion_cli.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_hook_promotion_cli.cpython-315.pyc",
       "bytes": 24649,
       "ext": ".pyc",
       "sha256": "794cf851b05c436e4a9b2fdcb4cedad735ee82110a11df80ae2791f4f1ebbf12"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_multi_format.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_multi_format.cpython-315.pyc",
       "bytes": 51719,
       "ext": ".pyc",
       "sha256": "adbe87be1ae709469f807a92646771b4527ab363fe121b951c7ee4386eac54dc"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_ns002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_ns002_pilot.cpython-315.pyc",
       "bytes": 12472,
       "ext": ".pyc",
       "sha256": "bddecc0794f2811a173db89cf6abe6d392d0ba4971927dcd84c275680af2ef79"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_preset_runner.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_preset_runner.cpython-315.pyc",
       "bytes": 45737,
       "ext": ".pyc",
       "sha256": "3fcbae9e84260d171ccabcc6d7b08de6a6fcc2306f53bd2ca26dc0a6505ae5fa"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_carousel.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_carousel.cpython-315.pyc",
       "bytes": 22404,
       "ext": ".pyc",
       "sha256": "b525876c05c9cd8102151a2b02987ef10db4e31a510f4ccdb47128caafce77fb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_v3.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_v3.cpython-315.pyc",
       "bytes": 11779,
       "ext": ".pyc",
       "sha256": "594b9d38b8b79394a7a3d28824113845361724d84479b026365648f9c9aaa75b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_video.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_produce_video.cpython-315.pyc",
       "bytes": 45965,
       "ext": ".pyc",
       "sha256": "1efd67de9b36b42103878ea3c1d8c6e8a3804bf9e34ccdd8b87767213a46f270"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_publish_bundler.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_publish_bundler.cpython-315.pyc",
       "bytes": 35770,
       "ext": ".pyc",
       "sha256": "f90e96aa27bbf9e854909db32ee04860854a430d06a0817b92c1227f709303ba"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_publish_pack.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_publish_pack.cpython-315.pyc",
       "bytes": 28794,
       "ext": ".pyc",
       "sha256": "3dda92238b39ba1843cb2f87b9760acff70559f5b9c26f3a24de51a5ec2c3ae8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_queue_process_restart.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_queue_process_restart.cpython-315.pyc",
       "bytes": 28361,
       "ext": ".pyc",
       "sha256": "5fee814ea57356767056db68334e05ddee3dd3e56e2096c302ee26b247c89b76"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_r002_pilot.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_r002_pilot.cpython-315.pyc",
       "bytes": 15931,
       "ext": ".pyc",
       "sha256": "2b06e3ff0831d79688c15248dc855f279e2397b07ef399f5347a66b9f6714c6c"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_recording_cuts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_recording_cuts.cpython-315.pyc",
       "bytes": 50807,
       "ext": ".pyc",
       "sha256": "71804aa9fecc4fd7a61937c9f32c8bf4b981062f226ea3c965118bdcf14610bb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_release_audit.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_release_audit.cpython-315.pyc",
       "bytes": 56087,
       "ext": ".pyc",
       "sha256": "cc604452f7af434c080475cfcfb46cde98d869cad4a462c7f43f20a46ec3a0e4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_hyperframes.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_hyperframes.cpython-315.pyc",
       "bytes": 9326,
       "ext": ".pyc",
       "sha256": "020047735a327dd208d8a2963addb43985a3a9cfd4370a84e60e8a6d0407635f"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_local.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_local.cpython-315.pyc",
       "bytes": 57404,
       "ext": ".pyc",
       "sha256": "98d6185b391d91e3d9ac495b8ed7ff0aefe56d51cb6dc4b86c82e5373e19d16e"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_pipeline.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_render_pipeline.cpython-315.pyc",
       "bytes": 117984,
       "ext": ".pyc",
       "sha256": "157e244bba825cc16f9d2463577f14702861d0b09d57613be0b34aa3c2c0138b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_review_dashboard.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_review_dashboard.cpython-315.pyc",
       "bytes": 67523,
       "ext": ".pyc",
       "sha256": "ed8c412f4e9810e7e5945208401bf9046a09c934c4e2e96eb23a5fdbd455e429"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_run_tests.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_run_tests.cpython-315.pyc",
       "bytes": 72361,
       "ext": ".pyc",
       "sha256": "5cc4dbe7be1560e836db60c4c1cff41b72229b53382cd3557a785b93a0e0e593"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_scene_framing_preview.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_scene_framing_preview.cpython-315.pyc",
       "bytes": 45744,
       "ext": ".pyc",
       "sha256": "feaf7dd6366b32992e1147890261e012a051a920273bb122dd57a2426d2134d4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_srt_formatter.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_srt_formatter.cpython-315.pyc",
       "bytes": 32369,
       "ext": ".pyc",
       "sha256": "0f64d39da1ea4331e8c062ba2baa178b0fd82cf0e1d5769794a3fd6b2fbf3ace"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_srt_validate.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_srt_validate.cpython-315.pyc",
       "bytes": 5833,
       "ext": ".pyc",
       "sha256": "35148aead940d3063cb9025bf20853d01a1ff8d67df3991ca73311e49e2de6f8"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_static_cards.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_static_cards.cpython-315.pyc",
       "bytes": 31709,
       "ext": ".pyc",
       "sha256": "7de8a2e204bc777c386ae084d202afa27bf6e5979a961e14c221b63cb8e72a02"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_astryx_frontend.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_astryx_frontend.cpython-315.pyc",
       "bytes": 11537,
       "ext": ".pyc",
       "sha256": "14ad434bb23fdebc5c7dd8d85033ab3c02cedf1de7f73ecbe9d21e4122802664"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_connections.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_connections.cpython-315.pyc",
       "bytes": 36929,
       "ext": ".pyc",
       "sha256": "95ae099e400c90ff595fa07d65b89bd451cd3a3b832eed136ceeb963d55460f2"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_mcp.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_mcp.cpython-315.pyc",
       "bytes": 46148,
       "ext": ".pyc",
       "sha256": "4ce3e9cfe9f8e5c9df2460f33fb39a5f951447c243511d5602b8aa48dd1fb2eb"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_media.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_media.cpython-315.pyc",
       "bytes": 68445,
       "ext": ".pyc",
       "sha256": "039893512609101e167fefdfdd44291abebc92a9fbba242ddc2753b553093a65"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_preflight.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_preflight.cpython-315.pyc",
       "bytes": 28150,
       "ext": ".pyc",
       "sha256": "c3eb3f440c375fc2e35b7d379e2ffae1cdc1462d18945d145daebbb8854fa845"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_queue.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_queue.cpython-315.pyc",
       "bytes": 57433,
       "ext": ".pyc",
       "sha256": "0d0cb5baeb06eaa8719644706aac3f43a3d3b70eb646a5e4eb07e16eb41d7fb4"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_templates.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_templates.cpython-315.pyc",
       "bytes": 38836,
       "ext": ".pyc",
       "sha256": "4e2a6f8db16cc05fb47d00c3567dad8034f0ca3454b2493c1a8ddbd77b8c5694"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_video_api.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_video_api.cpython-315.pyc",
       "bytes": 49474,
       "ext": ".pyc",
       "sha256": "e0717116efed09e241507d5022d4170337a01ef76ff1cf6af60a013f96531068"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_work_backup.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_studio_work_backup.cpython-315.pyc",
       "bytes": 120388,
       "ext": ".pyc",
       "sha256": "648fcd98bff9778020bcb466747e927df3a3ec0c4ad349fc2f44daccb322224a"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_tenant_contracts.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_tenant_contracts.cpython-315.pyc",
       "bytes": 33872,
       "ext": ".pyc",
       "sha256": "8458f80e75b01fdb0c328b883f2fdd9bb4634bb9021c3e9c414979b147886896"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_tenant_scaffolder.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_tenant_scaffolder.cpython-315.pyc",
       "bytes": 22327,
       "ext": ".pyc",
       "sha256": "a0abfb3727695b8c43bba90d3b9a3c09f0874286da0866644210905b17155213"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_utm_report_importer.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_utm_report_importer.cpython-315.pyc",
       "bytes": 61975,
       "ext": ".pyc",
       "sha256": "bec5d53bebe426a743aa3b9f9c712337cb206995a8594c0e62fe5d0e6ed12678"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_utm_simulator.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_utm_simulator.cpython-315.pyc",
       "bytes": 28132,
       "ext": ".pyc",
       "sha256": "9c9ce7a4ab80b7e8c1e5195abe07dec077b35eecc6b563c1d4e904f4c0a3737d"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_video_studio.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_video_studio.cpython-315.pyc",
       "bytes": 175831,
       "ext": ".pyc",
       "sha256": "ed891a46f12f3e2ba4edf559475b63087455211e804abb5498758837e11af93b"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_workspace_doctor.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_workspace_doctor.cpython-315.pyc",
       "bytes": 54478,
       "ext": ".pyc",
       "sha256": "f2891797ae2819667d772ae421f08f5fbc63c15560d2009a1e063fee62c5e381"
     },
     {
       "alvo": ".workspace/tmp",
-      "rel": "hf005/python-cache/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_workspace_doctor_repair.cpython-315.pyc",
+      "rel": "hf005/python-cache/<HOME>/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005/tools/tests/test_workspace_doctor_repair.cpython-315.pyc",
       "bytes": 49248,
       "ext": ".pyc",
       "sha256": "5d8719153c372fd04b7b425395f5786f3ab942448274d5735f8dc9c70f17ede0"

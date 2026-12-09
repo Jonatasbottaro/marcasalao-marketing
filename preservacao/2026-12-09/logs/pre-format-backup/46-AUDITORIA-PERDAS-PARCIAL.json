@@ -1,0 +1,47 @@
+{
+  "ramaisLocais": 48,
+  "ramaisRemotos": 86,
+  "divergentes": [
+    "codex/n003-operational-readiness",
+    "docs/i006-consolidacao",
+    "docs/i013-pr50-reconcile",
+    "i012-pr41",
+    "integration/i006-pr41-reconcile",
+    "integration/qoder-continuity",
+    "integration/r42-consolidation",
+    "main",
+    "sim/i006-compat"
+  ],
+  "worktrees": 38,
+  "stashes": [],
+  "sujas": [
+    [
+      ".",
+      10
+    ],
+    [
+      ".workspace\\worktrees\\f00c",
+      35
+    ],
+    [
+      ".workspace\\worktrees\\hf004",
+      3
+    ],
+    [
+      ".workspace\\worktrees\\i001-pr40",
+      1
+    ],
+    [
+      ".workspace\\worktrees\\i041-tree",
+      27
+    ],
+    [
+      ".workspace\\worktrees\\n003",
+      13
+    ],
+    [
+      ".workspace\\worktrees\\r42",
+      4
+    ]
+  ]
+}

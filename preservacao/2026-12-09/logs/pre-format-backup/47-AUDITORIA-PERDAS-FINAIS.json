@@ -1,0 +1,66 @@
+{
+  "bundlesTipsAnunciados": 177,
+  "ramaisLocais": 48,
+  "ramaisRemotos": 86,
+  "pontasLocaisDivergentes": [
+    {
+      "branch": "codex/n003-operational-readiness",
+      "localSha": "66ce21b00bb8",
+      "remotoSha": "6401bf394a37",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "docs/i006-consolidacao",
+      "localSha": "b026efdadbc9",
+      "remotoSha": "2337ef939061",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "docs/i013-pr50-reconcile",
+      "localSha": "2337ef939061",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "i012-pr41",
+      "localSha": "6401bf394a37",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "integration/i006-pr41-reconcile",
+      "localSha": "0899ac7007c0",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "integration/qoder-continuity",
+      "localSha": "6568f5fea6ce",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "integration/r42-consolidation",
+      "localSha": "1b2cdbef314b",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "main",
+      "localSha": "7f1c7ffd9d19",
+      "remotoSha": "b8156c7b9e8b",
+      "cobertaPorBundle": "tip exato no bundle"
+    },
+    {
+      "branch": "sim/i006-compat",
+      "localSha": "7c0753928c63",
+      "remotoSha": "AUSENTE",
+      "cobertaPorBundle": "tip exato no bundle"
+    }
+  ],
+  "divergentesNaoCobertas": [],
+  "worktrees": 38,
+  "stashesNaoVazios": {},
+  "sujasPorWorktree": {},
+  "arquivosSujosNaoPreservados": 0
+}

@@ -1,0 +1,43 @@
+{
+  "head": "origin/docs/consolidacao-final-2026-12-09",
+  "base": "origin/main",
+  "stageArquivos": [
+    "docs/INICIO-AQUI.md",
+    "docs/README.md",
+    "docs/contexto/ESTADO-ATUAL.md",
+    "docs/contexto/HANDOFF.md",
+    "docs/contexto/PROXIMOS-PASSOS.md",
+    "docs/governanca/MAPA-DOCUMENTAL.md",
+    "docs/operacao/MKT-BACKUP-01/06-RELATORIO-SEGURANCA.md",
+    "docs/operacao/MKT-BACKUP-01/07-COMMITS-E-PUSHES.md",
+    "docs/operacao/MKT-BACKUP-01/08-PULL-REQUESTS-E-MERGES.md",
+    "docs/operacao/MKT-BACKUP-01/09-RESULTADOS-TESTES.md",
+    "docs/operacao/MKT-BACKUP-01/10-VERIFICACAO-RECUPERACAO.md",
+    "docs/operacao/MKT-BACKUP-01/11-PENDENCIAS-FORMATACAO.md",
+    "docs/operacao/MKT-BACKUP-01/README.md",
+    "docs/operacao/RESTAURACAO-POS-FORMATACAO.md",
+    "docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md"
+  ],
+  "mudadosContraMain": [
+    "docs/INICIO-AQUI.md",
+    "docs/README.md",
+    "docs/contexto/ESTADO-ATUAL.md",
+    "docs/contexto/HANDOFF.md",
+    "docs/contexto/PROXIMOS-PASSOS.md",
+    "docs/governanca/MAPA-DOCUMENTAL.md",
+    "docs/operacao/MKT-BACKUP-01/06-RELATORIO-SEGURANCA.md",
+    "docs/operacao/MKT-BACKUP-01/07-COMMITS-E-PUSHES.md",
+    "docs/operacao/MKT-BACKUP-01/08-PULL-REQUESTS-E-MERGES.md",
+    "docs/operacao/MKT-BACKUP-01/09-RESULTADOS-TESTES.md",
+    "docs/operacao/MKT-BACKUP-01/10-VERIFICACAO-RECUPERACAO.md",
+    "docs/operacao/MKT-BACKUP-01/11-PENDENCIAS-FORMATACAO.md",
+    "docs/operacao/MKT-BACKUP-01/README.md",
+    "docs/operacao/RESTAURACAO-POS-FORMATACAO.md",
+    "docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md"
+  ],
+  "blobIdenticos": 15,
+  "divergentes": [],
+  "mudadosAusentesDoStage": [],
+  "stageSemMudanca": [],
+  "paridade": true
+}
