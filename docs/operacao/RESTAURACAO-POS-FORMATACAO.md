@@ -37,9 +37,11 @@ Medido por `git remote -v` no clone limpo. O produto correspondente é `https://
 ## 2. Branch principal
 
 `main`. Ponta no momento da captura: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`
-(verificado por `git ls-remote`, não pela mensagem de um comando local). A ponta vigente é
-`b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 09/12/2026), que acrescenta a
-este guia 9 arquivos de documentação e nenhum código.
+(verificado por `git ls-remote`, não pela mensagem de um comando local). A ponta da `main`
+na data desta publicação é `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61,
+09/12/2026), que acrescenta a este guia 9 arquivos de documentação e nenhum código; a
+consolidação documental da PR #62 é publicada em seguida. A ponta vigente deve sempre ser
+lida por `git ls-remote origin refs/heads/main`.
 
 ## 3. Branches de desenvolvimento relevantes no remoto
 
@@ -459,12 +461,13 @@ duração e código de saída gravados.
 
 Esta seção atualiza o guia depois do merge da PR #61 e da montagem do pacote externo.
 
-### Main vigente
+### Main na data desta publicação
 
 `main` = `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z). O
 diff contra a base deste guia (`6568f5fe…`) é de 9 arquivos de documentação; nenhum código, nenhum
 arquivo em `tools/` ou `platform/` mudou. As medições de manifesto, de fim de linha e de smoke
-continuam válidas.
+continuam válidas. A consolidação documental da PR #62 é publicada em seguida e também não toca
+código; a ponta vigente da `main` deve ser lida por `git ls-remote origin refs/heads/main`.
 
 ### Pacote externo (o que não está no GitHub)
 
