@@ -24,7 +24,7 @@ medido, e a decisão de formatação foi reavaliada com evidência.
    `eafbf7eb…`. Diff `6568f5fe..b8156c7b`: 9 arquivos, +750/−16, **exclusivamente
    documentação**. Conferido no clone de recuperação (`.workspace/clones/recuperacao-w`), não no
    checkout original. **Esta PR (#62) também é exclusivamente documental** (12 arquivos,
-   +871/−16): depois do merge dela, a ponta da `main` passa a ser o commit de merge da #62 e
+   nenhum código): depois do merge dela, a ponta da `main` passa a ser o commit de merge da #62 e
    **deve ser lida por `git ls-remote origin refs/heads/main`**, nunca por suposição.
 2. **Branches de preservação: 14 refs `backup/*`** (correção: o checkpoint informava 12 e uma
    medição intermediária registrou 13, antes da publicação de `backup/studio-restante-2026-12-08`).

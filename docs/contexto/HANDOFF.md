@@ -5,9 +5,8 @@
 - **Base:** `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61,
   2026-12-09T03:50:59Z), lida por `git ls-remote origin` e reconferida em clone limpo. Esta
   rodada integrou **documentação** (9 arquivos, +750/−16); nenhum código entrou na `main`. A
-  consolidação documental da **PR #62** (12 arquivos, +871/−16) é publicada em seguida e também
-  não toca código: a ponta vigente da `main` deve ser lida por `git ls-remote origin
-  refs/heads/main`.
+  consolidação documental da **PR #62** (12 arquivos, nenhum código) é publicada em seguida; a
+  ponta vigente da `main` deve ser lida por `git ls-remote origin refs/heads/main`.
 - **No GitHub (prova, não presunção):** 14 refs `backup/*-2026-12-08`; a branch
   `docs/restauracao-pos-formatacao-2026-12-08` (mesclada); as branches de trabalho preservadas
   `feat/hf-first-01-studio-functional` (`f60a960`), `feat/r42-presets-comerciais` (`1b2cdbe`),
