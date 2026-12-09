@@ -28,7 +28,12 @@ formatar ou retomar automações.**
    corrigir; permanecem preservadas remotamente.
 6. **PRs Draft aguardando revisão humana:** #1, #31, #43, #44, #45, #51, #58, #59. #30 e #60 são
    Dependabot e exigem decisão de supply chain, não merge automático.
-7. **Próxima missão de produto: HF-FIRST-01**, Fase 1 (primeiro fluxo utilizável no Studio).
+7. **PR desta própria rodada documental:** #62 estava **aberta** em 09/12/2026 com a head
+   `4248c6dae4c1d0d77eb933663baf21440b71a21c`, base `b8156c7b…`, 15 arquivos sob `docs/` e
+   +980/−20. Só traz conteúdo documental; nenhuma linha de código. O estado atual (aberta,
+   mesclada ou não) muda a cada merge, então conferir por `git ls-remote origin refs/heads/main`
+   e pela API antes de agir — não assumir o valor registrado aqui.
+8. **Próxima missão de produto: HF-FIRST-01**, Fase 1 (primeiro fluxo utilizável no Studio).
    Documentação já integrada na `main`; a branch `feat/hf-first-01-studio-functional` continua
    preservada e **não** homologada.
 
