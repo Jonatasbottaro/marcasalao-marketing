@@ -169,4 +169,3 @@ para proteger — a restauração de arquivos alterados não foi exercitada a pa
   tiver `engines.node`, aquela fonte é ignorada em silêncio (a lista lida aparece no texto da advisory).
 - O aviso de `MAX_PATH` é específico de Windows. Em Linux/macOS a advisory declara que o limite de 260
   caracteres não se aplica e que o comportamento em Windows não foi verificado a partir dali.
-
