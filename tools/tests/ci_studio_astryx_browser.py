@@ -32,6 +32,102 @@ TERMINAL_STATUSES = ('completed', 'failed', 'cancelled', 'interrupted')
 # Teto de espera por um estado terminal antes de simular SNAPSHOT_LEGACY.
 TERMINAL_WAIT_SECONDS = 300.0
 
+# Larguras exigidas pela homologacao de responsividade (celular pequeno ate desktop).
+RESPONSIVE_WIDTHS = (320, 360, 390, 430, 768, 1024, 1440)
+RESPONSIVE_VIEWS = (
+    ('home', '#mode-home-btn'),
+    ('queue', '#mode-queue-btn'),
+    ('review', '#mode-review-btn'),
+)
+# Alvo de toque minimo (WCAG 2.5.8) usado como assercao, nao como alerta.
+MIN_TOUCH_TARGET_PX = 24
+
+RESPONSIVE_PROBE_JS = r"""
+(width) => {
+  const label = (el) => {
+    if (el.id) return '#' + el.id;
+    const cls = (typeof el.className === 'string' ? el.className.trim().split(/\s+/) : [])
+      .filter((c) => c && !/^\d/.test(c)).slice(0, 2);
+    const parent = el.parentElement;
+    return (parent && parent.id ? '#' + parent.id + ' ' : '')
+      + el.tagName.toLowerCase() + (cls.length ? '.' + cls.join('.') : '');
+  };
+  // Um ancestral com overflow proprio alcanga o conteudo por rolamento; o
+  // viewport so precisa conter a propria regiao rolavel.
+  const inScroller = (el) => {
+    let cur = el.parentElement;
+    while (cur && cur !== document.body) {
+      if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(cur).overflowX)) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+  const shown = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    return !el.closest('[hidden]');
+  };
+  const doc = document.documentElement;
+  const out = {
+    docOverflow: doc.scrollWidth > width + 1,
+    docScrollWidth: doc.scrollWidth,
+    offenders: [],
+    unboundedScrollers: [],
+    smallTargets: [],
+  };
+  for (const el of Array.from(document.querySelectorAll('body *'))) {
+    if (!shown(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) continue;
+    const past = r.right > width + 1 || r.left < -1;
+    if (past && !inScroller(el)) {
+      out.offenders.push({ el: label(el), left: Math.round(r.left), right: Math.round(r.right),
+                           w: Math.round(r.width) });
+    }
+    const cs = getComputedStyle(el);
+    if (/^(auto|scroll)$/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2) {
+      if (r.right > width + 1 || r.left < -1) {
+        out.unboundedScrollers.push({ el: label(el), left: Math.round(r.left),
+                                      right: Math.round(r.right), scrollWidth: el.scrollWidth,
+                                      clientWidth: el.clientWidth });
+      }
+    }
+    if (r.width < 24 || r.height < 24) {
+      if (el.matches('button,a,input,select,[role="button"],[role="checkbox"],[role="tab"]')) {
+        // WCAG 2.5.8 mede a area que de fato ativa o controle: quando um <label>
+        // envolve o input, clicar no texto do label tambem alterna o valor.
+        const target = el.matches('input[type="checkbox"],input[type="radio"]')
+          ? (el.closest('label') || el) : el;
+        const t = target.getBoundingClientRect();
+        if (t.width < 24 || t.height < 24) {
+          out.smallTargets.push({ el: label(el), w: Math.round(t.width), h: Math.round(t.height),
+                                  text: (el.getAttribute('aria-label') || target.textContent || '').trim().slice(0, 40) });
+        }
+      }
+    }
+  }
+  out.offenders = out.offenders.slice(0, 12);
+  out.unboundedScrollers = out.unboundedScrollers.slice(0, 8);
+  out.smallTargets = out.smallTargets.slice(0, 12);
+  return out;
+}
+"""
+
+
+def _compact_findings(items, limit=6):
+    """Junta ocorrencias identicas e limita a lista para o resumo caber no log do CI."""
+    counts = {}
+    for it in items:
+        key = json.dumps(it, ensure_ascii=False, sort_keys=True)
+        counts[key] = counts.get(key, 0) + 1
+    parts = []
+    for i, (key, n) in enumerate(sorted(counts.items(), key=lambda kv: -kv[1])):
+        if i >= limit:
+            parts.append(f'+{len(counts) - limit} outro(s) distinto(s)')
+            break
+        parts.append(key if n == 1 else f'{key} x{n}')
+    return '[' + ', '.join(parts) + f'] total={len(items)}'
+
 
 def _free_port():
     with socket.socket() as s:
@@ -64,14 +160,21 @@ def _cleanup_test_artifacts(work_id, template_id, batch_id=None):
         conn = None
         try:
             conn = sqlite3.connect(db_path, timeout=5)
-            conn.execute('DELETE FROM queue_items WHERE work_id = ?', (work_id,))
+            # Sem FK ligado, o CASCADE de queue_attempts nao dispara e as tentativas
+            # dos itens apagados ficariam orphanadas entre execucoes.
+            conn.execute('PRAGMA foreign_keys=ON')
+            labels = ('Lote CI Astryx', 'Lote Preflight UI')
+            stale = [row[0] for row in conn.execute(
+                'SELECT batch_id FROM batches WHERE label IN (?, ?)', labels).fetchall()]
             if batch_id:
-                conn.execute('DELETE FROM queue_items WHERE batch_id = ?', (batch_id,))
-                conn.execute('DELETE FROM queue_batches WHERE batch_id = ?', (batch_id,))
-            conn.execute('DELETE FROM queue_batches WHERE label IN (?, ?)', ('Lote CI Astryx', 'Lote Preflight UI'))
+                stale.append(batch_id)
+            for bid in stale:
+                conn.execute('DELETE FROM queue_items WHERE batch_id = ?', (bid,))
+                conn.execute('DELETE FROM batches WHERE batch_id = ?', (bid,))
+            conn.execute('DELETE FROM queue_items WHERE work_id = ?', (work_id,))
             conn.commit()
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f'[ci_studio_astryx_browser] aviso: limpeza da fila incompleta: {exc}', flush=True)
         finally:
             if conn is not None:
                 try:
@@ -900,6 +1003,44 @@ def run_browser_regression():
                 fb_server.shutdown()
                 fb_server.server_close()
                 shutil.rmtree(fb_tmp, ignore_errors=True)
+
+            # 10. Matriz de larguras reais: nenhuma regresao de overflow nas bordas.
+            #     As ocorrencias sao agregadas e acusadas no fim para que uma execucao
+            #     mostre todos os defeitos da matriz, nao apenas o primeiro.
+            print('[ci_studio_astryx_browser] Etapa 10: matriz de larguras 320/360/390/430/768/1024/1440...', flush=True)
+            matrix_failures = []
+            for width in RESPONSIVE_WIDTHS:
+                page.set_viewport_size({'width': width, 'height': 844 if width < 500 else 900})
+                page.wait_for_timeout(250)
+                for view, selector in RESPONSIVE_VIEWS:
+                    page.locator(selector).click()
+                    page.wait_for_timeout(400)
+                    findings = page.evaluate(RESPONSIVE_PROBE_JS, width)
+                    if findings['docOverflow']:
+                        matrix_failures.append(
+                            f'{width}px/{view}: overflow horizontal do documento, '
+                            f'scrollWidth={findings["docScrollWidth"]}')
+                    if findings['offenders']:
+                        matrix_failures.append(
+                            f'{width}px/{view}: elementos fora da viewport -> '
+                            f'{_compact_findings(findings["offenders"])}')
+                    if findings['unboundedScrollers']:
+                        matrix_failures.append(
+                            f'{width}px/{view}: regiao rolavel fora da viewport -> '
+                            f'{_compact_findings(findings["unboundedScrollers"])}')
+                    if findings['smallTargets']:
+                        matrix_failures.append(
+                            f'{width}px/{view}: alvos de toque menores que '
+                            f'{MIN_TOUCH_TARGET_PX}px -> '
+                            f'{_compact_findings(findings["smallTargets"])}')
+                print(f'  {width}px: varrido em {len(RESPONSIVE_VIEWS)} visoes', flush=True)
+            assert not matrix_failures, (
+                f'Matriz responsiva com {len(matrix_failures)} ocorrencia(s):\n  '
+                + '\n  '.join(matrix_failures)
+            )
+            print(f'[ci_studio_astryx_browser] Etapa 10: matriz ok em '
+                  f'{len(RESPONSIVE_WIDTHS)}x{len(RESPONSIVE_VIEWS)} combinacoes', flush=True)
+            page.set_viewport_size({'width': 1280, 'height': 840})
 
             browser.close()
     finally:
