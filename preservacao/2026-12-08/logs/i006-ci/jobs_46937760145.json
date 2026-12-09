@@ -1,0 +1,501 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 143663754518,
+      "run_id": 46937760145,
+      "workflow_name": "Validar contratos da platform",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwbtFg",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663754518",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145/job/143663754518",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:29Z",
+      "completed_at": "2026-12-02T18:17:05Z",
+      "name": "ubuntu-latest · Node 24",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:30Z",
+          "completed_at": "2026-12-02T18:16:31Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:31Z",
+          "completed_at": "2026-12-02T18:16:36Z"
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:36Z",
+          "completed_at": "2026-12-02T18:16:38Z"
+        },
+        {
+          "name": "Instalação reprodutível (npm ci)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:38Z",
+          "completed_at": "2026-12-02T18:16:40Z"
+        },
+        {
+          "name": "Limpeza dos artefatos locais",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:40Z",
+          "completed_at": "2026-12-02T18:16:40Z"
+        },
+        {
+          "name": "Verificação de tipos (tsc --noEmit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:40Z",
+          "completed_at": "2026-12-02T18:16:43Z"
+        },
+        {
+          "name": "Suíte completa com TAP integral (já inclui o corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:16:43Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        },
+        {
+          "name": "Prova do ramo de falha: log, resumo e codigo 7 alcancaveis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:17:00Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        },
+        {
+          "name": "Publicar logs do gate (apenas em falha)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-02T18:17:00Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        },
+        {
+          "name": "Post Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T18:17:00Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:17:00Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:17:00Z",
+          "completed_at": "2026-12-02T18:17:00Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663754518",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002742,
+      "runner_name": "GitHub Actions 1000002742",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143663754890,
+      "run_id": 46937760145,
+      "workflow_name": "Validar contratos da platform",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwbuig",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663754890",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145/job/143663754890",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:29Z",
+      "completed_at": "2026-12-02T18:16:59Z",
+      "name": "ubuntu-latest · Node 22",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:29Z",
+          "completed_at": "2026-12-02T18:16:30Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:30Z",
+          "completed_at": "2026-12-02T18:16:33Z"
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:33Z",
+          "completed_at": "2026-12-02T18:16:34Z"
+        },
+        {
+          "name": "Instalação reprodutível (npm ci)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:34Z",
+          "completed_at": "2026-12-02T18:16:35Z"
+        },
+        {
+          "name": "Limpeza dos artefatos locais",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:35Z",
+          "completed_at": "2026-12-02T18:16:35Z"
+        },
+        {
+          "name": "Verificação de tipos (tsc --noEmit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:35Z",
+          "completed_at": "2026-12-02T18:16:39Z"
+        },
+        {
+          "name": "Suíte completa com TAP integral (já inclui o corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:16:39Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        },
+        {
+          "name": "Prova do ramo de falha: log, resumo e codigo 7 alcancaveis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:16:56Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        },
+        {
+          "name": "Publicar logs do gate (apenas em falha)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-02T18:16:56Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        },
+        {
+          "name": "Post Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T18:16:56Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:16:56Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:16:56Z",
+          "completed_at": "2026-12-02T18:16:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663754890",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002743,
+      "runner_name": "GitHub Actions 1000002743",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143663754919,
+      "run_id": 46937760145,
+      "workflow_name": "Validar contratos da platform",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwbupw",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663754919",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145/job/143663754919",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:31Z",
+      "completed_at": "2026-12-02T18:17:29Z",
+      "name": "windows-latest · Node 24",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:32Z",
+          "completed_at": "2026-12-02T18:16:33Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:33Z",
+          "completed_at": "2026-12-02T18:16:42Z"
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:42Z",
+          "completed_at": "2026-12-02T18:16:49Z"
+        },
+        {
+          "name": "Instalação reprodutível (npm ci)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:49Z",
+          "completed_at": "2026-12-02T18:16:53Z"
+        },
+        {
+          "name": "Limpeza dos artefatos locais",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:53Z",
+          "completed_at": "2026-12-02T18:16:54Z"
+        },
+        {
+          "name": "Verificação de tipos (tsc --noEmit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:54Z",
+          "completed_at": "2026-12-02T18:16:58Z"
+        },
+        {
+          "name": "Suíte completa com TAP integral (já inclui o corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:16:58Z",
+          "completed_at": "2026-12-02T18:17:23Z"
+        },
+        {
+          "name": "Prova do ramo de falha: log, resumo e codigo 7 alcancaveis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:17:23Z",
+          "completed_at": "2026-12-02T18:17:23Z"
+        },
+        {
+          "name": "Publicar logs do gate (apenas em falha)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-02T18:17:23Z",
+          "completed_at": "2026-12-02T18:17:23Z"
+        },
+        {
+          "name": "Post Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T18:17:23Z",
+          "completed_at": "2026-12-02T18:17:23Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:17:23Z",
+          "completed_at": "2026-12-02T18:17:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:17:25Z",
+          "completed_at": "2026-12-02T18:17:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663754919",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000002747,
+      "runner_name": "GitHub Actions 1000002747",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143663755054,
+      "run_id": 46937760145,
+      "workflow_name": "Validar contratos da platform",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwbvLg",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663755054",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937760145/job/143663755054",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:29Z",
+      "completed_at": "2026-12-02T18:17:22Z",
+      "name": "windows-latest · Node 22",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:30Z",
+          "completed_at": "2026-12-02T18:16:32Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:32Z",
+          "completed_at": "2026-12-02T18:16:41Z"
+        },
+        {
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:41Z",
+          "completed_at": "2026-12-02T18:16:47Z"
+        },
+        {
+          "name": "Instalação reprodutível (npm ci)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:47Z",
+          "completed_at": "2026-12-02T18:16:51Z"
+        },
+        {
+          "name": "Limpeza dos artefatos locais",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:51Z",
+          "completed_at": "2026-12-02T18:16:51Z"
+        },
+        {
+          "name": "Verificação de tipos (tsc --noEmit)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:51Z",
+          "completed_at": "2026-12-02T18:16:55Z"
+        },
+        {
+          "name": "Suíte completa com TAP integral (já inclui o corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:16:55Z",
+          "completed_at": "2026-12-02T18:17:16Z"
+        },
+        {
+          "name": "Prova do ramo de falha: log, resumo e codigo 7 alcancaveis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:17:16Z",
+          "completed_at": "2026-12-02T18:17:16Z"
+        },
+        {
+          "name": "Publicar logs do gate (apenas em falha)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-02T18:17:16Z",
+          "completed_at": "2026-12-02T18:17:16Z"
+        },
+        {
+          "name": "Post Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T18:17:16Z",
+          "completed_at": "2026-12-02T18:17:16Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:17:16Z",
+          "completed_at": "2026-12-02T18:17:18Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:17:18Z",
+          "completed_at": "2026-12-02T18:17:18Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663755054",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000002746,
+      "runner_name": "GitHub Actions 1000002746",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

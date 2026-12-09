@@ -1,0 +1,285 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 143663751919,
+      "run_id": 46937759823,
+      "workflow_name": "Validar interface Astryx do Video Studio",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937759823",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwbi7w",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663751919",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937759823/job/143663751919",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:31Z",
+      "completed_at": "2026-12-02T18:21:09Z",
+      "name": "windows-latest · Astryx Studio Frontend",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:32Z",
+          "completed_at": "2026-12-02T18:16:34Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:34Z",
+          "completed_at": "2026-12-02T18:16:43Z"
+        },
+        {
+          "name": "Setup Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:43Z",
+          "completed_at": "2026-12-02T18:16:50Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:50Z",
+          "completed_at": "2026-12-02T18:16:51Z"
+        },
+        {
+          "name": "Setup FFmpeg e FFprobe",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:51Z",
+          "completed_at": "2026-12-02T18:16:55Z"
+        },
+        {
+          "name": "Instalar e compilar nucleo platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:55Z",
+          "completed_at": "2026-12-02T18:17:13Z"
+        },
+        {
+          "name": "Instalar e compilar interface React/Astryx",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:17:13Z",
+          "completed_at": "2026-12-02T18:17:26Z"
+        },
+        {
+          "name": "Regressao HTTP da entrega estatica e fallback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:17:26Z",
+          "completed_at": "2026-12-02T18:17:30Z"
+        },
+        {
+          "name": "Instalar Playwright Chromium para regressao de navegador",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T18:17:30Z",
+          "completed_at": "2026-12-02T18:17:55Z"
+        },
+        {
+          "name": "Regressao focada de navegador (inicializacao, prontidao e acionamento unico)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T18:17:55Z",
+          "completed_at": "2026-12-02T18:21:05Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:21:05Z",
+          "completed_at": "2026-12-02T18:21:05Z"
+        },
+        {
+          "name": "Post Setup Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:21:05Z",
+          "completed_at": "2026-12-02T18:21:05Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T18:21:05Z",
+          "completed_at": "2026-12-02T18:21:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T18:21:08Z",
+          "completed_at": "2026-12-02T18:21:08Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663751919",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000002748,
+      "runner_name": "GitHub Actions 1000002748",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143663752626,
+      "run_id": 46937759823,
+      "workflow_name": "Validar interface Astryx do Video Studio",
+      "head_branch": "codex/n003-operational-readiness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46937759823",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhcwblsg",
+      "head_sha": "108a1146d8d479025773c6b7628d37f9fefad2c5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143663752626",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46937759823/job/143663752626",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:16:25Z",
+      "started_at": "2026-12-02T18:16:31Z",
+      "completed_at": "2026-12-02T18:20:58Z",
+      "name": "ubuntu-latest · Astryx Studio Frontend",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T18:16:32Z",
+          "completed_at": "2026-12-02T18:16:34Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T18:16:34Z",
+          "completed_at": "2026-12-02T18:16:38Z"
+        },
+        {
+          "name": "Setup Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T18:16:38Z",
+          "completed_at": "2026-12-02T18:16:42Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T18:16:42Z",
+          "completed_at": "2026-12-02T18:16:42Z"
+        },
+        {
+          "name": "Setup FFmpeg e FFprobe",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T18:16:42Z",
+          "completed_at": "2026-12-02T18:16:45Z"
+        },
+        {
+          "name": "Instalar e compilar nucleo platform",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T18:16:45Z",
+          "completed_at": "2026-12-02T18:16:55Z"
+        },
+        {
+          "name": "Instalar e compilar interface React/Astryx",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T18:16:55Z",
+          "completed_at": "2026-12-02T18:16:59Z"
+        },
+        {
+          "name": "Regressao HTTP da entrega estatica e fallback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T18:16:59Z",
+          "completed_at": "2026-12-02T18:17:02Z"
+        },
+        {
+          "name": "Instalar Playwright Chromium para regressao de navegador",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T18:17:02Z",
+          "completed_at": "2026-12-02T18:18:30Z"
+        },
+        {
+          "name": "Regressao focada de navegador (inicializacao, prontidao e acionamento unico)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T18:18:30Z",
+          "completed_at": "2026-12-02T18:20:53Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T18:20:53Z",
+          "completed_at": "2026-12-02T18:20:53Z"
+        },
+        {
+          "name": "Post Setup Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T18:20:53Z",
+          "completed_at": "2026-12-02T18:20:53Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T18:20:53Z",
+          "completed_at": "2026-12-02T18:20:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T18:20:53Z",
+          "completed_at": "2026-12-02T18:20:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143663752626",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002744,
+      "runner_name": "GitHub Actions 1000002744",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

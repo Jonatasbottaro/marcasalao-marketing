@@ -1,0 +1,179 @@
+{
+  "schema": "qoder-foundation/blockers@1",
+  "events": [
+    {
+      "kind": "success",
+      "taskId": "Q03 — N.0 revalidar reuse do preset",
+      "at": "2026-12-07T17:34:11.541Z",
+      "note": "avanco real de tarefa; nenhum bloqueio aberto"
+    },
+    {
+      "kind": "success",
+      "taskId": "Q03-N.0",
+      "at": "2026-12-07T17:39:52.958Z",
+      "note": "avanco real: Q03-N.0 completed"
+    },
+    {
+      "kind": "blocked",
+      "fingerprint": "08898f233f087057",
+      "taskId": "QODER-03",
+      "category": "ferramenta-ausente-no-harness",
+      "cause": "qoder_cron nao exposta nesta sessao: impossivel conferir que a automacao antiga 5d018f81 esta desativada; domain-check -> BLOCKED (blockingCount 1, sinal job)",
+      "blockingDep": "none",
+      "relevantState": "RUN.lock r42 ausente; orfao 271,1 min nao bloqueante; nenhuma porta do Studio em escuta; list_chat_sessions sem execucao ativa (mas oculta conversas de execucao); state VALID 9/9 evidencias; backlog VALID 43; breaker CLOSED antes deste registro",
+      "evidenceClass": "harness",
+      "evidenceRef": ".workspace/logs/qoder-foundation/runs/2026-12-07T1940Z-skip-dominio-bloqueado.md",
+      "at": "2026-12-07T19:44:44.079Z"
+    },
+    {
+      "kind": "closure",
+      "taskId": "QODER-03",
+      "at": "2026-12-07T20:14:27.827Z",
+      "evidence": [
+        ".workspace/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json",
+        ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+        ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+        ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+        ".workspace/logs/qoder-quality/00-CONTENCAO-QODER03.md"
+      ]
+    },
+    {
+      "kind": "success",
+      "taskId": "Q03 — N.5 testes negativos de campo",
+      "at": "2026-12-07T20:45:38.106Z",
+      "note": ""
+    },
+    {
+      "kind": "success",
+      "taskId": "Q03 — N.4 fluxo operacional pelo Studio",
+      "at": "2026-12-07T22:16:19.170Z",
+      "note": ""
+    },
+    {
+      "kind": "blocked",
+      "fingerprint": "da6f312d42dd0113",
+      "taskId": "QODER-03",
+      "category": "fila-sem-trabalho-elegivel-portao-do-titular",
+      "cause": "2a execucao consecutiva com backlog-next NO_ELIGIBLE_WORK e counts identicos ao run 43 (6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated): Q03 O depende de N.5 e a cadeia R/S/T/Q depende de Q, ambos atras de portoes de validacao/aprovacao do titular; 19 itens lane=backlog-tecnico seguem authorization=proposed. Zero commits na branch desde 23:45Z, BACKLOG.json intacto desde 22:15Z, origin/main inalterado.",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED opens 0, attestation att-3c9179cc2dfb33e0ec22f62c valida ate 2026-12-08T21:11:58Z); domain-check CLEAR blockingCount 0; lock ACQUIRED 01:41:42Z sha 0ef72112; N.4 e N.5 em awaiting_validation; 4 alteracoes preexistentes da worktree r42 preservadas sem commit; HEAD r42 1b2cdbe; nenhuma porta em escuta; qoder_cron ausente (sondagem unica)",
+      "evidenceClass": "estacao",
+      "evidenceRef": ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md",
+      "at": "2026-12-08T01:44:34.031Z"
+    },
+    {
+      "kind": "blocked",
+      "fingerprint": "7ca03a8ce11f7ae1",
+      "taskId": "QODER-03",
+      "category": "sessao-de-execucao-ativa-no-dominio",
+      "cause": "domain-check BLOCKED (blockingCount 1): escrita concorrente ativa medida em disco entre 03:21Z e 03:44:20Z em .workspace/logs/qoder-finalization/ e .workspace/tmp/qoder06/ (saiidas de suites t-smoke/t-fast/t-video-studio-check/t-release-check/t-workspace-doctor) e 1 conversa em runtimeState running (30051992) com cwd = RAIZ; nenhuma porta do Studio em escuta; trava alheia ausente; run encerrado antes da selecao",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED, opens 0, attestacao att-3c9179cc valida ate 2026-12-08T21:11:58Z); qoder_cron ausente (sondagem unica, nenhuma flag --old-job passada); RUN.lock ausente em qoder02 e no state; worktree r42 intocada em 1b2cdbe com as 4 alteracoes preexistentes sem commit; main local 252 atras de origin/main; backlog 43 itens nao lido neste run (selecao precludida)",
+      "evidenceClass": "estacao",
+      "evidenceRef": ".workspace/logs/qoder-foundation/runs/2026-12-08T0345Z-skip-dominio-sessao-ativa.md",
+      "at": "2026-12-08T03:46:16.386Z"
+    },
+    {
+      "kind": "blocked",
+      "fingerprint": "97fb3217b5a32877",
+      "taskId": "QODER-03",
+      "category": "fila-sem-trabalho-elegivel-portao-do-titular",
+      "cause": "backlog-next NO_ELIGIBLE_WORK com counts identicos aos runs 3 e 5 (6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated). Enumeracao independente da regra qf.py:1025-1036 sobre os 43 itens confirma zero elegiveis: 5 itens lane=r42-fila dependem de N.5 (awaiting_validation), Q (blocked), R, S, T; 19 itens lane=backlog-tecnico seguem authorization=proposed (fora de AUTH_OK). Sem evidencia nova de avanco: zero commits na branch desde 01:44Z, HEAD local == origin == 1b2cdbe, BACKLOG.json intacto desde 22:15:06Z, origin/main em 6568f5fe.",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED opens 0, attestacao att-3c9179cc valida ate 2026-12-08T21:11:58Z); domain-check CLEAR blockingCount 0; lock ACQUIRED 05:45:47Z sha faa83360; nenhuma porta 8000-8999/3000/5173 em escuta; list_chat_sessions sem runtimeState running (30051992 agora ready); dois laços de vigia somente-leitura herdados vivos (k-state PID 4972, n-state PID 20008) escrevendo apenas .workspace/tmp/r42/watch/n.prev.new; unica escrita no repo nos ultimos 10min = essa assinatura; worktree r42 com 4 alteracoes preexistentes preservadas sem commit",
+      "evidenceClass": "estacao",
+      "evidenceRef": ".workspace/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md",
+      "at": "2026-12-08T05:48:57.723Z"
+    }
+  ],
+  "blockers": {
+    "08898f233f087057": {
+      "fingerprint": "08898f233f087057",
+      "taskId": "QODER-03",
+      "category": "ferramenta-ausente-no-harness",
+      "cause": "qoder_cron nao exposta nesta sessao: impossivel conferir que a automacao antiga 5d018f81 esta desativada; domain-check -> BLOCKED (blockingCount 1, sinal job)",
+      "blockingDep": "none",
+      "relevantState": "RUN.lock r42 ausente; orfao 271,1 min nao bloqueante; nenhuma porta do Studio em escuta; list_chat_sessions sem execucao ativa (mas oculta conversas de execucao); state VALID 9/9 evidencias; backlog VALID 43; breaker CLOSED antes deste registro",
+      "evidenceClass": "harness",
+      "firstSeenUtc": "2026-12-07T19:44:44.079Z",
+      "state": "closed",
+      "evidenceRefs": [
+        ".workspace/logs/qoder-foundation/runs/2026-12-07T1940Z-skip-dominio-bloqueado.md"
+      ],
+      "consecutive": 1,
+      "blockedSinceResolution": 1,
+      "lastSeenUtc": "2026-12-07T19:44:44.079Z",
+      "closedAtUtc": "2026-12-07T20:14:27.827Z",
+      "closureEvidence": [
+        ".workspace/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json",
+        ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+        ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+        ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+        ".workspace/logs/qoder-quality/00-CONTENCAO-QODER03.md"
+      ]
+    },
+    "da6f312d42dd0113": {
+      "fingerprint": "da6f312d42dd0113",
+      "taskId": "QODER-03",
+      "category": "fila-sem-trabalho-elegivel-portao-do-titular",
+      "cause": "2a execucao consecutiva com backlog-next NO_ELIGIBLE_WORK e counts identicos ao run 43 (6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated): Q03 O depende de N.5 e a cadeia R/S/T/Q depende de Q, ambos atras de portoes de validacao/aprovacao do titular; 19 itens lane=backlog-tecnico seguem authorization=proposed. Zero commits na branch desde 23:45Z, BACKLOG.json intacto desde 22:15Z, origin/main inalterado.",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED opens 0, attestation att-3c9179cc2dfb33e0ec22f62c valida ate 2026-12-08T21:11:58Z); domain-check CLEAR blockingCount 0; lock ACQUIRED 01:41:42Z sha 0ef72112; N.4 e N.5 em awaiting_validation; 4 alteracoes preexistentes da worktree r42 preservadas sem commit; HEAD r42 1b2cdbe; nenhuma porta em escuta; qoder_cron ausente (sondagem unica)",
+      "evidenceClass": "estacao",
+      "firstSeenUtc": "2026-12-08T01:44:34.031Z",
+      "state": "open",
+      "evidenceRefs": [
+        ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md"
+      ],
+      "consecutive": 1,
+      "blockedSinceResolution": 1,
+      "lastSeenUtc": "2026-12-08T01:44:34.031Z"
+    },
+    "7ca03a8ce11f7ae1": {
+      "fingerprint": "7ca03a8ce11f7ae1",
+      "taskId": "QODER-03",
+      "category": "sessao-de-execucao-ativa-no-dominio",
+      "cause": "domain-check BLOCKED (blockingCount 1): escrita concorrente ativa medida em disco entre 03:21Z e 03:44:20Z em .workspace/logs/qoder-finalization/ e .workspace/tmp/qoder06/ (saiidas de suites t-smoke/t-fast/t-video-studio-check/t-release-check/t-workspace-doctor) e 1 conversa em runtimeState running (30051992) com cwd = RAIZ; nenhuma porta do Studio em escuta; trava alheia ausente; run encerrado antes da selecao",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED, opens 0, attestacao att-3c9179cc valida ate 2026-12-08T21:11:58Z); qoder_cron ausente (sondagem unica, nenhuma flag --old-job passada); RUN.lock ausente em qoder02 e no state; worktree r42 intocada em 1b2cdbe com as 4 alteracoes preexistentes sem commit; main local 252 atras de origin/main; backlog 43 itens nao lido neste run (selecao precludida)",
+      "evidenceClass": "estacao",
+      "firstSeenUtc": "2026-12-08T03:46:16.386Z",
+      "state": "open",
+      "evidenceRefs": [
+        ".workspace/logs/qoder-foundation/runs/2026-12-08T0345Z-skip-dominio-sessao-ativa.md"
+      ],
+      "consecutive": 1,
+      "blockedSinceResolution": 2,
+      "lastSeenUtc": "2026-12-08T03:46:16.386Z"
+    },
+    "97fb3217b5a32877": {
+      "fingerprint": "97fb3217b5a32877",
+      "taskId": "QODER-03",
+      "category": "fila-sem-trabalho-elegivel-portao-do-titular",
+      "cause": "backlog-next NO_ELIGIBLE_WORK com counts identicos aos runs 3 e 5 (6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated). Enumeracao independente da regra qf.py:1025-1036 sobre os 43 itens confirma zero elegiveis: 5 itens lane=r42-fila dependem de N.5 (awaiting_validation), Q (blocked), R, S, T; 19 itens lane=backlog-tecnico seguem authorization=proposed (fora de AUTH_OK). Sem evidencia nova de avanco: zero commits na branch desde 01:44Z, HEAD local == origin == 1b2cdbe, BACKLOG.json intacto desde 22:15:06Z, origin/main em 6568f5fe.",
+      "blockingDep": "none",
+      "relevantState": "gate CLEAR (circuito CLOSED opens 0, attestacao att-3c9179cc valida ate 2026-12-08T21:11:58Z); domain-check CLEAR blockingCount 0; lock ACQUIRED 05:45:47Z sha faa83360; nenhuma porta 8000-8999/3000/5173 em escuta; list_chat_sessions sem runtimeState running (30051992 agora ready); dois laços de vigia somente-leitura herdados vivos (k-state PID 4972, n-state PID 20008) escrevendo apenas .workspace/tmp/r42/watch/n.prev.new; unica escrita no repo nos ultimos 10min = essa assinatura; worktree r42 com 4 alteracoes preexistentes preservadas sem commit",
+      "evidenceClass": "estacao",
+      "firstSeenUtc": "2026-12-08T05:48:57.723Z",
+      "state": "open",
+      "evidenceRefs": [
+        ".workspace/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md"
+      ],
+      "consecutive": 1,
+      "blockedSinceResolution": 3,
+      "lastSeenUtc": "2026-12-08T05:48:57.723Z"
+    }
+  },
+  "circuit": {
+    "state": "CLOSED",
+    "opens": 0,
+    "closedAtUtc": "2026-12-07T20:14:27.827Z",
+    "closeEvidence": [
+      ".workspace/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json",
+      ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+      ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+      ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+      ".workspace/logs/qoder-quality/00-CONTENCAO-QODER03.md"
+    ]
+  }
+}

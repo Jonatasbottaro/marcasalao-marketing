@@ -1,0 +1,9 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "reason": null,
+  "version": "0.9.103",
+  "adapter": "hyperframes"
+ }
+}

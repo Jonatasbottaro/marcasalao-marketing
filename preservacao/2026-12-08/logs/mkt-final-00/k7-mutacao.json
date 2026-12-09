@@ -1,0 +1,121 @@
+{
+  "driverSha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc",
+  "mutacoes": [
+    {
+      "mutacao": "M1-medicao-permissiva",
+      "ancoraUnica": true,
+      "shaMutado": "b68e5f7fc597b1139d8f03cadb72d720efc3d130f5c947d7e5660bacf72ae772",
+      "suite": {
+        "rc": 1,
+        "falhas": 1,
+        "resumo": [
+          "Ran 18 tests in 6.748s",
+          "FAILED (failures=1)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M1b-mede-corrompido-como-fato",
+      "ancoraUnica": true,
+      "shaMutado": "07578a513145cd015c35991f71a60167d9522172374dbecb3a4b285c2a477539",
+      "suite": {
+        "rc": 1,
+        "falhas": 4,
+        "resumo": [
+          "Ran 18 tests in 6.795s",
+          "FAILED (failures=4)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M1c-mede-sem-circuit-como-fato",
+      "ancoraUnica": true,
+      "shaMutado": "59b29d0948aab544b6c17d959f7e3b24cedd4c1edfd0888a886ace4276770244",
+      "suite": {
+        "rc": 1,
+        "falhas": 1,
+        "resumo": [
+          "Ran 18 tests in 6.820s",
+          "FAILED (failures=1)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M2-evidencia-sem-isfile",
+      "ancoraUnica": true,
+      "shaMutado": "14d7570431df6c5b51ec0e4b5685582d3a9cac9fd97e1391f10f00e95ee3009e",
+      "suite": {
+        "rc": 1,
+        "falhas": 1,
+        "resumo": [
+          "Ran 18 tests in 6.885s",
+          "FAILED (failures=1)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M3-classify-sem-mecanismo",
+      "ancoraUnica": true,
+      "shaMutado": "51af1bc3a9fb492bb550adc7d4c3dff75121a0d98d46ffd4ed28819fd8ba6150",
+      "suite": {
+        "rc": 1,
+        "falhas": 2,
+        "resumo": [
+          "Ran 18 tests in 6.858s",
+          "FAILED (failures=2)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M4-closure-sem-ramo-outro-run",
+      "ancoraUnica": true,
+      "shaMutado": "c0206c383be7d7ecad802cfdbba6b8e71eff816f1e9fbb9fdf956700d3384bd2",
+      "suite": {
+        "rc": 1,
+        "falhas": 1,
+        "resumo": [
+          "Ran 18 tests in 6.912s",
+          "FAILED (failures=1)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    },
+    {
+      "mutacao": "M5-closure-sem-estado-sem-carimbo",
+      "ancoraUnica": true,
+      "shaMutado": "2014790c535351e8cf7bcba2d742d84c8c2fd874aaba22525a9d6ced7fc09a7d",
+      "suite": {
+        "rc": 1,
+        "falhas": 1,
+        "resumo": [
+          "Ran 18 tests in 6.691s",
+          "FAILED (failures=1)"
+        ]
+      },
+      "detectada": true,
+      "restauracaoIdentica": true
+    }
+  ],
+  "suiteDepois": {
+    "rc": 0,
+    "falhas": 0,
+    "resumo": [
+      "Ran 18 tests in 6.786s",
+      "OK"
+    ]
+  },
+  "todasDetectadas": true,
+  "todasRestauradas": true,
+  "suiteVerdeDepois": true
+}

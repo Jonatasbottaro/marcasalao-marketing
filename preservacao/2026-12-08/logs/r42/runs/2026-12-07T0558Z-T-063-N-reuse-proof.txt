@@ -1,0 +1,4 @@
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\r42\tools\ci_studio_preset_reuse_proof.py", line 205
+    ), encoding='utf-8').read())
+                               ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '{' on line 202

@@ -1,0 +1,5 @@
+68761d8b41784f0e4968ccb561c97d82f280cfc7	refs/heads/codex/hf006-hyperframes-production-consolidation
+fa015939d1801b77bd0e1f08804ef79d08ef61a4	refs/heads/codex/hf006-trilha-a
+fc98bb8fe8c2a508cc18c607b4bd101250936171	refs/heads/codex/ns001-hf-v11-visual-refinement
+c8d56105fa56186b917fa1d80e97fb9e17f5ba35	refs/heads/docs/i006-consolidacao
+ffb397add251feca7b08769727aaa9851b11d4ce	refs/heads/main

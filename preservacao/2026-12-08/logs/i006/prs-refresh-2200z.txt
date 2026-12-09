@@ -1,0 +1,11 @@
+#41 state=open draft=True mergeable=True/clean base=main@a89604c5b head=codex/n003-operational-readiness@108a1146d commits=17 files=31 +2955/-65 updated=2026-12-02T18:26:16Z
+#43 state=open draft=True mergeable=True/clean base=main@f07c1c9ac head=codex/n004-campaign-readiness@a24ec8496 commits=10 files=21 +3260/-0 updated=2026-12-02T14:04:17Z
+#44 state=open draft=True mergeable=True/clean base=codex/n004-campaign-readiness@a24ec8496 head=codex/ns001-v29-controlled-production@4482124a9 commits=1 files=7 +737/-0 updated=2026-12-02T14:22:28Z
+#45 state=open draft=True mergeable=True/clean base=codex/ns001-v29-controlled-production@4482124a9 head=codex/ns001-v291-visual-refinement@ea9e22636 commits=4 files=7 +709/-0 updated=2026-12-02T15:19:27Z
+#46 state=open draft=True mergeable=True/clean base=main@f07c1c9ac head=codex/hf006-trilha-a@fa015939d commits=4 files=6 +374/-11 updated=2026-12-02T20:27:54Z
+#47 state=open draft=True mergeable=True/clean base=codex/hf006-trilha-a@fa015939d head=codex/hf006-hyperframes-production-consolidation@68761d8b4 commits=8 files=30 +1051/-7 updated=2026-12-02T20:27:44Z
+#48 state=open draft=True mergeable=True/unstable base=main@a89604c5b head=codex/i005-queue-liveness@07b9462d4 commits=3 files=10 +903/-93 updated=2026-12-02T20:51:50Z
+ABERTAS_AGORA=13 numeros=48,47,46,45,44,43,41,39,35,34,31,30,1
+#41 head=108a1146d checks total=18 completed=18 success=18 names=['ubuntu-latest · Astryx Studio Frontend', 'ubuntu-latest · HyperFrames 0.9.103', 'ubuntu-latest · Node 22', 'ubuntu-latest · Node 24', 'ubuntu-latest · render real', 'windows-latest · Astryx Studio Frontend', 'windows-latest · HyperFrames 0.9.103', 'windows-latest · Node 22', 'windows-latest · Node 24', 'windows-latest · render real']
+#46 head=fa015939d checks total=4 completed=4 success=4 names=['ubuntu-latest · HyperFrames 0.9.103', 'ubuntu-latest · render real', 'windows-latest · HyperFrames 0.9.103', 'windows-latest · render real']
+#47 head=68761d8b4 checks total=10 completed=10 success=10 names=['ubuntu-latest · HyperFrames 0.9.103', 'ubuntu-latest · render real', 'windows-latest · HyperFrames 0.9.103', 'windows-latest · render real']

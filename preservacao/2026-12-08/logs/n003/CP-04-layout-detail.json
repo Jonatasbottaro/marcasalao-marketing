@@ -1,0 +1,347 @@
+{
+  "1440": {
+    "checkbox": {
+      "boxRect": {
+        "x": 215,
+        "y": 1916,
+        "w": 418,
+        "h": 24
+      },
+      "boxStyle": {
+        "display": "block",
+        "width": "418.344px",
+        "min-width": "auto",
+        "overflow": "visible",
+        "gap": "normal",
+        "flex-wrap": "nowrap"
+      },
+      "innerRect": {
+        "x": 215,
+        "y": 1916,
+        "w": 418,
+        "h": 24
+      },
+      "innerStyle": {
+        "display": "flex",
+        "width": "418.344px",
+        "min-width": "0px",
+        "overflow": "visible",
+        "flex-shrink": "1",
+        "flex-grow": "0"
+      },
+      "label": "instagram-feed-image-square (1:1 1080×1080 — sem render loca",
+      "gridRect": {
+        "x": 215,
+        "y": 1916,
+        "w": 1010,
+        "h": 194
+      },
+      "gridStyle": {
+        "display": "flex",
+        "grid-template-columns": "none",
+        "flex-wrap": "wrap",
+        "gap": "10px 18px",
+        "overflow": "visible"
+      }
+    },
+    "table": {
+      "wrapRect": {
+        "x": 200,
+        "y": 1005,
+        "w": 1040,
+        "h": 94
+      },
+      "wrapStyle": {
+        "width": "1040px",
+        "overflow-x": "auto",
+        "max-width": "none",
+        "display": "block"
+      },
+      "innerRect": {
+        "x": 184,
+        "y": 989,
+        "w": 1072,
+        "h": 126
+      },
+      "innerClass": "astryx-table-scroll-wrapper xw2csxc x5lxg6s xojxgvx x1fcf3bl xx6qvi6 xkibk3 xlayyun x15mokao x1pf40mn x1ga7v0g x3s3gbr xbiv7yw xr4wx9 x16uus16 x5vugwh x1k57tk5 x1vidyx5 x1t137rt x1jhp3zv xx47ajj xyk55c9 xyto64x x4ncuvb",
+      "innerStyle": {
+        "width": "1072px",
+        "min-width": "0px",
+        "max-width": "none",
+        "overflow-x": "auto",
+        "display": "block",
+        "contain": "none",
+        "inline-size": "1072px"
+      },
+      "tableRect": {
+        "x": 184,
+        "y": 997,
+        "w": 1251,
+        "h": 118
+      },
+      "tableStyle": {
+        "width": "1251px",
+        "min-width": "1251px",
+        "table-layout": "fixed"
+      },
+      "scrollableWidth": 1056,
+      "clientWidth": 1040
+    },
+    "demoBtn": {
+      "btnRect": {
+        "x": 485,
+        "y": 849,
+        "w": 295,
+        "h": 32
+      },
+      "spanRect": {
+        "x": 499,
+        "y": 854,
+        "w": 267,
+        "h": 23
+      },
+      "spanStyle": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "max-width": "none",
+        "width": "267.281px",
+        "min-width": "0px"
+      },
+      "text": "Demonstração guiada — Multitrack Hub"
+    },
+    "overlapPairs": [],
+    "docScrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "390": {
+    "checkbox": {
+      "boxRect": {
+        "x": 55,
+        "y": 1197,
+        "w": 280,
+        "h": 37
+      },
+      "boxStyle": {
+        "display": "block",
+        "width": "280px",
+        "min-width": "auto",
+        "overflow": "visible",
+        "gap": "normal",
+        "flex-wrap": "nowrap"
+      },
+      "innerRect": {
+        "x": 55,
+        "y": 1197,
+        "w": 280,
+        "h": 37
+      },
+      "innerStyle": {
+        "display": "flex",
+        "width": "280px",
+        "min-width": "0px",
+        "overflow": "visible",
+        "flex-shrink": "1",
+        "flex-grow": "0"
+      },
+      "label": "instagram-feed-image-square (1:1 1080×1080 — sem render loca",
+      "gridRect": {
+        "x": 55,
+        "y": 1197,
+        "w": 280,
+        "h": 556
+      },
+      "gridStyle": {
+        "display": "flex",
+        "grid-template-columns": "none",
+        "flex-wrap": "wrap",
+        "gap": "10px 18px",
+        "overflow": "visible"
+      }
+    },
+    "table": {
+      "wrapRect": {
+        "x": 40,
+        "y": -344,
+        "w": 310,
+        "h": 94
+      },
+      "wrapStyle": {
+        "width": "310px",
+        "overflow-x": "auto",
+        "max-width": "none",
+        "display": "block"
+      },
+      "innerRect": {
+        "x": 24,
+        "y": -360,
+        "w": 342,
+        "h": 126
+      },
+      "innerClass": "astryx-table-scroll-wrapper xw2csxc x5lxg6s xojxgvx x1fcf3bl xx6qvi6 xkibk3 xlayyun x15mokao x1pf40mn x1ga7v0g x3s3gbr xbiv7yw xr4wx9 x16uus16 x5vugwh x1k57tk5 x1vidyx5 x1t137rt x1jhp3zv xx47ajj xyk55c9 xyto64x x4ncuvb",
+      "innerStyle": {
+        "width": "342px",
+        "min-width": "0px",
+        "max-width": "none",
+        "overflow-x": "auto",
+        "display": "block",
+        "contain": "none",
+        "inline-size": "342px"
+      },
+      "tableRect": {
+        "x": 24,
+        "y": -352,
+        "w": 1251,
+        "h": 118
+      },
+      "tableStyle": {
+        "width": "1251px",
+        "min-width": "1251px",
+        "table-layout": "fixed"
+      },
+      "scrollableWidth": 326,
+      "clientWidth": 310
+    },
+    "demoBtn": {
+      "btnRect": {
+        "x": 40,
+        "y": -657,
+        "w": 295,
+        "h": 32
+      },
+      "spanRect": {
+        "x": 54,
+        "y": -653,
+        "w": 267,
+        "h": 23
+      },
+      "spanStyle": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "max-width": "none",
+        "width": "267.281px",
+        "min-width": "0px"
+      },
+      "text": "Demonstração guiada — Multitrack Hub"
+    },
+    "overlapPairs": [],
+    "docScrollWidth": 390,
+    "innerWidth": 390
+  },
+  "320": {
+    "checkbox": {
+      "boxRect": {
+        "x": 55,
+        "y": 488,
+        "w": 220,
+        "h": 56
+      },
+      "boxStyle": {
+        "display": "block",
+        "width": "220px",
+        "min-width": "auto",
+        "overflow": "visible",
+        "gap": "normal",
+        "flex-wrap": "nowrap"
+      },
+      "innerRect": {
+        "x": 55,
+        "y": 488,
+        "w": 220,
+        "h": 56
+      },
+      "innerStyle": {
+        "display": "flex",
+        "width": "220px",
+        "min-width": "0px",
+        "overflow": "visible",
+        "flex-shrink": "1",
+        "flex-grow": "0"
+      },
+      "label": "instagram-feed-image-square (1:1 1080×1080 — sem render loca",
+      "gridRect": {
+        "x": 55,
+        "y": 488,
+        "w": 220,
+        "h": 630
+      },
+      "gridStyle": {
+        "display": "flex",
+        "grid-template-columns": "none",
+        "flex-wrap": "wrap",
+        "gap": "10px 18px",
+        "overflow": "visible"
+      }
+    },
+    "table": {
+      "wrapRect": {
+        "x": 40,
+        "y": -1087,
+        "w": 240,
+        "h": 94
+      },
+      "wrapStyle": {
+        "width": "240px",
+        "overflow-x": "auto",
+        "max-width": "none",
+        "display": "block"
+      },
+      "innerRect": {
+        "x": 24,
+        "y": -1103,
+        "w": 272,
+        "h": 126
+      },
+      "innerClass": "astryx-table-scroll-wrapper xw2csxc x5lxg6s xojxgvx x1fcf3bl xx6qvi6 xkibk3 xlayyun x15mokao x1pf40mn x1ga7v0g x3s3gbr xbiv7yw xr4wx9 x16uus16 x5vugwh x1k57tk5 x1vidyx5 x1t137rt x1jhp3zv xx47ajj xyk55c9 xyto64x x4ncuvb",
+      "innerStyle": {
+        "width": "272px",
+        "min-width": "0px",
+        "max-width": "none",
+        "overflow-x": "auto",
+        "display": "block",
+        "contain": "none",
+        "inline-size": "272px"
+      },
+      "tableRect": {
+        "x": 24,
+        "y": -1095,
+        "w": 1251,
+        "h": 118
+      },
+      "tableStyle": {
+        "width": "1251px",
+        "min-width": "1251px",
+        "table-layout": "fixed"
+      },
+      "scrollableWidth": 256,
+      "clientWidth": 240
+    },
+    "demoBtn": {
+      "btnRect": {
+        "x": 40,
+        "y": -1426,
+        "w": 240,
+        "h": 32
+      },
+      "spanRect": {
+        "x": 54,
+        "y": -1422,
+        "w": 212,
+        "h": 23
+      },
+      "spanStyle": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "max-width": "none",
+        "width": "212px",
+        "min-width": "0px"
+      },
+      "text": "Demonstração guiada — Multitrack Hub"
+    },
+    "overlapPairs": [],
+    "docScrollWidth": 320,
+    "innerWidth": 320
+  }
+}

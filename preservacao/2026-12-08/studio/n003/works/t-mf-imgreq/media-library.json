@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-imgreq",
+  "updatedAt": "2026-12-02T11:01:58Z",
+  "assets": [
+    {
+      "id": "abertura",
+      "name": "abertura.png",
+      "category": "other",
+      "createdAt": "2026-12-02T11:01:55Z",
+      "versions": [
+        {
+          "versionId": "v-c3110d661c",
+          "path": ".workspace/studio/works/t-mf-imgreq/media/abertura.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-12-02T11:01:55Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "d82706b0ab94142cad3bb2aa9f00765e60a15f8ebb3be36873706ce2978ee3aa",
+          "bytes": 9792,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        },
+        {
+          "versionId": "v-d89e67ec5e",
+          "path": ".workspace/studio/works/t-mf-imgreq/media/library/abertura/v-d89e67ec5e.png",
+          "sha256": "5ee4adbacec2fcb7bd328712ebce36dd0fe9877f247c741608f3deecb7012627",
+          "bytes": 11908,
+          "width": 1080,
+          "height": 1920,
+          "format": "png",
+          "kind": "image",
+          "origin": "imported-manual",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-12-02T11:01:57Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": {
+            "provider": "manual",
+            "model": null,
+            "prompt": null,
+            "params": {
+              "fileName": "abertura.png",
+              "originDetail": null
+            },
+            "anchor": null,
+            "resultSha256": "5ee4adbacec2fcb7bd328712ebce36dd0fe9877f247c741608f3deecb7012627"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-d89e67ec5e"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-12-02T11:01:55Z",
+      "versions": [
+        {
+          "versionId": "v-efc7224225",
+          "path": ".workspace/studio/works/t-mf-imgreq/media/agenda.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-12-02T11:01:55Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-efc7224225"
+    },
+    {
+      "id": "cena-abertura-imagem",
+      "name": "cena-abertura (gerada)",
+      "category": "illustration",
+      "createdAt": "2026-12-02T11:01:58Z",
+      "versions": [
+        {
+          "versionId": "v-29c79a2d69",
+          "path": ".workspace/studio/works/t-mf-imgreq/media/library/cena-abertura-imagem/v-29c79a2d69.png",
+          "sha256": "77be8d4fa637f09d8b6dc19ab883d740300624aad39a841480bffeaa6c97ca62",
+          "bytes": 11209,
+          "width": 1920,
+          "height": 1080,
+          "format": "png",
+          "kind": "image",
+          "origin": "generated-simulator",
+          "license": "owned-synthetic",
+          "simulated": true,
+          "createdAt": "2026-12-02T11:01:58Z",
+          "requestId": "img-a3bd5f4484",
+          "candidateId": "cand-a3b2c82ed8",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "Ilustracao ficticia de abertura\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 16:9 (1920x1080)",
+            "params": {
+              "aspectRatio": "16:9",
+              "geometry": {
+                "width": 1920,
+                "height": 1080
+              }
+            },
+            "anchor": null,
+            "resultSha256": "77be8d4fa637f09d8b6dc19ab883d740300624aad39a841480bffeaa6c97ca62"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-29c79a2d69"
+    }
+  ],
+  "anchors": [],
+  "requests": [
+    {
+      "request": {
+        "schemaVersion": 1,
+        "id": "img-a3bd5f4484",
+        "target": {
+          "kind": "video_scene",
+          "id": "cena-abertura"
+        },
+        "profileId": "instagram-reels-video",
+        "prompt": "Ilustracao ficticia de abertura",
+        "purpose": "Abertura",
+        "framing": "Plano medio, elemento centralizado",
+        "aspectRatio": "9:16",
+        "geometry": {
+          "width": 1080,
+          "height": 1920
+        },
+        "anchor": null,
+        "context": {
+          "descriptor": "Ilustracao ficticia de abertura",
+          "contextSha256": "b738164bcb098049d67ab1f24d95caf46878e33ece3f073d99cdac635da3efe0"
+        }
+      },
+      "status": "completed",
+      "createdAt": "2026-12-02T11:01:57Z",
+      "updatedAt": "2026-12-02T11:01:58Z",
+      "candidates": [
+        {
+          "candidateId": "cand-a3b2c82ed8",
+          "assetId": "cena-abertura-imagem",
+          "versionId": "v-29c79a2d69",
+          "provider": "simulator",
+          "model": "simulator-v1",
+          "createdAt": "2026-12-02T11:01:58Z",
+          "contextSha256": "9d4dd1f8a6c81ec07ed5617046522b2370b65f3b0507c08aba59ad9c1406b268",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "Ilustracao ficticia de abertura\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 16:9 (1920x1080)",
+            "params": {
+              "aspectRatio": "16:9",
+              "geometry": {
+                "width": 1920,
+                "height": 1080
+              }
+            },
+            "anchor": null,
+            "resultSha256": "77be8d4fa637f09d8b6dc19ab883d740300624aad39a841480bffeaa6c97ca62"
+          }
+        }
+      ],
+      "selectedCandidateId": null,
+      "attempts": [
+        {
+          "at": "2026-12-02T11:01:57Z",
+          "provider": "simulator",
+          "status": "completed",
+          "code": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "selections": [
+    {
+      "targetKind": "video_scene",
+      "targetId": "cena-abertura",
+      "assetId": "abertura",
+      "versionId": "v-d89e67ec5e",
+      "requestId": null,
+      "candidateId": null,
+      "selectedAt": "2026-12-02T11:01:57Z"
+    }
+  ]
+}

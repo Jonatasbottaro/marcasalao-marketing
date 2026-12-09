@@ -1,0 +1,66 @@
+T-063 / Fase N — verificação da premissa de A-A02 (guardrails.json)
+Data: 2026-12-07 (UTC) | Sessão: 62da5fb5-a261-4c85-9ec9-fce38b287c3c
+Raiz: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing
+Worktree: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/r42 (feat/r42-presets-comerciais)
+
+## Pergunta
+
+A evidência registrada em `R42-FASE-N.md` e no log `...0715Z-...md` afirmava que
+`nativeProjectSha256Allowlist` continha `c1efc9a4...`, o que contraria o resultado
+`TENANT_ALLOWLIST` do teste. A hipótese levantada foi "cópia parcial de 856 bytes
+sem `hyperframes`". Esta verificação mede as duas coisas, sem presumir.
+
+## Medição (sempre o caminho completo + branch antes de cada valor)
+
+1) Worktree da tarefa — estado carregado do branch `feat/r42-presets-comerciais`:
+   - `wc -c tenants/marca-salao/guardrails.json` → **2197 bytes**
+   - `git ls-files -s` → `100644 6c1729c... tenants/marca-salao/guardrails.json` (rastreado;
+     `git status --short` não o lista, ou seja, índice == HEAD == disco)
+   - `hyperframes.nativeProjectScope` = **internal-draft**
+   - `hyperframes.nativeProjectSha256Allowlist` = 5 entradas:
+     `cc36aeab...`, `cd733af0...`, `05f2d153...`, `58e39301...`, `5496f905...`
+   - `c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a` presente? **False**
+   - CLI do próprio branch: `npm run content:presets` →
+     `identidade c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a; projeto nativo not-allowlisted`
+     e `[TEMPLATE_NOT_ALLOWLISTED]`.
+
+2) Checkout principal — branch `main` (OUTRO estado de branch, não a fonte desta missão):
+   - `wc -c tenants/marca-salao/guardrails.json` → **1716 bytes**
+   - `git ls-files -s` → blob `7b55920c...` (diferente do blob do branch)
+   - **não tem a seção `hyperframes`**: `nativeProjectScope` = None,
+     `nativeProjectSha256Allowlist` = None.
+
+## Conclusão
+
+A hipótese de "cópia parcial corrompida" está **refutada**. O que houve foi erro meu de
+procedência: li um caminho homônimo no **checkout principal (`main`)** — que tem outro
+blob e não define `hyperframes` — e tratei esse conteúdo como se fosse o arquivo da
+worktree da tarefa. No caminho canônico da missão (a worktree `feat/r42-presets-comerciais`)
+o JSON é válido, completo, rastreado e **não contém** `c1efc9a4...` na allowlist.
+
+Portanto o bloqueio `TENANT_ALLOWLIST` com `manualCommandAllowed: false` é o
+**comportamento esperado por projeto** (separação de confiança da Fase K: o hash canônico
+do registro fica fora da allowlist do tenant de propósito), e não um defeito. Os
+achados originais das Fases K/L/M continuam corretos.
+
+Valor da evidência do log `...0715Z-...md`: aquele run registrou os dados do arquivo
+**errado** (o do checkout principal, lido como se fosse o da worktree). Como o arquivo da
+worktree nunca mudou, a conclusão de reuso continua válida, mas a linha
+"allowlist contem c1efc9a4" daquela evidência é factualmente falsa e foi corrigida nesta
+sessão.
+
+## Lição aplicada daqui em diante
+
+Para qualquer asserção de configuração nesta missão: imprimir antes `git rev-parse
+--show-toplevel`, `git rev-parse --abbrev-ref HEAD`, `git ls-files -s <arquivo>` e o
+tamanho real do arquivo. Caminhos homônimos entre checkout principal e worktree de
+branch **não são a mesma fonte** — a comparação tem de ser feita no mesmo checkout.
+
+## Correções feitas nesta sessão
+
+- `R42-FASE-N.md`: reescrita da §4.2 (A-A02 vira "comportamento esperado, procedência
+  confundida"), removido o A-A03 (era artefato do `head -c` truncado), §5 atualizada.
+- `runs/...0715Z-T-063-N.md`: linha do snapshot do catálogo corrigida para
+  "allowlist do tenant nao contem c1efc9a4" com nota de procedência, para que a
+  evidência de estação não propague a falsidade.
+- Nenhuma alteração em configuração, allowlist, registro, catálogo ou template.

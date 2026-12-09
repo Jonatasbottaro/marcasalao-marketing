@@ -1,0 +1,662 @@
+{
+  "ok": false,
+  "results": [
+    {
+      "width": 320,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 364,
+          "innerWidth": 320,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 320,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 320,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 559,
+          "innerWidth": 320,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 364,
+          "innerWidth": 360,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 360,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 360,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 559,
+          "innerWidth": 360,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 390,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 390,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 559,
+          "innerWidth": 390,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    },
+    {
+      "width": 414,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 414,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 569,
+          "innerWidth": 414,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 559,
+          "innerWidth": 414,
+          "horizontalOverflow": true,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "pages": [
+        {
+          "name": "Trabalhos & Projetos",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Planejamento",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Mídias",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Vídeos",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null
+        },
+        {
+          "name": "Carrosséis",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Motion",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Revisão & Entrega",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Fila de Produção 0",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        },
+        {
+          "name": "Conexões",
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 0,
+            "scrollWidth": 0
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

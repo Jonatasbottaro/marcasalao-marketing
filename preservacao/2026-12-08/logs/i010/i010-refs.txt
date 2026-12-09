@@ -1,0 +1,2 @@
+fa015939d1801b77bd0e1f08804ef79d08ef61a4	refs/heads/codex/hf006-trilha-a
+823d75198ee367ad5b0da4390677a54ff4daac1c	refs/heads/main

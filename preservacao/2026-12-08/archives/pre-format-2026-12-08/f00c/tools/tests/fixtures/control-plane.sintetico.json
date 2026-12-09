@@ -1,0 +1,12 @@
+{
+  "schema": "qoder-foundation/control-plane@1",
+  "finalidade": "Fixture SINTETICA da Etapa K.5 (MKT-FINAL-00B). Existe para que os testes do contrato do plano de controle configurem explicitamente sua dependencia, sem depender de variavel ambiental e sem carregar identidade local real. Nenhum valor deste arquivo pertence a uma estacao, a um agendador ou a um repositorio real.",
+  "oldAutomationId": "SINTETICO-ANTIGO-DA-ESTACAO-DE-TESTE",
+  "newAutomationId": "SINTETICO-NOVO-DA-ESTACAO-DE-TESTE",
+  "legacyLocks": [
+    [
+      ".workspace/tmp/legado/RUN.lock",
+      "trava sintetica do dominio anterior"
+    ]
+  ]
+}

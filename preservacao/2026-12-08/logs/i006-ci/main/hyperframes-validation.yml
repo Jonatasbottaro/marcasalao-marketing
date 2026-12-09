@@ -1,0 +1,199 @@
+name: Validar motor HyperFrames
+
+# Gate HyperFrames da HF-001 (F14): pull_request para a revisao formal e
+# workflow_dispatch para execucao manual. O gate nao publica, nao faz deploy,
+# nao usa segredos e nao toca servicos pagos: render local com o runtime pinado
+# 0.9.103. A matriz Windows/Ubuntu valida o mesmo HEAD; a concorrencia cancela
+# execucoes superadas do mesmo PR.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: hyperframes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hyperframes:
+    name: ${{ matrix.os }} · HyperFrames 0.9.103
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      # Um ambiente quebrado nao deve esconder o veredito do outro.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (runtime HyperFrames)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: renderers/hyperframes/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # O caminho HyperFrames nao usa drawtext (render por Chrome + encode
+      # FFmpeg), portanto o build static do setup-ffmpeg no Ubuntu basta.
+      - name: FFmpeg e FFprobe
+        uses: FedericoCarboni/setup-ffmpeg@v2
+
+      - name: Versoes registradas das ferramentas
+        run: |
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+          node --version
+          python --version
+
+      - name: Instalar runtime pinado (0.9.103)
+        working-directory: renderers/hyperframes
+        run: |
+          npm ci
+          test -f node_modules/hyperframes/bin/hyperframes.mjs
+          test -f node_modules/@hyperframes/producer/package.json
+
+      # No Ubuntu nao ha Chrome completo; o shell headless evita o crash do
+      # Chrome de sistema (Target closed) observado no primeiro run. No Windows
+      # o shell 158 aborta com sandbox, entao o passo e exclusivo de Linux.
+      - name: Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)
+        if: runner.os == 'Linux'
+        working-directory: renderers/hyperframes
+        run: |
+          ./node_modules/.bin/browsers install chrome-headless-shell@158.0.8127.88 --path "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser"
+          BROWSER="$(find "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser" -type f -name chrome-headless-shell | head -1)"
+          test -n "$BROWSER"
+          test -x "$BROWSER"
+          echo "HYPERFRAMES_BROWSER_PATH=$BROWSER" >> "$GITHUB_ENV"
+
+      - name: Contratos Python (schemas e tenants)
+        run: python -m unittest tools.tests.test_tenant_contracts -v
+
+      - name: Guarda de rede (RIP-02)
+        run: node --test renderers/hyperframes/tests/network-guard.test.mjs
+
+      - name: Confinamento de caminhos e referencias (RIP-01/RIP-03)
+        run: node --test renderers/hyperframes/tests/security.test.mjs
+
+      # A ponte Node (tools/render_bridge.mjs) importa de platform/dist/src:
+      # compilar a platform antes de qualquer smoke/proof do motor HyperFrames.
+      # A suíte da platform em si e gate do platform-validation.yml, fora daqui.
+      - name: Compilar a ponte TypeScript (platform)
+        working-directory: platform
+        run: |
+          npm ci
+          npm run build
+          test -f dist/src/compile-video-request.js
+          test -f dist/src/validate-carousel-request.js
+
+      - name: Contratos Node da platform (corpus de contratos)
+        working-directory: platform
+        run: npm run test:contracts
+
+      # Os tres smokes confinam caches npm/Chrome/TEMP em .workspace/tmp/hf001/
+      # via config/env.sh e gravam saidas de prova dentro da raiz do checkout.
+      - name: Smoke de instalacao (init -> check -> render draft -> ffprobe; VIDEO CLEAN 1 video/0 audio)
+        run: bash renderers/hyperframes/tests/smoke.sh
+
+      - name: Smoke do adaptador (compose -> check -> render + guardrails negativo; VIDEO CLEAN)
+        run: bash renderers/hyperframes/tests/adapter-smoke.sh
+
+      - name: Determinismo (dois renders independentes, arquivo + frames-chave)
+        run: bash renderers/hyperframes/tests/determinism.sh
+
+      - name: VIDEO CLEAN (fonte sem audio/trilha/SRT e narracao TXT separada)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          root = Path('renderers/hyperframes/compositions/marca-salao/reel-v4')
+          forbidden = ('<audio', '<track', 'kind="captions"', '.srt', '.vtt')
+          problems = []
+          for page in sorted(root.rglob('*.html')):
+              text = page.read_text(encoding='utf-8').lower()
+              for token in forbidden:
+                  if token in text:
+                      problems.append(f'{page}: referencia proibida {token}')
+          narration = root / 'narration-pt-br.txt'
+          if not narration.is_file() or not narration.read_text(encoding='utf-8').strip():
+              problems.append('narration-pt-br.txt ausente ou vazio')
+          if problems:
+              print('VIDEO CLEAN: falhas encontradas:')
+              for problem in problems:
+                  print(' -', problem)
+              sys.exit(1)
+          print('VIDEO CLEAN: sem audio/trilha/SRT no HTML e narracao TXT separada presente')
+          PY
+
+      # Stills (F10): pedidos versionados do piloto, entrega transacional PNG.
+      - name: Prova de stills com os pedidos versionados do piloto (post 4:5 + carrossel 1:1)
+        run: |
+          python tools/render_hyperframes_still.py \
+            --input 02-reels-shorts/hf-piloto-001-organizacao-agenda/pedido-post.carousel-request.json \
+            --output-dir .workspace/archives/ci-hyperframes/stills-post --json
+          python tools/render_hyperframes_still.py \
+            --input 02-reels-shorts/hf-piloto-001-organizacao-agenda/pedido-carrossel.carousel-request.json \
+            --output-dir .workspace/archives/ci-hyperframes/stills-carrossel --json
+          python - <<'PY'
+          import glob, json, subprocess
+          expected = {
+              '.workspace/archives/ci-hyperframes/stills-post': (1080, 1350, 1),
+              '.workspace/archives/ci-hyperframes/stills-carrossel': (1080, 1080, 4),
+          }
+          for base, (w, h, count) in expected.items():
+              pngs = sorted(glob.glob(f'{base}/*.png'))
+              assert len(pngs) == count, f'{base}: esperado {count} PNG, achei {len(pngs)}'
+              for png in pngs:
+                  info = json.loads(subprocess.check_output(
+                      ['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', png], text=True))
+                  stream = info['streams'][0]
+                  assert stream['codec_name'] == 'png', stream
+                  assert int(stream['width']) == w and int(stream['height']) == h, stream
+              print(f'{base}: {count} PNG {w}x{h} codec png')
+          print('stills CI proof ok: post 4:5 + carrossel 1:1, codec png, geometrias exatas')
+          PY
+
+      - name: Prova da fila do Studio com modalidade hyperframes (HTTP em 127.0.0.1)
+        run: |
+          python tools/ci_hyperframes_queue_proof.py --port 8813
+
+      # Invariante de midia (mesma regra do gate legado): nenhum .mp4/.wav de
+      # prova fora de .workspace/.
+      - name: Nenhuma midia de prova fora de .workspace/
+        run: |
+          python - <<'PY'
+          import os, sys
+          violations = []
+          for dirpath, dirnames, filenames in os.walk('.'):
+              dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules')]
+              for name in filenames:
+                  if not name.lower().endswith(('.mp4', '.wav')):
+                      continue
+                  rel = os.path.relpath(os.path.join(dirpath, name), '.').replace(os.sep, '/')
+                  if rel.startswith('.workspace/'):
+                      continue
+                  violations.append(rel)
+          if violations:
+              print('Midia gerada fora de .workspace/:')
+              for rel in sorted(violations):
+                  print(' -', rel)
+              sys.exit(1)
+          print('OK: nenhum .mp4/.wav fora de .workspace/')
+          PY

@@ -1,0 +1,140 @@
+{
+ "id": 144626127163,
+ "run_id": 47202266771,
+ "workflow_name": "Validar interface Astryx do Video Studio",
+ "head_branch": "docs/i006-consolidacao",
+ "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/47202266771",
+ "run_attempt": 2,
+ "node_id": "CR_kwDOU4Bepc8AAAAhrGOROw",
+ "head_sha": "2337ef93906115c50adce9165f7a74b2670a38f7",
+ "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/144626127163",
+ "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47202266771/job/144626127163",
+ "status": "completed",
+ "conclusion": "success",
+ "created_at": "2026-12-03T21:47:41Z",
+ "started_at": "2026-12-03T21:47:44Z",
+ "completed_at": "2026-12-03T21:52:15Z",
+ "name": "windows-latest \u00b7 Astryx Studio Frontend",
+ "steps": [
+  {
+   "name": "Set up job",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 1,
+   "started_at": "2026-12-03T21:47:45Z",
+   "completed_at": "2026-12-03T21:47:46Z"
+  },
+  {
+   "name": "Checkout",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 2,
+   "started_at": "2026-12-03T21:47:46Z",
+   "completed_at": "2026-12-03T21:47:55Z"
+  },
+  {
+   "name": "Setup Node 22",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 3,
+   "started_at": "2026-12-03T21:47:55Z",
+   "completed_at": "2026-12-03T21:48:03Z"
+  },
+  {
+   "name": "Setup Python",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 4,
+   "started_at": "2026-12-03T21:48:03Z",
+   "completed_at": "2026-12-03T21:48:03Z"
+  },
+  {
+   "name": "Setup FFmpeg e FFprobe",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 5,
+   "started_at": "2026-12-03T21:48:03Z",
+   "completed_at": "2026-12-03T21:48:08Z"
+  },
+  {
+   "name": "Instalar e compilar nucleo platform",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 6,
+   "started_at": "2026-12-03T21:48:08Z",
+   "completed_at": "2026-12-03T21:48:18Z"
+  },
+  {
+   "name": "Instalar e compilar interface React/Astryx",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 7,
+   "started_at": "2026-12-03T21:48:18Z",
+   "completed_at": "2026-12-03T21:48:31Z"
+  },
+  {
+   "name": "Regressao HTTP da entrega estatica e fallback",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 8,
+   "started_at": "2026-12-03T21:48:31Z",
+   "completed_at": "2026-12-03T21:48:35Z"
+  },
+  {
+   "name": "Instalar Playwright Chromium para regressao de navegador",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 9,
+   "started_at": "2026-12-03T21:48:35Z",
+   "completed_at": "2026-12-03T21:48:59Z"
+  },
+  {
+   "name": "Regressao focada de navegador (inicializacao, prontidao e acionamento unico)",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 10,
+   "started_at": "2026-12-03T21:48:59Z",
+   "completed_at": "2026-12-03T21:52:11Z"
+  },
+  {
+   "name": "Post Setup Python",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 18,
+   "started_at": "2026-12-03T21:52:11Z",
+   "completed_at": "2026-12-03T21:52:11Z"
+  },
+  {
+   "name": "Post Setup Node 22",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 19,
+   "started_at": "2026-12-03T21:52:11Z",
+   "completed_at": "2026-12-03T21:52:11Z"
+  },
+  {
+   "name": "Post Checkout",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 20,
+   "started_at": "2026-12-03T21:52:11Z",
+   "completed_at": "2026-12-03T21:52:14Z"
+  },
+  {
+   "name": "Complete job",
+   "status": "completed",
+   "conclusion": "success",
+   "number": 21,
+   "started_at": "2026-12-03T21:52:14Z",
+   "completed_at": "2026-12-03T21:52:14Z"
+  }
+ ],
+ "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/144626127163",
+ "labels": [
+  "windows-latest"
+ ],
+ "runner_id": 1000002872,
+ "runner_name": "GitHub Actions 1000002872",
+ "runner_group_id": 0,
+ "runner_group_name": "GitHub Actions"
+}

@@ -1,0 +1,727 @@
+{
+  "auditadoEmUtc": "2026-12-07T20:21:25.146Z",
+  "metodo": "estatico: git show por ref; contagem de casos = ocorrencias de 'def test_' (aproximacao estatica)",
+  "refs": {
+    "main": {
+      "ref": "main",
+      "fastModulos": 29,
+      "renderModulos": 22,
+      "heavyModulos": 4,
+      "smokeModulos": 25,
+      "allModulos": 51,
+      "presentes": 51,
+      "naoClassificados": [],
+      "ausentes": [],
+      "heavyLista": [
+        "test_release_audit",
+        "test_studio_mcp",
+        "test_studio_connections",
+        "test_editorial_qa"
+      ],
+      "fast": {
+        "modulos": 29,
+        "casosEstaticos": 456,
+        "porModulo": {
+          "test_approval_cli": 14,
+          "test_bootstrap_ffmpeg": 8,
+          "test_build_video": 6,
+          "test_bundle_attribution": 6,
+          "test_campaign_calendar": 20,
+          "test_delivery_verify": 16,
+          "test_tenant_scaffolder": 15,
+          "test_devlog_sync": 7,
+          "test_editorial_qa": 19,
+          "test_executive_summary": 30,
+          "test_handoff_bundler": 12,
+          "test_hook_promotion_cli": 6,
+          "test_ns002_pilot": 5,
+          "test_publish_bundler": 14,
+          "test_publish_pack": 10,
+          "test_release_audit": 26,
+          "test_review_dashboard": 26,
+          "test_run_tests": 45,
+          "test_srt_formatter": 11,
+          "test_srt_validate": 10,
+          "test_static_cards": 16,
+          "test_studio_astryx_frontend": 3,
+          "test_studio_connections": 7,
+          "test_studio_mcp": 16,
+          "test_tenant_contracts": 9,
+          "test_utm_report_importer": 36,
+          "test_utm_simulator": 12,
+          "test_workspace_doctor": 26,
+          "test_workspace_doctor_repair": 25
+        }
+      },
+      "render": {
+        "modulos": 22,
+        "casosEstaticos": 341,
+        "porModulo": {
+          "test_audio_tts": 9,
+          "test_campaign_proof": 5,
+          "test_campaign_studio_e2e": 2,
+          "test_derivative_formats": 13,
+          "test_factory_cli": 8,
+          "test_multi_format": 12,
+          "test_preset_runner": 19,
+          "test_produce_carousel": 7,
+          "test_produce_video": 18,
+          "test_queue_process_restart": 2,
+          "test_r002_pilot": 5,
+          "test_recording_cuts": 15,
+          "test_render_local": 33,
+          "test_render_pipeline": 38,
+          "test_scene_framing_preview": 4,
+          "test_studio_media": 44,
+          "test_studio_preflight": 5,
+          "test_studio_queue": 8,
+          "test_studio_templates": 6,
+          "test_studio_video_api": 8,
+          "test_studio_work_backup": 36,
+          "test_video_studio": 44
+        }
+      },
+      "smoke": {
+        "modulos": 25,
+        "casosEstaticos": 388,
+        "porModulo": {
+          "test_approval_cli": 14,
+          "test_bootstrap_ffmpeg": 8,
+          "test_build_video": 6,
+          "test_bundle_attribution": 6,
+          "test_campaign_calendar": 20,
+          "test_delivery_verify": 16,
+          "test_tenant_scaffolder": 15,
+          "test_devlog_sync": 7,
+          "test_executive_summary": 30,
+          "test_handoff_bundler": 12,
+          "test_hook_promotion_cli": 6,
+          "test_ns002_pilot": 5,
+          "test_publish_bundler": 14,
+          "test_publish_pack": 10,
+          "test_review_dashboard": 26,
+          "test_run_tests": 45,
+          "test_srt_formatter": 11,
+          "test_srt_validate": 10,
+          "test_static_cards": 16,
+          "test_studio_astryx_frontend": 3,
+          "test_tenant_contracts": 9,
+          "test_utm_report_importer": 36,
+          "test_utm_simulator": 12,
+          "test_workspace_doctor": 26,
+          "test_workspace_doctor_repair": 25
+        }
+      },
+      "bandasDocumentadas": {
+        "fast": [
+          {
+            "linha": "| `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `permissions: contents: read`; `npm ci`",
+            "numeros": [
+              "1",
+              "22",
+              "24",
+              "7"
+            ]
+          },
+          {
+            "linha": "| `python tools/release_check.py [--skip-ts] [--smoke-tests \\| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campan",
+            "numeros": [
+              "9",
+              "5",
+              "14",
+              "7",
+              "8"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas: smoke 25 / fast 29 / render 22 / all 51 módulos, sempre sob `ArchivesGuard` | `--fast` é o g",
+            "numeros": [
+              "25",
+              "29",
+              "22",
+              "51"
+            ]
+          }
+        ],
+        "render": [
+          {
+            "linha": "| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo;",
+            "numeros": [
+              "22",
+              "3",
+              "12",
+              "1",
+              "15",
+              "1",
+              "51"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas: smoke 25 / fast 29 / render 22 / all 51 módulos, sempre sob `ArchivesGuard` | `--fast` é o g",
+            "numeros": [
+              "25",
+              "29",
+              "22",
+              "51"
+            ]
+          },
+          {
+            "linha": "(Ubuntu e Windows `success`, 41 steps cada, render obrigatório + provas E2E).",
+            "numeros": [
+              "41"
+            ]
+          },
+          {
+            "linha": "descoberta efetiva (PATH/portátil) e falha com `REQUIRE_RENDER=1` quando não há ffprobe.",
+            "numeros": [
+              "1"
+            ]
+          }
+        ],
+        "all": [
+          {
+            "linha": "| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo;",
+            "numeros": [
+              "22",
+              "3",
+              "12",
+              "1",
+              "15",
+              "1",
+              "51"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas: smoke 25 / fast 29 / render 22 / all 51 módulos, sempre sob `ArchivesGuard` | `--fast` é o g",
+            "numeros": [
+              "25",
+              "29",
+              "22",
+              "51"
+            ]
+          },
+          {
+            "linha": "| `python tools/tenant_validator.py --all --json` | Contratos dos 5 tenants (brand-kit, guardrails, fixture) | Fonte da lista de tenants |",
+            "numeros": [
+              "5"
+            ]
+          }
+        ],
+        "smoke": [
+          {
+            "linha": "| `python tools/release_check.py [--skip-ts] [--smoke-tests \\| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campan",
+            "numeros": [
+              "9",
+              "5",
+              "14",
+              "7",
+              "8"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas: smoke 25 / fast 29 / render 22 / all 51 módulos, sempre sob `ArchivesGuard` | `--fast` é o g",
+            "numeros": [
+              "25",
+              "29",
+              "22",
+              "51"
+            ]
+          }
+        ]
+      },
+      "runnerMencionaREQUIRE_RENDER": false,
+      "runnerReportaMotivoSkip": false
+    },
+    "r42": {
+      "ref": "feat/r42-presets-comerciais",
+      "fastModulos": 36,
+      "renderModulos": 25,
+      "heavyModulos": 4,
+      "smokeModulos": 32,
+      "allModulos": 61,
+      "presentes": 61,
+      "naoClassificados": [],
+      "ausentes": [],
+      "heavyLista": [
+        "test_release_audit",
+        "test_studio_mcp",
+        "test_studio_connections",
+        "test_editorial_qa"
+      ],
+      "fast": {
+        "modulos": 36,
+        "casosEstaticos": 555,
+        "porModulo": {
+          "test_approval_cli": 14,
+          "test_bootstrap_ffmpeg": 8,
+          "test_build_video": 13,
+          "test_bundle_attribution": 6,
+          "test_campaign_calendar": 20,
+          "test_ci_workflows": 4,
+          "test_delivery_verify": 16,
+          "test_tenant_scaffolder": 15,
+          "test_devlog_sync": 7,
+          "test_editorial_compose": 22,
+          "test_editorial_qa": 19,
+          "test_executive_summary": 30,
+          "test_handoff_bundler": 12,
+          "test_hook_promotion_cli": 6,
+          "test_ns002_pilot": 5,
+          "test_publish_bundler": 14,
+          "test_publish_pack": 10,
+          "test_release_audit": 27,
+          "test_render_hyperframes": 11,
+          "test_review_dashboard": 26,
+          "test_run_tests": 47,
+          "test_srt_formatter": 11,
+          "test_srt_validate": 10,
+          "test_static_cards": 16,
+          "test_studio_astryx_frontend": 4,
+          "test_studio_connections": 7,
+          "test_studio_engine_consistency": 10,
+          "test_studio_mcp": 16,
+          "test_studio_preset_identity": 15,
+          "test_studio_readiness": 15,
+          "test_studio_ui_sync": 9,
+          "test_tenant_contracts": 11,
+          "test_utm_report_importer": 36,
+          "test_utm_simulator": 12,
+          "test_workspace_doctor": 26,
+          "test_workspace_doctor_repair": 25
+        }
+      },
+      "render": {
+        "modulos": 25,
+        "casosEstaticos": 380,
+        "porModulo": {
+          "test_audio_tts": 9,
+          "test_campaign_proof": 5,
+          "test_campaign_studio_e2e": 2,
+          "test_derivative_formats": 13,
+          "test_editorial_compose_render": 4,
+          "test_factory_cli": 8,
+          "test_multi_format": 12,
+          "test_preset_runner": 19,
+          "test_produce_carousel": 7,
+          "test_produce_v3": 3,
+          "test_produce_video": 25,
+          "test_queue_process_restart": 3,
+          "test_r002_pilot": 5,
+          "test_recording_cuts": 15,
+          "test_render_local": 33,
+          "test_render_pipeline": 39,
+          "test_scene_framing_preview": 4,
+          "test_studio_media": 44,
+          "test_studio_preflight": 5,
+          "test_studio_queue": 14,
+          "test_studio_queue_finalization": 9,
+          "test_studio_templates": 6,
+          "test_studio_video_api": 8,
+          "test_studio_work_backup": 36,
+          "test_video_studio": 52
+        }
+      },
+      "smoke": {
+        "modulos": 32,
+        "casosEstaticos": 486,
+        "porModulo": {
+          "test_approval_cli": 14,
+          "test_bootstrap_ffmpeg": 8,
+          "test_build_video": 13,
+          "test_bundle_attribution": 6,
+          "test_campaign_calendar": 20,
+          "test_ci_workflows": 4,
+          "test_delivery_verify": 16,
+          "test_tenant_scaffolder": 15,
+          "test_devlog_sync": 7,
+          "test_editorial_compose": 22,
+          "test_executive_summary": 30,
+          "test_handoff_bundler": 12,
+          "test_hook_promotion_cli": 6,
+          "test_ns002_pilot": 5,
+          "test_publish_bundler": 14,
+          "test_publish_pack": 10,
+          "test_render_hyperframes": 11,
+          "test_review_dashboard": 26,
+          "test_run_tests": 47,
+          "test_srt_formatter": 11,
+          "test_srt_validate": 10,
+          "test_static_cards": 16,
+          "test_studio_astryx_frontend": 4,
+          "test_studio_engine_consistency": 10,
+          "test_studio_preset_identity": 15,
+          "test_studio_readiness": 15,
+          "test_studio_ui_sync": 9,
+          "test_tenant_contracts": 11,
+          "test_utm_report_importer": 36,
+          "test_utm_simulator": 12,
+          "test_workspace_doctor": 26,
+          "test_workspace_doctor_repair": 25
+        }
+      },
+      "bandasDocumentadas": {
+        "smoke": [
+          {
+            "linha": "| `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na p",
+            "numeros": [
+              "1",
+              "22",
+              "3",
+              "12",
+              "0",
+              "9",
+              "103",
+              "45",
+              "005",
+              "9"
+            ]
+          },
+          {
+            "linha": "| `python tools/release_check.py [--skip-ts] [--smoke-tests \\| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campan",
+            "numeros": [
+              "9",
+              "5",
+              "14",
+              "7",
+              "8"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition",
+            "numeros": [
+              "27",
+              "31",
+              "24",
+              "55",
+              "28",
+              "32",
+              "24",
+              "56",
+              "005",
+              "48",
+              "24",
+              "25",
+              "003",
+              "29",
+              "33",
+              "25",
+              "58",
+              "03",
+              "12",
+              "2026",
+              "481",
+              "490",
+              "33",
+              "29"
+            ]
+          }
+        ],
+        "render": [
+          {
+            "linha": "| `hyperframes-validation.yml` | `pull_request` sem filtro de paths + `workflow_dispatch` | 1 job, matriz Ubuntu+Windows, Node 22, Python 3.12, HyperFrames 0.9.103, FFmpeg; `npm ci` no renderer e na p",
+            "numeros": [
+              "1",
+              "22",
+              "3",
+              "12",
+              "0",
+              "9",
+              "103",
+              "45",
+              "005",
+              "9"
+            ]
+          },
+          {
+            "linha": "| `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo;",
+            "numeros": [
+              "22",
+              "3",
+              "12",
+              "120",
+              "45"
+            ]
+          },
+          {
+            "linha": "declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido passou a 75,3 min — ver §7.10); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_vali",
+            "numeros": [
+              "90",
+              "012",
+              "120",
+              "75",
+              "3",
+              "7",
+              "10",
+              "1",
+              "15",
+              "44",
+              "9",
+              "75",
+              "3",
+              "7",
+              "10",
+              "1"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition",
+            "numeros": [
+              "27",
+              "31",
+              "24",
+              "55",
+              "28",
+              "32",
+              "24",
+              "56",
+              "005",
+              "48",
+              "24",
+              "25",
+              "003",
+              "29",
+              "33",
+              "25",
+              "58",
+              "03",
+              "12",
+              "2026",
+              "481",
+              "490",
+              "33",
+              "29"
+            ]
+          },
+          {
+            "linha": "(Ubuntu e Windows `success`, 41 steps cada, render obrigatório + provas E2E).",
+            "numeros": [
+              "41"
+            ]
+          },
+          {
+            "linha": "descoberta efetiva (PATH/portátil) e falha com `REQUIRE_RENDER=1` quando não há ffprobe.",
+            "numeros": [
+              "1"
+            ]
+          },
+          {
+            "linha": "- `3235d838`: 3 runs de push verdes — render real, Astryx e contratos da platform.",
+            "numeros": [
+              "3"
+            ]
+          },
+          {
+            "linha": "- `a9b49a43`: 2 runs verdes — render real e Astryx.",
+            "numeros": [
+              "2"
+            ]
+          },
+          {
+            "linha": "01:45:57Z) e run `46555396315` (render real, Ubuntu 02:41:26Z e Windows 02:45:16Z; ~63 min).",
+            "numeros": [
+              "01",
+              "45",
+              "02",
+              "41",
+              "02",
+              "45",
+              "63"
+            ]
+          },
+          {
+            "linha": "| PR tocando `docs/**` ou `tests/e2e/**` | os 2 acima **+** `ubuntu-latest · render real` e `windows-latest · render real` |",
+            "numeros": [
+              "2"
+            ]
+          },
+          {
+            "linha": "HyperFrames + 2 render real) e o render real custa ~60 min por estação.",
+            "numeros": [
+              "2",
+              "60"
+            ]
+          },
+          {
+            "linha": "`local-render-validation.yml:48`, `hyperframes-validation.yml:22`,",
+            "numeros": [
+              "48",
+              "22"
+            ]
+          },
+          {
+            "linha": "`HyperFrames 0.9.103`, duplicando o pin de `renderers/hyperframes/package.json:10`): bump de",
+            "numeros": [
+              "0",
+              "9",
+              "103",
+              "10"
+            ]
+          },
+          {
+            "linha": "> `.github/workflows/`; o teto do render subiu de 45 para 90 porque 45 **cancelava** o próprio",
+            "numeros": [
+              "45",
+              "90",
+              "45"
+            ]
+          },
+          {
+            "linha": "**Duração medida de `Validar render local de prova`, job a job (API, 02/12/2026):**",
+            "numeros": [
+              "02",
+              "12",
+              "2026"
+            ]
+          },
+          {
+            "linha": "uma média. O teto declarado do render é **120** (`6e8c125` declarou 90, que cobria o pior caso então",
+            "numeros": [
+              "120",
+              "90"
+            ]
+          },
+          {
+            "linha": "exige `timeout >= 90` no render, então declarar 120 passa e um teto menor que 90 reprova. Os outros",
+            "numeros": [
+              "90",
+              "120",
+              "90"
+            ]
+          },
+          {
+            "linha": "| `6e8c125` | **só** `Validar render local de prova` (46873317521) — **2/2 `success`**: `ubuntu-latest · render real` `11:39:18Z → 12:19:39Z` e `windows-latest · render real` `11:39:18Z → 12:37:36Z`. ",
+            "numeros": [
+              "2",
+              "2",
+              "11",
+              "39",
+              "12",
+              "19",
+              "11",
+              "39",
+              "12",
+              "37",
+              "90",
+              "45",
+              "012",
+              "120",
+              "7",
+              "10"
+            ]
+          }
+        ],
+        "fast": [
+          {
+            "linha": "| `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `timeout-minutes: 30`, `permissions: co",
+            "numeros": [
+              "1",
+              "22",
+              "24",
+              "30",
+              "7"
+            ]
+          },
+          {
+            "linha": "| `python tools/release_check.py [--skip-ts] [--smoke-tests \\| --full-tests] --json` | 9 gates em ordem: higiene Git + `autoPublish`, TypeScript, contratos (5 tenants), editorial `--strict` (14 campan",
+            "numeros": [
+              "9",
+              "5",
+              "14",
+              "7",
+              "8"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition",
+            "numeros": [
+              "27",
+              "31",
+              "24",
+              "55",
+              "28",
+              "32",
+              "24",
+              "56",
+              "005",
+              "48",
+              "24",
+              "25",
+              "003",
+              "29",
+              "33",
+              "25",
+              "58",
+              "03",
+              "12",
+              "2026",
+              "481",
+              "490",
+              "33",
+              "29"
+            ]
+          }
+        ],
+        "all": [
+          {
+            "linha": "declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido passou a 75,3 min — ver §7.10); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_vali",
+            "numeros": [
+              "90",
+              "012",
+              "120",
+              "75",
+              "3",
+              "7",
+              "10",
+              "1",
+              "15",
+              "44",
+              "9",
+              "75",
+              "3",
+              "7",
+              "10",
+              "1"
+            ]
+          },
+          {
+            "linha": "| `python tools/run_tests.py --smoke \\| --fast \\| --render \\| --all --json` | Faixas mutuamente exclusivas. Na `main` `f07c1c9a`: smoke 27 / fast 31 / render 24 (união 55), reconfirmado por `partition",
+            "numeros": [
+              "27",
+              "31",
+              "24",
+              "55",
+              "28",
+              "32",
+              "24",
+              "56",
+              "005",
+              "48",
+              "24",
+              "25",
+              "003",
+              "29",
+              "33",
+              "25",
+              "58",
+              "03",
+              "12",
+              "2026",
+              "481",
+              "490",
+              "33",
+              "29"
+            ]
+          },
+          {
+            "linha": "| `python tools/tenant_validator.py --all --json` | Contratos dos 5 tenants (brand-kit, guardrails, fixture) | Fonte da lista de tenants |",
+            "numeros": [
+              "5"
+            ]
+          }
+        ]
+      },
+      "runnerMencionaREQUIRE_RENDER": false,
+      "runnerReportaMotivoSkip": false
+    }
+  }
+}

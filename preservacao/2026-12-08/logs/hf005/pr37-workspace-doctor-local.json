@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "mode": "check",
+  "mainRoot": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing",
+  "workspaceRoot": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace",
+  "sections": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg/FFprobe portateis",
+      "ok": true,
+      "status": "ok",
+      "problems": []
+    },
+    {
+      "id": "archives",
+      "name": "Integridade de midia em archives",
+      "ok": false,
+      "status": "fail",
+      "problems": [
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-23/entrega-piloto/criativo-03-reel/reel-instagram-9x16-sem-audio.mp4"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/03-reel/reel-instagram-9x16.mp4"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/board-carousel.png"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/frame-11.png"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/frame-16.png"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/frame-2.png"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/frame-6.png"
+        },
+        {
+          "severity": "error",
+          "code": "MIDIA_ORFA",
+          "message": "midia em archives/ sem manifesto ativo que a referencie: .workspace/archives/operacao-resultado-24/delivery-v2/review/storyboard-reel.png"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/camp-clinica-vital-002.mp4 (clinica-vital/camp-clinica-vital-002:manifest.video / clinica-vital/camp-clinica-vital-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/derivatives/camp-clinica-vital-002-16x9.mp4 (clinica-vital/camp-clinica-vital-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/derivatives/camp-clinica-vital-002-1x1.mp4 (clinica-vital/camp-clinica-vital-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/derivatives/camp-clinica-vital-002-cover.png (clinica-vital/camp-clinica-vital-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/derivatives/camp-clinica-vital-002-preview-grid.png (clinica-vital/camp-clinica-vital-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-clinica-vital-002/derivatives/camp-clinica-vital-002-thumb-16x9.png (clinica-vital/camp-clinica-vital-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/camp-meu-salao-002.mp4 (meu-salao/camp-meu-salao-002:manifest.video / meu-salao/camp-meu-salao-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/derivatives/camp-meu-salao-002-16x9.mp4 (meu-salao/camp-meu-salao-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/derivatives/camp-meu-salao-002-1x1.mp4 (meu-salao/camp-meu-salao-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/derivatives/camp-meu-salao-002-cover.png (meu-salao/camp-meu-salao-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/derivatives/camp-meu-salao-002-preview-grid.png (meu-salao/camp-meu-salao-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-meu-salao-002/derivatives/camp-meu-salao-002-thumb-16x9.png (meu-salao/camp-meu-salao-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/camp-multitrack-hub-002.mp4 (multitrack-hub/camp-multitrack-hub-002:manifest.video / multitrack-hub/camp-multitrack-hub-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/derivatives/camp-multitrack-hub-002-16x9.mp4 (multitrack-hub/camp-multitrack-hub-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/derivatives/camp-multitrack-hub-002-1x1.mp4 (multitrack-hub/camp-multitrack-hub-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/derivatives/camp-multitrack-hub-002-cover.png (multitrack-hub/camp-multitrack-hub-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/derivatives/camp-multitrack-hub-002-preview-grid.png (multitrack-hub/camp-multitrack-hub-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-multitrack-hub-002/derivatives/camp-multitrack-hub-002-thumb-16x9.png (multitrack-hub/camp-multitrack-hub-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/camp-saas-demo-clinica-vital-001.mp4 (clinica-vital/camp-saas-demo-clinica-vital-001:manifest.video / clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/derivatives/camp-saas-demo-clinica-vital-001-16x9.mp4 (clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/derivatives/camp-saas-demo-clinica-vital-001-1x1.mp4 (clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/derivatives/camp-saas-demo-clinica-vital-001-cover.png (clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/derivatives/camp-saas-demo-clinica-vital-001-preview-grid.png (clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-001/derivatives/camp-saas-demo-clinica-vital-001-thumb-16x9.png (clinica-vital/camp-saas-demo-clinica-vital-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/camp-saas-demo-clinica-vital-002.mp4 (clinica-vital/camp-saas-demo-clinica-vital-002:manifest.video / clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/derivatives/camp-saas-demo-clinica-vital-002-16x9.mp4 (clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/derivatives/camp-saas-demo-clinica-vital-002-1x1.mp4 (clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/derivatives/camp-saas-demo-clinica-vital-002-cover.png (clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/derivatives/camp-saas-demo-clinica-vital-002-preview-grid.png (clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-clinica-vital-002/derivatives/camp-saas-demo-clinica-vital-002-thumb-16x9.png (clinica-vital/camp-saas-demo-clinica-vital-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/camp-saas-demo-estudio-flow-001.mp4 (estudio-flow/camp-saas-demo-estudio-flow-001:manifest.video / estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/derivatives/camp-saas-demo-estudio-flow-001-16x9.mp4 (estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/derivatives/camp-saas-demo-estudio-flow-001-1x1.mp4 (estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/derivatives/camp-saas-demo-estudio-flow-001-cover.png (estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/derivatives/camp-saas-demo-estudio-flow-001-preview-grid.png (estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-001/derivatives/camp-saas-demo-estudio-flow-001-thumb-16x9.png (estudio-flow/camp-saas-demo-estudio-flow-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/camp-saas-demo-estudio-flow-002.mp4 (estudio-flow/camp-saas-demo-estudio-flow-002:manifest.video / estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/derivatives/camp-saas-demo-estudio-flow-002-16x9.mp4 (estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/derivatives/camp-saas-demo-estudio-flow-002-1x1.mp4 (estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/derivatives/camp-saas-demo-estudio-flow-002-cover.png (estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/derivatives/camp-saas-demo-estudio-flow-002-preview-grid.png (estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-estudio-flow-002/derivatives/camp-saas-demo-estudio-flow-002-thumb-16x9.png (estudio-flow/camp-saas-demo-estudio-flow-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/camp-saas-demo-marca-salao-001.mp4 (marca-salao/camp-saas-demo-marca-salao-001:manifest.video / marca-salao/camp-saas-demo-marca-salao-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/derivatives/camp-saas-demo-marca-salao-001-16x9.mp4 (marca-salao/camp-saas-demo-marca-salao-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/derivatives/camp-saas-demo-marca-salao-001-1x1.mp4 (marca-salao/camp-saas-demo-marca-salao-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/derivatives/camp-saas-demo-marca-salao-001-cover.png (marca-salao/camp-saas-demo-marca-salao-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/derivatives/camp-saas-demo-marca-salao-001-preview-grid.png (marca-salao/camp-saas-demo-marca-salao-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-marca-salao-001/derivatives/camp-saas-demo-marca-salao-001-thumb-16x9.png (marca-salao/camp-saas-demo-marca-salao-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/camp-saas-demo-meu-salao-001.mp4 (meu-salao/camp-saas-demo-meu-salao-001:manifest.video / meu-salao/camp-saas-demo-meu-salao-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/derivatives/camp-saas-demo-meu-salao-001-16x9.mp4 (meu-salao/camp-saas-demo-meu-salao-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/derivatives/camp-saas-demo-meu-salao-001-1x1.mp4 (meu-salao/camp-saas-demo-meu-salao-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/derivatives/camp-saas-demo-meu-salao-001-cover.png (meu-salao/camp-saas-demo-meu-salao-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/derivatives/camp-saas-demo-meu-salao-001-preview-grid.png (meu-salao/camp-saas-demo-meu-salao-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-001/derivatives/camp-saas-demo-meu-salao-001-thumb-16x9.png (meu-salao/camp-saas-demo-meu-salao-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/camp-saas-demo-meu-salao-002.mp4 (meu-salao/camp-saas-demo-meu-salao-002:manifest.video / meu-salao/camp-saas-demo-meu-salao-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/derivatives/camp-saas-demo-meu-salao-002-16x9.mp4 (meu-salao/camp-saas-demo-meu-salao-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/derivatives/camp-saas-demo-meu-salao-002-1x1.mp4 (meu-salao/camp-saas-demo-meu-salao-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/derivatives/camp-saas-demo-meu-salao-002-cover.png (meu-salao/camp-saas-demo-meu-salao-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/derivatives/camp-saas-demo-meu-salao-002-preview-grid.png (meu-salao/camp-saas-demo-meu-salao-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-meu-salao-002/derivatives/camp-saas-demo-meu-salao-002-thumb-16x9.png (meu-salao/camp-saas-demo-meu-salao-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/camp-saas-demo-ns001-agenda-001.mp4 (marca-salao/camp-saas-demo-ns001-agenda-001:manifest.video / marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/derivatives/camp-saas-demo-ns001-agenda-001-16x9.mp4 (marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/derivatives/camp-saas-demo-ns001-agenda-001-1x1.mp4 (marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/derivatives/camp-saas-demo-ns001-agenda-001-cover.png (marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/derivatives/camp-saas-demo-ns001-agenda-001-preview-grid.png (marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-saas-demo-ns001-agenda-001/derivatives/camp-saas-demo-ns001-agenda-001-thumb-16x9.png (marca-salao/camp-saas-demo-ns001-agenda-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/camp-shorts-completo-multitrack-001.mp4 (multitrack-hub/camp-shorts-completo-multitrack-001:manifest.video / multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/derivatives/camp-shorts-completo-multitrack-001-16x9.mp4 (multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/derivatives/camp-shorts-completo-multitrack-001-1x1.mp4 (multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/derivatives/camp-shorts-completo-multitrack-001-cover.png (multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/derivatives/camp-shorts-completo-multitrack-001-preview-grid.png (multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-completo-multitrack-001/derivatives/camp-shorts-completo-multitrack-001-thumb-16x9.png (multitrack-hub/camp-shorts-completo-multitrack-001:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/camp-shorts-rateios-002.mp4 (multitrack-hub/camp-shorts-rateios-002:manifest.video / multitrack-hub/camp-shorts-rateios-002:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/derivatives/camp-shorts-rateios-002-16x9.mp4 (multitrack-hub/camp-shorts-rateios-002:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/derivatives/camp-shorts-rateios-002-1x1.mp4 (multitrack-hub/camp-shorts-rateios-002:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/derivatives/camp-shorts-rateios-002-cover.png (multitrack-hub/camp-shorts-rateios-002:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/derivatives/camp-shorts-rateios-002-preview-grid.png (multitrack-hub/camp-shorts-rateios-002:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-rateios-002/derivatives/camp-shorts-rateios-002-thumb-16x9.png (multitrack-hub/camp-shorts-rateios-002:derivatives.thumb-16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/camp-shorts-stems-workflow-003.mp4 (multitrack-hub/camp-shorts-stems-workflow-003:manifest.video / multitrack-hub/camp-shorts-stems-workflow-003:derivatives.source)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/derivatives/camp-shorts-stems-workflow-003-16x9.mp4 (multitrack-hub/camp-shorts-stems-workflow-003:derivatives.16x9)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/derivatives/camp-shorts-stems-workflow-003-1x1.mp4 (multitrack-hub/camp-shorts-stems-workflow-003:derivatives.1x1)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/derivatives/camp-shorts-stems-workflow-003-cover.png (multitrack-hub/camp-shorts-stems-workflow-003:derivatives.cover)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/derivatives/camp-shorts-stems-workflow-003-preview-grid.png (multitrack-hub/camp-shorts-stems-workflow-003:derivatives.preview-formats)"
+        },
+        {
+          "severity": "warning",
+          "code": "MIDIA_AUSENTE",
+          "message": "declarada mas ausente em archives/ (midia nao versionada): .workspace/archives/camp-shorts-stems-workflow-003/derivatives/camp-shorts-stems-workflow-003-thumb-16x9.png (multitrack-hub/camp-shorts-stems-workflow-003:derivatives.thumb-16x9)"
+        }
+      ]
+    },
+    {
+      "id": "worktrees",
+      "name": "Higiene de worktrees e Git",
+      "ok": true,
+      "status": "warn",
+      "problems": [
+        {
+          "severity": "warning",
+          "code": "WORKTREE_ORFA",
+          "message": ".workspace/worktrees/salao02-identidades sem registro no Git"
+        }
+      ]
+    },
+    {
+      "id": "tmp",
+      "name": "Higiene de tmp",
+      "ok": true,
+      "status": "ok",
+      "problems": []
+    }
+  ],
+  "summary": {
+    "errors": 8,
+    "warnings": 85,
+    "ffmpeg": {
+      "toolsDir": ".workspace/tools/ffmpeg",
+      "ffmpeg": {
+        "path": "ffmpeg.exe",
+        "present": true,
+        "version": "9.1-essentials_build-www.gyan.dev",
+        "valid": true,
+        "origin": "PATH",
+        "firstLine": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "ffprobe": {
+        "path": "ffprobe.exe",
+        "present": true,
+        "version": "9.1-essentials_build-www.gyan.dev",
+        "valid": true,
+        "origin": "PATH",
+        "firstLine": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+      }
+    },
+    "archives": {
+      "declarados": 84,
+      "presentes": 8,
+      "verificados": 0,
+      "divergentes": 0,
+      "ausentes": 84,
+      "orfos": 8,
+      "naoDeclarados": 8,
+      "probeDivergente": 0,
+      "probeIndisponivel": 0,
+      "porFormato": {
+        "9:16": 0,
+        "1x1": 0,
+        "16x9": 0
+      },
+      "porTipo": {}
+    },
+    "worktrees": {
+      "gitDisponivel": true,
+      "worktreesRegistradas": 7,
+      "worktreesOrfas": [
+        "salao02-identidades"
+      ],
+      "arquivosNaoRastreados": 0
+    },
+    "tmp": {
+      "tmpRoot": ".workspace/tmp",
+      "removiveis": [
+        "tmp/carousel-demo",
+        "tmp/downloads",
+        "tmp/e2e-cs",
+        "tmp/factory-e2e",
+        "tmp/gh-cache",
+        "tmp/gh-config",
+        "tmp/gh-localappdata",
+        "tmp/hf001",
+        "tmp/hf002-op24-check",
+        "tmp/hf005",
+        "tmp/local-pipeline-staging-2_h2kt6m",
+        "tmp/local-pipeline-staging-53np6een",
+        "tmp/local-pipeline-staging-7lgbmhu9",
+        "tmp/local-pipeline-staging-cdtso_gp",
+        "tmp/local-pipeline-staging-e693g61u",
+        "tmp/local-pipeline-staging-ev40567j",
+        "tmp/local-pipeline-staging-pn93r9en",
+        "tmp/local-pipeline-staging-sgy_2na8",
+        "tmp/local-pipeline-staging-v_064msd",
+        "tmp/local-pipeline-staging-ygby0d3v",
+        "tmp/motion-demo",
+        "tmp/ns001-resultado05",
+        "tmp/ns001-studio-bella",
+        "tmp/ns001-studio-bella-finalizacao",
+        "tmp/ns001-studio-bella-v2",
+        "tmp/ns001-studio-bella-v21",
+        "tmp/ns001-studio-bella-v22",
+        "tmp/ns001-studio-bella-v23",
+        "tmp/ns001-studio-bella-v24",
+        "tmp/ns001-studio-bella-v25",
+        "tmp/ns001-studio-bella-v26-final",
+        "tmp/ns001-studio-bella-v27",
+        "tmp/ns001-studio-bella-v28",
+        "tmp/op20",
+        "tmp/op21",
+        "tmp/op22",
+        "tmp/operacao-resultado-23",
+        "tmp/produce-video-demo",
+        "tmp/r002-video-local",
+        "tmp/studio-work-backup",
+        "tmp/t_produce",
+        "tmp/test_executive_summary",
+        "tmp/video-studio"
+      ],
+      "aprovacoesPresente": false,
+      "removidos": [],
+      "protegidos": [
+        "archives",
+        "tools",
+        "devlogs",
+        "aprovacoes-titular.json"
+      ]
+    }
+  },
+  "cleaned": []
+}

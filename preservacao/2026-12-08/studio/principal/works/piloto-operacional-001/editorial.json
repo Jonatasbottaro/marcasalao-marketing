@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "workId": "piloto-operacional-001",
+  "updatedAt": "2026-11-27T10:36:46Z",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "channels": {}
+}

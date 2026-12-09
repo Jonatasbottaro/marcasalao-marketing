@@ -1,0 +1,182 @@
+FFFFFFFF.F.EEEEEEE
+======================================================================
+ERROR: test_k7_01_blockers_corrompido_nao_vira_circuito_fechado (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_01_blockers_corrompido_nao_vira_circuito_fechado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 62, in test_k7_01_blockers_corrompido_nao_vira_circuito_fechado
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_02_blockers_corrompido_com_resultado_comum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_02_blockers_corrompido_com_resultado_comum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 71, in test_k7_02_blockers_corrompido_com_resultado_comum
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_03_blockers_sem_chave_circuit (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_03_blockers_sem_chave_circuit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 82, in test_k7_03_blockers_sem_chave_circuit
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_04_circuit_fora_do_enum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_04_circuit_fora_do_enum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 92, in test_k7_04_circuit_fora_do_enum
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_05_circuito_fechado_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_05_circuito_fechado_valido_continua_medido)
+Não regressão de J-01: fixture explícita continua medida como CLOSED.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 102, in test_k7_05_circuito_fechado_valido_continua_medido
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "CLOSED", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_06_circuito_aberto_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_06_circuito_aberto_valido_continua_medido)
+Não regressão de J-03: circuito OPEN medido sustenta CIRCUIT_OPEN sem ressalva.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 115, in test_k7_06_circuito_aberto_valido_continua_medido
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "OPEN", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+ERROR: test_k7_07_ausencia_continua_desconhecida (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_07_ausencia_continua_desconhecida)
+Não regressão de J-13: arquivo ausente segue DESCONHECIDO com source 'ausente'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 123, in test_k7_07_ausencia_continua_desconhecida
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+                     ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'measuredState'
+
+======================================================================
+FAIL: test_k7_10_classify_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_10_classify_expoe_declaracao_nao_confrontada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 152, in test_k7_10_classify_expoe_declaracao_nao_confrontada
+    self.assertEqual((rc2, out2.get("result")), (0, "OK"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': 'usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: unrecognized arguments: --contract'}
+
+======================================================================
+FAIL: test_k7_11_history_read_conta_linhas_nao_confrontadas (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_11_history_read_conta_linhas_nao_confrontadas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 162, in test_k7_11_history_read_conta_linhas_nao_confrontadas
+    self.assertEqual((rc, out.get("result")), (0, "OK"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': 'usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: unrecognized arguments: --contract'}
+
+======================================================================
+FAIL: test_k7_12_closure_status_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_12_closure_status_expoe_declaracao_nao_confrontada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 169, in test_k7_12_closure_status_expoe_declaracao_nao_confrontada
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_k7_13_closure_status_sem_declaracao_pendente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_13_closure_status_sem_declaracao_pendente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 177, in test_k7_13_closure_status_sem_declaracao_pendente
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_k7_14_closure_status_nao_afirma_evento_final_inexistente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_14_closure_status_nao_afirma_evento_final_inexistente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 189, in test_k7_14_closure_status_nao_afirma_evento_final_inexistente
+    self.assertIs(out.get("finalEvent"), True, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not True : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_k7_15_closure_status_sinaliza_estado_sem_carimbo (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_15_closure_status_sinaliza_estado_sem_carimbo)
+Interrupção entre o unlink da trava e o carimbo: o estado ainda afirma posse.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 204, in test_k7_15_closure_status_sinaliza_estado_sem_carimbo
+    self.assertEqual(rc, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_k7_16_closure_status_carimbado_nao_sinaliza (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_16_closure_status_carimbado_nao_sinaliza)
+Não regressão de J-09: liberação correta deixa o estado carimbado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 218, in test_k7_16_closure_status_carimbado_nao_sinaliza
+    self.assertEqual((rc, out.get("result")), (0, "CLOSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'CLOSED')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'CLOSED') : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_k7_08_evidencia_diretorio_e_recusada (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_08_evidencia_diretorio_e_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 134, in test_k7_08_evidencia_diretorio_e_recusada
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctb-c_oc2u_4\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_k7_17_idempotencia_por_eventid_preservada (test_qoder_continuity_q06f01.TestIdempotenciaEHistoricoBruto.test_k7_17_idempotencia_por_eventid_preservada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 229, in test_k7_17_idempotencia_por_eventid_preservada
+    self.assertEqual((rc, out.get("result")), (0, "DUPLICATE_IGNORED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (0, 'DUPLICATE_IGNORED')
+
+First differing element 1:
+'APPENDED'
+'DUPLICATE_IGNORED'
+
+- (0, 'APPENDED')
++ (0, 'DUPLICATE_IGNORED') : {'result': 'APPENDED', 'records': 2, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctb-6jj_dvbm\\state\\RUN-HISTORY.jsonl'}
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.866s
+
+FAILED (failures=9, errors=7)

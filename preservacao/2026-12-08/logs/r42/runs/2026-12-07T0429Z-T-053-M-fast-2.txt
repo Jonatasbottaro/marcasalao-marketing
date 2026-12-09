@@ -1,0 +1,6 @@
+Suite de testes da fabrica multi-tenant
+================================================
+[OK    ] fast   555 testes, 0 falhas, 0 erros, 3 pulados (355.643s, 36 modulos)
+------------------------------------------------
+archives: 0 masters fotografados, 0 restaurados, 0 descartados
+Resultado: APROVADO — 552/555 aprovados em 355.899s

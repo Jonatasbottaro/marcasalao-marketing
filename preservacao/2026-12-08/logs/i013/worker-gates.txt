@@ -1,0 +1,58 @@
+test_01_todo_job_declara_timeout (test_ci_workflows.CiWorkflowsTest.test_01_todo_job_declara_timeout) ... ok
+test_02_todo_workflow_declara_permissions (test_ci_workflows.CiWorkflowsTest.test_02_todo_workflow_declara_permissions) ... ok
+test_03_teto_do_render_cobre_a_duracao_medida (test_ci_workflows.CiWorkflowsTest.test_03_teto_do_render_cobre_a_duracao_medida) ... ok
+test_04_teto_declarado_e_inteiro_positivo (test_ci_workflows.CiWorkflowsTest.test_04_teto_declarado_e_inteiro_positivo) ... ok
+test_10_guard_restores_corrupted_master (test_run_tests.ArchivesGuardTest.test_10_guard_restores_corrupted_master) ... ok
+test_11_guard_restores_deleted_master (test_run_tests.ArchivesGuardTest.test_11_guard_restores_deleted_master) ... ok
+test_12_guard_discards_media_created_during_run (test_run_tests.ArchivesGuardTest.test_12_guard_discards_media_created_during_run) ... ok
+test_13_guard_reports_ok_when_nothing_changed (test_run_tests.ArchivesGuardTest.test_13_guard_reports_ok_when_nothing_changed) ... ok
+test_14_guard_restores_even_when_block_raises (test_run_tests.ArchivesGuardTest.test_14_guard_restores_even_when_block_raises) ... ok
+test_15_isolated_archives_stays_inside_root_tmp (test_run_tests.ArchivesGuardTest.test_15_isolated_archives_stays_inside_root_tmp) ... ok
+test_16_backup_does_not_escape_root (test_run_tests.ArchivesGuardTest.test_16_backup_does_not_escape_root) ... ok
+test_20_gate_usa_fast_por_padrao (test_run_tests.ReleaseCheckGateTest.test_20_gate_usa_fast_por_padrao) ... ok
+test_21_gate_full_tests_usa_all (test_run_tests.ReleaseCheckGateTest.test_21_gate_full_tests_usa_all) ... ok
+test_22_gate_reprova_quando_runner_falha (test_run_tests.ReleaseCheckGateTest.test_22_gate_reprova_quando_runner_falha) ... ok
+test_22b_gate_surfacet_failure_names_do_payload (test_run_tests.ReleaseCheckGateTest.test_22b_gate_surfacet_failure_names_do_payload) ... ok
+test_22c_gate_reprova_json_ausente_ou_invalido_com_exit_zero (test_run_tests.ReleaseCheckGateTest.test_22c_gate_reprova_json_ausente_ou_invalido_com_exit_zero) ... ok
+test_23_gate_registrado_na_orquestracao (test_run_tests.ReleaseCheckGateTest.test_23_gate_registrado_na_orquestracao) ... ok
+test_39_gate_smoke_usa_smoke (test_run_tests.ReleaseCheckSmokeGateTest.test_39_gate_smoke_usa_smoke) ... ok
+test_40_gate_padrao_continua_fast (test_run_tests.ReleaseCheckSmokeGateTest.test_40_gate_padrao_continua_fast) ... ok
+test_41_gate_full_continua_all (test_run_tests.ReleaseCheckSmokeGateTest.test_41_gate_full_continua_all) ... ok
+test_42_cli_smoke_tests_repassa_ao_run_all (test_run_tests.ReleaseCheckSmokeGateTest.test_42_cli_smoke_tests_repassa_ao_run_all) ... ok
+test_43_cli_full_tests_repassa_ao_run_all (test_run_tests.ReleaseCheckSmokeGateTest.test_43_cli_full_tests_repassa_ao_run_all) ... ok
+test_44_cli_smoke_e_full_juntos_retornam_dois (test_run_tests.ReleaseCheckSmokeGateTest.test_44_cli_smoke_e_full_juntos_retornam_dois) ... ok
+test_45_cli_sem_flag_de_teste_mantem_fast (test_run_tests.ReleaseCheckSmokeGateTest.test_45_cli_sem_flag_de_teste_mantem_fast) ... ok
+test_07_json_report_has_counts_duration_and_modules (test_run_tests.RunTestsJsonTest.test_07_json_report_has_counts_duration_and_modules) ... ok
+test_08_all_flag_selects_both_groups (test_run_tests.RunTestsJsonTest.test_08_all_flag_selects_both_groups) ... ok
+test_08b_json_expoe_o_contrato_de_chaves_pedido (test_run_tests.RunTestsJsonTest.test_08b_json_expoe_o_contrato_de_chaves_pedido) ... ok
+test_08c_mode_render_quando_so_o_grupo_pesado (test_run_tests.RunTestsJsonTest.test_08c_mode_render_quando_so_o_grupo_pesado) ... ok
+test_09_failing_module_reproves_runner (test_run_tests.RunTestsJsonTest.test_09_failing_module_reproves_runner) ... ok
+test_01_every_test_module_is_classified_exactly_once (test_run_tests.RunTestsPartitionTest.test_01_every_test_module_is_classified_exactly_once) ... ok
+test_02_known_render_modules_are_in_render_group (test_run_tests.RunTestsPartitionTest.test_02_known_render_modules_are_in_render_group) ... ok
+test_03_known_contract_modules_are_in_fast_group (test_run_tests.RunTestsPartitionTest.test_03_known_contract_modules_are_in_fast_group) ... ok
+test_04_group_resolution_defaults_to_fast (test_run_tests.RunTestsPartitionTest.test_04_group_resolution_defaults_to_fast) ... ok
+test_05_unclassified_module_fails_closed (test_run_tests.RunTestsPartitionTest.test_05_unclassified_module_fails_closed) ... ok
+test_06_invalid_group_rejected (test_run_tests.RunTestsPartitionTest.test_06_invalid_group_rejected) ... ok
+test_17_runner_does_not_change_real_archive_hashes (test_run_tests.SharedArchivesIntegrityTest.test_17_runner_does_not_change_real_archive_hashes) ... ok
+test_18_render_tests_pass_isolated_archives_dir (test_run_tests.SharedArchivesIntegrityTest.test_18_render_tests_pass_isolated_archives_dir)
+Regressao: estes dois renders ja sobrescreveram os masters reais. ... ok
+test_19_factory_cli_render_exposes_archives_dir (test_run_tests.SharedArchivesIntegrityTest.test_19_factory_cli_render_exposes_archives_dir) ... ok
+test_34_cli_smoke_json_mode_e_ok (test_run_tests.SmokeCliTest.test_34_cli_smoke_json_mode_e_ok) ... ok
+test_35_cli_smoke_nao_lista_os_pesados (test_run_tests.SmokeCliTest.test_35_cli_smoke_nao_lista_os_pesados) ... ok
+test_36_faixa_real_smoke_exclui_pesados_e_protege_archives (test_run_tests.SmokeCliTest.test_36_faixa_real_smoke_exclui_pesados_e_protege_archives) ... ok
+test_37_flags_de_faixa_conflitantes_retornam_dois (test_run_tests.SmokeCliTest.test_37_flags_de_faixa_conflitantes_retornam_dois) ... ok
+test_38_sem_flag_mantem_fast_como_padrao (test_run_tests.SmokeCliTest.test_38_sem_flag_mantem_fast_como_padrao) ... ok
+test_26_smoke_e_subconjunto_estrito_de_fast (test_run_tests.SmokePartitionTest.test_26_smoke_e_subconjunto_estrito_de_fast) ... ok
+test_27_heavy_contract_modules_em_fast_e_fora_de_smoke (test_run_tests.SmokePartitionTest.test_27_heavy_contract_modules_em_fast_e_fora_de_smoke) ... ok
+test_28_smoke_e_render_sao_disjuntos (test_run_tests.SmokePartitionTest.test_28_smoke_e_render_sao_disjuntos) ... ok
+test_29_nenhum_modulo_orfao_fora_de_fast_ou_render (test_run_tests.SmokePartitionTest.test_29_nenhum_modulo_orfao_fora_de_fast_ou_render) ... ok
+test_30_smoke_derivado_de_fast_nunca_diverge (test_run_tests.SmokePartitionTest.test_30_smoke_derivado_de_fast_nunca_diverge) ... ok
+test_31_fast_preserva_33_modulos_e_smoke_29 (test_run_tests.SmokePartitionTest.test_31_fast_preserva_33_modulos_e_smoke_29) ... ok
+test_32_resolve_groups_smoke (test_run_tests.SmokePartitionTest.test_32_resolve_groups_smoke) ... ok
+test_33_smoke_aceito_e_grupo_invalido_rejeitado (test_run_tests.SmokePartitionTest.test_33_smoke_aceito_e_grupo_invalido_rejeitado) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 2.844s
+
+OK
+{"total": 51, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 3.429, "ok": true, "failureNames": []}

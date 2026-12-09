@@ -1,0 +1,157 @@
+test_k7_10_classify_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_10_classify_expoe_declaracao_nao_confrontada) ... FAIL
+test_k7_11_history_read_conta_linhas_nao_confrontadas (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_11_history_read_conta_linhas_nao_confrontadas) ... FAIL
+test_k7_12_closure_status_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_12_closure_status_expoe_declaracao_nao_confrontada) ... FAIL
+test_k7_13_closure_status_sem_declaracao_pendente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_13_closure_status_sem_declaracao_pendente) ... FAIL
+test_k7_14_closure_status_nao_afirma_evento_final_inexistente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_14_closure_status_nao_afirma_evento_final_inexistente) ... FAIL
+test_k7_15_closure_status_sinaliza_estado_sem_carimbo (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_15_closure_status_sinaliza_estado_sem_carimbo)
+Interrupção entre o unlink da trava e o carimbo: o estado ainda afirma posse. ... FAIL
+test_k7_16_closure_status_carimbado_nao_sinaliza (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_16_closure_status_carimbado_nao_sinaliza)
+Não regressão de J-09: liberação correta deixa o estado carimbado. ... FAIL
+test_k7_08_evidencia_diretorio_e_recusada (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_08_evidencia_diretorio_e_recusada) ... FAIL
+test_k7_09_evidencia_arquivo_continua_aceita (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_09_evidencia_arquivo_continua_aceita) ... ok
+test_k7_17_idempotencia_por_eventid_preservada (test_qoder_continuity_q06f01.TestIdempotenciaEHistoricoBruto.test_k7_17_idempotencia_por_eventid_preservada) ... ok
+test_k7_18_leituras_nao_alteram_historico_bruto (test_qoder_continuity_q06f01.TestIdempotenciaEHistoricoBruto.test_k7_18_leituras_nao_alteram_historico_bruto) ... ok
+test_k7_01_blockers_corrompido_nao_vira_circuito_fechado (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_01_blockers_corrompido_nao_vira_circuito_fechado) ... FAIL
+test_k7_02_blockers_corrompido_com_resultado_comum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_02_blockers_corrompido_com_resultado_comum) ... FAIL
+test_k7_03_blockers_sem_chave_circuit (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_03_blockers_sem_chave_circuit) ... FAIL
+test_k7_04_circuit_fora_do_enum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_04_circuit_fora_do_enum) ... FAIL
+test_k7_05_circuito_fechado_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_05_circuito_fechado_valido_continua_medido)
+Não regressão de J-01: fixture explícita continua medida como CLOSED. ... ok
+test_k7_06_circuito_aberto_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_06_circuito_aberto_valido_continua_medido)
+Não regressão de J-03: circuito OPEN medido sustenta CIRCUIT_OPEN sem ressalva. ... ok
+test_k7_07_ausencia_continua_desconhecida (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_07_ausencia_continua_desconhecida)
+Não regressão de J-13: arquivo ausente segue DESCONHECIDO com source 'ausente'. ... ok
+
+======================================================================
+FAIL: test_k7_10_classify_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_10_classify_expoe_declaracao_nao_confrontada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 154, in test_k7_10_classify_expoe_declaracao_nao_confrontada
+    self.assertEqual(linha.get("declaredUnverified"), ["circuit"], linha)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != ['circuit'] : {'contract': 'qoder-foundation/history@2', 'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'result': 'CIRCUIT_OPEN', 'runId': 'r1', 'at': '2026-12-08T18:49:15.345Z', 'missingRequired': [], 'resultForaDoEnum': False, 'hashCapturado': True, 'evidence': ['prova.txt']}
+
+======================================================================
+FAIL: test_k7_11_history_read_conta_linhas_nao_confrontadas (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_11_history_read_conta_linhas_nao_confrontadas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 164, in test_k7_11_history_read_conta_linhas_nao_confrontadas
+    self.assertEqual(out.get("naoConfrontadas"), 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1 : {'result': 'OK', 'total': 2, 'malformedLines': [], 'legacyRows': 0, 'contractRows': 2, 'note': 'legado é classificado na leitura; nenhum registro histórico é reescrito (§E.3)', 'rows': [{'contract': 'qoder-foundation/history@2', 'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'result': 'CIRCUIT_OPEN', 'runId': 'r1', 'at': '2026-12-08T18:49:15.690Z', 'missingRequired': [], 'resultForaDoEnum': False, 'hashCapturado': True, 'evidence': ['prova.txt']}, {'contract': 'qoder-foundation/history@2', 'schemaVersion': 2, 'eventId': 'ev-2', 'eventType': 'final', 'result': 'PROGRESSED', 'runId': 'r1', 'at': '2026-12-08T18:49:15.887Z', 'missingRequired': [], 'resultForaDoEnum': False, 'hashCapturado': True, 'evidence': ['prova.txt']}]}
+
+======================================================================
+FAIL: test_k7_12_closure_status_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_12_closure_status_expoe_declaracao_nao_confrontada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 170, in test_k7_12_closure_status_expoe_declaracao_nao_confrontada
+    self.assertEqual(out.get("declaredUnverified"), ["circuit"], out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != ['circuit'] : {'lockPresent': False, 'holder': {'sessionId': None, 'runId': None}, 'stateWritten': False, 'finalEvent': True, 'lastEvent': {'eventId': 'ev-1', 'runId': 'r1', 'result': 'CIRCUIT_OPEN'}, 'malformedLines': [], 'result': 'CLOSED', 'pending': []}
+
+======================================================================
+FAIL: test_k7_13_closure_status_sem_declaracao_pendente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_13_closure_status_sem_declaracao_pendente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 178, in test_k7_13_closure_status_sem_declaracao_pendente
+    self.assertEqual(out.get("declaredUnverified"), [], out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != [] : {'lockPresent': False, 'holder': {'sessionId': None, 'runId': None}, 'stateWritten': False, 'finalEvent': True, 'lastEvent': {'eventId': 'ev-1', 'runId': 'r1', 'result': 'PROGRESSED'}, 'malformedLines': [], 'result': 'CLOSED', 'pending': []}
+
+======================================================================
+FAIL: test_k7_14_closure_status_nao_afirma_evento_final_inexistente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_14_closure_status_nao_afirma_evento_final_inexistente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 191, in test_k7_14_closure_status_nao_afirma_evento_final_inexistente
+    self.assertEqual(out.get("stage"), STAGE_OUTRO_RUN, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'estado-escrito-sem-evento-final' != 'estado-de-outro-run'
+- estado-escrito-sem-evento-final
++ estado-de-outro-run
+ : {'lockPresent': True, 'holder': {'sessionId': 's1', 'runId': 'r1'}, 'stateWritten': True, 'finalEvent': True, 'lastEvent': {'eventId': 'ev-1', 'runId': 'r1', 'result': 'PROGRESSED'}, 'malformedLines': [], 'result': 'PARTIAL_CLOSURE', 'stage': 'estado-escrito-sem-evento-final', 'pending': ['evento-final-no-historico', 'lock-release']}
+
+======================================================================
+FAIL: test_k7_15_closure_status_sinaliza_estado_sem_carimbo (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_15_closure_status_sinaliza_estado_sem_carimbo)
+Interrupção entre o unlink da trava e o carimbo: o estado ainda afirma posse.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 205, in test_k7_15_closure_status_sinaliza_estado_sem_carimbo
+    self.assertIs(out.get("estadoSemCarimbo"), True, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not True : {'lockPresent': False, 'holder': {'sessionId': None, 'runId': None}, 'stateWritten': True, 'finalEvent': True, 'lastEvent': {'eventId': 'ev-1', 'runId': 'r1', 'result': 'PROGRESSED'}, 'malformedLines': [], 'result': 'CLOSED', 'pending': []}
+
+======================================================================
+FAIL: test_k7_16_closure_status_carimbado_nao_sinaliza (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_16_closure_status_carimbado_nao_sinaliza)
+Não regressão de J-09: liberação correta deixa o estado carimbado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 219, in test_k7_16_closure_status_carimbado_nao_sinaliza
+    self.assertIs(out.get("estadoSemCarimbo"), False, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False : {'lockPresent': False, 'holder': {'sessionId': None, 'runId': None}, 'stateWritten': True, 'finalEvent': True, 'lastEvent': {'eventId': 'ev-1', 'runId': 'r1', 'result': 'PROGRESSED'}, 'malformedLines': [], 'result': 'CLOSED', 'pending': []}
+
+======================================================================
+FAIL: test_k7_08_evidencia_diretorio_e_recusada (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_08_evidencia_diretorio_e_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 134, in test_k7_08_evidencia_diretorio_e_recusada
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 3 != 2 : {'result': 'ERROR', 'error': 'PermissionError', 'detail': "[Errno 13] Permission denied: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\ctb-_izo7rgj\\\\checkout\\\\pasta-de-evidencia'"}
+
+======================================================================
+FAIL: test_k7_01_blockers_corrompido_nao_vira_circuito_fechado (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_01_blockers_corrompido_nao_vira_circuito_fechado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 60, in test_k7_01_blockers_corrompido_nao_vira_circuito_fechado
+    self.assertEqual((rc, out.get("result")), (0, "APPENDED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'APPENDED')
+
+First differing element 0:
+2
+0
+
+- (2, 'REFUSED')
++ (0, 'APPENDED') : {'result': 'REFUSED', 'reason': 'resultado-contradiz-circuito-medido', 'contradiction': {'claim': 'result', 'declared': 'CIRCUIT_OPEN', 'measured': {'state': 'CLOSED', 'source': 'BLOCKERS.json'}}, 'measuredState': {'circuit': {'state': 'CLOSED', 'source': 'BLOCKERS.json'}, 'lock': {'present': False}, 'distincao': {'intencaoDeLiberacao': None, 'liberacaoEfetiva': True, 'confirmacaoPosterior': False, 'estadoAindaDesconhecido': False}, 'measuredAtUtc': '2026-12-08T18:49:21.794Z'}, 'distincao': {'intencaoDeLiberacao': None, 'liberacaoEfetiva': True, 'confirmacaoPosterior': False, 'estadoAindaDesconhecido': False}, 'note': 'nenhuma linha anexada; histórico anterior intacto; a declaração autoral contradiz o estado medido pelo mecanismo'}
+
+======================================================================
+FAIL: test_k7_02_blockers_corrompido_com_resultado_comum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_02_blockers_corrompido_com_resultado_comum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 71, in test_k7_02_blockers_corrompido_com_resultado_comum
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CLOSED' != 'DESCONHECIDO'
+- CLOSED
++ DESCONHECIDO
+ : {'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'runId': 'r1', 'sessionId': 's1', 'taskId': 'A1', 'at': '2026-12-08T18:49:21.829Z', 'result': 'PROGRESSED', 'verdict': 'transicao ok', 'evidence': ['prova.txt'], 'contract': 'qoder-foundation/history@2', 'evidenceSha256': {'prova.txt': 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617'}, 'measuredState': {'circuit': {'state': 'CLOSED', 'source': 'BLOCKERS.json'}, 'lock': {'present': False}, 'distincao': {'intencaoDeLiberacao': None, 'liberacaoEfetiva': True, 'confirmacaoPosterior': False, 'estadoAindaDesconhecido': False}, 'measuredAtUtc': '2026-12-08T18:49:21.971Z'}, 'declaredUnverified': [], 'appendedAtUtc': '2026-12-08T18:49:21.971Z'}
+
+======================================================================
+FAIL: test_k7_03_blockers_sem_chave_circuit (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_03_blockers_sem_chave_circuit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 82, in test_k7_03_blockers_sem_chave_circuit
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CLOSED' != 'DESCONHECIDO'
+- CLOSED
++ DESCONHECIDO
+ : {'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'runId': 'r1', 'sessionId': 's1', 'taskId': 'A1', 'at': '2026-12-08T18:49:22.011Z', 'result': 'PROGRESSED', 'verdict': 'transicao ok', 'evidence': ['prova.txt'], 'contract': 'qoder-foundation/history@2', 'evidenceSha256': {'prova.txt': 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617'}, 'measuredState': {'circuit': {'state': 'CLOSED', 'source': 'BLOCKERS.json'}, 'lock': {'present': False}, 'distincao': {'intencaoDeLiberacao': None, 'liberacaoEfetiva': True, 'confirmacaoPosterior': False, 'estadoAindaDesconhecido': False}, 'measuredAtUtc': '2026-12-08T18:49:22.179Z'}, 'declaredUnverified': [], 'appendedAtUtc': '2026-12-08T18:49:22.179Z'}
+
+======================================================================
+FAIL: test_k7_04_circuit_fora_do_enum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_04_circuit_fora_do_enum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_q06f01.py", line 92, in test_k7_04_circuit_fora_do_enum
+    self.assertEqual(row["measuredState"]["circuit"]["state"], "DESCONHECIDO", row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'BANANA' != 'DESCONHECIDO'
+- BANANA
++ DESCONHECIDO
+ : {'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'runId': 'r1', 'sessionId': 's1', 'taskId': 'A1', 'at': '2026-12-08T18:49:22.233Z', 'result': 'PROGRESSED', 'verdict': 'transicao ok', 'evidence': ['prova.txt'], 'contract': 'qoder-foundation/history@2', 'evidenceSha256': {'prova.txt': 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617'}, 'measuredState': {'circuit': {'state': 'BANANA', 'source': 'BLOCKERS.json'}, 'lock': {'present': False}, 'distincao': {'intencaoDeLiberacao': None, 'liberacaoEfetiva': True, 'confirmacaoPosterior': False, 'estadoAindaDesconhecido': False}, 'measuredAtUtc': '2026-12-08T18:49:22.380Z'}, 'declaredUnverified': [], 'appendedAtUtc': '2026-12-08T18:49:22.380Z'}
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.682s
+
+FAILED (failures=12)

@@ -1,0 +1,138 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_confinamento.py",
+    "sha256": "5d95573cf541103524ac29cbc5232a73dee14c1a6ec00de3ec8bb5e1099ac9e9"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:28:32.558Z",
+  "finishedUtc": "2026-12-08T19:28:35.608Z",
+  "durationS": 3.051,
+  "total": 18,
+  "passed": 16,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 2,
+  "requiredSkipped": 2,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_k6_09a_absoluto_dentro",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_09b_absoluto_fora",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_09c_absoluto_atraves_de_junction",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08a_root_fora_do_checkout",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08b_root_via_junction_para_fora",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08c_file_do_backlog_fora_do_checkout",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08d_atestacao_fora_do_checkout",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08e_evidence_ref_via_junction",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_08f_evidence_ref_com_relativo",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_06_caminho_inexistente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_01_junction_legitima_dentro_da_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_02_junction_para_fora_da_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_07_pai_redirecionado_para_fora",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_05a_relativo_que_resolve_dentro",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_05b_relativo_que_resolve_fora",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_05c_relativo_sobre_junction",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k6_03_symlink_legitimo_dentro_da_raiz",
+      "outcome": "skip",
+      "detalhe": "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\link-sym'"
+    },
+    {
+      "test": "test_k6_04_symlink_para_fora_da_raiz",
+      "outcome": "skip",
+      "detalhe": "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\checkout\\\\fuga-sym'"
+    }
+  ],
+  "skips": [
+    {
+      "test": "test_k6_03_symlink_legitimo_dentro_da_raiz",
+      "reason": "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\link-sym'",
+      "obrigatorio": true,
+      "justificativa": null
+    },
+    {
+      "test": "test_k6_04_symlink_para_fora_da_raiz",
+      "reason": "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\checkout\\\\fuga-sym'",
+      "obrigatorio": true,
+      "justificativa": null
+    }
+  ],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 2,
+  "verdict": "INCOMPLETO"
+}

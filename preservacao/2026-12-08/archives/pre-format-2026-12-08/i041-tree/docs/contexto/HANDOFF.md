@@ -1,0 +1,664 @@
+# Handoff: retomar o projeto
+
+## N-003 — operação noturna de consolidação e finalização (02/12/2026)
+
+- **Fonte desta operação:** branch `codex/n003-operational-readiness` **empilhada sobre a head da
+  PR #40** (`577f63ab`), com `origin/main` ainda em `f07c1c9a`; worktree em
+  `<RAIZ>/.workspace/worktrees/n003`. PR própria em **Draft**, com base na branch da #40 — a #40
+  **não** foi revisada, desemrascada nem mesclada por esta missão. Push normal, sem force; `main`
+  intocada; nada publicado, agendado, deployado ou removido.
+- **Checkpoints concluídos:**
+  | CP | Entrega | Onde |
+  | --- | --- | --- |
+  | CP-00 | Inventário de estação e preservação do estado pré-existente | `.workspace/logs/n003/CP-00-INVENTARIO.md` (local) |
+  | N-003A | Parecer de integração da PR #40: API re-lida, **8/8 checks `success` no SHA `577f63ab`**, procedimento de merge, plano pós-merge e riscos — sem mesclar | [PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md](../auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md) |
+  | CP-01 | CI pós-merge da `main` reconfirmada; baseline `--smoke`/`--fast` medida | `baseline-smoke.json`, `baseline-fast.json` (local) |
+  | CP-02 | Baseline de qualidade medido antes de qualquer mudança (`--smoke`/`--fast`, diagnóstico, `release_check`) | `.workspace/logs/n003/CP-02-BASELINE.md`, `CP-02b-*.json/log` (local) |
+  | CP-03 | Pipeline HyperFrames e onboarding auditados com render real medido | [AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md](../auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md) |
+  | CP-04 | Responsividade/acessibilidade medidas em Chromium nas 7 larguras e corrigidas | [AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md](../auditorias/AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md), commits `e1944a9` + `59c3319` |
+  | CP-05 | Onboarding/portabilidade diagnosticados na estação (diagnóstico em camadas, FFmpeg da raiz principal, orçamento de caminho) | mesmo doc CP-03; `.workspace/logs/n003/CP-04-diag.json` (local) |
+  | CP-06 | Contratos, schemas e multimarca: três camadas mapeadas, paridade verificada, vocabulário travado por teste | [AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md](../auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md), commit `cb4f1c5` (`test_10`) |
+  | CP-07 | QA audiovisual: cegueira de áudio do gate medida e corrigida com medição no arquivo | [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md), commit `768cb2b` |
+  | CP-08 | CI, supply chain e `.workspace` versionado | [AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md](../auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md), commit `3002bca` |
+  | NS-001 | Estado re-lido na API (PR #74 ainda Draft, 0 checks na head) e pacote de 5 decisões humanas | [NS-001-PRONTIDAO-COMERCIAL.md](../auditorias/NS-001-PRONTIDAO-COMERCIAL.md) §10, commit `0c15373` |
+  | Fechamento | Relatório A–T da missão + **matriz de prontidão operacional de 23 áreas**; plano de homologação da primeira campanha (§R) | [RELATORIO-FINAL-N003-2026-12-02.md](../auditorias/RELATORIO-FINAL-N003-2026-12-02.md) |
+- **Gates medidos nesta estação (evidência local, não presumida).** Números finais da pilha:
+  `--smoke` **29 módulos / 443 casos / 442 aprovados / 0 falhas / 1 skip / 123,4 s**;
+  `--fast` **32 / 508 / 507 / 0 / 1 skip / 459,2 s** no head `86157c5`
+  (`CP-07k-fast-after-test05-fix.json`) e **reexecutado no head `6e8c125`: 33 / 512 / 511 / 0 /
+  1 skip / 346,95 s / `ok: true`** (`CP-07o-fast-6e8c125.json`) — os 4 casos extras são o módulo
+  `test_ci_workflows`, e o skip é o mesmo de antes, **sem nome no JSON** (o runner só entrega a
+  quantidade; é a lacuna do item 8);
+  `--render` **24 / 365 / 363 aprovados / 0 falhas / 0 erros / 2 skips / 2.596,4 s / `ok: true`**
+  (`CP-07l-render-86157c5.json`, lido do **JSON final**, não da existência do processo). A falha que
+  o tier tinha era **ambiental e autoinfligida** — `test_studio_templates.test_05` assere lista
+  vazia e encontrou os templates do meu próprio probe de Studio; corrigida **por escopo, não por
+  relaxamento** (`86157c5`), e os 2 skips agora têm nome e motivo literal: symlink sem privilégio
+  (`WinError 1314`) e o guard de `PATH` do `test_factory_cli.py:95-98`, que não tem o fallback do
+  FFmpeg portátil que os módulos vizinhos têm. Faixas contratuais: **29/33/24 (união 57)**.
+- **Defeito de CI desta pilha, corrigido com regressão:** o `timeout-minutes: 45` aplicado em
+  `3002bca` era menor que a duração medida do job de render (70m29s em Windows no `577f63ab`) e
+  **cancelou** o gate nos heads `ebc07da` (Windows) e `86157c5` (os dois sistemas). Elevado para 90
+  em `6e8c125`, com `tools/tests/test_ci_workflows.py` travando teto ≥ duração medida, `timeout` em
+  todo job e `permissions` em todo workflow. **Medido na janela de fechamento (12:54Z): os dois jobs
+  de `6e8c125` fecharam `success`** — Ubuntu 40m21s, Windows 58m18s. A correção está provada em CI
+  nos dois sistemas, mas **nenhum CI verde é declarado para a pilha**: os cinco pushes documentais
+  também disparam o gate de render (dois jobs cada, todos `in_progress` na leitura) e não existe
+  check `pull_request` antes do Submit — reler antes de afirmar cobertura (tabela de durações, rota
+  REST e a armadilha do `total None` em
+  [CI-E-PRS.md](../governanca/CI-E-PRS.md) §7.10–§7.12).
+- **A cadeia canônica `release_check --skip-ts` não fecha verde nesta estação, e o motivo é de
+  disco:** `{"ok": false, "totalGates": 9, "passedGates": 4}` — higiene_git, tenant_validator e
+  editorial_qa ok, typescript skipped, e **`workspace_doctor` reprova no 5º gate**, abortando antes
+  dos gates 6–9. Os 8 erros são `MIDIA_ORFA` em `.workspace/archives/operacao-resultado-23/…` da
+  **raiz principal** (o doctor é escopado à estação: `mainRoot` é o checkout pai, não o worktree) e
+  a remoção dessas mídias é justamente o que a missão proíbe sem autorização. Os gates 6–9 foram
+  então executados um a um: `release_audit --strict` idêntico ao baseline (mesmo SHA-256 das três
+  corridas), `publish_bundler verify --all` → `ok: true` com **`checkedCount: 0`** (verde vazio:
+  estação sem bundles é ok por desenho, `tools/publish_bundler.py:594`), `--fast` acima, e
+  `python -m unittest discover -s tests/e2e -v` → **`Ran 5 tests in 34.304s / OK`**. Detalhes em
+  [AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md](../auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md)
+  §9.
+- **Quatro achados que travam "confiar no verde", um deles já fechado:** (a) `tools/run_tests.py`
+  nunca define ou encaminha `REQUIRE_RENDER`, então `--render` sem FFmpeg pode aprovar por omissão;
+  (b) `tools/produce_video.py:390-398` devolve `failureCode: null` quando o perfil falha por exceção
+  (`:689-698`) — a razão só existe como texto; (c) o Video Studio tem **uma loja por estação**
+  (`<RAIZ>/.workspace/studio/{works,templates,template-creations}`) e uma asserção do tier lia esse
+  estado real, então operar o Studio na mesma worktree entre duas execuções de `--render` pintava o
+  gate de vermelho sem regressão — foi exatamente o que aconteceu acima; (d) o gate 7 de
+  empacotamento aprova com `checkedCount: 0` numa estação sem bundles.
+  **(c) foi corrigido nesta janela**, na asserção e não na loja: `test_studio_templates.test_05`
+  agora escopo por projeto + compara o conjunto de IDs do depósito antes/depois, com prova de
+  desacoplagem por template decoy (§10 da auditoria de QA). (a) e (b) seguem porque mudam semântica
+  de gate e exigem reexecução do tier pesado; (d) segue porque "estação sem bundles é ok, sem
+  problemas" é contrato com teste próprio (`tools/tests/test_publish_bundler.py:334`) — a cobertura
+  real vem de `test_11`/`test_12`, que correm no `--fast`. Numerados em
+  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) §N-003, itens técnicos 1, 2, 6, 8 e 9, e fila humana 10–13.
+- **Revalidação depois da correção do teste:** `python tools/run_tests.py --fast --json` no head
+  `86157c5` → `{"ok": true, "total": 508, "passed": 507, "failed": 0, "errors": 0, "skipped": 1,
+  "durationSeconds": 459.182}` (`CP-07k-fast-after-test05-fix.json`) — mesmo total e mesmo skip
+  único do fechamento anterior, com a duração inflada pela execução concorrente de outros testes na
+  mesma estação. O `--render` foi **reexecutado no SHA corrigido e o número está na tabela acima**
+  (linha de gates), lido do JSON final; **não foi reexecutado em `6e8c125`**, que só muda CI e
+  testes, e o tier leve cobre esse conteúdo.
+
+- **Contrato de faixas reconfirmado na base anterior a `6e8c125`:** smoke 28 / fast 32 / render 24
+  (união 56),
+  derivado em `tools/run_tests.py:61-139` (`SMOKE_MODULES` = `FAST_MODULES` menos os 4
+  `HEAVY_CONTRACT_MODULES`). O **total de casos** não é contrato: sobe/desce com subTest dinâmico
+  (`tools/tests/test_publish_pack.py:144`) e com estado de disco da estação.
+- **Diagnóstico de ambiente medido:** Python 3.15.2 e Node 26.13.1 ativos (fora do
+  `engines >=22.12.0 <25.0.0` e do piso 3.12 do CI); FFmpeg/FFprobe 9.1-essentials na raiz
+  principal, alcançados pela worktree via `ensure_video_tools()`; `gh` ausente do PATH (o gh
+  portátil não está autenticado), então o estado do GitHub foi lido pela MCP/API, não por CLI.
+  Playwright/Chromium em `.workspace/tools/{pyvenv,pw-browsers}`.
+- **Pendência humana concentrada:** revisar e decidir a **PR #40** (recomendação da auditoria:
+  aprovar com ressalvas) e o **PR #74 do `Salao02`** (ler, fazer CI rodar no SHA `41dd4a08`,
+  decidir B2 editorial e M1/M3, só então ready → merge → deploy → conferir `/conheca-a-agenda` 200
+  → reconfirmar link da bio → publicar). Nenhuma dessas ações foi executada nem está autorizada por
+  esta missão.
+- **Próxima ação segura:** criar/ler os checks da PR Draft da N-003 no SHA final, integrar #40 e a
+  N-003 somente com autorização específica, e então atacar os itens 1–3 da fila N-003 (gate
+  `REQUIRE_RENDER`, `failureCode` de exceção, paridade Python × Ajv do A-09) com reexecução do tier
+  pesado na estação que possui FFmpeg.
+- **Portabilidade:** toda evidência transitória ficou em `<RAIZ>/.workspace/{logs,tmp}/n003/`
+  (fora do Git); nada foi criado fora de `<RAIZ>`; nenhum documento versionado grava caminho
+  absoluto de máquina. Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido
+  fora de `<RAIZ>`.
+
+## N-001 — operação noturna de consolidação e pré-finalização (01/12/2026)
+
+- **Fonte desta operação:** branch `codex/nightly-consolidation-20261130` sobre
+  `origin/main` @ `f07c1c9a`; worktree em `<RAIZ>/.workspace/worktrees/n001`. **PR em Draft #40**
+  (<https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40>) com o corpo trazendo as evidências
+  abaixo. Push normal da branch exclusiva (sem force); `main` intocada; nenhum merge, deploy,
+  publicação ou remoção de arquivo foi feito.
+- **Checkpoints concluídos:**
+  | CP | Entrega | Onde |
+  | --- | --- | --- |
+  | CP-01 | CI pós-merge da `main` em `f07c1c9a` confirmado (4/4) | `docs/contexto/PROXIMOS-PASSOS.md` item 1 |
+  | CP-02 | Reconciliação documental da pilha HyperFrames (A-04/A-05) | commit `ec86211`, `docs/contexto/ESTADO-ATUAL.md` |
+  | CP-03 | Políticas ativas alinhadas a VIDEO CLEAN e identidade | commit `ccb9ecf`, `docs/decisoes/MKT-VIDEO-002/003`, `MKT-BRAND-001` |
+  | CP-04 | Auditoria de arquitetura, três motores e duplicações (A-10) | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` |
+  | CP-05 | Onboarding reproduzível + diagnóstico de ambiente em camadas (A-08) | `docs/guia-painel-video-studio.md` §"Runbook de ambiente"; `tools/video_studio.py` (`items`/`advisories`), `tools/render_local.py` (FFmpeg da raiz principal), 12 casos em `tools/tests/test_studio_readiness.py` |
+  | CP-06 | Inventário de terceiros, licenças e portabilidade residual (A-07/A-11/A-12) | `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` |
+  | CP-07 | Mídias órfãs e por que os gates reprovam na estação (A-06) | `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` |
+  | CP-08 | Matriz das 19 etapas, verificação dos 5 tenants, alternativas A–D | `docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md` |
+  | CP-09 | Validação final no HEAD fechado + PR Draft publicado | bandas `--smoke` 28 módulos/438 casos (437 pass, 1 skip, 89,8 s) e `--fast` 32 módulos/506 casos (505 pass, 1 skip, 329,4 s), ambas `ok: true`, `failureNames: []`; `release_check --json` 4 gates ok e `workspace_doctor` reprovando por estado de estação; `--check` `ready: true`; CI do PR #40 fechou **8/8 `success`** na head `7ea3a3b` (detalhe no ponto seguinte) |
+- **CI do PR #40 — consultada na API, não presumida:** 10 check-runs registrados na abertura (head
+  `638ddf0`), 4 de 8 verdes no head documental `35d765e`, e **8 de 8 `success` na head `7ea3a3b`**:
+  `HyperFrames 0.9.103` e `Astryx Studio Frontend`, cada um em `windows-latest` **e** `ubuntu-latest`,
+  mais 4 jobs `render real`. As duas conclusões `cancelled` vistas em `afb27d3` são efeito do push
+  seguinte sobre a mesma matriz, não falha de build. O commit que acrescenta esta linha é documental e
+  reexecuta a matriz: quem for mesclar deve reler os checks no SHA corrente da head — não neste texto.
+- **Contrato de bandas verificado nesta branch:** smoke 28 / fast 32 / render 24 (união 56), contra
+  27/31/24 (união 55) na `main`; fixado como contrato em `tools/tests/test_run_tests.py`.
+- **Diagnóstico de ambiente medido (não presumido):** Python 3.15.2 e Node 26.13.1 ativos, fora dos
+  pisos declarados (CI: 3.12 e Node 22/24); `renderers/hyperframes/node_modules` ausente em todos os
+  checkouts desta estação; FFmpeg/FFprobe 9.1-essentials_build na raiz principal, alcançados pela
+  worktree sem junction. O `--check` entrega `ready: true` com 2 avisos (`nodeEngines`,
+  `hyperframesRuntime`) — os avisos **não** bloqueiam, por desenho.
+- **Pendência humana concentrada (não executável por agente):** revisar / mesclar / deployar o **PR #74** do
+  `Salao02` (landing `/conheca-a-agenda`, allowlist de UTM, `registration_completed`; **0 check-runs**
+  na head `41dd4a08` porque esse HEAD é um commit documental com `[skip actions]` — a `ci.yml` rodou
+  5× na branch, todas `success`, inclusive no último commit técnico `d328883f`; no `Salao02`, o
+  `push` na `main` dispara `deploy-rules.yml` sobre o projeto Firebase `salao02-v2`);
+  dizer **qual NS-001** é publicável (fábrica 6/30,0 s × revisão Studio Bella
+  7/47,0 s aprovada em 24/11); as 8 mídias órfãs (A-06); a constante única de extensões (P3); A-09
+  (paridade Python × Ajv); A-15 (`requireSrt` × VIDEO CLEAN); claims/depoimentos/e-mail da home
+  (M1/M2/M3); e as 3 decisões de nomenclatura UTM.
+- **Ferramentas sem teste:** `tools/script_to_subtitles.py` não tem nenhum importador no repositório;
+  `tools/commercial_text.py` só é exercitado indiretamente por `test_produce_v3` (banda `render`).
+  Nenhuma foi removida.
+- **Retomar com:** `git fetch origin --prune` → conferir se `origin/main` avançou sobre `f07c1c9a` →
+  `python tools/run_tests.py --fast --json` → `python tools/video_studio.py --check` (ou
+  `python tools/workspace_doctor.py --check --json`) → ler o índice `docs/README.md` e o item 3 de
+  `docs/contexto/PROXIMOS-PASSOS.md`.
+- **Evidências locais desta operação:** `<RAIZ>/.workspace/worktrees/n001/.workspace/logs/n001-cp05/`
+  (smoke/fast/check JSON), `n001-cp06/` (varreduras de terceiros), `n001-cp08/` (fábrica, gates,
+  HTML público) e `n001-cp09/` (validação final) — todos sob a pasta `.workspace/` **da worktree**.
+  A CP-07 gravou os audits estritos no `.workspace/logs/n001/` do **checkout principal**
+  (`release_audit-worktree-f07c1c9a.json`, `release_audit-2026-12-01.json`), byte a byte compatível
+  com a reexecução de `n001-cp08/release_audit_strict.json`. São **locais e ignoradas pelo Git**;
+  tudo que precisa existir em outra estação foi versionado nos documentos listados acima.
+
+## HF-005.9 — operação noturna de estabilização (30/11/2026)
+
+- **Fonte:** [../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md](../hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md).
+- **Git:** `main` intocada em `7f1c7ff`; #36 em `fc6e707` (CI 10/10 verde), #37 em
+  `4255504` (CI 6/6 verde), #38 com merge de fechamento `fa6413b` (incorpora `4255504`)
+  seguido de commits documentais; push normal concluído (`5929b27..950da95`, CI 8/8
+  verde); as três PRs Draft. Nenhuma worktree criada ou removida; alterações de outras
+  sessões preservadas.
+- **Concluído local:** run `46344488611` diagnosticado (`IndentationError` na revisão/ZIP);
+  correções #36/#37/#38; sete provas HTTP legadas verdes nas bases #36/#37 e no HEAD
+  mesclado `fa6413b` da #38; regressão render completa 365 testes, 364 pass, 1 skip,
+  exit 0 (2948,205 s); fast mesclada 494 testes, 493 pass, 1 skip, exit 0 (385,355 s);
+  responsividade 9 páginas × 6 larguras sem overflow; auditoria de workflows,
+  dependências, licenças e permissões efetivas.
+- **Pendente técnico:** CI do commit documental final de fechamento da #38 (os checks dos
+  SHAs técnicos publicados já estão verdes); limpeza de temporários e inventário final.
+- **Bloqueado:** H.264 sintético após duas falhas idênticas do Chromium; auditoria estrita
+  com oito mídias órfãs preexistentes; exceções automáticas de saída do harness fora da
+  raiz impedem confirmação integral de portabilidade.
+- **Próxima ação segura:** observar o CI do commit documental final até completion;
+  decisões humanas seguem pendentes. Não presumir integração por regressão local verde
+  nem por CI verde: as PRs seguem Draft e o merge exige autorização.
+- **Limites:** nenhum merge na main, auto-merge, rebase, force push, reset destrutivo,
+  deploy, publicação, agendamento ou alteração de credenciais. Aprovações humanas seguem
+  pendentes; este handoff não as substitui.
+
+## HF-005.5 — CI readiness e preparação de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; HEAD de auditoria `16e6221`; `main` `7f1c7ff`
+  intocada; **sem merge, PR, deploy, publicação ou force push**.
+- **Estado:** auditoria de CI e preparação de integração concluída; **integração não
+  concluída**. Relatório:
+  [../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md](../hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md);
+  proposta: [../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md](../hyperframes-criativo/HF-005-5-PROPOSTA-PR.md).
+- **Workflow:** só `workflow_dispatch`, ausente de `origin/main`; dispatch bloqueado. A
+  menor correção (`pull_request:` + `workflow_dispatch:`, sem paths) está documentada e
+  **não foi aplicada**.
+- **Testes:** guarda 5/5; Chrome 158.0.8127.89 com sandbox; wrapper 0.9.103; precedência de
+  `HYPERFRAMES_BROWSER_PATH`. Baseline Python 486/486 preservado (HF-005.4, 398,024 s).
+- **Linux:** não executado; WSL ausente, sem Docker/Podman, Node 22 e Python 3.12 ausentes.
+  Nenhuma instalação. Não declarar paridade.
+- **Git:** HEAD local = `origin`; `main` ancestral; 69 commits no HEAD de auditoria
+  (38+8+23, mais os documentais); sem conflito simulado. Worktrees `main`, `hf001`, `hf004`, `hf005`, `ns001v2`, `op24`, `op26`
+  preservadas.
+- **Push:** normal, sem force, em etapas após os commits documentais; HEAD local = `origin`
+  (conferir `git log -1`).
+- **Artefatos:** MP4 `0f006ef5…f9b0a6` (5.286.851 bytes), ZIP `8e11253f…bcd3` e composição
+  `cc36aeab…c9c3` (23 arquivos) preservados.
+- **Cache:** 324.418.224 + 750.651.223 bytes; nenhuma escrita nova; **B29** bloqueado.
+- **Pendências:** autorização de PR/gatilho, CI Windows/Ubuntu verde, aprovações humanas,
+  decisão Arial/Arimo e remoção autorizada dos caches.
+
+## HF-005.4 — desbloqueio final e prontidão de integração (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`; `main` intocada; **sem merge, deploy, publicação,
+  agendamento, PR ou force push**.
+- **Estado:** B28 **CORRIGIDO**; o Chrome completo do sistema é preferido no Windows e o
+  Studio voltou a completar exportação. Detalhe em
+  [../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md](../hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md).
+- **Testes:** teste de ciclo do Studio que falhava passou em 150,252 s; guarda 5/5; suíte
+  `--fast` **486/486, 0 falhas, 0 erros, 0 skips**, 398,024 s, exit 0.
+- **CI:** workflow só `workflow_dispatch`, ainda ausente da branch padrão; sem `gh`, token
+  ou PR autorizado. Windows/Ubuntu **NÃO EXECUTADOS**; não declarar paridade.
+- **Artefatos:** MP4 `reel-v4-hf0052.mp4` (5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`), ZIP `hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) e composição
+  nativa `cc36aeab…c9c3` (23 arquivos) preservados sem novo render.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324.418.224 bytes) e
+  `%USERPROFILE%\.cache\puppeteer` (750.651.223 bytes) são legados fora da raiz;
+  **BLOQUEIO B29** declarado, não removidos por serem compartilhados. Nenhuma escrita nova
+  observada nesta rodada; o cache novo fica em `.workspace`.
+- **Push:** normal, sem force, após os commits seletivos; HEAD local = origin
+  (`git log -1`).
+- **Pendências:** aprovações visual/editorial/comercial, CI Ubuntu/Windows, decisão
+  Arial/Arimo e remoção autorizada dos caches legados.
+
+## HF-005.3 — endurecimento residual RIP-02 e auditoria noturna (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, HEAD de partida `3ee5f40`; `main` intocada;
+  **sem merge, deploy ou publicação**.
+- **RIP-02:** guard por navegador/página, porta loopback exata, `CONNECT`/WS externos
+  negados, preload fail-closed. Testes 5/5, exit 0. Prova real A/B com B recebendo zero
+  requisições, incluindo IPv4, `localhost`, `[::1]`, redirect, iframe e subcomposição.
+- **Adaptador/CLI:** `check` nativo passou com hash `cc36aeab…c9c3` (23 arquivos);
+  `scripts/hf.sh --version` = 0.9.103. `npx hyperframes` fora do wrapper continua sem
+  guarda — risco residual documentado, **BLOQUEADO**.
+- **Ambiente:** removido redirecionamento de `HOME`/`USERPROFILE` que travava o Chrome
+  158; `HYPERFRAMES_CACHE_DIR` confinado em `.workspace`.
+- **Video Studio:** 54 testes, 1 falha, 1 skip; ciclo completo falhava com Chrome
+  `2147483651`, reproduzido com e sem guarda. **RESOLVIDO na HF-005.4** pela preferência
+  pelo Chrome completo do sistema.
+- **Artefatos:** MP4 `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4` (5.286.851 bytes,
+  SHA-256 `0f006ef5…f9b0a6`, 1080×1920/30 fps/24 s/0 áudio) e ZIP
+  `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip` (`8e11253f…bcd3`) preservados;
+  nenhum render novo, composição nativa intocada.
+- **CI:** workflow apenas `workflow_dispatch`; dispatch bloqueado por falta de `gh`,
+  token e senha e por o workflow ainda não existir na branch padrão.
+  Windows/Ubuntu **NÃO EXECUTADOS**.
+- **Regressão `--fast`:** **486 testes, 0 falhas, 0 erros, 0 skips**, 486/486 em 396,352 s,
+  exit 0 (`.workspace/logs/hf005/hf0053-suite-full2.log`). A referência HF-005.2 foi
+  486/0/0/1 em 399,9 s. O caso forçado completo do Studio continuava vermelho por Chrome
+  (`2147483651`) **naquela rodada**; foi resolvido na HF-005.4, conforme acima.
+- **Cache externo:** `%USERPROFILE%\.cache\hyperframes` (324 MB) e
+  `%USERPROFILE%\.cache\puppeteer` (751 MB) são legados fora da raiz; **BLOQUEIO**
+  declarado, não removidos por serem compartilhados. O cache novo é confinado por
+  `HYPERFRAMES_CACHE_DIR`.
+- **Push:** tentado após `c9c27ef`, `690f0df` e `b11d41c`; ficou **BLOQUEADO** por
+  credencial (`SEC_E_NO_CREDENTIALS`, exit 128) naquela rodada. **RESOLVIDO na HF-005.4**
+  com push normal, sem force; HEAD local = origin (`git log -1`).
+- **Pendências:** aprovações humana/editorial/comercial, viewport interativo do Studio,
+  Ubuntu/CI e decisão Arial/Arimo. A exportação do Studio foi desbloqueada na HF-005.4.
+
+## HF-005.2 — correção visual, RIP-02 e regressão final (29/11/2026)
+
+- **Branch/base:** `codex/hyperframes-hardening-hf005`, worktree
+  `<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`; `main` `7f1c7ff` é ancestral;
+  **não integrada à main, sem merge, deploy ou publicação**.
+- **Visual:** cena 4 restaura Cliente, Serviço, Profissional/Mariana Silva e horário,
+  com faixa e chips na área segura; cena 1 move o sublinhado abaixo dos descendentes.
+  `check` 0 erros/0 avisos e frames do MP4 final inspecionados.
+- **RIP-02:** prova de execução no projeto nativo e no gerado, com proxy de negação e
+  preload Node; controle positivo 200 e fetch/XHR/CSS/img/script/import/redirect/WS/
+  iframe/beacon bloqueados. O adaptador é obrigatório para a guarda; o CLI direto não a
+  instala. Loopback permanece alcançável por desenho.
+- **Hash nativo:** `cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3`,
+  23 arquivos; allowlist revisada tecnicamente, sem aprovação anterior herdada.
+- **MP4:** `.workspace/tmp/hf005/output/reel-v4-hf0052.mp4`, 5.286.851 bytes, SHA-256
+  `0f006ef5…f9b0a6`, H.264 1080×1920/30 fps/24 s/0 áudio. O MP4 HF-004.1 foi preservado.
+- **Pacote interno:** `.workspace/tmp/hf005/hf0052-reel-v4-delivery.zip`, 5.753.733 bytes,
+  SHA-256 `8e11253f…bcd3`, 6 entradas, sem SRT; player e `verificacao.json` inclusos.
+- **B25:** fixtures em `.workspace/tmp`; suíte não altera arquivos canônicos.
+- **Regressão:** 486 testes, 0 falhas, 0 erros, 1 skip, exit 0; 485/486 aprovados em 399,9 s (`hf0052-suite-final.log`).
+- **Push:** commits seletivos e documentais na `origin/codex/hyperframes-hardening-hf005`, sem force; local = remoto (conferir `git log -1`).
+- **Pendências:** aprovações humana/editorial/comercial, Ubuntu/CI (B21), Arial/Arimo (B06).
+
+## HF-004.1 — entrega técnica da Creative Engine e campanha v4 (28/11/2026)
+
+- **Branch/base:** `codex/hyperframes-creative-hf004`, worktree
+  `<RAIZ>/.workspace/worktrees/hf004`, base `75f8ca9add3c9f41703f9444610514c3939efef0`;
+  **não integrada à main, sem merge**.
+- **Reel:** projeto nativo com hash
+  `db2ffe0ac8fcc7060df57688a60f5b5eadde6cf3ccd198b3b5305cb7dcd4d1c4` e 23 arquivos;
+  MP4 canônico técnico `058c88277ac669d2edebacd26866137316f8dabc1bcdbd195abff8e6b6fa7dff`,
+  H.264 1080×1920 30 fps, 24 s, zero áudio.
+- **Stills:** post 4:5 e quatro cards 1:1 regenerados offline após corrigir oclusão e
+  fetch de fontes; cinco checks/snapshots aprovados e PNGs inspecionados. Aceite humano
+  permanece pendente.
+- **Studio:** inventário, snapshot, staging, divergência, persistência e linhagem
+  implementados; E2E nativo `ok=true`, incluindo SRT 400/404, ZIP sem SRT e invalidação
+  de revisão após mutação. Cliques/capturas visuais seguem bloqueados por viewport
+  nativo indisponível.
+- **Testes:** 75 testes, 0 falhas, 1 skip de symlink por privilégio Windows, exit code 0
+  (`regression-native-08.log`, `OK (skipped=1)`). B11 resolvido: leitura de subprocesso
+  com `encoding="utf-8", errors="replace"`; nenhum `UnicodeDecodeError` no log final.
+  Smoke, adapter-smoke, determinismo, skills e registry verdes.
+- **Pacote:** ZIP preliminar de 153 entradas extraído e aprovado nos 15 itens, hashes,
+  CRC, zero áudio e check offline. ZIP final `hyperframes-hf004-1-campaign-v4-final.zip`
+  deve ser gerado do HEAD commitado; hash e veredito externos ao ZIP.
+- **Próxima ação segura:** titular revisar a versão exata e decidir aceite/ajustes;
+  depois decidir Arial/Arimo. Commits/push não autorizam merge,
+  publicação, agendamento ou deploy.
+- **Fonte completa:** [../hyperframes-criativo/HANDOFF.md](../hyperframes-criativo/HANDOFF.md),
+  [BACKLOG](../hyperframes-criativo/BACKLOG.md) e
+  [EVIDENCIAS](../hyperframes-criativo/EVIDENCIAS.md).
+
+## HF-003.6/HF-003.7 — recuperação segura e revisão visual (28/11/2026)
+
+- **Branch/commit:** `codex/hyperframes-core-migration`, worktree
+  `<RAIZ>/.workspace/worktrees/hf001`, commit técnico
+  `b7b86f6e21bcaa1d8fbc79bd107e56968039ac81`; **sem merge na main**.
+- **Motor:** HyperFrames preferencial somente para trabalho novo sem escolha
+  explícita e tenant pronto; `frame.md` + `brand-kit.json` + `guardrails.json` são
+  obrigatórios. FFmpeg continua default legado/fallback. Nenhum tenant foi alterado,
+  nenhum arquivo fictício criado e `autoPublish` permanece falso.
+- **Concorrência:** prova2 verde, complementar à prova original; dois lotes
+  independentes, lease serial, isolamento de entregas/snapshots, falha e
+  cancelamento isolados.
+- **Testes da recuperação:** fila 9/9, mídia 44/44 e templates 6/6, todos em
+  primeiro plano, exit 0, TEMP dentro de `<RAIZ>/.workspace/tmp/hf0036-tests`.
+- **Pacote definitivo:** `hf-piloto-001-revisao-visual-hf0036.zip` em
+  `<RAIZ>/.workspace/worktrees/hf001/.workspace/archives/hyperframes-hf001/`;
+  6.380.951 bytes; SHA-256
+  `b7b8d7102f21570a4ba041737df7447f98804ad7c8d661055d9ada82b4cc63d3`.
+  ZIP não refeito: CRC, 28 hashes, 23 referências e quatro vídeos sem áudio
+  revalidados; HTML abriu com os players carregados e sem rede externa.
+- **Limitação:** navegador interno sem viewport visível; não houve captura visual.
+  O pacote continua **sem aprovação estética** e não é campanha publicada.
+- **Incidente:** saída externa da tarefa interrompida e dez logs concluídos foram
+  preservados em `.workspace/logs/hf0036/incidente-portabilidade/` e removidos
+  externamente. Sete placeholders vazios e temporários automáticos
+  `%TEMP%/qoder-bash-owner-*`/`qoder-*-cwd` permaneceram sem remoção por estado ou
+  propriedade incertos; exceção operacional documentada, sem alterar configuração
+  global.
+- **Próxima ação segura:** titular revisar o ZIP/HF-003.6 e decidir aceite ou
+  ajustes estéticos. PRs, gate e merge continuam dependentes de autorização
+  específica; não publicar, agendar ou fazer deploy. Evidência completa em
+  [../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md#hf-0036hf-0037--fechamento-técnico-pacote-visual-e-recuperação-segura-28112026).
+
+## Operação Master HF-001 — migração HyperFrames (em execução, 27/11/2026)
+
+- **Objetivo:** promover o HyperFrames a motor principal de composição/renderização
+  audiovisual, preservando a fábrica como orquestração + inteligência editorial +
+  governança. Decisão canônica:
+  [MKT-VIDEO-003](../decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md);
+  documentação da migração em [../migracao-hyperframes/](../migracao-hyperframes/README.md).
+- **Branch:** `codex/hyperframes-core-migration` (worktree
+  `<RAIZ>/.workspace/worktrees/hf001`), base `codex/operacao-resultado-26` `3cf2fdc`
+  (= `main` `7f1c7ff` + 6 commits, incluindo `tenants/marca-salao/frame.md` e o fix
+  VIDEO CLEAN do Studio). Commits da op26 foram enviados ao remoto para preservar o
+  `frame.md` entre estações.
+- **Concluído:** F0 auditoria Git; F1/F2 inventários + matriz + MKT-VIDEO-003 +
+  notas datadas em MKT-VIDEO-001/MKT-PIPELINE-001; F3 runtime HyperFrames **0.9.103
+  pinado** em `renderers/hyperframes/` (commit `89ef85f`) com caches confinados em
+  `<RAIZ>/.workspace/tmp/hf001/` via wrappers (`hf.sh`/`hf-project.sh`/`config/env.sh`)
+  e smoke verde (h264 1080×1920, ~10 s, **0 streams de áudio**); F4 skills atualizadas
+  pelo procedimento oficial (commit `5d4465c`, 25 skills, lock v2 upstream `cfaefdc`);
+  F15/F16 docs de atualização/rollback.
+- **Incidente corrigido:** primeira instalação gravou caches npm+Chrome (823 MB) em
+  `/.workspace` fora de `<RAIZ>` (bug de caminho Windows no env); movidos para dentro
+  da raiz, env corrigido com case `[A-Za-z]:[/\\]*` + sanity check; vazamento
+  verificado e eliminado. Detalhe em
+  [../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md).
+- **Concluído (até 27/11/2026):** F0 auditoria Git; F1/F2 inventários + matriz +
+  MKT-VIDEO-003; F3 runtime **0.9.103 pinado** (commit `89ef85f`, caches confinados
+  em `<RAIZ>/.workspace/tmp/hf001/` via wrappers, smoke verde 0 áudio); F4 skills
+  (commit `5d4465c`, 25 skills, lock v2 `cfaefdc`); PR A docs (commit `3fca35a`);
+  F6 adaptador (`renderers/hyperframes/adapter/` + `tools/render_hyperframes.py`,
+  smoke verde, decisão CLI); F7/F8 Studio+fila (commit `8ceb8d5`, prova HTTP verde);
+  F9/F10 templates por `narrativeFunction` + stills PNG (commit `f06c355`); F12
+  piloto HF-PILOTO-001 (commit `eabb13c`; post/carrossel/reel reais verificados);
+  F13 pacote de revisão montado (`review.html` + relatórios + comparação v2 × HF +
+  re-render byte-idêntico de 40,7 s) — **aprovação estética pendente do titular**;
+  F14 smokes + determinismo dedicado verdes, duas falhas herdadas da base provadas
+  como pré-existentes, workflow rascunho `hyperframes-validation.yml`
+  (dispatch-only, workflows ativos intocados); F15/F16 docs de
+  atualização/rollback; F17 varreduras de segurança com saída real (nenhum segredo
+  no código novo/piloto/entregas; nenhum comando de nuvem); **F18 concluída com
+  bloqueio registrado**: branch completa enviada (9 commits de fase + fechamento,
+  **sem merge**), PRs A/B/C/D mapeados por faixa de commits com link manual
+  (`gh` ausente, exit 127), relatório master A–AD versionado em
+  [../migracao-hyperframes/RELATORIO-MASTER.md](../migracao-hyperframes/RELATORIO-MASTER.md).
+- **Pendente (decisões do titular, na ordem):** (1) revisão humana do pacote F13
+  (`<RAIZ>/.workspace/tmp/hf-piloto-001/revisao/review.html`) — aceite/ajuste
+  estético; (2) criação formal dos PRs A/B/C/D em rascunho (gh/token) e eventual
+  merge, somente com autorização explícita; (3) decisão sobre a promoção do gate
+  rascunho a push/PR; (4) correção das falhas herdadas (linha Op 24–26 / PR #35)
+  para o CI verde dos PRs C/D; (5) reconciliações pós-integração
+  (`skills-lock.json` v2; `platform/README.md`). Detalhe na seção AC do
+  RELATORIO-MASTER.
+- **Restrições vigentes:** sem merge para `main`, sem publicação/agendamento, sem
+  serviços pagos/nuvem, templates históricos intocados, fábrica legada congelada,
+  VIDEO CLEAN em toda produção nova, `autoPublish: false`.
+- **Próxima ação segura:** a operação está encerrada na branch. Ao retomar,
+  conferir `git status`/`git log` da worktree hf001 e o estado do remoto, **ler a
+  seção AC do
+  [../migracao-hyperframes/RELATORIO-MASTER.md](../migracao-hyperframes/RELATORIO-MASTER.md)**
+  e aguardar/executar somente a decisão do titular (revisão F13, PRs, gate,
+  merge). Nenhuma implementação adicional foi autorizada.
+
+## Operação HF-003.5 — concorrência, seletor visual e exportação HyperFrames pela interface (28/11/2026)
+
+Seção aditiva; **não integrada à `main`**, sem merge/deploy/publicação. Branch
+`codex/hyperframes-core-migration`, worktree `<RAIZ>/.workspace/worktrees/hf001`.
+Evidência completa em
+[../migracao-hyperframes/EVIDENCIAS.md](../migracao-hyperframes/EVIDENCIAS.md#hf-0035--concorrência-da-fila-seletor-visual-e-exportação-hyperframes-pela-interface-28112026).
+
+- **Cinco estados mantidos separados (não confundir):** (1) backend HyperFrames
+  funcionando; (2) frontend do Studio funcionando; (3) integração visual do
+  HyperFrames funcionando; (4) exportação HyperFrames comprovada **pela interface**;
+  (5) qualidade estética **pendente do titular**. Os itens 1–4 têm prova executada
+  nesta seção; o item 5 não foi avaliado.
+- **Fila (concorrência, item 1 do brief):** nova prova
+  `tools/ci_hyperframes_concurrency_proof.py` verde — dois trabalhos submetidos
+  simultaneamente com a mesma `idempotencyKey` convergiram em **um lote**
+  (`batch-b8d4644130`, 2/2 completed), lease de executor **negada** a um rival,
+  **1 tentativa por item**, isolamento de `outputDir`, cancelamento de item pendente
+  (`CANCELLED_BY_USER`) e recusa de cancelamento de item `running`, manifesto
+  `hyperframes` sem SRT, snapshot congelado com `renderer.adapter=hyperframes` e
+  `tenantId=marca-salao`. Regressão: `ci_hyperframes_queue_proof.py` e
+  `ci_studio_queue_proof.py` verdes (5/5). Fila de produção **preservada**
+  (51 itens, 0 interrupted).
+- **Seletor visual (item 2 do brief):** `tools/studio/index.html`,
+  `tools/studio/app.js` e `tools/studio/style.css` ganharam o controle **Motor**
+  (HyperFrames / FFmpeg (legado)) na barra do trabalho ativo, gravando por
+  `/api/works/renderer/save`. **Nenhum trabalho antigo troca de motor automaticamente.**
+- **Exportação pela interface (itens 3 e 4 do brief):** `Studio.start_export` passou a
+  honrar `renderer.adapter` (antes usava sempre FFmpeg). Trabalho novo
+  `hf005-interface-proof-v2` criado, configurado, pré-visualizado, enfileirado,
+  renderizado, aprovado e empacotado **por controles visuais**: manifesto
+  `adapter/renderer = hyperframes`, `captionsMode: clean`, MP4 **h264 1080×1920 30 fps
+  14,0 s com 0 streams de áudio** (ffprobe independente), sha
+  `c562d4668098ab0f…9573fd3`, ZIP de entrega gerado.
+- **Persistência:** backend reiniciado (PID 12332 → 14380); trabalho, seletor
+  **HyperFrames** e fila reabrem sem itens `running`/`interrupted`.
+- **Limitação registrada:** navegador interno sem viewport visível
+  (`NATIVE_BROWSER_VIEWPORT_UNAVAILABLE`) — fluxo testado por script no DOM e
+  snapshot estrutural, **sem captura visual e sem aprovação estética**.
+- **Próxima ação segura:** aguardar decisão do titular (revisão estética, PRs,
+  merge). Nada foi publicado, agendado ou integrado.
+## Operação Resultado 22 — correção FFmpeg/CI Ubuntu (27/11/2026)
+
+- **Causa raiz:** o build `6.1-static` (johnvansickle) que o
+  `FedericoCarboni/setup-ffmpeg@v2` instala no Ubuntu não inclui `drawtext`;
+  Windows (6.1-full gyan) e local (9.1-essentials gyan) incluem.
+- **Código:** `tools/editorial_compose.py` com `has_filter()` (cache por
+  binário) + fallback ASS (`subtitles` + `fontsdir`); `run_ffmpeg` captura
+  4000 caracteres do stderr; novo teste `test_fallback_ass_sem_drawtext`.
+  Workflow inalterado (gates preservados).
+- **Verificações:** `test_editorial_compose_render` 4/4; suítes relacionadas
+  112/112 OK (REQUIRE_RENDER=1, 926 s); fallback validado por ffprobe (sem
+  áudio, h264/yuv420p, 360x640, 2,0 s) e reprodutibilidade byte-idêntica.
+- **Branch:** `feat/ns001-studio-bella-v2` (worktree `.workspace/worktrees/ns001v2`),
+  PR #33 em rascunho; **sem merge/publicação**.
+- **Próxima ação:** conferir CI Ubuntu e Windows no novo SHA do PR #33; depois,
+  revisão editorial da NS-001 v2.8 pelo titular.
+
+## Operação VIDEO CLEAN — padrão audiovisual + NS-001 v2.8 (26/11/2026)
+
+- **Decisão vigente:** MKT-VIDEO-002 (`docs/decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md`)
+  — vídeo sem áudio e sem legendas narrativas queimadas; SRT somente por pedido
+  expresso; narração TXT separada obrigatória; textos editoriais preservados; espaço
+  da antiga banda de legendas reaproveitado; campanhas antigas intactas.
+- **Branch:** `feat/ns001-studio-bella-v2` (worktree `.workspace/worktrees/ns001v2`),
+  PR #33 em rascunho; **sem merge/publicação**.
+- **Código:** `--clean` retrocompatível em `render_local.py`/`render_pipeline.py`/
+  `produce_video.py` (default `False` = legado com legenda+SRT). Contrato TS e
+  fábrica legada inalterados. Testes novos: `CleanModeContractTest`,
+  `test_20_clean_render_sem_srt_e_sem_legendas_queimadas`, `TestVideoCleanV28`.
+- **NS-001 v2.8:** manifesto/pedido/relatório em
+  `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v28/`; fontes reutilizadas
+  da v2.7; narração em `04-legendas/ns001_roteiro_001_v28_studio_bella_narracao.txt`.
+  Entrega local em `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/entrega/`
+  (3 MP4 idênticos sha `8e2406f7…`, player, QC, ZIP; **sem SRT**).
+- **Verificações:** 0 faixas de áudio; banda antiga 100% fundo limpo; correlação
+  ≥ 0,9977; OCR dos destaques OK; áreas seguras 0 violações; smoke 415/416 (falha
+  ambiental pré-existente). Suíte render completa: **93/93 OK, 0 falhas, 0 skips**;
+  evidência em `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/qc/testes-render.json`.
+- **Próxima ação do titular:** revisar a v2.8 no player (`review.html`), decidir
+  aprovação/ajuste e autorizar (ou não) merge do PR #33 e publicação manual.
+- **Restrições respeitadas:** nada fora de `<RAIZ>`; `.workspace/` local não
+  versionado; v2.7 e histórico preservados; Salão02 não tocado; sem recaptura.
+
+## Operação Resultado 03 — NS-001, distribuição manual e mensuração real (24/11/2026)
+
+- **Base:** `main` @ `bcabc00`. Registros versionados em
+  [`02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/`](../../02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md)
+  e [`docs/historico/2026-11-24-operacao-resultado-03-ns001.md`](../historico/2026-11-24-operacao-resultado-03-ns001.md).
+- **Gate de publicação reprovado; nada publicado/agendado.** A Resultado 02 aprovou editorialmente a
+  produção e gerou vídeo real de revisão (47 s, 0 áudio) na branch `feat/ns-001-resultado02-producao`
+  @ `5412db4` (worktree `.workspace/worktrees/ns001-resultado02`, **integrada na main via merge
+  `7e9c41c` em 24/11/2026**, autorizado pelo titular). Publicação,
+  decisão 7 (CTA/destino/bio/UTM) e revisão humana seguem pendentes.
+- **Destino reprovado** no teste renderizado (desktop+celular): site exibe "Meu Salão", jornada de
+  marketplace/assinatura incompatível com o CTA e claims proibidos/sem evidência. Bloqueio de
+  publicação registrado; site não alterado.
+- **Recomendação única:** C — ajustar CTA ou destino antes da próxima campanha. NS-002 não iniciada.
+  Ciclo **pendente** até publicação manual efetiva do titular.
+- **Próxima ação do titular:** decidir nome público/destino, assinar decisão 7, conferir bio IG +
+  mecanismo Shorts, revisar a peça v1 e autorizar publicação manual. (Integração da branch de
+  produção já realizada: merge `7e9c41c`.)
+
+## Operação Finalização — PR #29 com CI verde (24/11/2026)
+
+- **Branch:** `fix/release-check-portabilidade` @ **`6b81d33`** (push em `origin`); base `main` @ `423f720`. PR #29 **em rascunho**, sem merge/deploy/publicação.
+- **Cadeia de correções desta rodada:**
+  1. `7615c63` — `test_derivative_formats.test_09` exigia `.workspace/archives` local (ausente em checkout limpo); trocada por asserção de resolução determinística. Resolveu o step 10 do CI.
+  2. `6b81d33` — fixture do E2E do Studio (`_prepare_isolated_workspace` em `tools/tests/test_campaign_studio_e2e.py`) copiava só `tools/`+`platform/`; sem `tenants/` o preflight bloqueava (`nenhum tenant disponivel para o preflight`, `video_studio.py:850`). Agora copia também `tenants/`, `schemas/`, `02-reels-shorts/`, `01-insta-stories/`, `04-legendas/` (contrato de `test_studio_work_backup._copy_repo_subdirs`). +12 linhas, só fixture; produção intacta.
+- **Verificação local:** E2E Studio `REQUIRE_RENDER=1` 2 testes OK (render real, ZIP, backup/restauração); 169 testes render + 36 backup OK; step 10 combinado 416 OK; `release_check.py --json` completo **com TypeScript** → 9/9 gates ok, exit 0.
+- **CI verde (SHA `6b81d33`):** runs [45387139303](https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45387139303) e [45387127507](https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45387127507) — Ubuntu e Windows `success`, 41 steps cada, render obrigatório e provas E2E incluídos.
+- **Evidências locais:** `.workspace/logs/pr29-finalizacao/checkpoint-B.md` (causa raiz, reprodução, níveis 1-4) e `.workspace/tmp/repro-ci/` (logs de reprodução, lotes e release).
+- **Próxima etapa:** Etapa 2 — homologação operacional/editorial da NS-001. Diagnóstico somente-leitura em `.workspace/logs/pr29-finalizacao/diagnostico-ns001-etapa2.md`: briefing v0.3 em validação, roteiro rascunho, capturas fixture, UTMs `aguardando_aprovacao_titular`, nada autorizado para gravação/publicação. **Aprovação explícita do titular necessária.**
+- **Restrições respeitadas:** nada fora de `<RAIZ>`; `.workspace/` local não versionado; nenhum trabalho de outra sessão descartado; PR em rascunho.
+
+## Etapa 1 — estabilização do release (correção final do gate 8, 23/11/2026)
+
+- **Branch:** `fix/release-check-portabilidade` @ `de91076` (push em `origin`); base `main` @ `423f720`. Arquivos temporários em `.workspace/` (não versionados).
+- **O que foi feito (commit `de91076`, posterior a `1149a03`):**
+  1. Reproduzida a falha do gate 8 em condições de CI: com o FFmpeg vindo do PATH num diretório `bin/` (como no runner), `test_09_ffmpeg_ausente` falhava com `AssertionError: True is not false` — o filtro de PATH por nome de pasta só funcionava na estação (pasta portátil `ffmpeg`).
+  2. `test_09_ffmpeg_ausente` agora remove do PATH apenas a entrada que expõe o ffmpeg real (`shutil.which`), preservando as demais; funciona no runner e na estação.
+  3. `test_25_ffprobe_metadata_encontra_ffprobe_real` usa a descoberta efetiva (PATH ou cópia portátil) sem mock; com `REQUIRE_RENDER=1` e nenhum ffprobe, falha em vez de skipar.
+  4. `test_executive_summary.test_23` gera relatórios e portal em sandbox próprio, sem apagar `.workspace/reports/<tenant>/` compartilhado.
+  5. `test_release_audit` 25/26 e `test_run_tests.test_17` usam fixtures sintéticas de archives, sem depender de acervo real não versionado da estação.
+- **Verificação local (Windows, PATH estilo runner, Python 3.13.15):** `release_check.py --skip-ts --json` **9/9 gates, exit 0**; `unit_tests` **456/456 passed / 0 failed / 0 errors / 0 skipped**; `workspace_doctor` ok (ffmpeg/ffprobe origem `PATH`); módulos doctor 51/51; `tenant_validator`, `factory_cli`, `utm_simulator`, `release_audit --strict` (8/8), E2E e `git diff --check` aprovados.
+- **CI (desfecho em 24/11/2026):** runs `45257399186`/`45257382687` (SHA `de91076`) falharam no step 10 por `test_derivative_formats.test_09` (dependência de `.workspace/archives` local) — corrigido em `7615c63`; gate 8 passou. Desfecho completo na seção de 24/11/2026 no topo (CI verde em `6b81d33`).
+- **Pendente (resolvido em 24/11/2026):** CI verde confirmado nos dois sistemas; PR #29 segue em rascunho (https://github.com/Jonatasbottaro/marcasalao-marketing/pull/29) aguardando revisão/integração do titular. Não merge, não publicar redes sociais, não deploy.
+- **Restrições respeitadas:** nada fora de `<RAIZ>`; `.workspace/` local e não versionado; nenhuma branch/trabalho de outra sessão excluído.
+
+## Etapa 1 — estabilização do release (concluída com êxito, 23/11/2026)
+
+- **Branch:** `fix/release-check-portabilidade` @ `eb3c064` (push em `origin`); base `main` @ `423f720`. Arquivos temporários em `.workspace/` (não versionados).
+- **O que foi feito:**
+  1. Instalado ffmpeg/ffprobe portátil via `tools/bootstrap_ffmpeg.py` em `<RAIZ>/.workspace/tools/ffmpeg/` (ffmpeg 9.1-essentials, validado com `-version`), sem instalação global.
+  2. Testada descoberta de binários reais (PATH e portátil) no `workspace_doctor.py`; teste 09 (`ffmpeg_ausente`) ajustado para isolar PATH de poluição global.
+  3. Adicionados testes 25 (`_ffprobe_metadata` com ffprobe real via PATH) e 26 (retorna `None` sem ffprobe) em `tools/tests/test_workspace_doctor.py`. 26/26 testes OK isolados.
+  4. `python tools/release_check.py --json` (sem `--skip-ts`): **9/9 gates aprovados**, exit code 0 (higiene_git, typescript, tenant_validator, editorial_qa, workspace_doctor, release_audit, bundling, unit_tests `--fast` com 453 passed / 0 failed / 0 errors / 3 skipped, e2e OK).
+  5. Gate 8 corrigido: 5 testes condicionados à ausência de `.workspace/archives/`/`.workspace/reports/` pulam (skip) quando o estado da estação não tem esses arquivos locais não versionados; cada módulo passa isoladamente e no suíte completo.
+  6. Worktree órfão não registrada em `.workspace/worktrees/fix-release-check-portabilidade/` removida.
+  7. Commit `eb3c064` e push feitos na branch `fix/release-check-portabilidade`.
+- **Pendente:** criar PR em rascunho contra `main` (link manual: https://github.com/Jonatasbottaro/marcasalao-marketing/compare/main...fix/release-check-portabilidade?expand=1; `gh` não instalado e sem `GITHUB_TOKEN`); consultar GitHub Actions (Ubuntu + Windows) após o PR; corrigir falhas relacionadas à alteração, se houver.
+- **Restrições respeitadas:** não merge, não publicar redes sociais, não deploy, não excluir branches/trabalhos de outras sessões, nada fora de `<RAIZ>`, `.workspace/` local e não versionado.
+
+## Última tarefa relevante — consolidação documental (22/11/2026)
+
+- **Base utilizada:** `main` @ `05ca7fa10209c648c5ea9cfb5d8a358214c8c396`; trabalho isolado
+  na worktree `<RAIZ>/.workspace/worktrees/consol-doc`, branch
+  `docs/consolidacao-documental-2026-11-22`, **sem commit** (integração exige autorização
+  própria). `origin/main` local = `276ee41`, possivelmente desatualizado.
+- **Mudanças realizadas:** somente documentação — entrada central `docs/README.md`;
+  `docs/governanca/{DOCUMENTACAO,MAPA-DOCUMENTAL}.md`; atualização de
+  `docs/contexto/{README,ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md`, `README.md` raiz,
+  `CLAUDE.md`, `WORKFLOW.md`, `docs/arquitetura-fabrica.md`,
+  `docs/guia-operacional-titular.md`, `docs/guia-novo-nicho.md`; banners históricos em
+  `contexto_projeto.md`, `contexto_projeto_6.md`, `docs/decisoes/*`,
+  `docs/planejamento/TEMPORAL-{01,02}-*.md`; relatório
+  `docs/auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md`. Nenhum arquivo movido ou apagado.
+- **Validações realmente executadas:** somente leitura — varredura de links relativos,
+  conferência de contagens por tuplas/código, `git status`/`diff`, contenção de caminhos por
+  realpath. **Nenhum teste, gate, render ou CLI do projeto foi executado.**
+- **Alterações pendentes de outras sessões:** no checkout principal, a sessão concorrente
+  commitou a Etapa 14 (`5058a94`, `05ca7fa`) e alternou a branch para `main`; ao início
+  desta tarefa havia edições não commitadas em `tools/tests/test_run_tests.py` e
+  `test_tenant_scaffolder.py`, depois commitadas por aquela sessão. Nada disso foi tocado
+  aqui.
+- **Próxima ação segura:** revisar o diff da branch documental e decidir integração
+  (autorização própria); em seguida atacar P1 do backlog em
+  [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md) (E2E de 8 domínios e scaffolder fail-closed),
+  cada um com autorização e execução de gate identificada por SHA/data.
+- **Limites:** esta consolidação não autoriza implementar backlog, produzir mídia,
+  publicar/agendar, limpar `.workspace/` ou remover worktrees. A worktree com mudanças
+  **foi preservada**.
+
+Este arquivo descreve a retomada. Os fatos que mudam ficam em [ESTADO-ATUAL.md](ESTADO-ATUAL.md); as prioridades ficam em [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md). Não copiar suas tabelas para cá.
+
+## 1. Recuperar a referência correta
+
+Leia AGENTS.md e o [índice de contexto](README.md). No computador de trabalho, identifique o clone ou worktree real, a branch, o remoto e as alterações locais.
+
+Comandos de inspeção:
+
+```bash
+git rev-parse --show-toplevel
+git status --short
+git remote -v
+git branch --show-current
+git fetch origin --prune
+git log -8 --oneline
+```
+
+Uma pasta sincronizada sem .git pode conter arquivos úteis, mas não comprova a identidade do commit executado. Preserve alterações locais e use uma cópia isolada quando houver risco de mistura. Atualize por fast-forward somente quando o checkout e a branch permitirem; não descarte trabalho para sincronizar.
+
+Em uma sessão que só tenha a integração do GitHub, leia as mesmas referências no remoto e informe esse limite. Não afirme ter verificado o computador local.
+
+## 2. Comparar o contexto com o Git
+
+- Confira o código da main e a situação real das PRs referenciadas no estado atual.
+- Diferencie código integrado, branch de trabalho e proposta documental.
+- Leia o README da platform do commit em que a tarefa será executada.
+- Confira se a funcionalidade proposta já existe em alguma branch relevante.
+- Quando o snapshot documental estiver antigo, corrija o estado com evidência do remoto; não use uma conversa ou anexo anterior como substituto.
+
+## 3. Escolher uma tarefa e verificar o resultado
+
+Defina um incremento com consumidor e critério de conclusão claros. Use os scripts realmente presentes no package.json da branch; um comando disponível numa PR pode não existir na main anterior à integração.
+
+Para mudanças de código, use instalação pelo lockfile, verificações de tipos e testes apropriados. Para alterações apenas documentais, confira links, referências e coerência factual; não é necessário refazer serviços ou geração de mídia por causa da documentação.
+
+Mantenha distintos:
+
+- resultado observado em execução própria;
+- resultado de CI consultado e vinculado a um HEAD;
+- resultado apenas relatado em documento;
+- hipótese ou ponto ainda não verificado.
+
+## 4. Registrar a passagem
+
+Ao encerrar:
+
+- informe base, branch, commit/PR e arquivos alterados;
+- registre verificações e limitações, incluindo ocorrências ainda sem diagnóstico;
+- atualize ESTADO-ATUAL.md quando o estado técnico mudar;
+- atualize a lista de prioridades somente quando a conclusão alterar a próxima tarefa;
+- preserve as aprovações e os estados dos documentos editoriais.
+
+## Limites da retomada
+
+O handoff é contexto, não uma autorização independente. Continuam valendo o pedido atual e AGENTS.md: produção, dados, publicação, credenciais e memória têm seus próprios limites. Não importar transcrições completas, configurações privadas ou históricos de outros projetos para tentar preencher lacunas.
+## HF-005 — handoff da rodada de hardening (28/11/2026)
+
+Branch `codex/hyperframes-hardening-hf005`, worktree
+`<RAIZ>/.workspace/worktrees/hf005`, base `845b7b5`. Dois commits locais:
+`c4d9828` (código/testes) e o commit documental `docs(hf005)` no HEAD da branch.
+RIP-01 e RIP-03 corrigidos com testes; RIP-02 com guarda fail-closed e prova de
+execução pendente; ACH-01 corrigido preservando a allowlist `db2ffe0a…`.
+
+Bloqueios reais: navegador/render não abrem neste sandbox (`EPERM spawn`) e o push
+falhou com `schannel SEC_E_NO_CREDENTIALS` (exit 128); nada foi contornado.
+Aprovações visual, editorial e comercial seguem pendentes. Fonte canônica:
+[../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md](../hyperframes-criativo/HF-005-RELATORIO-HARDENING.md).

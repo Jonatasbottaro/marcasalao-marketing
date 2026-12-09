@@ -1,0 +1,30 @@
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 400 -
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\r42-n\probe_media.py", line 78, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\r42-n\probe_media.py", line 47, in main
+    proj = rp._http_json('http://127.0.0.1:8811/api/projects/create', 'POST', {
+        'schemaVersion': 1, 'id': 'r42n-probe', 'name': 'Probe', 'locale': 'pt-BR',
+        'timezone': 'America/Sao_Paulo', 'brandTheme': 'marca-salao',
+        'assetRoot': '.workspace/tmp/r42-n', 'outputProfiles': ['instagram-reels-video'],
+    })
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\r42\tools\ci_studio_presets_proof.py", line 50, in _http_json
+    with urllib.request.urlopen(req, timeout=90) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Python315\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Python315\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python315\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Python315\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request

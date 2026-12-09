@@ -1,0 +1,13 @@
+[
+ {
+  "t": "2026-12-02T18:05:24.286520+00:00",
+  "http": 200,
+  "body": {
+   "status": "merged",
+   "details": {
+    "message": "Pull request was merged.",
+    "sha": "a89604c5b5a861e9a2e80a74135e1a876ec038e8"
+   }
+  }
+ }
+]

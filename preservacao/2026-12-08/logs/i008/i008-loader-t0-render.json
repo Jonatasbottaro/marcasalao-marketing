@@ -1,0 +1,29 @@
+{
+  "render": {
+    "test_audio_tts": 9,
+    "test_campaign_proof": 5,
+    "test_campaign_studio_e2e": 2,
+    "test_derivative_formats": 13,
+    "test_editorial_compose_render": 4,
+    "test_factory_cli": 8,
+    "test_multi_format": 12,
+    "test_preset_runner": 19,
+    "test_produce_carousel": 7,
+    "test_produce_v3": 3,
+    "test_produce_video": 18,
+    "test_queue_process_restart": 3,
+    "test_r002_pilot": 5,
+    "test_recording_cuts": 15,
+    "test_render_local": 33,
+    "test_render_pipeline": 39,
+    "test_scene_framing_preview": 4,
+    "test_studio_media": 44,
+    "test_studio_preflight": 5,
+    "test_studio_queue": 12,
+    "test_studio_queue_finalization": 9,
+    "test_studio_templates": 6,
+    "test_studio_video_api": 8,
+    "test_studio_work_backup": 36,
+    "test_video_studio": 55
+  }
+}

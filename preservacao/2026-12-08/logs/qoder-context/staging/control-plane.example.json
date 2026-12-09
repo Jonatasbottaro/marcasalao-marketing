@@ -1,0 +1,17 @@
+{
+  "schema": "qoder-foundation/control-plane@1",
+  "estacao": "medida nesta máquina via git rev-parse --show-toplevel",
+  "finalidade": "Plano de controle da estação para o candidato portável `tools/qoder_continuity.py`. Os UUIDs abaixo são fatos deste computador e deste agendador, não contrato versionado; em outra estação os valores são outros. Este arquivo existe para provar que o mecanismo funciona sem embutir identidade local no código permanente (QODER-05, ETAPA G.1).",
+  "oldAutomationId": "5d018f81-f900-4e98-92f3-77791a119f64",
+  "newAutomationId": "83157160-3b31-4121-8ed6-71270fcf8f30",
+  "legacyLocks": [
+    [
+      ".workspace/tmp/r42/RUN.lock",
+      "automação 5d018f81 (R4.2)"
+    ],
+    [
+      ".workspace/tmp/r42/RUN.lock.orphan-2026-12-07T1111Z.txt",
+      "trava órfã preservada da R4.2"
+    ]
+  ]
+}

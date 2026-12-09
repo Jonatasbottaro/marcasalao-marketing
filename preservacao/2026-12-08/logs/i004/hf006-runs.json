@@ -1,0 +1,46 @@
+[
+ {
+  "id": 46933100048,
+  "name": "Validar render local de prova",
+  "event": "workflow_dispatch",
+  "head_branch": "codex/hf006-trilha-a",
+  "head_sha": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-02T17:23:32Z",
+  "updated_at": "2026-12-02T18:05:24Z"
+ },
+ {
+  "id": 46933056314,
+  "name": "Validar render local de prova",
+  "event": "push",
+  "head_branch": "codex/hf006-hyperframes-production-consolidation",
+  "head_sha": "58b3bafec94e7ffb22de1bb964c424c737886064",
+  "status": "in_progress",
+  "conclusion": null,
+  "created_at": "2026-12-02T17:22:47Z",
+  "updated_at": "2026-12-02T17:23:01Z"
+ },
+ {
+  "id": 46931919520,
+  "name": "Validar render local de prova",
+  "event": "push",
+  "head_branch": "codex/hf006-hyperframes-production-consolidation",
+  "head_sha": "6c3186660bcdd91ae61ba778dbaf6e015dab2f67",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-02T17:08:57Z",
+  "updated_at": "2026-12-02T17:12:32Z"
+ },
+ {
+  "id": 46931293261,
+  "name": "Validar render local de prova",
+  "event": "push",
+  "head_branch": "codex/hf006-hyperframes-production-consolidation",
+  "head_sha": "bf8184ece37d6aabb1bfbbc78e7f7ce0d83eb3d1",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-02T17:04:42Z",
+  "updated_at": "2026-12-02T17:08:21Z"
+ }
+]

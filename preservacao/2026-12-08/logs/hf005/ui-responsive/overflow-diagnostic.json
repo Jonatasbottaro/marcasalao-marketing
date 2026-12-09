@@ -1,0 +1,2475 @@
+[
+  {
+    "name": "Planejamento",
+    "innerWidth": 320,
+    "scrollWidth": 364,
+    "bodyScrollWidth": 364,
+    "offenders": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "inline-check",
+        "text": "Modelo local opcional (/v1/chat/completions)",
+        "left": 43,
+        "right": 364,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "inline-check",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 321,
+            "left": 43,
+            "right": 364
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row planning-mode-row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-planning",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "Planejamento por etapas",
+      "Modo de preenchimento",
+      "Etapa 1 — Ideia original, lacunas e briefing",
+      "O que já está claro",
+      "Lacunas identificadas",
+      "Briefing estruturado",
+      "Perguntas de esclarecimento (Blank Page)",
+      "Afirmações e evidências",
+      "Etapa 2 — Hook, roteiro, cenas, cards e canais",
+      "Opções de hook e gancho ativo",
+      "Cenas do vídeo (IDs preservados no Motion)",
+      "Cards do carrossel",
+      "Textos por canal permitido",
+      "Sugestões de destaque para Motion (opcional)",
+      "Etapa 3 — Diferença e aplicação aos editores",
+      "Histórico de sugestões do planejamento"
+    ]
+  },
+  {
+    "name": "Vídeos",
+    "innerWidth": 320,
+    "scrollWidth": 569,
+    "bodyScrollWidth": 569,
+    "offenders": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "",
+        "text": "ProjectManifest\n          — selecione —[Cadastrado] t-mf-mth — Projeto ficticio multiformato[Cadastr",
+        "left": 43,
+        "right": 569,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "project-select",
+        "cls": "",
+        "text": "— selecione —[Cadastrado] t-mf-mth — Projeto ficticio multiformato[Cadastrado] t-mf-proj — Projeto f",
+        "left": 43,
+        "right": 569,
+        "chain": [
+          {
+            "tag": "SELECT",
+            "id": "project-select",
+            "cls": "",
+            "display": "block",
+            "overflowX": "clip",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TABLE",
+        "id": "profiles-table",
+        "cls": "",
+        "text": "UsarPerfilDestinoResoluçãoFPSAllowlistExportação local",
+        "left": 43,
+        "right": 518,
+        "chain": [
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 320,
+            "left": 0,
+            "right": 320
+          }
+        ]
+      },
+      {
+        "tag": "THEAD",
+        "id": "",
+        "cls": "",
+        "text": "UsarPerfilDestinoResoluçãoFPSAllowlistExportação local",
+        "left": 43,
+        "right": 518,
+        "chain": [
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "UsarPerfilDestinoResoluçãoFPSAllowlistExportação local",
+        "left": 43,
+        "right": 518,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "FPS",
+        "left": 303,
+        "right": 349,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 45,
+            "left": 303,
+            "right": 349
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Allowlist",
+        "left": 349,
+        "right": 424,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 76,
+            "left": 349,
+            "right": 424
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Exportação local",
+        "left": 424,
+        "right": 518,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 94,
+            "left": 424,
+            "right": 518
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          }
+        ]
+      },
+      {
+        "tag": "TBODY",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 43,
+        "right": 518,
+        "chain": [
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "TABLE",
+            "id": "profiles-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 475,
+            "left": 43,
+            "right": 518
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-project",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "",
+        "text": "Exemplo\n            marca-salao-motion.video-request.jsonmarca-salao-ns-001-p001.video-request.jsonm",
+        "left": 43,
+        "right": 342,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 299,
+            "left": 43,
+            "right": 342
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "DETAILS",
+            "id": "",
+            "cls": "advanced-paths",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-draft",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "example-select",
+        "cls": "",
+        "text": "marca-salao-motion.video-request.jsonmarca-salao-ns-001-p001.video-request.jsonmarca-salao-ns-002-p0",
+        "left": 43,
+        "right": 342,
+        "chain": [
+          {
+            "tag": "SELECT",
+            "id": "example-select",
+            "cls": "",
+            "display": "block",
+            "overflowX": "clip",
+            "width": 299,
+            "left": 43,
+            "right": 342
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 299,
+            "left": 43,
+            "right": 342
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "DETAILS",
+            "id": "",
+            "cls": "advanced-paths",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          }
+        ]
+      },
+      {
+        "tag": "TABLE",
+        "id": "media-table",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-media",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 320,
+            "left": 0,
+            "right": 320
+          }
+        ]
+      },
+      {
+        "tag": "THEAD",
+        "id": "",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-media",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-media",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Licença",
+        "left": 266,
+        "right": 336,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 70,
+            "left": 266,
+            "right": 336
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 336,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 18,
+            "left": 336,
+            "right": 354
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          }
+        ]
+      },
+      {
+        "tag": "TBODY",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "sec-media",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-video",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "1. Projeto e destinos compatíveis com Vídeo",
+      "2. Dados do vídeo (VideoRequest v1)",
+      "3. Mídias (cadastro reutilizável do trabalho)",
+      "4. Cenas ordenadas e enquadramento por destino",
+      "5. Prévia da montagem e planejamento (sem áudio)",
+      "6. Exportação",
+      "7. Entrega — última tentativa e entrega válida"
+    ]
+  },
+  {
+    "name": "Carrosséis",
+    "innerWidth": 320,
+    "scrollWidth": 569,
+    "bodyScrollWidth": 569,
+    "offenders": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "",
+        "text": "ProjectManifest — selecione —[Cadastrado] t-mf-mth — Projeto ficticio multiformato[Cadastrado] t-mf-",
+        "left": 43,
+        "right": 569,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-carousel",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "c-project-select",
+        "cls": "",
+        "text": "— selecione —[Cadastrado] t-mf-mth — Projeto ficticio multiformato[Cadastrado] t-mf-proj — Projeto f",
+        "left": 43,
+        "right": 569,
+        "chain": [
+          {
+            "tag": "SELECT",
+            "id": "c-project-select",
+            "cls": "",
+            "display": "block",
+            "overflowX": "clip",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 526,
+            "left": 43,
+            "right": 569
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "",
+        "text": "Exemplo marca-salao-carousel.carousel-request.jsonmultitrack-hub-carousel.carousel-request.json",
+        "left": 43,
+        "right": 347,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 304,
+            "left": 43,
+            "right": 347
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "DETAILS",
+            "id": "",
+            "cls": "advanced-paths",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "c-example-select",
+        "cls": "",
+        "text": "marca-salao-carousel.carousel-request.jsonmultitrack-hub-carousel.carousel-request.json",
+        "left": 43,
+        "right": 347,
+        "chain": [
+          {
+            "tag": "SELECT",
+            "id": "c-example-select",
+            "cls": "",
+            "display": "block",
+            "overflowX": "clip",
+            "width": 304,
+            "left": 43,
+            "right": 347
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 304,
+            "left": 43,
+            "right": 347
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "DETAILS",
+            "id": "",
+            "cls": "advanced-paths",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          }
+        ]
+      },
+      {
+        "tag": "TABLE",
+        "id": "c-media-table",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-carousel",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 320,
+            "left": 0,
+            "right": 320
+          }
+        ]
+      },
+      {
+        "tag": "THEAD",
+        "id": "",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-carousel",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "IdTipoCaminhoOrigemLicença",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Licença",
+        "left": 266,
+        "right": 336,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 70,
+            "left": 266,
+            "right": 336
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 336,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 18,
+            "left": 336,
+            "right": 354
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          }
+        ]
+      },
+      {
+        "tag": "TBODY",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 43,
+        "right": 354,
+        "chain": [
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "TABLE",
+            "id": "c-media-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 311,
+            "left": 43,
+            "right": 354
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-carousel",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "1. Projeto e destino compatível com Carrossel",
+      "2. Dados do carrossel (CarouselRequest v1)",
+      "3. Mídias (cadastro reutilizável do trabalho)",
+      "4. Cards ordenados",
+      "5. Prévia (sem FFmpeg)",
+      "6. Exportação",
+      "7. Entrega — última tentativa, imagens e ZIP"
+    ]
+  },
+  {
+    "name": "Conexões",
+    "innerWidth": 320,
+    "scrollWidth": 559,
+    "bodyScrollWidth": 559,
+    "offenders": [
+      {
+        "tag": "TABLE",
+        "id": "conn-table",
+        "cls": "",
+        "text": "ConexãoProvedorCapacidadesModelo / endpointCredencialÚltimo teste\n        \n        Nenhuma conexão c",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 320,
+            "left": 0,
+            "right": 320
+          }
+        ]
+      },
+      {
+        "tag": "THEAD",
+        "id": "",
+        "cls": "",
+        "text": "ConexãoProvedorCapacidadesModelo / endpointCredencialÚltimo teste",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "ConexãoProvedorCapacidadesModelo / endpointCredencialÚltimo teste",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Modelo / endpoint",
+        "left": 304,
+        "right": 381,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 77,
+            "left": 304,
+            "right": 381
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Credencial",
+        "left": 381,
+        "right": 471,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 90,
+            "left": 381,
+            "right": 471
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Último teste",
+        "left": 471,
+        "right": 532,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 62,
+            "left": 471,
+            "right": 532
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "",
+        "left": 532,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 18,
+            "left": 532,
+            "right": 550
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          }
+        ]
+      },
+      {
+        "tag": "TBODY",
+        "id": "",
+        "cls": "",
+        "text": "Nenhuma conexão cadastrada. Crie uma conexão ou siga com o legado por variáveis de ambiente.",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "Nenhuma conexão cadastrada. Crie uma conexão ou siga com o legado por variáveis de ambiente.",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TD",
+        "id": "",
+        "cls": "muted",
+        "text": "Nenhuma conexão cadastrada. Crie uma conexão ou siga com o legado por variáveis de ambiente.",
+        "left": 43,
+        "right": 550,
+        "chain": [
+          {
+            "tag": "TD",
+            "id": "",
+            "cls": "muted",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 507,
+            "left": 43,
+            "right": 550
+          }
+        ]
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "cls": "",
+        "text": "Projeto\n          Projeto ficticio multiformato (cadastrado)Projeto ficticio multiformato (cadastrad",
+        "left": 43,
+        "right": 467,
+        "chain": [
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 424,
+            "left": 43,
+            "right": 467
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "conn-project-select",
+        "cls": "",
+        "text": "Projeto ficticio multiformato (cadastrado)Projeto ficticio multiformato (cadastrado)Projeto tq-prev-",
+        "left": 43,
+        "right": 467,
+        "chain": [
+          {
+            "tag": "SELECT",
+            "id": "conn-project-select",
+            "cls": "",
+            "display": "block",
+            "overflowX": "clip",
+            "width": 424,
+            "left": 43,
+            "right": 467
+          },
+          {
+            "tag": "LABEL",
+            "id": "",
+            "cls": "",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 424,
+            "left": 43,
+            "right": 467
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "row",
+            "display": "flex",
+            "overflowX": "visible",
+            "width": 234,
+            "left": 43,
+            "right": 277
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TABLE",
+        "id": "conn-history-table",
+        "cls": "",
+        "text": "HorárioProjetoConexãoCapacidadeModeloResultadoUso / custo\n        \n        Nenhuma chamada registrad",
+        "left": 43,
+        "right": 559,
+        "chain": [
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 320,
+            "left": 0,
+            "right": 320
+          }
+        ]
+      },
+      {
+        "tag": "THEAD",
+        "id": "",
+        "cls": "",
+        "text": "HorárioProjetoConexãoCapacidadeModeloResultadoUso / custo",
+        "left": 43,
+        "right": 559,
+        "chain": [
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TR",
+        "id": "",
+        "cls": "",
+        "text": "HorárioProjetoConexãoCapacidadeModeloResultadoUso / custo",
+        "left": 43,
+        "right": 559,
+        "chain": [
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Capacidade",
+        "left": 254,
+        "right": 351,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 97,
+            "left": 254,
+            "right": 351
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Modelo",
+        "left": 351,
+        "right": 418,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 67,
+            "left": 351,
+            "right": 418
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Resultado",
+        "left": 418,
+        "right": 503,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 86,
+            "left": 418,
+            "right": 503
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          }
+        ]
+      },
+      {
+        "tag": "TH",
+        "id": "",
+        "cls": "",
+        "text": "Uso / custo",
+        "left": 503,
+        "right": 559,
+        "chain": [
+          {
+            "tag": "TH",
+            "id": "",
+            "cls": "",
+            "display": "table-cell",
+            "overflowX": "visible",
+            "width": 55,
+            "left": 503,
+            "right": 559
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "cls": "",
+            "display": "table-row",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "cls": "",
+            "display": "table-header-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          }
+        ]
+      },
+      {
+        "tag": "TBODY",
+        "id": "",
+        "cls": "",
+        "text": "Nenhuma chamada registrada ainda.",
+        "left": 43,
+        "right": 559,
+        "chain": [
+          {
+            "tag": "TBODY",
+            "id": "",
+            "cls": "",
+            "display": "table-row-group",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "TABLE",
+            "id": "conn-history-table",
+            "cls": "",
+            "display": "table",
+            "overflowX": "visible",
+            "width": 516,
+            "left": 43,
+            "right": 559
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          },
+          {
+            "tag": "DIV",
+            "id": "mode-connections",
+            "cls": "",
+            "display": "block",
+            "overflowX": "visible",
+            "width": 272,
+            "left": 24,
+            "right": 296
+          }
+        ]
+      }
+    ],
+    "headings": [
+      "Conexões de texto, imagem e vídeo",
+      "Seleção por projeto",
+      "Histórico de chamadas"
+    ]
+  }
+]

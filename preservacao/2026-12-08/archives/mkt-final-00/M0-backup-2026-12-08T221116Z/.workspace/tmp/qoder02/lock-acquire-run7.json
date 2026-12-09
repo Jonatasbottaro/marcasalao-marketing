@@ -1,0 +1,19 @@
+{
+  "result": "ACQUIRED",
+  "lock": {
+    "present": true,
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/qoder02\\RUN.lock",
+    "fields": {
+      "sessionId": "58b38e34-4c76-4184-b5a7-be274f6e43fb",
+      "runId": "e3424436-2d19-46c8-8db5-ce0203ee5f8b",
+      "taskId": "none",
+      "attemptId": "1",
+      "startedUtc": "2026-12-08T05:45:47.217Z",
+      "heartbeatUtc": "2026-12-08T05:45:47.217Z",
+      "host": "Escritorio | C:/Users/Usuario/Documents/GitHub/marcasalao-marketing"
+    },
+    "contractProblems": [],
+    "heartbeatAgeMin": 0.0,
+    "sha256": "faa8336064ff4c8ebd160b9a40b9dba704d5e65b29f9197b966d381069f9bde6"
+  }
+}

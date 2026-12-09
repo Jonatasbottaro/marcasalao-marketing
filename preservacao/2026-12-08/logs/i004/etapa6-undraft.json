@@ -1,0 +1,10 @@
+{
+ "data": {
+  "markPullRequestReadyForReview": {
+   "pullRequest": {
+    "number": 40,
+    "isDraft": false
+   }
+  }
+ }
+}

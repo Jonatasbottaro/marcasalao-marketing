@@ -1,0 +1,49 @@
+{
+  "jobId": "994c0bde4ff0",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes",
+  "workId": "demo-marca-salao",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "demo-marca-salao-video",
+    "outputDir": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes",
+    "index": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "demo-marca-salao-video-instagram-reels-video",
+        "packageId": "execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-primary-output.mp4",
+          "narration": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-narration-script.txt",
+          "manifest": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes",
+          "version": "0.9.103"
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-12-08T21:10:07Z",
+  "finishedAt": "2026-12-08T21:11:41Z"
+}

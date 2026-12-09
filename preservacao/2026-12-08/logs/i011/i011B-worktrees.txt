@@ -1,0 +1,104 @@
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing
+HEAD 7f1c7ffd9d197e380c6a77a239a1a234d18bda57
+branch refs/heads/main
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf001
+HEAD fc6e7078ef2fac6329cf57b6ba6203a9c204785a
+branch refs/heads/codex/hyperframes-core-migration
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf004
+HEAD 42555049cd21e732e6817d465eddb35576370981
+branch refs/heads/codex/hyperframes-creative-hf004
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf005
+HEAD d9182ce8acd10e70e64a73a727f9ad8b49982ffe
+branch refs/heads/codex/hyperframes-hardening-hf005
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/hf006
+HEAD 68761d8b41784f0e4968ccb561c97d82f280cfc7
+branch refs/heads/codex/hf006-hyperframes-production-consolidation
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i001
+HEAD 66ce21b00bb8890bd8afa76328f9e6e3561174c6
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i001-pr40
+HEAD 577f63ab7cf7249ae35c531dec872d4c03aed101
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i005
+HEAD 07b9462d409e7c46c0d721c76261c38f2adcdd23
+branch refs/heads/codex/i005-queue-liveness
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i006-compat
+HEAD 7c0753928c636a60b3a2f77e5632fd1964a76526
+branch refs/heads/sim/i006-compat
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i006-docs
+HEAD b026efdadbc90a955a53145af3145948b9dedb27
+branch refs/heads/docs/i006-consolidacao
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i006-post48
+HEAD 823d75198ee367ad5b0da4390677a54ff4daac1c
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i006-pr49
+HEAD c583763f55d1b908fe31434ba078947a056fd105
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i006-rec41
+HEAD 0899ac7007c05b8731a4b3d0ed6b519da2300121
+branch refs/heads/integration/i006-pr41-reconcile
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i008-stack
+HEAD f325ab11f8b538d365a3fc92e089e00a4a8010b9
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i009-tree
+HEAD 84256f1f095ae5f15b90b57d44c4250580e88108
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i010-main
+HEAD ffb397add251feca7b08769727aaa9851b11d4ce
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/i011-s47
+HEAD 40577294164ce15367227170c9726ab6902eea93
+detached
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/n001
+HEAD 577f63ab7cf7249ae35c531dec872d4c03aed101
+branch refs/heads/codex/nightly-consolidation-20261130
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/n003
+HEAD 66ce21b00bb8890bd8afa76328f9e6e3561174c6
+branch refs/heads/codex/n003-operational-readiness
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/n004
+HEAD a24ec8496122f4128fd051093a29397512bb60b9
+branch refs/heads/codex/n004-campaign-readiness
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/ns001-hf-v11
+HEAD fc98bb8fe8c2a508cc18c607b4bd101250936171
+branch refs/heads/codex/ns001-hf-v11-visual-refinement
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/ns001-v29
+HEAD 4482124a9bdc95984f365aa36c3128d8d05e4bb6
+branch refs/heads/codex/ns001-v29-controlled-production
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/ns001-v291
+HEAD ea9e22636ae822647a0994529d2244c36ad5bac6
+branch refs/heads/codex/ns001-v291-visual-refinement
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/ns001v2
+HEAD 1efecbb01baee47b94aa870dcd0c3b7db6858f7a
+branch refs/heads/feat/ns001-studio-bella-v2
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/op24
+HEAD 2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a
+branch refs/heads/codex/operacao-resultado-24
+
+worktree C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/op26
+HEAD 3cf2fdc46fae85219434f29558ee6ed6fe21a668
+branch refs/heads/codex/operacao-resultado-26
+

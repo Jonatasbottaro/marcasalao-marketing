@@ -1,0 +1,1 @@
+{"errors":[{"path":["query","__schema","mutationFields"],"extensions":{"code":"undefinedField","typeName":"__Schema","fieldName":"mutationFields"},"locations":[{"line":1,"column":14}],"message":"Field 'mutationFields' doesn't exist on type '__Schema'"}]}

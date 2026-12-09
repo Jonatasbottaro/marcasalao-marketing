@@ -1,0 +1,122 @@
+[
+ {
+  "module": "test_qoder_continuity",
+  "exit": 0,
+  "ran": 42,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 2,
+  "secs": 20.0
+ },
+ {
+  "module": "test_qoder_continuity_clone_limpo",
+  "exit": 0,
+  "ran": 14,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 2.8
+ },
+ {
+  "module": "test_qoder_continuity_confinamento",
+  "exit": 0,
+  "ran": 18,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 3,
+  "secs": 3.9
+ },
+ {
+  "module": "test_qoder_continuity_contabilidade",
+  "exit": 0,
+  "ran": 14,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 9.1
+ },
+ {
+  "module": "test_qoder_continuity_higiene",
+  "exit": 0,
+  "ran": 7,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 2.1
+ },
+ {
+  "module": "test_qoder_continuity_plano_de_controle",
+  "exit": 0,
+  "ran": 30,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 7.3
+ },
+ {
+  "module": "test_qoder_continuity_q06f01",
+  "exit": 0,
+  "ran": 18,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 8.3
+ },
+ {
+  "module": "test_qoder_continuity_worktree",
+  "exit": 0,
+  "ran": 11,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 2,
+  "secs": 2.0
+ },
+ {
+  "module": "test_continuity_runner",
+  "exit": 0,
+  "ran": 10,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 3.0
+ },
+ {
+  "module": "test_continuity_runner_modos",
+  "exit": 0,
+  "ran": 11,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 3.1
+ },
+ {
+  "module": "test_continuity_schemas",
+  "exit": 0,
+  "ran": 14,
+  "has_failures": false,
+  "ok_lines": 2,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 4.3
+ },
+ {
+  "module": "test_run_tests",
+  "exit": 0,
+  "ran": 47,
+  "has_failures": false,
+  "ok_lines": 0,
+  "fail_or_error": 0,
+  "skip_mentions": 0,
+  "secs": 4.0
+ }
+]

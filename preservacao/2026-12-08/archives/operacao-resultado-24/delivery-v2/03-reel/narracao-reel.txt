@@ -1,0 +1,14 @@
+Roteiro de narracao - execution-v1-6c6eb96cf8354ed9c36693972edbd2509dc72d24b69eabcf9c3836ce388fa351
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:04,000] hook
+Apresente a ideia central: a agenda do salao reunida em um so lugar.
+
+[00:00:04,000 --> 00:00:09,000] horarios
+Mostre que e possivel enxergar os horarios livres e ocupados do dia.
+
+[00:00:09,000 --> 00:00:14,000] confirmacao
+Destaque a confirmacao dos atendimentos para reduzir faltas.
+
+[00:00:14,000 --> 00:00:19,000] cta
+Chamada final para conhecer o Marca Salao pelo link na bio.

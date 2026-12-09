@@ -1,0 +1,14 @@
+{
+  "result": "WRITTEN",
+  "write": {
+    "ok": true,
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/logs/qoder-foundation/state\\CURRENT-STATE.json",
+    "prevKept": true
+  },
+  "ownership": {
+    "verified": true,
+    "lockRoot": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/qoder02"
+  },
+  "revalidated": true,
+  "sha256": "3ba35b76f6e300be648a8318ad0e30f83851730d610cc7d632dcccdfe84a0b1d"
+}

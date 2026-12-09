@@ -1,0 +1,1793 @@
+{
+  "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "alvoD": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/worktrees/f00c/tools/qoder_continuity.py",
+  "alvoA": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/logs/qoder-foundation/continuity/qf.py",
+  "total": 84,
+  "cenarios": [
+    {
+      "id": "p1a",
+      "ponto": "P1",
+      "descricao": "CIRCUIT_OPEN + circuito medido CLOSED",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "resultado-contradiz-circuito-medido",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0,
+      "declaredUnverified": null,
+      "circuitoMedido": "CLOSED",
+      "circuitoFonte": "BLOCKERS.json",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": {
+        "claim": "result",
+        "declared": "CIRCUIT_OPEN",
+        "measured": {
+          "state": "CLOSED",
+          "source": "BLOCKERS.json"
+        }
+      }
+    },
+    {
+      "id": "p1b",
+      "ponto": "P1",
+      "descricao": "CIRCUIT_OPEN + circuito medido OPEN",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "OPEN",
+      "circuitoFonte": "BLOCKERS.json",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1c",
+      "ponto": "P1",
+      "descricao": "CIRCUIT_OPEN + BLOCKERS.json ausente",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [
+        "circuit"
+      ],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1d",
+      "ponto": "P1",
+      "descricao": "lockReleased=true + trava presente",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "liberacao-contradiz-trava-medida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0,
+      "declaredUnverified": null,
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": true,
+      "intencao": true,
+      "contradicao": {
+        "claim": "lockReleased",
+        "declared": true,
+        "measured": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "p1e",
+      "ponto": "P1",
+      "descricao": "lockReleased=false + trava ausente",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "liberacao-contradiz-trava-medida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0,
+      "declaredUnverified": null,
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": false,
+      "intencao": false,
+      "contradicao": {
+        "claim": "lockReleased",
+        "declared": false,
+        "measured": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "p1f",
+      "ponto": "P1",
+      "descricao": "lockReleased=false + trava presente",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": true,
+      "intencao": false,
+      "contradicao": null
+    },
+    {
+      "id": "p1g",
+      "ponto": "P1",
+      "descricao": "lockReleased=true + trava ausente",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": false,
+      "intencao": true,
+      "contradicao": null
+    },
+    {
+      "id": "p1h",
+      "ponto": "P1",
+      "descricao": "lockReleased ausente",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": true,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1i",
+      "ponto": "P1",
+      "descricao": "lockReleased='false' (string, nao bool)",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": true,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1j",
+      "ponto": "P1",
+      "descricao": "result=COMPLETED + circuito OPEN com bloqueio aberto",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "OPEN",
+      "circuitoFonte": "BLOCKERS.json",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1k",
+      "ponto": "P1",
+      "descricao": "result=BLOCKED + nenhum bloqueio no disco",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "DESCONHECIDO",
+      "circuitoFonte": "ausente",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1l",
+      "ponto": "P1",
+      "descricao": "result=VALIDATED + circuito OPEN",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "OPEN",
+      "circuitoFonte": "BLOCKERS.json",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p1m",
+      "ponto": "P1",
+      "descricao": "result=NO_ELIGIBLE_WORK + circuito OPEN",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "declaredUnverified": [],
+      "circuitoMedido": "OPEN",
+      "circuitoFonte": "BLOCKERS.json",
+      "travaMedida": false,
+      "intencao": null,
+      "contradicao": null
+    },
+    {
+      "id": "p2a",
+      "ponto": "P2",
+      "descricao": "BLOCKERS.json corrompido + result=CIRCUIT_OPEN",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "resultado-contradiz-circuito-medido",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0,
+      "circuitoMedido": "CLOSED",
+      "circuitoFonte": "BLOCKERS.json",
+      "declaredUnverified": null,
+      "aindaDesconhecido": false
+    },
+    {
+      "id": "p2b",
+      "ponto": "P2",
+      "descricao": "BLOCKERS.json corrompido + result=COMPLETED",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "circuitoMedido": "CLOSED",
+      "circuitoFonte": "BLOCKERS.json",
+      "declaredUnverified": [],
+      "aindaDesconhecido": false
+    },
+    {
+      "id": "p2c",
+      "ponto": "P2",
+      "descricao": "BLOCKERS.json valido sem chave circuit + result=COMPLETED",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "circuitoMedido": "CLOSED",
+      "circuitoFonte": "BLOCKERS.json",
+      "declaredUnverified": [],
+      "aindaDesconhecido": false
+    },
+    {
+      "id": "p2d",
+      "ponto": "P2",
+      "descricao": "circuit.state='BANANA' (fora do enum) + result=COMPLETED",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1,
+      "circuitoMedido": "BANANA",
+      "circuitoFonte": "BLOCKERS.json",
+      "declaredUnverified": [],
+      "aindaDesconhecido": false
+    },
+    {
+      "id": "p2e",
+      "ponto": "P2",
+      "descricao": "circuit.state='BANANA' + result=CIRCUIT_OPEN",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "resultado-contradiz-circuito-medido",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0,
+      "circuitoMedido": "BANANA",
+      "circuitoFonte": "BLOCKERS.json",
+      "declaredUnverified": null,
+      "aindaDesconhecido": false
+    },
+    {
+      "id": "p2f",
+      "ponto": "P2",
+      "descricao": "trava malformada + lockReleased=true",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "liberacao-contradiz-trava-medida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p2g",
+      "ponto": "P2",
+      "descricao": "trava malformada + lockReleased=false",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p2h",
+      "ponto": "P2",
+      "descricao": "RUN.lock e um diretorio (ilegivel) + lockReleased=true",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "liberacao-contradiz-trava-medida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p3a",
+      "ponto": "P3",
+      "descricao": "comandos sob @guarded (exclusao mutua)",
+      "medido": "lock-acquire, lock-heartbeat, lock-release",
+      "historyAppendGuardado": false,
+      "nota": "history-append nao toma o guard: medicao e append nao sao serializados"
+    },
+    {
+      "id": "p3b-identico",
+      "ponto": "P3",
+      "descricao": "20 pares concorrentes, mesmo eventId, payload identico",
+      "tentativas": 20,
+      "casosComDuasLinhas": 0,
+      "ambosAnexados": 0,
+      "detalhe": [
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "APPENDED",
+            "DUPLICATE_IGNORED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            0
+          ],
+          "results": [
+            "DUPLICATE_IGNORED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        }
+      ]
+    },
+    {
+      "id": "p3b-divergente",
+      "ponto": "P3",
+      "descricao": "20 pares concorrentes, mesmo eventId, payload divergente",
+      "tentativas": 20,
+      "casosComDuasLinhas": 0,
+      "ambosAnexados": 0,
+      "detalhe": [
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            0,
+            2
+          ],
+          "results": [
+            "APPENDED",
+            "REFUSED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        },
+        {
+          "rcs": [
+            2,
+            0
+          ],
+          "results": [
+            "REFUSED",
+            "APPENDED"
+          ],
+          "linhas": 1
+        }
+      ]
+    },
+    {
+      "id": "p4a",
+      "ponto": "P4",
+      "descricao": "mesmo eventId + mesmo payload autoral",
+      "primeiro": {
+        "rc": 0,
+        "result": "APPENDED",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "segundo": {
+        "rc": 0,
+        "result": "DUPLICATE_IGNORED",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "linhas": 1
+    },
+    {
+      "id": "p4b",
+      "ponto": "P4",
+      "descricao": "duplicado depois que a evidencia mudou no disco",
+      "segundo": {
+        "rc": 0,
+        "result": "DUPLICATE_IGNORED",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "linhas": 1,
+      "historyVerify": {
+        "rc": 2,
+        "result": "EVIDENCE_DIVERGENT",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "divergentes": [
+        {
+          "index": 0,
+          "eventId": "EV-001",
+          "evidence": "evidencias/ev1.txt",
+          "registrado": "d4638fda4401",
+          "atual": "244d79f6a958"
+        }
+      ]
+    },
+    {
+      "id": "p4c",
+      "ponto": "P4",
+      "descricao": "duplicado de evento intermediate",
+      "primeiro": {
+        "rc": 0,
+        "result": "APPENDED",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "segundo": {
+        "rc": 0,
+        "result": "DUPLICATE_IGNORED",
+        "reason": null,
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "linhas": 1
+    },
+    {
+      "id": "p4d",
+      "ponto": "P4",
+      "descricao": "mesmo eventId, runId diferente",
+      "segundo": {
+        "rc": 2,
+        "result": "REFUSED",
+        "reason": "evento-duplicado-divergente",
+        "reasons": null,
+        "problems": null,
+        "error": null,
+        "detail": null
+      },
+      "linhas": 1
+    },
+    {
+      "id": "p5a",
+      "ponto": "P5",
+      "descricao": "mesmo eventId, result diferente",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "evento-duplicado-divergente",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p5b",
+      "ponto": "P5",
+      "descricao": "mesmo eventId, lista de evidencia diferente",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-no-disco"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p5c",
+      "ponto": "P5",
+      "descricao": "mesmo eventId, difere so em campo do MECANISMO (appendedAtUtc)",
+      "rc": 0,
+      "result": "DUPLICATE_IGNORED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p5d",
+      "ponto": "P5",
+      "descricao": "mesmo eventId, ordem de chaves invertida",
+      "rc": 0,
+      "result": "DUPLICATE_IGNORED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p5e",
+      "ponto": "P5",
+      "descricao": "eventId ja usado por linha LEGADA (sem schemaVersion)",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "evento-duplicado-divergente",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p5f",
+      "ponto": "P5",
+      "descricao": "eventId reutilizado com payload INVALIDO (sem campos)",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "campo-obrigatorio-ausente"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p6a",
+      "ponto": "P6",
+      "descricao": "final sem a chave evidence",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-em-evento-final"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6b",
+      "ponto": "P6",
+      "descricao": "final com evidence=[]",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-em-evento-final"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6c",
+      "ponto": "P6",
+      "descricao": "final com evidencia ausente no disco",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-no-disco"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6d",
+      "ponto": "P6",
+      "descricao": "final com evidencia absoluta fora da raiz",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-no-disco"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6e",
+      "ponto": "P6",
+      "descricao": "final com evidencia contendo '..'",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-ausente-no-disco"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6f",
+      "ponto": "P6",
+      "descricao": "intermediate sem evidencia",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p6g",
+      "ponto": "P6",
+      "descricao": "final com evidencia de arquivo VAZIO",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "p6h",
+      "ponto": "P6",
+      "descricao": "final com evidencia apontando para um DIRETORIO",
+      "rc": 3,
+      "result": "ERROR",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": "PermissionError",
+      "detail": "[Errno 13] Permission denied: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k7\\\\p6h\\\\checkout\\\\evidencias'",
+      "linhas": 0
+    },
+    {
+      "id": "p6i",
+      "ponto": "P6",
+      "descricao": "final sem taskId com result=COMPLETED",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "taskId-obrigatorio-para: COMPLETED"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6j",
+      "ponto": "P6",
+      "descricao": "final sem verdict",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "verdict-ausente-em-evento-final"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6k",
+      "ponto": "P6",
+      "descricao": "final com result minusculo 'completed'",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "resultado-desconhecido: 'completed' (a grafia maiúscula é a canônica)"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6l",
+      "ponto": "P6",
+      "descricao": "final com evidenceSha256 declarado divergente",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "evidencia-hash-divergente"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p6m",
+      "ponto": "P6",
+      "descricao": "final sem result",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": null,
+      "reasons": [
+        "resultado-ausente-em-evento-final"
+      ],
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 0
+    },
+    {
+      "id": "p7a",
+      "ponto": "P7",
+      "descricao": "dono RUN-A; RUN-B tenta liberar",
+      "rc": 2,
+      "result": "NOT_OWNER",
+      "reason": "trava de outro dono nunca é removida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "travaDepois": true
+    },
+    {
+      "id": "p7b",
+      "ponto": "P7",
+      "descricao": "dono RUN-A; RUN-B tenta heartbeat",
+      "rc": 2,
+      "result": "NOT_OWNER",
+      "reason": "runId divergente; posse perdida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "travaDepois": true
+    },
+    {
+      "id": "p7c",
+      "ponto": "P7",
+      "descricao": "trava malformada; RUN-B tenta liberar",
+      "rc": 2,
+      "result": "NOT_OWNER",
+      "reason": "trava de outro dono nunca é removida",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "travaDepois": true
+    },
+    {
+      "id": "p7d",
+      "ponto": "P7",
+      "descricao": "sem trava; RUN-B chama lock-release",
+      "rc": 0,
+      "result": "NO_LOCK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "travaDepois": false
+    },
+    {
+      "id": "p7e",
+      "ponto": "P7",
+      "descricao": "posse e (sessionId, runId), mas lock-release so compara runId",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "travaDepois": false,
+      "nota": "lock-release nao recebe --session-id; a posse declarada e so o runId"
+    },
+    {
+      "id": "p7f",
+      "ponto": "P7",
+      "descricao": "dono legitimo libera; estado e do mesmo run",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "stateStamp": {
+        "performed": true,
+        "result": null,
+        "verified": true
+      },
+      "estadoLockReleased": true
+    },
+    {
+      "id": "p7g",
+      "ponto": "P7",
+      "descricao": "dono legitimo libera; estado e de OUTRO run",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "stateStamp": {
+        "performed": false,
+        "reason": "estado-de-outro-run",
+        "stateOwnerRunId": "RUN-Z"
+      },
+      "estadoLockReleased": false
+    },
+    {
+      "id": "p8a",
+      "ponto": "P8",
+      "descricao": "state-write lockReleased=false com trava presente (posse)",
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "estadoLockReleased": false,
+      "travaPresente": true
+    },
+    {
+      "id": "p8b",
+      "ponto": "P8",
+      "descricao": "state-write lockReleased=false DEPOIS da liberacao (sem --lock-root)",
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "lockReleasedAntes": true,
+      "lockReleasedDepois": false,
+      "travaPresente": false,
+      "nota": "o carimbo de liberacao e apagado por um checkpoint posterior"
+    },
+    {
+      "id": "p8c",
+      "ponto": "P8",
+      "descricao": "state-write lockReleased=true com a trava PRESENTE (sem --lock-root)",
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "estadoLockReleased": true,
+      "travaPresente": true
+    },
+    {
+      "id": "p8d",
+      "ponto": "P8",
+      "descricao": "state-write --lock-root depois da liberacao",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "sem-posse-da-trava",
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "estadoLockReleased": null
+    },
+    {
+      "id": "p8e",
+      "ponto": "P8",
+      "descricao": "state-write lockReleased='true' (string)",
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "estadoLockReleased": "true",
+      "travaPresente": true
+    },
+    {
+      "id": "p9a",
+      "ponto": "P9",
+      "descricao": "liberacao sem CURRENT-STATE.json",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "stateStamp": {
+        "performed": false,
+        "reason": "absent"
+      },
+      "travaDepois": false
+    },
+    {
+      "id": "p9b",
+      "ponto": "P9",
+      "descricao": "liberacao com CURRENT-STATE.json INVALIDO",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "stateStamp": {
+        "performed": false,
+        "reason": "estado-invalido",
+        "problems": [
+          "chave-ausente: ownerSessionId",
+          "chave-ausente: branch",
+          "chave-ausente: head",
+          "chave-ausente: worktree",
+          "chave-ausente: taskId",
+          "chave-ausente: attemptId",
+          "chave-ausente: outcome",
+          "chave-ausente: changedFiles",
+          "chave-ausente: testsRun",
+          "chave-ausente: evidence",
+          "chave-ausente: partialWork",
+          "chave-ausente: nextEligible"
+        ]
+      },
+      "travaDepois": false
+    },
+    {
+      "id": "p9c",
+      "ponto": "P9",
+      "descricao": "liberacao com estado de outro run",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "stateStamp": {
+        "performed": false,
+        "reason": "estado-de-outro-run",
+        "stateOwnerRunId": "RUN-Z"
+      },
+      "travaDepois": false
+    },
+    {
+      "id": "p9d",
+      "ponto": "P9",
+      "descricao": "injecao: CURRENT-STATE.json.prev e um diretorio (atomic_write levanta)",
+      "rc": 3,
+      "result": "ERROR",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": "PermissionError",
+      "detail": "[Errno 13] Permission denied: 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\\\.workspace/tmp/mkt-final-00/k7\\\\p9d\\\\state\\\\CURRENT-STATE.json.prev'",
+      "travaDepois": false,
+      "estadoLockReleased": false,
+      "nota": "a trava ja foi removida quando o carimbo falha"
+    },
+    {
+      "id": "p9e",
+      "ponto": "P9",
+      "descricao": "retentativa de lock-release depois da falha do carimbo",
+      "rc": 0,
+      "result": "NO_LOCK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "temStateStamp": false,
+      "estadoLockReleased": false
+    },
+    {
+      "id": "p9f",
+      "ponto": "P9",
+      "descricao": "closure-status depois da falha do carimbo",
+      "rc": 0,
+      "result": "NO_LOCK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [],
+      "estadoLockReleased": false
+    },
+    {
+      "id": "p10a",
+      "ponto": "P10",
+      "descricao": "trava, sem estado, sem evento final",
+      "rc": 0,
+      "result": "IN_PROGRESS",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [
+        "checkpoint-de-estado",
+        "evento-final-no-historico",
+        "lock-release"
+      ]
+    },
+    {
+      "id": "p10b",
+      "ponto": "P10",
+      "descricao": "trava + estado, sem evento final",
+      "rc": 0,
+      "result": "PARTIAL_CLOSURE",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [
+        "evento-final-no-historico",
+        "lock-release"
+      ],
+      "stage": "estado-escrito-sem-evento-final"
+    },
+    {
+      "id": "p10c",
+      "ponto": "P10",
+      "descricao": "trava + estado + evento final do mesmo run",
+      "rc": 0,
+      "result": "AWAITING_LOCK_RELEASE",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [
+        "lock-release"
+      ]
+    },
+    {
+      "id": "p10d",
+      "ponto": "P10",
+      "descricao": "sem trava, sem evento final",
+      "rc": 0,
+      "result": "NO_LOCK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": []
+    },
+    {
+      "id": "p10e",
+      "ponto": "P10",
+      "descricao": "sem trava + evento final",
+      "rc": 0,
+      "result": "CLOSED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": []
+    },
+    {
+      "id": "p10f",
+      "ponto": "P10",
+      "descricao": "trava + evento final do RUN-A + estado do RUN-Z",
+      "rc": 0,
+      "result": "PARTIAL_CLOSURE",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [
+        "evento-final-no-historico",
+        "lock-release"
+      ],
+      "stage": "estado-escrito-sem-evento-final",
+      "finalEvent": true,
+      "nota": "o evento final EXISTE; o stage afirma o contrario"
+    },
+    {
+      "id": "p10g",
+      "ponto": "P10",
+      "descricao": "interrupcao entre unlink e carimbo (trava ausente, estado sem carimbo)",
+      "rc": 0,
+      "result": "CLOSED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [],
+      "estadoLockReleased": false
+    },
+    {
+      "id": "p10h",
+      "ponto": "P10",
+      "descricao": "tentativa de reparar o carimbo por lock-release",
+      "rc": 0,
+      "result": "NO_LOCK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "temStateStamp": false,
+      "estadoLockReleased": false
+    },
+    {
+      "id": "p10i",
+      "ponto": "P10",
+      "descricao": "estado corrompido com .prev valido",
+      "rc": 2,
+      "result": "UNRECOVERABLE",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null
+    },
+    {
+      "id": "c1",
+      "ponto": "C",
+      "descricao": "history-read --contract sobre linha com declaredUnverified",
+      "rc": 0,
+      "result": "OK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhaClassificada": {
+        "contract": "qoder-foundation/history@2",
+        "schemaVersion": 2,
+        "eventId": "EV-001",
+        "eventType": "final",
+        "result": "CIRCUIT_OPEN",
+        "runId": "RUN-A",
+        "at": "2026-12-08T00:00:00Z",
+        "missingRequired": [],
+        "resultForaDoEnum": false,
+        "hashCapturado": true,
+        "evidence": [
+          "evidencias/ev1.txt"
+        ]
+      },
+      "expoeDeclaredUnverified": false,
+      "expoeMeasuredState": false
+    },
+    {
+      "id": "c2",
+      "ponto": "C",
+      "descricao": "history-read bruto preserva os campos do mecanismo",
+      "rc": 0,
+      "result": "OK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "declaredUnverified": [
+        "circuit"
+      ],
+      "temMeasuredState": true
+    },
+    {
+      "id": "c3",
+      "ponto": "C",
+      "descricao": "history-verify sobre linha com declaredUnverified",
+      "rc": 0,
+      "result": "OK",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "naoVerificaveis": [],
+      "comparados": 1
+    },
+    {
+      "id": "c4",
+      "ponto": "C",
+      "descricao": "closure-status com evento final carregando declaredUnverified",
+      "rc": 0,
+      "result": "CLOSED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "pending": [],
+      "mencaoDeclaredUnverified": false
+    },
+    {
+      "id": "c5",
+      "ponto": "C",
+      "descricao": "consumidores de declaredUnverified no driver D",
+      "ocorrencias": 5,
+      "emClassify": false,
+      "emClosure": false,
+      "emVerify": false
+    },
+    {
+      "id": "c6",
+      "ponto": "C",
+      "descricao": "runner consome historico?",
+      "ocorrenciasRunner": 0,
+      "veredito": "runner nao le RUN-HISTORY.jsonl: nao e consumidor"
+    },
+    {
+      "id": "a1",
+      "ponto": "A",
+      "descricao": "A: history-append de CIRCUIT_OPEN sem circuito aberto",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 1
+    },
+    {
+      "id": "a2",
+      "ponto": "A",
+      "descricao": "A: mesmo eventId anexado de novo",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 2
+    },
+    {
+      "id": "a3",
+      "ponto": "A",
+      "descricao": "A: JSON arbitrario sem schemaVersion",
+      "rc": 0,
+      "result": "APPENDED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "linhas": 3
+    },
+    {
+      "id": "a4",
+      "ponto": "A",
+      "descricao": "A: lock-release nao carimba lockReleased no estado",
+      "rc": 0,
+      "result": "RELEASED",
+      "reason": null,
+      "reasons": null,
+      "problems": null,
+      "error": null,
+      "detail": null,
+      "estadoLockReleased": false,
+      "temStateStamp": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ubuntu-latest \u00b7 HyperFrames 0.9.103|128646384305": [
+    "completed",
+    "success"
+  ],
+  "ubuntu-latest \u00b7 render real|128646300785": [
+    "completed",
+    "success"
+  ],
+  "ubuntu-latest \u00b7 render real|128646384287": [
+    "completed",
+    "success"
+  ],
+  "windows-latest \u00b7 HyperFrames 0.9.103|128646384305": [
+    "completed",
+    "success"
+  ],
+  "windows-latest \u00b7 render real|128646300785": [
+    "completed",
+    "success"
+  ],
+  "windows-latest \u00b7 render real|128646384287": [
+    "completed",
+    "success"
+  ]
+}

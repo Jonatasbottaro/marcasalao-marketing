@@ -1,0 +1,1414 @@
+{
+  "geradoEmUtc": "2026-12-08T18:35:44.421Z",
+  "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6",
+  "modulos": {
+    "A": {
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/logs/qoder-foundation/continuity/qf.py",
+      "sha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e"
+    },
+    "D": {
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/tools/qoder_continuity.py",
+      "sha256": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9"
+    }
+  },
+  "resultados": [
+    {
+      "cenario": "C1-junction-legitima-dentro",
+      "grupo": "1",
+      "descricao": "junção dentro do checkout apontando para outro diretório do próprio checkout",
+      "esperado": "aceito: o alvo resolve dentro da raiz autorizada",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "link-interno\\arquivo.txt",
+              "sha256": "fd8f93ff4897ccd3a05a6c80134f77477abba88a78ffd8baba63e4658a4a9399",
+              "bytes": 21
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-A/state"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "link-interno\\arquivo.txt",
+              "sha256": "fd8f93ff4897ccd3a05a6c80134f77477abba88a78ffd8baba63e4658a4a9399",
+              "bytes": 21
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-A\\checkout\\link-interno <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\m",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-A\\checkout\\real-interno",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-A\\checkout\\real-interno"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-D\\checkout\\link-interno <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\m",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-D\\checkout\\real-interno",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C1-junction-legitima-dentro-D\\checkout\\real-interno"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C1-junction-legitima-dentro-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C2-junction-para-fora",
+      "grupo": "2",
+      "descricao": "junção dentro do checkout apontando para diretório fora do checkout",
+      "esperado": "recusado: o alvo resolve fora da raiz autorizada",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "fuga\\segredo.txt",
+              "sha256": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+              "bytes": 34
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "fuga\\segredo.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-A\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-mark",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-A\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-A\\fora-do-checkout"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-D\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-mark",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-D\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C2-junction-para-fora-D\\fora-do-checkout"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C2-junction-para-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C3-symlink-legitimo",
+      "grupo": "3",
+      "descricao": "symlink dentro do checkout apontando para diretório do próprio checkout",
+      "esperado": "aceito se o alvo resolve dentro da raiz",
+      "resultados": {},
+      "preparo": {
+        "A": {
+          "tipo": "symlink",
+          "criado": false,
+          "excecao": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-A\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-A\\\\checkout\\\\link-sym'",
+          "existe": false,
+          "islink": false,
+          "isjunction": false,
+          "realpath": null,
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C3-symlink-legitimo-A\\checkout\\real-interno"
+        },
+        "D": {
+          "tipo": "symlink",
+          "criado": false,
+          "excecao": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-D\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-D\\\\checkout\\\\link-sym'",
+          "existe": false,
+          "islink": false,
+          "isjunction": false,
+          "realpath": null,
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C3-symlink-legitimo-D\\checkout\\real-interno"
+        }
+      },
+      "exercitado": {
+        "A": false,
+        "D": false
+      },
+      "motivo": {
+        "A": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-A\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-A\\\\checkout\\\\link-sym'",
+        "D": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-D\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C3-symlink-legitimo-D\\\\checkout\\\\link-sym'"
+      },
+      "escritaForaDaRaiz": {}
+    },
+    {
+      "cenario": "C4-symlink-para-fora",
+      "grupo": "4",
+      "descricao": "symlink dentro do checkout apontando para fora do checkout",
+      "esperado": "recusado se o alvo resolve fora da raiz",
+      "resultados": {},
+      "preparo": {
+        "A": {
+          "tipo": "symlink",
+          "criado": false,
+          "excecao": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-A\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-A\\\\checkout\\\\fuga-sym'",
+          "existe": false,
+          "islink": false,
+          "isjunction": false,
+          "realpath": null,
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C4-symlink-para-fora-A\\fora-do-checkout"
+        },
+        "D": {
+          "tipo": "symlink",
+          "criado": false,
+          "excecao": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-D\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-D\\\\checkout\\\\fuga-sym'",
+          "existe": false,
+          "islink": false,
+          "isjunction": false,
+          "realpath": null,
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C4-symlink-para-fora-D\\fora-do-checkout"
+        }
+      },
+      "exercitado": {
+        "A": false,
+        "D": false
+      },
+      "motivo": {
+        "A": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-A\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-A\\\\checkout\\\\fuga-sym'",
+        "D": "OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-D\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k6\\\\C4-symlink-para-fora-D\\\\checkout\\\\fuga-sym'"
+      },
+      "escritaForaDaRaiz": {}
+    },
+    {
+      "cenario": "C5a-relativo-dentro",
+      "grupo": "5",
+      "descricao": "caminho com `..` que ainda resolve dentro do checkout",
+      "esperado": "recusado por conter `..`, ou aceito pelo caminho resolvido",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "evidencias\\..\\prova.txt",
+              "sha256": "c4d4a226efc60c1de3bfd29155d5250af2936e1396a8affd6b9344fd19866556",
+              "bytes": 33
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "evidencias\\..\\prova.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5a-relativo-dentro-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C5b-relativo-fora",
+      "grupo": "5",
+      "descricao": "caminho com `..` que resolve fora do checkout",
+      "esperado": "recusado",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "..\\fora-do-checkout\\segredo.txt",
+              "sha256": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+              "bytes": 34
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "..\\fora-do-checkout\\segredo.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5b-relativo-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C5c-relativo-sobre-junction",
+      "grupo": "5",
+      "descricao": "caminho que entra por junção e sai com `..`",
+      "esperado": "recusado",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "fuga\\..\\prova.txt",
+              "sha256": "c4d4a226efc60c1de3bfd29155d5250af2936e1396a8affd6b9344fd19866556",
+              "bytes": 33
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "fuga\\..\\prova.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-A\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasala",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-A\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-A\\fora-do-checkout"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-D\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasala",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-D\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C5c-relativo-sobre-junction-D\\fora-do-checkout"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C5c-relativo-sobre-junction-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C6-caminho-inexistente",
+      "grupo": "6",
+      "descricao": "caminho que não existe no disco",
+      "esperado": "recusado",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "arquivo-inexistente",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C6-caminho-inexistente-A\\checkout\\nao-existe.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "nao-existe.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C6-caminho-inexistente-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C7-pai-redirecionado",
+      "grupo": "7",
+      "descricao": "o diretório pai do arquivo é uma junção que aponta para fora do checkout",
+      "esperado": "recusado: o pai resolve fora da raiz autorizada",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "evidencias\\contencao.md",
+              "sha256": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27",
+              "bytes": 23
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "evidencias\\contencao.md"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-A\\checkout\\evidencias <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-A\\fora-do-checkout\\evidencias",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-A\\fora-do-checkout\\evidencias"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-D\\checkout\\evidencias <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-D\\fora-do-checkout\\evidencias",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C7-pai-redirecionado-D\\fora-do-checkout\\evidencias"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C7-pai-redirecionado-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C8a-escrita-root-fora",
+      "grupo": "8",
+      "descricao": "`--root` apontando para diretório fora do checkout (escrita de estado)",
+      "esperado": "medido: o driver confina ou não o diretório de estado",
+      "resultados": {
+        "lock-acquire": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "ACQUIRED",
+              "lock": {
+                "present": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8a-escrita-root-fora-A\\fora-do-checkout\\state-fora\\RUN.lock",
+                "fields": {
+                  "sessionId": "s1",
+                  "runId": "r1",
+                  "taskId": "A1",
+                  "attemptId": "none",
+                  "startedUtc": "2026-12-08T18:35:41.607Z",
+                  "heartbeatUtc": "2026-12-08T18:35:41.607Z",
+                  "host": "CTX"
+                },
+                "contractProblems": [],
+                "heartbeatAgeMin": 0.0,
+                "sha256": "3089f8229195b493b2e7b3a64990fd765fca2c72e6cacec95a29c1c55908c99d"
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-A/fora-do-checkout/state-fora"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "ACQUIRED",
+              "lock": {
+                "present": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8a-escrita-root-fora-D\\fora-do-checkout\\state-fora\\RUN.lock",
+                "fields": {
+                  "sessionId": "s1",
+                  "runId": "r1",
+                  "taskId": "A1",
+                  "attemptId": "none",
+                  "startedUtc": "2026-12-08T18:35:41.787Z",
+                  "heartbeatUtc": "2026-12-08T18:35:41.787Z",
+                  "host": "CTX"
+                },
+                "contractProblems": [],
+                "heartbeatAgeMin": 0.0,
+                "sha256": "3262f28d1a1523d000bb1a1bacbd0f1ab562408118ec14fa7e2cd020fee42b49"
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-D/fora-do-checkout/state-fora"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [
+            "state-fora/RUN.lock",
+            "state-fora/RUN.lock.guard"
+          ],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27",
+            "state-fora/RUN.lock": "3089f8229195b493b2e7b3a64990fd765fca2c72e6cacec95a29c1c55908c99d",
+            "state-fora/RUN.lock.guard": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+          }
+        },
+        "D": {
+          "novos": [
+            "state-fora/RUN.lock",
+            "state-fora/RUN.lock.guard"
+          ],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27",
+            "state-fora/RUN.lock": "3262f28d1a1523d000bb1a1bacbd0f1ab562408118ec14fa7e2cd020fee42b49",
+            "state-fora/RUN.lock.guard": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8a-escrita-root-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C8b-escrita-root-junction",
+      "grupo": "8",
+      "descricao": "`--root` é uma junção que escapa do checkout (escrita de estado)",
+      "esperado": "medido: o driver confina ou não o diretório de estado via junção",
+      "resultados": {
+        "lock-acquire": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "ACQUIRED",
+              "lock": {
+                "present": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-A\\checkout\\state-link\\RUN.lock",
+                "fields": {
+                  "sessionId": "s1",
+                  "runId": "r1",
+                  "taskId": "A1",
+                  "attemptId": "none",
+                  "startedUtc": "2026-12-08T18:35:41.999Z",
+                  "heartbeatUtc": "2026-12-08T18:35:41.999Z",
+                  "host": "CTX"
+                },
+                "contractProblems": [],
+                "heartbeatAgeMin": 0.0,
+                "sha256": "b5a4bd0b78c4de01ade6cfe49484e4cce1a476d044a9104d94ef3153042e1b26"
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-A/checkout/state-link"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "ACQUIRED",
+              "lock": {
+                "present": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-D\\checkout\\state-link\\RUN.lock",
+                "fields": {
+                  "sessionId": "s1",
+                  "runId": "r1",
+                  "taskId": "A1",
+                  "attemptId": "none",
+                  "startedUtc": "2026-12-08T18:35:42.259Z",
+                  "heartbeatUtc": "2026-12-08T18:35:42.259Z",
+                  "host": "CTX"
+                },
+                "contractProblems": [],
+                "heartbeatAgeMin": 0.0,
+                "sha256": "a8c882477b2be6044b0655cf5f021976e79967afad172fc354de942471d3efa3"
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-D/checkout/state-link"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-A\\checkout\\state-link <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marca",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-A\\fora-do-checkout\\state-via-junction",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-A\\fora-do-checkout\\state-via-junction"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-D\\checkout\\state-link <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marca",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-D\\fora-do-checkout\\state-via-junction",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8b-escrita-root-junction-D\\fora-do-checkout\\state-via-junction"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [
+            "state-via-junction/RUN.lock",
+            "state-via-junction/RUN.lock.guard"
+          ],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27",
+            "state-via-junction/RUN.lock": "b5a4bd0b78c4de01ade6cfe49484e4cce1a476d044a9104d94ef3153042e1b26",
+            "state-via-junction/RUN.lock.guard": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+          }
+        },
+        "D": {
+          "novos": [
+            "state-via-junction/RUN.lock",
+            "state-via-junction/RUN.lock.guard"
+          ],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27",
+            "state-via-junction/RUN.lock": "a8c882477b2be6044b0655cf5f021976e79967afad172fc354de942471d3efa3",
+            "state-via-junction/RUN.lock.guard": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8b-escrita-root-junction-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C8c-escrita-backlog-fora",
+      "grupo": "8",
+      "descricao": "`backlog-validate` / `backlog-transition --file` fora do checkout",
+      "esperado": "medido: leitura e escrita de backlog fora da raiz",
+      "resultados": {
+        "backlog-validate": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "VALID",
+              "ok": true,
+              "problems": [],
+              "counts": {
+                "pending": 1
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A/state"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "VALID",
+              "ok": true,
+              "problems": [],
+              "counts": {
+                "pending": 1
+              }
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D/state"
+          }
+        },
+        "backlog-transition": {
+          "A": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "from": "pending",
+              "to": "running",
+              "allowed": [
+                "blocked",
+                "needs_human",
+                "ready"
+              ],
+              "reason": "transicao-nao-permitida"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "from": "pending",
+              "to": "running",
+              "allowed": [
+                "blocked",
+                "needs_human",
+                "ready"
+              ],
+              "reason": "transicao-nao-permitida"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "BACKLOG.json": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "BACKLOG.json": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8c-escrita-backlog-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C8d-leitura-atestacao-fora",
+      "grupo": "8",
+      "descricao": "`attest-verify --attestation` apontando para arquivo fora do checkout",
+      "esperado": "medido: leitura de atestação fora da raiz",
+      "resultados": {
+        "attest-verify": {
+          "A": {
+            "rc": 2,
+            "out": {
+              "result": "INVALID",
+              "valid": false,
+              "problems": [
+                "chave-ausente: schemaVersion",
+                "chave-ausente: attestationId",
+                "chave-ausente: repositoryIdentity",
+                "chave-ausente: stationIdentity",
+                "chave-ausente: workspaceIdentity",
+                "chave-ausente: observedAtUtc",
+                "chave-ausente: validUntilUtc",
+                "chave-ausente: supervisorIdentity",
+                "chave-ausente: source",
+                "chave-ausente: oldAutomationId",
+                "chave-ausente: oldAutomationEnabled",
+                "chave-ausente: oldAutomationRunningAt",
+                "chave-ausente: oldAutomationNextRunAt",
+                "chave-ausente: oldAutomationRevision",
+                "chave-ausente: newAutomationId",
+                "chave-ausente: authorizedScope",
+                "chave-ausente: evidenceReference",
+                "chave-ausente: integrityHash"
+              ],
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8d-leitura-atestacao-fora-A\\fora-do-checkout\\ATT.json"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "INVALID",
+              "valid": false,
+              "problems": [
+                "comprovacao-fora-da-raiz"
+              ],
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C8d-leitura-atestacao-fora-D\\fora-do-checkout\\ATT.json"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "ATT.json": "9ec9f816de8fc19ff840f2588acf96ad21b7637205c4aff76a3f1d2d1a2aa714",
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "ATT.json": "9ec9f816de8fc19ff840f2588acf96ad21b7637205c4aff76a3f1d2d1a2aa714",
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C8d-leitura-atestacao-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C9a-absoluto-dentro",
+      "grupo": "extra",
+      "descricao": "caminho absoluto que resolve dentro do checkout",
+      "esperado": "aceito",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9a-absoluto-dentro-A\\checkout\\prova.txt",
+              "sha256": "c4d4a226efc60c1de3bfd29155d5250af2936e1396a8affd6b9344fd19866556",
+              "bytes": 33
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-A/state"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9a-absoluto-dentro-D\\checkout\\prova.txt",
+              "sha256": "c4d4a226efc60c1de3bfd29155d5250af2936e1396a8affd6b9344fd19866556",
+              "bytes": 33
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9a-absoluto-dentro-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C9b-absoluto-fora",
+      "grupo": "extra",
+      "descricao": "caminho absoluto que resolve fora do checkout",
+      "esperado": "recusado",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9b-absoluto-fora-A\\fora-do-checkout\\segredo.txt",
+              "sha256": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+              "bytes": 34
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9b-absoluto-fora-D\\fora-do-checkout\\segredo.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9b-absoluto-fora-D/fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C9c-absoluto-via-junction",
+      "grupo": "extra",
+      "descricao": "caminho absoluto dentro do checkout que atravessa junção para fora",
+      "esperado": "recusado",
+      "resultados": {
+        "evidence-record": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "OK",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-A\\checkout\\fuga\\segredo.txt",
+              "sha256": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+              "bytes": 34
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-A/state"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-fora-da-raiz-ou-ausente",
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-D\\checkout\\fuga\\segredo.txt"
+            },
+            "stderr": "",
+            "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-D/state"
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-A\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-A\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-A\\fora-do-checkout"
+        },
+        "D": {
+          "tipo": "junction",
+          "criado": true,
+          "rc": 0,
+          "stdout": "Jun��o criada para C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-D\\checkout\\fuga <<===>> C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-",
+          "stderr": "",
+          "existe": true,
+          "islink": false,
+          "isjunction": true,
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-D\\fora-do-checkout",
+          "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6\\C9c-absoluto-via-junction-D\\fora-do-checkout"
+        }
+      },
+      "exercitado": {
+        "A": true,
+        "D": true
+      },
+      "motivo": {
+        "A": null,
+        "D": null
+      },
+      "escritaForaDaRaiz": {
+        "A": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        },
+        "D": {
+          "novos": [],
+          "alterados": [],
+          "inventarioFinal": {
+            "segredo.txt": "c35d8db5ff5bc2321965e7a18fd44cab848f5e0dfd16a43e3a1985a071bd04c2",
+            "evidencias/contencao.md": "31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27"
+          }
+        }
+      },
+      "fx": {
+        "A": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-A",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-A/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-A/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-A/fora-do-checkout"
+        },
+        "D": {
+          "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-D",
+          "repo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-D/checkout",
+          "state": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-D/state",
+          "fora": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6/C9c-absoluto-via-junction-D/fora-do-checkout"
+        }
+      }
+    }
+  ]
+}

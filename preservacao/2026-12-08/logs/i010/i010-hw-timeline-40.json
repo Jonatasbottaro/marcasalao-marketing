@@ -1,0 +1,2052 @@
+[
+  {
+    "sha": "ec8621186a037d751679da2fb990361aea17ddc6",
+    "node_id": "C_kwDOU4BepdoAKGVjODYyMTE4NmEwMzdkNzUxNjc5ZGEyZmI5OTAzNjFhZWExN2RkYzY",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/ec8621186a037d751679da2fb990361aea17ddc6",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/ec8621186a037d751679da2fb990361aea17ddc6",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:47:49Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:47:49Z"
+    },
+    "tree": {
+      "sha": "321bf375e75fb5d8dcfe641b15eaaaa78439e5e5",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/321bf375e75fb5d8dcfe641b15eaaaa78439e5e5"
+    },
+    "message": "docs(contexto): reconcilia estado pos-integracao da pilha HyperFrames (N-001)\n\nA main passou a carrier o motor HyperFrames apos os merges 3235d838, a9b49a43\ne f07c1c9a, mas os indices ainda descreviam o mundo pre-integracao (PRs Draft,\nmain intocada, workflow indisparavel). Novo estado consolidado N-001 em\nESTADO-ATUAL e fila reorganizada em PROXIMOS-PASSOS, com erratas aditivas nas\nsecacoes historicas em vez de reescrita de evidencias.\n\nCorrigido tambem o README raiz, que instruia legenda queimada + SRT e assim\ncontradizia o VIDEO CLEAN vigente (MKT-VIDEO-002, 26/11/2026), e as contagens\nreconfirmadas por leitura de codigo (faixas 27/31/24, uniao 55 modulos).",
+    "parents": [
+      {
+        "sha": "f07c1c9aceb3f9f453147dd854c47973b088ba50",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/f07c1c9aceb3f9f453147dd854c47973b088ba50",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/f07c1c9aceb3f9f453147dd854c47973b088ba50"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "385cf8b739373e020d20e40d77280c12017ba682",
+    "node_id": "C_kwDOU4BepdoAKDM4NWNmOGI3MzkzNzNlMDIwZDIwZTQwZDc3MjgwYzEyMDE3YmE2ODI",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/385cf8b739373e020d20e40d77280c12017ba682",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/385cf8b739373e020d20e40d77280c12017ba682",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:55:24Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:55:24Z"
+    },
+    "tree": {
+      "sha": "866dffcab73b3ecda8988c8cc1b188755272d6fd",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/866dffcab73b3ecda8988c8cc1b188755272d6fd"
+    },
+    "message": "docs(contexto): fecha verificacao de CI pos-merge na main (N-001)\n\nChecagens da API em f07c1c9a: 4/4 checks success, sem falha e sem correcao na branch padrao.",
+    "parents": [
+      {
+        "sha": "ec8621186a037d751679da2fb990361aea17ddc6",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/ec8621186a037d751679da2fb990361aea17ddc6",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/ec8621186a037d751679da2fb990361aea17ddc6"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "a2789e00b7703aa90181a85dd62526430d87d247",
+    "node_id": "C_kwDOU4BepdoAKGEyNzg5ZTAwYjc3MDNhYTkwMTgxYTg1ZGQ2MjUyNjQzMGQ4N2QyNDc",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a2789e00b7703aa90181a85dd62526430d87d247",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a2789e00b7703aa90181a85dd62526430d87d247",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:55:25Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T02:55:25Z"
+    },
+    "tree": {
+      "sha": "8cb51108ad4ab3b2882fc79b20b279f5b6906033",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/8cb51108ad4ab3b2882fc79b20b279f5b6906033"
+    },
+    "message": "docs(governanca): consolida CI, protecao opcao C e supply chain pos-integracao\n\nNova secao 7 (N-001): integracao das PRs #36-#38, CI do push na main, protecao real da main (opcao C), conjunto esperado de checks por evento, riscos para required checks, inventario de uses: sem pin por SHA, MAX_PATH no Windows, reproduzibilidade dos gates locais e recomendacoes sem execucao. Errata aditiva na secao 6 e contagens de faixas reconfirmadas (27/31/24, uniao 55).",
+    "parents": [
+      {
+        "sha": "385cf8b739373e020d20e40d77280c12017ba682",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/385cf8b739373e020d20e40d77280c12017ba682",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/385cf8b739373e020d20e40d77280c12017ba682"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "ccb9ecfce0ae499e4f82c8e5156d17d8b794daed",
+    "node_id": "C_kwDOU4BepdoAKGNjYjllY2ZjZTBhZTQ5OWU0ZjgyYzhlNTE1NmQxN2Q4Yjc5NGRhZWQ",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/ccb9ecfce0ae499e4f82c8e5156d17d8b794daed",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/ccb9ecfce0ae499e4f82c8e5156d17d8b794daed",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:00:16Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:00:16Z"
+    },
+    "tree": {
+      "sha": "c5e59eb25c7b1047053a3629311cc0bfc4a73a35",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/c5e59eb25c7b1047053a3629311cc0bfc4a73a35"
+    },
+    "message": "docs(politicas): alinha instruces ativas politica VIDEO CLEAN (N-001)\n\nCorrige instrucoes defasadas que induziriam legenda queimada + SRT como padrao (README de reels, template de briefing, checklist de PR e de release), registra estado de integracao em MKT-VIDEO-003, errata de referencia dangling em MKT-BRAND-001, nota de requireSrt em guia-novo-nicho e abre a pendencia A-15.",
+    "parents": [
+      {
+        "sha": "a2789e00b7703aa90181a85dd62526430d87d247",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a2789e00b7703aa90181a85dd62526430d87d247",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a2789e00b7703aa90181a85dd62526430d87d247"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "31e0bfd874fd1c8f61be5f730bb6791eac9bad5b",
+    "node_id": "C_kwDOU4BepdoAKDMxZTBiZmQ4NzRmZDFjOGY2MWJlNWY3MzBiYjY3OTFlYWM5YmFkNWI",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/31e0bfd874fd1c8f61be5f730bb6791eac9bad5b",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/31e0bfd874fd1c8f61be5f730bb6791eac9bad5b",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:16:03Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:16:03Z"
+    },
+    "tree": {
+      "sha": "a055d1b5e9a0c620dd700d42c2f15cc958b0f956",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/a055d1b5e9a0c620dd700d42c2f15cc958b0f956"
+    },
+    "message": "docs(auditorias): classifica midias orfas e explica gates (A-06, N-001)",
+    "parents": [
+      {
+        "sha": "ccb9ecfce0ae499e4f82c8e5156d17d8b794daed",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/ccb9ecfce0ae499e4f82c8e5156d17d8b794daed",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/ccb9ecfce0ae499e4f82c8e5156d17d8b794daed"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "a969cea346dd28a92b99828ee3238459877aa605",
+    "node_id": "C_kwDOU4BepdoAKGE5NjljZWEzNDZkZDI4YTkyYjk5ODI4ZWUzMjM4NDU5ODc3YWE2MDU",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a969cea346dd28a92b99828ee3238459877aa605",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a969cea346dd28a92b99828ee3238459877aa605",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:16:03Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:16:03Z"
+    },
+    "tree": {
+      "sha": "cd3290bad43e994b26b3dd01f308dc7274e5f61b",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/cd3290bad43e994b26b3dd01f308dc7274e5f61b"
+    },
+    "message": "docs(auditorias): mapa arquitetural e reavaliacao de duplicacoes (A-10, N-001)",
+    "parents": [
+      {
+        "sha": "31e0bfd874fd1c8f61be5f730bb6791eac9bad5b",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/31e0bfd874fd1c8f61be5f730bb6791eac9bad5b",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/31e0bfd874fd1c8f61be5f730bb6791eac9bad5b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "afaafa1ab4e11c1e8607dcff16fafe91315a6e8c",
+    "node_id": "C_kwDOU4BepdoAKGFmYWFmYTFhYjRlMTFjMWU4NjA3ZGNmZjE2ZmFmZTkxMzE1YTZlOGM",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/afaafa1ab4e11c1e8607dcff16fafe91315a6e8c",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/afaafa1ab4e11c1e8607dcff16fafe91315a6e8c",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:35:51Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:35:51Z"
+    },
+    "tree": {
+      "sha": "b0b2432f7cf000e062e0682be6082e1ee6d95ce9",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/b0b2432f7cf000e062e0682be6082e1ee6d95ce9"
+    },
+    "message": "feat(studio): diagnostico de ambiente em camadas e onboarding reproduzivel (A-08, N-001)\n\n- video_studio.check_readiness passa a reportar advisories (pythonVersion, nodeEngines\n  lido dos 4 package.json com engines, hyperframesRuntime, ffmpegPortable,\n  windowsPathBudget) e recommendedCommands, sem alterar o contrato dos 5 items nem\n  o veredito ready.\n- render_local.ensure_video_tools consulta o .workspace/tools/ffmpeg da raiz principal:\n  worktree nao exige mais junction nem copia de binarios; falha continua explicita.\n- novos testes tools/tests/test_studio_readiness.py (12 casos) classificados em fast;\n  test_run_tests fixa a contagem 28/32/24 (uniao 56).\n- docs: runbook de estacao nova/worktree com evidencia local (smoke 438 testes, fast 506,\n  0 falhas) e limitacoes; README e CI-E-PRS alinhados as faixas; ESTADO-ATUAL registra o\n  estado medido da estacao (main local 151 atras, sem renderers/, trabalho alheio nao\n  publicado preservado).",
+    "parents": [
+      {
+        "sha": "a969cea346dd28a92b99828ee3238459877aa605",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a969cea346dd28a92b99828ee3238459877aa605",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a969cea346dd28a92b99828ee3238459877aa605"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19",
+    "node_id": "C_kwDOU4BepdoAKDlmNjAxYmQ3ZTMyY2IyZGMyZDZkMTViYTEzY2M5OTZiYjM1MjllMTk",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:47:35Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T03:47:35Z"
+    },
+    "tree": {
+      "sha": "e5a0f1ca39a2ecd712c6c393b281fcaf291925a7",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/e5a0f1ca39a2ecd712c6c393b281fcaf291925a7"
+    },
+    "message": "docs(auditorias): inventario de terceiros, licencas e portabilidade residual (A-07/A-11/A-12, N-001)\n\n- novo INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md medido sem rede: GSAP 3.15.0\n  (Standard License, 4 copias identicas + 1 divergente) e Arimo OFL 1.1 com SHA-256;\n  histogramas dos 4 package-lock.json (LGPL so @img/sharp-libvips* opcionais, MPL so\n  lightningcss); hyperframes 0.9.103 Apache-2.0 e @hyperframes/producer UNCONFIRMED;\n  FFmpeg 9.1 autodeclarado GPL-3.0+ sem checksum pinado; 22 de 31 skills sem procedencia\n  no skills-lock.json.\n- achado de nomenclatura: compose.mjs:372,378 registra Arimo como \"Arial\" enquanto as\n  composicoes usam \"Marca Salao Sans\"; os 5 brand-kits declaram \"Arial\" (:34). Registrado\n  como decisao do titular, sem alterar contrato de marca.\n- portabilidade: edit_link_reel.py:12,:31 documentado com opcoes (nao editado por\n  designacao \"LEGADO - nao editar\" em dois inventarios); bootstrap_ffmpeg so Windows e os\n  wrappers /home/swn do runtime Hermes sao intencionais.\n- docs/guia-novo-nicho.md: pre-requisitos sem fixar SO (venv Scripts/bin), Node 22/24 e\n  pointer ao runbook; README, MAPA-DOCUMENTAL e PROXIMOS-PASSOS/ESTADO-ATUAL indexados.",
+    "parents": [
+      {
+        "sha": "afaafa1ab4e11c1e8607dcff16fafe91315a6e8c",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/afaafa1ab4e11c1e8607dcff16fafe91315a6e8c",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/afaafa1ab4e11c1e8607dcff16fafe91315a6e8c"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "5117bdeba59027ce7732daf62e082eb7113c5ee9",
+    "node_id": "C_kwDOU4BepdoAKDUxMTdiZGViYTU5MDI3Y2U3NzMyZGFmNjJlMDgyZWI3MTEzYzVlZTk",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/5117bdeba59027ce7732daf62e082eb7113c5ee9",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/5117bdeba59027ce7732daf62e082eb7113c5ee9",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:02:46Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:02:46Z"
+    },
+    "tree": {
+      "sha": "18fef277b32d276a9d2aeaf4119f3ef827fd8419",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/18fef277b32d276a9d2aeaf4119f3ef827fd8419"
+    },
+    "message": "docs(auditorias): matriz do pipeline operacional, multi-marca e alternativas A-D da NS-001 (CP-08, N-001)\n\nMatriz de 19 etapas com evidencia executada nesta estacao (factory_cli pipeline\n--all --skip-render, release_check, release_audit, bandas smoke/fast/render),\nverificacao de que os 5 tenants passam pelo mesmo motor com duas politicas de\naudio distintas, e a explicacao medida de por que o gate reprova na estacao e\npassa no CI (8 MIDIA_ORFA + 84 MIDIA_AUSENTE = estado local de archives).\n\nAtualiza a auditoria de prontidao de 26/11 com nota aditiva de 01/12: existe PR\n#74 em rascunho no Salao02 (landing + UTM + registration_completed) mas a\nproducao segue com /conheca-a-agenda 404; PRs #32 e #33 ja mesclados; a edicao\nlocal de render_local.py e redundante em relacao a origin/main. Nada foi\npublicado, mesclado, deployado ou removido.",
+    "parents": [
+      {
+        "sha": "9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/9f601bd7e32cb2dc2d6d15ba13cc996bb3529e19"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "638ddf00cf2ce80658d73417743d2ae6b9851900",
+    "node_id": "C_kwDOU4BepdoAKDYzOGRkZjAwY2YyY2U4MDY1OGQ3MzQxNzc0M2QyYWU2Yjk4NTE5MDA",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/638ddf00cf2ce80658d73417743d2ae6b9851900",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/638ddf00cf2ce80658d73417743d2ae6b9851900",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:03:33Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:03:33Z"
+    },
+    "tree": {
+      "sha": "77c42cda2e847b2b7fe94c3590155b7fb1f44987",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/77c42cda2e847b2b7fe94c3590155b7fb1f44987"
+    },
+    "message": "docs(contexto): handoff da operacao noturna N-001 com checkpoints CP-01 a CP-08",
+    "parents": [
+      {
+        "sha": "5117bdeba59027ce7732daf62e082eb7113c5ee9",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/5117bdeba59027ce7732daf62e082eb7113c5ee9",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/5117bdeba59027ce7732daf62e082eb7113c5ee9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments/7300448670",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40#issuecomment-7300448670",
+    "issue_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/40",
+    "id": 7300448670,
+    "node_id": "IC_kwDOU4Bepc8AAAABsyQBng",
+    "user": {
+      "login": "coderabbitai[bot]",
+      "id": 136622811,
+      "node_id": "BOT_kgDOCCSy2w",
+      "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-01T04:10:06Z",
+    "updated_at": "2026-12-01T04:10:06Z",
+    "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\n\n> [!IMPORTANT]\n> ## Draft PR not reviewed\n> \n> Draft PRs are not automatically reviewed by default.\n> \n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger a manual review\n> \n> To automatically review draft PRs, update your CodeRabbit configuration:\n> \n> ```yaml\n> reviews:\n>   auto_review:\n>     drafts: true\n> ```\n\n<!-- end of auto-generated comment: skip review by coderabbit.ai -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=Jonatasbottaro/marcasalao-marketing&utm_content=40)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->",
+    "author_association": "NONE",
+    "reactions": {
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments/7300448670/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 347564,
+      "client_id": "Iv1.6aaafe4fe882736b",
+      "slug": "coderabbitai",
+      "node_id": "A_kwHOB96YWc4ABU2s",
+      "owner": {
+        "login": "coderabbitai",
+        "id": 132028505,
+        "node_id": "O_kgDOB96YWQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/132028505?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/coderabbitai",
+        "html_url": "https://github.com/coderabbitai",
+        "followers_url": "https://api.github.com/users/coderabbitai/followers",
+        "following_url": "https://api.github.com/users/coderabbitai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/coderabbitai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/coderabbitai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/coderabbitai/subscriptions",
+        "organizations_url": "https://api.github.com/users/coderabbitai/orgs",
+        "repos_url": "https://api.github.com/users/coderabbitai/repos",
+        "events_url": "https://api.github.com/users/coderabbitai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/coderabbitai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "coderabbitai",
+      "description": "# Transforming Code Reviews with AI\r\n\r\n## Features\r\n\r\n**Automated Reviews**: Continuous reviews of the pull requests including incremental commits. \r\n\r\n**Summarization**: Generates high-level summary and a technical walkthrough of the PR changes. \r\n\r\n**Line-by-line review**: Provides line-by-line suggestions committable with one click.\r\n\r\n**Codebase verification**:  Verifies the impact on the overall codebase and identifies missing changes.\r\n\r\n**Insights into your code**:  Ask any questions on your codebase within the pull request \r\n\r\n**Chat about your code** : Chat with the bot around your code. The more you chat, the smarter it gets.\r\n\r\n**Issue Validation**:  Validates the PR against the linked issues and identifies other related issues \r\n\r\n\r\n\r\n",
+      "external_url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "created_at": "2023-06-14T15:47:27Z",
+      "updated_at": "2026-11-01T03:09:41Z",
+      "permissions": {
+        "actions": "read",
+        "checks": "write",
+        "contents": "write",
+        "discussions": "read",
+        "issues": "write",
+        "members": "read",
+        "merge_queues": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "write",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "issues",
+        "issue_comment",
+        "label",
+        "membership",
+        "merge_group",
+        "organization",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "release",
+        "repository",
+        "team"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "coderabbitai[bot]",
+      "id": 136622811,
+      "node_id": "BOT_kgDOCCSy2w",
+      "avatar_url": "https://avatars.githubusercontent.com/in/347564?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/coderabbitai%5Bbot%5D",
+      "html_url": "https://github.com/apps/coderabbitai",
+      "followers_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/coderabbitai%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "sha": "06664fb6157b109f037b1837aba53810f2b28719",
+    "node_id": "C_kwDOU4BepdoAKDA2NjY0ZmI2MTU3YjEwOWYwMzdiMTgzN2FiYTUzODEwZjJiMjg3MTk",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/06664fb6157b109f037b1837aba53810f2b28719",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/06664fb6157b109f037b1837aba53810f2b28719",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:11:03Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:11:03Z"
+    },
+    "tree": {
+      "sha": "bf1d971eac26919daf200b2dfda87d6598ec9d09",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/bf1d971eac26919daf200b2dfda87d6598ec9d09"
+    },
+    "message": "docs(contexto): fecha CP-09 no handoff com PR #40 e validacoes do head final (N-001)",
+    "parents": [
+      {
+        "sha": "638ddf00cf2ce80658d73417743d2ae6b9851900",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/638ddf00cf2ce80658d73417743d2ae6b9851900",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/638ddf00cf2ce80658d73417743d2ae6b9851900"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "a23991d71a63b40c95e4995cf57aafd9b0fa7771",
+    "node_id": "C_kwDOU4BepdoAKGEyMzk5MWQ3MWE2M2I0MGM5NWU0OTk1Y2Y1N2FhZmQ5YjBmYTc3NzE",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a23991d71a63b40c95e4995cf57aafd9b0fa7771",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a23991d71a63b40c95e4995cf57aafd9b0fa7771",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:15:42Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:15:42Z"
+    },
+    "tree": {
+      "sha": "627c8e437a73cd04d4d996ed5267e991a2c39074",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/627c8e437a73cd04d4d996ed5267e991a2c39074"
+    },
+    "message": "docs(auditorias): corrige ponteiro de evidencia do release audit e torna a raiz portavel (N-001)",
+    "parents": [
+      {
+        "sha": "06664fb6157b109f037b1837aba53810f2b28719",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/06664fb6157b109f037b1837aba53810f2b28719",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/06664fb6157b109f037b1837aba53810f2b28719"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "35d765e416e2b509cb434538621eae377544d49d",
+    "node_id": "C_kwDOU4BepdoAKDM1ZDc2NWU0MTZlMmI1MDljYjQzNDUzODYyMWVhZTM3NzU0NGQ0OWQ",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/35d765e416e2b509cb434538621eae377544d49d",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/35d765e416e2b509cb434538621eae377544d49d",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:18:58Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:18:58Z"
+    },
+    "tree": {
+      "sha": "847defa65109634b9efb162977dfd8f88db068c6",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/847defa65109634b9efb162977dfd8f88db068c6"
+    },
+    "message": "docs(n001): explica os 0 check-runs do PR #74 (head com skip actions) e o deploy-rules no push da main",
+    "parents": [
+      {
+        "sha": "a23991d71a63b40c95e4995cf57aafd9b0fa7771",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/a23991d71a63b40c95e4995cf57aafd9b0fa7771",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a23991d71a63b40c95e4995cf57aafd9b0fa7771"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "afb27d3d335fb92272a6ad9630952119c7e94106",
+    "node_id": "C_kwDOU4BepdoAKGFmYjI3ZDNkMzM1ZmI5MjI3MmE2YWQ5NjMwOTUyMTE5YzdlOTQxMDY",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/afb27d3d335fb92272a6ad9630952119c7e94106",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/afb27d3d335fb92272a6ad9630952119c7e94106",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:40:54Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:40:54Z"
+    },
+    "tree": {
+      "sha": "be67f8c1e1e85ee225de85b9ac31af8e4f4e83a8",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/be67f8c1e1e85ee225de85b9ac31af8e4f4e83a8"
+    },
+    "message": "docs(auditorias): adiciona workspace_doctor --check a matriz de gates como prova da causa comum (N-001)",
+    "parents": [
+      {
+        "sha": "35d765e416e2b509cb434538621eae377544d49d",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/35d765e416e2b509cb434538621eae377544d49d",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/35d765e416e2b509cb434538621eae377544d49d"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "7ea3a3bc4d5dac3fb81786040295e4be73a8b547",
+    "node_id": "C_kwDOU4BepdoAKDdlYTNhM2JjNGQ1ZGFjM2ZiODE3ODYwNDAyOTVlNGJlNzNhOGI1NDc",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/7ea3a3bc4d5dac3fb81786040295e4be73a8b547",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/7ea3a3bc4d5dac3fb81786040295e4be73a8b547",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:42:16Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T04:42:16Z"
+    },
+    "tree": {
+      "sha": "333cfaad6e62ce69eedaf849abdfbb9959184c9b",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/333cfaad6e62ce69eedaf849abdfbb9959184c9b"
+    },
+    "message": "docs(n001): restaura ponteiro correto das evidencias do release audit (arquivos existiam no checkout principal)",
+    "parents": [
+      {
+        "sha": "afb27d3d335fb92272a6ad9630952119c7e94106",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/afb27d3d335fb92272a6ad9630952119c7e94106",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/afb27d3d335fb92272a6ad9630952119c7e94106"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "78f04cece712959b98bb10844b68d707c007c4f6",
+    "node_id": "C_kwDOU4BepdoAKDc4ZjA0Y2VjZTcxMjk1OWI5OGJiMTA4NDRiNjhkNzA3YzAwN2M0ZjY",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/78f04cece712959b98bb10844b68d707c007c4f6",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/78f04cece712959b98bb10844b68d707c007c4f6",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T06:07:50Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-01T06:07:50Z"
+    },
+    "tree": {
+      "sha": "a28ef94d18980d462f1de5268f9376e11042283c",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/a28ef94d18980d462f1de5268f9376e11042283c"
+    },
+    "message": "docs(contexto): registra a CI 8/8 do head 7ea3a3b no handoff da N-001",
+    "parents": [
+      {
+        "sha": "7ea3a3bc4d5dac3fb81786040295e4be73a8b547",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/7ea3a3bc4d5dac3fb81786040295e4be73a8b547",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/7ea3a3bc4d5dac3fb81786040295e4be73a8b547"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "72c870cab594ebbee80e232e1bd0639c6233b8be",
+    "node_id": "C_kwDOU4BepdoAKDcyYzg3MGNhYjU5NGViYmVlODBlMjMyZTFiZDA2MzljNjIzM2I4YmU",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/72c870cab594ebbee80e232e1bd0639c6233b8be",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/72c870cab594ebbee80e232e1bd0639c6233b8be",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-02T01:44:11Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-02T01:44:11Z"
+    },
+    "tree": {
+      "sha": "36de34efd426b16f84e44b23153eb203d7e456b2",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/36de34efd426b16f84e44b23153eb203d7e456b2"
+    },
+    "message": "fix(n002): expõe avisos de ambiente e alinha onboarding VIDEO CLEAN",
+    "parents": [
+      {
+        "sha": "78f04cece712959b98bb10844b68d707c007c4f6",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/78f04cece712959b98bb10844b68d707c007c4f6",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/78f04cece712959b98bb10844b68d707c007c4f6"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+    "node_id": "C_kwDOU4BepdoAKDU3N2Y2M2FiN2NmNzI0OWFlMzVjNTMxZGVjODcyZDRjMDNhZWQxMDE",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/577f63ab7cf7249ae35c531dec872d4c03aed101",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/577f63ab7cf7249ae35c531dec872d4c03aed101",
+    "author": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-02T02:00:27Z"
+    },
+    "committer": {
+      "name": "Jonatasbottaro",
+      "email": "jonatas.bottaro@gmail.com",
+      "date": "2026-12-02T02:00:27Z"
+    },
+    "tree": {
+      "sha": "8737aca43ed3d67c2608433aa9b4b83d741755e3",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/8737aca43ed3d67c2608433aa9b4b83d741755e3"
+    },
+    "message": "fix(n002): contém advisories em telas estreitas",
+    "parents": [
+      {
+        "sha": "72c870cab594ebbee80e232e1bd0639c6233b8be",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/72c870cab594ebbee80e232e1bd0639c6233b8be",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/72c870cab594ebbee80e232e1bd0639c6233b8be"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "id": 37965256799,
+    "node_id": "ATSE_lADOU4Bepc8AAAABkBTfDc8AAAAI1ufYXw",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/37965256799",
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "added_to_stack",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-12-02T13:48:59Z",
+    "performed_via_github_app": null
+  },
+  {
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-02T14:01:03Z",
+    "updated_at": "2026-12-02T14:01:03Z",
+    "source": {
+      "type": "issue",
+      "issue": {
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41",
+        "repository_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+        "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41/labels{/name}",
+        "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41/comments",
+        "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41/events",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/41",
+        "id": 6746311000,
+        "node_id": "PR_kwDOU4Bepc8AAAABTj9yDg",
+        "number": 41,
+        "title": "N-003: estabilização operacional, validações e preparação da v1",
+        "user": {
+          "login": "Jonatasbottaro",
+          "id": 182232733,
+          "node_id": "U_kgDOCtymnQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Jonatasbottaro",
+          "html_url": "https://github.com/Jonatasbottaro",
+          "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+          "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+          "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+          "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+          "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [
+
+        ],
+        "milestone": null,
+        "comments": 2,
+        "created_at": "2026-12-02T13:48:37Z",
+        "updated_at": "2026-12-02T18:26:16Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [
+
+        ],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": true,
+        "repository": {
+          "id": 1400921765,
+          "node_id": "R_kgDOU4BepQ",
+          "name": "marcasalao-marketing",
+          "full_name": "Jonatasbottaro/marcasalao-marketing",
+          "private": false,
+          "owner": {
+            "login": "Jonatasbottaro",
+            "id": 182232733,
+            "node_id": "U_kgDOCtymnQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Jonatasbottaro",
+            "html_url": "https://github.com/Jonatasbottaro",
+            "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+            "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+            "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+            "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+            "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "description": null,
+          "fork": false,
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+          "forks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/forks",
+          "keys_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/teams",
+          "hooks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/hooks",
+          "issue_events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/events",
+          "assignees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/tags",
+          "blobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/languages",
+          "stargazers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/stargazers",
+          "contributors_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contributors",
+          "subscribers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscribers",
+          "subscription_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscription",
+          "commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/merges",
+          "archive_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/downloads",
+          "issues_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/labels{/name}",
+          "releases_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/deployments",
+          "created_at": "2026-10-02T02:06:21Z",
+          "updated_at": "2026-11-18T08:04:33Z",
+          "pushed_at": "2026-12-03T02:08:08Z",
+          "git_url": "git://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "ssh_url": "git@github.com:Jonatasbottaro/marcasalao-marketing.git",
+          "clone_url": "https://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "svn_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "homepage": null,
+          "size": 90869,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "language": "Python",
+          "has_issues": true,
+          "has_projects": true,
+          "has_downloads": false,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_discussions": false,
+          "forks_count": 0,
+          "mirror_url": null,
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 14,
+          "license": null,
+          "allow_forking": true,
+          "is_template": false,
+          "web_commit_signoff_required": false,
+          "has_pull_requests": true,
+          "pull_request_creation_policy": "all",
+          "topics": [
+
+          ],
+          "visibility": "public",
+          "forks": 0,
+          "open_issues": 14,
+          "watchers": 0,
+          "default_branch": "main",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        },
+        "pull_request": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls/41",
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/41",
+          "diff_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/41.diff",
+          "patch_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/41.patch",
+          "merged_at": null
+        },
+        "body": "# N-003 — Estabilização operacional, validações e preparação da v1\n\n## 1. Resumo e objetivo\nConsolida a frente N-003 sobre a PR #40, com correções de validação, CI, prontidão operacional, documentação e testes de regressão. **Esta PR é incremental em relação à #40 e deve permanecer em Draft até a revisão dos checks e a autorização expressa de integração.**\n\n**Frentes afetadas:** Fábrica/Tools, Video Studio, Platform/contratos, testes, workflows de CI e documentação/governança.\n\n## 2. Base, head e escopo\n- **Base:** `codex/nightly-consolidation-20261130` — `577f63ab7cf7249ae35c531dec872d4c03aed101`.\n- **Head:** `codex/n003-operational-readiness` — `66ce21b00bb8890bd8afa76328f9e6e3561174c6`.\n- **Diff registrado na criação:** 17 commits, 31 arquivos, +2.955/−65.\n- A `main` e a PR #40 não foram alteradas nesta operação. Nenhum merge e nenhuma publicação de campanha foram autorizados.\n\n## 3. Mudanças e conformidade\n- Validação de fluxos e contratos; testes de regressão e reforço de evidências de prontidão.\n- Correção de timeout do render real em CI: o limite anterior de 45 minutos cancelava jobs; foi ampliado para 90 minutos, com teste de regressão.\n- Isolamento de fixtures/depósito de templates do Studio; proteção dos registros preexistentes.\n- Consolidação do relatório N-003, matriz de 23 áreas, handoff e mapeamento de gates.\n- Preservação de mídias históricas e `autoPublish: false`; nenhuma campanha publicada/agendada, nenhum uso autorizado de serviços pagos.\n\n## 4. Verificações e evidências\n\n**Testes locais informados pela IDE 1 (distinguir do CI do head final):**\n- `--render`: 365 testes; 0 falhas; 2 skips, identificados; `ok: true`.\n- `--fast`: 512 testes; 511 aprovados; 1 skip; `ok: true`.\n- `--smoke`: 443 testes; 442 aprovados; 1 skip; `ok: true`.\n- `tests/e2e`: 5 testes aprovados.\n- Validação `git diff --check`: limpa após correção pontual.\n- Testes adicionais em worktree limpa isolada, preservando mudanças não commitadas de outra sessão.\n\n**CI remoto — verificações relatadas em 02/12/2026:**\n- Commit técnico `6e8c125`: render real Ubuntu e Windows, 2/2 `success`. Windows terminou em 58m18s, dentro do novo limite de 90 minutos.\n- No evento `pull_request` da #41, `platform-validation` estava 4/4 `success` na consulta feita pela IDE 1 às 13:52Z.\n- Na leitura inicial, parte dos jobs ainda estava em execução. **Na auditoria final I-001 (02/12/2026, 14:53Z), todos os 12 jobs associados à #41 concluíram com `success`** (4 Platform, 2 Studio, 2 HyperFrames, 2 render de `pull_request` e 2 render de `push`). CodeRabbit foi `skipped`.\n- **CI final no SHA `66ce21b`: 12/12 jobs aprovados e nenhum pendente**, conforme I-001. Reconsultar o GitHub imediatamente antes de integrar.\n- `platform-validation` foi acionado pela alteração do próprio workflow e executou `npm ci`, `npm run clean`, `npm run typecheck` e `npm test` no diretório `platform/` (Node 22/24 × Ubuntu/Windows). **Comprova typecheck e testes do pacote Platform na árvore da #41**, mas não substitui os gates de fábrica Python, render ou publicação; não foi executado para a PR #40.\n- Revisão automatizada de código: sem achados reportados no SHA; security review não executada.\n\n## 5. Riscos, restrições e pendências\n- **Ordem de integração:** revisar e integrar PR #40 **antes** da #41, com autorização do titular. Recomenda-se merge commit, pois os documentos usam SHAs como evidência; não realizar squash automaticamente.\n- **Worktree concorrente:** 13 arquivos `tools/**` modificados por outra sessão, fora desta PR, preservados sem stash/reset. Não incluí-los inadvertidamente.\n- `release_check` permanece bloqueado pelo estado local da estação; baseline de 8 mídias órfãs e 84 ausentes, sem exclusão automática.\n- `publish_bundler verify --all` informou `ok: true` com `checkedCount: 0`: verificação vazia, não prova de pacote real.\n- Pendências técnicas e de governança: `REQUIRE_RENDER`, `failureCode` estável do `produce_video`, `skipReasons`, paridade de guard FFmpeg, pin de `uses:` e required checks.\n- **Campanha não publicável:** a landing `/conheca-a-agenda` foi reportada como 404; decisões editoriais/identidade/CTA e homologação NS-001 permanecem abertas. O trabalho editorial N-004 é separado.\n- Nenhuma alteração em branches alheias, nenhum merge e nenhuma publicação autorizados.\n\n## 6. Documentação e handoff\n- Relatório: `docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md`.\n- Governança: `docs/governanca/CI-E-PRS.md`.\n- Contexto: `docs/contexto/ESTADO-ATUAL.md`, `docs/contexto/PROXIMOS-PASSOS.md` e `HANDOFF` conforme índices versionados.\n- Evidências locais não versionadas: `.workspace/logs/n003/`; consultar a IDE 1 para os JSONs finais de checks.\n- Próxima ação segura: concluir verificações do evento `pull_request`, revisar diff e dependência da PR #40, obter autorização antes de qualquer merge.\n\n**Estado editorial e de publicação: SEM APROVAÇÃO. PR permanece DRAFT.**\n",
+        "reactions": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41/reactions",
+          "total_count": 1,
+          "+1": 1,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/41/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null
+      }
+    },
+    "event": "cross-referenced"
+  },
+  {
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-02T14:04:10Z",
+    "updated_at": "2026-12-02T14:04:10Z",
+    "source": {
+      "type": "issue",
+      "issue": {
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43",
+        "repository_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+        "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43/labels{/name}",
+        "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43/comments",
+        "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43/events",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/43",
+        "id": 6746640019,
+        "node_id": "PR_kwDOU4Bepc8AAAABTkPECg",
+        "number": 43,
+        "title": "docs(homologacao): pacote N-004 de prontidão de campanhas",
+        "user": {
+          "login": "Jonatasbottaro",
+          "id": 182232733,
+          "node_id": "U_kgDOCtymnQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Jonatasbottaro",
+          "html_url": "https://github.com/Jonatasbottaro",
+          "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+          "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+          "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+          "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+          "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [
+
+        ],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-12-02T14:04:08Z",
+        "updated_at": "2026-12-02T14:04:17Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [
+
+        ],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": true,
+        "repository": {
+          "id": 1400921765,
+          "node_id": "R_kgDOU4BepQ",
+          "name": "marcasalao-marketing",
+          "full_name": "Jonatasbottaro/marcasalao-marketing",
+          "private": false,
+          "owner": {
+            "login": "Jonatasbottaro",
+            "id": 182232733,
+            "node_id": "U_kgDOCtymnQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Jonatasbottaro",
+            "html_url": "https://github.com/Jonatasbottaro",
+            "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+            "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+            "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+            "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+            "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "description": null,
+          "fork": false,
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+          "forks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/forks",
+          "keys_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/teams",
+          "hooks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/hooks",
+          "issue_events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/events",
+          "assignees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/tags",
+          "blobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/languages",
+          "stargazers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/stargazers",
+          "contributors_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contributors",
+          "subscribers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscribers",
+          "subscription_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscription",
+          "commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/merges",
+          "archive_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/downloads",
+          "issues_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/labels{/name}",
+          "releases_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/deployments",
+          "created_at": "2026-10-02T02:06:21Z",
+          "updated_at": "2026-11-18T08:04:33Z",
+          "pushed_at": "2026-12-03T02:08:08Z",
+          "git_url": "git://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "ssh_url": "git@github.com:Jonatasbottaro/marcasalao-marketing.git",
+          "clone_url": "https://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "svn_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "homepage": null,
+          "size": 90869,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "language": "Python",
+          "has_issues": true,
+          "has_projects": true,
+          "has_downloads": false,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_discussions": false,
+          "forks_count": 0,
+          "mirror_url": null,
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 14,
+          "license": null,
+          "allow_forking": true,
+          "is_template": false,
+          "web_commit_signoff_required": false,
+          "has_pull_requests": true,
+          "pull_request_creation_policy": "all",
+          "topics": [
+
+          ],
+          "visibility": "public",
+          "forks": 0,
+          "open_issues": 14,
+          "watchers": 0,
+          "default_branch": "main",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        },
+        "pull_request": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls/43",
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/43",
+          "diff_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/43.diff",
+          "patch_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/43.patch",
+          "merged_at": null
+        },
+        "body": "# N-004 — Prontidão editorial, auditoria visual e plano de produção NS-001\n\n## Resumo\nPacote **documental** de homologação das campanhas Marca Salão e Multitrack Hub, com inventário, QA editorial/visual, decisões humanas, revisão de destinos, diagnóstico de áudio silencioso e especificação da NS-001 v2.9.\n\nEsta PR **não autoriza publicação, render final, mudança do produto ou aprovação comercial**. Manter em **Draft** até a revisão documental.\n\n## Escopo\n- **Base:** `main` (branch independente da pilha #40 → #41).\n- **Head:** `codex/n004-campaign-readiness`.\n- Trabalho informado pela IDE 2: **21 documentos** em `docs/homologacao/n004/`; nenhum código funcional modificado.\n- Último SHA publicado informado: `a24ec8496122f4128fd051093a29397512bb60b9` (verificar head atual).\n- Documento principal: `docs/homologacao/n004/RELATORIO-FINAL-N004.md`.\n- Plano de produção: `docs/homologacao/n004/NS001-PLANO-PRODUCAO-V29.md`.\n- Decisões: `docs/homologacao/n004/DECISOES-HUMANAS-N004.md`.\n- QA visual: `docs/homologacao/n004/NS001-AVALIACAO-EDITORIAL-V28.md`.\n\n## Achados prioritários\n1. **NS-001 v2.8:** master tecnicamente íntegro e VIDEO CLEAN (22 s; 1080×1920; zero streams de áudio), mas **não homologável visualmente**: termos vetados visíveis, chips de pagamento, identificação da demonstração e área segura.\n2. **v2.9:** existe apenas o plano de produção e seus critérios (V-01–V-13, A-01–A-10). **Não existe master aprovado nem hash final da v2.9.**\n3. Decisões humanas para preparar v2.9: **dois estados reais da evidência**, identificação genérica fiel à demonstração no lugar de Studio Bella e **fade padrão 0,5 s**. Isso **não** aprova o corte nem a publicação.\n4. **CTA/landing:** `/conheca-a-agenda` foi reportada como 404; não há destino comercial homologado.\n5. **Multitrack:** arquivos históricos de quatro campanhas com stream AAC silencioso derivado de `anullsrc`; correção do renderer pertence a frente técnica separada.\n6. Disponibilidade de mídias depende da estação; arquivos MP4 não são versionados no Git. A v1 histórica não estava disponível na última estação verificada.\n\n## Validações informadas pela IDE 2\n- `git diff --check` sem erros.\n- Guardrails dos textos propostos v2.9: zero violações.\n- Links relativos documentais: 130 verificados, zero quebrados.\n- Master v2.8 e hashes preservados; **nenhuma mídia v2.9 criada**.\n- Não executados por escopo: testes de render completos, release gates, publicação e agendamento.\n\n## Checklist de integração documental\n- [x] Escopo apenas documental conforme handoff da IDE 2.\n- [x] Decisões D-N1–D-N7 mantidas separadas de aprovação.\n- [x] Plano v2.9 documentado sem afirmar que a versão foi produzida.\n- [ ] Revisão humana final do conteúdo e do diff da PR.\n- [ ] Conferência dos checks que dispararem nesta PR.\n- [ ] Reconciliação do índice `docs/README.md` na integração, preservando edições concorrentes.\n\n## Riscos e limites\n- **Não fazer merge automático**; PR de documentação independente da #40/#41.\n- Não modificar os masters históricos.\n- Não considerar validação textual substituta de inspeção dos pixels renderizados.\n- Não publicar/agendar conteúdos, não alterar a landing e não gerar chamadas pagas.\n- A produção controlada da NS-001 v2.9 é outra operação, em branch/worktree isoladas.\n\n## Próxima ação\nRevisar documentação e checks desta PR. Separadamente, concluir a #40 antes da #41, após autorização do titular, e produzir a v2.9 somente conforme as decisões já confirmadas e o plano versionado.",
+        "reactions": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/43/timeline",
+        "performed_via_github_app": {
+          "id": 1144995,
+          "client_id": "Iv23liVemv8A9if9v0F2",
+          "slug": "chatgpt-codex-connector",
+          "node_id": "A_kwHOAOQ6Gs4AEXij",
+          "owner": {
+            "login": "openai",
+            "id": 14957082,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+            "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/openai",
+            "html_url": "https://github.com/openai",
+            "followers_url": "https://api.github.com/users/openai/followers",
+            "following_url": "https://api.github.com/users/openai/following{/other_user}",
+            "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+            "organizations_url": "https://api.github.com/users/openai/orgs",
+            "repos_url": "https://api.github.com/users/openai/repos",
+            "events_url": "https://api.github.com/users/openai/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/openai/received_events",
+            "type": "Organization",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "name": "ChatGPT Codex Connector",
+          "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+          "external_url": "https://www.chatgpt.com",
+          "html_url": "https://github.com/apps/chatgpt-codex-connector",
+          "created_at": "2025-02-14T01:37:05Z",
+          "updated_at": "2026-09-23T18:52:59Z",
+          "permissions": {
+            "actions": "write",
+            "checks": "read",
+            "contents": "write",
+            "emails": "read",
+            "issues": "write",
+            "metadata": "read",
+            "pull_requests": "write",
+            "statuses": "read",
+            "workflows": "write"
+          },
+          "events": [
+            "check_run",
+            "check_suite",
+            "commit_comment",
+            "issues",
+            "issue_comment",
+            "pull_request",
+            "pull_request_review",
+            "pull_request_review_comment",
+            "pull_request_review_thread",
+            "repository",
+            "status",
+            "sub_issues"
+          ]
+        },
+        "state_reason": null
+      }
+    },
+    "event": "cross-referenced"
+  },
+  {
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-02T17:07:47Z",
+    "updated_at": "2026-12-02T17:07:47Z",
+    "source": {
+      "type": "issue",
+      "issue": {
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46",
+        "repository_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+        "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46/labels{/name}",
+        "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46/comments",
+        "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46/events",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46",
+        "id": 6750431670,
+        "node_id": "PR_kwDOU4Bepc8AAAABTnT49Q",
+        "number": 46,
+        "title": "HF-006 Trilha A — auditoria do pipeline e roteamento explícito de motor",
+        "user": {
+          "login": "Jonatasbottaro",
+          "id": 182232733,
+          "node_id": "U_kgDOCtymnQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Jonatasbottaro",
+          "html_url": "https://github.com/Jonatasbottaro",
+          "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+          "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+          "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+          "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+          "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [
+
+        ],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-12-02T17:07:46Z",
+        "updated_at": "2026-12-02T20:27:54Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [
+
+        ],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": true,
+        "repository": {
+          "id": 1400921765,
+          "node_id": "R_kgDOU4BepQ",
+          "name": "marcasalao-marketing",
+          "full_name": "Jonatasbottaro/marcasalao-marketing",
+          "private": false,
+          "owner": {
+            "login": "Jonatasbottaro",
+            "id": 182232733,
+            "node_id": "U_kgDOCtymnQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Jonatasbottaro",
+            "html_url": "https://github.com/Jonatasbottaro",
+            "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+            "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+            "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+            "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+            "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "description": null,
+          "fork": false,
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+          "forks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/forks",
+          "keys_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/teams",
+          "hooks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/hooks",
+          "issue_events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/events",
+          "assignees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/tags",
+          "blobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/languages",
+          "stargazers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/stargazers",
+          "contributors_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contributors",
+          "subscribers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscribers",
+          "subscription_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscription",
+          "commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/merges",
+          "archive_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/downloads",
+          "issues_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/labels{/name}",
+          "releases_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/deployments",
+          "created_at": "2026-10-02T02:06:21Z",
+          "updated_at": "2026-11-18T08:04:33Z",
+          "pushed_at": "2026-12-03T02:08:08Z",
+          "git_url": "git://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "ssh_url": "git@github.com:Jonatasbottaro/marcasalao-marketing.git",
+          "clone_url": "https://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "svn_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "homepage": null,
+          "size": 90869,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "language": "Python",
+          "has_issues": true,
+          "has_projects": true,
+          "has_downloads": false,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_discussions": false,
+          "forks_count": 0,
+          "mirror_url": null,
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 14,
+          "license": null,
+          "allow_forking": true,
+          "is_template": false,
+          "web_commit_signoff_required": false,
+          "has_pull_requests": true,
+          "pull_request_creation_policy": "all",
+          "topics": [
+
+          ],
+          "visibility": "public",
+          "forks": 0,
+          "open_issues": 14,
+          "watchers": 0,
+          "default_branch": "main",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        },
+        "pull_request": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls/46",
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46",
+          "diff_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46.diff",
+          "patch_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46.patch",
+          "merged_at": null
+        },
+        "body": "# Pull Request — marcasalao-marketing\n\nRegras permanentes: `AGENTS.md`; índice documental: `docs/README.md`; política: `docs/governanca/DOCUMENTACAO.md`; CI/gates: `docs/governanca/CI-E-PRS.md`.\n\n## 1. Resumo e objetivo\n\n- **HF-006 Trilha A (engenharia compartilhada)**: auditoria executável dos 3 cenários de produção (CLI, Studio+fila, legado) com explicação da divergência NS-001 v2.9.1 (Python/FFmpeg); roteamento explícito de motor no CLI — produções novas compatíveis preferem `renderer.adapter=\"hyperframes\"`, reprodução histórica usa `local-proof-render`, fallback somente explícito/autorizado/registrado (nunca silencioso); versão do renderer registrada no manifesto de entrega. Testes de roteamento/versão e seções F/G do relatório de consolidação.\n- Frente afetada: [x] Fábrica/Tools · [x] Documentação/Governança (escopo `docs/migracao-hyperframes/`)\n- Autorização: PROMPT MASTER Operação HF-006 (titular, 02/12/2026), §§8 e 20. runtime pinado `hyperframes@0.9.103` / `@hyperframes/producer@0.9.103` — sem atualização.\n\n## 2. Conformidade com regras permanentes\n\n- [x] Nenhum arquivo criado ou mantido fora de `<RAIZ>`; auxiliares somente em `<RAIZ>/.workspace/<categoria>/hf006`.\n- [x] VIDEO CLEAN (MKT-VIDEO-002): nenhum MP4 no Git; renders locais conferidos por FFprobe (1 stream vídeo, 0 áudio); narração PT-BR em TXT separado; sem SRT por padrão conforme decisão vigente; nenhuma narração/música/efeito gerado no editor.\n- [x] `autoPublish: false` em toda a cadeia, inalterado; nada publica, agenda ou cria rascunho remoto.\n- [x] Isolamento multi-tenant: `tenant_validator` 5 tenants OK; nenhuma comparação entre nichos.\n- [x] Nenhum caminho absoluto de estação em arquivo versionado (docs usam `<RAIZ>`/caminhos relativos).\n- [x] Nenhuma credencial, token, cookie ou dado pessoal adicionado.\n- [x] Conteúdo editorial não alterado; registros históricos preservados (master v2.9.1 intocado).\n\n## 3. Sincronização documental obrigatória\n\n- [ ] `docs/contexto/ESTADO-ATUAL.md` / `PROXIMOS-PASSOS.md` / `docs/governanca/MAPA-DOCUMENTAL.md`: **diferidos por zona de conflito** com os PRs #40/#41 (listas de arquivos verificadas via REST em 02/12/2026). O estado da operação fica registrado em `docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md` (§O) e no README da migração, sem registrar migração parcial como concluída. Atualizar após reconciliação de #40/#41.\n- [x] READMEs afetados: `docs/migracao-hyperframes/README.md` (estado das rodadas HF-006). `renderers/hyperframes/README.md` é atualizado na Trilha B (PR dependente).\n- [x] Schemas/exemplos: pedido de exemplo NS-001 HF v1 acompanha o contrato na Trilha B.\n- [x] Links relativos conferidos; nenhum documento movido.\n\n## 4. Verificações executadas (evidência literal)\n\nBase `origin/main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`; head `fa015939d1801b77bd0e1f08804ef79d08ef61a4`; Windows 10 x64, Node v26.13.1, FFmpeg portátil da estação; 02/12/2026.\n\n- [x] `python tools/release_check.py --skip-ts --json`: `exit=1`, `ok=false` — gates: `higiene_git` OK (0 mídia rastreada, 0 snapshots, autoPublish ok), `tenant_validator` OK (5 tenants), `editorial_qa` OK (7 checks, 0 warn/fail), `typescript` skipped; **`workspace_doctor` FAIL = estado de estação pré-existente**: 8 erros `MIDIA_ORFA` apontando `.workspace/archives/operacao-resultado-23/…` e `operacao-resultado-24/…` (arquivos de outras operações no checkout principal; o diretório `archives/` nem existe nesta worktree; HF-006 não cria archives). JSON local: `.workspace/logs/hf006/release-check.json`.\n- [x] `python tools/verify_egm_install.py`: OK.\n- [x] `python tools/tenant_validator.py --all --json`: OK (5 tenants).\n- [x] `python tools/workspace_doctor.py --check`: REPROVADO pelos mesmos `MIDIA_ORFA` pré-existentes (8 erros / 85 warnings de estação, incluindo `MIDIA_AUSENTE` de mídia não versionada de outras operações). Não \"corrigido\" por exclusão de arquivos de terceiros.\n- [x] Testes específicos: `python -m unittest discover -s tools/tests -p 'test_produce_video.py' -v` → **25/25 OK** (247,959 s), incluindo `RendererRoutingTest` (7 testes novos) e `RendererVersionTest`; `node --test renderers/hyperframes/tests/security.test.mjs` → **15/15** nesta head (17/17 com os 2 testes G7 da Trilha B).\n- [x] Gates de render/CI: **4/4 check runs success** nesta head (`fa01593`) — windows/ubuntu × `HyperFrames 0.9.103` + `render real`; `mergeable_state=clean` (02/12/2026); `adapter-smoke.sh` PASS completo na head consolidada (log local `.workspace/logs/hf006/adapter-smoke-pos-allowlist.log`).\n- [ ] Nada executado (PR documental puro): N/A.\n\n## 5. Riscos e limitações\n\n- Esta mudança **não** verifica aprovação visual/comercial de campanha nem autoriza merge, deploy, publicação/agendamento ou atualização do runtime pinado.\n- Integração na `main` pendente da reconciliação dos PRs #40/#41 (outra IDE/agentes); esta branch não toca a zona de conflito (`tools/video_studio.py`, `tools/run_tests.py`, `tools/render_local.py`, `tools/studio/app.js`, `docs/contexto/*`, `docs/decisoes/MKT-*`, governança).\n- Pendências do titular: reconciliação #40/#41 antes de qualquer merge; revisão do roteamento CLI e da política de motor padrão por tenant; decisões listadas em `docs/migracao-hyperframes/HF-006-HANDOFF.md` (Trilha B).\n- `workspace_doctor` vermelho é pré-existente da estação (archives de outras operações), não regressão desta mudança.\n\n## 6. Handoff\n\n- Base: `main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`.\n- Worktree/isolamento: `<RAIZ>/.workspace/worktrees/hf006` (branch de operação `codex/hf006-hyperframes-production-consolidation`; esta head é `codex/hf006-trilha-a`). Checkout principal e demais worktrees intocados.\n- Arquivos alterados (6): `docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md`, `docs/migracao-hyperframes/MATRIZ-DE-MIGRACAO.md`, `tools/produce_video.py`, `tools/render_hyperframes.py`, `tools/tests/test_produce_video.py`, `tools/tests/test_render_hyperframes.py`.\n- Próxima ação segura após o merge: reconciliar com #40/#41 e só então integrar a Trilha B (composição nativa NS-001 HF v1, PR dependente desta); atualizar `docs/contexto/*` e governança após a reconciliação.",
+        "reactions": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/46/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null
+      }
+    },
+    "event": "cross-referenced"
+  },
+  {
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-02T17:08:19Z",
+    "updated_at": "2026-12-02T17:08:19Z",
+    "source": {
+      "type": "issue",
+      "issue": {
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47",
+        "repository_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+        "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47/labels{/name}",
+        "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47/comments",
+        "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47/events",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47",
+        "id": 6750442103,
+        "node_id": "PR_kwDOU4Bepc8AAAABTnUbXQ",
+        "number": 47,
+        "title": "HF-006 Trilha B — composição nativa NS-001 HF v1 + gates G7",
+        "user": {
+          "login": "Jonatasbottaro",
+          "id": 182232733,
+          "node_id": "U_kgDOCtymnQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Jonatasbottaro",
+          "html_url": "https://github.com/Jonatasbottaro",
+          "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+          "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+          "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+          "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+          "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "labels": [
+
+        ],
+        "state": "open",
+        "locked": false,
+        "assignees": [
+
+        ],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-12-02T17:08:17Z",
+        "updated_at": "2026-12-02T20:27:44Z",
+        "closed_at": null,
+        "assignee": null,
+        "author_association": "OWNER",
+        "issue_field_values": [
+
+        ],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": true,
+        "repository": {
+          "id": 1400921765,
+          "node_id": "R_kgDOU4BepQ",
+          "name": "marcasalao-marketing",
+          "full_name": "Jonatasbottaro/marcasalao-marketing",
+          "private": false,
+          "owner": {
+            "login": "Jonatasbottaro",
+            "id": 182232733,
+            "node_id": "U_kgDOCtymnQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Jonatasbottaro",
+            "html_url": "https://github.com/Jonatasbottaro",
+            "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+            "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+            "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+            "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+            "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "description": null,
+          "fork": false,
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing",
+          "forks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/forks",
+          "keys_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/teams",
+          "hooks_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/hooks",
+          "issue_events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/events",
+          "assignees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/tags",
+          "blobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/languages",
+          "stargazers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/stargazers",
+          "contributors_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contributors",
+          "subscribers_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscribers",
+          "subscription_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/subscription",
+          "commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/merges",
+          "archive_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/downloads",
+          "issues_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/labels{/name}",
+          "releases_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/deployments",
+          "created_at": "2026-10-02T02:06:21Z",
+          "updated_at": "2026-11-18T08:04:33Z",
+          "pushed_at": "2026-12-03T02:08:08Z",
+          "git_url": "git://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "ssh_url": "git@github.com:Jonatasbottaro/marcasalao-marketing.git",
+          "clone_url": "https://github.com/Jonatasbottaro/marcasalao-marketing.git",
+          "svn_url": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+          "homepage": null,
+          "size": 90869,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "language": "Python",
+          "has_issues": true,
+          "has_projects": true,
+          "has_downloads": false,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_discussions": false,
+          "forks_count": 0,
+          "mirror_url": null,
+          "archived": false,
+          "disabled": false,
+          "open_issues_count": 14,
+          "license": null,
+          "allow_forking": true,
+          "is_template": false,
+          "web_commit_signoff_required": false,
+          "has_pull_requests": true,
+          "pull_request_creation_policy": "all",
+          "topics": [
+
+          ],
+          "visibility": "public",
+          "forks": 0,
+          "open_issues": 14,
+          "watchers": 0,
+          "default_branch": "main",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          }
+        },
+        "pull_request": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/pulls/47",
+          "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47",
+          "diff_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47.diff",
+          "patch_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47.patch",
+          "merged_at": null
+        },
+        "body": "# Pull Request — marcasalao-marketing\n\nRegras permanentes: `AGENTS.md`; índice documental: `docs/README.md`; política: `docs/governanca/DOCUMENTACAO.md`; CI/gates: `docs/governanca/CI-E-PRS.md`.\n\n**PR dependente de #46 (Trilha A)** — base `codex/hf006-trilha-a`; revisar/mergear #46 primeiro.\n\n## 1. Resumo e objetivo\n\n- **HF-006 Trilha B (composição nativa)**: migração da campanha NS-001 para composição HyperFrames nativa editável — `renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/` (4 cenas, 22 s, 1080×1920@30, motion GSAP seekable, transições filmstrip sem dupla exposição; abertura nativa C1, Confirmado→Concluído C2, filtro + entrada suave de nome C3, endcard oficial + fade 0,5 s C4). Pedido de exemplo `tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json`, hash do projeto pinado na allowlist do tenant (escopo `internal-draft`) + 2 testes G7, seções H–R do relatório, handoff versionado e índices. Referência visual: master v2.9.1 (SHA `7cbe5c06…fdb01`), **intocado**; nenhuma animação baked do FFmpeg reaproveitada como motion final.\n- Frente afetada: [x] Fábrica/Tools · [x] Documentação/Governança (escopo `docs/migracao-hyperframes/` + `renderers/hyperframes/`)\n- Autorização: PROMPT MASTER Operação HF-006 (titular, 02/12/2026), §§9–17 e 20. Runtime pinado `hyperframes@0.9.103` — sem atualização.\n\n## 2. Conformidade com regras permanentes\n\n- [x] Nenhum arquivo criado ou mantido fora de `<RAIZ>`; auxiliares somente em `<RAIZ>/.workspace/<categoria>/hf006`.\n- [x] VIDEO CLEAN (MKT-VIDEO-002): MP4 **fora do Git** (evidência local); FFprobe nos 2 renders: 1 stream h264 yuv420p 1080×1920 30 fps 22.0 s, **0 streams de áudio**; sem legendas narrativas queimadas; sem SRT por padrão; narração PT-BR separada (`narration-pt-br.txt` versionado + `narration-script.txt` na entrega).\n- [x] `autoPublish: false` inalterado; nada publica, agenda ou cria rascunho remoto; allowlist `internal-draft` não substitui aprovação humana.\n- [x] Isolamento multi-tenant: somente tenant `marca-salao`; `tenant_validator` 5 tenants OK; nenhuma comparação entre nichos.\n- [x] Nenhum caminho absoluto de estação em versionados (`<RAIZ>` nos docs/comandos).\n- [x] Nenhuma credencial/token/dado pessoal adicionado; cartões anonimizados (\"Cliente não identificado\"); sem \"Studio Bella\"/termos vetados (QA de frames).\n- [x] Conteúdo editorial aprovado v2.9.1 reutilizado sem reescrita; master histórico preservado byte a byte; recursos 100% locais (vendor GSAP/Arimo com licença, crops com `provenance.json`), rede bloqueada no adaptador (`PRODUCER_RESTRICT_PAGE_NETWORK=1`).\n\n## 3. Sincronização documental obrigatória\n\n- [ ] `docs/contexto/ESTADO-ATUAL.md` / `PROXIMOS-PASSOS.md` / `docs/governanca/MAPA-DOCUMENTAL.md`: **diferidos por zona de conflito** com #40/#41 (listas de arquivos verificadas via REST em 02/12/2026); estado registrado no relatório §O e no `HF-006-HANDOFF.md`, sem registrar migração parcial como concluída.\n- [x] READMEs afetados: `renderers/hyperframes/README.md` (projeto NS-001 HF v1, comando de render, determinismo, G7) e `docs/migracao-hyperframes/README.md` (índice + estado das rodadas).\n- [x] Schemas/exemplos/fixtures: pedido de exemplo + allowlist + testes G7 no mesmo commit da composição (`a058e76`/`acd6da1`).\n- [x] Links relativos conferidos; nenhum documento movido.\n\n## 4. Verificações executadas (evidência literal)\n\nBase `codex/hf006-trilha-a` @ `fa015939d1801b77bd0e1f08804ef79d08ef61a4`; head `68761d8b41784f0e4968ccb561c97d82f280cfc7`; Windows 10 x64, Node v26.13.1, FFmpeg portátil da estação; 02/12/2026.\n\n- [x] `python tools/release_check.py --skip-ts --json`: `exit=1`, `ok=false` — `higiene_git` OK (0 mídia rastreada), `tenant_validator` OK (5), `editorial_qa` OK (7/7), `typescript` skipped; **`workspace_doctor` FAIL = estado de estação pré-existente** (8 `MIDIA_ORFA` em `.workspace/archives/operacao-resultado-23/24` do checkout principal, de outras operações; HF-006 não cria archives). JSON local: `.workspace/logs/hf006/release-check.json`.\n- [x] `python tools/verify_egm_install.py`: OK.\n- [x] `python tools/tenant_validator.py --all --json`: OK (5 tenants).\n- [x] `python tools/workspace_doctor.py --check`: REPROVADO pelos mesmos `MIDIA_ORFA` pré-existentes (8 erros / 85 warnings de estação).\n- [x] Testes específicos: `node --test renderers/hyperframes/tests/security.test.mjs` → **18/18** (inclui G7: hash `05f2d153…f25e1` na allowlist; alteração não revisada sai da allowlist; vendor JS com bytes canônicos no Git); `python -m unittest discover -s tools/tests -p 'test_produce_video.py' -v` → **25/25 OK** (247,959 s); `HYPERFRAMES_TASK=hf006 bash renderers/hyperframes/tests/adapter-smoke.sh` → **PASS completo** pós-allowlist (log `.workspace/logs/hf006/adapter-smoke-pos-allowlist.log`); `hyperframes check` do projeto nativo: 0 findings.\n- [x] Gate CI `unit_tests` (run `46931919520`, 02/12/2026) reprovou no pin `test_05b_hyperframes_native_project_policy_is_validated` (allowlist aditiva exige pin revisado). Corrigido em `270f902`; reexecução local: `test_tenant_contracts` **10/10** e `python tools/run_tests.py --fast` **495 testes, 0 falhas, 0 erros, 2 pulados** (330,3 s, APROVADO). Logs: `.workspace/logs/hf006/{tenant-contracts-pos-fix.log,run-tests-fast-pos-fix.log,ci-job-ubuntu-46931919520.log}`.\n- [x] Gate CI `ubuntu-latest · HyperFrames 0.9.103` (run `46936484118`, job `143659417000`, 02/12/2026) reprovou G7: hash `8a9dfe86…` ≠ pin revisado `05f2d153…`. Causa raiz: `core.autocrlf=true` no gitconfig do harness + blob LF do `vendor/gsap.min.js` + bytes de JS vendorizado significativos no hash (ACH-01) → o mesmo commit gerava hash diferente por estação. **RED reproduzido localmente** materializando os bytes do blob como um checkout sem autocrlf: `8a9dfe86…` (21 arquivos), idêntico ao do CI. Corrigido em `b92c6e1`: regra `-text` no `.gitattributes` para o vendor do `ns001-hf-v1` + blob com os bytes CRLF canônicos já revisados; nenhum pin, allowlist, guardrail ou artefato de outra operação alterado (`reel-v4` e os vendor compartilhados intocados). **GREEN**: `05f2d153…` no checkout Windows e na simulação de checkout LF; `security.test.mjs` **18/18**; `test_tenant_contracts` **10/10**; `run_tests.py --fast` **495 testes, 0 falhas, 0 erros, 2 pulados** (329,2 s, APROVADO). Logs: `.workspace/logs/hf006/{ci-hf-ubuntu-46936484118.log,security-red-eol.log,security-green-eol.log,tenant-contracts-pos-eol.log,run-tests-fast-pos-eol.log}`. Workflows re-disparados nesta head por `workflow_dispatch` (`hyperframes-validation.yml` e `local-render-validation.yml`); **CI desta head 100% verde (02/12/2026)**: `46944316967` HyperFrames/dispatch success, `46948707942` HyperFrames/pull_request success, `46944320548` render real/dispatch success (97 min), `46947427410` render real/push success (80 min), `46948707867` render real/pull_request success (74 min). Check runs do PR #47: **10/10 success** (windows/ubuntu × HyperFrames + render real, com duplicatas de push/dispatch/pull_request); `mergeable_state=clean`. PR #46: **4/4 success**, `mergeable_state=clean`. Nenhum merge executado — integração depende de autorização do titular e da ordem A→B.\n- [x] Gates de render/CI: **determinismo provado** — 2 renders independentes do pedido completo produziram SHA-256 idêntico `ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6` (1.982.232 B; packageId `execution-v1-942edda2…5ad9c`); QA visual sobre 14 frames reais do MP4 + 4 do master (safe areas, transições limpas, fade 0,5 s, identidade oficial, sem claims vetados). Evidências locais em `.workspace/tmp/hf006/ns001-hf-v1/{entrega,entrega-b,qa-frames,qa-frames-v291}`. CI do PR a acompanhar nesta head.\n- [ ] Nada executado (PR documental puro): N/A.\n\n## 5. Riscos e limitações\n\n- NS-001 HF v1 é **`internal-draft`**: aprovação visual humana e comercial pendentes; não é master comercial nem autorização de publicação. Quality `draft` (bitrate/tamanho acima do master v2.9.1 — diferença neutra de encode, documentada em §M).\n- Não se afirma \"HyperFrames melhor\" por ser o motor oficial: melhorias comprovadas (motion nativo seekable/editável, determinismo por hash) e diferenças neutras estão tabuladas em §M; nenhuma regressão observada nos frames inspecionados.\n- Integração na `main` pendente da reconciliação de #40/#41 e do merge prévio de #46; zona de conflito intocada.\n- Pendências do titular: 5 decisões registradas em `docs/migracao-hyperframes/HF-006-HANDOFF.md` (revisão visual do MP4 local, qualidade final, integração, política de motor, aprovação comercial).\n\n## 6. Handoff\n\n- Base: `codex/hf006-trilha-a` @ `fa015939d1801b77bd0e1f08804ef79d08ef61a4` (PR #46; base última `main` @ `f07c1c9aceb3f9f453147dd854c47973b088ba50`).\n- Worktree/isolamento: `<RAIZ>/.workspace/worktrees/hf006`, branch `codex/hf006-hyperframes-production-consolidation`. Checkout principal, PRs #40/#41/#43/#44/#45 e worktrees de outros agentes intocados.\n- Arquivos alterados (30): projeto nativo `renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/` (21 arquivos: index + 4 sub-composições + 5 sidecars motion + 5 assets PNG + provenance + narração + vendor GSAP/Arimo/licença), `renderers/hyperframes/tests/security.test.mjs` (+3 G7), `tenants/marca-salao/guardrails.json` (allowlist aditiva), `tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json`, `docs/migracao-hyperframes/{HF-006-RELATORIO-CONSOLIDACAO.md,HF-006-HANDOFF.md,README.md}`, `renderers/hyperframes/README.md`, `tools/tests/test_tenant_contracts.py` (pin revisado da allowlist), `.gitattributes` (`-text` no vendor JS do NS-001).\n- Próxima ação segura após o merge: revisão visual humana do MP4 local (`.workspace/tmp/hf006/ns001-hf-v1/entrega/instagram-reels-video/`) e decisões do handoff; atualizar `docs/contexto/*`/governança somente após reconciliação de #40/#41. Nenhum MP4 entra no Git sem autorização expressa.",
+        "reactions": {
+          "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47/reactions",
+          "total_count": 0,
+          "+1": 0,
+          "-1": 0,
+          "laugh": 0,
+          "hooray": 0,
+          "confused": 0,
+          "heart": 0,
+          "rocket": 0,
+          "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/47/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null
+      }
+    },
+    "event": "cross-referenced"
+  },
+  {
+    "id": 37991469861,
+    "node_id": "RFRE_lADOU4Bepc8AAAABkBTfDc8AAAAI2HfTJQ",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/37991469861",
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "ready_for_review",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-12-02T18:04:31Z",
+    "performed_via_github_app": null
+  },
+  {
+    "id": 37991513149,
+    "node_id": "ME_lADOU4Bepc8AAAABkBTfDc8AAAAI2Hh8PQ",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/37991513149",
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "merged",
+    "commit_id": "a89604c5b5a861e9a2e80a74135e1a876ec038e8",
+    "commit_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/a89604c5b5a861e9a2e80a74135e1a876ec038e8",
+    "created_at": "2026-12-02T18:05:10Z",
+    "performed_via_github_app": null
+  },
+  {
+    "id": 37991513297,
+    "node_id": "CE_lADOU4Bepc8AAAABkBTfDc8AAAAI2Hh80Q",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/37991513297",
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "closed",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-12-02T18:05:11Z",
+    "state_reason": null,
+    "intent": null,
+    "performed_via_github_app": null
+  },
+  {
+    "id": 37991517668,
+    "node_id": "REFE_lADOU4Bepc8AAAABkBTfDc8AAAAI2HiN5A",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/37991517668",
+    "actor": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "referenced",
+    "commit_id": "1ab2069d707b4b403a63097b913d877da244ceab",
+    "commit_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/1ab2069d707b4b403a63097b913d877da244ceab",
+    "created_at": "2026-12-02T18:05:14Z",
+    "performed_via_github_app": null
+  },
+  {
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments/7354499618",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40#issuecomment-7354499618",
+    "issue_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/40",
+    "id": 7354499618,
+    "node_id": "IC_kwDOU4Bepc8AAAABtlzCIg",
+    "user": {
+      "login": "chatgpt-codex-connector[bot]",
+      "id": 199175422,
+      "node_id": "BOT_kgDOC98s_g",
+      "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-02T18:23:28Z",
+    "updated_at": "2026-12-02T18:24:49Z",
+    "body": "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"577f63ab7cf7249ae35c531dec872d4c03aed101\",\"has_any_findings\":false,\"has_unresolved_findings\":false,\"status\":\"completed\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->\n\n<details>\n<summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>\n\nThis comment shows the latest Codex review activity on this pull request.\n\n| Review | Status | Commit | Review trigger |\n| --- | --- | --- | --- |\n| 📝 **Code Review** | ✅ **Completed** <relative-time datetime=\"2026-12-02T18:24:48.692375Z\">2026-12-02T18:24:48.692375Z</relative-time> | `577f63a` | Draft marked ready |\n\n\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\" or \"@codex security review\".\n\nCodex reacts with 👀 while any review is running, comments if it has suggestions, and reacts with 👍 once all reviews finish with no findings.\n\n</details>\n\n</details>",
+    "author_association": "NONE",
+    "reactions": {
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/comments/7354499618/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "chatgpt-codex-connector[bot]",
+      "id": 199175422,
+      "node_id": "BOT_kgDOC98s_g",
+      "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "followers_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/chatgpt-codex-connector%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  },
+  {
+    "id": 38007732063,
+    "node_id": "MEE_lADOU4Bepc8AAAABkBTfDc8AAAAI2W_3Xw",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/38007732063",
+    "actor": {
+      "login": "codex",
+      "id": 267193182,
+      "node_id": "U_kgDOD-0LXg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/267193182?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/codex",
+      "html_url": "https://github.com/codex",
+      "followers_url": "https://api.github.com/users/codex/followers",
+      "following_url": "https://api.github.com/users/codex/following{/other_user}",
+      "gists_url": "https://api.github.com/users/codex/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/codex/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/codex/subscriptions",
+      "organizations_url": "https://api.github.com/users/codex/orgs",
+      "repos_url": "https://api.github.com/users/codex/repos",
+      "events_url": "https://api.github.com/users/codex/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/codex/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "mentioned",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-12-02T20:47:53Z",
+    "performed_via_github_app": null
+  },
+  {
+    "id": 38007733087,
+    "node_id": "SE_lADOU4Bepc8AAAABkBTfDc8AAAAI2W_7Xw",
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/issues/events/38007733087",
+    "actor": {
+      "login": "codex",
+      "id": 267193182,
+      "node_id": "U_kgDOD-0LXg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/267193182?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/codex",
+      "html_url": "https://github.com/codex",
+      "followers_url": "https://api.github.com/users/codex/followers",
+      "following_url": "https://api.github.com/users/codex/following{/other_user}",
+      "gists_url": "https://api.github.com/users/codex/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/codex/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/codex/subscriptions",
+      "organizations_url": "https://api.github.com/users/codex/orgs",
+      "repos_url": "https://api.github.com/users/codex/repos",
+      "events_url": "https://api.github.com/users/codex/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/codex/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "subscribed",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-12-02T20:47:53Z",
+    "performed_via_github_app": null
+  }
+]

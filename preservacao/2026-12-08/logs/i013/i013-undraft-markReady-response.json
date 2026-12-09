@@ -1,0 +1,15 @@
+{
+ "data": {
+  "markPullRequestReadyForReview": {
+   "pullRequest": {
+    "number": 50,
+    "isDraft": false,
+    "updatedAt": "2026-12-03T22:28:48Z",
+    "headRefOid": "2337ef93906115c50adce9165f7a74b2670a38f7",
+    "baseRefOid": "3538cf80303e4333f7e5b4a8812b244fc6eca5e1",
+    "mergeStateStatus": "CLEAN",
+    "reviewDecision": null
+   }
+  }
+ }
+}

@@ -1,0 +1,45 @@
+Gerado: 2026-12-02T22:02Z (UTC) | fonte: git merge-tree --write-tree --name-only
+refs: #main=origin/main@a89604c5b | #41=origin/codex/n003-operational-readiness@108a1146d | #43=origin/codex/n004-campaign-readiness@a24ec8496 | #44=origin/codex/ns001-v29-controlled-production@4482124a9 | #45=origin/codex/ns001-v291-visual-refinement@ea9e22636 | #46=origin/codex/hf006-trilha-a@fa015939d | #47=origin/codex/hf006-hyperframes-production-consolidation@68761d8b4 | #48=origin/codex/i005-queue-liveness@07b9462d4
+main x 41 -> CLEAN
+main x 43 -> CLEAN
+main x 44 -> CLEAN
+main x 45 -> CLEAN
+main x 46 -> CLEAN
+main x 47 -> CLEAN
+main x 48 -> CLEAN
+41 x 43 -> CLEAN
+41 x 44 -> CLEAN
+41 x 45 -> CLEAN
+41 x 46 -> CLEAN
+41 x 47 -> CLEAN
+41 x 48 -> CONFLITO n=4 [' Merge conflict in docs/README.md', ' Merge conflict in docs/contexto/ESTADO-ATUAL.md', ' Merge conflict in docs/governanca/CI-E-PRS.md', ' Merge conflict in docs/governanca/MAPA-DOCUMENTAL.md']
+43 x 44 -> CLEAN
+43 x 45 -> CLEAN
+43 x 46 -> CLEAN
+43 x 47 -> CLEAN
+43 x 48 -> CLEAN
+44 x 45 -> CLEAN
+44 x 46 -> CLEAN
+44 x 47 -> CLEAN
+44 x 48 -> CLEAN
+45 x 46 -> CLEAN
+45 x 47 -> CLEAN
+45 x 48 -> CLEAN
+46 x 47 -> CLEAN
+46 x 48 -> CLEAN
+47 x 48 -> CLEAN
+
+#41: atras=0 a frente=17 arquivos=31
+#43: atras=19 a frente=10 arquivos=21
+#44: atras=19 a frente=11 arquivos=27
+#45: atras=19 a frente=15 arquivos=33
+#46: atras=19 a frente=4 arquivos=6
+#47: atras=19 a frente=12 arquivos=35
+#48: atras=0 a frente=3 arquivos=10
+
+41 n 47 = 1: ['tools/tests/test_tenant_contracts.py']
+41 n 48 = 6: ['docs/README.md', 'docs/contexto/ESTADO-ATUAL.md', 'docs/contexto/PROXIMOS-PASSOS.md', 'docs/governanca/CI-E-PRS.md', 'docs/governanca/MAPA-DOCUMENTAL.md', 'tools/run_tests.py']
+43 n 44 = 21: ['docs/homologacao/n004/BRIEFING-AUDIO-SILENCIOSO-N003.md', 'docs/homologacao/n004/CHECKLIST-QA-EDITORIAL.md', 'docs/homologacao/n004/CONTRATO-DISPONIBILIDADE-MIDIA.md', 'docs/homologacao/n004/DECISOES-HUMANAS-N004.md', 'docs/homologacao/n004/HANDOFF-N004.md', 'docs/homologacao/n004/IDENTIDADE-MARCA-SALAO.md', 'docs/homologacao/n004/INVENTARIO-CAMPANHAS.md', 'docs/homologacao/n004/MULTITRACK-HUB-HOMOLOGACAO.md', 'docs/homologacao/n004/NS001-ANALISE-EDITORIAL.md', 'docs/homologacao/n004/NS001-AVALIACAO-EDITORIAL-V28.md']
+43 n 45 = 21: ['docs/homologacao/n004/BRIEFING-AUDIO-SILENCIOSO-N003.md', 'docs/homologacao/n004/CHECKLIST-QA-EDITORIAL.md', 'docs/homologacao/n004/CONTRATO-DISPONIBILIDADE-MIDIA.md', 'docs/homologacao/n004/DECISOES-HUMANAS-N004.md', 'docs/homologacao/n004/HANDOFF-N004.md', 'docs/homologacao/n004/IDENTIDADE-MARCA-SALAO.md', 'docs/homologacao/n004/INVENTARIO-CAMPANHAS.md', 'docs/homologacao/n004/MULTITRACK-HUB-HOMOLOGACAO.md', 'docs/homologacao/n004/NS001-ANALISE-EDITORIAL.md', 'docs/homologacao/n004/NS001-AVALIACAO-EDITORIAL-V28.md']
+44 n 45 = 27: ['02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v29/campanha-v29.editorial.json', '02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v29/fontes/CAP-05-endcard-v29.png', '02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v29/pedido-editorial-v29.video-request.json', '04-legendas/ns001_roteiro_001_v29_narracao.txt', 'docs/homologacao/n004/BRIEFING-AUDIO-SILENCIOSO-N003.md', 'docs/homologacao/n004/CHECKLIST-QA-EDITORIAL.md', 'docs/homologacao/n004/CONTRATO-DISPONIBILIDADE-MIDIA.md', 'docs/homologacao/n004/DECISOES-HUMANAS-N004.md', 'docs/homologacao/n004/HANDOFF-N004.md', 'docs/homologacao/n004/IDENTIDADE-MARCA-SALAO.md']
+46 n 47 = 6: ['docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md', 'docs/migracao-hyperframes/MATRIZ-DE-MIGRACAO.md', 'tools/produce_video.py', 'tools/render_hyperframes.py', 'tools/tests/test_produce_video.py', 'tools/tests/test_render_hyperframes.py']

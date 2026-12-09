@@ -1,0 +1,17 @@
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/ms
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/report-final
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/mh
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/det-a
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/det-b
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-invalid
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-missing
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-outside
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-render
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-ffmpeg
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-promote
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-restore
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/lock-dispute
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/lock-dispute
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/staging-kept-out
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpx6uksqq7/preserve-config
+{"total": 58, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 553.627, "ok": true, "failureNames": []}

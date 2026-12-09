@@ -1,0 +1,98 @@
+[
+  {
+    "name": "hyperframes-validation.yml",
+    "path": ".github/workflows/hyperframes-validation.yml",
+    "sha": "54f09489b4d582570c1fa8725092f283fe42cfd8",
+    "size": 8450,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/hyperframes-validation.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/hyperframes-validation.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/54f09489b4d582570c1fa8725092f283fe42cfd8",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/hyperframes-validation.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/hyperframes-validation.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/54f09489b4d582570c1fa8725092f283fe42cfd8",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/hyperframes-validation.yml"
+    }
+  },
+  {
+    "name": "local-render-validation.yml",
+    "path": ".github/workflows/local-render-validation.yml",
+    "sha": "c492136ac9e91d0ccbd02cd06d8bacd8ba2065c3",
+    "size": 49137,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/local-render-validation.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/local-render-validation.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/c492136ac9e91d0ccbd02cd06d8bacd8ba2065c3",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/local-render-validation.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/local-render-validation.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/c492136ac9e91d0ccbd02cd06d8bacd8ba2065c3",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/local-render-validation.yml"
+    }
+  },
+  {
+    "name": "platform-validation.yml",
+    "path": ".github/workflows/platform-validation.yml",
+    "sha": "13fbccec4cbb4e901ea75ebdc2db8637dd0c4431",
+    "size": 4419,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/platform-validation.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/platform-validation.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/13fbccec4cbb4e901ea75ebdc2db8637dd0c4431",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/platform-validation.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/platform-validation.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/13fbccec4cbb4e901ea75ebdc2db8637dd0c4431",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/platform-validation.yml"
+    }
+  },
+  {
+    "name": "studio-frontend-ci.yml",
+    "path": ".github/workflows/studio-frontend-ci.yml",
+    "sha": "771eed098e4f42e9a4f0183fb932f99d044ca599",
+    "size": 2425,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/studio-frontend-ci.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/studio-frontend-ci.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/771eed098e4f42e9a4f0183fb932f99d044ca599",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/studio-frontend-ci.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/studio-frontend-ci.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/771eed098e4f42e9a4f0183fb932f99d044ca599",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/studio-frontend-ci.yml"
+    }
+  },
+  {
+    "name": "temporal-pilot-ci.yml",
+    "path": ".github/workflows/temporal-pilot-ci.yml",
+    "sha": "67193688387db7d0a3fe0f49bb53318299b22f34",
+    "size": 3001,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/temporal-pilot-ci.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/temporal-pilot-ci.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/67193688387db7d0a3fe0f49bb53318299b22f34",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/temporal-pilot-ci.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/temporal-pilot-ci.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/67193688387db7d0a3fe0f49bb53318299b22f34",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/temporal-pilot-ci.yml"
+    }
+  },
+  {
+    "name": "video-preview.yml",
+    "path": ".github/workflows/video-preview.yml",
+    "sha": "07f3c8a6c1124e76a289feec7b513b2e1a6864f1",
+    "size": 975,
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/video-preview.yml?ref=main",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/video-preview.yml",
+    "git_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/07f3c8a6c1124e76a289feec7b513b2e1a6864f1",
+    "download_url": "https://raw.githubusercontent.com/Jonatasbottaro/marcasalao-marketing/main/.github/workflows/video-preview.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/contents/.github/workflows/video-preview.yml?ref=main",
+      "git": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/blobs/07f3c8a6c1124e76a289feec7b513b2e1a6864f1",
+      "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/video-preview.yml"
+    }
+  }
+]

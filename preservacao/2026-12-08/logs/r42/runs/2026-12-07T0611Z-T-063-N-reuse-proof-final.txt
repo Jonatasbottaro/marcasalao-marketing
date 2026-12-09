@@ -1,0 +1,274 @@
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=r42n-referencia HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=r42n-clientes HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 200 -
+studio-preset-reuse CI HTTP proof ok
+{
+ "presetId": "pc-saas-product-showcase",
+ "version": "1.0.0",
+ "works": {
+  "R": "r42n-referencia",
+  "C2": "r42n-clientes"
+ },
+ "sameNativeProject": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase",
+ "validateExitCodes": [
+  0,
+  0
+ ],
+ "valueCounts": [
+  21,
+  21
+ ],
+ "mediaCounts": [
+  4,
+  5
+ ],
+ "sourceHashes": {
+  "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/filtros-agenda.png": "d5bb996e8a85151f92d8d9f2cf4549b31018e961e64f04c302f86604cab14be8",
+  "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/agenda-filtro-sem-header.png": "b2bb5b6d61ec3e8b76640ea75d9ab6e4e5e620318a9a36951b339fd2da08b096",
+  "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/busca-detalhe.png": "8a48f9b68b4b8d46e95785db063411e645ea75afe54fd9587ae74a400d338613",
+  "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/assets/filtro-detalhe.png": "17b44628b6f86b5ef1b475c3d4ddee6e7f97f22f212532e417f8c360360c7244"
+ },
+ "exportBlock": {
+  "r42n-referencia": "TENANT_ALLOWLIST",
+  "r42n-clientes": "TENANT_ALLOWLIST"
+ },
+ "templateFiles": 19,
+ "registryEntries": 1,
+ "vendorHashes": {
+  "arimo-latin-400-normal.woff2": "c1f056f51c99a65a",
+  "arimo-latin-700-normal.woff2": "181215e08de9ce41",
+  "gsap.min.js": "4408f4ab8934650f"
+ },
+ "reusableDims": {
+  "candDurations": [
+   "25",
+   "4",
+   "6",
+   "5",
+   "6",
+   "4"
+  ],
+  "presetDurations": [
+   "25",
+   "4",
+   "6",
+   "5",
+   "6",
+   "4"
+  ],
+  "candTweens": 49,
+  "presetTweens": 57,
+  "candAsserts": 37,
+  "presetAsserts": 63,
+  "presetVarText": 21,
+  "presetVarSrc": 5
+ },
+ "reuseUnchanged": true,
+ "achados": [
+  "A-01 (CTA): o template exibe a linha autoral \"Conheca o\" (s5-pre) e, abaixo, o pill do campo cta-encerramento; um valor que repita a marca gera redundancia na tela. Registrado como achado editorial; nenhuma edicao de HTML foi feita (N.3).",
+  "A-02 (midia): as unicas imagens da area de clientes no repositorio (01-insta-stories/04_crm_clientes.png) sao arte de story 1080x1920 gravada em bytes JPEG com extensao .png, nao captura de tela 16:9. A sonda desta fase mostrou que a rota oficial aceita esse arquivo (magic ffd8ff, valid=true) e que o verificador fisico tambem nao compara o subtipo farejado com a extensao. Por proveniencia, a instancia C2 usa cenario tecnico sintetico (§18 N.2).",
+  "A-03 (contagem): tweens medidos 49 no candidato C contra 57 na preset e assercoes 37 contra 63; a preset adiciona o anel de destaque e as variaveis animadas. O numero de cenas, o timing e o canvas permanecem os mesmos.",
+  "A-04 (lacuna para N.5): nenhuma camada amarra a extensao declarada ao subtipo real farejado; PRESET_MEDIA_TYPE_MISMATCH so pega bytes que nao sao imagem. \"Arquivo invalido\" de §18 N.5 fica sem recusa especifica hoje."
+ ],
+ "gitClean": true,
+ "stageLeft": [
+  false,
+  false
+ ],
+ "candidateMeasured": {
+  "html": 6,
+  "sidecars": 6,
+  "scenes": 5,
+  "clips": 5,
+  "images": 6,
+  "assertions": 37,
+  "gsapCalls": 6,
+  "timelines": 6,
+  "tweenOps": 49,
+  "varText": 0,
+  "varSrc": 0,
+  "varBlocks": 0,
+  "durations": [
+   "25",
+   "4",
+   "6",
+   "5",
+   "6",
+   "4"
+  ],
+  "fps": [
+   "30"
+  ],
+  "canvas": [
+   [
+    "1080",
+    "1920"
+   ]
+  ],
+  "palette": [
+   "#0E121C",
+   "#121620",
+   "#222C40",
+   "#28B463",
+   "#4F8CFF",
+   "#8291AA",
+   "#8E9DB4",
+   "#B4C0D2",
+   "#F5C107",
+   "#F5F7FA",
+   "#F5FEFA"
+  ],
+  "fontFaces": 2,
+  "fontFamily": [
+   "Marca Salão Sans"
+  ],
+  "cta": [
+   "AGENDAMENTO ONLINE",
+   "Agendamento online para salões de beleza",
+   "Conheça o",
+   "Imagens de ambiente de demonstração",
+   "MARCA SALAO",
+   "Marca Salão",
+   "R4.1 Candidato C — Cena 5 CTA",
+   "marcasalao.com.br"
+  ]
+ },
+ "presetMeasured": {
+  "html": 6,
+  "sidecars": 6,
+  "scenes": 5,
+  "clips": 5,
+  "images": 5,
+  "assertions": 63,
+  "gsapCalls": 6,
+  "timelines": 6,
+  "tweenOps": 57,
+  "varText": 21,
+  "varSrc": 5,
+  "varBlocks": 5,
+  "durations": [
+   "25",
+   "4",
+   "6",
+   "5",
+   "6",
+   "4"
+  ],
+  "fps": [
+   "30"
+  ],
+  "canvas": [
+   [
+    "1080",
+    "1920"
+   ]
+  ],
+  "palette": [
+   "#0E121C",
+   "#121620",
+   "#222C40",
+   "#28B463",
+   "#4F8CFF",
+   "#8E9DB4",
+   "#B4C0D2",
+   "#F5C107",
+   "#F5F7FA"
+  ],
+  "fontFaces": 2,
+  "fontFamily": [
+   "Marca Salão Sans"
+  ],
+  "cta": [
+   "AGENDAMENTO ONLINE",
+   "Conheça o",
+   "Conheça o sistema",
+   "Imagens de ambiente de demonstração",
+   "MARCA SALAO",
+   "Marca Salão",
+   "marcasalao.com.br"
+  ]
+ },
+ "tabelaN1": [
+  {
+   "dimensao": "1. estrutura",
+   "candidatoC": "5 sub-composicoes, 6 HTML, 5 clips",
+   "instanciaR": "5 cenas declaradas, 5 clips, ids s1..s5",
+   "instanciaC2": "mesmo template: 5 cenas, ids s1..s5",
+   "diferencaRegistrada": "nomes de arquivo mudam (c1..c5 -> s1..s5); numero de cenas e igual"
+  },
+  {
+   "dimensao": "2. identidade",
+   "candidatoC": "11 cores hex, familia ['Marca Salão Sans']",
+   "instanciaR": "9 cores hex, familia ['Marca Salão Sans']",
+   "instanciaC2": "identica a R (mesma composicao)",
+   "diferencaRegistrada": "paleta canonica do tenant nos dois; nenhuma mistura com paleta de feed"
+  },
+  {
+   "dimensao": "3. tipografia",
+   "candidatoC": "2 @font-face, vendor {'arimo-latin-400-normal.woff2': 'c1f056f51c99a65a', 'arimo-latin-700-normal.woff2': '181215e08de9ce41', 'gsap.min.js': '4408f4ab8934650f'}",
+   "instanciaR": "2 @font-face, vendor {'arimo-latin-400-normal.woff2': 'c1f056f51c99a65a', 'arimo-latin-700-normal.woff2': '181215e08de9ce41', 'gsap.min.js': '4408f4ab8934650f'}",
+   "instanciaC2": "mesmos arquivos vendor da preset (hashes acima)",
+   "diferencaRegistrada": "os tres vendor (2 woff2 + gsap) sao byte identicos nos dois lados; Arimo vendorizado como \"Marca Salao Sans\" nos dois"
+  },
+  {
+   "dimensao": "4. layout",
+   "candidatoC": "6 <img>, 5 clips, canvas [('1080', '1920')]",
+   "instanciaR": "5 <img> fixos + 5 slots ligados a variaveis, canvas [('1080', '1920')]",
+   "instanciaC2": "layout identico, conteudo trocado",
+   "diferencaRegistrada": "o candidato C fixa as imagens no HTML; a preset liga cada imagem a um espaco"
+  },
+  {
+   "dimensao": "5. destaques",
+   "candidatoC": "0 data-var-text, 0 data-var-src, 0 blocos de variaveis",
+   "instanciaR": "21 data-var-text, 5 data-var-src, 5 blocos de variaveis",
+   "instanciaC2": "21 valores enviados pelo formulario",
+   "diferencaRegistrada": "diferenca estrutural relevante: so a preset e parametrizavel"
+  },
+  {
+   "dimensao": "6. movimento",
+   "candidatoC": "6 chamadas gsap, 49 ops de tween, 6 timelines, 37 assercoes",
+   "instanciaR": "6 chamadas gsap, 57 ops de tween, 6 timelines, 63 assercoes",
+   "instanciaC2": "mesmo movimento (arquivo nao mudou)",
+   "diferencaRegistrada": "a preset tem mais assercoes e tweens: anel de destaque e variaveis animadas"
+  },
+  {
+   "dimensao": "7. timing",
+   "candidatoC": "camadas ['25', '4', '6', '5', '6', '4'] s, fps ['30'], canvas [('1080', '1920')]",
+   "instanciaR": "camadas ['25', '4', '6', '5', '6', '4'] s, fps ['30'], canvas [('1080', '1920')]",
+   "instanciaC2": "25000 ms e 25000 ms (mesma preset)",
+   "diferencaRegistrada": "duracao identica: 4/6/5/6/4 s somando 25 s nos tres"
+  },
+  {
+   "dimensao": "8. CTA",
+   "candidatoC": "textos da cena 5: ['AGENDAMENTO ONLINE', 'Agendamento online para salões de beleza', 'Conheça o', 'Imagens de ambiente de demonstração', 'MARCA SALAO', 'Marca Salão', 'R4.1 Candidato C — Cena 5 CTA', 'marcasalao.com.br']",
+   "instanciaR": "textos da cena 5: ['AGENDAMENTO ONLINE', 'Conheça o', 'Conheça o sistema', 'Imagens de ambiente de demonstração', 'MARCA SALAO', 'Marca Salão', 'marcasalao.com.br']",
+   "instanciaC2": "campo cta-encerramento = \"Veja o cadastro no site\" (R usou \"Conheca o Marca Salao\")",
+   "diferencaRegistrada": "ACHADO A-01: o template soma a linha autoral \"Conheca o\" (s5-pre) ao pill cta-encerramento, entao um valor que repita a marca redund na tela; registrar, nao contornar em codigo (N.3 veta editar o HTML)"
+  },
+  {
+   "dimensao": "9. narracao",
+   "candidatoC": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c/narracao.txt, texto separado (VIDEO CLEAN)",
+   "instanciaR": "5 cenas, 25000 ms, TXT em .workspace/studio/works/r42n-referencia/preset-narracao.txt",
+   "instanciaC2": "5 cenas, 25000 ms, TXT em .workspace/studio/works/r42n-clientes/preset-narracao.txt",
+   "diferencaRegistrada": "as duas naracoes sao texto separado; nenhum audio gerado em nenhuma etapa"
+  },
+  {
+   "dimensao": "10. especificacoes tecnicas",
+   "candidatoC": "reel vertical 1080x1920, 30 fps, 25 s, VIDEO CLEAN (manifesto R4.1)",
+   "instanciaR": "['instagram-reels-video', 'facebook-reels-video', 'youtube-shorts'] @ video",
+   "instanciaC2": "['instagram-reels-video', 'facebook-reels-video', 'youtube-shorts'] @ video",
+   "diferencaRegistrada": "catalogo: 9:16 1080x1920 nos tres perfis; exportacao projetada pela Fila, bloqueada por TENANT_ALLOWLIST"
+  },
+  {
+   "dimensao": "11. procedencia da midia",
+   "candidatoC": "capturas de tela reais recortadas de CAP-03-v24-filtro.jpg",
+   "instanciaR": "4 espacos com as capturas versionadas do candidato C",
+   "instanciaC2": "5 espacos com PNGs sinteticos desta prova (cenario tecnico)",
+   "diferencaRegistrada": "a instancia R reusa a midia real do C; a C2 e claramente tecnica e nao e campanha comercial"
+  }
+ ]
+}

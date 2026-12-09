@@ -1,0 +1,170 @@
+{
+  "schema": "mkt-final-00/preservacao@1",
+  "missao": "MKT-FINAL-00",
+  "geradoUtc": "2026-12-08T16:33:19Z",
+  "raizOficial": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "base": {
+    "headLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "originMain": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+    "branch": "main",
+    "stagedVazio": true,
+    "linhasStatusUall": 12
+  },
+  "patchRastreados": {
+    "path": ".workspace/archives/mkt-final-00/principal/rastreados.patch",
+    "bytes": 11213,
+    "sha256": "33acd1b5a97962d4da237acde490cb4d586f896e558650c0ec997f38fdea7ccd",
+    "comando": "git diff --binary"
+  },
+  "arquivos": [
+    {
+      "path": "05-review-portal/index.html",
+      "tipo": "rastreado-modificado",
+      "bytes": 154899,
+      "sha256": "53ad77035733865c19e4d2b5f80e5308cb0d6a71cf41c526a2f120b590c71a83",
+      "mtimeUtc": "2026-12-08T03:34:35Z",
+      "classificacao": "artefato-operacional",
+      "nota": "interface do portal de revisao",
+      "copia": ".workspace/archives/mkt-final-00/principal/rastreados/05-review-portal/index.html",
+      "recuperacao": "copiar a copia raw preservada para o caminho original (byte a byte); o patch serve para conferir o diff contra o blob base normalizado em LF"
+    },
+    {
+      "path": "05-review-portal/portal-data.json",
+      "tipo": "rastreado-modificado",
+      "bytes": 114599,
+      "sha256": "29e6bf03b6b0f89f62036f193e13b62c1d4561198a20bb84a79846c589490980",
+      "mtimeUtc": "2026-12-08T03:34:35Z",
+      "classificacao": "artefato-operacional",
+      "nota": "dados do portal de revisao",
+      "copia": ".workspace/archives/mkt-final-00/principal/rastreados/05-review-portal/portal-data.json",
+      "recuperacao": "copiar a copia raw preservada para o caminho original (byte a byte); o patch serve para conferir o diff contra o blob base normalizado em LF"
+    },
+    {
+      "path": "tools/render_local.py",
+      "tipo": "rastreado-modificado",
+      "bytes": 39297,
+      "sha256": "e5ab3a570e2eeb148e2937a3be065bf22216c96e6779064363d7cafa8dceff7e",
+      "mtimeUtc": "2026-11-25T09:34:58Z",
+      "classificacao": "codigo",
+      "nota": "correcao de range de cor no caminho de legenda queimada",
+      "copia": ".workspace/archives/mkt-final-00/principal/rastreados/tools/render_local.py",
+      "recuperacao": "copiar a copia raw preservada para o caminho original (byte a byte); o patch serve para conferir o diff contra o blob base normalizado em LF"
+    },
+    {
+      "path": ".qoder/skills/web-design-guidelines/SKILL.md",
+      "tipo": "nao-rastreado",
+      "bytes": 2077,
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "mtimeUtc": "2026-11-27T14:21:12Z",
+      "classificacao": "configuracao-local",
+      "nota": "skill instalada pela ferramenta",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/.qoder/skills/web-design-guidelines/SKILL.md",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": ".qoder/skills/web-design-guidelines/references/command.md",
+      "tipo": "nao-rastreado",
+      "bytes": 8055,
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+      "mtimeUtc": "2026-11-27T14:21:12Z",
+      "classificacao": "configuracao-local",
+      "nota": "skill instalada pela ferramenta",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/.qoder/skills/web-design-guidelines/references/command.md",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md",
+      "tipo": "nao-rastreado",
+      "bytes": 5504,
+      "sha256": "e7a7140be2648eeca041085e93d162a522184e18814ffd075fa4b2394d08511d",
+      "mtimeUtc": "2026-11-25T09:45:55Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "indice de entrega editorial NS-001",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/pedido-editorial-v2.video-request.json",
+      "tipo": "nao-rastreado",
+      "bytes": 7925,
+      "sha256": "ef8678290c3d9a2fc1e38609c9032ed8ae922f8a4c14d996c4d29fa2c2e86098",
+      "mtimeUtc": "2026-11-25T09:40:48Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "VideoRequest editorial NS-001",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/pedido-editorial-v2.video-request.json",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+      "tipo": "nao-rastreado",
+      "bytes": 1073,
+      "sha256": "b6ab4bcbda91dd205f1c23605388a4a07e7e14d0ddfcfd85ccbe20db895b2f97",
+      "mtimeUtc": "2026-11-25T15:11:26Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "legenda SRT NS-001 (v21)",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+      "tipo": "nao-rastreado",
+      "bytes": 1542,
+      "sha256": "819a5296ef8877d296da6344025724665bfde755d04ee6e848cde20ea9854d4e",
+      "mtimeUtc": "2026-11-25T15:11:26Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "narracao TXT NS-001 (v21)",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "04-legendas/ns001_roteiro_001_v2_studio_bella.srt",
+      "tipo": "nao-rastreado",
+      "bytes": 1073,
+      "sha256": "b6ab4bcbda91dd205f1c23605388a4a07e7e14d0ddfcfd85ccbe20db895b2f97",
+      "mtimeUtc": "2026-11-25T09:43:01Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "legenda SRT NS-001",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/04-legendas/ns001_roteiro_001_v2_studio_bella.srt",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt",
+      "tipo": "nao-rastreado",
+      "bytes": 1542,
+      "sha256": "a9c6cdcb45cbc5fb56fe1e8e29a3f020aef5b1a78e4107d60f6b3dd197f6d210",
+      "mtimeUtc": "2026-11-25T09:43:01Z",
+      "classificacao": "conteudo-editorial",
+      "nota": "narracao TXT NS-001",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    },
+    {
+      "path": "skills-lock.json",
+      "tipo": "nao-rastreado",
+      "bytes": 298,
+      "sha256": "9ed465bf300de5e5a95bf158f4c4a889a7aa57f4a6adf5292bb2661356480aa1",
+      "mtimeUtc": "2026-11-27T14:21:12Z",
+      "classificacao": "configuracao-local",
+      "nota": "lock de skills da ferramenta",
+      "copia": ".workspace/archives/mkt-final-00/principal/untracked/skills-lock.json",
+      "recuperacao": "copiar de volta o arquivo preservado para o caminho original"
+    }
+  ],
+  "totais": {
+    "rastreadosModificados": 3,
+    "naoRastreados": 9,
+    "total": 12
+  },
+  "instrucoesRecuperacao": [
+    "1. Confirmar o blob base: git rev-parse HEAD deve ser 7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "2. Restauracao byte a byte (recomendada): copiar cada arquivo de .workspace/archives/mkt-final-00/principal/rastreados/ e .../untracked/ para o caminho original",
+    "3. Conferir sha256 de cada arquivo restaurado contra este manifesto",
+    "4. O patch serve para conferir o diff: git apply --cached --check sobre um indice temporario da base",
+    "5. Atencao: core.autocrlf=true deixa o blob do indice em LF; o patch nao reproduz os CRLF da arvore",
+    "6. Esta copia NAO autoriza descartar os originais: a regularizacao da main e decisao do titular (Etapa V)"
+  ],
+  "segredos": {
+    "varredura": "pendente",
+    "nota": "nenhum arquivo foi duplicado com credencial; skills-lock.json contem apenas hash de conteudo"
+  }
+}

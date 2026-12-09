@@ -1,0 +1,18 @@
+{
+  "result": "BLOCKED",
+  "signals": [
+    {
+      "kind": "lock",
+      "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\r42\\RUN.lock.orphan-2026-12-07T1111Z.txt",
+      "label": "trava órfã preservada da R4.2",
+      "ageMin": 741.1,
+      "blocking": false
+    },
+    {
+      "kind": "job",
+      "label": "automação antiga não confirmada como desativada",
+      "blocking": true
+    }
+  ],
+  "blockingCount": 1
+}

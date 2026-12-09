@@ -1,0 +1,30 @@
+{
+  "etapa": "K.5 (T-006)",
+  "mutacao": "precedencia flag x env invertida em load_control_plane",
+  "sha256Original": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "sha256Mutado": "6393d33372d5c96a88c949a83ddc40b4688115e6ed8a00bd2977036565edfd72",
+  "sha256Restaurado": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "restauracaoIdentica": true,
+  "suiteComMutacao": {
+    "rc": 1,
+    "cauda": [
+      " : {'schemaVersion': 'qoder-foundation/attestation@1', 'attestationId': 'att-3e3e9df8fa0c60440514f040', 'repositoryIdentity': 'github.com/sintetico/repo-a', 'stationIdentity': 'Escritorio', 'workspaceIdentity': 'SINTETICO-WORKSPACE', 'observedAtUtc': '2026-12-08T18:22:38.036Z', 'validUntilUtc': '2026-12-09T18:22:38Z', 'supervisorIdentity': {'sessionId': 'SINTETICO-SUPERVISOR', 'host': 'Escritorio', 'role': 'supervisor-interativo'}, 'source': 'qoder_cron list', 'oldAutomationId': 'SINTETICO-ANTIGO-ENV', 'oldAutomationEnabled': False, 'oldAutomationRunningAt': None, 'oldAutomationNextRunAt': None, 'oldAutomationRevision': '7', 'newAutomationId': 'SINTETICO-NOVO-ENV', 'authorizedScope': 'qoder03-continuity', 'evidenceReference': 'evidencias/ev.md', 'newAutomationExpiresAtUtc': None, 'validityHours': 24.0, 'integrityNote': 'sha256 do corpo canônico: detecta corrupção; não é assinatura digital', 'integrityHash': 'ca3a33af73916560f93d5d2091a13421d12e7e7b2a6a6e4f72cc97dddb1ae70f'}",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 30 tests in 6.712s",
+      "",
+      "FAILED (failures=1, errors=1)"
+    ]
+  },
+  "suiteRestaurada": {
+    "rc": 0,
+    "cauda": [
+      "..............................",
+      "----------------------------------------------------------------------",
+      "Ran 30 tests in 6.504s",
+      "",
+      "OK"
+    ]
+  },
+  "mutacaoDetectada": true
+}

@@ -1,0 +1,29 @@
+## npm run typecheck
+typecheck EXIT=0
+## npm run content:presets
+    - recurso-a-rotulo (string, opcional, cena s3-recursos): Rotulo do recurso A; default "Filtro rápido", ate 18 caracteres
+    - recurso-b-rotulo (string, opcional, cena s3-recursos): Rotulo do recurso B; default "Detalhe do card", ate 18 caracteres
+    - beneficio-titulo (string, obrigatorio, cena s4-valor): Titulo do beneficio; default "O que muda no dia", ate 30 caracteres
+    - beneficio-a-rotulo (string, opcional, cena s4-valor): Rotulo do elemento A; default "Visão por pessoa", ate 18 caracteres
+    - beneficio-a-valor (string, opcional, cena s4-valor): Valor do elemento A; default "1 tela", ate 16 caracteres
+    - beneficio-b-rotulo (string, opcional, cena s4-valor): Rotulo do elemento B; default "Mudança de status", ate 18 caracteres
+    - beneficio-b-valor (string, opcional, cena s4-valor): Valor do elemento B; default "3 cliques", ate 16 caracteres
+    - beneficio-info (string, opcional, cena s4-valor): Informacoes auxiliares; default "Exemplo de uso — dados fictícios", ate 52 caracteres
+    - cta-encerramento (string, obrigatorio, cena s5-encerramento): Chamada final; default "Conheça o sistema", ate 24 caracteres
+    - apoio-encerramento (string, opcional, cena s5-encerramento): Texto de apoio; default "Imagens de ambiente de demonstração", ate 40 caracteres
+  midias necessarias: 3 obrigatoria(s) de 5
+    - midia-abertura (image, 16:9, cena s1-abertura, opcional, ausente => authored-fallback, corte authored)
+    - captura-principal (image, 16:9, cena s2-demonstracao, obrigatoria, ausente => block, corte authored)
+    - captura-recurso-a (image, 16:9, cena s3-recursos, obrigatoria, ausente => block, corte authored)
+    - captura-recurso-b (image, 16:9, cena s3-recursos, obrigatoria, ausente => block, corte authored)
+    - selo-encerramento (image, 1:1, cena s5-encerramento, opcional, ausente => authored-fallback, corte authored)
+  preview: still declarado, entrada renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/index.html presente, still pronto: nenhum versionado
+  integridade: registrada; identidade c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a; projeto nativo not-allowlisted; escopo internal-draft; registrado em a29bbf4b1f673e8a3820909a95374c54344f51f2
+  limitacoes: 
+    - [DURATION_FIXED] Duracao fixa de 25000 ms (soma das cenas: 25000 ms); a v1 nao ajusta timing por campanha.
+    - [STATUS_EXPERIMENTAL] Definicao experimental: aprovacao editorial e comercial continua sendo decisao do titular.
+    - [TEMPLATE_NOT_ALLOWLISTED] O hash registrado nao esta na allowlist de tenants/marca-salao/guardrails.json; o guardrail do tenant bloqueia o render.
+    - [FORMAT_SOURCE_PENDING] Perfis com pendencia de fonte no catalogo de saida: facebook-reels-video (P-FB-03); youtube-shorts (P-YT-03).
+    - [FORMAT_EXPORT_UNVERIFIED] Exportacao nao observada para: youtube-shorts (canvas-template-mapped). Estar no catalogo nao significa existir exportador pronto.
+A biblioteca lista somente presets com definicao versionada; nomes futuros da missao nao aparecem aqui antes de existirem.
+content EXIT=0

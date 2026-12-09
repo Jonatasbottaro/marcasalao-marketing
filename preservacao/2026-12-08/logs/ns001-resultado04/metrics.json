@@ -1,0 +1,68 @@
+{
+  "operation": "RESULTADO 04 — NS-001",
+  "date": "2026-11-24",
+  "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "git": {
+    "branch": "main",
+    "head": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "originHead": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "productionCommit": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+    "productionMergeCommit": "7e9c41c",
+    "editorialPr": 32,
+    "editorialPrState": "merged",
+    "newCommits": 0,
+    "newPullRequests": 0,
+    "merges": 0,
+    "pushes": 0
+  },
+  "ci": {
+    "runId": "45462249227",
+    "commit": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+    "ubuntu": "success",
+    "windows": "success",
+    "note": "Os artefatos do run são provas sintéticas NS-001/NS-002, não os três MP4s finais de 47 s."
+  },
+  "localTests": {
+    "platform": {
+      "tests": 1017,
+      "passed": 1010,
+      "failed": 0,
+      "skipped": 7,
+      "durationMs": 19191.867,
+      "node": "v26.13.1",
+      "note": "Node local fora do intervalo declarado pelo projeto; o CI oficial usa Node 22."
+    },
+    "pythonRealRender": {
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 309.507,
+      "requireRender": true,
+      "python": "3.15.2",
+      "ffmpeg": "9.1-essentials_build-www.gyan.dev",
+      "note": "Inclui render real, dois tenants, 9:16, 16:9, ZIP e regressões; Python local difere do CI 3.12."
+    }
+  },
+  "productionMetrics": {
+    "newCampaignRenders": 0,
+    "newCampaignReworks": 0,
+    "newMediaGenerationCalls": 0,
+    "published": 0,
+    "scheduled": 0,
+    "externalDrafts": 0,
+    "humanInterventions": 1,
+    "humanInterventionDetail": "O titular escolheu trazer o pacote final para esta raiz; o pacote ainda não estava disponível ao consolidar esta métrica."
+  },
+  "validatedFinalMedia": {
+    "zipPackages": 0,
+    "mp4Files": 0,
+    "reason": "Nenhum ZIP ou MP4 final foi disponibilizado em .workspace/archives/ns001-resultado02/."
+  },
+  "blockers": [
+    "Pacote final ausente em .workspace/archives/ns001-resultado02/.",
+    "Revisão humana do titular pendente.",
+    "Decisão 7 (CTA/destino/bio/UTM por canal) pendente.",
+    "Nome público oficial e coerência do destino pendentes."
+  ]
+}

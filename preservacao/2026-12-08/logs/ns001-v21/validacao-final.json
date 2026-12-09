@@ -1,0 +1,63 @@
+{
+ "profiles": {
+  "instagram-reels-video": {
+   "videoStreams": 1,
+   "audioStreams": 0,
+   "codec": "h264",
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "pixFmt": "yuv420p",
+   "duration": 47.0
+  },
+  "facebook-reels-video": {
+   "videoStreams": 1,
+   "audioStreams": 0,
+   "codec": "h264",
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "pixFmt": "yuv420p",
+   "duration": 47.0
+  },
+  "youtube-shorts": {
+   "videoStreams": 1,
+   "audioStreams": 0,
+   "codec": "h264",
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "pixFmt": "yuv420p",
+   "duration": 47.0
+  }
+ },
+ "srt": {
+  "instagram-reels-video": "OK",
+  "facebook-reels-video": "OK",
+  "youtube-shorts": "OK"
+ },
+ "frames": [
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-01-t2.5s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-02-t10.0s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-03-t20.0s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-04-t27.5s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-05-t34.0s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-06-t41.0s.jpg",
+  ".workspace\\tmp\\ns001-studio-bella-v21\\entrega-v21\\qc\\frame-cena-07-t45.5s.jpg"
+ ],
+ "ffprobe": {
+  "instagram-reels-video": {
+   "audioStreams": 0
+  },
+  "facebook-reels-video": {
+   "audioStreams": 0
+  },
+  "youtube-shorts": {
+   "audioStreams": 0
+  }
+ },
+ "versioned": [
+  "04-legendas\\ns001_roteiro_001_v21_studio_bella.srt",
+  "04-legendas\\ns001_roteiro_001_v21_studio_bella_narracao.txt"
+ ]
+}

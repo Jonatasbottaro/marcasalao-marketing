@@ -1,0 +1,15 @@
+{
+ "request": {
+  "status": "pending",
+  "details": {
+   "message": "Merge request enqueued.",
+   "uuid": "aa6b8375-0eed-4350-86f2-e121b51f4545",
+   "merge_method": "merge",
+   "merge_action": "direct_merge",
+   "expected_head_sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+   "bypass_rules": false
+  }
+ },
+ "http": 202,
+ "polls": []
+}

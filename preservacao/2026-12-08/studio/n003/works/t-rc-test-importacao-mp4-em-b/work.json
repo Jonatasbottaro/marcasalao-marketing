@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "t-rc-test-importacao-mp4-em-b",
+  "name": "Trabalho de cortes",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "tenantId": "marca-salao",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "ffmpeg"
+  },
+  "brand": {
+    "brandName": "Marca Salão",
+    "monogram": "MS",
+    "palette": {
+      "primary": "#F5C107",
+      "secondary": "#4F8CFF",
+      "accent": "#28B463",
+      "background": "#121620",
+      "surface": "#222C40",
+      "textPrimary": "#F5F7FA",
+      "textMuted": "#B4C0D2"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "bold"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+      "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+      "publicRouteFallback": "/booking/[salonId]",
+      "managerRouteFallback": "/gestor/agenda",
+      "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+      "itemUnitLabel": "atendimento",
+      "customerLabel": "Cliente"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "marca-salao-brand",
+      "title": {
+        "textColor": "#F5F7FA",
+        "outlineColor": "#121620",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-12-02T11:11:30Z",
+  "updatedAt": "2026-12-02T11:11:30Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b",
+    "workFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/work.json",
+    "mediaDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media",
+    "videoDraft": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/review-state.json",
+    "planningFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/deliveries/package"
+  }
+}

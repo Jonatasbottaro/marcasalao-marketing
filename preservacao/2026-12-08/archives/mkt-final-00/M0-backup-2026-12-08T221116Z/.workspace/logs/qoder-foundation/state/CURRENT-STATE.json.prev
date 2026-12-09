@@ -1,0 +1,30 @@
+{
+  "ownerSessionId": "58b38e34-4c76-4184-b5a7-be274f6e43fb",
+  "ownerRunId": "e3424436-2d19-46c8-8db5-ce0203ee5f8b",
+  "branch": "feat/r42-presets-comerciais",
+  "head": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+  "worktree": ".workspace/worktrees/r42",
+  "taskId": "none",
+  "attemptId": "1",
+  "outcome": "blocked",
+  "changedFiles": [
+    ".workspace/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md",
+    ".workspace/tmp/qoder02/domain-check-run7.json",
+    ".workspace/tmp/qoder02/lock-acquire-run7.json",
+    ".workspace/tmp/qoder02/backlog-next-run7.json",
+    ".workspace/tmp/qoder02/breaker-record-run7.json"
+  ],
+  "testsRun": [],
+  "evidence": [
+    ".workspace/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md",
+    ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md",
+    ".workspace/tmp/qoder02/domain-check-run7.json",
+    ".workspace/tmp/qoder02/lock-acquire-run7.json",
+    ".workspace/tmp/qoder02/breaker-record-run7.json"
+  ],
+  "partialWork": "Exec7: nenhum trabalho de fila eleito (backlog-next NO_ELIGIBLE_WORK, counts identicos aos runs 3 e 5). Confirmado por enumeracao independente da regra qf.py:1025-1036: 5 itens r42-fila presos a N.5/Q/R/S/T e 19 backlog-tecnico com authorization=proposed. Achado novo para o titular: a worktree r42 contem trabalho LOCAL nao commitado que o BACKLOG.json descreve como inexistente - +31/-0 em platform/src/preset-media-verify.ts e platform/tests/preset-media-verify.test.ts (codigo PRESET_MEDIA_SUBTYPE_MISMATCH, fechando A-04 ao amarrar subtipo farejado a extensao, fortalecendo o validador) e dois scripts nao rastreados tools/ci_studio_preset_flow_ui_proof.py (520 linhas) e tools/ci_studio_preset_negative_proof.py (617 linhas, o requiredTests de N.5). O campo evidence de N.5 ('Nenhum script de matriz N.5') e R42-FASE-N.md:24 ('os tres hoje sem prova') estao desatualizados. Nenhuma dessas suites foi executada neste run e nenhuma alteracao foi commitada: por secao 6.8 isso e validacao de estacao, nao integracao. Sem evidencia nova de avanco: zero commits desde 01:44Z, HEAD local == origin == 1b2cdbe, BACKLOG.json intacto desde 22:15:06Z. Lacuna do mecanismo medida: breaker-record devolveu consecutive 1 / blockedSinceResolution 3 porque fingerprint() digere relevantState (qf.py:1100-1105), campo que varia todo run, entao threshold 2 e inalcancavel e a promessa da docstring (qf.py:1135-1136) nao se cumpre. Rótulo CIRCUIT_OPEN nao foi usado porque gate-check devolveu CLEAR e breaker-status CLOSED opens 0.",
+  "nextEligible": null,
+  "lockReleased": false,
+  "schema": "qoder-foundation/state@1",
+  "updatedAtUtc": "2026-12-08T05:49:17.098Z"
+}

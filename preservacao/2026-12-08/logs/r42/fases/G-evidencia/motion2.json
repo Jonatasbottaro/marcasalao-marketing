@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "staticAnalysisOnly": true,
+  "runtimeExecuted": false,
+  "humanReviewRequired": true,
+  "approvals": {
+    "visual": false,
+    "commercial": false
+  },
+  "sidecars": [
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\index.motion.json",
+      "duration": 25,
+      "assertions": 15
+    },
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\compositions\\s1-abertura.motion.json",
+      "duration": 4,
+      "assertions": 9
+    },
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\compositions\\s2-demo.motion.json",
+      "duration": 6,
+      "assertions": 9
+    },
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\compositions\\s3-recursos.motion.json",
+      "duration": 5,
+      "assertions": 10
+    },
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\compositions\\s4-valor.motion.json",
+      "duration": 6,
+      "assertions": 11
+    },
+    {
+      "path": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase\\compositions\\s5-encerramento.motion.json",
+      "duration": 4,
+      "assertions": 9
+    }
+  ],
+  "errors": []
+}

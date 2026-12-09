@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "demo-marca-salao-pkg-8211067d26",
+    "attemptedAt": "2026-12-08T21:16:08Z",
+    "finishedAt": "2026-12-08T21:16:08Z",
+    "zipSha256": "eb2baff35ed94690d2598dd22c96ff547ce713f1c4e7a8c7f6cf97be03385029",
+    "zipBytes": 257064
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "demo-marca-salao-pkg-8211067d26",
+    "createdAt": "2026-12-08T21:16:08Z",
+    "modalities": [
+      "hyperframes"
+    ],
+    "profiles": [
+      "instagram-reels-video"
+    ],
+    "pieceCount": 1,
+    "channelCount": 0,
+    "zipPath": ".workspace/studio/works/demo-marca-salao/deliveries/package/delivery-package.zip",
+    "zipSha256": "eb2baff35ed94690d2598dd22c96ff547ce713f1c4e7a8c7f6cf97be03385029",
+    "zipBytes": 257064,
+    "manifestPath": ".workspace/studio/works/demo-marca-salao/deliveries/package/package-manifest.json",
+    "manifestSha256": "8f28406b78b84479cc177e858ca1329d16f22ea9cfe33b98a98c431423de00ec",
+    "manifestBytes": 5468
+  }
+}

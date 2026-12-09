@@ -1,0 +1,95 @@
+== PR #40 ==
+  state=closed merged=True draft=False mergeable=None/unknown
+  base=main@f07c1c9ac head=codex/nightly-consolidation-20261130@577f63ab7
+  commits=18 files=28 +2062/-74 merged_at=2026-12-02T18:05:10Z merge_sha=a89604c5b
+== PR #41 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=main@a89604c5b head=codex/n003-operational-readiness@108a1146d
+  commits=17 files=31 +2955/-65 merged_at=None merge_sha=38fa317bd
+  checks: total=18 completed=18 success=18 pendentes=0 fails=[]
+     windows-latest · Node 22                      completed   success
+     windows-latest · Node 24                      completed   success
+     ubuntu-latest · Node 22                       completed   success
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · Node 24                       completed   success
+     ubuntu-latest · render real                   completed   success
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     ubuntu-latest · Astryx Studio Frontend        completed   success
+     windows-latest · render real                  completed   success
+     windows-latest · Astryx Studio Frontend       completed   success
+     windows-latest · Node 22                      completed   success
+     windows-latest · Node 24                      completed   success
+     ubuntu-latest · Node 22                       completed   success
+     ubuntu-latest · Node 24                       completed   success
+     ubuntu-latest · render real                   completed   success
+     ubuntu-latest · Astryx Studio Frontend        completed   success
+     windows-latest · render real                  completed   success
+     windows-latest · Astryx Studio Frontend       completed   success
+== PR #43 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=main@f07c1c9ac head=codex/n004-campaign-readiness@a24ec8496
+  commits=10 files=21 +3260/-0 merged_at=None merge_sha=6ee7dbaaa
+  checks: total=6 completed=6 success=6 pendentes=0 fails=[]
+     windows-latest · HyperFrames 0.9.103          completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     ubuntu-latest · render real                   completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+== PR #44 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=codex/n004-campaign-readiness@a24ec8496 head=codex/ns001-v29-controlled-production@4482124a9
+  commits=1 files=7 +737/-0 merged_at=None merge_sha=126b8a1ae
+  checks: total=6 completed=6 success=6 pendentes=0 fails=[]
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     windows-latest · HyperFrames 0.9.103          completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · render real                   completed   success
+== PR #45 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=codex/ns001-v29-controlled-production@4482124a9 head=codex/ns001-v291-visual-refinement@ea9e22636
+  commits=4 files=7 +709/-0 merged_at=None merge_sha=3a7309cbb
+  checks: total=6 completed=6 success=6 pendentes=0 fails=[]
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+== PR #46 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=main@f07c1c9ac head=codex/hf006-trilha-a@fa015939d
+  commits=4 files=6 +374/-11 merged_at=None merge_sha=77a30d491
+  checks: total=4 completed=4 success=4 pendentes=0 fails=[]
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · render real                   completed   success
+== PR #47 ==
+  state=open merged=False draft=True mergeable=True/clean
+  base=codex/hf006-trilha-a@fa015939d head=codex/hf006-hyperframes-production-consolidation@68761d8b4
+  commits=8 files=30 +1051/-7 merged_at=None merge_sha=fce9f84c1
+  checks: total=10 completed=10 success=10 pendentes=0 fails=[]
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+     windows-latest · render real                  completed   success
+     ubuntu-latest · render real                   completed   success
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  completed   success
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+== PR #48 ==
+  state=open merged=False draft=True mergeable=True/unstable
+  base=main@a89604c5b head=codex/i005-queue-liveness@07b9462d4
+  commits=3 files=10 +903/-93 merged_at=None merge_sha=c1a8fc427
+  checks: total=6 completed=3 success=3 pendentes=3 fails=[]
+     ubuntu-latest · HyperFrames 0.9.103           completed   success
+     windows-latest · HyperFrames 0.9.103          completed   success
+     ubuntu-latest · render real                   in_progress None
+     windows-latest · render real                  in_progress None
+     ubuntu-latest · render real                   completed   success
+     windows-latest · render real                  in_progress None

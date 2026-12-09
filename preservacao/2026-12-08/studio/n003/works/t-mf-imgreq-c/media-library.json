@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-imgreq-c",
+  "updatedAt": "2026-12-02T11:01:54Z",
+  "assets": [
+    {
+      "id": "abertura",
+      "name": "abertura.png",
+      "category": "other",
+      "createdAt": "2026-12-02T11:01:52Z",
+      "versions": [
+        {
+          "versionId": "v-184ce133fe",
+          "path": ".workspace/studio/works/t-mf-imgreq-c/media/abertura.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-12-02T11:01:52Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "260cc01784ff8efd5814103c5562f982d7162eb281f8465e632012b3cd8be5a1",
+          "bytes": 9655,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-184ce133fe"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-12-02T11:01:52Z",
+      "versions": [
+        {
+          "versionId": "v-a330c2855d",
+          "path": ".workspace/studio/works/t-mf-imgreq-c/media/agenda.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-12-02T11:01:52Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-a330c2855d"
+    }
+  ],
+  "anchors": [],
+  "requests": [
+    {
+      "request": {
+        "schemaVersion": 1,
+        "id": "img-642035a4f3",
+        "target": {
+          "kind": "carousel_card",
+          "id": "capa"
+        },
+        "profileId": "instagram-feed-image-portrait",
+        "prompt": "Capa multiformato",
+        "purpose": "Capa multiformato",
+        "framing": "Plano medio, elemento centralizado",
+        "aspectRatio": "4:5",
+        "geometry": {
+          "width": 1080,
+          "height": 1350
+        },
+        "anchor": null,
+        "context": {
+          "descriptor": "",
+          "contextSha256": "b46ceca22d297e86f85052843de304f3102502370cfab2b7b0903fb453f9e724"
+        }
+      },
+      "status": "ready",
+      "createdAt": "2026-12-02T11:01:54Z",
+      "updatedAt": "2026-12-02T11:01:54Z",
+      "candidates": [],
+      "selectedCandidateId": null,
+      "attempts": []
+    }
+  ],
+  "selections": []
+}

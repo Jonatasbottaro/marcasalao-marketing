@@ -1,0 +1,4 @@
+node_id= PR_kwDOU4Bepc8AAAABTqZFYA draft= True
+### gql= 2026-12-02T23:01:10Z
+HTTP 200 {"data": {"markPullRequestReadyForReview": {"pullRequest": {"id": "PR_kwDOU4Bepc8AAAABTqZFYA", "isDraft": false}}}}
+DEPOIS: draft= False mergeable= True / clean head= 07b9462d4 updated= 2026-12-02T23:01:05Z

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "workId": "piloto-demo-base",
+  "updatedAt": "2026-11-27T10:36:17Z",
+  "assets": [
+    {
+      "id": "tela-abertura",
+      "name": "tela-abertura.png",
+      "category": "other",
+      "createdAt": "2026-11-27T10:30:14Z",
+      "versions": [
+        {
+          "versionId": "v-7c5e3b81c1",
+          "path": ".workspace/studio/works/piloto-demo-base/media/tela-abertura.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-27T10:30:14Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "7d0614eaa6f2a900b33622ee43b6cbe1a354fafd0f7c06cb70929a1168c6e18f",
+          "bytes": 10802,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-7c5e3b81c1"
+    },
+    {
+      "id": "tela-demo",
+      "name": "tela-demo.png",
+      "category": "other",
+      "createdAt": "2026-11-27T10:30:14Z",
+      "versions": [
+        {
+          "versionId": "v-ce696f7382",
+          "path": ".workspace/studio/works/piloto-demo-base/media/tela-demo.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-27T10:30:14Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "11fd9a40e7f7e587e5357c2e5a4e8cad21fcd97a8cb476db6ede92f35741f895",
+          "bytes": 10311,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-ce696f7382"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-11-27T10:30:13Z",
+      "versions": [
+        {
+          "versionId": "v-b9063c9e4f",
+          "path": ".workspace/studio/works/piloto-demo-base/media/agenda.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-27T10:30:13Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-b9063c9e4f"
+    },
+    {
+      "id": "fundo-01",
+      "name": "fundo-01.png",
+      "category": "other",
+      "createdAt": "2026-11-27T10:30:15Z",
+      "versions": [
+        {
+          "versionId": "v-0aeb11088d",
+          "path": ".workspace/studio/works/piloto-demo-base/media/fundo-01.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-27T10:30:15Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "d37ff342efcdb1fc9faf5ee50067b338a38003bfb3578e77634e4f3537a56aed",
+          "bytes": 9271,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-0aeb11088d"
+    },
+    {
+      "id": "fundo-02",
+      "name": "fundo-02.png",
+      "category": "other",
+      "createdAt": "2026-11-27T10:30:16Z",
+      "versions": [
+        {
+          "versionId": "v-2157afd97c",
+          "path": ".workspace/studio/works/piloto-demo-base/media/fundo-02.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-27T10:30:16Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "d3f7387c4bed8f8b88a216aaff1f83b39ddd6cb09eddcaf5d964dfb34aa9b981",
+          "bytes": 10360,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-2157afd97c"
+    },
+    {
+      "id": "abertura-imagem",
+      "name": "abertura (gerada)",
+      "category": "illustration",
+      "createdAt": "2026-11-27T10:35:49Z",
+      "versions": [
+        {
+          "versionId": "v-7be7dcdc4a",
+          "path": ".workspace/studio/works/piloto-demo-base/media/library/abertura-imagem/v-7be7dcdc4a.png",
+          "sha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6",
+          "bytes": 11755,
+          "width": 1080,
+          "height": 1920,
+          "format": "png",
+          "kind": "image",
+          "origin": "generated-simulator",
+          "license": "owned-synthetic",
+          "simulated": true,
+          "createdAt": "2026-11-27T10:35:49Z",
+          "requestId": "img-45c7f09c0f",
+          "candidateId": "cand-773770109b",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "imagem editorial de agenda de salao organizada\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 9:16 (1080x1920)",
+            "params": {
+              "aspectRatio": "9:16",
+              "geometry": {
+                "width": 1080,
+                "height": 1920
+              }
+            },
+            "anchor": null,
+            "resultSha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6"
+          },
+          "missing": false
+        },
+        {
+          "versionId": "v-48c38e97f4",
+          "path": ".workspace/studio/works/piloto-demo-base/media/library/abertura-imagem/v-48c38e97f4.png",
+          "sha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6",
+          "bytes": 11755,
+          "width": 1080,
+          "height": 1920,
+          "format": "png",
+          "kind": "image",
+          "origin": "generated-simulator",
+          "license": "owned-synthetic",
+          "simulated": true,
+          "createdAt": "2026-11-27T10:36:11Z",
+          "requestId": "img-45c7f09c0f",
+          "candidateId": "cand-0278c7684b",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "imagem editorial de agenda de salao organizada\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 9:16 (1080x1920)",
+            "params": {
+              "aspectRatio": "9:16",
+              "geometry": {
+                "width": 1080,
+                "height": 1920
+              }
+            },
+            "anchor": null,
+            "resultSha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-48c38e97f4"
+    }
+  ],
+  "anchors": [
+    {
+      "anchor": {
+        "schemaVersion": 1,
+        "id": "anc-agenda",
+        "title": "Referencia agenda",
+        "reference": {
+          "mediaId": "agenda",
+          "versionId": "v-b9063c9e4f",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67"
+        },
+        "direction": "agenda de salao organizada, tons claros",
+        "mustInclude": [
+          "horarios"
+        ],
+        "mustAvoid": [
+          "texto minusculo"
+        ],
+        "origin": "synthetic-demo",
+        "license": "owned-synthetic"
+      },
+      "createdAt": "2026-11-27T10:32:05Z",
+      "updatedAt": "2026-11-27T10:32:05Z"
+    }
+  ],
+  "requests": [
+    {
+      "request": {
+        "schemaVersion": 1,
+        "id": "img-45c7f09c0f",
+        "target": {
+          "kind": "video_scene",
+          "id": "abertura"
+        },
+        "profileId": "instagram-reels-video",
+        "prompt": "imagem editorial de agenda de salao organizada",
+        "purpose": "apresentar",
+        "framing": "Plano medio, elemento centralizado",
+        "aspectRatio": "9:16",
+        "geometry": {
+          "width": 1080,
+          "height": 1920
+        },
+        "anchor": {
+          "anchorId": "anc-agenda",
+          "versionId": "v-b9063c9e4f",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "sendToProvider": false
+        },
+        "context": {
+          "descriptor": "tela de agenda",
+          "contextSha256": "dd4c402ed8355fb8a11c43c97e0908fb759b4181c8d095f1c39f27a69b5a0ae2"
+        }
+      },
+      "status": "completed",
+      "createdAt": "2026-11-27T10:35:45Z",
+      "updatedAt": "2026-11-27T10:36:17Z",
+      "candidates": [
+        {
+          "candidateId": "cand-773770109b",
+          "assetId": "abertura-imagem",
+          "versionId": "v-7be7dcdc4a",
+          "provider": "simulator",
+          "model": "simulator-v1",
+          "createdAt": "2026-11-27T10:35:49Z",
+          "contextSha256": "dd4c402ed8355fb8a11c43c97e0908fb759b4181c8d095f1c39f27a69b5a0ae2",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "imagem editorial de agenda de salao organizada\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 9:16 (1080x1920)",
+            "params": {
+              "aspectRatio": "9:16",
+              "geometry": {
+                "width": 1080,
+                "height": 1920
+              }
+            },
+            "anchor": null,
+            "resultSha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6"
+          }
+        },
+        {
+          "candidateId": "cand-0278c7684b",
+          "assetId": "abertura-imagem",
+          "versionId": "v-48c38e97f4",
+          "provider": "simulator",
+          "model": "simulator-v1",
+          "createdAt": "2026-11-27T10:36:11Z",
+          "contextSha256": "dd4c402ed8355fb8a11c43c97e0908fb759b4181c8d095f1c39f27a69b5a0ae2",
+          "provenance": {
+            "provider": "simulator",
+            "model": "simulator-v1",
+            "prompt": "imagem editorial de agenda de salao organizada\nEnquadramento: Plano medio, elemento centralizado\nProporcao: 9:16 (1080x1920)",
+            "params": {
+              "aspectRatio": "9:16",
+              "geometry": {
+                "width": 1080,
+                "height": 1920
+              }
+            },
+            "anchor": null,
+            "resultSha256": "24e8219af1e3a3d01e1f7d7cbaa2a9f6692aea09987cc888ffe4d0f5817b7cf6"
+          }
+        }
+      ],
+      "selectedCandidateId": "cand-0278c7684b",
+      "attempts": [
+        {
+          "at": "2026-11-27T10:35:49Z",
+          "provider": "simulator",
+          "status": "completed",
+          "code": null,
+          "error": null
+        },
+        {
+          "at": "2026-11-27T10:36:11Z",
+          "provider": "simulator",
+          "status": "completed",
+          "code": null,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "selections": [
+    {
+      "targetKind": "video_scene",
+      "targetId": "abertura",
+      "assetId": "abertura-imagem",
+      "versionId": "v-48c38e97f4",
+      "requestId": "img-45c7f09c0f",
+      "candidateId": "cand-0278c7684b",
+      "selectedAt": "2026-11-27T10:36:17Z"
+    }
+  ]
+}

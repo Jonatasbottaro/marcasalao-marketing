@@ -1,0 +1,602 @@
+[
+ {
+  "id": 46913139943,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/ns001-v291-visual-refinement",
+  "head_sha": "ea9e22636a",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T15:19:21Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46913139929,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/ns001-v291-visual-refinement",
+  "head_sha": "ea9e22636a",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T15:19:21Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46901808055,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/ns001-v29-controlled-production",
+  "head_sha": "4482124a9b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T14:22:22Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46901808054,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/ns001-v29-controlled-production",
+  "head_sha": "4482124a9b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T14:22:22Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46898373348,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/n004-campaign-readiness",
+  "head_sha": "a24ec84961",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T14:04:14Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46898373392,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/n004-campaign-readiness",
+  "head_sha": "a24ec84961",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T14:04:14Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46895505494,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/n003-operational-readiness",
+  "head_sha": "66ce21b00b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T13:48:43Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46895505463,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/n003-operational-readiness",
+  "head_sha": "66ce21b00b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T13:48:43Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46895505495,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/n003-operational-readiness",
+  "head_sha": "66ce21b00b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T13:48:43Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46895505478,
+  "name": "Validar contratos da platform",
+  "head_branch": "codex/n003-operational-readiness",
+  "head_sha": "66ce21b00b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T13:48:43Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46791734452,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "577f63ab7c",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T02:00:36Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46791734706,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "577f63ab7c",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T02:00:36Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46791734440,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "577f63ab7c",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T02:00:36Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46789748699,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "72c870cab5",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T01:45:28Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46789748669,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "72c870cab5",
+  "status": "completed",
+  "conclusion": "failure",
+  "created": "2026-12-02T01:45:28Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46789748607,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "72c870cab5",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-02T01:45:28Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46588092737,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "78f04cece7",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T06:07:59Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46588092747,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "78f04cece7",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T06:07:59Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46588092784,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "78f04cece7",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T06:07:59Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577658696,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "7ea3a3bc4d",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:42:25Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577658640,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "7ea3a3bc4d",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:42:25Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577658713,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "7ea3a3bc4d",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:42:25Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577492637,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "afb27d3d33",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created": "2026-12-01T04:41:02Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577492583,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "afb27d3d33",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:41:02Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46577492640,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "afb27d3d33",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:41:02Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574867995,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "35d765e416",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:19:08Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574868040,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "35d765e416",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:19:08Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574868016,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "35d765e416",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:19:08Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574467216,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "a23991d71a",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:15:50Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574467199,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "a23991d71a",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created": "2026-12-01T04:15:50Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46574467202,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "a23991d71a",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:15:50Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573906239,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "06664fb615",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:11:10Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573906133,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "06664fb615",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:11:10Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573906184,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "06664fb615",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created": "2026-12-01T04:11:10Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573760539,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "638ddf00cf",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:10:01Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573760369,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "638ddf00cf",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created": "2026-12-01T04:10:01Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46573760498,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/nightly-consolidation-20261130",
+  "head_sha": "638ddf00cf",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-12-01T04:10:01Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46536809502,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+  "head_sha": "7d3dc73d27",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T23:27:40Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46536809516,
+  "name": "Validar render local de prova",
+  "head_branch": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+  "head_sha": "7d3dc73d27",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T23:27:40Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46536767069,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0",
+  "head_sha": "fa82362e2b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T23:27:23Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46536767327,
+  "name": "Validar render local de prova",
+  "head_branch": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0",
+  "head_sha": "fa82362e2b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T23:27:23Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46434326199,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "d9182ce8ac",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T14:01:03Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46434326200,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "d9182ce8ac",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T14:01:03Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46434326134,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "d9182ce8ac",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T14:01:03Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46421858098,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "950da95681",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:46:30Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46421858322,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "950da95681",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:46:30Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46421858190,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "950da95681",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:46:30Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414625195,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-creative-hf004",
+  "head_sha": "42555049cd",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:01:26Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414625190,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-creative-hf004",
+  "head_sha": "42555049cd",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:01:26Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414600157,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "fc6e7078ef",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:01:17Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414600241,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "fc6e7078ef",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:01:17Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414600188,
+  "name": "Validar contratos da platform",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "fc6e7078ef",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T12:01:17Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414135437,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-creative-hf004",
+  "head_sha": "71b5e9bd1e",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:58:16Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414135420,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-creative-hf004",
+  "head_sha": "71b5e9bd1e",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:58:16Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414026418,
+  "name": "Validar contratos da platform",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "7576a3025e",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:57:32Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414026336,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "7576a3025e",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:57:32Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46414026319,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-core-migration",
+  "head_sha": "7576a3025e",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:57:32Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46410696561,
+  "name": "Validar render local de prova",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "5929b2799b",
+  "status": "completed",
+  "conclusion": "failure",
+  "created": "2026-11-30T11:35:16Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46410696531,
+  "name": "Validar motor HyperFrames",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "5929b2799b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:35:16Z",
+  "event": "pull_request"
+ },
+ {
+  "id": 46410696602,
+  "name": "Validar interface Astryx do Video Studio",
+  "head_branch": "codex/hyperframes-hardening-hf005",
+  "head_sha": "5929b2799b",
+  "status": "completed",
+  "conclusion": "success",
+  "created": "2026-11-30T11:35:16Z",
+  "event": "pull_request"
+ }
+]

@@ -1,0 +1,145 @@
+{
+  "schema": "qoder-quality/state@1",
+  "missao": "QODER-04",
+  "atualizadoEmUtc": "2026-12-07T20:58:00Z",
+  "sessaoSupervisora": "30051992-5fc6-4e1f-918b-e375f352f681",
+  "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "faseAtual": "Etapa T concluida (reativacao controlada da QODER-03); Etapas V, X e Y em fechamento",
+  "automacoes": {
+    "qoder03": {
+      "id": "83157160-3b31-4121-8ed6-71270fcf8f30",
+      "enabled": true,
+      "pauseReason": null,
+      "nextRunAtUtc": "2026-12-07T21:40:03Z",
+      "expiresAtUtc": "2026-12-14T17:40:03Z",
+      "revision": 2,
+      "everyMs": 7200000,
+      "outputMode": "independent",
+      "permissionMode": "auto",
+      "lastRunAtUtc": "2026-12-07T20:18:33Z",
+      "lastRunStatus": "succeeded",
+      "lastDurationMs": 1703418,
+      "historicoPreservado": true,
+      "alteracaoFeitaNestaMissao": "apenas enable; nenhum campo de configuracao foi alterado"
+    },
+    "antiga": {
+      "id": "5d018f81-f900-4e98-92f3-77791a119f64",
+      "enabled": false,
+      "pauseReason": "manual",
+      "lastRunAtUtc": "2026-12-07T15:10:00Z",
+      "revision": 3,
+      "observacao": "nao foi tocada nesta missao; estado medido em 2026-12-07T20:52Z"
+    },
+    "qoder04": {
+      "criada": false,
+      "ativada": false,
+      "motivo": "secao 26: exige tres execucoes reais limpas da QODER-03 e aprovacao especifica do titular"
+    }
+  },
+  "atestacao": {
+    "attestationId": "att-00bee9b9571f10bfe86a0f5c",
+    "validUntilUtc": "2026-12-08T20:11:41Z",
+    "fonte": "qoder_cron list",
+    "natureza": "deteccao de corrupcao por hash; nao e assinatura digital"
+  },
+  "disjuntor": {
+    "estado": "CLOSED",
+    "opens": 0,
+    "closedAtUtc": "2026-12-07T20:14:27.827Z",
+    "bloqueioEncerrado": "08898f233f087057"
+  },
+  "gates": {
+    "total": 17,
+    "atendidos": 17,
+    "semRessalva": 15,
+    "comRessalva": ["G08", "G14"],
+    "naoAtendidos": [],
+    "documento": ".workspace/logs/qoder-quality/15-GATES-G01-G17.md"
+  },
+  "execucoesExperimentais": {
+    "janelaDeTres": { "realizadas": 2, "faltam": 1 },
+    "run1": { "runId": "a4173387", "inicioUtc": "2026-12-07T19:40:03Z", "resultado": "BLOCKED", "causa": "atestacao ausente" },
+    "run2": {
+      "runId": "2c4ef675-5571-4a0c-bf5d-3698da4f300b",
+      "sessaoAgendada": "04af0b22-a1ad-4038-b980-680979eca2c8",
+      "inicioUtc": "2026-12-07T20:18:33Z",
+      "fimUtc": "2026-12-07T20:46:56Z",
+      "resultado": "PROGRESSED",
+      "tarefa": "Q03 — N.5 testes negativos de campo",
+      "testes": {
+        "provaNegativa": "29 linhas, 27 recusas, 2 lacunas, exit 0, porta 8812",
+        "npmTest": "1139/1132/0/7",
+        "fast": "555/0/0/3 em 36 modulos"
+      },
+      "diffWorktree": "+31/-0 em 2 arquivos rastreados; 1 arquivo novo nao rastreado",
+      "desvioDeclarado": "dois arquivos de timestamp em /tmp, criados e removidos (Q04-F12)"
+    }
+  },
+  "backlog": {
+    "totalItens": 43,
+    "n5": { "id": "Q03 — N.5 testes negativos de campo", "status": "awaiting_validation", "priority": "P0" },
+    "n4": { "id": "Q03 — N.4 fluxo operacional pelo Studio", "status": "pending", "priority": "P1" },
+    "proximoElegivel": "Q03 — N.4 fluxo operacional pelo Studio"
+  },
+  "findings": {
+    "total": 14,
+    "porSeveridade": { "P0": 0, "P1": 1, "P2": 8, "P3": 5 },
+    "porEstado": { "aberto": 11, "refutado": 1, "resolvido-a-montante": 1, "aceito-como-decisao": 1 },
+    "correcoesAplicadas": 0,
+    "arquivo": ".workspace/logs/qoder-quality/09-FINDINGS.json"
+  },
+  "pendenciasDoTitular": [
+    "Q04-F09 (P1): definir cadencia de renovacao da atestacao e o que ocorre quando ela nao e renovada",
+    "Q04-F13 (P2): decidir sobre %TEMP%/audit_all_16b.json, conteudo do projeto fora da raiz, com autor nao identificado",
+    "Q04-F12 (P2): autorizar a inclusao da proibicao literal de /tmp e %TEMP% no prompt recorrente",
+    "Q04-F07 (P2): decidir entre requireSrt true/false e o enforcement correspondente",
+    "Q04-F14 (P3): autorizar a separacao entre desfecho do run e estado da tarefa no checkpoint",
+    "Confirmar a proxima tarefa da fila: o checkpoint indica N.4; N.5 aguarda validacao humana",
+    "Q04-F10 (P2): decidir sobre atualizar o checkout principal, que esta 252 commits atras e sujo"
+  ],
+  "proibicoesCumpridas": {
+    "commit": false,
+    "push": false,
+    "pullRequest": false,
+    "merge": false,
+    "deploy": false,
+    "publicacao": false,
+    "alteracaoDaMain": false,
+    "alteracaoDeAllowlist": false,
+    "fullAccess": false,
+    "renderReal": false,
+    "automacaoAntigaReativada": false,
+    "qoder04Ativada": false
+  },
+  "artefatos": {
+    "diretorio": ".workspace/logs/qoder-quality",
+    "documentos": [
+      "00-CONTENCAO-QODER03.md",
+      "01-DIAGNOSTICO-INCIDENTE-QODER03.md",
+      "02-MATRIZ-CAPACIDADES-QODER.md",
+      "03-CONTRATO-SUPERVISOR-EXECUTOR.md",
+      "04-HARDENING-DOMAIN-CHECK.md",
+      "05-RELATORIO-CIRCUIT-BREAKER.md",
+      "06-RELATORIO-TESTES-REGRESSAO.md",
+      "07-AUDITORIA-R42.md",
+      "08-QUALITY-GATES.md",
+      "09-FINDINGS.json",
+      "10-CONTRATO-DEVELOPMENT-QUALITY.md",
+      "11-PROMPT-QODER03-REVISTO.txt",
+      "11-PROMPT-QODER03-REVISADO.md",
+      "12-CONFIGURACAO-QODER04.md",
+      "13-PROMPT-RECORRENTE-QODER04.md",
+      "14-INVENTARIO-PORTABILIDADE.md",
+      "15-GATES-G01-G17.md",
+      "16-HANDOFF.md",
+      "quality-state.json"
+    ],
+    "evidencias": ".workspace/logs/qoder-quality/evidencias"
+  },
+  "portabilidade": {
+    "versionado": 0,
+    "commitado": 0,
+    "enviado": 0,
+    "observacao": "todos os artefatos desta missao vivem em .workspace, ignorada pelo Git; 14-INVENTARIO-PORTABILIDADE lista os caminhos candidatos a versionamento"
+  }
+}

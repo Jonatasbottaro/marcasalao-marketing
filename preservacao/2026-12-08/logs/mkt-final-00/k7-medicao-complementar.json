@@ -1,0 +1,53 @@
+{
+  "cenarios": [
+    {
+      "id": "p5b-corrigido",
+      "ponto": "P5",
+      "descricao": "mesmo eventId, lista de evidencia diferente (ambos os arquivos existem)",
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "evento-duplicado-divergente",
+      "reasons": null,
+      "linhas": 1
+    },
+    {
+      "id": "p4b",
+      "ponto": "P4",
+      "descricao": "duplicado depois que a evidencia mudou no disco",
+      "segundo": {
+        "rc": 0,
+        "result": "DUPLICATE_IGNORED",
+        "reason": null,
+        "reasons": null
+      },
+      "linhas": 1,
+      "historyVerify": {
+        "rc": 2,
+        "result": "EVIDENCE_DIVERGENT",
+        "reason": null,
+        "reasons": null
+      },
+      "divergentes": [
+        {
+          "index": 0,
+          "eventId": "EV-001",
+          "evidence": "evidencias/ev1.txt",
+          "registrado": "103c1beef608",
+          "atual": "244d79f6a958"
+        }
+      ]
+    },
+    {
+      "id": "p4d",
+      "ponto": "P4",
+      "descricao": "mesmo eventId, runId diferente",
+      "segundo": {
+        "rc": 2,
+        "result": "REFUSED",
+        "reason": "evento-duplicado-divergente",
+        "reasons": null
+      },
+      "linhas": 1
+    }
+  ]
+}

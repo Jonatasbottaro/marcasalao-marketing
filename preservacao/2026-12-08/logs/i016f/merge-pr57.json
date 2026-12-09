@@ -1,0 +1,90 @@
+{
+  "ts": "2026-12-05T23:52:15+00:00",
+  "mode": "EXECUTE",
+  "checks": [
+    {
+      "step": "P1 head == pino",
+      "pass": true,
+      "detail": "895da82686 vs 895da82686"
+    },
+    {
+      "step": "P1 main inalterada",
+      "pass": true,
+      "detail": "main=8cfaea8a3c esperado=8cfaea8a3c"
+    },
+    {
+      "step": "P2 não-Draft",
+      "pass": true,
+      "detail": "draft=False"
+    },
+    {
+      "step": "P2 aberta e não mesclada",
+      "pass": true,
+      "detail": "state=open merged=False"
+    },
+    {
+      "step": "P3 mergeable clean",
+      "pass": true,
+      "detail": "mergeable=True state=clean"
+    },
+    {
+      "step": "P3 diff documental",
+      "pass": true,
+      "detail": "3 arquivos +79/-5"
+    },
+    {
+      "step": "P4 gates 6/6 success",
+      "pass": true,
+      "detail": "actions=6 verdes=6 nomes=['ubuntu-latest · HyperFrames 0.9.103', 'ubuntu-latest · render real', 'windows-latest · HyperFrames 0.9.103', 'windows-latest · render real']"
+    },
+    {
+      "step": "P4 attempt=1 sem rerun",
+      "pass": true,
+      "detail": "[(47576626530, 'pull_request', 1, 'success'), (47576626520, 'pull_request', 1, 'success'), (47576593527, 'push', 1, 'success')]"
+    },
+    {
+      "step": "P4 sem gate bloqueante externo",
+      "pass": true,
+      "detail": "externos=['coderabbitai/CodeRabbit=skipped'] (não contam como gate)"
+    },
+    {
+      "step": "P5 head é commit único",
+      "pass": true,
+      "detail": "parents=['8cfaea8a3c']"
+    },
+    {
+      "step": "P6 merge aceito",
+      "pass": true,
+      "detail": "http=200 merged=True sha=6568f5fea6"
+    },
+    {
+      "step": "P7 dois pais e ordem",
+      "pass": true,
+      "detail": "parents=['8cfaea8a3c', '895da82686']"
+    },
+    {
+      "step": "P7 árvore do merge == árvore do head",
+      "pass": true,
+      "detail": "b00a33dbd6 vs b00a33dbd6"
+    },
+    {
+      "step": "P7 diff head..merge vazio",
+      "pass": true,
+      "detail": "status=ahead ahead=1 behind=0"
+    },
+    {
+      "step": "P7 main no commit de merge",
+      "pass": true,
+      "detail": "main=6568f5fea6"
+    }
+  ],
+  "expected_tree": "b00a33dbd677d1b949aed5d7b6f5bb59f2fd5213",
+  "merge_http": 200,
+  "merge_response": {
+    "sha": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "post_merge_checks_initial": [],
+  "result": "MERGED"
+}

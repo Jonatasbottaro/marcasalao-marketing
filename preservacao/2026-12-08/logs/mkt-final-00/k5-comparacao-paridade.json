@@ -1,0 +1,49 @@
+{
+  "etapa": "K.5 (T-006)",
+  "criterio": "comparacao estrutural (rc, igualNormalizado, igualEstrito, erro e conjuntos de chaves/arquivos divergentes). Valores de relogio e hash nao sao comparados.",
+  "sha256A": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+  "sha256D_k3": "ef944e4b11eb061e38ccfd28e906ab2fcc9db87028d8ec47fa6d0462506cc495",
+  "sha256D_k5": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "k3_vs_k5_run1": {
+    "cenarios": 29,
+    "cenariosComparados": 29,
+    "divergencias": [
+      {
+        "cenario": "attest-verify",
+        "campos": {
+          "chavesComValorDivergente": {
+            "k3": [
+              "observedAtUtc",
+              "validUntilUtc"
+            ],
+            "k5run1": [
+              "observedAtUtc"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "k5_run1_vs_k5_run2_mesmo_driver": {
+    "cenarios": 29,
+    "cenariosComparados": 29,
+    "divergencias": [
+      {
+        "cenario": "attest-verify",
+        "campos": {
+          "chavesComValorDivergente": {
+            "run1": [
+              "observedAtUtc"
+            ],
+            "run2": [
+              "observedAtUtc",
+              "validUntilUtc"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "conclusao": "A unica divergencia estrutural entre K.3 (D anterior) e K.5 (D corrigido) e `attest-verify`, e ela reaparece entre duas execucoes do MESMO driver corrigido: e variancia de relogio na fronteira de segundo, nao efeito da correcao.",
+  "paridadeEstruturalConfirmada": true
+}

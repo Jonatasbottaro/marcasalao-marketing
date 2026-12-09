@@ -1,0 +1,51 @@
+{
+  "operation": "RESULTADO 04 — NS-001",
+  "date": "2026-11-24",
+  "scope": "TC-01 em tools/render_local.py; nenhuma alteração de código ou regravação",
+  "sourceParity": {
+    "productionCommit": "5412db4ec10396f54c3f797a4fc36be416b7dd94",
+    "testedHead": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "relevantFilesIdentical": true
+  },
+  "subtitleStyles": {
+    "9:16": "PlayResX=1080,PlayResY=1920,Fontname=Arial,Fontsize=40,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H80000000,Bold=1,Outline=2,Shadow=1,Alignment=2,MarginV=270,MarginL=40,MarginR=40",
+    "16:9": "PlayResX=1920,PlayResY=1080,Fontname=Arial,Fontsize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H80000000,Bold=1,Outline=2,Shadow=1,Alignment=2,MarginV=152,MarginL=71,MarginR=71",
+    "legacyConstantUnchanged": true
+  },
+  "approvedNs001Caption": {
+    "geometry": "1080x1920",
+    "text": "Você consegue visualizar os agendamentos\ndo seu salão com clareza?",
+    "renderedBrightPixelBandY": [1577, 1642],
+    "safeBandY": [1550, 1650],
+    "withinSafeBand": true
+  },
+  "longCaptionStressTest": {
+    "9:16": {
+      "renderedLines": 5,
+      "withinHorizontalMargins": true,
+      "exceedsTwoLinePolicy": true
+    },
+    "16:9": {
+      "renderedLines": 2,
+      "withinHorizontalMargins": true,
+      "exceedsTwoLinePolicy": false
+    },
+    "affectsCurrentNs001": false,
+    "reason": "Os nove cues da NS-001 já contêm quebras manuais e no máximo duas linhas."
+  },
+  "geometryContract": {
+    "video9x16": "supported",
+    "video16x9": "supported",
+    "video1x1": "rejected",
+    "rejection": "RENDER_CONFIGURATION_UNSUPPORTED / output.aspectRatio"
+  },
+  "srt": {
+    "matchesApprovedScenes": true,
+    "cues": 9,
+    "durationSeconds": 47.0,
+    "maxLinesPerCue": 2,
+    "maxCharactersPerLine": 45,
+    "sha256": "d75d62d385b1b08e93cf3c81f74fdc53354765c7196dc0f3827aa33c5b0260cb",
+    "narrationSha256": "e317ff64a0ffef01de27a4e72883f3c977cd19a544303dd71a65da391d7fbf2c"
+  }
+}

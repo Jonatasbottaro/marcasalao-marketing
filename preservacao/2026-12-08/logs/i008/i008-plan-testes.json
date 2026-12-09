@@ -1,0 +1,82 @@
+{
+  "reexecutar": [
+    "test_campaign_proof",
+    "test_produce_video",
+    "test_recording_cuts",
+    "test_scene_framing_preview",
+    "test_video_studio"
+  ],
+  "transferivel": [
+    "test_audio_tts",
+    "test_campaign_studio_e2e",
+    "test_derivative_formats",
+    "test_editorial_compose_render",
+    "test_factory_cli",
+    "test_multi_format",
+    "test_preset_runner",
+    "test_produce_carousel",
+    "test_produce_v3",
+    "test_queue_process_restart",
+    "test_r002_pilot",
+    "test_render_local",
+    "test_render_pipeline",
+    "test_studio_media",
+    "test_studio_preflight",
+    "test_studio_queue",
+    "test_studio_queue_finalization",
+    "test_studio_templates",
+    "test_studio_video_api",
+    "test_studio_work_backup"
+  ],
+  "diretas": [
+    "test_produce_video"
+  ],
+  "dependentes": [
+    "test_campaign_proof",
+    "test_recording_cuts",
+    "test_scene_framing_preview",
+    "test_video_studio"
+  ],
+  "por_dependencia": {
+    "test_campaign_proof": [
+      "produce_video"
+    ],
+    "test_produce_video": [
+      "produce_video",
+      "render_hyperframes"
+    ],
+    "test_recording_cuts": [
+      "produce_video"
+    ],
+    "test_scene_framing_preview": [
+      "produce_video"
+    ],
+    "test_video_studio": [
+      "produce_video",
+      "render_hyperframes"
+    ]
+  },
+  "c3": "943476f795787967c14e2c8033c803980a35eac5",
+  "t0": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+  "reexecutar_fecho_transitivo": [
+    "test_campaign_proof",
+    "test_campaign_studio_e2e",
+    "test_produce_video",
+    "test_queue_process_restart",
+    "test_recording_cuts",
+    "test_scene_framing_preview",
+    "test_studio_media",
+    "test_studio_preflight",
+    "test_studio_queue",
+    "test_studio_queue_finalization",
+    "test_studio_templates",
+    "test_studio_video_api",
+    "test_studio_work_backup",
+    "test_video_studio"
+  ],
+  "custo_segundos": 1816.5,
+  "casos_reexecutar": 222,
+  "banda_t0_segundos": 2811.8,
+  "banda_t0_casos": 374,
+  "sem_medicao": []
+}

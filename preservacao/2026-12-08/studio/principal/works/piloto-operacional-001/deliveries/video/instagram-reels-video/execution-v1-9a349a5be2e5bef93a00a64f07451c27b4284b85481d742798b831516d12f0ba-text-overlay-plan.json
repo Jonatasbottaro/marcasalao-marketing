@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "caseId": "piloto-operacional-001-video-instagram-reels-video",
+  "overlays": [
+    {
+      "beatId": "abertura",
+      "text": "Agenda organizada"
+    },
+    {
+      "beatId": "horarios",
+      "text": "Horarios"
+    },
+    {
+      "beatId": "status",
+      "text": "Status"
+    },
+    {
+      "beatId": "fecho",
+      "text": "Marca Salao"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 143774630801,
+      "run_id": 46968048960,
+      "workflow_name": "Validar motor HyperFrames",
+      "head_branch": "codex/i005-queue-liveness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46968048960",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAheaLDkQ",
+      "head_sha": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143774630801",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46968048960/job/143774630801",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T20:52:08Z",
+      "started_at": "2026-12-02T20:52:11Z",
+      "completed_at": "2026-12-02T20:59:20Z",
+      "name": "windows-latest · HyperFrames 0.9.103",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T20:52:11Z",
+          "completed_at": "2026-12-02T20:52:13Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T20:52:13Z",
+          "completed_at": "2026-12-02T20:52:22Z"
+        },
+        {
+          "name": "Setup Node (runtime HyperFrames)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T20:52:22Z",
+          "completed_at": "2026-12-02T20:52:28Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T20:52:28Z",
+          "completed_at": "2026-12-02T20:52:28Z"
+        },
+        {
+          "name": "FFmpeg e FFprobe",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T20:52:28Z",
+          "completed_at": "2026-12-02T20:52:32Z"
+        },
+        {
+          "name": "Versoes registradas das ferramentas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T20:52:32Z",
+          "completed_at": "2026-12-02T20:52:33Z"
+        },
+        {
+          "name": "Instalar runtime pinado (0.9.103)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T20:52:33Z",
+          "completed_at": "2026-12-02T20:52:50Z"
+        },
+        {
+          "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-02T20:52:50Z",
+          "completed_at": "2026-12-02T20:52:50Z"
+        },
+        {
+          "name": "Contratos Python (schemas e tenants)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T20:52:50Z",
+          "completed_at": "2026-12-02T20:52:53Z"
+        },
+        {
+          "name": "Guarda de rede (RIP-02)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T20:52:53Z",
+          "completed_at": "2026-12-02T20:52:53Z"
+        },
+        {
+          "name": "Confinamento de caminhos e referencias (RIP-01/RIP-03)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T20:52:53Z",
+          "completed_at": "2026-12-02T20:52:54Z"
+        },
+        {
+          "name": "Compilar a ponte TypeScript (platform)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T20:52:54Z",
+          "completed_at": "2026-12-02T20:53:01Z"
+        },
+        {
+          "name": "Contratos Node da platform (corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T20:53:01Z",
+          "completed_at": "2026-12-02T20:53:12Z"
+        },
+        {
+          "name": "Smoke de instalacao (init -> check -> render draft -> ffprobe; VIDEO CLEAN 1 video/0 audio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T20:53:12Z",
+          "completed_at": "2026-12-02T20:54:05Z"
+        },
+        {
+          "name": "Smoke do adaptador (compose -> check -> render + guardrails negativo; VIDEO CLEAN)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T20:54:05Z",
+          "completed_at": "2026-12-02T20:55:24Z"
+        },
+        {
+          "name": "Determinismo (dois renders independentes, arquivo + frames-chave)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T20:55:24Z",
+          "completed_at": "2026-12-02T20:57:08Z"
+        },
+        {
+          "name": "VIDEO CLEAN (fonte sem audio/trilha/SRT e narracao TXT separada)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T20:57:08Z",
+          "completed_at": "2026-12-02T20:57:08Z"
+        },
+        {
+          "name": "Prova de stills com os pedidos versionados do piloto (post 4:5 + carrossel 1:1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T20:57:08Z",
+          "completed_at": "2026-12-02T20:58:02Z"
+        },
+        {
+          "name": "Prova da fila do Studio com modalidade hyperframes (HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T20:58:02Z",
+          "completed_at": "2026-12-02T20:59:15Z"
+        },
+        {
+          "name": "Nenhuma midia de prova fora de .workspace/",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T20:59:15Z",
+          "completed_at": "2026-12-02T20:59:15Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-02T20:59:15Z",
+          "completed_at": "2026-12-02T20:59:15Z"
+        },
+        {
+          "name": "Post Setup Node (runtime HyperFrames)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-02T20:59:15Z",
+          "completed_at": "2026-12-02T20:59:17Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-02T20:59:17Z",
+          "completed_at": "2026-12-02T20:59:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-02T20:59:19Z",
+          "completed_at": "2026-12-02T20:59:19Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143774630801",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000002771,
+      "runner_name": "GitHub Actions 1000002771",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143774631445,
+      "run_id": 46968048960,
+      "workflow_name": "Validar motor HyperFrames",
+      "head_branch": "codex/i005-queue-liveness",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46968048960",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAheaLGFQ",
+      "head_sha": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143774631445",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46968048960/job/143774631445",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T20:52:08Z",
+      "started_at": "2026-12-02T20:52:11Z",
+      "completed_at": "2026-12-02T20:54:21Z",
+      "name": "ubuntu-latest · HyperFrames 0.9.103",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T20:52:11Z",
+          "completed_at": "2026-12-02T20:52:14Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T20:52:14Z",
+          "completed_at": "2026-12-02T20:52:19Z"
+        },
+        {
+          "name": "Setup Node (runtime HyperFrames)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T20:52:19Z",
+          "completed_at": "2026-12-02T20:52:25Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T20:52:25Z",
+          "completed_at": "2026-12-02T20:52:26Z"
+        },
+        {
+          "name": "FFmpeg e FFprobe",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T20:52:26Z",
+          "completed_at": "2026-12-02T20:52:28Z"
+        },
+        {
+          "name": "Versoes registradas das ferramentas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T20:52:28Z",
+          "completed_at": "2026-12-02T20:52:29Z"
+        },
+        {
+          "name": "Instalar runtime pinado (0.9.103)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T20:52:29Z",
+          "completed_at": "2026-12-02T20:52:37Z"
+        },
+        {
+          "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T20:52:37Z",
+          "completed_at": "2026-12-02T20:52:39Z"
+        },
+        {
+          "name": "Contratos Python (schemas e tenants)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T20:52:39Z",
+          "completed_at": "2026-12-02T20:52:41Z"
+        },
+        {
+          "name": "Guarda de rede (RIP-02)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T20:52:41Z",
+          "completed_at": "2026-12-02T20:52:41Z"
+        },
+        {
+          "name": "Confinamento de caminhos e referencias (RIP-01/RIP-03)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T20:52:41Z",
+          "completed_at": "2026-12-02T20:52:41Z"
+        },
+        {
+          "name": "Compilar a ponte TypeScript (platform)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T20:52:41Z",
+          "completed_at": "2026-12-02T20:52:44Z"
+        },
+        {
+          "name": "Contratos Node da platform (corpus de contratos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T20:52:44Z",
+          "completed_at": "2026-12-02T20:52:49Z"
+        },
+        {
+          "name": "Smoke de instalacao (init -> check -> render draft -> ffprobe; VIDEO CLEAN 1 video/0 audio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T20:52:49Z",
+          "completed_at": "2026-12-02T20:53:01Z"
+        },
+        {
+          "name": "Smoke do adaptador (compose -> check -> render + guardrails negativo; VIDEO CLEAN)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T20:53:01Z",
+          "completed_at": "2026-12-02T20:53:12Z"
+        },
+        {
+          "name": "Determinismo (dois renders independentes, arquivo + frames-chave)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T20:53:12Z",
+          "completed_at": "2026-12-02T20:53:34Z"
+        },
+        {
+          "name": "VIDEO CLEAN (fonte sem audio/trilha/SRT e narracao TXT separada)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T20:53:34Z",
+          "completed_at": "2026-12-02T20:53:34Z"
+        },
+        {
+          "name": "Prova de stills com os pedidos versionados do piloto (post 4:5 + carrossel 1:1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T20:53:34Z",
+          "completed_at": "2026-12-02T20:53:52Z"
+        },
+        {
+          "name": "Prova da fila do Studio com modalidade hyperframes (HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T20:53:52Z",
+          "completed_at": "2026-12-02T20:54:18Z"
+        },
+        {
+          "name": "Nenhuma midia de prova fora de .workspace/",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T20:54:18Z",
+          "completed_at": "2026-12-02T20:54:18Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-02T20:54:18Z",
+          "completed_at": "2026-12-02T20:54:18Z"
+        },
+        {
+          "name": "Post Setup Node (runtime HyperFrames)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-02T20:54:18Z",
+          "completed_at": "2026-12-02T20:54:19Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-02T20:54:19Z",
+          "completed_at": "2026-12-02T20:54:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-02T20:54:19Z",
+          "completed_at": "2026-12-02T20:54:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143774631445",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002770,
+      "runner_name": "GitHub Actions 1000002770",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

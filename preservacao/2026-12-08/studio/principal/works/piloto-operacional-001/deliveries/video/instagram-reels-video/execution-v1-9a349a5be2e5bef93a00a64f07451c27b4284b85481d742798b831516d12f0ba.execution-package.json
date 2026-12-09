@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "packageId": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba",
+  "projectId": "marca-salao",
+  "compositionId": "piloto-operacional-001-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "piloto-operacional-001-video-instagram-reels-video-beats",
+  "output": {
+    "profileId": "instagram-reels-video",
+    "mediaKind": "video",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "rendererAdapter": "undecided",
+    "durationMs": 20000
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "beatId": "abertura",
+      "sceneIds": [
+        "abertura"
+      ],
+      "startMs": 0,
+      "durationMs": 4000,
+      "endMs": 4000,
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "transitionIn": "none",
+      "transitionOut": "cut",
+      "onScreenText": "Agenda organizada",
+      "narrationText": "Uma agenda organizada faz diferenca no seu salao"
+    },
+    {
+      "order": 2,
+      "beatId": "horarios",
+      "sceneIds": [
+        "horarios"
+      ],
+      "startMs": 4000,
+      "durationMs": 6000,
+      "endMs": 10000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Visualize horarios",
+      "narrationText": "Visualize seus atendimentos e horarios"
+    },
+    {
+      "order": 3,
+      "beatId": "status",
+      "sceneIds": [
+        "status"
+      ],
+      "startMs": 10000,
+      "durationMs": 6000,
+      "endMs": 16000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Acompanhe status",
+      "narrationText": "Acompanhe os status dos agendamentos"
+    },
+    {
+      "order": 4,
+      "beatId": "fecho",
+      "sceneIds": [
+        "fecho"
+      ],
+      "startMs": 16000,
+      "durationMs": 4000,
+      "endMs": 20000,
+      "narrativeFunction": "cta",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "fade",
+      "onScreenText": "Conheca o Marca Salao",
+      "narrationText": "Conheca o Marca Salao"
+    }
+  ],
+  "expectedArtifacts": [
+    {
+      "id": "primary-output",
+      "kind": "primary-output",
+      "required": true,
+      "logicalName": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-primary-output",
+      "contentType": "video"
+    },
+    {
+      "id": "captions",
+      "kind": "captions",
+      "required": true,
+      "logicalName": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-captions.srt",
+      "contentType": "text/srt"
+    },
+    {
+      "id": "narration-script",
+      "kind": "narration-script",
+      "required": true,
+      "logicalName": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-narration-script.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "execution-report",
+      "kind": "execution-report",
+      "required": true,
+      "logicalName": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-execution-report.json",
+      "contentType": "application/json"
+    }
+  ],
+  "source": {
+    "projectId": "marca-salao",
+    "compositionId": "piloto-operacional-001-video-instagram-reels-video",
+    "outputPlanId": "instagram-reels-video",
+    "beatPlanId": "piloto-operacional-001-video-instagram-reels-video-beats",
+    "projectSchemaVersion": 1,
+    "compositionSchemaVersion": 1,
+    "outputPlanSchemaVersion": 1,
+    "beatPlanSchemaVersion": 1
+  }
+}

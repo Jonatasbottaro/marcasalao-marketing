@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-foundation-attestation-revocation",
+  "title": "Revogação de atestação",
+  "description": "revogação de atestação. A atestação original NÃO é apagada: a presença deste arquivo é o que faz `attest-verify` devolver `revogada`.",
+  "x-fonte-da-observacao": [
+    "`attest-revoke` do candidato D"
+  ],
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "qoder-foundation/attestation-revocation@1"
+    },
+    "revokedAtUtc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "by": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sessionId",
+        "host"
+      ],
+      "additionalProperties": true
+    },
+    "attestationId": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "observedAtUtc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "revokedAtUtc",
+    "reason",
+    "by",
+    "attestationId"
+  ],
+  "additionalProperties": true
+}

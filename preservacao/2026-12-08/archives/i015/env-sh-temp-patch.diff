@@ -1,0 +1,40 @@
+diff --git a/renderers/hyperframes/config/env.sh b/renderers/hyperframes/config/env.sh
+index 92f9f81..cbaa46e 100644
+--- a/renderers/hyperframes/config/env.sh
++++ b/renderers/hyperframes/config/env.sh
+@@ -73,10 +73,35 @@ export npm_config_cache="$HF001_TMP/npm-cache"
+ export TEMP="$HF001_TMP/temp"
+ export TMP="$HF001_TMP/temp"
+ export TMPDIR="$HF001_TMP/temp"
++# AJUSTE LOCAL TEMPORARIO (nao versionar): no Windows, TEMP/TMP em formato MSYS
++# (/c/...) nao e resolvido por processos nativos; o mkdtemp do Chrome falha
++# com ENOENT '\c\...'. Converte para a forma Windows apenas nesses shells.
++case "$(uname -s 2>/dev/null)" in
++  MINGW*|MSYS*|CYGWIN*)
++    if command -v cygpath >/dev/null 2>&1; then
++      export TEMP="$(cygpath -w "$HF001_TMP/temp")"
++      export TMP="$TEMP"
++    fi
++    ;;
++esac
+ export PUPPETEER_CACHE_DIR="$HF001_TMP/puppeteer"
+ export XDG_CACHE_HOME="$HF001_TMP/xdg-cache"
+ export HYPERFRAMES_FONT_CACHE_DIR="$HF001_TMP/font-cache"
+ export HYPERFRAMES_CACHE_DIR="$HF001_TMP/hyperframes-cache"
++# AJUSTE LOCAL TEMPORARIO (nao versionar): mesmas razoes do bloco de TEMP/TMP.
++# Esses caminhos chegam ao Chrome/Puppeteer (processos nativos) e em formato MSYS
++# (/c/...) o perfil do navegador nao e criado, e o Chrome aborta com 0x80000003.
++case "$(uname -s 2>/dev/null)" in
++  MINGW*|MSYS*|CYGWIN*)
++    if command -v cygpath >/dev/null 2>&1; then
++      export TMPDIR="$(cygpath -w "$HF001_TMP/temp")"
++      export PUPPETEER_CACHE_DIR="$(cygpath -w "$HF001_TMP/puppeteer")"
++      export XDG_CACHE_HOME="$(cygpath -w "$HF001_TMP/xdg-cache")"
++      export HYPERFRAMES_FONT_CACHE_DIR="$(cygpath -w "$HF001_TMP/font-cache")"
++      export HYPERFRAMES_CACHE_DIR="$(cygpath -w "$HF001_TMP/hyperframes-cache")"
++    fi
++    ;;
++esac
+ export PRODUCER_RESTRICT_PAGE_NETWORK=1
+ # HOME/USERPROFILE nao sao redirecionados: o Chrome 158 trava na inicializacao
+ # quando o perfil do Windows aponta para .workspace. O cache do HyperFrames fica

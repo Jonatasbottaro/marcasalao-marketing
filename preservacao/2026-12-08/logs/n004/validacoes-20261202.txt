@@ -1,0 +1,70 @@
+﻿N-004 — validacoes de fechamento (02/12/2026)
+
+## git diff --check
+
+exit=0
+
+## links e caminhos absolutos
+RESULTADO: OK
+
+## estrutura markdown
+RESULTADO: OK
+
+## guardrails
+OK|04-legendas/ns001_roteiro_001.srt|0
+VIOLACAO|04-legendas/ns001_roteiro_001_narracao.txt|1
+   - CLAIM_FORBIDDEN: termo vetado 'lembrete' (regra 'lembrete')
+OK|04-legendas/ns001_roteiro_001_v2_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v21_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v22_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v22_studio_bella.narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v23_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v23_studio_bella.narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v24_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v24_studio_bella.narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v25_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v25_studio_bella_narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v26_studio_bella.srt|0
+OK|04-legendas/ns001_roteiro_001_v26_studio_bella_narracao.txt|0
+OK|04-legendas/ns001_roteiro_001_v27_studio_bella.srt|0
+VIOLACAO|04-legendas/ns001_roteiro_001_v27_studio_bella_narracao.txt|1
+   - CLAIM_FORBIDDEN: termo vetado 'no-show' (regra 'no-show')
+VIOLACAO|04-legendas/ns001_roteiro_001_v28_studio_bella_narracao.txt|1
+   - CLAIM_FORBIDDEN: termo vetado 'no-show' (regra 'no-show')
+VIOLACAO|04-legendas/ns001_roteiro_001_v28_studio_bella_narracao_final.txt|1
+   - CLAIM_FORBIDDEN: termo vetado 'No-show' (regra 'no-show')
+
+## propostas
+P-A|OK|palavras=40|fala140ppm=17.1s|violacoes=0
+P-B|OK|palavras=40|fala140ppm=17.1s|violacoes=0
+P-C|OK|palavras=35|fala140ppm=15.0s|violacoes=0
+RESULTADO: OK
+
+## status
+M docs/homologacao/n004/BRIEFING-AUDIO-SILENCIOSO-N003.md
+ M docs/homologacao/n004/CHECKLIST-QA-EDITORIAL.md
+ M docs/homologacao/n004/CONTRATO-DISPONIBILIDADE-MIDIA.md
+ M docs/homologacao/n004/DECISOES-HUMANAS-N004.md
+ M docs/homologacao/n004/HANDOFF-N004.md
+ M docs/homologacao/n004/IDENTIDADE-MARCA-SALAO.md
+ M docs/homologacao/n004/INVENTARIO-CAMPANHAS.md
+ M docs/homologacao/n004/MULTITRACK-HUB-HOMOLOGACAO.md
+ M docs/homologacao/n004/NS001-ANALISE-EDITORIAL.md
+ M docs/homologacao/n004/NS001-CTA-E-DESTINO.md
+ M docs/homologacao/n004/NS001-DESTINOS-MATRIZ.md
+ M docs/homologacao/n004/NS001-NARRACAO-CORRIGIDA.md
+ M docs/homologacao/n004/PENDENCIAS-E-DECISOES.md
+ M docs/homologacao/n004/PLANO-PILOTO-OPERACIONAL.md
+ M docs/homologacao/n004/README.md
+?? docs/homologacao/n004/NS001-COMPARACAO-FINAL.md
+?? docs/homologacao/n004/PR-BODY.md
+?? docs/homologacao/n004/RELATORIO-FINAL-N004.md
+
+## fechamento
+HEAD=528ce9108fe0d56f092d09ff5ef3c9dd5fc40853
+origin=528ce9108fe0d56f092d09ff5ef3c9dd5fc40853
+docs=18
+status=clean
+

@@ -1,0 +1,90 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner_modos.py",
+    "sha256": "9af0d694696f0e8f427786a517acadf6754d3095f6dbf8176de37d106895f445"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:10:38.065Z",
+  "finishedUtc": "2026-12-08T19:10:40.697Z",
+  "durationS": 2.632,
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_M01_diagnostico_verde_nao_e_aprovacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M02_diagnostico_com_falha_nao_e_aprovacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M03_diagnostico_com_obrigatorio_omitido_nao_e_aprovacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M04_comparativa_sem_baseline_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M05_comparativa_sem_target_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M06_baseline_igual_ao_target_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M07_comparativa_com_base_e_alvo_distintos_aprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M08_homologacao_sem_baseline_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M09_regressao_sem_base_nem_alvo_aprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M10_regressao_com_baseline_registra_sem_exigir_alvo",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_M11_baseline_com_conteudo_identico_ao_target_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

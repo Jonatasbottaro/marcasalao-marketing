@@ -1,0 +1,64 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "tenants": [
+   {
+    "tenantId": "clinica-vital",
+    "brandName": "Clínica Vital",
+    "displayTitle": "CLINICA VITAL",
+    "monogram": "CV",
+    "domain": "clinicavital.com.br",
+    "defaultPreset": "saas-demo",
+    "fontFamily": "Arial",
+    "hyperframesReady": false,
+    "hyperframesReason": "tenant clinica-vital nao esta preparado para HyperFrames: faltam frame.md"
+   },
+   {
+    "tenantId": "estudio-flow",
+    "brandName": "Estúdio Flow",
+    "displayTitle": "ESTUDIO FLOW",
+    "monogram": "EF",
+    "domain": "estudioflow.com.br",
+    "defaultPreset": "saas-demo",
+    "fontFamily": "Arial",
+    "hyperframesReady": false,
+    "hyperframesReason": "tenant estudio-flow nao esta preparado para HyperFrames: faltam frame.md"
+   },
+   {
+    "tenantId": "marca-salao",
+    "brandName": "Marca Salão",
+    "displayTitle": "MARCA SALAO",
+    "monogram": "MS",
+    "domain": "marcasalao.com.br",
+    "defaultPreset": "saas-demo",
+    "fontFamily": "Arial",
+    "hyperframesReady": true,
+    "hyperframesReason": null
+   },
+   {
+    "tenantId": "meu-salao",
+    "brandName": "Meu Salão",
+    "displayTitle": "MEU SALAO",
+    "monogram": "MS",
+    "domain": "meusalao.com.br",
+    "defaultPreset": "saas-demo",
+    "fontFamily": "Arial",
+    "hyperframesReady": false,
+    "hyperframesReason": "tenant meu-salao nao esta preparado para HyperFrames: faltam frame.md"
+   },
+   {
+    "tenantId": "multitrack-hub",
+    "brandName": "Multitrack Hub",
+    "displayTitle": "MULTITRACK HUB",
+    "monogram": "MH",
+    "domain": "multitrackhub.com.br",
+    "defaultPreset": "shorts-completo",
+    "fontFamily": "Arial",
+    "hyperframesReady": false,
+    "hyperframesReason": "tenant multitrack-hub nao esta preparado para HyperFrames: faltam frame.md"
+   }
+  ],
+  "activeTenantId": "marca-salao"
+ }
+}

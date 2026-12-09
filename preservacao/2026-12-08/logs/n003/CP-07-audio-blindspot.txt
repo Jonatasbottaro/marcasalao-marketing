@@ -1,0 +1,6 @@
+CASO A | audio real = 0 | declaracao = 0 | problemas = []
+CASO B | audio real = 1 | declaracao = 0
+CASO B | sha do manifesto confere = True
+CASO B | problemas = []
+CONCLUSAO: o release_audit NAO detecta faixa de audio no arquivo
+bytes A: 139620 | ffprobe externo: 1

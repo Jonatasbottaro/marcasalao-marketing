@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "infoCount": 0,
+  "findings": [
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "message": "Detected 2 matching img entries with the same source/start/duration.",
+      "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation.",
+      "snippet": "img src=assets/captura-placeholder.png data-start= data-duration=",
+      "file": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\r42\\renderers\\hyperframes\\compositions\\marca-salao\\pc-saas-product-showcase\\compositions\\s3-recursos.html"
+    }
+  ],
+  "filesScanned": 6,
+  "unmountedCompositions": [],
+  "_meta": {
+    "version": "0.9.103",
+    "updateAvailable": false,
+    "skillsOutdated": 1,
+    "skillsMissing": 6,
+    "updateNotice": "For the user: 1 installed HyperFrames skill is out of date and 6 core skills are missing (this run is HyperFrames CLI 0.9.103). To update them, run: npx hyperframes update"
+  }
+}

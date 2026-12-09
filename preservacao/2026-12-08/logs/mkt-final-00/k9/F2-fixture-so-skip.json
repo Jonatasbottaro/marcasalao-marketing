@@ -1,0 +1,49 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_skip.py",
+    "sha256": "97a13942a47d0955e7454512b58da132280892791fa0477d30e14abb9f6b278f"
+  },
+  "mode": "regressao",
+  "target": null,
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:27:45.786Z",
+  "finishedUtc": "2026-12-08T19:27:45.816Z",
+  "durationS": 0.03,
+  "total": 2,
+  "passed": 1,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "requiredSkipped": 1,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_k9_01_passa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k9_02_skip_obrigatorio",
+      "outcome": "skip",
+      "detalhe": "skip deliberado, obrigatório por ausência de OPTIONAL_TESTS"
+    }
+  ],
+  "skips": [
+    {
+      "test": "test_k9_02_skip_obrigatorio",
+      "reason": "skip deliberado, obrigatório por ausência de OPTIONAL_TESTS",
+      "obrigatorio": true,
+      "justificativa": null
+    }
+  ],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 2,
+  "verdict": "INCOMPLETO"
+}

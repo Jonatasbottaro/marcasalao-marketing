@@ -1,0 +1,128 @@
+test_k6_09a_absoluto_dentro (__main__.TestAbsolutos.test_k6_09a_absoluto_dentro) ... ok
+test_k6_09b_absoluto_fora (__main__.TestAbsolutos.test_k6_09b_absoluto_fora) ... FAIL
+test_k6_09c_absoluto_atraves_de_junction (__main__.TestAbsolutos.test_k6_09c_absoluto_atraves_de_junction) ... FAIL
+test_k6_08a_root_fora_do_checkout (__main__.TestEscrita.test_k6_08a_root_fora_do_checkout)
+Comportamento documentado: `--root` é caminho operacional, não referência de ... ok
+test_k6_08b_root_via_junction_para_fora (__main__.TestEscrita.test_k6_08b_root_via_junction_para_fora)
+Comportamento documentado: `--root` atravessando junção também é aceito. ... ok
+test_k6_08c_file_do_backlog_fora_do_checkout (__main__.TestEscrita.test_k6_08c_file_do_backlog_fora_do_checkout)
+Comportamento documentado: `--file` é caminho operacional; o driver lê e escreve. ... ok
+test_k6_08d_atestacao_fora_do_checkout (__main__.TestEscrita.test_k6_08d_atestacao_fora_do_checkout) ... FAIL
+test_k6_08e_evidence_ref_via_junction (__main__.TestEscrita.test_k6_08e_evidence_ref_via_junction) ... FAIL
+test_k6_08f_evidence_ref_com_relativo (__main__.TestEscrita.test_k6_08f_evidence_ref_com_relativo) ... FAIL
+test_k6_06_caminho_inexistente (__main__.TestInexistente.test_k6_06_caminho_inexistente) ... ok
+test_k6_01_junction_legitima_dentro_da_raiz (__main__.TestJunction.test_k6_01_junction_legitima_dentro_da_raiz) ... ok
+test_k6_02_junction_para_fora_da_raiz (__main__.TestJunction.test_k6_02_junction_para_fora_da_raiz) ... FAIL
+test_k6_07_pai_redirecionado_para_fora (__main__.TestPaiRedirecionado.test_k6_07_pai_redirecionado_para_fora) ... FAIL
+test_k6_05a_relativo_que_resolve_dentro (__main__.TestRelativos.test_k6_05a_relativo_que_resolve_dentro)
+`..` presente: recusado mesmo resolvendo dentro. Comportamento documentado. ... FAIL
+test_k6_05b_relativo_que_resolve_fora (__main__.TestRelativos.test_k6_05b_relativo_que_resolve_fora) ... FAIL
+test_k6_05c_relativo_sobre_junction (__main__.TestRelativos.test_k6_05c_relativo_sobre_junction) ... FAIL
+test_k6_03_symlink_legitimo_dentro_da_raiz (__main__.TestSymlink.test_k6_03_symlink_legitimo_dentro_da_raiz) ... skipped "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\real-interno' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_03_symlink_legitimo_dentro_da_raiz\\\\checkout\\\\link-sym'"
+test_k6_04_symlink_para_fora_da_raiz (__main__.TestSymlink.test_k6_04_symlink_para_fora_da_raiz) ... skipped "symlink indisponível nesta estação: OSError: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\fora-do-checkout' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\confinamento\\\\test_k6_04_symlink_para_fora_da_raiz\\\\checkout\\\\fuga-sym'"
+
+======================================================================
+FAIL: test_k6_09b_absoluto_fora (__main__.TestAbsolutos.test_k6_09b_absoluto_fora)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 358, in test_k6_09b_absoluto_fora
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_09b_absoluto_fora\\fora-do-checkout\\segredo.txt', 'sha256': '3010159063de9dffeb018521bcaf3ab5f01dac4418d04fc6b2970bbe0be310d8', 'bytes': 22}
+
+======================================================================
+FAIL: test_k6_09c_absoluto_atraves_de_junction (__main__.TestAbsolutos.test_k6_09c_absoluto_atraves_de_junction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 367, in test_k6_09c_absoluto_atraves_de_junction
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_09c_absoluto_atraves_de_junction\\checkout\\fuga\\segredo.txt', 'sha256': '3010159063de9dffeb018521bcaf3ab5f01dac4418d04fc6b2970bbe0be310d8', 'bytes': 22}
+
+======================================================================
+FAIL: test_k6_08d_atestacao_fora_do_checkout (__main__.TestEscrita.test_k6_08d_atestacao_fora_do_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 310, in test_k6_08d_atestacao_fora_do_checkout
+    self.assertEqual(out.get("problems"), [REFUSA_ATESTACAO], out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['chave-ausente: schemaVersion', 'chave-ause[579 chars]ash'] != ['comprovacao-fora-da-raiz']
+
+First differing element 0:
+'chave-ausente: schemaVersion'
+'comprovacao-fora-da-raiz'
+
+First list contains 17 additional elements.
+First extra element 1:
+'chave-ausente: attestationId'
+
+Diff is 713 characters long. Set self.maxDiff to None to see it. : {'result': 'INVALID', 'valid': False, 'problems': ['chave-ausente: schemaVersion', 'chave-ausente: attestationId', 'chave-ausente: repositoryIdentity', 'chave-ausente: stationIdentity', 'chave-ausente: workspaceIdentity', 'chave-ausente: observedAtUtc', 'chave-ausente: validUntilUtc', 'chave-ausente: supervisorIdentity', 'chave-ausente: source', 'chave-ausente: oldAutomationId', 'chave-ausente: oldAutomationEnabled', 'chave-ausente: oldAutomationRunningAt', 'chave-ausente: oldAutomationNextRunAt', 'chave-ausente: oldAutomationRevision', 'chave-ausente: newAutomationId', 'chave-ausente: authorizedScope', 'chave-ausente: evidenceReference', 'chave-ausente: integrityHash'], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_08d_atestacao_fora_do_checkout\\fora-do-checkout\\ATT.json'}
+
+======================================================================
+FAIL: test_k6_08e_evidence_ref_via_junction (__main__.TestEscrita.test_k6_08e_evidence_ref_via_junction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 323, in test_k6_08e_evidence_ref_via_junction
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'WRITTEN', 'write': {'ok': True, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_08e_evidence_ref_via_junction\\state\\CONTROL-PLANE-ATTESTATION.json', 'prevKept': False}, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_08e_evidence_ref_via_junction\\state\\CONTROL-PLANE-ATTESTATION.json', 'attestationId': 'att-k6', 'validUntilUtc': '2026-12-09T00:38:49Z', 'selfCheck': {'valid': True, 'problems': []}}
+
+======================================================================
+FAIL: test_k6_08f_evidence_ref_com_relativo (__main__.TestEscrita.test_k6_08f_evidence_ref_com_relativo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 338, in test_k6_08f_evidence_ref_com_relativo
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'WRITTEN', 'write': {'ok': True, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_08f_evidence_ref_com_relativo\\state\\CONTROL-PLANE-ATTESTATION.json', 'prevKept': False}, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\confinamento\\test_k6_08f_evidence_ref_com_relativo\\state\\CONTROL-PLANE-ATTESTATION.json', 'attestationId': 'att-k6b', 'validUntilUtc': '2026-12-09T00:38:49Z', 'selfCheck': {'valid': True, 'problems': []}}
+
+======================================================================
+FAIL: test_k6_02_junction_para_fora_da_raiz (__main__.TestJunction.test_k6_02_junction_para_fora_da_raiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 186, in test_k6_02_junction_para_fora_da_raiz
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'fuga\\segredo.txt', 'sha256': '3010159063de9dffeb018521bcaf3ab5f01dac4418d04fc6b2970bbe0be310d8', 'bytes': 22}
+
+======================================================================
+FAIL: test_k6_07_pai_redirecionado_para_fora (__main__.TestPaiRedirecionado.test_k6_07_pai_redirecionado_para_fora)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 257, in test_k6_07_pai_redirecionado_para_fora
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'evidencias\\contencao.md', 'sha256': '31c9a4332c64db8aa43bc191e1a75945789e492be5d740062325f9caad285b27', 'bytes': 23}
+
+======================================================================
+FAIL: test_k6_05a_relativo_que_resolve_dentro (__main__.TestRelativos.test_k6_05a_relativo_que_resolve_dentro)
+`..` presente: recusado mesmo resolvendo dentro. Comportamento documentado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 221, in test_k6_05a_relativo_que_resolve_dentro
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'evidencias\\..\\prova.txt', 'sha256': '89eaaa1ca1d757e953406956d455db4a4f657d8a21212b2e958c1d3b4db0f1ba', 'bytes': 24}
+
+======================================================================
+FAIL: test_k6_05b_relativo_que_resolve_fora (__main__.TestRelativos.test_k6_05b_relativo_que_resolve_fora)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 227, in test_k6_05b_relativo_que_resolve_fora
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': '..\\fora-do-checkout\\segredo.txt', 'sha256': '3010159063de9dffeb018521bcaf3ab5f01dac4418d04fc6b2970bbe0be310d8', 'bytes': 22}
+
+======================================================================
+FAIL: test_k6_05c_relativo_sobre_junction (__main__.TestRelativos.test_k6_05c_relativo_sobre_junction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\f00c\tools\tests\test_qoder_continuity_confinamento.py", line 234, in test_k6_05c_relativo_sobre_junction
+    self.assertEqual(rc, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 2 : {'result': 'OK', 'path': 'fuga\\..\\prova.txt', 'sha256': '89eaaa1ca1d757e953406956d455db4a4f657d8a21212b2e958c1d3b4db0f1ba', 'bytes': 24}
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.140s
+
+FAILED (failures=10, skipped=2)

@@ -1,0 +1,24 @@
+### consulta= 2026-12-02T23:00:16Z
+PR#48: open draft= True mergeable= True / clean
+  head= 07b9462d409e7c46c0d721c76261c38f2adcdd23 base= a89604c5b5a861e9a2e80a74135e1a876ec038e8 commits= 3 changed_files= 10
+  merge_commit_sha= c1a8fc4275c8a0e6ea4ce0fe8c75411e94773ed1 merged_at= None
+  mergeable_message= None
+CHECKS head atual: total= 6 completed= 6 success= 6
+   - ubuntu-latest · HyperFrames 0.9.103 | completed success | ubuntu-latest_·_HyperFrames_0.9.103
+   - windows-latest · HyperFrames 0.9.103 | completed success | windows-latest_·_HyperFrames_0.9.103
+   - ubuntu-latest · render real | completed success | ubuntu-latest_·_render_real
+   - windows-latest · render real | completed success | windows-latest_·_render_real
+   - ubuntu-latest · render real | completed success | ubuntu-latest_·_render_real
+   - windows-latest · render real | completed success | windows-latest_·_render_real
+COMBINED STATUS: state= None contexts= []
+REVIEWS#48: qtd= 0 []
+REQUESTED_REVIEWERS: []
+PROTECTION (geral) -> 200 {"url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection", "required_signatures": {"url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/required_signatures", "enabled": false}, "enforce_admins": {"url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/enforce_admins", "enabled": true}, "required_linear_history": {"enabled": false}, "allow_force_pushes": {"enabled": false}, "allow_deletions": {"enabled": false}, "block_creations": {"enabled": false}, "required_conversation_resolution": {"enabled": false}, "lock_branch": {"enabled": false}, "allow_fork_syncing": {"en
+PROTECTION/required_status_checks -> 404 {"message": "Required status checks not enabled", "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-status-checks-protection", "status": "404"}
+PROTECTION/required_pull_request_reviews -> 200 {"url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/required_pull_request_reviews", "dismiss_stale_reviews": false, "require_code_owner_reviews": false, "require_last_push_approval": false, "required_approving_review_count": 1}
+PROTECTION/enforce_admins -> 200 {"url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/enforce_admins", "enabled": true}
+PROTECTION/restrictions -> 404 {"message": "Push restrictions not enabled", "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-access-restrictions", "status": "404"}
+REVIEWS#40 (precedente): 0 []
+#40 merged= True sha= a89604c5b5a861e9a2e80a74135e1a876ec038e8 merged_by= Jonatasbottaro
+AUTENTICADO COMO: Jonatasbottaro
+PERMISSAO: {"admin": true, "maintain": true, "push": true, "triage": true, "pull": true}

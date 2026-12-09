@@ -1,0 +1,48 @@
+{
+  "campaign": "PILOTO-OPERACIONAL-001",
+  "brand": "Marca Salao",
+  "status": "aguardando_aprovacao_titular",
+  "createdAt": "2026-11-27",
+  "files": [
+    {
+      "path": "04-legendas/narracao-roteiro.txt",
+      "bytes": 488,
+      "sha256": "98c7f7259ba443c056921b8d54003c0375da65af54b7c909f4404370340085ff"
+    },
+    {
+      "path": "criativo-01-imagem-estatica/seu-salao-mais-organizado-4x5.jpg",
+      "bytes": 91362,
+      "sha256": "307a59702fd91e4fa919b99217f7dafd03cb5e2f4464d2d5c6718f2de09a858e"
+    },
+    {
+      "path": "criativo-02-carrossel/01-capa.jpg",
+      "bytes": 73777,
+      "sha256": "5a7a7f1356e307af252e83c7d68721a9d92a662cf34f0a849bbc81647009cb7b"
+    },
+    {
+      "path": "criativo-02-carrossel/02-horarios.jpg",
+      "bytes": 68741,
+      "sha256": "2e726432b1d63be3bcd431e71e648a9b3e7b42ab6895983651e9cffda0d2a3a3"
+    },
+    {
+      "path": "criativo-02-carrossel/03-status.jpg",
+      "bytes": 64325,
+      "sha256": "453ee339ce7b48c35ea71c6e3099efd22e77d1f812042c78d877ed1313efeca5"
+    },
+    {
+      "path": "criativo-02-carrossel/04-convite.jpg",
+      "bytes": 48646,
+      "sha256": "4ea6767be929dc5527949eaece6587d797d0a317282e404daa7752000f32f0e4"
+    },
+    {
+      "path": "criativo-02-carrossel/carousel.zip",
+      "bytes": 125166,
+      "sha256": "b5fbdfe571b410e7d554055454c4ef471667c42eec59d576973bcfc1c1d784b3"
+    },
+    {
+      "path": "criativo-03-reel/reel-instagram-9x16-sem-audio.mp4",
+      "bytes": 138879,
+      "sha256": "717b3ee0127188eec70c8a6d9e5542492cde4f2a22da15aea0bc5325ab661498"
+    }
+  ]
+}

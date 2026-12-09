@@ -1,0 +1,114 @@
+[
+ {
+  "sha": "86157c5",
+  "job": "windows-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "failure",
+  "path": ".github",
+  "msg": "The job has exceeded the maximum execution time of 45m0s"
+ },
+ {
+  "sha": "86157c5",
+  "job": "windows-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ },
+ {
+  "sha": "86157c5",
+  "job": "windows-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "failure",
+  "path": ".github",
+  "msg": "The operation was canceled."
+ },
+ {
+  "sha": "86157c5",
+  "job": "ubuntu-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "failure",
+  "path": ".github",
+  "msg": "The job has exceeded the maximum execution time of 45m0s"
+ },
+ {
+  "sha": "86157c5",
+  "job": "ubuntu-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ },
+ {
+  "sha": "86157c5",
+  "job": "ubuntu-latest · render real",
+  "conclusion": "cancelled",
+  "lvl": "failure",
+  "path": ".github",
+  "msg": "The operation was canceled."
+ },
+ {
+  "sha": "577f63a",
+  "job": "windows-latest · HyperFrames 0.9.103",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, FedericoCarboni/setup-"
+ },
+ {
+  "sha": "577f63a",
+  "job": "ubuntu-latest · HyperFrames 0.9.103",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, FedericoCarboni/setup-"
+ },
+ {
+  "sha": "577f63a",
+  "job": "windows-latest · render real",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ },
+ {
+  "sha": "577f63a",
+  "job": "ubuntu-latest · Astryx Studio Frontend",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, FedericoCarboni/setup-"
+ },
+ {
+  "sha": "577f63a",
+  "job": "ubuntu-latest · render real",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ },
+ {
+  "sha": "577f63a",
+  "job": "windows-latest · Astryx Studio Frontend",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, FedericoCarboni/setup-"
+ },
+ {
+  "sha": "577f63a",
+  "job": "ubuntu-latest · render real",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ },
+ {
+  "sha": "577f63a",
+  "job": "windows-latest · render real",
+  "conclusion": "success",
+  "lvl": "warning",
+  "path": ".github",
+  "msg": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifac"
+ }
+]

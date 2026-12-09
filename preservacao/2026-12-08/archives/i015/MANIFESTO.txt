@@ -1,0 +1,6 @@
+Preservacao: 05/12/2026 (encerramento autorizado da worktree i015)
+Branch: codex/i015-homologacao-operacional @ cdd86630edd52fd974a76ffef4cbd8481f16670e (== origin, sem commits locais)
+Conteudo: diff +25 linhas (cygpath TEMP/TMP), NUNCA commitado; classificado REDUNDANTE na I-016F (T1-T5)
+sha256 do diff: 63704768727c262039808843bc4d84363e489587d00012dd03cbc1af91239e0a
+sha256 env.sh com patch: 5c34c5bef550aec606805f5f090d617e4686b2b605947078eb1c6a264617efda
+Contexto: ver RELATORIO-FECHAMENTO-I-015-I-016.md (secoes 14.5 e R3) e logs/i016f/fase-b-env-sh.md

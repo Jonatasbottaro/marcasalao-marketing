@@ -1,0 +1,85 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner.py",
+    "sha256": "b9f744827aa58d80c7e76e5f344b409cc56671cc061abf10e93724a51d00d3a4"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:27:46.293Z",
+  "finishedUtc": "2026-12-08T19:27:48.889Z",
+  "durationS": 2.596,
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_01_suite_verde_aprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_02_uma_assertion_falhando_reprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_03_excecao_nao_tratada_reprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_04_obrigatorio_omitido_nao_homologa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_05_opcional_omitido_aprova_com_ressalva",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_06_varios_falhando_contagem_exata",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_07_erro_de_relatorio_nao_altera_exit_code",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_08_interrupcao_nao_aprova",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_09_configuracao_ausente_explicita",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_10_relatorio_incompativel_detectado",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

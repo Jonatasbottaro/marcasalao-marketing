@@ -1,0 +1,93 @@
+{
+  "ready": false,
+  "summary": "Ambiente incompleto: faltam Build da platform (TypeScript).",
+  "items": [
+    {
+      "id": "python",
+      "label": "Python",
+      "ok": true,
+      "detail": "Python 3.15.2 ativo (piso 3.12, o mesmo do CI).",
+      "instruction": null
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "ok": true,
+      "detail": "v26.13.1 (C:\\Program Files\\nodejs\\node.EXE)",
+      "instruction": null
+    },
+    {
+      "id": "platformBuild",
+      "label": "Build da platform (TypeScript)",
+      "ok": false,
+      "detail": "Arquivos ausentes em platform/dist/src/: validate-project-cli.js, output-profiles-cli.js, compile-video-request.js, validate-carousel-request.js, validate-motion-plan.js, validate-planning-suggestion.js",
+      "instruction": "Execute \"cd platform && npm ci && npm run build && cd ..\" na raiz do checkout."
+    },
+    {
+      "id": "ffmpeg",
+      "label": "FFmpeg",
+      "ok": true,
+      "detail": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers (C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg\\ffmpeg.EXE)",
+      "instruction": null
+    },
+    {
+      "id": "ffprobe",
+      "label": "FFprobe",
+      "ok": true,
+      "detail": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers (C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg\\ffprobe.EXE)",
+      "instruction": null
+    }
+  ],
+  "advisories": [
+    {
+      "id": "pythonVersion",
+      "label": "Python vs piso do CI",
+      "ok": true,
+      "detail": "Python 3.15.2 ativo; os workflows de CI declaram 3.12.",
+      "instruction": null
+    },
+    {
+      "id": "nodeEngines",
+      "label": "Node vs engines declarados",
+      "ok": false,
+      "detail": "Node 26.13.1 fora de: orchestration/temporal/package.json -> >=22 <25; platform/package.json -> >=22 <25; tools/studio/frontend/package.json -> >=22.12.0 <25.0.0.",
+      "instruction": "Instale um Node dentro do range declarado (>=22 <25 nos package.json desta base). A fila pode subir, mas o build da platform e o runtime HyperFrames nao sao suportados fora do range."
+    },
+    {
+      "id": "hyperframesRuntime",
+      "label": "Runtime HyperFrames (motor principal)",
+      "ok": false,
+      "detail": "Runtime HyperFrames ausente: rode npm install em renderers/hyperframes.",
+      "instruction": "Execute \"npm install\" em renderers/hyperframes/ (pins exatos em package.json). A fabrica FFmpeg continua funcionando sem isto."
+    },
+    {
+      "id": "ffmpegPortable",
+      "label": "FFmpeg portatil (workspace)",
+      "ok": true,
+      "detail": "ambos os binarios em C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg (raiz principal: C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing — worktree atual e outra pasta).",
+      "instruction": null
+    },
+    {
+      "id": "windowsPathBudget",
+      "label": "Windows MAX_PATH (260)",
+      "ok": true,
+      "detail": "Raiz com 78 caracteres; limite de aviso 220. core.longpaths = (nao definido). Nao verificado em Linux/macOS a partir desta estacao.",
+      "instruction": "Worktrees e node_modules profundos estouram MAX_PATH no Windows. Encurte a raiz ou habilite longpaths **por comando** (`git -c core.longpaths=true ...`); esta ferramenta so le a config, nunca escreve. Worktree deve ficar sob <RAIZ>/.workspace/worktrees/<tarefa>."
+    }
+  ],
+  "advisorySummary": [
+    "Node vs engines declarados: Node 26.13.1 fora de: orchestration/temporal/package.json -> >=22 <25; platform/package.json -> >=22 <25; tools/studio/frontend/package.json -> >=22.12.0 <25.0.0.",
+    "Runtime HyperFrames (motor principal): Runtime HyperFrames ausente: rode npm install em renderers/hyperframes."
+  ],
+  "frontendBuild": {
+    "ok": false,
+    "manifestPath": "tools/studio/frontend/dist/.vite/manifest.json"
+  },
+  "recommendedCommands": {
+    "check": "python tools/video_studio.py --check --json",
+    "prepare": "python tools/video_studio.py --prepare --check",
+    "start": "python tools/video_studio.py --prepare --port 8765",
+    "installHyperFrames": "cd renderers/hyperframes && npm install",
+    "doctor": "python tools/workspace_doctor.py --check --json"
+  }
+}

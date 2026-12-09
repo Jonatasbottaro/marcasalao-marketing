@@ -1,0 +1,59 @@
+{
+  "instagram-reels-video": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\ns001-studio-bella-v2\\entrega-v2\\instagram-reels-video\\execution-v1-e36382aaa54e5fc12aefbc9d5c7a1ab87aca818acf6d876fca92e3b9ab661a30-primary-output.mp4",
+    "bytes": 3377980,
+    "sha256": "63bef7c1d8c5760949e52bfd25e2e9e7e20ba0dc4ef3a4796de54e32e360b11b",
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avgFrameRate": "30/1",
+    "pixelFormat": "yuv420p",
+    "colorRange": "tv",
+    "durationSeconds": 47.0
+  },
+  "facebook-reels-video": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\ns001-studio-bella-v2\\entrega-v2\\facebook-reels-video\\execution-v1-11b5f2d9f4a519cf2e203fd11423fb2fa949a9b8462d6ddac6106e5af710f03a-primary-output.mp4",
+    "bytes": 3377980,
+    "sha256": "63bef7c1d8c5760949e52bfd25e2e9e7e20ba0dc4ef3a4796de54e32e360b11b",
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avgFrameRate": "30/1",
+    "pixelFormat": "yuv420p",
+    "colorRange": "tv",
+    "durationSeconds": 47.0
+  },
+  "youtube-shorts": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\ns001-studio-bella-v2\\entrega-v2\\youtube-shorts\\execution-v1-5dcb4df27e9defb7ce3af4731064e0a4911b9ea5a454b0a3306e2482aaf75090-primary-output.mp4",
+    "bytes": 3377980,
+    "sha256": "63bef7c1d8c5760949e52bfd25e2e9e7e20ba0dc4ef3a4796de54e32e360b11b",
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avgFrameRate": "30/1",
+    "pixelFormat": "yuv420p",
+    "colorRange": "tv",
+    "durationSeconds": 47.0
+  },
+  "review.html": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\ns001-studio-bella-v2\\entrega-v2\\review.html",
+    "bytes": 10290,
+    "sha256": "be2d0bf616475ba989ab3c44f87170b7dea9d4a13137debb70cb8f7762300ddd"
+  },
+  "SRT v2": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\04-legendas\\ns001_roteiro_001_v2_studio_bella.srt",
+    "bytes": 1073,
+    "sha256": "b6ab4bcbda91dd205f1c23605388a4a07e7e14d0ddfcfd85ccbe20db895b2f97"
+  },
+  "Narração v2": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\04-legendas\\ns001_roteiro_001_v2_studio_bella_narracao.txt",
+    "bytes": 1542,
+    "sha256": "a9c6cdcb45cbc5fb56fe1e8e29a3f020aef5b1a78e4107d60f6b3dd197f6d210"
+  }
+}

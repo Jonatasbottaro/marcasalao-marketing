@@ -1,0 +1,55 @@
+{
+  "ts": "2026-12-06T00:53:16+00:00",
+  "merge_commit": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+  "merge_parents": [
+    "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+    "895da82686afe9bf740172c23996195ebb5abc24"
+  ],
+  "merge_tree": "b00a33dbd677d1b949aed5d7b6f5bb59f2fd5213",
+  "main_head": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+  "pr57": {
+    "merged": true,
+    "state": "closed",
+    "draft": false,
+    "merged_at": "2026-12-05T23:52:15Z",
+    "base": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466"
+  },
+  "post_merge_run": {
+    "id": 47584713851,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "duration_s": 3570.0
+  },
+  "post_merge_jobs": [
+    {
+      "name": "windows-latest · render real",
+      "conclusion": "success",
+      "attempt": 1,
+      "duration_s": 3566.0
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "conclusion": "success",
+      "attempt": 1,
+      "duration_s": 2473.0
+    }
+  ],
+  "post_merge_checks": [
+    {
+      "app": "github-actions",
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "duration_s": 2473.0
+    },
+    {
+      "app": "github-actions",
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "duration_s": 3566.0
+    }
+  ]
+}

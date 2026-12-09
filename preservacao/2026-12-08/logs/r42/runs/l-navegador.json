@@ -1,0 +1,122 @@
+[
+  {
+    "passo": "seed",
+    "resultado": "trabalho ui-preset-reopen · instancia .workspace/studio/works/ui-preset-reopen/preset-instance.json"
+  },
+  {
+    "passo": "passo 1",
+    "resultado": "area \"Modelos comerciais\" aberta com o cartao do modelo e a lista de trabalhos"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-01-catalogo.png"
+  },
+  {
+    "passo": "passo 2",
+    "resultado": "cartao de identidade: estado \"instanciado\", revisao 1, arquivo conforme o registro"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-02-identidade.png <- #preset-work-panel .review-card:has-text(\"revisão\")"
+  },
+  {
+    "passo": "passo 3a",
+    "resultado": "POST /api/presets/save respondeu HTTP 200"
+  },
+  {
+    "passo": "passo 3",
+    "resultado": "estado regravado.*revis[ãa]o 2"
+  },
+  {
+    "passo": "passo 3b",
+    "resultado": "historico do cartao traz as duas acoes: criado e editado"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-03-salvo.png <- #preset-work-panel .review-card:has-text(\"revisão\")"
+  },
+  {
+    "passo": "passo 4a",
+    "resultado": "input com maxlength devolve 20 caracteres dos 40 digitados: valor fora do limite nao e submetido pelo formulario"
+  },
+  {
+    "passo": "passo 4c",
+    "resultado": "POST /api/presets/save recusou com HTTP 400"
+  },
+  {
+    "passo": "passo 4-texto",
+    "resultado": "A edicao nao foi gravada: Chamada final: campo obrigatorio. A chamada final do encerramento cabe em ate 24 caracteres no botao grafico. Detalhe técnico  A instância gravada continua a mesma e nada foi retirado do formulá"
+  },
+  {
+    "passo": "passo 4b",
+    "resultado": "recusa exibida na caixa de erro, formulario preservado, revisao segue 2 e o arquivo no disco mantem o CTA anterior"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-04-recusa.png <- .preset-save-error"
+  },
+  {
+    "passo": "passo 5",
+    "resultado": "descartar recarrega a instancia gravada: titulo e CTA voltam ao valor do disco"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-05-descartado.png <- #preset-work-panel .review-card:has(#preset-field-hook-titulo)"
+  },
+  {
+    "passo": "passo 6a",
+    "resultado": "botao revalidar chamou POST /api/presets/validate: HTTP 200"
+  },
+  {
+    "passo": "passo 6b",
+    "resultado": "contract is valid|Instância|válida"
+  },
+  {
+    "passo": "passo 7",
+    "resultado": "servidor reiniciado de verdade na mesma porta (nada de memoria de tela)"
+  },
+  {
+    "passo": "passo 8",
+    "resultado": "reaberto apos o reinicio: titulo, narracao e midia voltam gravados no formulario"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-06-reaberto.png <- #preset-work-panel .review-card:has(#preset-field-hook-titulo)"
+  },
+  {
+    "passo": "passo 9a",
+    "resultado": "POST /api/presets/save respondeu HTTP 200"
+  },
+  {
+    "passo": "passo 9",
+    "resultado": "revis[ãa]o 3"
+  },
+  {
+    "passo": "passo 9b",
+    "resultado": "a edicao continuou sobre a instancia reaberta, sem duplicar o trabalho"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-07-revisao3.png <- #preset-work-panel .review-card:has-text(\"revisão\")"
+  },
+  {
+    "passo": "passo 10",
+    "resultado": "bloqueio da allowlist continua declarado; nenhum botao de render na area de modelos"
+  },
+  {
+    "passo": "captura",
+    "resultado": ".workspace/logs/r42/runs/shots/l-08-exportacao.png <- #preset-work-panel .review-card:has-text(\"allowlist\")"
+  },
+  {
+    "passo": "passo 11",
+    "resultado": "estado no disco apos o ciclo: revisao 3, tres entradas de historico, digest eb3fa8a3b51b… batendo com o arquivo"
+  },
+  {
+    "passo": "passo 12",
+    "resultado": "nenhum arquivo de conferencia ficou no trabalho"
+  },
+  {
+    "passo": "chamadas",
+    "resultado": "[[\"presets/save\", 200], [\"presets/save\", 400], [\"presets/validate\", 200], [\"presets/save\", 200]]"
+  }
+]

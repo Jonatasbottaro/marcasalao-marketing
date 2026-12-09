@@ -1,0 +1,19 @@
+{
+  "jobId": "att-bfd6a7726c38",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes",
+  "workId": "i004-e2e-hf-falha",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "status": "completed"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-02T18:55:53Z"
+}

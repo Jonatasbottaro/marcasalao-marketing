@@ -1,0 +1,96 @@
+{
+  "result": "GERADO",
+  "origem": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+  "origemSha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+  "destino": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-context\\staging\\tools\\qoder_continuity.py",
+  "patches": [
+    {
+      "patch": "P1-docstring",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P2-constantes",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P2-locks-legados",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P2-domain-locks",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P2-default-old-id",
+      "ocorrencias": 4
+    },
+    {
+      "patch": "P2-default-new-id",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P1-common",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P-runtime",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P1-main",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-att-verify-path",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-verify-attestation-evidence",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-attest-write-evidence",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-attest-verify-call",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-domain-call",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-gate-call",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-transition-evidence",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-breaker-close-evidence",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-evidence-record",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P3-domain-legacy-path",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P4-breaker-branch",
+      "ocorrencias": 1
+    },
+    {
+      "patch": "P4-breaker-flag",
+      "ocorrencias": 1
+    }
+  ],
+  "linhasOrigem": 1433,
+  "linhasCandidato": 1654,
+  "candidatoSha256": "29db5650de3397b0378648480f54cb0c785040058f2691cae2254e5f0040edc2",
+  "geradoEmUtc": "2026-12-07T21:19:40Z"
+}

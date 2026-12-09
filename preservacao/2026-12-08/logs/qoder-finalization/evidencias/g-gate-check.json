@@ -1,0 +1,3 @@
+usage: qf.py [-h] --root ROOT
+             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...
+qf.py: error: unrecognized arguments: --file .workspace/logs/qoder-foundation/state/BACKLOG.json

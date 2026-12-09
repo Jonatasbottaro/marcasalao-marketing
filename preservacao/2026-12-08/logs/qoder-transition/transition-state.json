@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "timestampUtc": "2026-12-07T15:55:00Z",
+  "mission": "MISSAO QODER-01 — encerramento controlado da automacao anterior",
+  "executingSessionId": "30051992-5fc6-4e1f-918b-e375f352f681",
+  "repository": {
+    "official": "https://github.com/Jonatasbottaro/marcasalao-marketing",
+    "remoteOrigin": "https://github.com/Jonatasbottaro/marcasalao-marketing.git",
+    "rootResolvedBy": "git rev-parse --show-toplevel",
+    "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing"
+  },
+  "branch": "feat/r42-presets-comerciais",
+  "head": "1b2cdbe",
+  "oldAutomationId": "5d018f81-f900-4e98-92f3-77791a119f64",
+  "headEqualsRemoteBranch": true,
+  "mainLocalHead": "7f1c7ff",
+  "mainBehindOrigin": 252,
+  "mainAheadOrigin": 0,
+  "branchAheadOfOriginMain": 50,
+  "branchDiffVsOriginMain": {
+    "files": 159,
+    "insertions": 25016,
+    "deletions": 20
+  },
+  "pullRequestForBranch": null,
+  "oldAutomation": {
+    "id": "5d018f81-f900-4e98-92f3-77791a119f64",
+    "name": "R4.2 — driver de presets comerciais (a cada 1h)",
+    "createdAtUtc": "2026-12-06T17:09:24.947Z",
+    "schedule": {
+      "kind": "every",
+      "everyMs": 3600000,
+      "anchorAt": "2026-12-06T17:10:00Z"
+    },
+    "model": "efficient",
+    "outputMode": "independent",
+    "executionAuthorization": "auto (Auto Approval)",
+    "cwd": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing",
+    "workspaceId": "0df45163-cebc-45cc-909b-660e4196bc94",
+    "expiresAt": null,
+    "deleteAfterRun": false,
+    "automationsRegisteredOnStation": 1
+  },
+  "oldAutomationDisabled": {
+    "mechanism": "mcp__builtin__qoder_cron action=disable",
+    "executedAtUtc": "2026-12-07T15:41:40.712Z",
+    "before": {
+      "enabled": true,
+      "pauseReason": null,
+      "nextRunAt": "2026-12-07T16:10:00Z"
+    },
+    "after": {
+      "enabled": false,
+      "pauseReason": "manual",
+      "nextRunAt": null
+    },
+    "verifiedByIndependentListAtUtc": "2026-12-07T15:46:50Z",
+    "definitionPreserved": true,
+    "historyPreserved": true,
+    "removed": false,
+    "reactivated": false
+  },
+  "activeExecution": {
+    "runningAtBefore": null,
+    "runningAtAfter": null,
+    "schedulerLastRun": {
+      "atUtc": "2026-12-07T15:10:00.018Z",
+      "status": "succeeded",
+      "durationMs": 395850,
+      "consecutiveFailures": 0
+    },
+    "schedulerLastRunProducedPhase": false,
+    "note": "lastRunStatus=succeeded corresponde ao 7o tick de bloqueio, que nao transicionou nenhum item"
+  },
+  "taskflowStatus": {
+    "ledgerFile": "C:/Users/Usuario/.qoder/plugins/data/qoder-taskflow-qoder-marketplace/projects/0d59e7b76211870db5fc3f7e20bf39493b453089edea55e83773f8cdd619f95c/taskflow.json",
+    "ledgerRevision": 144,
+    "ledgerMtimeUtc": "2026-12-07T06:19:36Z",
+    "planId": "e059b26c-9bc4-4c9c-a603-4fd2a91e2d0c",
+    "planTitle": "I-016F — Fechamento técnico das homologações I-015/I-016",
+    "planVersion": 143,
+    "planUpdatedAtUtc": "2026-12-07T06:13:33.074Z",
+    "planRootSessionId": "62da5fb5-a261-4c85-9ec9-fce38b287c3c",
+    "planActive": {
+      "62da5fb5-a261-4c85-9ec9-fce38b287c3c": "T-054"
+    },
+    "eventsCount": 142,
+    "lastEvent": "completed T-063 @ 2026-12-07T06:13:33.074Z",
+    "r42Items": {
+      "total": 25,
+      "completed": 14,
+      "running": 1,
+      "pending": 10
+    },
+    "stalledTask": {
+      "id": "T-054",
+      "title": "R4.2 — Fase N: homologação da reutilização",
+      "status": "running",
+      "mode": "inline",
+      "version": 1,
+      "attemptId": "02d716b3-c7fb-4435-8319-963669677029",
+      "executionSessionId": "62da5fb5-a261-4c85-9ec9-fce38b287c3c",
+      "startedUtc": "2026-12-07T05:36:15.451Z",
+      "report": null,
+      "ownerRuntimeState": "cold",
+      "blockedDescendants": [
+        "T-064",
+        "T-065",
+        "T-055",
+        "T-056",
+        "T-057",
+        "T-058",
+        "T-059",
+        "T-060",
+        "T-061",
+        "T-062"
+      ]
+    },
+    "operationsAttempted": [
+      {
+        "call": "taskflow_status",
+        "result": "plan=null, revision=144"
+      },
+      {
+        "call": "taskflow_attach(planSessionId=62da5fb5…)",
+        "result": "busy"
+      },
+      {
+        "call": "taskflow_attach(planSessionId=3bcd1d6a…)",
+        "result": "forbidden"
+      }
+    ],
+    "transitionsExecuted": 0,
+    "regularized": false,
+    "manualInterventionRequired": "taskflow_pause({sessionId:'62da5fb5-a261-4c85-9ec9-fce38b287c3c', projectPath:'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing', taskId:'T-054', version:1, reason:'…'}) executado PELA conversa 62da5fb5 no app",
+    "pluginFindings": {
+      "version": "0.1.0",
+      "taskflowToolsExposed": 18,
+      "recoverToolExposed": false,
+      "recoverMethodCallSites": 0,
+      "automaticWake": false,
+      "conclusion": "sem watchdog e sem primitiva oficial de recuperacao; o bloqueio e estrutural da v0.1.0"
+    }
+  },
+  "locksAndProcesses": {
+    "runLockPresent": false,
+    "runLockPath": ".workspace/tmp/r42/RUN.lock",
+    "orphanEvidencePreserved": ".workspace/tmp/r42/RUN.lock.orphan-2026-12-07T1111Z.txt",
+    "thirdPartyLockRemoved": false,
+    "processesKilled": 0,
+    "processObservation": "0 listeners em 88xx, 0 processos python; chrome=8 e node=6 sem atribuicao comprovada a esta automacao, portanto intocados",
+    "studioWorktreeClean": true
+  },
+  "workPreserved": {
+    "commitsUntouched": 50,
+    "r42Commits": 37,
+    "priorMissionCommitsOnSameBranch": 13,
+    "codeFilesAdded": 34,
+    "codeInsertions": 12106,
+    "newPlatformTestFiles": 14,
+    "newPythonTestFiles": 2,
+    "manualProofScripts": 4,
+    "proofScriptsWiredIntoCi": 0,
+    "unitTestsWiredIntoLocalGate": [
+      "tools/run_tests.py:88",
+      "tools/run_tests.py:90"
+    ],
+    "versionedR42Docs": 15,
+    "phaseReportsInLedger": 14,
+    "runEvidenceFiles": 80,
+    "workingTreeChangesPreserved": 8,
+    "deletedAnything": false
+  },
+  "externalValidation": {
+    "branchWorkflowRuns": 32,
+    "allSuccess": true,
+    "byWorkflow": {
+      "Validar render local de prova": 24,
+      "Validar contratos da platform": 6,
+      "Validar interface Astryx do Video Studio": 2
+    },
+    "tipCommitGates": {
+      "sha": "1b2cdbe",
+      "jobs": [
+        "ubuntu-latest · render real: success",
+        "windows-latest · render real: success"
+      ]
+    }
+  },
+  "phaseClassification": {
+    "1_implementada_e_validada": [
+      "A (T-041)",
+      "B (T-042)",
+      "C (T-043)",
+      "D (T-044)",
+      "E (T-045)",
+      "F (T-046)",
+      "G (T-047)",
+      "H (T-048)"
+    ],
+    "2_implementada_parcialmente": [
+      "I (T-049, defeito A-04 aberto)",
+      "K (T-051, ressalvas A-D e item 0 nao eliminado)"
+    ],
+    "3_implementada_sem_validacao_suficiente": [
+      "J (T-050)",
+      "L (T-052)",
+      "M (T-053)",
+      "N.1-N.3 (T-063)"
+    ],
+    "4_apenas_planejada": [
+      "N.4 (T-064)",
+      "N.5 (T-065)",
+      "O (T-055)",
+      "P (T-056)",
+      "Q (T-057)",
+      "R (T-058)",
+      "S (T-059)",
+      "T (T-060)",
+      "U (T-061)",
+      "V (T-062)"
+    ],
+    "5_bloqueada": [
+      "N (T-054)"
+    ],
+    "6_nao_comprovada": [
+      "Fase O narrada as 06:29Z (T-066/T-067 ausentes do ledger, da branch e dos logs)"
+    ],
+    "7_obsoleta_ou_substituida": [
+      "prompt do job 5d018f81 no que trata de trava/propriedade",
+      "planSessionId 3bcd1d6a… no prompt"
+    ]
+  },
+  "blockers": [
+    "T-054 presa como running sob sessao cold; nenhum item R4.2 alcancavel por sessao nova (exige pausa pela conversa 62da5fb5)",
+    "TaskFlow v0.1.0 sem recover() ligado e sem watchdog (defeito I-22) — classe do defeito nao resolvida por esta mission",
+    "docs/planejamento/R42-DRIVER.md inexistente no checkout principal onde o job roda (cwd nao resolve o contrato)",
+    "4 scripts de prova de fase fora de qualquer workflow de CI",
+    "defeito A-04 (JPEG com nome .png passa na validacao de midia) e risco R-1 (variaveis so nas sub-composicoes) abertos",
+    "branch R4.2 sem PR, misturando 37 commits da R4.2 com 13 da R4/R4.1 que ainda esperam aceite do titular",
+    "main local 252 atras do remoto e sujo em 8 entradas (estado de estacao decidido pelo titular)"
+  ],
+  "nextPhaseReady": {
+    "verdict": "GO_PARCIAL",
+    "forReadingAndInventoryOnly": true,
+    "forCreatingNewAutomationImmediately": false,
+    "requiredBeforeQoder02": [
+      "pausar T-054 pela conversa proprietaria 62da5fb5",
+      "escolher o modelo de posse do plano (merged por conversa, run manual, ou fila versionada)",
+      "levar o contrato da trava para dentro do prompt do novo job"
+    ]
+  },
+  "artifacts": [
+    ".workspace/logs/qoder-transition/01-ESTADO-AUTOMACAO-ANTIGA.md",
+    ".workspace/logs/qoder-transition/02-INVENTARIO-TRABALHO-REALIZADO.md",
+    ".workspace/logs/qoder-transition/03-ESTADO-TASKFLOW.md",
+    ".workspace/logs/qoder-transition/04-HANDOFF-PROXIMA-FASE.md",
+    ".workspace/logs/qoder-transition/05-RECURSOS-QODER.md",
+    ".workspace/logs/qoder-transition/transition-state.json",
+    "06-PROMPT-NOVA-AUTOMACAO.md"
+  ],
+  "constraintsHonored": {
+    "newAutomationCreated": false,
+    "oldAutomationReactivated": false,
+    "historyDeleted": false,
+    "mainAltered": false,
+    "commitOrPushExecuted": false,
+    "pullRequestOpened": false,
+    "deployExecuted": false,
+    "marketingContentProduced": false,
+    "paidApisUsed": false,
+    "ledgerEditedByHand": false,
+    "sessionIdForged": false,
+    "busyOrForbiddenBypassed": false,
+    "thirdPartyLockRemoved": false,
+    "foreignProcessKilled": false,
+    "artifactsOutsideRoot": 0
+  },
+  "qoder02PromptDraft": {
+    "status": "texto para revisao; nenhum job criado (qoder_cron add = zero chamadas)",
+    "artifact": "06-PROMPT-NOVA-AUTOMACAO.md",
+    "promptChars": 17290,
+    "plan": {
+      "own": true,
+      "title": "QODER-02 — Fila R4.2 (plano próprio)",
+      "itemPrefix": "Q02 —",
+      "attach": "proibido",
+      "items": 11,
+      "seededVia": "taskflow_plan com ref/dependsOn num unico lote",
+      "oldPlan": "e059b26c-9bc4-4c9c-a603-4fd2a91e2d0c intocado"
+    },
+    "lock": {
+      "path": "<RAIZ>/.workspace/tmp/qoder02/RUN.lock",
+      "fields": [
+        "sessionId",
+        "runId",
+        "taskId",
+        "attemptId",
+        "startedUtc",
+        "heartbeatUtc",
+        "host"
+      ],
+      "acquisition": "wx / noclobber / open com flag x",
+      "ownership": "par (sessionId, runId)",
+      "heartbeatMaxMin": 10,
+      "releaseGuard": "runId lido + existsSync apos unlink",
+      "orphanClaim": "idade>90min necessaria e nao suficiente + 4 corroboracoes"
+    },
+    "jobParams": {
+      "name": "QODER-02 — driver R4.2 (plano próprio)",
+      "schedule": {
+        "kind": "every",
+        "everyMs": 7200000,
+        "anchorAt": "2026-12-08T12:00:00Z",
+        "timeZone": "America/Sao_Paulo"
+      },
+      "outputMode": "merged",
+      "executionAuthorization": true,
+      "deleteAfterRun": false,
+      "expiresAt": "2027-01-07T00:00:00Z",
+      "model": "omitido (herda e pina o da conversa criadora)",
+      "cwd": "omitido (= RAIZ da conversa criadora)",
+      "alternativeExpiry": "2026-12-21T00:00:00Z"
+    },
+    "measuredAt": "2026-12-07T16:01Z"
+  }
+}

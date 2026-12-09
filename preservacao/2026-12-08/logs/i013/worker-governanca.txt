@@ -1,0 +1,100 @@
+test_01_auditoria_integra_e_formatos (test_workspace_doctor.WorkspaceDoctorTest.test_01_auditoria_integra_e_formatos) ... ok
+test_02_detecta_hash_corrompido_em_archive (test_workspace_doctor.WorkspaceDoctorTest.test_02_detecta_hash_corrompido_em_archive) ... ok
+test_03_clean_tmp_preserva_protegidos (test_workspace_doctor.WorkspaceDoctorTest.test_03_clean_tmp_preserva_protegidos) ... ok
+test_04_clean_tmp_preserva_arquivos_soltos (test_workspace_doctor.WorkspaceDoctorTest.test_04_clean_tmp_preserva_arquivos_soltos) ... ok
+test_05_declaracao_fora_de_archives_e_recusada (test_workspace_doctor.WorkspaceDoctorTest.test_05_declaracao_fora_de_archives_e_recusada) ... ok
+test_06_contenção_de_alvos_do_clean_tmp (test_workspace_doctor.WorkspaceDoctorTest.test_06_contenção_de_alvos_do_clean_tmp) ... ok
+test_07_cli_json (test_workspace_doctor.WorkspaceDoctorTest.test_07_cli_json) ... ok
+test_08_cli_clean_tmp_json (test_workspace_doctor.WorkspaceDoctorTest.test_08_cli_clean_tmp_json) ... ok
+test_09_ffmpeg_ausente (test_workspace_doctor.WorkspaceDoctorTest.test_09_ffmpeg_ausente) ... ok
+test_10_worktrees_e_nao_rastreados (test_workspace_doctor.WorkspaceDoctorTest.test_10_worktrees_e_nao_rastreados) ... ok
+test_11_midia_orfa_bloqueia_e_midia_ausente_e_avisada (test_workspace_doctor.WorkspaceDoctorTest.test_11_midia_orfa_bloqueia_e_midia_ausente_e_avisada) ... ok
+test_12_arquivo_declarado_ausente (test_workspace_doctor.WorkspaceDoctorTest.test_12_arquivo_declarado_ausente) ... ok
+test_13_ffprobe_divergente_bloqueia (test_workspace_doctor.WorkspaceDoctorTest.test_13_ffprobe_divergente_bloqueia) ... ok
+test_14_ffprobe_conferido (test_workspace_doctor.WorkspaceDoctorTest.test_14_ffprobe_conferido) ... ok
+test_15_snapshot_export_e_verify_integro (test_workspace_doctor.WorkspaceDoctorTest.test_15_snapshot_export_e_verify_integro) ... ok
+test_16_snapshot_tamper_detectado (test_workspace_doctor.WorkspaceDoctorTest.test_16_snapshot_tamper_detectado) ... ok
+test_17_snapshot_fora_do_workspace_recusado (test_workspace_doctor.WorkspaceDoctorTest.test_17_snapshot_fora_do_workspace_recusado) ... ok
+test_18_cli_snapshot_export_verify (test_workspace_doctor.WorkspaceDoctorTest.test_18_cli_snapshot_export_verify) ... ok
+test_19_descoberta_path_pequisa_binario_no_path (test_workspace_doctor.WorkspaceDoctorTest.test_19_descoberta_path_pequisa_binario_no_path) ... ok
+test_20_descoberta_portatil_quando_ausente_no_path (test_workspace_doctor.WorkspaceDoctorTest.test_20_descoberta_portatil_quando_ausente_no_path) ... ok
+test_21_descoberta_path_vantagem_sobre_portatil (test_workspace_doctor.WorkspaceDoctorTest.test_21_descoberta_path_vantagem_sobre_portatil) ... ok
+test_22_descoberta_binario_nao_encontrado_retorna_none (test_workspace_doctor.WorkspaceDoctorTest.test_22_descoberta_binario_nao_encontrado_retorna_none) ... ok
+test_23_doutor_encontra_ffmpeg_no_path_sem_portatil (test_workspace_doctor.WorkspaceDoctorTest.test_23_doutor_encontra_ffmpeg_no_path_sem_portatil) ... ok
+test_24_doutor_usa_copia_portatil_sem_path (test_workspace_doctor.WorkspaceDoctorTest.test_24_doutor_usa_copia_portatil_sem_path) ... ok
+test_25_ffprobe_metadata_encontra_ffprobe_real (test_workspace_doctor.WorkspaceDoctorTest.test_25_ffprobe_metadata_encontra_ffprobe_real)
+_ffprobe_metadata encontra o ffprobe real pela descoberta efetiva. ... skipped 'ffprobe nao disponivel no PATH nem na copia portatil'
+test_26_ffprobe_metadata_retorna_none_sem_ffprobe (test_workspace_doctor.WorkspaceDoctorTest.test_26_ffprobe_metadata_retorna_none_sem_ffprobe)
+_ffprobe_metadata retorna None quando o ffprobe nao esta em lugar nenhum. ... ok
+test_04_apply_restaura_sha256_do_master (test_workspace_doctor_repair.RepairApplyTest.test_04_apply_restaura_sha256_do_master) ... ok
+test_05_apply_recria_master_ausente (test_workspace_doctor_repair.RepairApplyTest.test_05_apply_recria_master_ausente) ... ok
+test_06_apply_repara_os_dois_tenants_sem_misturar (test_workspace_doctor_repair.RepairApplyTest.test_06_apply_repara_os_dois_tenants_sem_misturar) ... ok
+test_07_filtro_slug_restringe_o_reparo (test_workspace_doctor_repair.RepairApplyTest.test_07_filtro_slug_restringe_o_reparo) ... ok
+test_08_filtro_tenant_restringe_o_reparo (test_workspace_doctor_repair.RepairApplyTest.test_08_filtro_tenant_restringe_o_reparo) ... ok
+test_09_filtro_sem_correspondencia_falha (test_workspace_doctor_repair.RepairApplyTest.test_09_filtro_sem_correspondencia_falha) ... ok
+test_21_cli_repair_json_dry_run (test_workspace_doctor_repair.RepairCliTest.test_21_cli_repair_json_dry_run) ... ok
+test_22_cli_repair_apply_restaura (test_workspace_doctor_repair.RepairCliTest.test_22_cli_repair_apply_restaura) ... ok
+test_23_cli_repair_humano_sem_json (test_workspace_doctor_repair.RepairCliTest.test_23_cli_repair_humano_sem_json) ... ok
+test_24_cli_dry_run_explicito_nao_muta (test_workspace_doctor_repair.RepairCliTest.test_24_cli_dry_run_explicito_nao_muta) ... ok
+test_25_apply_e_dry_run_sao_exclusivos (test_workspace_doctor_repair.RepairCliTest.test_25_apply_e_dry_run_sao_exclusivos) ... ok
+test_19_declaracao_fora_de_archives_e_recusada (test_workspace_doctor_repair.RepairContainmentTest.test_19_declaracao_fora_de_archives_e_recusada) ... ok
+test_20_staging_de_reparo_fica_dentro_do_workspace_tmp (test_workspace_doctor_repair.RepairContainmentTest.test_20_staging_de_reparo_fica_dentro_do_workspace_tmp) ... ok
+test_15_regenera_apenas_o_formato_afetado (test_workspace_doctor_repair.RepairDerivativesTest.test_15_regenera_apenas_o_formato_afetado) ... ok
+test_16_derivado_pulado_quando_master_nao_integro (test_workspace_doctor_repair.RepairDerivativesTest.test_16_derivado_pulado_quando_master_nao_integro) ... ok
+test_17_derivado_nao_reprodutivel_e_reportado (test_workspace_doctor_repair.RepairDerivativesTest.test_17_derivado_nao_reprodutivel_e_reportado) ... ok
+test_18_dry_run_planeja_derivado_sem_chamar_pipeline (test_workspace_doctor_repair.RepairDerivativesTest.test_18_dry_run_planeja_derivado_sem_chamar_pipeline) ... ok
+test_01_slot_integro_nao_gera_plano (test_workspace_doctor_repair.RepairDryRunTest.test_01_slot_integro_nao_gera_plano) ... ok
+test_02_dry_run_detecta_corrupcao_sem_mutar (test_workspace_doctor_repair.RepairDryRunTest.test_02_dry_run_detecta_corrupcao_sem_mutar) ... ok
+test_03_dry_run_detecta_master_ausente (test_workspace_doctor_repair.RepairDryRunTest.test_03_dry_run_detecta_master_ausente) ... ok
+test_10_sem_copia_integra_nem_config_pula_e_reporta (test_workspace_doctor_repair.RepairFailClosedTest.test_10_sem_copia_integra_nem_config_pula_e_reporta) ... ok
+test_11_rerender_com_hash_diferente_nao_promove (test_workspace_doctor_repair.RepairFailClosedTest.test_11_rerender_com_hash_diferente_nao_promove) ... ok
+test_12_rerender_promove_quando_sha_confere (test_workspace_doctor_repair.RepairFailClosedTest.test_12_rerender_promove_quando_sha_confere) ... ok
+test_13_pipeline_que_explode_e_fail_closed (test_workspace_doctor_repair.RepairFailClosedTest.test_13_pipeline_que_explode_e_fail_closed) ... ok
+test_14_ffprobe_divergente_pos_reparo_bloqueia (test_workspace_doctor_repair.RepairFailClosedTest.test_14_ffprobe_divergente_pos_reparo_bloqueia) ... ok
+test_01_seven_domain_report_on_current_repo (test_release_audit.ReleaseAuditTests.test_01_seven_domain_report_on_current_repo) ... ok
+test_02_missing_matriz_warns_and_strict_blocks (test_release_audit.ReleaseAuditTests.test_02_missing_matriz_warns_and_strict_blocks) ... ok
+test_03_complete_sandbox_passes_strict (test_release_audit.ReleaseAuditTests.test_03_complete_sandbox_passes_strict) ... ok
+test_04_corrupted_srt_hash_fails (test_release_audit.ReleaseAuditTests.test_04_corrupted_srt_hash_fails) ... ok
+test_05_missing_storyboard_fails (test_release_audit.ReleaseAuditTests.test_05_missing_storyboard_fails) ... ok
+test_06_missing_delivery_dir_fails (test_release_audit.ReleaseAuditTests.test_06_missing_delivery_dir_fails) ... ok
+test_07_audio_policy_violation_fails (test_release_audit.ReleaseAuditTests.test_07_audio_policy_violation_fails) ... ok
+test_07b_audio_declaration_is_measured_against_the_file (test_release_audit.ReleaseAuditTests.test_07b_audio_declaration_is_measured_against_the_file)
+Com o MP4 em disco a contagem real manda; a declaracao sozinha nao aprova. ... ok
+test_08_auto_publish_and_guardrails_fail (test_release_audit.ReleaseAuditTests.test_08_auto_publish_and_guardrails_fail) ... ok
+test_09_missing_package_dir_fails (test_release_audit.ReleaseAuditTests.test_09_missing_package_dir_fails) ... ok
+test_10_missing_social_file_fails (test_release_audit.ReleaseAuditTests.test_10_missing_social_file_fails) ... ok
+test_11_derivative_declaration_defects_fail (test_release_audit.ReleaseAuditTests.test_11_derivative_declaration_defects_fail) ... ok
+test_12_derivative_file_hash_divergent_fails (test_release_audit.ReleaseAuditTests.test_12_derivative_file_hash_divergent_fails) ... ok
+test_13_calendar_defects_fail (test_release_audit.ReleaseAuditTests.test_13_calendar_defects_fail) ... ok
+test_14_absolute_path_leak_fails (test_release_audit.ReleaseAuditTests.test_14_absolute_path_leak_fails) ... ok
+test_15_missing_etapa4_artifacts_warn_not_fail (test_release_audit.ReleaseAuditTests.test_15_missing_etapa4_artifacts_warn_not_fail) ... ok
+test_16_tracked_media_fails (test_release_audit.ReleaseAuditTests.test_16_tracked_media_fails) ... ok
+test_17_gitattributes_without_eol_lf_fails (test_release_audit.ReleaseAuditTests.test_17_gitattributes_without_eol_lf_fails) ... ok
+test_18_gitattributes_partial_extension_coverage_fails (test_release_audit.ReleaseAuditTests.test_18_gitattributes_partial_extension_coverage_fails) ... ok
+test_19_orphan_worktree_warns (test_release_audit.ReleaseAuditTests.test_19_orphan_worktree_warns) ... ok
+test_20_registered_worktree_without_dir_fails (test_release_audit.ReleaseAuditTests.test_20_registered_worktree_without_dir_fails) ... ok
+test_21_cli_report_out_and_usage_errors (test_release_audit.ReleaseAuditTests.test_21_cli_report_out_and_usage_errors) ... ok
+test_22_cli_json_stdout_is_utf8 (test_release_audit.ReleaseAuditTests.test_22_cli_json_stdout_is_utf8) ... ok
+test_23_untracked_media_not_ignored_fails (test_release_audit.ReleaseAuditTests.test_23_untracked_media_not_ignored_fails) ... ok
+test_24_tracked_snapshot_fails (test_release_audit.ReleaseAuditTests.test_24_tracked_snapshot_fails) ... ok
+test_25_archive_hash_divergent_fails (test_release_audit.ReleaseAuditTests.test_25_archive_hash_divergent_fails) ... ok
+test_26_orphan_archive_media_fails (test_release_audit.ReleaseAuditTests.test_26_orphan_archive_media_fails) ... ok
+test_01_core_tenants_pass_contract_validation (test_tenant_contracts.TenantContractsTest.test_01_core_tenants_pass_contract_validation) ... ok
+test_02_marca_salao_brand_kit_and_fixture_sync_with_pilot (test_tenant_contracts.TenantContractsTest.test_02_marca_salao_brand_kit_and_fixture_sync_with_pilot) ... ok
+test_03_ns002_artifacts_pass_marca_salao_guardrails (test_tenant_contracts.TenantContractsTest.test_03_ns002_artifacts_pass_marca_salao_guardrails) ... ok
+test_04_invalid_brand_kit_rejected_by_schema (test_tenant_contracts.TenantContractsTest.test_04_invalid_brand_kit_rejected_by_schema) ... ok
+test_05_forbidden_claims_and_ui_elements_blocked_per_tenant (test_tenant_contracts.TenantContractsTest.test_05_forbidden_claims_and_ui_elements_blocked_per_tenant) ... ok
+test_05b_hyperframes_native_project_policy_is_validated (test_tenant_contracts.TenantContractsTest.test_05b_hyperframes_native_project_policy_is_validated) ... ok
+test_06_fixture_rejects_generic_or_e2e_placeholders (test_tenant_contracts.TenantContractsTest.test_06_fixture_rejects_generic_or_e2e_placeholders) ... ok
+test_07_cli_exit_codes (test_tenant_contracts.TenantContractsTest.test_07_cli_exit_codes) ... ok
+test_08_clinica_vital_regulated_niche_contracts_in_memory (test_tenant_contracts.TenantContractsTest.test_08_clinica_vital_regulated_niche_contracts_in_memory)
+Valida os contratos clinicos sem ler o diretorio do tenant (funciona com 4 tenants). ... ok
+test_09_clinica_vital_contracts_and_campaigns_on_disk (test_tenant_contracts.TenantContractsTest.test_09_clinica_vital_contracts_and_campaigns_on_disk)
+Valida o tenant e as campanhas no disco (clinica-vital integrado). ... ok
+test_10_root_schemas_stay_within_the_interpreted_keyword_subset (test_tenant_contracts.TenantContractsTest.test_10_root_schemas_stay_within_the_interpreted_keyword_subset) ... ok
+
+----------------------------------------------------------------------
+Ran 89 tests in 102.897s
+
+OK (skipped=1)
+{"total": 89, "failed": 0, "errors": 0, "skipped": 1, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 103.354, "ok": true, "failureNames": []}

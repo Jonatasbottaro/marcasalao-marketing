@@ -1,0 +1,11 @@
+{
+  "campaign": "PILOTO-OPERACIONAL-001",
+  "images": [
+    {"id": "img-abertura", "origin": "generated-simulator", "provider": "simulator", "model": "simulator-v1", "license": "simulated-demo", "usage": "Reel cena abertura + card capa", "sha256": "see manifest"},
+    {"id": "img-horarios", "origin": "generated-simulator", "provider": "simulator", "model": "simulator-v1", "license": "simulated-demo", "usage": "Reel cena horarios + card 2", "sha256": "see manifest"},
+    {"id": "img-status", "origin": "generated-simulator", "provider": "simulator", "model": "simulator-v1", "license": "simulated-demo", "usage": "Reel cena status + card 3", "sha256": "see manifest"},
+    {"id": "img-fecho", "origin": "generated-simulator", "provider": "simulator", "model": "simulator-v1", "license": "simulated-demo", "usage": "Reel cena fecho + card 4", "sha256": "see manifest"},
+    {"id": "img-capa45", "origin": "generated-simulator", "provider": "simulator", "model": "simulator-v1", "license": "simulated-demo", "usage": "Criativo 01 imagem estatica 4:5", "sha256": "see manifest"}
+  ],
+  "note": "Todas as imagens sao geradas pelo simulador (marcadas como simuladas). Nao sao capturas reais do produto nem geracao Gemini. Gemini requer GEMINI_API_KEY nao configurada."
+}

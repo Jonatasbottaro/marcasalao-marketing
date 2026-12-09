@@ -1,0 +1,255 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py",
+    "sha256": "faa9ffbe197dd9122040afb1719f4a7cfe0a48130264faf2d74b506a419a804b"
+  },
+  "mode": "regressao",
+  "target": null,
+  "baseline": null,
+  "startedUtc": "2026-12-08T18:09:43.897Z",
+  "finishedUtc": "2026-12-08T18:09:53.844Z",
+  "durationS": 9.947,
+  "total": 42,
+  "passed": 6,
+  "failed": 34,
+  "errors": 0,
+  "skipped": 2,
+  "requiredSkipped": 2,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 1,
+  "unproven": 2,
+  "cases": [
+    {
+      "test": "test_r01_recusa_estado_dentro_de_worktree",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_r02_root_legitimo_continua_aceito",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'ACQUIRED')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'ACQUIRED') : ('logs', {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-99qjkcnz/checkout/.workspace/logs/proj', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-99qjkcnz/checkout/.workspace/logs/proj', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'})"
+    },
+    {
+      "test": "test_r03_worktree_nao_desloca_a_raiz",
+      "outcome": "fail",
+      "detalhe": "AssertionError: None != 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-voxvftqq/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-voxvftqq/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_r04_root_audit_reporta_o_diagnostico",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'OK')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'OK') : {'result': 'REFUSED', 'raiz': 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\worktrees\\\\f00c\\\\.workspace\\\\tmp\\\\qoder-continuity-tests\\\\ctx-myzinik6\\\\checkout', 'raizSource': 'explicito', 'root': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-myzinik6/state', 'cwd': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-myzinik6/checkout', 'nestedOperationalTree': True, 'rootCreated': True, 'lockPresent': False, 'controlPlane': None, 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-myzinik6/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-myzinik6/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)', 'note': 'root-audit não cria nem recusa em silêncio: reporta a assinatura e a sugestão'}"
+    },
+    {
+      "test": "test_r05_smuggling_por_ponto_ponto_nao_passa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx04_checkpoint_de_outra_estacao",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-1d8zftb2/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-1d8zftb2/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx05_atestacao_de_outra_estacao",
+      "outcome": "fail",
+      "detalhe": "AssertionError: (2, {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-mhvtt1k6/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-mhvtt1k6/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'})"
+    },
+    {
+      "test": "test_ctx06_evidencia_de_concluida",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: ('REFUSED', None) != ('SELECTED', 'A2')\n\nFirst differing element 0:\n'REFUSED'\n'SELECTED'\n\n- ('REFUSED', None)\n+ ('SELECTED', 'A2') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-xoisr4cn/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-xoisr4cn/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx07_conclusao_sem_evidencia",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'evidencia' not found in '{\"result\": \"refused\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"c:/users/usuario/documents/github/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-402trtcx/state\", \"suggestedroot\": \"c:/users/usuario/documents/github/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-402trtcx/state\", \"hint\": \"o estado do driver vive na raiz do projeto; uma worktree é descartável e leva o estado embora (qoder-05, q05-f22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-402trtcx/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-402trtcx/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx08_handoff_com_head_obsoleto",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-g5518ahv/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-g5518ahv/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx09_troca_de_sessao",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-ng50s069/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-ng50s069/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx11_prova_inventada",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'raiz-operacional-duplicada' != 'evidencia-fora-da-raiz-ou-ausente'\n- raiz-operacional-duplicada\n+ evidencia-fora-da-raiz-ou-ausente\n : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-_0f0opwe/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-_0f0opwe/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx15_snapshot_alterado",
+      "outcome": "fail",
+      "detalhe": "AssertionError: None == None : ({'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-g442e8lj/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-g442e8lj/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}, {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-g442e8lj/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-g442e8lj/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'})"
+    },
+    {
+      "test": "test_ctx16_atestacao_expirada",
+      "outcome": "fail",
+      "detalhe": "AssertionError: (2, {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-j3rm1bem/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-j3rm1bem/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'})"
+    },
+    {
+      "test": "test_ctx18_migracao_repetida",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-7lp7fna8/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-7lp7fna8/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx10_outro_agente_mesmas_fontes",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx12_segredo_em_artefacto",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx19_equivalencia",
+      "outcome": "skip",
+      "detalhe": "linha de base ausente"
+    },
+    {
+      "test": "test_ctx20_nenhuma_publicacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h01_evento_valido_grava_hash_medido",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'APPENDED')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'APPENDED') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-ms8yfcy8/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-ms8yfcy8/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h02_evento_sem_schema_version_recusado",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'schema' not found in '{\"result\": \"refused\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"c:/users/usuario/documents/github/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-ky9dh53f/state\", \"suggestedroot\": \"c:/users/usuario/documents/github/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-ky9dh53f/state\", \"hint\": \"o estado do driver vive na raiz do projeto; uma worktree é descartável e leva o estado embora (qoder-05, q05-f22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-ky9dh53f/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-ky9dh53f/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h03_campo_obrigatorio_ausente",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'eventId' not found in '{\"result\": \"REFUSED\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-yxja94ap/state\", \"suggestedRoot\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-yxja94ap/state\", \"hint\": \"o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-yxja94ap/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-yxja94ap/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h04_resultado_desconhecido_recusado",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'MAYBE' not found in '{\"result\": \"REFUSED\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-xu_rb0_w/state\", \"suggestedRoot\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-xu_rb0_w/state\", \"hint\": \"o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-xu_rb0_w/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-xu_rb0_w/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h05_caixa_de_resultado_importa",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'completed' not found in '{\"result\": \"REFUSED\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-u4xjw597/state\", \"suggestedRoot\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-u4xjw597/state\", \"hint\": \"o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-u4xjw597/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-u4xjw597/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h06_no_eligible_work_sem_task",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'APPENDED')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'APPENDED') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-mplu6_uk/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-mplu6_uk/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h07_progressed_exige_task",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'taskId' not found in '{\"result\": \"REFUSED\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-f0zu78dw/state\", \"suggestedRoot\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-f0zu78dw/state\", \"hint\": \"o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-f0zu78dw/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-f0zu78dw/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h08_evidencia_inexistente_recusada",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'nao-existe.md' not found in '{\"result\": \"REFUSED\", \"reason\": \"raiz-operacional-duplicada\", \"signature\": \".workspace/worktrees/<x>/.workspace/\", \"detected\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-q6sqrmi3/state\", \"suggestedRoot\": \"C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-q6sqrmi3/state\", \"hint\": \"o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)\"}' : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-q6sqrmi3/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-q6sqrmi3/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h09_hash_informado_divergente_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h10_repeticao_idempotente",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'APPENDED')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'APPENDED') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-yd6y3qiz/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-yd6y3qiz/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h11_evento_duplicado_divergente_recusado",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0"
+    },
+    {
+      "test": "test_h12_leitura_normaliza_linhas_legadas",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'OK')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'OK') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-o48an0rq/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-o48an0rq/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h13_historico_parcialmente_corrompido",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'OK')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'OK') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-4av4paj6/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-4av4paj6/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h14_evidencia_modificada_apos_registro",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0"
+    },
+    {
+      "test": "test_h15_observador_independente_le_sem_posse",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'REFUSED') != (0, 'APPENDED')\n\nFirst differing element 0:\n2\n0\n\n- (2, 'REFUSED')\n+ (0, 'APPENDED') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-srfoceba/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-srfoceba/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h16_fechamento_parcial_detectado",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-qpddtj1f/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-qpddtj1f/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_h17_liberacao_da_trava_corrige_lockReleased",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 2 != 0 : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-5an4rlyy/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-5an4rlyy/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx01_cwd_diferente",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Lists differ: [(2, 'raiz-operacional-duplicada'), (2, 'ra[57 chars]da')] != [(0, 'ea48a3828b2d69abca41ff69a59991afbd983[171 chars]17')]\n\nFirst differing element 0:\n(2, 'raiz-operacional-duplicada')\n(0, 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617')\n\n- [(2, 'raiz-operacional-duplicada'),\n-  (2, 'raiz-operacional-duplicada'),\n-  (2, 'raiz-operacional-duplicada')]\n+ [(0, 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617'),\n+  (0, 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617'),\n+  (0, 'ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617')] : {'raiz-do-checkout': (2, 'raiz-operacional-duplicada'), 'subnivel-a-b-c': (2, 'raiz-operacional-duplicada'), 'evidencias': (2, 'raiz-operacional-duplicada')}"
+    },
+    {
+      "test": "test_ctx02_raiz_com_espacos",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, None) != (0, '18d6f4d39a0d64a0a36ec0d3ea58470b8bfc0c89d1ad40b2292f8c032d3c43c4')\n\nFirst differing element 0:\n2\n0\n\n- (2, None)\n+ (0, '18d6f4d39a0d64a0a36ec0d3ea58470b8bfc0c89d1ad40b2292f8c032d3c43c4') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-63_aff2s/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-63_aff2s/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx03_caminho_absoluto_historico",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'raiz-operacional-duplicada') != (2, 'raiz-inexistente')\n\nFirst differing element 1:\n'raiz-operacional-duplicada'\n'raiz-inexistente'\n\n- (2, 'raiz-operacional-duplicada')\n+ (2, 'raiz-inexistente') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-14lrzl8w/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-14lrzl8w/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx13_temp_fora_da_raiz",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 'raiz-operacional-duplicada' != 'evidencia-fora-da-raiz-ou-ausente'\n- raiz-operacional-duplicada\n+ evidencia-fora-da-raiz-ou-ausente\n : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-uel9ffv8/state', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-uel9ffv8/state', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    },
+    {
+      "test": "test_ctx14_junction_fora_da_raiz",
+      "outcome": "skip",
+      "detalhe": "confinamento nominal: junção não foi recusada (achado, não sucesso)"
+    },
+    {
+      "test": "test_ctx17_sem_arquivos_locais",
+      "outcome": "fail",
+      "detalhe": "AssertionError: Tuples differ: (2, 'raiz-operacional-duplicada') != (2, 'plano-de-controle-incompleto')\n\nFirst differing element 1:\n'raiz-operacional-duplicada'\n'plano-de-controle-incompleto'\n\n- (2, 'raiz-operacional-duplicada')\n+ (2, 'plano-de-controle-incompleto') : {'result': 'REFUSED', 'reason': 'raiz-operacional-duplicada', 'signature': '.workspace/worktrees/<x>/.workspace/', 'detected': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/.workspace/tmp/qoder-continuity-tests/ctx-18hb4kn6/state-sem-plano', 'suggestedRoot': 'C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/.workspace/tmp/qoder-continuity-tests/ctx-18hb4kn6/state-sem-plano', 'hint': 'o estado do driver vive na RAIZ do projeto; uma worktree é descartável e leva o estado embora (QODER-05, Q05-F22)'}"
+    }
+  ],
+  "skips": [
+    {
+      "test": "test_ctx19_equivalencia",
+      "reason": "linha de base ausente",
+      "obrigatorio": true,
+      "justificativa": null
+    },
+    {
+      "test": "test_ctx14_junction_fora_da_raiz",
+      "reason": "confinamento nominal: junção não foi recusada (achado, não sucesso)",
+      "obrigatorio": true,
+      "justificativa": null
+    }
+  ],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 1,
+  "verdict": "REPROVADO"
+}

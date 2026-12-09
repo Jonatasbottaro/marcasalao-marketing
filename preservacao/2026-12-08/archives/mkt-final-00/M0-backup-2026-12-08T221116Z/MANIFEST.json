@@ -1,0 +1,337 @@
+{
+ "arquivos": [
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/build_backlog.py",
+   "bytes": 38549,
+   "mtimeUtc": "2026-12-07T16:48:40.168639+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/build_backlog.py",
+   "sha256": "0ccce1da811d881e7d54b3c49a188324cf70a69b813f7c048eb74a85c76f89a7"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/qf.py",
+   "bytes": 63667,
+   "mtimeUtc": "2026-12-07T20:05:55.764565+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/qf.py",
+   "sha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+   "bytes": 14167,
+   "mtimeUtc": "2026-12-07T21:20:05.714518+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+   "sha256": "c811f0ebb861e09f3acac323fcaad9dfb39b3c327ea2d1cf2c004d04ce0cf52f"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/regression_qoder04.py",
+   "bytes": 25056,
+   "mtimeUtc": "2026-12-07T20:09:38.231368+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/regression_qoder04.py",
+   "sha256": "4192ce36c348a7d2544a598a2223596246abf56e4f74ff1279989b4a211bad02"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+   "bytes": 15622,
+   "mtimeUtc": "2026-12-07T21:18:18.200973+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+   "sha256": "a675381e124597de257a1e2bf33b6ec434e417cf784f781ac78678b722cc49ea"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/synthetic_tests.py",
+   "bytes": 36354,
+   "mtimeUtc": "2026-12-07T17:16:47.063435+00:00",
+   "path": ".workspace/logs/qoder-foundation/continuity/synthetic_tests.py",
+   "sha256": "12508df0143bfc6088a60afe988010ef1664eb9d0b787f6ea12468b60069a1fb"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json",
+   "bytes": 71984,
+   "mtimeUtc": "2026-12-07T22:15:06.489032+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+   "sha256": "8b4926fd3f090877716431303aba17ac2c745aa9ddb9341d633036f34114e7b2"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json.prev",
+   "bytes": 71813,
+   "mtimeUtc": "2026-12-07T22:15:06.488033+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/BACKLOG.json.prev",
+   "sha256": "578985e932bedcf95a46a7f284570e4571f21e42e348f1efae7fa2b4dd000f5a"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json",
+   "bytes": 14865,
+   "mtimeUtc": "2026-12-08T07:49:20.431581+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/BLOCKERS.json",
+   "sha256": "29fff2cb47875276a569e04f1b53f541a7dd1fbbd2d3527df4cf30c78a8dc7d5"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+   "bytes": 12520,
+   "mtimeUtc": "2026-12-08T07:49:20.429550+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/BLOCKERS.json.prev",
+   "sha256": "fab7f86d5a86c52ccce4179c375a7af8370c1e97ed6f74a429c0dfc99ab4f2a1"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+   "bytes": 1215,
+   "mtimeUtc": "2026-12-07T21:11:58.192818+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+   "sha256": "c45285000d26d98873b20db10d33c4e6db4fb1baa71595ed4e75d89d96c2dd00"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json.prev",
+   "bytes": 1185,
+   "mtimeUtc": "2026-12-07T21:11:58.192818+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json.prev",
+   "sha256": "b70162fcde6d7960379ddd2e7b36399a569a7cc723963cc63e2315953c884621"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+   "bytes": 2838,
+   "mtimeUtc": "2026-12-08T07:48:39.674470+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+   "sha256": "3dde44b96f139ff67e059352e59d614cbdd00064dae0bf532c4df66239ca3ffa"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/CURRENT-STATE.json.prev",
+   "bytes": 2658,
+   "mtimeUtc": "2026-12-08T07:48:39.674470+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json.prev",
+   "sha256": "3ba35b76f6e300be648a8318ad0e30f83851730d610cc7d632dcccdfe84a0b1d"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/HANDOFF.md",
+   "bytes": 2920,
+   "mtimeUtc": "2026-12-07T16:57:15.503129+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/HANDOFF.md",
+   "sha256": "6b1e546ecd36dcb3bf87f8c7a957a08005858e90b84f94a0583d5866d826976e"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+   "bytes": 18952,
+   "mtimeUtc": "2026-12-08T07:49:12.717650+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+   "sha256": "104de102a83548bf124fbf57d8777900911e355b1d9e40c5e094b5a981d56e12"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/RUN.lock.guard",
+   "bytes": 1,
+   "mtimeUtc": "2026-12-07T21:54:53.577593+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/RUN.lock.guard",
+   "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/current-state.payload.json",
+   "bytes": 4966,
+   "mtimeUtc": "2026-12-07T16:57:49.053313+00:00",
+   "path": ".workspace/logs/qoder-foundation/state/current-state.payload.json",
+   "sha256": "9f5420152748611c6678537301ed530e0e0371f84a7eb8b3bfaa7a4b5e52ce1b"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/RUN.lock.guard",
+   "bytes": 1,
+   "mtimeUtc": "2026-12-07T17:18:03.287117+00:00",
+   "path": ".workspace/tmp/qoder02/RUN.lock.guard",
+   "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/backlog-next-run7.json",
+   "bytes": 212,
+   "mtimeUtc": "2026-12-08T05:45:52.057476+00:00",
+   "path": ".workspace/tmp/qoder02/backlog-next-run7.json",
+   "sha256": "db709c2221def57f6ba94456b0d0f43eb28c8f80c58f8779f0a8b408656424bc"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/backlog-next-run8.json",
+   "bytes": 212,
+   "mtimeUtc": "2026-12-08T07:44:20.721824+00:00",
+   "path": ".workspace/tmp/qoder02/backlog-next-run8.json",
+   "sha256": "db709c2221def57f6ba94456b0d0f43eb28c8f80c58f8779f0a8b408656424bc"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/breaker-record-run5.json",
+   "bytes": 680,
+   "mtimeUtc": "2026-12-08T01:44:34.048675+00:00",
+   "path": ".workspace/tmp/qoder02/breaker-record-run5.json",
+   "sha256": "28d4770c78655cc9943def4f7a8e36327109de6a3236c58b28a63d5c04290e8e"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/breaker-record-run6.json",
+   "bytes": 680,
+   "mtimeUtc": "2026-12-08T03:46:16.395476+00:00",
+   "path": ".workspace/tmp/qoder02/breaker-record-run6.json",
+   "sha256": "3ee972d53599520708bfe2b2a852c8ee535659e2889cbf695db6fbd4734c95df"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/breaker-record-run7.json",
+   "bytes": 680,
+   "mtimeUtc": "2026-12-08T05:48:57.738291+00:00",
+   "path": ".workspace/tmp/qoder02/breaker-record-run7.json",
+   "sha256": "4f036eaa3ae11a8833bf438e7e2f333fd3b360b82f4c8784af5008e04d3ae603"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/breaker-record-run8.json",
+   "bytes": 680,
+   "mtimeUtc": "2026-12-08T07:49:20.450616+00:00",
+   "path": ".workspace/tmp/qoder02/breaker-record-run8.json",
+   "sha256": "13ceab10e30339e9348e1fad2c5dacc114e9e526cb10409f147f80dbd4314877"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run3.json",
+   "bytes": 792,
+   "mtimeUtc": "2026-12-07T23:41:48.567944+00:00",
+   "path": ".workspace/tmp/qoder02/domain-check-run3.json",
+   "sha256": "8cbd93ac52401e6097becaae5c066e2107c05b28dd9534b648f0c075a03c4e42"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run5.json",
+   "bytes": 792,
+   "mtimeUtc": "2026-12-08T01:41:34.943570+00:00",
+   "path": ".workspace/tmp/qoder02/domain-check-run5.json",
+   "sha256": "7709aeccd13ee2a76b05b110f0aaf1d03737cf0a61fd88373e2d6990bce32eb0"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run6.json",
+   "bytes": 982,
+   "mtimeUtc": "2026-12-08T03:44:51.087610+00:00",
+   "path": ".workspace/tmp/qoder02/domain-check-run6.json",
+   "sha256": "b1a5aed333df898aaa4004f2d6d6f8ec5b235c0efc0820bb143c4d1f38adebe5"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run7.json",
+   "bytes": 792,
+   "mtimeUtc": "2026-12-08T05:45:28.071865+00:00",
+   "path": ".workspace/tmp/qoder02/domain-check-run7.json",
+   "sha256": "c5edaf49f4f61d75c0cfb1b7cf184a3aedda4299ade5c3073f4a7dec5acb1285"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run8.json",
+   "bytes": 797,
+   "mtimeUtc": "2026-12-08T07:43:45.489024+00:00",
+   "path": ".workspace/tmp/qoder02/domain-check-run8.json",
+   "sha256": "d4450aa27e1759e4af32d90eb401026044ba954beb0e464886f969d721ccd17e"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-append-run7.json",
+   "bytes": 200,
+   "mtimeUtc": "2026-12-08T05:49:29.758704+00:00",
+   "path": ".workspace/tmp/qoder02/history-append-run7.json",
+   "sha256": "4ca0d36d1df5fc692d7c8327ab7c37fcd51e59242de2b4b349b852629ca83bd6"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-append-run8.json",
+   "bytes": 145,
+   "mtimeUtc": "2026-12-08T07:49:12.724726+00:00",
+   "path": ".workspace/tmp/qoder02/history-append-run8.json",
+   "sha256": "e002819a763f434dc0ebd578a899609f67d3f090c22fd7ef1b398793d26754d4"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-run8.json",
+   "bytes": 4450,
+   "mtimeUtc": "2026-12-08T07:49:09.222626+00:00",
+   "path": ".workspace/tmp/qoder02/history-run8.json",
+   "sha256": "475c0ff0bfc68a8c2931ead63dba6a9f674a87218156a948c605dd559361fedc"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run4.json",
+   "bytes": 691,
+   "mtimeUtc": "2026-12-07T23:43:04.911737+00:00",
+   "path": ".workspace/tmp/qoder02/lock-acquire-run4.json",
+   "sha256": "fe4e1cb3abfcf4fdf9a4cd025204decb210f49a69af1bb2d4d01588f19518314"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run5.json",
+   "bytes": 691,
+   "mtimeUtc": "2026-12-08T01:41:42.052933+00:00",
+   "path": ".workspace/tmp/qoder02/lock-acquire-run5.json",
+   "sha256": "51752a7adb507c51e40cf9eda40748e72611037471e80f7971290cbf3a2be38f"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run7.json",
+   "bytes": 691,
+   "mtimeUtc": "2026-12-08T05:45:47.232876+00:00",
+   "path": ".workspace/tmp/qoder02/lock-acquire-run7.json",
+   "sha256": "ec5f57ae7204074509b63f643e14c247b91b3e3e2dc5828e9a26b0103efd40df"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run8.json",
+   "bytes": 636,
+   "mtimeUtc": "2026-12-08T07:44:03.769860+00:00",
+   "path": ".workspace/tmp/qoder02/lock-acquire-run8.json",
+   "sha256": "1c6e2867cc755134aabf6d5f9d131b4b4eb1af554761599dfda070ecc52b0c35"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-release-run4.json",
+   "bytes": 80,
+   "mtimeUtc": "2026-12-07T23:45:36.334642+00:00",
+   "path": ".workspace/tmp/qoder02/lock-release-run4.json",
+   "sha256": "b9344426dfbea30ba5db909124be6f5f0cad606a8476306eb62301b4cbc2fff4"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-release-run5.json",
+   "bytes": 80,
+   "mtimeUtc": "2026-12-08T01:45:11.115487+00:00",
+   "path": ".workspace/tmp/qoder02/lock-release-run5.json",
+   "sha256": "b9344426dfbea30ba5db909124be6f5f0cad606a8476306eb62301b4cbc2fff4"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-release-run7.json",
+   "bytes": 80,
+   "mtimeUtc": "2026-12-08T05:49:36.673877+00:00",
+   "path": ".workspace/tmp/qoder02/lock-release-run7.json",
+   "sha256": "b9344426dfbea30ba5db909124be6f5f0cad606a8476306eb62301b4cbc2fff4"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-release-run8.json",
+   "bytes": 80,
+   "mtimeUtc": "2026-12-08T07:49:25.958281+00:00",
+   "path": ".workspace/tmp/qoder02/lock-release-run8.json",
+   "sha256": "b9344426dfbea30ba5db909124be6f5f0cad606a8476306eb62301b4cbc2fff4"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/runid-run7.txt",
+   "bytes": 84,
+   "mtimeUtc": "2026-12-08T05:45:27.553846+00:00",
+   "path": ".workspace/tmp/qoder02/runid-run7.txt",
+   "sha256": "00e3c78669d9bdf7a94b7758ff8f8123845b47292fa2d417e072432790434240"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-payload-run5.json",
+   "bytes": 1731,
+   "mtimeUtc": "2026-12-08T01:44:50.027670+00:00",
+   "path": ".workspace/tmp/qoder02/state-payload-run5.json",
+   "sha256": "6c6bfeb01aaba59cb31639166b4c7e8b474a70ec91b46a76624c10cd88e582db"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-payload-run8.json",
+   "bytes": 2752,
+   "mtimeUtc": "2026-12-08T07:48:33.888368+00:00",
+   "path": ".workspace/tmp/qoder02/state-payload-run8.json",
+   "sha256": "b7ffe6a91b95ed7f0254e966685a892ab791569baf8ab3290fd2ab854ccb3e5b"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run5.json",
+   "bytes": 467,
+   "mtimeUtc": "2026-12-08T01:44:57.692834+00:00",
+   "path": ".workspace/tmp/qoder02/state-write-run5.json",
+   "sha256": "d576f59f1cc99e31648dfee7ace558e2f64abaac465db28c5b9e25b720f3b685"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run7.json",
+   "bytes": 467,
+   "mtimeUtc": "2026-12-08T05:49:17.111956+00:00",
+   "path": ".workspace/tmp/qoder02/state-write-run7.json",
+   "sha256": "7d91801729e0178d1c1bc09e3df6a626761757e791aa4fda84c0f4444a595456"
+  },
+  {
+   "backup": ".workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run8.json",
+   "bytes": 357,
+   "mtimeUtc": "2026-12-08T07:48:39.693842+00:00",
+   "path": ".workspace/tmp/qoder02/state-write-run8.json",
+   "sha256": "93a4e43d6a0ff2c10aa4e6244e0001cb249c3b4565b17d14810de3d4c7cf4f3c"
+  }
+ ],
+ "createdAtUtc": "2026-12-08T22:11:16.370003+00:00",
+ "motivo": "Etapa M - linha de base do driver ativo e do estado operacional antes de qualquer migracao",
+ "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+ "schema": "mkt-final-00/backup@1"
+}

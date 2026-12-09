@@ -1,0 +1,29 @@
+ .gitattributes                                     |   2 +
+ docs/homologacao/n004/NS001-HF-V11-PR-DRAFT.md     |  70 +++++
+ .../n004/NS001-HF-V11-REVISAO-VISUAL.md            | 318 +++++++++++++++++++++
+ .../ns001-hf-v11/assets/agenda-semana.png          | Bin 0 -> 96114 bytes
+ .../ns001-hf-v11/assets/cartao-concluido.png       | Bin 0 -> 48864 bytes
+ .../ns001-hf-v11/assets/cartao-confirmado.png      | Bin 0 -> 47383 bytes
+ .../ns001-hf-v11/assets/endcard-v291.png           | Bin 0 -> 224303 bytes
+ .../ns001-hf-v11/assets/filtro-detalhe.png         | Bin 0 -> 37991 bytes
+ .../ns001-hf-v11/assets/filtros-agenda.png         | Bin 0 -> 77753 bytes
+ .../ns001-hf-v11/assets/provenance.json            |  83 ++++++
+ .../ns001-hf-v11/compositions/c1-agenda.html       | 160 +++++++++++
+ .../compositions/c1-agenda.motion.json             |  11 +
+ .../ns001-hf-v11/compositions/c2-status.html       | 131 +++++++++
+ .../compositions/c2-status.motion.json             |  10 +
+ .../ns001-hf-v11/compositions/c3-filtro.html       | 154 ++++++++++
+ .../compositions/c3-filtro.motion.json             |  10 +
+ .../ns001-hf-v11/compositions/c4-cta.html          |  60 ++++
+ .../ns001-hf-v11/compositions/c4-cta.motion.json   |   9 +
+ .../marca-salao/ns001-hf-v11/index.html            |  99 +++++++
+ .../marca-salao/ns001-hf-v11/index.motion.json     |  15 +
+ .../marca-salao/ns001-hf-v11/narration-pt-br.txt   |  17 ++
+ .../ns001-hf-v11/vendor/ARIMO-LICENSE.txt          |  93 ++++++
+ .../vendor/arimo-latin-400-normal.woff2            | Bin 0 -> 11456 bytes
+ .../vendor/arimo-latin-700-normal.woff2            | Bin 0 -> 11484 bytes
+ .../marca-salao/ns001-hf-v11/vendor/gsap.min.js    |  10 +
+ tenants/marca-salao/guardrails.json                |   3 +-
+ .../marca-salao-ns-001-hf-v11.video-request.json   |  80 ++++++
+ tools/tests/test_tenant_contracts.py               |   2 +
+ 28 files changed, 1336 insertions(+), 1 deletion(-)

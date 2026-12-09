@@ -1,0 +1,43 @@
+{
+  "runId": "42f9e215-3c8b-439c-b7b7-42623756ab35",
+  "sessionId": "d8804254-af6a-45af-bc14-6303345c1a74",
+  "taskId": "none",
+  "attemptId": "1",
+  "kind": "agendada-qoder03-exec8",
+  "result": "CIRCUIT_OPEN",
+  "verdict": "Suspensao logica da secao 11 aplicada por este run: 2a execucao consecutiva (exec7 05:49Z e exec8 07:44Z) com a MESMA causa impeditiva e zero evidencia nova. backlog-next devolveu NO_ELIGIBLE_WORK com counts identicos aos runs 3/5/7. Nenhum trabalho iniciado: a fila esta atras de portoes do titular (N.4 e N.5 em awaiting_validation, 32 itens authorization=proposed, cadeia O/R/S/T truncada por Q).",
+  "selected": "nenhum (backlog-next NO_ELIGIBLE_WORK; nada foi eleito, nenhuma transicao feita, nenhum teste ou render executado)",
+  "gate": "gate-check CLEAR (circuito CLOSED, opens 0, closedAt 07/12 20:14:27Z); atestacao att-3c9179cc2dfb33e0ec22f62c valida ate 08/12 21:11:58Z, observada 07/12 21:11:58Z",
+  "domain": "domain-check CLEAR blockingCount 0; qoder_cron AUSENTE (sondagem unica: so qmind scheduled_task e qca deployment, nenhuma chamada); nenhuma porta em escuta (nada em 8000-8999/3000/5173); list_chat_sessions 14 itens, nenhum running (30051992 agora ready); trava orfa RUN.lock.orphan-2026-12-07T1111Z.txt preservada, nao bloqueante",
+  "lock": "ACQUIRED 07:44:03.746Z (7 campos, contractProblems [], sha 0d85c786); HEARTBEATED 07:47Z; liberada no fim via lock-release, nenhum rm",
+  "backlog": "VALID 43 itens, problems []: 6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated; mtime inalterado desde 07/12 22:15:06Z",
+  "breaker": "breaker-record --outcome blocked registrado (causa, estado relevante, classe estacao, acao exigida); circuit.state da ferramenta permanece CLOSED opens 0 porque fingerprint() digere relevantState e torna threshold 2 inalcancavel (lacuna medida e reportada pelo run 7); nenhum --threshold alterado, nenhum registro duplicado; BLOQUEIO-SISTEMICO.md do run 5 mantido como documento UNICO, apenas acrescido das confirmacoes exec7/exec8 sem duplicar arquivo",
+  "station": "Escritorio | fetch origin --prune ok, sem pull/reset/clean/stash/troca de branch; HEAD r42 1b2cdbe com ZERO commits desde 05:49Z (git log --since vazio); origin/main 6568f5f; main local 252 atras",
+  "achados": [
+    "as 4 alteracoes locais preexistentes da worktree seguem preservadas e SEM commit: +31/-0 (platform/src/preset-media-verify.ts +11, platform/tests/preset-media-verify.test.ts +20) e os dois scripts nao rastreados ci_studio_preset_flow_ui_proof.py / ci_studio_preset_negative_proof.py",
+    "evidencia de N.4 mora aninhada na worktree (.workspace/worktrees/r42/.workspace/.../2026-12-07T2212Z-N4-fluxo-operacional-ui.md, 9642 bytes, existe) = fora do Git e em risco em qualquer git worktree remove",
+    "vigias de sessoes anteriores seguem vivos nesta estacao (bash.exe PID 4972 e 20008) escrevendo somente .workspace/tmp/r42/watch/n.prev.new; nenhuma outra escrita concorrente no dominio desde 05:49Z",
+    "armadilha de medicao confirmada: find -newermt com rotulo UTC devolveu falso vazio porque o interpretou em horario local (UTC-3); a medicao foi refeita com o corte local correto"
+  ],
+  "evidence": [
+    ".workspace/logs/qoder-foundation/runs/2026-12-08T0748Z-nada-a-fazer.md",
+    ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md",
+    ".workspace/tmp/qoder02/domain-check-run8.json",
+    ".workspace/tmp/qoder02/lock-acquire-run8.json",
+    ".workspace/tmp/qoder02/backlog-next-run8.json",
+    ".workspace/tmp/qoder02/state-write-run8.json"
+  ],
+  "testsRun": [],
+  "head": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+  "commitado": false,
+  "experimental": {
+    "sessao": "d8804254 (hook desta execucao; identidade distinta de todos os runs anteriores)",
+    "identidade": "sessionId do hook + runId novo gerado neste run",
+    "checkpoint": "state-write WRITTEN com ownership verified, prevKept true, revalidated true, sha 3dde44b9",
+    "permissoes": "Auto Approval; nenhuma chamada fora do escopo; nenhuma escrita em automacoes; taskflow_attach nao usado",
+    "portas": "nenhuma porta aberta por este run; nenhuma em escuta no fim",
+    "trava": "adquirida 07:44:03Z, heartbeat 07:47Z, liberada no fim (existsSyncAfter registrado)",
+    "tempo": "07:40:18Z primeira medicao ate ~07:55Z fechamento",
+    "consistencia-backlog": "VALID antes e depois da selecao; 43 itens; nenhum JSON editado a mao"
+  }
+}

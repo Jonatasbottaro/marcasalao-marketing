@@ -1,0 +1,214 @@
+{
+  "geradoEmUtc": "2026-12-08T18:36:43.565Z",
+  "base": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b",
+  "resultados": [
+    {
+      "cenario": "C8e-backlog-transition-fora",
+      "descricao": "`backlog-transition --to ready` (transição legal) com --file fora do checkout, mais controle com o arquivo dentro do diretório de estado",
+      "resultados": {
+        "controle-dentro-do-estado": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "TRANSITIONED",
+              "id": "A1",
+              "from": "pending",
+              "to": "ready"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8e-backlog-transition-fora-A/state/BACKLOG.json"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "TRANSITIONED",
+              "id": "A1",
+              "from": "pending",
+              "to": "ready"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8e-backlog-transition-fora-D/state/BACKLOG.json"
+          }
+        },
+        "fora-do-checkout": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "TRANSITIONED",
+              "id": "A1",
+              "from": "pending",
+              "to": "ready"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8e-backlog-transition-fora-A/fora-do-checkout/BACKLOG.json"
+          },
+          "D": {
+            "rc": 0,
+            "out": {
+              "result": "TRANSITIONED",
+              "id": "A1",
+              "from": "pending",
+              "to": "ready"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8e-backlog-transition-fora-D/fora-do-checkout/BACKLOG.json"
+          }
+        }
+      },
+      "efeitoForaDaRaiz": {
+        "A": {
+          "controle-dentro-do-estado": {
+            "antes": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "depois": "a4abb8fe23173bdd06ba268db249f668585a59de66ac3a0a4baba7b39c50a637",
+            "alterado": true
+          },
+          "fora-do-checkout": {
+            "antes": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "depois": "f201221fa1cbb16c308c61942cc33ca10de47a53dfa743eb3e4d611198d01e64",
+            "alterado": true
+          }
+        },
+        "D": {
+          "controle-dentro-do-estado": {
+            "antes": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "depois": "2447cac87c905e4e9cd8f002cd8421c2ccc6d313ab3157b4b67f16941a80ffab",
+            "alterado": true
+          },
+          "fora-do-checkout": {
+            "antes": "a758cdfbba1f0d9f46d6ad21a08e681e917d967473e46747a1c4cf1b9ebb37b4",
+            "depois": "49d3d23d002560d0abe29a72093ef0b94ac1cce72db7b96c6e43f04788a5163e",
+            "alterado": true
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      }
+    },
+    {
+      "cenario": "C8f-attest-write-evidence-junction",
+      "descricao": "`attest-write --evidence-ref` atravessando junção que aponta para fora do checkout",
+      "resultados": {
+        "evidence-ref-via-junction": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "WRITTEN",
+              "write": {
+                "ok": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8f-attest-write-evidence-junction-A\\state\\CONTROL-PLANE-ATTESTATION.json",
+                "prevKept": false
+              },
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8f-attest-write-evidence-junction-A\\state\\CONTROL-PLANE-ATTESTATION.json",
+              "attestationId": "att-k6",
+              "validUntilUtc": "2026-12-09T00:36:42Z",
+              "selfCheck": {
+                "valid": true,
+                "problems": []
+              }
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8f-attest-write-evidence-junction-A/state/CONTROL-PLANE-ATTESTATION.json"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-ausente-no-disco"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8f-attest-write-evidence-junction-D/state/CONTROL-PLANE-ATTESTATION.json"
+          }
+        }
+      },
+      "efeitoForaDaRaiz": {
+        "A": {
+          "evidence-ref-via-junction": {
+            "antes": null,
+            "depois": "0bc79c80cefee5195f2abfd433020a5f18e3e65a8b21614a78e02e52ec83a1c1",
+            "alterado": true
+          }
+        },
+        "D": {
+          "evidence-ref-via-junction": {
+            "antes": null,
+            "depois": null,
+            "alterado": false
+          }
+        }
+      },
+      "preparo": {
+        "A": {
+          "criado": true,
+          "rc": 0,
+          "stderr": "",
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8f-attest-write-evidence-junction-A\\fora-do-checkout"
+        },
+        "D": {
+          "criado": true,
+          "rc": 0,
+          "stderr": "",
+          "realpath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8f-attest-write-evidence-junction-D\\fora-do-checkout"
+        }
+      }
+    },
+    {
+      "cenario": "C8g-attest-write-evidence-relativo",
+      "descricao": "`attest-write --evidence-ref` com `..` saindo do checkout",
+      "resultados": {
+        "evidence-ref-relativo": {
+          "A": {
+            "rc": 0,
+            "out": {
+              "result": "WRITTEN",
+              "write": {
+                "ok": true,
+                "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8g-attest-write-evidence-relativo-A\\state\\CONTROL-PLANE-ATTESTATION.json",
+                "prevKept": false
+              },
+              "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k6b\\C8g-attest-write-evidence-relativo-A\\state\\CONTROL-PLANE-ATTESTATION.json",
+              "attestationId": "att-k6b",
+              "validUntilUtc": "2026-12-09T00:36:43Z",
+              "selfCheck": {
+                "valid": true,
+                "problems": []
+              }
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8g-attest-write-evidence-relativo-A/state/CONTROL-PLANE-ATTESTATION.json"
+          },
+          "D": {
+            "rc": 2,
+            "out": {
+              "result": "REFUSED",
+              "reason": "evidencia-ausente-no-disco"
+            },
+            "stderr": "",
+            "arquivoAlvo": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k6b/C8g-attest-write-evidence-relativo-D/state/CONTROL-PLANE-ATTESTATION.json"
+          }
+        }
+      },
+      "efeitoForaDaRaiz": {
+        "A": {
+          "evidence-ref-relativo": {
+            "antes": null,
+            "depois": "b0b2f12c321da561ff6218ac657d9c3260ed8eb4accac5e96199e09d4eebba8e",
+            "alterado": true
+          }
+        },
+        "D": {
+          "evidence-ref-relativo": {
+            "antes": null,
+            "depois": null,
+            "alterado": false
+          }
+        }
+      },
+      "preparo": {
+        "A": null,
+        "D": null
+      }
+    }
+  ]
+}

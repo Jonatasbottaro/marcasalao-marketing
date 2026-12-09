@@ -1,0 +1,348 @@
+diff --git a/docs/README.md b/docs/README.md
+index c00648b..75aed0c 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -122,6 +122,8 @@ Fontes: [../platform/README.md](../platform/README.md) e
+ | Backlog e critérios de aceite | [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) | Propostas nunca como implementação |
+ | CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | 6 workflows reais + checklist de PR |
+ | Retomada entre sessões/estações | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
++| Continuidade de automação (mecanismo portável) | [continuidade/README.md](continuidade/README.md) | Contrato, inventário versionável, migração/rollback do driver de continuidade; plano preparado, nenhuma fase de migração executada |
++| Operação QODER multiestação | [operacao/QODER-RUNBOOK.md](operacao/QODER-RUNBOOK.md) | P1–P15: raiz, trava viva, disparo agendado, atestação, plano preso, limpeza; runbook não autoriza nada |
+ | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens reconferidas na base deste índice |
+ | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
+ | Operação do Studio (CLI + painel + ZIP) | [../tools/produce/README.md](../tools/produce/README.md) | Inclui multiformato, cortes, Motion, biblioteca |
+diff --git a/docs/arquitetura-fabrica.md b/docs/arquitetura-fabrica.md
+index a7449ae..db7164b 100644
+--- a/docs/arquitetura-fabrica.md
++++ b/docs/arquitetura-fabrica.md
+@@ -423,17 +423,17 @@ python tools/executive_summary.py --tenant <id> --week 3
+ #   o portal de revisão passa a exibir o digest por tenant
+ 
+ # 23. Suíte Python particionada (Etapa 13 / 13.1) — faixas mutuamente exclusivas
+-python tools/run_tests.py --smoke --json   # loop de dev: 25 modulos, sem contratos pesados
+-python tools/run_tests.py --fast --json    # gate oficial: 29 modulos, sem render
+-python tools/run_tests.py --render --json  # testes que usam FFmpeg/FFprobe (22 modulos)
+-python tools/run_tests.py --all --json     # fast + render (51 modulos)
++python tools/run_tests.py --smoke --json   # loop de dev: 42 modulos, sem contratos pesados
++python tools/run_tests.py --fast --json    # gate oficial: 46 modulos, sem render
++python tools/run_tests.py --render --json  # testes que usam FFmpeg/FFprobe (25 modulos)
++python tools/run_tests.py --all --json     # fast + render (70 modulos)
+ ```
+ 
+ Para cadastrar um novo nicho/tenant, siga [docs/guia-novo-nicho.md](guia-novo-nicho.md) (estrutura, schemas, fixture, campanha, validação e render em menos de 10 minutos).
+ 
+ ## 5. Testes e CI
+ 
+-Suíte consolidada da fábrica — **51 módulos em 4 faixas** (`smoke` 25, `fast` 29, `render` 22, `all` 51; contagem de módulos verificada em `tools/run_tests.py:61-134` na base `05ca7fa`, 22/11/2026), executada no CI (`.github/workflows/local-render-validation.yml`) em `ubuntu-latest` e `windows-latest`. O workflow roda, após compilar `platform/` (`npm run build && npm test`): (1) a verificação única `python tools/release_check.py --skip-ts --json`, que orquestra higiene Git + `autoPublish: false`, contratos (5 tenants), editorial `--all --strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (**8 domínios**), empacotamento, a suíte particionada (`--fast`) e a suíte E2E; e (2) a suíte `unittest` canônica da fábrica, o `discover -s tests/e2e` e um laço com `REQUIRE_RENDER=1` sobre todos os `tools/tests/test*.py`. Os módulos também são apanhados pela descoberta `python -m unittest discover -s tools/tests -v`:
++Suíte consolidada da fábrica — **51 módulos em 4 faixas** (`smoke` 25, `fast` 29, `render` 22, `all` 51; contagem de módulos verificada em `tools/run_tests.py:61-134` na base `05ca7fa`, 22/11/2026; bandas atuais medidas em [§5.1](#51-matriz-de-execução-da-suíte-etapa-131)), executada no CI (`.github/workflows/local-render-validation.yml`) em `ubuntu-latest` e `windows-latest`. O workflow roda, após compilar `platform/` (`npm run build && npm test`): (1) a verificação única `python tools/release_check.py --skip-ts --json`, que orquestra higiene Git + `autoPublish: false`, contratos (5 tenants), editorial `--all --strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (**8 domínios**), empacotamento, a suíte particionada (`--fast`) e a suíte E2E; e (2) a suíte `unittest` canônica da fábrica, o `discover -s tests/e2e` e um laço com `REQUIRE_RENDER=1` sobre todos os `tools/tests/test*.py`. Os módulos também são apanhados pela descoberta `python -m unittest discover -s tools/tests -v`:
+ 
+ ```bash
+ python -m unittest \
+@@ -466,10 +466,19 @@ As quatro faixas são **mutuamente exclusivas** na CLI; combinar duas retorna ex
+ 
+ | Faixa | Composição | Módulos | Uso recomendado |
+ | --- | --- | --- | --- |
+-| `--smoke` | `fast` menos `HEAVY_CONTRACT_MODULES` | 25 | loop de desenvolvimento iterativo e pré-commit local |
+-| `--fast` | unitários e de contrato, sem render — **gate oficial** | 29 | gate 8 de `release_check.py`; CI sem FFmpeg |
+-| `--render` | módulos que renderizam via FFmpeg/FFprobe | 22 | validar o pipeline de mídia com as ferramentas portáteis instaladas |
+-| `--all` | `fast` + `render` | 51 | bateria integral antes de release |
++| `--smoke` | `fast` menos `HEAVY_CONTRACT_MODULES` | 43 | loop de desenvolvimento iterativo e pré-commit local |
++| `--fast` | unitários e de contrato, sem render — **gate oficial** | 47 | gate 8 de `release_check.py`; CI sem FFmpeg |
++| `--render` | módulos que renderizam via FFmpeg/FFprobe | 25 | validar o pipeline de mídia com as ferramentas portáteis instaladas |
++| `--all` | `fast` + `render` | 72 | bateria integral antes de release |
++
++**Contagem medida em 08/12/2026 (MKT-FINAL-00B, Etapa K.11)** [medido] **(bandas atuais da Etapa L: `smoke` 43, `fast` 47, `render` 25 — ver parágrafos após a lista)**: `smoke` 41, `fast` 45, `render` 25, `all` 70, `unclassified` 0 e `absent` 0, por `run_tests.partition_modules("<checkout>")` na branch `integration/qoder-continuity`. As 11 suítes de continuidade (3 do runner/esquemas + 8 do driver portável) entraram em `FAST_MODULES` nessa data: a partição é fechada, então **sem classificação o runner oficial terminava com exit 2** e o gate 8 de `release_check.py` reprovaria antes de rodar qualquer teste. Nenhuma delas entrou em `HEAVY_CONTRACT_MODULES`, porque o critério dessa lista é **mecanismo** (sandbox Git completo, ponte Node/MCP, servidor HTTP local) e não duração: a varredura dos 11 módulos não achou FFmpeg/FFprobe, `http.server`/`socketserver` nem Node, e as chamadas a `git` são só de leitura (`rev-parse`, `cat-file -t`, `status --porcelain`). Custo medido nesta estação: 189 casos em 59,8 s somados, máximo de 18,6 s em um módulo.
++
++**Etapa L (08/12/2026)** acrescentou duas suítes ao contrato, ambas sem mídia, sem servidor HTTP e sem Node: `tools/tests/test_qoder_continuity_posse.py` (6 casos, 3,2 s em módulo isolado) e `tools/tests/test_qoder_continuity_mutua.py` (5 casos de concorrência entre processos, 4,1 s). A partição fechada foi medida antes e depois de classificar a segunda: com ela fora de `FAST_MODULES`, `run_tests.py --fast` termina **exit 2 com stdout de 0 bytes** e stderr `modulos sem classificacao em FAST_MODULES/RENDER_MODULES: test_qoder_continuity_mutua`; classificada, a partição passa de smoke 42 / fast 46 / unclassified 1 para **smoke 43 / fast 47 / render 25 / unclassified 0 / absent 0** [medido]. Bandas re-medidas depois das duas entradas: **smoke 43 módulos / 661 casos (654 ok, 0 falhas, 0 erros, 7 pulados), exit 0, 160,8 s** e **fast 47 módulos / 714 casos (701 ok, 0 falhas, 5 erros de estação em `test_studio_connections`, 8 pulados), exit 1, 307,8 s**. As 13 suítes de continuidade somam **200 casos** (196 ok, 0 falhas, 0 erros, 4 pulados) em **67,5 s** num processo único, e 74,2 s de parede somando os 13 processos [medido].
++
++A tabela acima estava **defasada antes** desta mudança (25/29/22/51 contra 30/34/25 reais na base `6568f5f`) [medido]: as entradas de `test_studio_readiness`, `test_ci_workflows` e `test_studio_ui_sync` nunca foram refletidas aqui. O valor travado por teste é
++`tools/tests/test_run_tests.py::test_31_fast_preserva_47_modulos_e_smoke_43` — o nome acompanha a banda em
++cada entrada (smoke/fast: 30/34 no HEAD `6568f5f`, 41/45 na K.11, 42/46 na L.1, 43/47 na L.2) **[medido:
++`git show HEAD:tools/tests/test_run_tests.py`]**, que registra a causa de cada alteração de banda.
+ 
+ `HEAVY_CONTRACT_MODULES` são os 4 módulos que **não renderizam mídia** mas dominam o tempo do gate completo, por criarem sandboxes Git completos, inicializarem ponte Node/MCP ou subirem servidores HTTP locais: `test_release_audit`, `test_studio_mcp`, `test_studio_connections`, `test_editorial_qa`. Eles permanecem em `fast` (o gate oficial continua cobrindo esses contratos) e ficam fora de `smoke`.
+ 
+diff --git a/docs/contexto/ESTADO-ATUAL.md b/docs/contexto/ESTADO-ATUAL.md
+index 59583f1..54cd84c 100644
+--- a/docs/contexto/ESTADO-ATUAL.md
++++ b/docs/contexto/ESTADO-ATUAL.md
+@@ -10,6 +10,134 @@ nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cab
+ são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
+ foram escritas.
+ 
++## MKT-FINAL-00B — K.10/K.11/K.12 + Etapa L: continuidade portável versionada, runner oficial, runbook verificado, posse e exclusão mútua da trava (08/12/2026)
++
++**Onde está o trabalho:** branch local `integration/qoder-continuity` em `6568f5f` (base == ponta
++da `main` da época), checkout isolado em `<RAIZ>/.workspace/worktrees/f00c`. **Nada foi commitado
++nem enviado** [medido 08/12/2026 (após a Etapa L): `git status --porcelain --untracked-files=all` → 30 arquivos `??` + 8 ` M`;
++`git status --short -- .github` vazio]. Push, merge na main, PR, alteração de workflow, deploy e
++reativação de automação permanecem proibidos pela missão; a autorização de commit é do titular.
++
++1. **K.10 — infraestrutura versionável criada.** 2 módulos (`tools/qoder_continuity.py`,
++   `tools/continuity_runner.py`), 9 schemas em `schemas/`, 11 suítes em `tools/tests/` (189 casos),
++   a fixture `tools/tests/fixtures/control-plane.sintetico.json` e 5 documentos
++   (`docs/continuidade/{README,CONTRATO-CONTINUIDADE,INVENTARIO-VERSIONAVEL,MIGRACAO-E-ROLLBACK}.md`
++   + `docs/operacao/QODER-RUNBOOK.md`), indexados em `docs/README.md` §3 e
++   `docs/governanca/MAPA-DOCUMENTAL.md` §16. Nenhum dos dois módulos existia em HEAD
++   (`git ls-files` → 0): a consolidação cria, não sobrepõe [medido].
++2. **Clone limpo provado por fixture.** `test_qoder_continuity_clone_limpo.py` monta um checkout
++   falso sob o TMPBASE da suíte, copia só o manifesto e conduz driver e runner a partir dele:
++   recusa `plano-de-controle-incompleto` sem inventar UUID, resolve a raiz do clone, grava relatório
++   conforme o schema do próprio clone e não escreve fora do sandbox. 14/14 OK [medido].
++3. **K.11 — integração ao runner oficial.** As 11 suítes entraram em `FAST_MODULES` de
++   `tools/run_tests.py`. Causa: a partição é **fechada** — antes da classificação,
++   `python tools/run_tests.py --fast` terminava com **exit 2** citando os 11 módulos órfãos (stdout
++   vazio), e `test_run_tests.py` dava 2 falhas + 2 erros em 47 casos [medido]. Depois: 47/47 OK e
++   partição real `fast` **45** / `smoke` **41** / `render` 25 / `all` 70, `unclassified` 0,
++   `absent` 0 [medido].
++4. **Nenhuma suíte de continuidade entrou em `HEAVY_CONTRACT_MODULES`.** O critério daquela lista é
++   mecanismo (sandbox Git completo, ponte Node/MCP, servidor HTTP local), não duração. Varredura dos
++   11 módulos: nenhum FFmpeg/FFprobe, nenhum `http.server`/`socketserver`, nenhum Node; as chamadas a
++   `git` são só de leitura e `test_ctx20` assere HEAD e árvore rastreada inalterados durante a suíte
++   [lido]. Custo medido na estação: 189 casos em 59,8 s somados, maior módulo 18,6 s — contra 121,0 s
++   de `test_release_audit`, um dos quatro pesados [medido].
++5. **Contagem travada por teste atualizada com causa.** `test_run_tests.py::test_31` passa a
++   `fast` 45 / `smoke` 41, com comentário datado no padrão N-001/N-003/I-016. A matriz de
++   `docs/arquitetura-fabrica.md` §5.1 foi corrigida e registrava **25/29/22/51** quando o código já
++   tinha **30/34/25** na base `6568f5f` — defasagem anterior a esta missão, agora medida e escrita
++   [medido].
++6. **CI sem alteração de workflow.** Nenhum arquivo em `.github/` mudou [medido]. As suítes já eram
++   alcançadas pelo laço `for test_file in tools/tests/test*.py` de
++   `local-render-validation.yml:178`; com a classificação passam a valer também no gate 8 de
++   `release_check.py` (`run_tests.py --fast`), que é o passo "Verificacao unica de release" do mesmo
++   workflow [lido].
++7. **Banda de estação, não de código.** Executadas isoladamente nesta máquina, `test_editorial_qa`
++   devolve 1 falha, `test_studio_connections` 5 erros e `test_studio_mcp` coleta 0 testes — ambiente
++   sem `platform/dist` e dependências de Node, independente da classificação [medido].
++
++8. **K.12 — runbook verificado contra o módulo, não contra a memória.** Os 15 procedimentos exigidos
++   pela missão foram mapeados em `docs/operacao/QODER-RUNBOOK.md` §P0 e os novos §P16–§P24 cobrem clone
++   limpo, plano de controle da estação, execução das suítes, execução em worktree, comparação entre
++   drivers, checkpoint, histórico legado, ciclo da trava e circuito. Cada comando foi **executado** em
++   sandbox (`<RAIZ>/.workspace/tmp/k12/state/`), nunca contra o estado vivo [medido]. Duas correções
++   saíram daí: (a) o §P6 afirmava `state-write ACCEPTED` com "ownership verified" — o marcador não
++   existe no módulo (zero ocorrências de `ACCEPTED` em `tools/qoder_continuity.py`) e a posse só é
++   verificada com `--lock-root`; (b) `tools/qoder_continuity.py:2033` declarava `prog="qf.py"`, o mesmo
++   nome do mecanismo legado, deixando as duas saídas de uso indistinguíveis — corrigido para
++   `qoder_continuity.py` e as suítes então existentes reexecutadas depois disso: 236 casos, 0 falhas, 0 erros,
++   4 pulados, 68,9 s [medido; contagem histórica da K.11 — depois da Etapa L o conjunto é 13 suítes e 200
++   casos, item 9 abaixo]. Comparação medida dos dois drivers: legado 20 subcomandos, portável 23
++   (`root-audit`, `history-verify`, `closure-status` são exclusivos do portável; nenhum existe só no
++   legado) [medido]. Varredura de identidade no runbook: 0 ocorrências de hostname, usuário, token ou
++   caminho absoluto de máquina [medido].
++
++9. **Etapa L — hardening da posse da trava.** A cobertura por subcomando mostrou `lock-heartbeat` sem
++   nenhum teste e `attest-revoke` exercitado só por schema **[medido: `logs/mkt-final-00/l/
++   cobertura-subcomandos.json`]**. Lendo o código: `cmd_lock_heartbeat` e `cmd_lock_release` guardavam
++   apenas `runId`, que o próprio `lock-status` publica — qualquer sessão que lesse a trava alheia podia
++   renová-la ou removê-la. Ciclo red-green completo: sonda manual (intruso obteve `HEARTBEATED` e
++   `RELEASED`), suíte nova `tools/tests/test_qoder_continuity_posse.py` com 6 casos vermelhos, correção
++   para o par `(sessionId, runId)` com recusa `NOT_OWNER` + exit 2 e byte a byte inalterado, 6/6 OK
++   **[medido]**. Os dois chamadores de `lock-release` nas suítes foram atualizados
++   (`test_qoder_continuity.py:1056`, `test_qoder_continuity_contabilidade.py:202-203`); o driver legado
++   `<RAIZ>/.workspace/logs/qoder-foundation/continuity/qf.py` — o mecanismo A em produção, fora do
++   Git — tem a mesma lacuna e mantém a assinatura de um argumento só (`:1334` e `:1336` aceitam
++   apenas `--run-id`); **não** foi alterado, porque a autorização cobre o mecanismo portável e mexer
++   no driver vivo é decisão do titular. Bandas
++   re-medidas depois de entrar também a suíte de exclusão mútua: `smoke` 43 / `fast` 47 / `render` 25 /
++   `all` 72, `unclassified` 0, `absent` 0; as 13 suítes de continuidade somam 200 casos (196 ok, 0 falhas,
++   0 erros, 4 pulados) em 67,5 s de processo único e, com `test_run_tests`, 14 módulos e 247 casos em
++   69,5 s **[medido]**. Antes de classificar a suíte nova, a recusa foi medida: `run_tests.py --fast` →
++   exit 2, stdout vazio, stderr citando `test_qoder_continuity_mutua` **[medido]**.
++10. **Etapa L — exclusão mútua da trava sob concorrência.** Nenhuma suíte citava `RUN.lock.guard`
++   **[medido: grep = 0 ocorrências em `tools/tests/` antes da Etapa L]**; a exclusão mútua era afirmada
++   pelo contrato e nunca medida. `tools/tests/test_qoder_continuity_mutua.py` executa os comandos como
++   processos separados de verdade: 8 aquisição simultâneas → 1 `ACQUIRED` + 7 `HELD_BY_OTHER` (exit 0×1,
++   exit 2×7) com `RUN.lock` contendo as sete chaves, cada uma uma vez; 2 reivindicantes de trava órfã →
++   1 `CLAIMED` + 1 recusa e exatamente 1 `RUN.lock.orphan-*` com o sha256 da trava derrubada; 4 heartbeats
++   de intruso em corrida com o dono → 4 `NOT_OWNER` + 1 `HEARTBEATED`. Dois mutantes provaram que a suíte
++   tem dente: sem `@guarded` em `cmd_lock_acquire` com janela de 0,5 s, MU-04 fica vermelha com
++   `['CLAIMED','CLAIMED']` — dois donos em memória, **um** no disco (`runId: RUN-X1`), com a trava do
++   primeiro reivindicante **substituída sem arquivamento** e sem o `RUN.lock.guard` chegar a existir; no
++   candidato real a mesma corrida dá `['CLAIMED','HELD_BY_OTHER']` e o guard presente. Com a posse
++   revertida ao critério de `runId` sozinho, MU-05 fica vermelha com 4 `HEARTBEATED`, junto com POS-06
++   **[medido: `logs/mkt-final-00/l/mutantes-evidencia.log` + `.workspace/tmp/l/sonda_mutacao_guard.py`,
++   `sonda_mutante_posse.py`]**. Descoberta
++   colateral, não corrigida nesta etapa: o `suggestedRoot` da recusa `raiz-operacional-duplicada` troca só a
++   primeira ocorrência de `.workspace/` e devolve um caminho com `.workspace/.workspace/` (cosmético; a
++   recusa em si está correta e é o gate F22). A correção não enfraquece proteção alguma: só acrescenta
++   exigência de identidade, e nenhuma allowlist, workflow ou automação foi tocada
++   [medido: `git status --short -- .github` vazio].
++
++11. **Etapa M — migração do driver ativo tentada e bloqueada por fato medido.** As cinco precondições do
++   item foram conferidas uma a uma: P1 QODER-03 pausada **confirmada** (`enabled:false`,
++   `pauseReason:"manual"`, `nextRunAt:null`, `revision:2` e `updatedAt` 16:31:07Z idênticos em duas
++   leituras de `qoder_cron list`) **[medido]**; P2 sem execução concorrente **confirmada com ressalva**
++   (nenhum `python.exe`, nenhuma porta 8800-8899/5173/3000 em escuta, ≥14 h sem escrita em área
++   operacional); P3 sem trava viva **confirmada** (`lock-status present:false`, só os `RUN.lock.guard` de
++   1 byte); P4 schemas compatíveis **confirmada** (8 comandos somente-leitura com exit 0 sobre cópia byte a
++   byte do estado vivo, vereditos idênticos aos do legado); **P5 NÃO confirmada** — não existe
++   `control-plane.json` no diretório operacional e a atestação venceu em `2026-12-08T21:11:58Z`, lida ~53
++   min depois (`attest-verify INVALID`, `domain-check BLOCKED` com `blockingCount:1`) **[medido]**. **A
++   migração não foi executada**: renovar atestação é competência exclusiva do supervisor interativo e o
++   gate M0 continua aberto. O que a etapa entrega é (a) **backup verificável** de 47 arquivos com
++   `MANIFEST.json` (`sha256` + `mtimeUtc`, re-hash e `filecmp` → 0 falhas) em
++   `<RAIZ>/.workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/`; (b) **ensaio de migração +
++   rollback em sandbox** montado a partir do backup, com `paridade_com_baseline:true`, sha restaurado a
++   `6f06639a…` e os 47 arquivos do vivo com **0 divergências**; (c) `control-plane.json` pronto em sandbox
++   e **deliberadamente não instalado**; (d) cinco achados para M3, incluindo `history-verify OK` com
++   `comparados:0` sobre histórico v1 e `closure-status` exigindo carimbo que o legado nunca escreveu
++   **[medido]**. Nada do ambiente operacional foi alterado: driver `6f06639a…` intacto, mtimes do estado
++   idênticos, `.github/` vazio, nenhuma automação tocada **[medido]**. Detalhe em
++   `docs/continuidade/MIGRACAO-E-ROLLBACK.md` §7 e no registro de bancada
++   `<RAIZ>/.workspace/logs/mkt-final-00/M-MIGRACAO-BLOQUEADA.md` (local à estação, não sincroniza).
++
++Evidência de execução (não versionável): `<RAIZ>/.workspace/logs/mkt-final-00/K10-CONSOLIDACAO-E-VERSIONAMENTO.md`
++e `.../K11-INTEGRACAO-RUNNER.md`; traços da execução da K.12 em `.../k12/` (`ciclo-lock.log`, `ciclo2.log` a `ciclo6.log`). Migração do driver ativo **não foi executada** (re-medido 08/12: `RUN-HISTORY.jsonl` com 12 linhas,
++maior sequência limpa 2 e cauda `CIRCUIT_OPEN` às 08/12 07:49:12Z; atestação do plano vencida às
++21:11:58Z; `control-plane.json` inexistente no diretório operacional) [medido]; ver
++`docs/continuidade/MIGRACAO-E-ROLLBACK.md` §7.
++
+ ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
+ 
+ 1. **PR #56 mesclada** pelo titular (autorização específica) em 2026-12-05T20:58:58Z como
+diff --git a/docs/governanca/MAPA-DOCUMENTAL.md b/docs/governanca/MAPA-DOCUMENTAL.md
+index a057f48..2fa640f 100644
+--- a/docs/governanca/MAPA-DOCUMENTAL.md
++++ b/docs/governanca/MAPA-DOCUMENTAL.md
+@@ -315,3 +315,26 @@ Nenhum documento existente foi movido; contradições receberam nota datada sem
+ registro original. Dumps Crashpad, patch temporário do env.sh (worktree i015), logs e a
+ entrega demo permanecem em `.workspace/` — **não sincronizam por Git**; preservação e
+ descarte exigem autorização do titular.
++
++## 16. Adendo — MKT-FINAL-00: família de continuidade de automação (08/12/2026)
++
++Consolidação documental do mecanismo de continuidade (K.10), na branch
++`integration/qoder-continuity` (worktree `<RAIZ>/.workspace/worktrees/f00c`, base `6568f5fe`).
++Entrada canônica: [../continuidade/README.md](../continuidade/README.md).
++
++| Caminho | Finalidade | Categoria | Situação | Observação |
++| --- | --- | --- | --- | --- |
++| `docs/continuidade/README.md` | Índice da família e mapa das peças | propria | **novo/vigente na branch** | descritivo, não autorizativo |
++| `docs/continuidade/CONTRATO-CONTINUIDADE.md` | Contrato técnico: raiz, confinamento, plano de controle, schemas, enums, transições, trava, breaker, histórico v2, atestação, exit codes, equivalência entre drivers | propria | **novo/vigente na branch** | âncoras por linha de `tools/qoder_continuity.py`; se divergir, código e schema vencem |
++| `docs/continuidade/INVENTARIO-VERSIONAVEL.md` | O que é versionável × estado de estação, com a varredura de proibidos e as exceções medidas | propria | **novo/vigente na branch** | registra que `.workspace/devlogs/` tem 19 arquivos versionados apesar do exclude |
++| `docs/continuidade/MIGRACAO-E-ROLLBACK.md` | Fases M0–M6, compatibilidade de formato, rollback por cenário, janela de risco | propria | **novo/vigente na branch** | plano **preparado**; M0 não fechou, migração não executada |
++| `docs/operacao/QODER-RUNBOOK.md` | P1–P15 de operação multiestação | propria | **novo/vigente na branch** | substitui o candidato que vivia só em `.workspace/logs/qoder-context/staging/` |
++| `tools/qoder_continuity.py`, `tools/continuity_runner.py` | Mecanismo portável e runner de suítes | tecnica | novo na branch | stdlib puro; sem `jsonschema`, sem `git` no PATH |
++| `schemas/qoder-foundation-*.schema.json`, `schemas/qoder-continuity-runner-report.schema.json` | Nove schemas de contrato (draft-07, subset autovalidável) | tecnica | novo na branch | geradas a partir de documentos realmente emitidos pelo driver |
++| `tools/tests/test_qoder_continuity*.py`, `tools/tests/test_continuity_*.py`, `tools/tests/fixtures/control-plane.sintetico.json` | Suítes de contrato e fixture sintética | tecnica | novo na branch | nenhuma chama de produção; identificadores prefixados `SINTETICO-` |
++| `.workspace/logs/qoder-foundation/**`, `.workspace/tmp/qoder02/**`, `.workspace/logs/qoder-context/**` | Mecanismo legado, estado vivo, handoffs de missão | externa | **não versionável** | sessão/job IDs, trava viva, atestação host-vinculada; ficam fora do Git por desenho |
++
++Nenhum documento anterior foi movido nem reescrito retroativamente. O runbook que existia apenas em
++staging foi **reescrito** para o layout oficial, com as duas afirmações de estado já superadas
++removidas (`docs/operacao/` existe no HEAD; a família passa a ser versionável) e com os
++referenciais pendentes a "doc 05/06/10/15" substituídos pelos documentos versionados desta pasta.
+diff --git a/docs/guia-operacional-titular.md b/docs/guia-operacional-titular.md
+index 41ac756..666ffa8 100644
+--- a/docs/guia-operacional-titular.md
++++ b/docs/guia-operacional-titular.md
+@@ -252,10 +252,10 @@ python tools/release_audit.py --strict --json
+ python tools/devlog_sync.py --json
+ 
+ # 4. Suíte de testes particionada (faixas mutuamente exclusivas)
+-python tools/run_tests.py --smoke --json     # loop de dev / pré-commit (25 módulos)
+-python tools/run_tests.py --fast --json      # gate oficial de contratos (29 módulos)
+-python tools/run_tests.py --render --json    # pipeline FFmpeg isolado (22 módulos)
+-python tools/run_tests.py --all --json       # bateria integral (51 módulos)
++python tools/run_tests.py --smoke --json     # loop de dev / pré-commit (41 módulos)
++python tools/run_tests.py --fast --json      # gate oficial de contratos (46 módulos)
++python tools/run_tests.py --render --json    # pipeline FFmpeg isolado (25 módulos)
++python tools/run_tests.py --all --json       # bateria integral (70 módulos)
+ python tools/release_check.py --smoke-tests  # checklist rápido com o gate de testes em smoke
+ ```
+ 
+@@ -263,10 +263,10 @@ python tools/release_check.py --smoke-tests  # checklist rápido com o gate de t
+ 
+ | Faixa | Quando usar | Módulos | Tempo medido nesta estação |
+ | --- | --- | --- | --- |
+-| `--smoke` | a cada iteração de código, antes de commitar | 25 | ~53 s (medição histórica da Etapa 13.1, base `276ee41`; não reexecutada em 22/11) |
+-| `--fast` | gate oficial de contratos, sem render — é o que o CI roda | 29 | ~6 min (idem) |
+-| `--render` | depois de mexer no pipeline de mídia, com FFmpeg portátil instalado | 22 | depende do hardware |
+-| `--all` | antes de fechar release | 51 | soma das duas |
++| `--smoke` | a cada iteração de código, antes de commitar | 42 | 156,8 s **[medido 08/12/2026, branch `integration/qoder-continuity`]** |
++| `--fast` | gate oficial de contratos, sem render — é o que o CI roda | 46 | 310,1 s (mesma medição; 5 erros de estação em `test_studio_connections`) |
++| `--render` | depois de mexer no pipeline de mídia, com FFmpeg portátil instalado | 25 | depende do hardware |
++| `--all` | antes de fechar release | 70 | soma das duas |
+ 
+ `--smoke` é `--fast` menos os 4 módulos de contrato mais caros (`test_release_audit`, `test_studio_mcp`, `test_studio_connections`, `test_editorial_qa`), que montam sandboxes Git, ponte Node/MCP e servidores HTTP. Eles **não** deixam de ser verificados: continuam no `--fast`, que é o gate oficial. Use `--smoke` para iterar rápido e rode `--fast` antes de considerar a entrega pronta.
+ 
+diff --git a/docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md b/docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md
+index 6bed807..3fbe1e3 100644
+--- a/docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md
++++ b/docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md
+@@ -55,7 +55,7 @@ Detalhe do destino por recurso: [MATRIZ-DE-MIGRACAO.md](MATRIZ-DE-MIGRACAO.md).
+ 
+ | Funcionalidade (código) | Documentação | Migração |
+ | --- | --- | --- |
+-| `python tools/run_tests.py --smoke|--fast|--render|--all` (25/29/22/51 módulos) | `docs/governanca/CI-E-PRS.md` | **MANTER** — gates locais preservados |
++| `python tools/run_tests.py --smoke|--fast|--render|--all` (42/46/25/70 módulos, medido 08/12/2026) | `docs/governanca/CI-E-PRS.md` | **MANTER** — gates locais preservados |
+ | Workflows: `platform-validation.yml`, `local-render-validation.yml`, `studio-frontend-ci.yml`, `temporal-pilot-ci.yml` | `docs/governanca/CI-E-PRS.md` | **MANTER** — novo gate HyperFrames entra em adição (F14) |
+ | `video-preview.yml` — workflow morto | Registrado em auditoria | **REMOVER FUTURAMENTE** — fora do escopo imediato; decisão registrada na matriz |
+ | Smoke do runtime: `renderers/hyperframes/tests/smoke.sh` (init→check→render draft→ffprobe) | `renderers/hyperframes/README.md` | **NOVO** — base do gate de CI da migração |
+diff --git a/tools/run_tests.py b/tools/run_tests.py
+index 067a199..bce641e 100644
+--- a/tools/run_tests.py
++++ b/tools/run_tests.py
+@@ -65,6 +65,9 @@ FAST_MODULES = (
+     "test_bundle_attribution",
+     "test_campaign_calendar",
+     "test_ci_workflows",
++    "test_continuity_runner",
++    "test_continuity_runner_modos",
++    "test_continuity_schemas",
+     "test_delivery_verify",
+     "test_tenant_scaffolder",
+     "test_devlog_sync",
+@@ -76,6 +79,16 @@ FAST_MODULES = (
+     "test_ns002_pilot",
+     "test_publish_bundler",
+     "test_publish_pack",
++    "test_qoder_continuity",
++    "test_qoder_continuity_clone_limpo",
++    "test_qoder_continuity_confinamento",
++    "test_qoder_continuity_contabilidade",
++    "test_qoder_continuity_higiene",
++    "test_qoder_continuity_mutua",
++    "test_qoder_continuity_plano_de_controle",
++    "test_qoder_continuity_posse",
++    "test_qoder_continuity_q06f01",
++    "test_qoder_continuity_worktree",
+     "test_release_audit",
+     "test_render_hyperframes",
+     "test_review_dashboard",
+diff --git a/tools/tests/test_run_tests.py b/tools/tests/test_run_tests.py
+index 8b1c0ae..5161e00 100644
+--- a/tools/tests/test_run_tests.py
++++ b/tools/tests/test_run_tests.py
+@@ -478,15 +478,28 @@ class SmokePartitionTest(unittest.TestCase):
+             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
+         )
+ 
+-    def test_31_fast_preserva_34_modulos_e_smoke_30(self) -> None:
++    def test_31_fast_preserva_47_modulos_e_smoke_43(self) -> None:
+         # N-001 (01/12/2026): test_studio_readiness entrou classificado em FAST_MODULES;
+         # nao e modulo pesado, entao smoke sobe junto. Contagem = contrato de banda.
+         # N-003 (02/12/2026): test_ci_workflows entrou por motivo igual — leve, nao
+         # pesado, entao fast 32->33 e smoke 28->29.
+         # I-016 (04/12/2026): test_studio_ui_sync entrou leve (node sem render),
+         # entao fast 33->34 e smoke 29->30.
+-        self.assertEqual(len(self.partition["fast"]), 34, "fast deve manter os modulos classificados")
+-        self.assertEqual(len(self.partition["smoke"]), 30, "smoke deve ter 30 modulos")
++        # MKT-FINAL-00B (08/12/2026): as 11 suítes de continuidade (3 do runner/esquemas
++        # + 8 do driver portavel) foram classificadas em FAST_MODULES. Causa: a particao e
++        # fechada, entao sem classificacao o runner oficial saia com exit 2 e o gate 8 de
++        # release_check.py reprovaria. Nenhuma delas renderiza midia, sobe servidor HTTP
++        # ou ponte Node, portanto nenhuma entra em HEAVY_CONTRACT_MODULES: fast 34->45 e
++        # smoke 30->41 (K.11, `.workspace/logs/mkt-final-00/K11-INTEGRACAO-RUNNER.md`).
++        # MKT-FINAL-00B (08/12/2026, Etapa L): test_qoder_continuity_posse entrou classificada
++        # — 6 casos de posse da trava executados em ~3 s, sem midia, servidor HTTP ou ponte
++        # Node, entao fast 45->46 e smoke 41->42. Motivo: a particao e fechada e um modulo
++        # sem classificacao sai com exit 2 no runner oficial (gate 8 de release_check.py).
++        # MKT-FINAL-00B (08/12/2026, Etapa L): test_qoder_continuity_mutua entrou classificada
++        # — 5 casos de exclusao mutua sob processos concorrentes, 4,0 s, sem midia, servidor HTTP
++        # ou ponte Node, entao fast 46->47 e smoke 42->43. Mesma causa da posse: particao fechada.
++        self.assertEqual(len(self.partition["fast"]), 47, "fast deve manter os modulos classificados")
++        self.assertEqual(len(self.partition["smoke"]), 43, "smoke deve ter 43 modulos")
+ 
+     def test_32_resolve_groups_smoke(self) -> None:
+         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

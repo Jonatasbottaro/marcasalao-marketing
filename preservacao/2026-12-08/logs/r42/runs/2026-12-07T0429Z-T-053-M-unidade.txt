@@ -1,0 +1,15 @@
+test_01_a_normalizacao_preserva_a_escolha_explicita_do_motor (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_01_a_normalizacao_preserva_a_escolha_explicita_do_motor) ... ok
+test_02_o_plano_resolve_o_motor_do_modelo_e_expoe_o_bloqueio (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_02_o_plano_resolve_o_motor_do_modelo_e_expoe_o_bloqueio) ... ok
+test_03_em_trabalho_comum_a_modalidade_define_o_motor_sem_bloqueio (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_03_em_trabalho_comum_a_modalidade_define_o_motor_sem_bloqueio) ... ok
+test_04_o_trabalho_preserva_a_associacao_com_o_motor (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_04_o_trabalho_preserva_a_associacao_com_o_motor) ... ok
+test_05_a_reabertura_nao_altera_o_motor_nem_o_snapshot (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_05_a_reabertura_nao_altera_o_motor_nem_o_snapshot) ... ok
+test_06_a_fila_recusa_modalidade_de_outro_motor_para_o_modelo (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_06_a_fila_recusa_modalidade_de_outro_motor_para_o_modelo) ... ok
+test_07_a_fila_congela_o_motor_e_a_ferramenta_correspondente (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_07_a_fila_congela_o_motor_e_a_ferramenta_correspondente) ... ok
+test_08_a_promocao_exige_manifesto_do_motor_congelado (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_08_a_promocao_exige_manifesto_do_motor_congelado) ... ok
+test_09_as_duas_formas_reais_de_manifesto_declaram_o_motor (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_09_as_duas_formas_reais_de_manifesto_declaram_o_motor) ... ok
+test_10_as_mensagens_de_recusa_distinguem_os_dois_lados (tools.tests.test_studio_engine_consistency.EngineConsistencyTest.test_10_as_mensagens_de_recusa_distinguem_os_dois_lados) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 29.495s
+
+OK

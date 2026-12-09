@@ -1,0 +1,6 @@
+P3 B2 x #49(nova)                  rc=1 tree=merge-tree: P2 B1 x #47                 
+     >>> CONFLITO:
+             >>> CONFLITO:
+                0b85d0c1a3a8ce1e8b8c2bb6860c28385f8bc0c6 - not something we can merge
+        merge-tree: P1 main x #46                      rc=0 tree=0b85d0c1a3a8ce1e8b8c2bb6860c28385f8bc0c6 - not something we can merge
+merge-tree: P2 B1 x #47                        rc=1 tree=merge-tree: P1 main x #46               

@@ -1,0 +1,2706 @@
+{
+  "schemaVersion": 1,
+  "missao": "QODER-06",
+  "etapa": "K — classificacao dos findings (secao 15 do PROMPT MASTER)",
+  "geradoUtc": "2026-12-08T04:16:32Z",
+  "baseGit": {
+    "branch": "main",
+    "head": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "originMain": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+    "originMainData": "2026-12-05T20:52:14-03:00",
+    "estacaoAtrasOriginMain": 252,
+    "estacaoAFrenteOriginMain": 0,
+    "relacaoComAWorktree": "medido nesta sessao: feat/r42-presets-comerciais (1b2cdbe) esta 50 commits a frente de origin/main@6568f5fe. A contagem de 302 que circulava nos documentos da missao anterior foi medida contra a main LOCAL desta estacao (7f1c7ff), que esta 252 commits atras de origin/main; os dois numeros sao verdadeiros para bases diferentes e o segundo nunca foi declarado nos documentos — mesmo padrao de divergencia de contagem de Q05-F10.",
+    "limiteDeBase": "toda comparacao 'a main falta X' feita nesta estacao antes do alinhamento descreve a estacao, nao a main remota. Ver Q06-F13 e Q06-F16.",
+    "coreLongpaths": "nao-definido"
+  },
+  "raizOficial": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "raizResolvidaPor": "git rev-parse --show-toplevel",
+  "fontes": [
+    ".workspace/logs/qoder-quality/09-FINDINGS.json",
+    ".workspace/logs/qoder-context/12-RELATORIO-FINDINGS.md",
+    ".workspace/logs/qoder-context/state/context-state.json",
+    ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+    ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+    ".workspace/logs/qoder-finalization/02-HOMOLOGACAO-N4-N5.md",
+    ".workspace/logs/qoder-finalization/03-HARDENING-F22-F24.md",
+    ".workspace/logs/qoder-finalization/04-BACKLOG-DESTRAVAMENTO.json",
+    ".workspace/logs/qoder-finalization/evidencias/t-release-check.json",
+    ".workspace/logs/qoder-finalization/evidencias/t-workspace-doctor.json",
+    ".workspace/logs/qoder-finalization/evidencias/t-video-studio-check.json",
+    ".workspace/logs/qoder-finalization/evidencias/t-fast-main.json",
+    ".workspace/logs/qoder-finalization/evidencias/t-smoke-main.json",
+    ".workspace/logs/qoder-foundation/state/BLOCKERS.json",
+    ".workspace/logs/qoder-finalization/evidencias/inventario-dominios-produto-subagente.md",
+    ".workspace/worktrees/r42/docs/planejamento/R42-FASE-N.md (branch feat/r42-presets-comerciais, nao lido na main)",
+    ".workspace/worktrees/r42/tools/video_studio.py",
+    ".workspace/worktrees/r42/tools/run_tests.py",
+    ".workspace/worktrees/r42/tools/studio_connections.py",
+    "AGENTS.md (checkout main, HEAD 7f1c7ff)"
+  ],
+  "regraDeCesta": {
+    "A": "o defeito impede um fluxo face-ao-usuario do Marca Salao / Studio / pipeline de midia",
+    "B": "o mecanismo de automacao (driver, gates, atestacao, circuit-breaker, continuidade) produz verdicto errado ou nao executa",
+    "C": "o mecanismo executa, mas o sinal do estado e ambiguo, divergente entre roots ou indistinguivel de falha",
+    "D": "documento ou registro versionado/operacional descreve algo que a medicao nao confirma",
+    "E": "ganho de eficiencia, contrato ou clareza sem defeito funcional comprovado",
+    "F": "a decisao final e de politica comercial, editorial ou de autorizacao do titular",
+    "G": "correcao aplicada e verificada nesta estacao, com teste ou medicao de green",
+    "H": "a alegacao original foi refutada, ou a evidencia nao sustenta o achado"
+  },
+  "marcasDeEvidencia": [
+    "medido",
+    "deduzido",
+    "declarado",
+    "historico"
+  ],
+  "politicas": {
+    "preservacaoQ04": "Os 14 itens QODER-04 vao como copia do registro canônico, sem reauditoria nem reclassificacao. A unica reauditoria feita neles foi o confronto entre a tabela do doc 12 e o estado gravado em 09-FINDINGS.json, que produziu Q06-F04.",
+    "severidadeAnterior": "Sempre preservada no campo severidadeAnterior; reclassificacoes exigem campo reclassificacao preenchido.",
+    "duplicidade": "Nenhum achado novo renumera achado antigo; relacoes vao em duplica/cestasRelacionadas.",
+    "implantacao": "'corrigido-no-candidato, nao-implantado' significa que a guarda existe na suíte verde do candidato (42/42) mas o driver ativo do tick nao foi substituido - nenhum tick foi interrompido por esta missao."
+  },
+  "resumo": {
+    "total": 56,
+    "porOrigem": {
+      "QODER-04": 14,
+      "QODER-05": 24,
+      "QODER-06": 18
+    },
+    "porSeveridade": {
+      "P2": 28,
+      "P3": 14,
+      "P1": 14
+    },
+    "P1": [
+      "Q04-F09",
+      "Q05-F01",
+      "Q05-F02",
+      "Q05-F05",
+      "Q05-F06",
+      "Q05-F11",
+      "Q05-F20",
+      "Q06-F01",
+      "Q06-F03",
+      "Q06-F05",
+      "Q06-F18",
+      "Q06-F07",
+      "Q06-F12",
+      "Q06-F13"
+    ],
+    "porCesta": {
+      "A": 4,
+      "B": 14,
+      "C": 20,
+      "D": 9,
+      "E": 3,
+      "F": 2,
+      "G": 3,
+      "H": 1
+    },
+    "cestas": {
+      "A": [
+        "Q05-F20",
+        "Q06-F03",
+        "Q06-F05",
+        "Q06-F12"
+      ],
+      "B": [
+        "Q04-F05",
+        "Q04-F09",
+        "Q05-F01",
+        "Q05-F02",
+        "Q05-F03",
+        "Q05-F05",
+        "Q05-F06",
+        "Q05-F07",
+        "Q05-F11",
+        "Q05-F13",
+        "Q05-F24",
+        "Q06-F01",
+        "Q06-F10",
+        "Q06-F18"
+      ],
+      "C": [
+        "Q04-F03",
+        "Q04-F04",
+        "Q04-F10",
+        "Q04-F11",
+        "Q04-F13",
+        "Q05-F04",
+        "Q05-F08",
+        "Q05-F15",
+        "Q05-F17",
+        "Q05-F18",
+        "Q05-F19",
+        "Q05-F21",
+        "Q05-F22",
+        "Q06-F02",
+        "Q06-F06",
+        "Q06-F08",
+        "Q06-F13",
+        "Q06-F14",
+        "Q06-F16",
+        "Q06-F17"
+      ],
+      "D": [
+        "Q04-F01",
+        "Q04-F14",
+        "Q05-F09",
+        "Q05-F10",
+        "Q05-F12",
+        "Q05-F16",
+        "Q06-F04",
+        "Q06-F07",
+        "Q06-F09"
+      ],
+      "E": [
+        "Q05-F14",
+        "Q06-F11",
+        "Q06-F15"
+      ],
+      "F": [
+        "Q04-F06",
+        "Q04-F07"
+      ],
+      "G": [
+        "Q04-F02",
+        "Q04-F12",
+        "Q05-F23"
+      ],
+      "H": [
+        "Q04-F08"
+      ]
+    },
+    "osSeisP1Originais": [
+      "Q05-F01",
+      "Q05-F02",
+      "Q05-F05",
+      "Q05-F06",
+      "Q05-F11",
+      "Q05-F20"
+    ],
+    "reclassificados": [
+      "Q05-F04",
+      "Q05-F08",
+      "Q05-F21"
+    ],
+    "corrigidosNoCandidatoNaoImplantados": [
+      "Q05-F01",
+      "Q05-F02",
+      "Q05-F03",
+      "Q05-F22",
+      "Q06-F02"
+    ],
+    "exigemDecisaoDoTitular": [
+      "Q05-F05",
+      "Q05-F06",
+      "Q05-F09",
+      "Q05-F11",
+      "Q05-F19",
+      "Q05-F20",
+      "Q06-F03",
+      "Q06-F05",
+      "Q06-F18",
+      "Q06-F08",
+      "Q06-F13"
+    ]
+  },
+  "pendenciaDeObservacao": {
+    "tick": "2026-12-08T03:40:03Z",
+    "motivo": "Exec5 registrou consecutive 1 de threshold 2 com a mesma causa da exec4. Se o proximo tick registar a mesma causa, Q05-F13 deve ser reavaliado para P1 com evidencia direta.",
+    "status": "encerrada nesta sessao - o tick foi observado e a hipotese nao se confirmou como esperava",
+    "resultado": "A execucao 6 (runId 0e5cb5d5, 03:46:24Z) registrou result=BLOCKED com fingerprint 7ca03a8ce11f7ae1 e consecutive 1 (threshold 2), e o circuito permaneceu CLOSED com blockedSinceResolution 2. A hipotese de Q05-F13 NAO se confirmou aqui: as duas causas sao de fato distintas - a da exec5 (da6f312d42dd0113) e 'fila sem trabalho elegivel' e a da exec6 (7ca03a8ce11f7ae1) e 'sessao de execucao ativa no dominio', provocada pela escrita desta propria missao. Resetar o contador entre causas diferentes e o comportamento correto, entao Q05-F13 continua P2 sem elevacao e sem evidencia nova de split de fingerprint identico.",
+    "achado_novo": "A recontagem das linhas 8-10 revelou outro mecanismo, este sim impeditivo: a linha 8 (exec4, 23:45:36Z, result NO_ELIGIBLE_WORK) nao tem campo 'breaker' nenhum. Quem nunca registra a causa nunca soma, e por isso a exec5 pode descrever '2a execucao consecutiva com a mesma causa impeditiva' enquanto o contador marca consecutive 1 - a propria linha 9 confessa: 'o run4 nao registrou a causa'. Registrado como Q06-F10, que e o buraco real atras do sintoma que Q05-F13 havia atribuido ao relevantState.",
+    "efeito_colateral": "O disparo foi consumido pela escrita concorrente desta propria missao no dominio (Q06-F11). O gate de concorrencia funcionou: nenhuma trava adquirida, nenhum estado sobrescrito, backlog intocado."
+  },
+  "findings": [
+    {
+      "id": "Q04-F01",
+      "origem": "QODER-04",
+      "titulo": "Doc de CI declara faixas de teste desatualizadas e cita teste de contrato inexistente",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Quem usa o doc como fonte canonica de banda espera 33/29 e um nome de teste que nao existe; a divergencia entre doc e contrato pode levar a revisar o contrato errado ou a aceitar uma contagem que nao corresponde a arvore.",
+      "escopo": "arquivo registrado na origem: docs/governanca/CI-E-PRS.md:37",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "A contagem citada bate com partition_modules() da mesma arvore",
+        "O nome do teste citado existe no arquivo citado"
+      ],
+      "reprodutibilidade": "git show origin/main:docs/governanca/CI-E-PRS.md | linha 37; git show origin/main:tools/tests/test_run_tests.py | grep test_31",
+      "autorizacao": "Autorizacao para editar docs/governanca/CI-E-PRS.md em branch tecnica e abrir PR. Esta missao nao autoriza.",
+      "registroPreservado": {
+        "file": "docs/governanca/CI-E-PRS.md",
+        "line": 37,
+        "gitBase": "origin/main@6568f5fea6ce06ee35d98abaf50d990f2cf5ce27 e feat/r42-presets-comerciais@1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+        "auditedDiff": "nenhum; leitura por git show <ref>:<arquivo>",
+        "description": "A linha 37 afirma 'smoke 29 / fast 33 / render 25 (uniao 58)' e atribui a contagem ao contrato 'test_run_tests.py:481-490 (test_31_fast_preserva_33_modulos_e_smoke_29)'. Esse nome de teste nao existe em nenhuma das duas refs auditadas.",
+        "expected": "A linha 37 reflete a particao da arvore em que o doc vive e cita o nome real do teste de contrato.",
+        "observed": "Doc congelado em 33/29/58 com nome de teste inexistente, em ambas as refs.",
+        "suggestedFix": "Atualizar a linha 37 para 34/30/25 (uniao 59) em origin/main e 36/32/25 (uniao 61) na r42, citando o nome real do teste em cada arvore. Como o doc e compartilhado, a correcao deve acompanhar a arvore em que for aplicada.",
+        "requiredTests": [
+          "python tools/run_tests.py --json (faixa fast) na arvore corrigida",
+          "python -m unittest tools.tests.test_run_tests -v"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F02",
+      "origem": "QODER-04",
+      "titulo": "Nome do teste de contrato contradiz as assercoes na main local",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "G",
+      "cestasRelacionadas": [],
+      "estado": "resolvido-a-montante",
+      "impacto": "Baixo e apenas local: a main local esta 252 commits atras e o defeito ja nao existe a montante.",
+      "escopo": "arquivo registrado na origem: tools/tests/test_run_tests.py:451",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Apos fast-forward do checkout local, o nome do metodo corresponde as assercoes"
+      ],
+      "reprodutibilidade": "git show main:tools/tests/test_run_tests.py | sed -n '451,453p'",
+      "autorizacao": "Atualizar o checkout principal exige decisao do titular: ha 3 commits remotos que tocam tools/render_local.py, arquivo sujo localmente.",
+      "registroPreservado": {
+        "file": "tools/tests/test_run_tests.py",
+        "line": 451,
+        "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local, 252 atras de origin/main)",
+        "auditedDiff": "nenhum; leitura por git show",
+        "description": "Na main local o metodo chama-se test_31_fast_preserva_28_modulos_e_smoke_24, mas as linhas 452-453 afirmam fast 29 e smoke 25. O nome e a documentacao da linha 23 do doc de CI local (smoke 25 / fast 29 / render 22 / all 51) estao coerentes com as assercoes; apenas o nome do metodo mente.",
+        "expected": "Nome do metodo coerente com as assercoes.",
+        "observed": "Nome cita 28/24; assercoes exigem 29/25.",
+        "suggestedFix": "Nenhuma acao recomendada: o checkout local esta desatualizado e a correcao ja existe em origin/main. Atualizar o checkout resolve o sintoma sem edicao.",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F03",
+      "origem": "QODER-04",
+      "titulo": "Gate local --full-tests nao exige render: testes de render podem ser pulados sem sinal",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Um gate local verde pode esconder que toda a faixa de render foi pulada. O CI continua exigindo render, entao o risco e de falso verde local, nao de regressao silenciosa em producao.",
+      "escopo": "arquivo registrado na origem: tools/release_check.py:249",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Com FFmpeg ausente e --full-tests, o gate reprova em vez de aprovar com pulos",
+        "Com FFmpeg presente, a faixa de render executa como hoje"
+      ],
+      "reprodutibilidade": "Em estacao sem FFmpeg: python tools/release_check.py --full-tests --json e comparar o campo skipped com a lista de modulos de render.",
+      "autorizacao": "Autorizacao para alterar codigo de ferramenta (tools/). A missao autoriza correcoes do mecanismo de automacao, nao do codigo do produto; tools/release_check.py e ferramenta de gate, mas a mudanca deve ser decidida pelo titular.",
+      "registroPreservado": {
+        "file": "tools/release_check.py",
+        "line": 249,
+        "gitBase": "origin/main@6568f5fe e feat/r42-presets-comerciais@1b2cdbe (mesmo conteudo neste trecho)",
+        "auditedDiff": "nenhum; leitura do arquivo no checkout local (main@7f1c7ff)",
+        "description": "release_check.py invoca 'tools/run_tests.py --all' sem definir REQUIRE_RENDER no ambiente do processo filho: a funcao _run (linha 65) chama subprocess.run sem o parametro env, de modo que o filho herda o ambiente do operador. Os modulos de render leem REQUIRE_RENDER e, quando ausente, pulam em vez de falhar quando falta FFmpeg/ponte. No CI, .github/workflows/local-render-validation.yml:146 define REQUIRE_RENDER=1 e o job falha se houver skip. Se o operador exportar REQUIRE_RENDER=1 antes de rodar o gate local, o comportamento passa a exigir render; o defeito e a ausencia de garantia no proprio gate.",
+        "expected": "O gate local --full-tests exige render tanto quanto o CI, ou declara explicitamente que a faixa de render e opcional ali.",
+        "observed": "O gate local aceita pulos; o runner reporta a contagem de pulados, mas nao os motivos (ver Q04-F04).",
+        "suggestedFix": "Definir REQUIRE_RENDER=1 no ambiente do subprocess quando a flag --full-tests estiver ativa, ou documentar o comportamento e exigir --render explicito para a faixa de render.",
+        "requiredTests": [
+          "Novo caso em tools/tests/test_release_audit.py ou test_run_tests.py cobrindo o env do subprocess",
+          "python tools/run_tests.py --fast"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F04",
+      "origem": "QODER-04",
+      "titulo": "Runner agrega contagem de testes pulados sem registrar motivos",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Auditoria de cobertura e triagem de falhas ficam dependentes de reexecutar com -v; gates automaticos nao conseguem distinguir pulo esperado de pulo suspeito.",
+      "escopo": "arquivo registrado na origem: tools/run_tests.py:182",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "JSON passa a listar nome e motivo de cada pulo",
+        "Faixas smoke/fast/render e contratos de contagem permanecem inalterados"
+      ],
+      "reprodutibilidade": "Rodar qualquer faixa com um modulo que pule e inspecionar o JSON: ha 'skipped' numerico e nenhum nome ou motivo.",
+      "autorizacao": "Autorizacao para alterar tools/run_tests.py; mudanca de contrato de payload exige revisao de quem consome o JSON (release_check.py:264 le totalModules e archivesGuard).",
+      "registroPreservado": {
+        "file": "tools/run_tests.py",
+        "line": 182,
+        "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local)",
+        "auditedDiff": "nenhum; leitura do arquivo",
+        "description": "O worker coleta len(result.skipped) e o relatorio soma 'skipped' por grupo, mas nao registra quais testes foram pulados nem por que. Um pulo legitimo (pre-requisito ausente) e um pulo que mascara cobertura ausente sao indistinguiveis no payload.",
+        "expected": "O payload inclui a lista de testes pulados com o motivo reportado pelo unittest.",
+        "observed": "Apenas a contagem.",
+        "suggestedFix": "Adicionar skipNames/skipReasons ao payload do worker e ao relatorio, sem alterar a particao nem as faixas.",
+        "requiredTests": [
+          "Novo caso em tools/tests/test_run_tests.py para o payload de pulos",
+          "python tools/run_tests.py --fast"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F05",
+      "origem": "QODER-04",
+      "titulo": "breaker-close fecha o circuito mesmo com bloqueios abertos de outras tarefas",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Se duas automacoes bloquearem por causas distintas, o fechamento de uma pode encerrar a suspensao logica da outra. Risco de perda de sinal, nao de execucao duplicada.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-foundation/continuity/qf.py",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Com um bloqueio aberto de outra tarefa, breaker-close recusa e explica",
+        "Com zero bloqueios abertos, breaker-close fecha como hoje"
+      ],
+      "reprodutibilidade": "Nao reproduzido: exigiria dois bloqueios abertos simultaneos, o que a missao nao autoriza provocar.",
+      "autorizacao": "Autorizacao para alterar qf.py. A missao autoriza corrigir o mecanismo auxiliar de continuidade, mas este candidato foi deixado sem aplicacao por ser mudanca de semantica de trava.",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-foundation/continuity/qf.py",
+        "line": null,
+        "gitBase": "arquivo local em .workspace (nao versionado); sha256 6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+        "auditedDiff": "nenhum; leitura do modulo e do contrato",
+        "description": "Candidato de hardening identificado na Etapa E e NAO aplicado: o fechamento do circuito nao condiciona a ausencia de bloqueios abertos de outras tarefas. O caso real desta missao (um unico bloqueio, da propria QODER-03) fechou corretamente; o risco e o caso de dois bloqueios independentes.",
+        "expected": "O fechamento exige que nenhum bloqueio de outra tarefa permaneca aberto, ou registra explicitamente o escopo do fechamento.",
+        "observed": "Fechamento sem verificacao de bloqueios alheios.",
+        "suggestedFix": "Condicionar breaker-close a blockers abertos == 0 ou a um escopo explicito de taskId, com teste sintetico proprio.",
+        "requiredTests": [
+          "Novo caso sintetico em .workspace/logs/qoder-foundation/continuity/ (suite sintetica)",
+          "Reexecucao da suite sintetica e da regressao QODER-04"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F06",
+      "origem": "QODER-04",
+      "titulo": "Travas com nome de orfao nao bloqueiam o domain-check",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "F",
+      "cestasRelacionadas": [],
+      "estado": "aceito-como-decisao",
+      "impacto": "Um orfao antigo nao impede operacao (desejado), mas tambem nao gera sinal; a idade do arquivo nao e usada para reivindicar posse, conforme o contrato de sete campos.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-foundation/continuity/qf.py",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [],
+      "reprodutibilidade": "Inspecionar o domain-check com um orfao presente: o orfao nao entra em blockingCount.",
+      "autorizacao": "nenhuma",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-foundation/continuity/qf.py",
+        "line": null,
+        "gitBase": "arquivo local em .workspace (nao versionado); sha256 6f06639a…",
+        "auditedDiff": "nenhum",
+        "description": "Candidato de hardening identificado e NAO aplicado, por decisao de preservar evidencia: arquivos RUN.lock.orphan-<UTC>.<runId> sao renomeados, nao removidos, e nao bloqueiam novas aquisicoes. Existe hoje um orfao preservado em .workspace/tmp/r42/RUN.lock.orphan-2026-12-07T1111Z.txt.",
+        "expected": "Comportamento atual, documentado.",
+        "observed": "Comportamento atual.",
+        "suggestedFix": "Nenhum. Manter como decisao explicita: orfao e evidencia, nao trava.",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": true,
+      "notaCriterioVazio": "lista vazia no registro de origem; nada inventado aqui. O proprio registro traz expected == observed == 'Comportamento atual, documentado' e suggestedFix 'Nenhum', ou seja, o item esta fechado por decisao explicita e nao por criterio de aceite tecnico.",
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F07",
+      "origem": "QODER-04",
+      "titulo": "Guardrail do tenant marca-salao tem requireSrt=false, divergente da regra VIDEO CLEAN do AGENTS.md, e o campo nao tem enforcement",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "F",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Divergencia entre politica declarada no AGENTS.md e o guardrail do tenant, sem enforcement automatico em nenhum dos dois valores. Nao bloqueia producao hoje; pode permitir entrega sem SRT sem que nenhum gate reclame, e deixa ambiguo qual documento prevalece.",
+      "escopo": "arquivo registrado na origem: tenants/marca-salao/guardrails.json:73",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Guardrail e AGENTS.md declaram o mesmo requisito",
+        "Se requireSrt=true, existe verificacao que reprova entrega sem .srt"
+      ],
+      "reprodutibilidade": "git show origin/main:tenants/marca-salao/guardrails.json | python -c \"import sys,json;print(json.load(sys.stdin)['audioPolicy']['requireSrt'])\"",
+      "autorizacao": "Decisao explicita do titular. Alterar guardrails/allowlists esta fora do escopo autorizado desta missao.",
+      "registroPreservado": {
+        "file": "tenants/marca-salao/guardrails.json",
+        "line": 73,
+        "gitBase": "origin/main@6568f5fe (blob 7b829d7f) e feat/r42-presets-comerciais@1b2cdbe (blob ed893013); main local 7f1c7ff tem blob 7b55920c com requireSrt=true",
+        "auditedDiff": "git diff origin/main...feat/r42-presets-comerciais -- tenants/marca-salao/guardrails.json (apenas um hash de allowlist)",
+        "description": "O commit f956631 ('HF-004.1: campanha v4, skills operacionais, registry e templates'), ja em origin/main, virou audioPolicy.requireSrt de true para false no tenant marca-salao e criou o bloco hyperframes. Tres fontes estao em tensao: (1) o AGENTS.md, na secao 'Regra de producao: video sem audio', exige entregar o arquivo .srt correspondente as legendas; (2) o gate QG07 da missao QODER-04 declara 'Ausencia de SRT por padrao' e 'Respeito as excecoes historicas'; (3) o guardrail do tenant em origin/main e na r42 tem requireSrt=false. O unico consumidor do campo no repositorio e tools/audio_tts.py:338, que apenas ecoa o valor no manifesto: nao ha verificacao que reprove entrega com ou sem SRT.",
+        "expected": "AGENTS.md, guardrail do tenant e gate de qualidade declaram o mesmo requisito, e existe verificacao proporcional ao valor declarado.",
+        "observed": "Campo false em origin/main e na r42; AGENTS.md exige .srt; QG07 da missao declara ausencia de SRT por padrao; nenhum enforcement para o campo em nenhum valor.",
+        "suggestedFix": "Decisao do titular entre: (a) restaurar requireSrt=true e criar verificacao, alinhando guardrail e AGENTS.md; (b) manter false e ajustar a redacao do AGENTS.md para 'SRT por excecao'; (c) manter false e registrar a excecao historica. Esta missao proibe alterar allowlists e guardrails, e o achado nao pode ser atribuido ao Development Agent: a mudanca e anterior a esta missao.",
+        "requiredTests": [
+          "Teste de contrato do tenant (tools/tests/test_tenant_contracts.py) cobrindo audioPolicy",
+          "python tools/tenant_validator.py --all --json"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F08",
+      "origem": "QODER-04",
+      "titulo": "Evidencias citadas no backlog resolvem apenas na worktree da missao (achado anterior refutado)",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "H",
+      "cestasRelacionadas": [],
+      "estado": "refutado",
+      "impacto": "Nenhum impacto no produto. O impacto e de precisao da auditoria: 32 problemas reportados no arquivo de evidencia incluem itens refutados por este finding.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-foundation/state/BACKLOG.json",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "O arquivo de evidencia de auditoria de backlog declara a base e nao marca como ausentes caminhos que existem na branch"
+      ],
+      "reprodutibilidade": "Comparar a existencia dos caminhos no checkout principal e na worktree r42.",
+      "autorizacao": "nenhuma para relatar; a reexecucao da auditoria e correcao do arquivo de evidencia esta dentro do escopo desta missao e pode ser feita por esta sessao.",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+        "line": null,
+        "gitBase": "arquivo local em .workspace (nao versionado)",
+        "auditedDiff": "nenhum",
+        "description": "A auditoria de backlog desta missao marcou como ausentes os caminhos docs/planejamento/R42-FASE-N.md (citado pelo item Q03 — N.0) e tools/tests/test_studio_queue_finalization.py (citado por BK-05). A marcacao estava errada: os dois arquivos existem na branch feat/r42-presets-comerciais (worktree .workspace/worktrees/r42) e nao existem no checkout principal, que esta 252 commits atras.",
+        "expected": "Auditoria de backlog resolve caminhos relativos a base correta (branch da missao), ou declara a base usada.",
+        "observed": "A auditoria resolveu caminhos no checkout principal e nao declarou a base.",
+        "suggestedFix": "Reexecutar a auditoria de backlog com a base declarada (feat/r42-presets-comerciais) e corrigir o arquivo de evidencia, ou anotar a base em cada item.",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F09",
+      "origem": "QODER-04",
+      "titulo": "A automacao recorrente depende de atestacao do supervisor renovavel a cada 24 h, e o ambiente agendado nao possui qoder_cron",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "A automacao para de progredir silenciosamente se o supervisor ficar ausente por mais de 24 h, e o circuito abre no segundo bloqueio. O comportamento e intencional (falha segura), mas o custo e a parada da fila.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-quality/11-PROMPT-QODER03-REVISTO.txt",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Existe um runbook de renovacao com frequencia menor que a validade",
+        "A execucao sem atestacao produz bloqueio unico e explicito, sem abrir circuito por repeticao sem causa nova"
+      ],
+      "reprodutibilidade": "Executar o job e observar o domain-check: com atestacao valida, CLEAR; sem atestacao valida, BLOCKED com sinal de job.",
+      "autorizacao": "Decisao do titular sobre cadencia de renovacao e tratamento de ausencia. Nenhuma mudanca de configuracao foi aplicada.",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-quality/11-PROMPT-QODER03-REVISTO.txt",
+        "line": null,
+        "gitBase": "arquivo local em .workspace; job 83157160-3b31-4121-8ed6-71270fcf8f30 revision 2",
+        "auditedDiff": "nenhum",
+        "description": "Medido na execucao supervisionada: no ambiente agendado, mcp_list {\"keyword\":\"cron\"} devolve 6 ferramentas e nenhuma e qoder_cron. Por isso o prompt revisado usa a atestacao do supervisor como caminho padrao do domain-check, com validade maxima de 24 h. O job roda a cada 2 h e expira em 2026-12-14T17:40:03Z. Se o supervisor nao renovar a atestacao, todas as execucoes seguintes bloqueiam no domain-check; dois bloqueios consecutivos abrem o circuito.",
+        "expected": "Ha um procedimento definido e executavel de renovacao da atestacao antes de cada janela de 24 h, e um responsavel por executa-lo.",
+        "observed": "O procedimento existe no contrato 03, mas a renovacao e manual e depende de uma sessao supervisora interativa ativa.",
+        "suggestedFix": "Definir com o titular: (a) cadencia de renovacao e quem executa; (b) o que acontece quando a renovacao nao ocorre (suspensao logica explicita em vez de bloqueios repetidos); (c) se a expiracao do job deve ser revista.",
+        "requiredTests": [
+          "Regressao QODER-04 ja cobre o caminho de atestacao (QA-AUTO com atestacao valida e expirada)"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F10",
+      "origem": "QODER-04",
+      "titulo": "Checkout principal 252 commits atras e sujo: auditorias baseadas nele inflam o diff",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Risco de revisao sobre base errada: um revisor pode atribuir a branch da R4.2 mudancas que ja estao em origin/main, ou deixar de revisar as 50 mudancas reais.",
+      "escopo": "arquivo registrado na origem: tools/render_local.py",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Todo relatorio de auditoria de branch declara a ref de base usada"
+      ],
+      "reprodutibilidade": "git rev-list --left-right --count origin/main...main",
+      "autorizacao": "Atualizar o checkout principal exige decisao do titular, por haver arquivo sujo tocado por commits remotos.",
+      "registroPreservado": {
+        "file": "tools/render_local.py",
+        "line": null,
+        "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (local) vs origin/main@6568f5fe",
+        "auditedDiff": "nenhum; medicao de rev-list e status",
+        "description": "A main local esta 252 commits atras de origin/main e tem 8 entradas sujas, incluindo tools/render_local.py modificado. Comparar a branch r42 com a main local produz 302 commits de diff, dos quais 252 ja estao em origin/main. Esta auditoria chegou a usar essa base e corrigiu o enquadramento depois de medir o merge-base.",
+        "expected": "Auditorias declaram a base e comparam com origin/main quando a intencao e revisar a branch.",
+        "observed": "A base local e usada por conveniência e nem sempre e declarada.",
+        "suggestedFix": "Declarar a base em todo relatorio de auditoria; manter o checkout local atualizado quando o titular autorizar (ha conflito potencial em tools/render_local.py).",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F11",
+      "origem": "QODER-04",
+      "titulo": "Scripts de prova usam portas fixas por padrao e nao estao no workflow de CI",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Colisao de porta causa falha intermitente de prova, dificil de distinguir de regressao real.",
+      "escopo": "arquivo registrado na origem: tools/ci_studio_video_api_proof.py:254",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Duas provas simultaneas nao colidem",
+        "O inventario de provas no CI esta documentado e nenhuma prova da branch fica sem destino declarado"
+      ],
+      "reprodutibilidade": "Rodar duas provas simultaneamente com portas default e observar colisao; ou conferir o workflow de CI para ver quais provas sao executadas.",
+      "autorizacao": "Autorizacao para alterar tools/ci_*_proof.py.",
+      "registroPreservado": {
+        "file": "tools/ci_studio_video_api_proof.py",
+        "line": 254,
+        "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local) e feat/r42-presets-comerciais@1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+        "auditedDiff": "nenhum",
+        "description": "As provas de Studio usam portas default fixas: 8803 (queue), 8804 (templates), 8807 (connections), 8808 (video_api), 8810 (mcp). Elas sobem servidores locais. No checkout principal existem 9 scripts de prova e os 9 sao referenciados em .github/workflows/local-render-validation.yml. Na branch r42 existem 16 scripts e apenas 10 aparecem em algum workflow, de modo que 6 provas nao tem execucao em CI: ci_hyperframes_concurrency_proof, ci_studio_presets_proof, ci_studio_preset_reuse_proof, ci_studio_preset_reopen_proof, ci_studio_preset_reopen_ui_proof e a nova ci_studio_preset_negative_proof (nao rastreada, em criacao pela execucao agendada).",
+        "expected": "Portas livres por verificacao ou alocacao dinamica, e inventario explicito de quais provas rodam no CI.",
+        "observed": "Portas fixas por default; na branch r42, 6 das 16 provas nao aparecem em nenhum workflow.",
+        "suggestedFix": "Adotar porta 0 (alocacao pelo SO) ou verificacao de porta livre com retry; documentar quais provas entram no CI, incluindo as de preset.",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F12",
+      "origem": "QODER-04",
+      "titulo": "A execucao supervisionada escreveu arquivos de timestamp em /tmp, fora de <RAIZ>, e os removeu em seguida",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "G",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Cada execucao que medir tempo usando /tmp recria o mesmo desvio. Como o ambiente agendado nao tem supervisor presente, o desvio so aparece se o run o declarar; um run que nao declarar deixaria residuo fora da raiz sem sinal.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Nenhum run escreve fora de <RAIZ>",
+        "Todo desvio declarado informa caminho e nome do arquivo criado"
+      ],
+      "reprodutibilidade": "Ler a secao 'Desvio declarado' do relatorio do run; comparar com a listagem de %TEMP% na janela do run.",
+      "autorizacao": "Autorizacao para alterar o prompt recorrente da QODER-03 e o contrato de continuidade. A missao autoriza corrigir o prompt recorrente.",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md",
+        "line": null,
+        "gitBase": "arquivo local em .workspace (nao versionado); run 2c4ef675-5571-4a0c-bf5d-3698da4f300b da sessao agendada 04af0b22-a1ad-4038-b980-680979eca2c8",
+        "auditedDiff": "nenhum",
+        "description": "O proprio relatorio do run declara, na secao 'Desvio declarado': 'Para medir a duracao da banda fast criei dois arquivos descartaveis de timestamp em /tmp (pasta temporaria do usuario, fora de <RAIZ>) e os removi em seguida'. O AGENTS.md proibe criar conteudo do projeto fora de <RAIZ>, incluindo %TEMP% e /tmp, e determina redirecionar o temporario do processo para <RAIZ>/.workspace/tmp/<tarefa>. O run declarou o desvio em vez de oculta-lo, o que e o comportamento correto de transparencia, mas o desvio em si viola a regra de portabilidade.",
+        "expected": "O run usa <RAIZ>/.workspace/tmp/<tarefa> para qualquer temporario, e o prompt recorrente declara explicitamente a proibicao de /tmp e %TEMP%.",
+        "observed": "O run usou /tmp, declarou o desvio e nao informou os nomes dos arquivos.",
+        "suggestedFix": "Incluir no prompt recorrente e no contrato de continuidade a proibicao literal de /tmp, %TEMP% e TMPDIR fora da raiz, com instrucao de exportar TEMP/TMP/TMPDIR para <RAIZ>/.workspace/tmp/<tarefa> antes de qualquer medicao; exigir que todo desvio declare caminho e nome de arquivo.",
+        "requiredTests": [
+          "Regressao QODER-04: caso sintetico que verifica o redirecionamento de TEMP/TMP/TMPDIR"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F13",
+      "origem": "QODER-04",
+      "titulo": "Relatorio npm audit do clone auxiliar salao02 esta mantido em %TEMP%, fora de <RAIZ>, com procedencia nao identificada",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Conteudo relacionado ao projeto mantido fora de <RAIZ>, contra a regra de portabilidade. Como o autor nao foi identificado, o arquivo pode ser recriado por outro agente, e apaga-lo pode interromper trabalho em andamento de terceiro.",
+      "escopo": "arquivo registrado na origem: C:/Users/Usuario/AppData/Local/Temp/audit_all_16b.json",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Nenhum conteudo do projeto permanece em %TEMP% sem dono identificado",
+        "Se preservado, o arquivo esta dentro de <RAIZ>/.workspace/ com a tarefa indicada"
+      ],
+      "reprodutibilidade": "Abrir %TEMP%/audit_all_16b.json e comparar os campos vulnerabilities[*].nodes e ranges com .workspace/clones/salao02/package-lock.json.",
+      "autorizacao": "Decisao do titular. Apagar ou mover arquivo de terceiro exige autorizacao.",
+      "registroPreservado": {
+        "file": "C:/Users/Usuario/AppData/Local/Temp/audit_all_16b.json",
+        "line": null,
+        "gitBase": "arquivo fora do repositorio; identificado contra .workspace/clones/salao02/package-lock.json (nao versionado no checkout principal; clone auxiliar dentro de <RAIZ>)",
+        "auditedDiff": "nenhum",
+        "description": "Existe em %TEMP% (que o MSYS mapeia como /tmp) um relatorio npm audit de 17551 bytes, nascido em 2026-12-07T19:22:12.720Z, com 10 vulnerabilidades e metadata.dependencies.total 1692. A identificacao como auditoria do clone auxiliar salao02 e forte: os 10 pacotes vulneraveis existem no lockfile do clone (name 'meu-salao', 1675 entradas packages), o eslint 8.57.1 e dependencia direta do package.json do clone e corresponde a isDirect true, e os nos citados batem exatamente, inclusive as copias aninhadas (node_modules/google-gax/node_modules/gcp-metadata 8.1.4 dentro da faixa 8.1.3-8.1.4; node_modules/google-gax 5.0.8 dentro da faixa 5.0.5-5.0.8). O lockfile do clone nao mudou desde 2026-11-24. A procedencia nao foi identificada: nenhuma transcricao em C:/Users/Usuario/.qoder registra a criacao do arquivo (a busca por 'audit_all_16b' devolve apenas as leituras desta sessao hoje), e o run supervisionado ocorreu depois (20:20Z-20:45Z).",
+        "expected": "Conteudo do projeto vive dentro de <RAIZ>; temporarios de auditoria ficam em <RAIZ>/.workspace/tmp/<tarefa>.",
+        "observed": "Relatorio de auditoria do clone auxiliar em %TEMP%, sem autor identificado e sem registro em nenhuma transcricao do Qoder.",
+        "suggestedFix": "Decisao do titular entre: (a) mover para <RAIZ>/.workspace/logs/<tarefa>/ e preservar; (b) apagar; (c) identificar o agente que escreveu em %TEMP% e corrigir a origem. Esta sessao nao apagou nem moveu o arquivo, por nao ser artefato proprio e por poder ser trabalho em andamento de outro agente.",
+        "requiredTests": []
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q04-F14",
+      "origem": "QODER-04",
+      "titulo": "Checkpoint registra outcome 'completed' enquanto o item de backlog permanece em awaiting_validation",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [],
+      "estado": "aberto",
+      "impacto": "Um consumidor que leia apenas o checkpoint pode tratar a tarefa como concluida e pular a validacao humana; indicadores derivados de outcome tambem contariam uma tarefa a mais como entregue.",
+      "escopo": "arquivo registrado na origem: .workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+      "dependencias": "nao-declarado-no-registro-QODER-04: o 09-FINDINGS.json nao possui campo de dependencia e a missao manda preservar os 14 itens sem reabrir; nada inferido aqui",
+      "criterioDeAceite": [
+        "Nenhum item em awaiting_validation aparece com outcome que sugira conclusao da tarefa",
+        "O estado do item no backlog e reproduzido no checkpoint"
+      ],
+      "reprodutibilidade": "Comparar CURRENT-STATE.json (outcome) com BACKLOG.json (status do mesmo taskId).",
+      "autorizacao": "Autorizacao para alterar qf.py e o contrato do checkpoint. A missao autoriza corrigir o mecanismo auxiliar de continuidade.",
+      "registroPreservado": {
+        "file": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+        "line": null,
+        "gitBase": "arquivo local em .workspace (nao versionado); run 2c4ef675-5571-4a0c-bf5d-3698da4f300b",
+        "auditedDiff": "nenhum",
+        "description": "Apos o run supervisionado, o checkpoint tem taskId 'Q03 — N.5 testes negativos de campo', outcome 'completed' e nextEligible 'Q03 — N.4 fluxo operacional pelo Studio', enquanto o item correspondente no backlog esta com status 'awaiting_validation'. O proprio relatorio do run diz 'PROGRESSED (item movido a awaiting_validation; nada commitado)' e o campo partialWork afirma que o item nao esta concluido. A palavra 'completed' descreve o run, nao a tarefa, mas o campo nao distingue as duas coisas.",
+        "expected": "O checkpoint distingue o desfecho do run do estado da tarefa, ou usa um vocabulario que nao se confunda com conclusao da tarefa.",
+        "observed": "outcome 'completed' para uma tarefa em awaiting_validation.",
+        "suggestedFix": "Separar runOutcome (run encerrado sem erro) de taskState (estado do item no backlog), ou usar 'progressed'/'awaiting_validation' no campo outcome; incluir o estado do item no checkpoint.",
+        "requiredTests": [
+          "Caso sintetico na suite de continuidade cobrindo run que progride sem concluir a tarefa"
+        ]
+      },
+      "criterioVazioNoRegistro": false,
+      "notaCriterioVazio": null,
+      "evidencia": [
+        {
+          "tipo": "histórico",
+          "como": "registro preservaDO sem re-execucao; fonte canônica 09-FINDINGS.json",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "campos": [
+            "file",
+            "line",
+            "gitBase",
+            "evidence",
+            "suggestedFix",
+            "requiredTests"
+          ]
+        }
+      ],
+      "reAuditoria": "nao-executada: a missao manda preservar os 14 itens sem reabrir, renumerar ou reclassificar. Os campos acima sao copiados do registro, nao reavaliados.",
+      "acaoNestaMissao": "preservado e referenciado por cross-reference",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F01",
+      "origem": "QODER-05",
+      "titulo": "--raiz implicito no CWD torna o domain-check fail-open",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "corrigido-no-candidato, nao-implantado",
+      "impacto": "O gate de portabilidade pode reportar saude por vacuidade: rodado de dentro da worktree, domain-check devolve locks: [] sem ter olhado a raiz oficial. Um tick pode passar com trava viva noutra raiz.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "experimento diferencial: domain-check com raiz=worktree vs raiz=<RAIZ>",
+          "fonte": ".workspace/logs/qoder-context/12-RELATORIO-FINDINGS.md#q05-f01"
+        }
+      ],
+      "escopo": "tools qf.py / staging tools/qoder_continuity.py (cmd_domain_check, discover_root)",
+      "dependencias": [
+        "Q05-F17 (raiz da trava != raiz do estado)",
+        "Q05-F02"
+      ],
+      "autorizacao": "autonoma para corrigir o mecanismo auxiliar; implantacao no driver ativo exige decisao do titular (gate de tick)",
+      "reprodutibilidade": "imediata - rodar domain-check de dentro de .workspace/worktrees/r42 e da raiz e comparar locks[]",
+      "criterioDeAceite": "domain-check recusa raiz nao resolvida e raiz inexistente; locks nunca vem vazios sem audit de raiz; teste de regressao verde",
+      "acaoNestaMissao": "patch P1 do doc 06 (raiz via .git, reconhece worktree) implementado e coberto por CTX-01..CTX-04 no candidato",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F02",
+      "origem": "QODER-05",
+      "titulo": "nenhuma primitiva de confinamento de caminho",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "A"
+      ],
+      "estado": "corrigido-no-candidato, nao-implantado",
+      "impacto": "Evidencia e atestacao aceitam '..', caminho absoluto fora de <RAIZ> e juncao apontando para fora. Colide com a regra de armazenamento obrigatorio do AGENTS.md: o mecanismo aceita registrar fora da raiz.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "ausencia de guard em qf.py + casos CTX-13/CTX-14 da suíte de contexto",
+          "fonte": "staging/tools/tests/test_qoder_continuity.py"
+        }
+      ],
+      "escopo": "staging tools/qoder_continuity.py (inside_any, root_file_exists, evidence_full_path, 6 pontos de chamada)",
+      "dependencias": [
+        "Q05-F22",
+        "AGENTS.md (regra de armazenamento 12/11/2026)"
+      ],
+      "autorizacao": "autonoma no mecanismo auxiliar",
+      "reprodutibilidade": "imediata - history-append com evidence contendo '..' deve devolver REFUSED/exit 2",
+      "criterioDeAceite": "toda referencia de evidencia resolve dentro de <RAIZ> antes de aceite; junction/.. recusados; testes CTX-13/14 verdes",
+      "acaoNestaMissao": "patch P3 do doc 06 (confinamento de referencia de evidencia) + validador do history no candidato",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F03",
+      "origem": "QODER-05",
+      "titulo": "identidade de estacao embutida em codigo permanente",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "D"
+      ],
+      "estado": "corrigido-no-candidato, nao-implantado",
+      "impacto": "UUIDs de job e OLD_LOCKs fixos em codigo: em outra estacao o gate 'job antigo desativado' compara um identificador que nao existe, gerando recusa permanente ou falso positivo.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "qf.py:52-53 (UUIDs) e qf.py:519 (OLD_LOCKS)",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "control-plane do mecanismo (flag > $QODER_CONTROL_PLANE > <root>/control-plane.json)",
+      "dependencias": [
+        "Q04-F09",
+        "Q05-F05"
+      ],
+      "autorizacao": "autonoma no mecanismo auxiliar",
+      "reprodutibilidade": "com-candidato - trocar o plano de controle e verificar que o gate segue o plano, nao o literal",
+      "criterioDeAceite": "nenhum UUID de estacao em codigo permanente; plano de controle versionado resolvido em runtime; CTX-17 verde",
+      "acaoNestaMissao": "patch P2 do doc 06 (control-plane resolvido) implementado no candidato",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F04",
+      "origem": "QODER-05",
+      "titulo": "divergencia entre revision duravel e o painel da conversa",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P3",
+      "reclassificacao": "P3: a limitacao e do painel do harness, nao do mecanismo do projeto; o proprio relatorio registra 'sem correcao de mecanismo possivel daqui'. Risco real e processual (assercao sem disco), tratado por politica.",
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "D"
+      ],
+      "estado": "aberto-como-politica",
+      "impacto": "revision 145 nunca chegou ao disco (duravel = 144) e uma linha de monitor reportada como 'observada' (rev=146) nao existia - segunda ocorrencia de deducao registrada como medicao nesta sequencia de missoes.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "comparacao entre o array events em disco e o painel, 07/12",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "protocolo de assercao das sessoes (docs/governanca)",
+      "dependencias": [
+        "nenhuma dependencia tecnica no registro de origem: o item e de norma documental e so fecha com a decisao do titular sobre onde escrever a autoridade (array events em disco vs painel do harness)"
+      ],
+      "autorizacao": "autonoma para escrever politica; nenhuma alteracao de mecanismo cabe",
+      "reprodutibilidade": "historica - so reproduzivel quando o painel do harness diverge do disco",
+      "criterioDeAceite": "norma explicita: o array events em disco e autoridade, painel e cache; nenhuma assercao de 'observado' sem caminho+sha",
+      "acaoNestaMissao": "politica afirmada no relatorio; nenhuma edicao de mecanismo tentada",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F05",
+      "origem": "QODER-05",
+      "titulo": "renovacao de atestacao e ponto unico de falha operacional",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "F"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "ATTESTATION_MAX_HOURS=24 e o ambiente agendado nao expoe o emissor da prova: a renovacao e sempre externa ao ciclo. Medido: 7 recusas de tick em 07/12 e a fila inteira parada. A falha bloqueia servico util, nao so escrita.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "RUN-HISTORY.jsonl (7 recusas) + attest-verify nas janelas de tick",
+          "fonte": "docs 05 §4 / 04-BACKLOG-DESTRAVAMENTO.json"
+        }
+      ],
+      "escopo": "contrato de atestacao do mecanismo + rotina do supervisor",
+      "dependencias": [
+        "Q04-F09 (nao duplica: F09 descreve a dependencia, aqui a consequencia operacional)",
+        "Q05-F03"
+      ],
+      "autorizacao": "titular: escolher janela maior, multi-host ou estado 'prevista'; nenhuma alternativa esta aprovada",
+      "reprodutibilidade": "imediata - esperar expirar a atestacao e rodar domain-check/gate-check",
+      "criterioDeAceite": "existe alternativa decidida e documentada, com teste que prove que a fila nao para quando o emissor esta ausente",
+      "acaoNestaMissao": "renewal real feita por consulta nesta missao (attest-verify VALID com UUID completo do job antigo); alternativas listadas para decisao",
+      "duplica": "Q04-F09 (cross-reference, nao duplica)"
+    },
+    {
+      "id": "Q05-F06",
+      "origem": "QODER-05",
+      "titulo": "posse de plano sem watchdog e sem recuperacao chamada",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "taskflow_pause nao exige attemptId, mas a guarda de posse aceita somente raiz/executionSessionId/Ke da conversa dona; recover() existe sem nenhum ponto de chamada. Sessao fria retem o plano e reiniciar o MCP nao destrava.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "bundle do plugin taskflow (assinaturas de pause/recover)",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "plugin taskflow (externo ao repositorio) + politica de watchdog do projeto",
+      "dependencias": [
+        "decisao do titular sobre watchdog de posse"
+      ],
+      "autorizacao": "titular: instalar watchdog e/ou chamar recover(); o codigo-alvo nao esta neste checkout",
+      "reprodutibilidade": "com-candidato - reproduzivel so quando ha sessao fria dona do plano",
+      "criterioDeAceite": "o plano pode ser liberado por rota documentada sem reiniciar o MCP; teste de posse cobrindo attemptId",
+      "acaoNestaMissao": "registrado; nenhuma alteracao de plugin tentada (fora da raiz e da autorizacao)",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F07",
+      "origem": "QODER-05",
+      "titulo": "gate-check devolve CLEAR/exit 0 com atestacao invalida",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto, mitigado-por-politica",
+      "impacto": "Com atestacao expirada E de outra estacao, attest-verify lista problemas e domain-check bloqueia com exit 2, mas gate-check retorna CLEAR exit 0. Quem consome apenas o gate ve saude - gate fail-open.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "CTX-05 e CTX-16 da suíte de contexto + medicao 03:33Z nesta missao",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/g-gate-check-att.json"
+        },
+        {
+          "path": ".workspace/logs/qoder-finalization/evidencias/g-gate-check.json",
+          "bytes": 427,
+          "mtimeUtc": "2026-12-08T03:32:53Z"
+        }
+      ],
+      "escopo": "qf.py cmd_gate_check; politica de consumo dos gates",
+      "dependencias": [
+        "Q05-F01"
+      ],
+      "autorizacao": "autonoma para a politica de consumo; mudanca de semantica de saida do gate exige decisao do titular",
+      "reprodutibilidade": "imediata - gate-check com atestacao invalida devolve CLEAR exit 0 (medido)",
+      "criterioDeAceite": "ou o gate passa a refletir a atestacao, ou todo consumidor e obrigado por contrato a rodar domain-check; teste cobre os dois",
+      "acaoNestaMissao": "semantica NAO alterada (fora da autorizao); politica passa a exigir domain-check antes de qualquer CLEAR",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F08",
+      "origem": "QODER-05",
+      "titulo": "backlog carrega caminho absoluto de maquina",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P3",
+      "reclassificacao": "P3: o campo vive em BACKLOG.json dentro de .workspace/ (nao versionado), logo nao impede commit; o dano e de portabilidade entre estacoes. A base original (Q04-F08) esta REFUTADA no registro canônico.",
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "D"
+      ],
+      "estado": "aberto",
+      "impacto": "valores literais de caminho de maquina no backlog fazem outra estacao resolver para fora da sua raiz; amplia o padrao que Q05-F12 descreve nos devlogs.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "campo de evidencia em BACKLOG.json",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "Q04-F08 consta refutado em 09-FINDINGS.json (contradiz a tabela do doc 12)",
+          "fonte": "Q06-F04"
+        }
+      ],
+      "escopo": ".workspace/logs/qoder-foundation/state/BACKLOG.json (transformacao T-2 do doc 08 §3)",
+      "dependencias": [
+        "Q05-F12",
+        "Q06-F04"
+      ],
+      "autorizacao": "autonoma para preparar a transformacao; escrita do backlog exige trava do driver (sem concorrencia)",
+      "reprodutibilidade": "imediata - grep por 'C:/Users' ou 'D:/MEGA' em BACKLOG.json",
+      "criterioDeAceite": "nenhum caminho absoluto de maquina no backlog; referencias relativas a <RAIZ>; diff revisado antes de escrever",
+      "acaoNestaMissao": "transformacao preparada; nenhuma escrita feita (janela de tick em curso)",
+      "duplica": "Q04-F08 (refutado - ver Q06-F04)"
+    },
+    {
+      "id": "Q05-F09",
+      "origem": "QODER-05",
+      "titulo": "evidencia do BK-14 descreve estado anterior a correcao nao commitada",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "A-04 foi corrigido no validador fisico e a matriz executada, mas o texto de evidencia do backlog relata o comportamento antigo e nenhum commit existe. Quem le a fila sem a worktree conclui o oposto de quem mediu.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "worktree 1b2cdbe com 'commitado: false'",
+          "fonte": "doc 01 §4 / 04-BACKLOG-DESTRAVAMENTO.json"
+        }
+      ],
+      "escopo": "BACKLOG.json BK-14 + tools/ci_studio_preset_negative_proof.py (nao commitado)",
+      "dependencias": [
+        "Q05-F11 (branches nao integradas)",
+        "autorizacao de commit/push"
+      ],
+      "autorizacao": "titular: autorizar commit das correcoes ou reescrever a evidencia; nenhuma das duas esta autorizada",
+      "reprodutibilidade": "imediata - comparar texto de evidencia com git status/log da worktree r42",
+      "criterioDeAceite": "evidencia descreve o estado versionado, ou declara explicitamente base nao commitada + sha da worktree",
+      "acaoNestaMissao": "registrado com a base medida; nenhuma reescrita de backlog executada",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F10",
+      "origem": "QODER-05",
+      "titulo": "contagens de teste em documento divergem da medicao",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "Valores 169/354/416/422/626/651/709/755/807/994 em ESTADO-ATUAL.md e arquitetura-fabrica.md contra o executado. Risco: um agente retoma e 'confirma' um gate por documento em vez de comando.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "grep em docs/contexto/ESTADO-ATUAL.md:287,341 e :33-34, docs/arquitetura-fabrica.md:472",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "NOVO nesta estacao: run_tests.py --fast na main = 456 testes, 29 modulos, 456/456 ok, 379,628 s (mtime do log 2026-12-08T03:38:00Z); contra --fast na worktree r42 = 555 testes, 3 pulados",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/t-fast-main.json"
+        },
+        {
+          "tipo": "medido",
+          "como": "run_tests.py --smoke --json na main = 388/388 ok em 95,789 s",
+          "fonte": "evidencias/t-smoke-main.json"
+        }
+      ],
+      "escopo": "docs/contexto/ESTADO-ATUAL.md, docs/arquitetura-fabrica.md",
+      "dependencias": [
+        "Q05-F11 (a main esta 252 atras, parte da divergencia e base diferente)"
+      ],
+      "autorizacao": "autonoma para editar documento tecnico; nenhuma alteracao de codigo",
+      "reprodutibilidade": "imediata - rodar o comando e comparar com a linha do documento",
+      "criterioDeAceite": "todo numero de teste em documento traz comando + data UTC + sha da base; contagens antigas substituidas ou marcadas como historicas",
+      "acaoNestaMissao": "politica preparada (doc 08 §1.3) e duas medicoes frescas adicionadas (main vs worktree)",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F11",
+      "origem": "QODER-05",
+      "titulo": "o contrato de continuidade nao existe na main",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "D"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "O AGENTS.md manda retomar por docs/contexto/README.md e a memoria trata R42-DRIVER.md como canônico, mas nenhum desses arquivos existe na main: estacao nova que clona a main nao encontra contrato, fases nem runbook. Gargalo real de continuidade multiagente.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "git ls-tree -r origin/main | grep -iE 'qoder|R42' -> vazio; 15 arquivos R42* so em feat/r42-presets-comerciais; docs/operacao/ ausente",
+          "fonte": "doc 11 §1"
+        },
+        {
+          "tipo": "medido",
+          "como": "reconfirmado nesta sessao: branch main, sem arquivos R42*/qoder* rastreados",
+          "fonte": "git ls-tree"
+        },
+        {
+          "tipo": "medido",
+          "como": "git rev-list --count main..feat/r42-presets-comerciais = 302 (e 0 no sentido inverso) — a branch continua fora da main e os documentos citavam 252",
+          "fonte": "git rev-list"
+        }
+      ],
+      "escopo": "main + feat/r42-presets-comerciais (252 commits de atraso, suja)",
+      "dependencias": [
+        "decisao do titular: integrar a branch vs recriar contratos na main"
+      ],
+      "autorizacao": "titular: merge, push ou alteracao da main estao expressamente proibidos nesta missao",
+      "reprodutibilidade": "imediata - ls-tree/grep na main",
+      "criterioDeAceite": "contrato, fases e runbook resolvem a partir da main (ou de uma branch declarada canonical no AGENTS.md)",
+      "acaoNestaMissao": "colocado no pacote de autorizacoes git (Conjunto B) como decisao pendente do titular",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F12",
+      "origem": "QODER-05",
+      "titulo": "19 devlogs + contexto_projeto.md fixam raiz de outra estacao",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "Devlogs com D:/MEGA/Marketing/... sao lidos por agentes e viram 'verdade' de sessao; violam a redacao portavel de 12/11/2026 do AGENTS.md.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "ls .workspace/devlogs/*.md = 19 arquivos; grep por caminho literal",
+          "fonte": "doc 11 §3"
+        }
+      ],
+      "escopo": ".workspace/devlogs/ e contexto_projeto.md",
+      "dependencias": [
+        "AGENTS.md (regra portavel)"
+      ],
+      "autorizacao": "autonoma (arquivos nao versionados dentro de <RAIZ>); sem exclusao de historico",
+      "reprodutibilidade": "imediata - grep recursivo por letra de unidade em .workspace/devlogs",
+      "criterioDeAceite": "nenhum caminho absoluto de maquina em devlog lido por agente; usar <RAIZ> ou a formulacao estrutural",
+      "acaoNestaMissao": "registrado; reescrita fica na onda de regularizacao de armazenamento (etapa V)",
+      "duplica": "Q04-F08/F12 (padrao de caminho literal)"
+    },
+    {
+      "id": "Q05-F13",
+      "origem": "QODER-05",
+      "titulo": "relevantState volatil dentro do fingerprint do circuito",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto (correcao parcial no candidato: patch P4 trata expiracao prevista, nao o fingerprint)",
+      "impacto": "O fingerprint inclui estado que muda a cada checkpoint: dois bloqueios da mesma causa podem nao somar e a contagem que deveria abrir o circuito nunca chega ao limiar. Efeito operacional medido na exec5: BLOCK_RECORDED consecutive 1 de threshold 2 com a mesma causa impeditiva da exec4.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "qf.py:1180-1193 (composicao do fingerprint)",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "RUN-HISTORY linha 9: fingerprint da6f312d42dd0113, consecutive 1, threshold 2, circuit CLOSED",
+          "fonte": "HIST"
+        },
+        {
+          "tipo": "medido",
+          "como": "recontagem dos tres blocos vivos: 08898f233f087057 consecutive 1 / da6f312d42dd0113 consecutive 1 / 7ca03a8ce11f7ae1 consecutive 1, todos com blockedSinceResolution crescente (1,1,2) e circuito CLOSED, opens 0",
+          "fonte": ".workspace/logs/qoder-foundation/state/BLOCKERS.json"
+        },
+        {
+          "tipo": "medido",
+          "como": "tick das 03:40:03Z observado: a exec6 (linha 10) traz fingerprint diferente da exec5 porque as causas sao mesmo distintas ('fila sem trabalho elegivel' vs 'sessao ativa no dominio') - o split por volatilidade do fingerprint identico NAO foi observado",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl"
+        }
+      ],
+      "escopo": "qf.py cmd_breaker_record / fingerprint",
+      "dependencias": [
+        "Q04-F05 (distinto: la era fechamento com bloqueios alheios)",
+        "Q06-F10 (o mecanismo que explica o sintoma observado na exec4/exec5: o run NAO_ELIGIBLE_WORK nem registrou a causa)"
+      ],
+      "autorizacao": "autonoma para corrigir o mecanismo auxiliar; alteracao de limiar exige decisao do titular",
+      "reprodutibilidade": "com-candidato - reproduz estavel quando se congela relevantState; hoje depende do checkpoint entre runs",
+      "criterioDeAceite": "fingerprint nao contem campo volatil; duas execucoes consecutivas com a mesma causa abrem o circuito no limiar",
+      "acaoNestaMissao": "observacao do tick 03:40:03Z encerrada nesta sessao (ver meta.pendenciaDeObservacao): hipotese de split de fingerprint identico nao confirmada; o sintoma que a motivou tem outra causa, registrada em Q06-F10. Mantido em P2, classificacao anterior preservada",
+      "duplica": "Q04-F05 (distinto)"
+    },
+    {
+      "id": "Q05-F14",
+      "origem": "QODER-05",
+      "titulo": "delegacao a subagente sem orcamento de tokens declarado",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "E",
+      "cestasRelacionadas": [],
+      "estado": "aberto, sem-impacto-funcional",
+      "impacto": "Sem teto, a economia de inferencia pedida no §13 da missao fica sem contrato; medido 751k / 922k / 1.885.509 tokens em tres invocacoes.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "contadores de tokens das invocacoes desta sequencia",
+          "fonte": "doc 04 §5"
+        }
+      ],
+      "escopo": "politica de delegacao das missoes",
+      "dependencias": [
+        "nenhuma dependencia tecnica no registro de origem: o teto e norma de delegacao, sem contraparte de codigo, e nao ha mecanismo nesta estacao que imponha limite a agente de outra sessao"
+      ],
+      "autorizacao": "autonoma para adotar o teto como norma; nao e possivel impor a agentes de outras sessoes",
+      "reprodutibilidade": "historica - so visivel nos contadores do harness",
+      "criterioDeAceite": "norma escrita: <=300k por auditoria, relatorio <4k; invokacoes acima do teto declaradas com motivo",
+      "acaoNestaMissao": "proposta no doc 04 §5; nenhuma imposicao tecnica cabe a esta estacao",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F15",
+      "origem": "QODER-05",
+      "titulo": "checkpoint aceita HEAD inexistente (revalidacao ausente)",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "head/branch sao texto livre e o driver nao chama Git (contrato de stdlib pura): handoff obsoleto passa no checkpoint como valido.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "CTX-08 -> NAO_COMPROVADO",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "protocolo de retomada; comando handoff-check proposto fora do mecanismo",
+      "dependencias": [
+        "contrato T09 (100% stdlib, sem subprocesso no driver)"
+      ],
+      "autorizacao": "autonoma para criar comando auxiliar fora do driver",
+      "reprodutibilidade": "imediata - checkpoint com head='deadbeef' e branch inexistente e aceito",
+      "criterioDeAceite": "handoff-check valida head/branch contra o Git e recusa base ausente; teste cobre HEAD inexistente",
+      "acaoNestaMissao": "regra declarada; comando ainda nao escrito (fica na primeira onda tecnica)",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F16",
+      "origem": "QODER-05",
+      "titulo": "fase N do R4.2 sem indice",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "Nenhum README cita R42-FASE*, entao a fase N e invisivel para quem retoma pela documentacao canônica.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "grep 'R42-FASE' em READMEs da worktree -> ausente",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "docs/planejamento/ (indice) - sub-item de Q05-F11",
+      "dependencias": [
+        "Q05-F11"
+      ],
+      "autorizacao": "autonoma apos integracao; 1 linha de indice",
+      "reprodutibilidade": "imediata",
+      "criterioDeAceite": "indice referencia R42-FASE-N.md com caminho, base git e data",
+      "acaoNestaMissao": "listado separadamente para nao se perder na integracao da branch",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F17",
+      "origem": "QODER-05",
+      "titulo": "root da trava != root do estado",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto, mitigado-por-procedimento",
+      "impacto": "A trava viva mora em .workspace/tmp/qoder02/ e o estado em .workspace/logs/qoder-foundation/state/. Auditor que conferir so um caminho conclui 'sem trava' havendo trava viva - erro que cometi as 21:39Z e 21:41Z. O candidato nao previne: --root e --raiz continuam independentes.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "stat nos dois roots; reconfirmado 03:35Z: RUN.lock.guard em ambos, sem RUN.lock",
+          "fonte": "HIST/ls"
+        },
+        {
+          "path": ".workspace/tmp/qoder02",
+          "bytes": 0,
+          "mtimeUtc": "2026-12-08T03:46:16Z"
+        }
+      ],
+      "escopo": "interface do driver (dois flags de raiz)",
+      "dependencias": [
+        "Q05-F01"
+      ],
+      "autorizacao": "autonoma para propor unifyRoot no candidato; mudar CLI do driver ativo exige decisao do titular",
+      "reprodutibilidade": "imediata - ls nos dois paths",
+      "criterioDeAceite": "lock-status reporta ambos os roots, ou um unico root e adotado por contrato com teste",
+      "acaoNestaMissao": "procedimento de dupla conferencia adotado nesta missao; correcao proposta nao aplicada",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F18",
+      "origem": "QODER-05",
+      "titulo": "janela de 12 min sem sinal de vida e heartbeat fora do teto contratual",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "Trava adquirida 21:42:48.450Z com heartbeat identico e renovada so as 21:55:20.809Z (12 min 32 s), acima do teto de 10 min do contrato do job. Durante a janela o mtime era igual ao da aquisicao, o que induz a leitura de 'run morto'.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "stat/cat da trava + texto da instrucao do cron",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "prompt do job recorrente QODER-03 + mecanismo de heartbeat",
+      "dependencias": [
+        "Q05-F21 (residuo)",
+        "Q05-F01"
+      ],
+      "autorizacao": "autonoma para propor o passo de heartbeat; alterar o prompt do job exige decisao do titular",
+      "reprodutibilidade": "com-candidato - so em run agendado com etapa longa entre passos",
+      "criterioDeAceite": "heartbeat emitido antes de qualquer passo com duracao >5 min, e o contrato registra o maximo observadol",
+      "acaoNestaMissao": "registrado; nenhuma alteracao de job feita (mcp__builtin__qoder_cron ausente nesta sessao)",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F19",
+      "origem": "QODER-05",
+      "titulo": "ferramenta viva da missao anterior le o root errado e reporta lock=ABSENT com trava ativa",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "tmp/r42/watch/n-state.mjs reescreve n.prev.new a cada ~2 min reportando lock=ABSENT enquanto a trava do driver QODER-03 estava viva: um segundo oraculo que mente sobre exclusao mutua.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "n-state.mjs:8 aponta .workspace/tmp/r42/RUN.lock; mtimes do watch gravado",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": ".workspace/tmp/r42/watch/",
+      "dependencias": [
+        "Q05-F17"
+      ],
+      "autorizacao": "titular: decidir desativar/reapontar o watcher legado (a missao proibe matar processo de terceiro)",
+      "reprodutibilidade": "imediata - rodar o watcher com trava viva no root do driver",
+      "criterioDeAceite": "nenhum oraculo de trava fora do driver, ou o watcher passa a ler o root oficial e e testado",
+      "acaoNestaMissao": "registrado; nenhuma interacao com o watcher executada",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F20",
+      "origem": "QODER-05",
+      "titulo": "UI e contrato de midia do preset usam vocabularios disjuntos: nenhum arquivo e cadastravel pela interface",
+      "severidadeAnterior": "P1",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "A",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "O formulario de Mídias oferece imported-manual, external-tool, screenshot, photo; o contrato do preset aceita somente screen-capture e tenant-asset-library - conjuntos sem intersecao. A prova N.4 terminou 'ok' e registrou que nenhum arquivo foi cadastrado pela area de Mídias. Fluxo face-ao-usuario de cadastro de midia de preset esta quebrado.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "logs/r42/runs/n4-run-stdout.log (127 linhas, mtime 22:06:45Z, escrito pela sessao agendada)",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "vocabulario do contrato em platform/src/preset-media-verify.ts:35-48",
+          "fonte": "leitura direta desta sessao"
+        },
+        {
+          "tipo": "medido",
+          "como": "PRESET_MEDIA_SUBTYPE_MISMATCH aparece so na arvore nao commitada da worktree",
+          "fonte": "02-HOMOLOGACAO-N4-N5.md"
+        }
+      ],
+      "escopo": "platform/src/preset-media-verify.ts + formulario de Mídias do Studio",
+      "dependencias": [
+        "Q06-F03",
+        "Q05-F11 (contrato so na worktree)",
+        "gate humano de homologacao visual"
+      ],
+      "autorizacao": "autonoma para propor unificacao de vocabulario com teste; alterar UX/tenancy e decisao de produto do titular",
+      "reprodutibilidade": "imediata - abrir area de Mídias do preset e comparar origens com o vocabulario aceito pelo contrato",
+      "criterioDeAceite": "toda origem exibida na UI resolve para um subtype aceito pelo contrato, com teste de cadastro de ponta a ponta",
+      "acaoNestaMissao": "parecer de N.4 registrado como nao-homologavel; ficha de validacao do titular entregue no doc 02",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F21",
+      "origem": "QODER-05",
+      "titulo": "alegacao original REFUTADA: o contrato fecha, mas 9 min 21 s depois da prova",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P3",
+      "reclassificacao": "P3: a alegacao inicial ('run produtivo que nao fecha o proprio contrato') foi refutada por medicao direta. Residuo real: a janela sem sinal e indistinguivel de run morto, que ja e o Q05-F18.",
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "H"
+      ],
+      "estado": "refutado-parcialmente (parte vai para a cesta H)",
+      "impacto": "O custo do achado e de observabilidade e de fiducia no sinal, nao de integridade do contrato: BACKLOG 22:15:06Z, CURRENT-STATE 22:15:49Z, 7a linha 22:16:06Z com result PROGRESSED, BLOCKERS 22:16:19Z, trava liberada em seguida.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "stat sequencial dos quatro arquivos + conteudo da 7a linha",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        }
+      ],
+      "escopo": "observabilidade de run agendado",
+      "dependencias": [
+        "Q05-F18",
+        "Q05-F17"
+      ],
+      "autorizacao": "nenhuma - o achado foi corrigido pela propria medicao",
+      "reprodutibilidade": "nao-reproduzivel (a alegacao nao se sustenta)",
+      "criterioDeAceite": "residuo tratado por F18: janela maxima de silencio definida e testada",
+      "acaoNestaMissao": "redacao corrigida com a medicao de refutacao preservada no historico",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F22",
+      "origem": "QODER-05",
+      "titulo": "evidencia do run gravada dentro da worktree, com .workspace/ aninhado, e nenhum run log no root do driver",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "corrigido-no-candidato, nao-implantado",
+      "impacto": "62 arquivos operacionais criados em .workspace/worktrees/r42/.workspace/... porque o caminho foi relativo e o cwd era a worktree. Consumidores do root oficial nao encontram as evidencias; a arvore aninhada viola a estrutura autorizada do AGENTS.md.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "ls nos dois caminhos + contagem de 62 arquivos na arvore aninhada",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "arvore ainda preservada nesta estacao (nenhuma realocacao feita)",
+          "fonte": "03-HARDENING-F22-F24.md"
+        }
+      ],
+      "escopo": "mecanico: nested_operational_root + root-audit + recusa em main(); dados: 62 arquivos na arvore aninhada",
+      "dependencias": [
+        "Q05-F02",
+        "Q05-F17",
+        "decisao do titular sobre realocar/migrar os 62 arquivos"
+      ],
+      "autorizacao": "autonoma para o guard no mecanismo auxiliar; realocacao/exclusao da arvore exige autorizacao explicita",
+      "reprodutibilidade": "imediata - chamar o driver com cwd em .workspace/worktrees/r42/.workspace/... e conferir REFUSED",
+      "criterioDeAceite": "root-audit devolve REFUSED para assinatura aninhada; nenhum run log novo fora do root oficial; arvore existente tratada por decisao do titular",
+      "acaoNestaMissao": "guarda implementado e testado no candidato (CTX/R series, 42/42 green); arvore intencionalmente preservada",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F23",
+      "origem": "QODER-05",
+      "titulo": "a propria suite de contexto decodifica saida de processo com o codepage da locale",
+      "severidadeAnterior": "P3",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "G",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "resolvido-no-candidato",
+      "impacto": "UnicodeDecodeError em thread de leitura (0x87 = 'i' em cp850) no meio da execucao da suite: o resultado do teste pode depender da locale do console, nao do codigo.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "traco de pilha em execucao da suite 22:26Z; duas chamadas sem encoding= em tests/test_qoder_continuity.py:286-287",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "corrigido: encoding='utf-8' nos dois subprocess.run; suite reexecutada 42/42 green",
+          "fonte": ".workspace/logs/qoder-context/evidencias/q06-GREEN.json"
+        }
+      ],
+      "escopo": ".workspace/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py",
+      "dependencias": [
+        "promocao do candidato a arquivo versionado: medido com git cat-file -e, tools/tests/test_qoder_continuity.py esta AUSENTE em main, em origin/main e em feat/r42-presets-comerciais; a correcao existe so na arvore de staging",
+        "Q05-F22 (a arvore de staging depende da decisao do titular sobre destino e raiz)",
+        "autorizacao de commit/push, vedada a esta missao pela secao 4"
+      ],
+      "autorizacao": "autonoma (arquivo auxiliar dentro de <RAIZ>)",
+      "reprodutibilidade": "nao-reproduzivel apos correcao (era condicional ao console pt-BR)",
+      "criterioDeAceite": "toda captura de subprocesso na suite declara encoding; suite verde em console cp850",
+      "acaoNestaMissao": "correcao aplicada e verificada por reexecucao nesta sessao",
+      "duplica": null
+    },
+    {
+      "id": "Q05-F24",
+      "origem": "QODER-05",
+      "titulo": "RUN-HISTORY.jsonl nao tem schema: linhas ilegiveis para os consumidores",
+      "severidadeAnterior": "P2",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "corrigido-no-candidato, implantacao-bloqueada-por-evidencia",
+      "impacto": "history-append aceita qualquer JSON (setdefault('at')), sem kind/runId/verdict obrigatorios nem vocabulario fechado de result. Nas 10 linhas reais do historico: formas diferentes e linhas sem eventId/schemaVersion/startedUtc emitidas pela propria automacao - quem consome um formato nao le o outro. A linha 10 (exec6, 03:46:24Z) reproduce o defeito: 19 campos proprios, nenhum dos quatro obrigatorios do candidato, e 'kind' ausente tambem na linha 8.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "qf.py:1255-1267 (aceita qualquer JSON)",
+          "fonte": "12-RELATORIO-FINDINGS.md"
+        },
+        {
+          "tipo": "medido",
+          "como": "recontado nesta sessao: 10 linhas; linhas sem eventId/schemaVersion/eventType/startedUtc = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; result em 4 grafias (PROGRESSED/NO_ELIGIBLE_WORK/CIRCUIT_OPEN/completed)",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+          "sha": "3bf72fb386de",
+          "mtime": {
+            "path": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+            "bytes": 11312,
+            "mtimeUtc": "2026-12-08T03:46:24Z"
+          },
+          "medido": {
+            "total": 10,
+            "sem_schema": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "linha8": {
+              "result": "NO_ELIGIBLE_WORK",
+              "kind": null
+            },
+            "linha10": {
+              "result": "BLOCKED",
+              "kind": "agendada-qoder03-exec6",
+              "campos": 19
+            }
+          }
+        },
+        {
+          "path": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+          "bytes": 11312,
+          "mtimeUtc": "2026-12-08T03:46:24Z"
+        }
+      ],
+      "escopo": "staging tools/qoder_continuity.py (SCHEMA_HISTORY=qoder-foundation/history@2, validate_history_event, history-verify, closure-status) + linhas 1-9 do historico vivo",
+      "dependencias": [
+        "Q06-F01",
+        "Q06-F02",
+        "reconciliacao do prompt da QODER-03 antes do replace"
+      ],
+      "autorizacao": "autonoma para o candidato; substituir o driver ativo exige janela sem tick + backup + rollback por sha (4 pre-condicoes no doc 03)",
+      "reprodutibilidade": "imediata - history-append com {} devolve aceito no driver ativo e REFUSED no candidato",
+      "criterioDeAceite": "history-append recusa linha sem eventId/schemaVersion/eventType/result no vocabulario fechado; history-verify devolve OK no historico real; nenhum tick falha o fechamento apos o replace",
+      "acaoNestaMissao": "nao implantado: a linha 9, emitida pela automacao as 01:45:06Z, nao tem schemaVersion/eventId/eventType, entao o contrato estrito faria o proximo tick recusar o proprio fechamento. Pre-condicoes e plano de substituicao atomica documentados no doc 03",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F01",
+      "origem": "QODER-06",
+      "titulo": "o historico autodeclara CIRCUIT_OPEN enquanto a ferramenta registra circuito CLOSED",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto",
+      "impacto": "A linha 9 do RUN-HISTORY tem result=CIRCUIT_OPEN, mas o proprio campo 'breaker' da mesma linha diz 'circuit.state da ferramenta permanece CLOSED' com consecutive 1 de threshold 2. O registro de estado mais importante do sistema afirma uma transicao que nunca ocorreu - qualquer consumidor que confie no result suspende trabalho por um motivo falso.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "leitura integral da linha 9",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+          "medido": {
+            "result": "CIRCUIT_OPEN",
+            "runId": "1593dce3-9d63-4477-aa53-fa94ef6c39f3",
+            "kind": "agendada-qoder03-exec5",
+            "breaker": "gate CLEAR na entrada (CLOSED, opens 0); breaker-record --outcome blocked -> BLOCK_RECORDED fingerprint da6f312d42dd0113 consecutive 1 threshold 2; circuit.stat",
+            "lock": "adquirida 01:41:42Z (7 campos, contractProblems [], sha 0ef72112); heartbeat 01:43:35Z; liberada no fim do run"
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "leitura da linha 10 (exec6, 03:46:24Z): o campo 'gate' explica a divergencia por extenso ('Divergencia com a memoria (run5 CIRCUIT_OPEN) explicada por leitura de qf.py: consecutive so conta fingerprint identico') - o run seguinte ao registro errado ja sabia que o registro estava errado e nao o corrigiu",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+          "sha": "3bf72fb386de",
+          "mtime": {
+            "path": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+            "bytes": 11312,
+            "mtimeUtc": "2026-12-08T03:46:24Z"
+          },
+          "medido": {
+            "result": "BLOCKED",
+            "kind": "agendada-qoder03-exec6",
+            "gate": "CLEAR (circuito CLOSED opens 0; attestacao att-3c9179cc2dfb33e0ec22f62c valida ate 2026-12-08T21:11:58Z). Divergencia com a memoria (run5 CIRCUIT_OPEN) explicada por leitura de qf.py: consecutive so c",
+            "breaker": "breaker-record --outcome blocked -> BLOCK_RECORDED fingerprint 7ca03a8ce11f7ae1 consecutive 1 threshold 2 blockedSinceResolution 2; circuito permanece CLOSED; nenhum --threshold alterado; bloco do run"
+          }
+        }
+      ],
+      "escopo": "prompt/contrato do job QODER-03 (quem escreve result) + cmd_breaker_record do driver",
+      "dependencias": [
+        "Q05-F24 (sem schema, o vocabulario de result nao e validado)",
+        "Q05-F13",
+        "Q06-F10"
+      ],
+      "autorizacao": "autonoma para propor validacao de vocabulario no candidato; corrigir a redacao do run exige reconciliar o prompt do job (decisao do titular)",
+      "reprodutibilidade": "com-candidato - so no proximo tick com a mesma causa",
+      "criterioDeAceite": "result CIRCUIT_OPEN so e emitido quando o breaker da ferramenta devolve OPEN; teste de regressao cobre a divergencia",
+      "acaoNestaMissao": "registrado com a linha integral como evidencia; a exec6 (linha 10) confirma que a divergencia e conhecida do proprio mecanismo e mesmo assim a linha 9 nao foi retificada - nenhuma escrita feita",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F02",
+      "origem": "QODER-06",
+      "titulo": "CURRENT-STATE.json mantem lockReleased=false depois da liberacao da trava",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "corrigido-no-candidato, nao-implantado",
+      "impacto": "O estado duravel afirma que a trava segue presa (lockReleased=false, updatedAtUtc 01:44:57Z) enquanto lock-release-run5.json existe e a linha 9 declara 'liberada no fim do run'. Dois oraculos divergentes sobre exclusao mutua - o mesmo padrao de Q05-F17/F19 em novo arquivo.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "json.load(CURRENT-STATE.json) + stat do arquivo de release",
+          "fonte": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+          "medido": {
+            "lockReleased": false,
+            "ownerRunId": "1593dce3-9d63-4477-aa53-fa94ef6c39f3",
+            "updatedAtUtc": "2026-12-08T01:44:57.682Z"
+          }
+        },
+        {
+          "path": ".workspace/tmp/qoder02/lock-release-run5.json",
+          "bytes": 80,
+          "mtimeUtc": "2026-12-08T01:45:11Z"
+        },
+        {
+          "path": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+          "bytes": 1817,
+          "mtimeUtc": "2026-12-08T01:44:57Z"
+        }
+      ],
+      "escopo": "cmd_lock_release do mecanismo (stamp_state_released) + CURRENT-STATE.json",
+      "dependencias": [
+        "Q05-F24",
+        "Q05-F17"
+      ],
+      "autorizacao": "autonoma no candidato; corrigir o estado vivo hoje exigiria escrever no estado do driver (trava) - nao feito",
+      "reprodutibilidade": "imediata - ler lockReleased no estado e comparar com a ausencia de RUN.lock",
+      "criterioDeAceite": "lock-release estampa lockReleased=true no estado do proprio run; closure-status reporta inconsistencia quando divergem",
+      "acaoNestaMissao": "correcao implementada e testada no candidato; estado vivo preservado",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F03",
+      "origem": "QODER-06",
+      "titulo": "verifyPresetMediaFiles nao tem nenhum ponto de chamada de producao",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "A",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "A camada fisica de verificacao de midia de preset existe, testada e com codigos proprios, mas nenhum modulo de producao a importa: a verificacao nao roda quando o usuario cadastra ou valida um preset. O gate que a Fase N deu como existente e, na pratica, offline.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "grep -rn 'verifyPresetMediaFiles' em platform/src, platform/tests, platform/scripts, tools, server",
+          "fonte": ".workspace/worktrees/r42",
+          "medido": {
+            "unicas_ocorrencias": [
+              "platform/src/preset-media-verify.ts:212 (definicao)",
+              "platform/tests/preset-media-verify.test.ts:16,146,169,181,213,299,303 (teste)",
+              "tools/ci_studio_preset_negative_proof.py:238,248,555 (template TS do harness)"
+            ],
+            "importadores_em_production": "nenhum"
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "grep -rn \"from '.*preset-media-verify'\" em platform/src, tools, server -> zero resultados",
+          "fonte": ".workspace/worktrees/r42"
+        }
+      ],
+      "escopo": "platform/src/preset-media-verify.ts + fluxo de validacao de preset do Studio",
+      "dependencias": [
+        "Q05-F20",
+        "Q05-F11 (codigo so na worktree, nao na main)"
+      ],
+      "autorizacao": "titular: plugar ou nao a camada fisica no fluxo de producao (decisao declarada pendente); depois disso a ligacao e correcao autonoma",
+      "reprodutibilidade": "imediata - os dois greps acima; ou cadastrar midia invalida pelo Studio e ver que nada e recusado",
+      "criterioDeAceite": "a rota de cadastro/validacao de preset chama verifyPresetMediaFiles e recusa os codigos que o teste ja cobre, com teste de integracao",
+      "acaoNestaMissao": "registrado com os dois greps; nenhuma edicao de produto feita (a missao proibe alterar codigo da main)",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F05",
+      "origem": "QODER-06",
+      "titulo": "o gate de integridade de entrega reprova na main: 84 midias declaradas ausentes e 8 orfas em archives/",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "A",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "workspace_doctor (gate 5 de 9 do release_check) devolve ok=false com 8 erros MIDIA_ORFA e 87 avisos. No denominador medido: 84 midias declaradas em manifestos ativos, 0 presentes, 84 ausentes, 8 orfas, 8 nao declaradas, 0 verificadas. Nenhum candidato de release fica verde enquanto isso persistir, e a tracao midia->campanha das entregas 'operacao-resultado-23/24' nao existe nesta estacao.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "python tools/workspace_doctor.py --check --json (exit 1) na main 7f1c7ff",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/t-workspace-doctor.json",
+          "medido": {
+            "errors": 8,
+            "warnings": 87,
+            "archives": {
+              "declarados": 84,
+              "presentes": 8,
+              "verificados": 0,
+              "divergentes": 0,
+              "ausentes": 84,
+              "orfos": 8,
+              "naoDeclarados": 8
+            },
+            "erros": "8x MIDIA_ORFA em .workspace/archives/operacao-resultado-23/entrega-piloto e operacao-resultado-24/delivery-v2 (reel mp4 + 6 pngs de review/board)"
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "python tools/release_check.py --json -> ok=false, 4/9 gates, aborta no gate 5",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/t-release-check.json"
+        }
+      ],
+      "escopo": ".workspace/archives/ + manifestos de campanha (14 campanhas) + gate workspace_doctor",
+      "dependencias": [
+        "Q04-F08/Q06-F04 (evidencia que so resolve na worktree)",
+        "autorizacao para mover/excluir midia"
+      ],
+      "autorizacao": "titular: decidir se as 8 orfas sao reintegradas a manifesto ou removidas (exclusao nao autorizada); a causa dos 84 avisos e estrutural (midia nao versionada) e pede norma escrita",
+      "reprodutibilidade": "imediata - python tools/workspace_doctor.py --check --json na main",
+      "criterioDeAceite": "ouvidos os dois lados: zero MIDIA_ORFA (cada arquivo em archives/ referenciado por manifesto ativo) e uma norma declarando se ausencias de midia nao versionada devem ou nao computar no gate; release_check verde",
+      "acaoNestaMissao": "medido nesta sessao com o JSON do gate preservado; nenhuma midia movida, renomeada ou excluida",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F06",
+      "origem": "QODER-06",
+      "titulo": "release_check curto-circuita no primeiro gate reprovado e esconde os quatro gates seguintes",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "No laco de run_all, o primeiro GateError faz break (tools/release_check.py:355, e o mesmo em :367 para erro inesperado). Com workspace_doctor reprovado como gate 5, os gates release_audit, bundling, unit_tests e e2e NUNCA rodam, e o JSON ainda traz totalGates: 9 / passedGates: 4 - leitura facil de confundir com avaliacao completa. O gate mais caro do projeto (teste) fica sem sinal justamente quando algo falha antes.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "leitura do codigo do laco + execucao real desta sessao",
+          "fonte": "tools/release_check.py:333-367",
+          "medido": {
+            "gates_na_ordem": [
+              "higiene_git",
+              "typescript",
+              "tenant_validator",
+              "editorial_qa",
+              "workspace_doctor",
+              "release_audit",
+              "bundling",
+              "unit_tests",
+              "e2e"
+            ],
+            "gates_no_relatorio": 5,
+            "nunca_executados": [
+              "release_audit",
+              "bundling",
+              "unit_tests",
+              "e2e"
+            ],
+            "exit_code": 1,
+            "duracao_aprox": "47 s (03:42:55Z -> 03:43:42Z)"
+          }
+        }
+      ],
+      "escopo": "tools/release_check.py run_all",
+      "dependencias": [
+        "Q06-F05 (a reprovacao que aciona o curto-circuito)"
+      ],
+      "autorizacao": "autonoma como correcao local delimitada de bug comprovado (§16.1-16.14): reproduzivel, com teste de regressao possivel, sem politica comercial, sem allowlist, sem render, sem consumo pago; mas mexe em arquivo da main -> depende do pacote de autorizacoes git (Conjunto B)",
+      "reprodutibilidade": "imediata - rodar release_check --json com o gate 5 reprovado e contar os gates no relatorio",
+      "criterioDeAceite": "todos os 9 gates reportam status (ok/fail/skipped) mesmo com falha anterior, ou o relatorio declara explicitamente 'gates restantes: nao avaliados'; teste de regressao cobre o curto-circuito",
+      "acaoNestaMissao": "registrado com a linha exata; nenhuma edicao feita (alterar arquivo da main exige autorizacao de commit)",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F16",
+      "origem": "QODER-06",
+      "titulo": "o release_audit le a estacao e escreve na worktree: o mesmo veredito nao vale em outro computador",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B",
+        "D"
+      ],
+      "estado": "aberto",
+      "impacto": "Rodado numa worktree detached LIMPA de origin/main (6568f5f), o release_audit devolve ok=false com o dominio higiene_git reprovado por 8 MIDIA_ORFA - e os oito arquivos apontam para .workspace/archives/... que existem no disco da ESTACAO e nao na worktree auditada (os.path.exists do caminho relativo = False, do absoluto na RAIZ = True), enquanto o proprio campo root do JSON declara a worktree. Na mesma execucao a ferramenta criou .workspace/worktrees/om/.workspace/devlogs: le no padrao raiz-da-estacao e escreve no padrao raiz-da-worktree. Consequencia dupla: (a) o bloqueio de release registrado em Q06-F05 e em parte estado de estacao, nao do branch, e outra maquina que clone origin/main recebe veredito diferente; (b) um branch limpo pode ser reprovado por lixo local - exatamente o inverso do que um gate de prontidao precisa garantir.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "python tools/release_audit.py --json na worktree detached origin/main, stdout gravado fora da worktree",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/om-release-audit.json",
+          "mtime": {
+            "path": ".workspace/logs/qoder-finalization/evidencias/om-release-audit.json",
+            "bytes": 33176,
+            "mtimeUtc": "2026-12-08T03:59:23Z"
+          },
+          "sha": "29632c4785d9",
+          "medido": {
+            "ok": false,
+            "root_reportado": ".workspace/worktrees/om",
+            "schemaVersion": 2,
+            "domains": {
+              "ok": 6,
+              "warn": 1,
+              "fail": 1
+            },
+            "erros": 8,
+            "avisos": 84,
+            "dominio_que_falha": "higiene_git",
+            "codigo_erro": "MIDIA_ORFA",
+            "aviso_em_outro_dominio": "MIDIA_AUSENTE x84 em derivados_multiformato",
+            "orfa_existe_na_worktree": false,
+            "orfa_existe_na_estacao": true
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "ls .workspace/worktrees/om/.workspace/ -> devlogs/ criado as 00:58 por esta execucao",
+          "fonte": ".workspace/worktrees/om/.workspace"
+        }
+      ],
+      "escopo": "tools/release_audit.py (resolucao de .workspace) + o gate higiene_git do release_check",
+      "dependencias": [
+        "Q06-F05",
+        "Q05-F22 (evidencia gravada dentro da worktree)",
+        "Q06-F17"
+      ],
+      "autorizacao": "autonoma para propor a correcao no candidato (uma unica resolucao de raiz, declarada na saida); mover, realocar ou apagar as 8 orfas e os 62 arquivos da arvore aninhada exige decisao explicita do titular",
+      "reprodutibilidade": "imediata - rode o mesmo comando em qualquer clone limpo de 6568f5f e o veredito muda",
+      "criterioDeAceite": "o JSON declara qual .workspace foi varrido, e um checkout limpo de origin/main devolve o mesmo veredito em qualquer estacao",
+      "acaoNestaMissao": "medido nesta sessao; nenhuma midia movida, renomeada ou apagada",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F17",
+      "origem": "QODER-06",
+      "titulo": "worktree aninhada com nome longo estoura o MAX_PATH e o git culpa o index file, nao o caminho",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "E",
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "git worktree add --detach .workspace/worktrees/qoder06-originmain origin/main falhou com 'error: unable to create file platform/examples/execution-packages/execution-multitrack-hub-...beat-plan.execution-package.json: Filename too long' seguido de 'fatal: Could not reset index file to revision HEAD'. A aritmetica e a causa: o caminho versionado mais profundo em origin/main tem 170 caracteres e o prefixo daquela worktree, 96; 96+1+170 = 267 contra o teto de 260 do MAX_PATH, com core.longpaths nao definido. Renomeando para .workspace/worktrees/om (prefixo 79) o mesmo checkout fecha em 249 e passa. O padrao obrigatorio do AGENTS.md (.workspace/worktrees/<nome-da-tarefa>) portanto so funciona com nome curto, e a mensagem de erro nao diz isso - acusa o index file, que e justamente o caminho que empurra um operador para prune, reclone ou rm -rf.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "git worktree add --detach .workspace/worktrees/qoder06-originmain origin/main -> stderr acima; git worktree list --porcelain | grep -c qoder06-originmain = 0 (nenhum registro orfao; nenhuma limpeza manual)",
+          "fonte": "git"
+        },
+        {
+          "tipo": "medido",
+          "como": "git ls-tree -r --name-only origin/main -> 2745 arquivos, mais profundo 170 chars; git config --get core.longpaths -> vazio; prefixo 96 (falhou) vs 79 (funcionou)",
+          "fonte": "origin/main"
+        }
+      ],
+      "escopo": "convencao de nomes de worktree sob <RAIZ>/.workspace/worktrees/ em estações Windows",
+      "dependencias": [
+        "Q05-F22",
+        "Q06-F16"
+      ],
+      "autorizacao": "autonoma para documentar o teto e usar nome curto (feito: om); habilitar core.longpaths e mudanca de configuracao da maquina e nao foi executada",
+      "reprodutibilidade": "imediata - recriar a worktree com nome de 18+ caracteres reproduz o erro",
+      "criterioDeAceite": "a documentacao do padrao declara o teto de comprimento do nome da tarefa, e o erro de MAX_PATH e reconhecido sem operacao destrutiva",
+      "acaoNestaMissao": "a worktree que falhou nao deixou registro orfao; a de nome curto foi criada limpa e sera removida ao final da missao",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F18",
+      "origem": "QODER-06",
+      "titulo": "todo o mecanismo de continuidade vive so em .workspace: zero arquivos versionados em main, origin/main e feat/r42",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C",
+        "E"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "Medido nas tres refs do checkout: 'git ls-tree -r --name-only <ref> | grep -c \"continuity|qf[.]py\"' devolve 0 em main, 0 em origin/main e 0 em feat/r42-presets-comerciais, e 'git cat-file -e <ref>:tools/tests/test_qoder_continuity.py' falha nas tres. O engine (.workspace/logs/qoder-foundation/continuity/qf.py), a suíte de regressão que provou as correções (.workspace/logs/qoder-context/staging/tools/tests/) e todo o estado (CURRENT-STATE.json, BLOCKERS.json, RUN-HISTORY.jsonl, BACKLOG.json) estao sob .workspace/, que o AGENTS.md declara ignorada pelo Git e nao sincronizada. Consequencia direta: em um clone novo de qualquer estacao o mecanismo descrito como espinha dorsal da continuidade tecnica simplesmente nao existe, e nenhuma correcao das missoes QODER-04, 05 e 06 e reprodutivel fora desta maquina. O hardening desta missao nao tem gate executavel no produto - so nesta estacao.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "git ls-tree -r --name-only {main,origin/main,feat/r42-presets-comerciais} | grep -c 'continuity|qf[.]py' = 0/0/0",
+          "fonte": "git"
+        },
+        {
+          "tipo": "medido",
+          "como": "git cat-file -e <ref>:tools/tests/test_qoder_continuity.py -> AUSENTE em main, origin/main e feat/r42; o arquivo existe so em .workspace/logs/qoder-context/staging/ (66.233 bytes, mtime 08/12 00:18 local)",
+          "fonte": "git"
+        },
+        {
+          "tipo": "medido",
+          "como": "ls .workspace/logs/qoder-foundation/continuity/ -> qf.py 63.667 bytes (mtime 07/12 17:05 local), build_backlog.py 38.549 bytes; ls .workspace/logs/qoder-foundation/state/ -> BACKLOG.json, BLOCKERS.json, CONTROL-PLANE-ATTESTATION.json, CURRENT-STATE.json, HANDOFF.md, RUN-HISTORY.jsonl (+ .prev de cada). Em tools/ versionado de origin/main, nenhuma entrada corresponde a 'qf[.]py' nem a 'continuid'",
+          "fonte": ".workspace/logs/qoder-foundation"
+        },
+        {
+          "tipo": "lido",
+          "como": "AGENTS.md, secao 'Git e portabilidade': '.workspace/ nao sincroniza' e 'Se um arquivo for necessario em outros computadores, ele nao pode permanecer somente em .workspace/'",
+          "fonte": "AGENTS.md"
+        }
+      ],
+      "escopo": "destino de versionamento do mecanismo de continuidade (tools/ ou scripts/) vs permanencia em .workspace/",
+      "dependencias": [
+        "Q06-F08 (nenhuma evidencia de run versionada)",
+        "Q05-F23 (correcao existe so no candidato nao versionado)",
+        "Q05-F22 (arvore aninhada dentro da arvore aninhada)",
+        "decisao do titular sobre commit/push, vedado a esta missao pela secao 4"
+      ],
+      "autorizacao": "titular: escolher o destino versionado e autorizar o commit (Conjunto B do 08-PACOTE-AUTORIZACAO-GIT). Nada foi movido, copiado para a arvore versionada nem commitado por esta missao",
+      "reprodutibilidade": "imediata - git ls-tree -r --name-only origin/main | grep -c continuity = 0 em qualquer estacao alinhada",
+      "criterioDeAceite": "o engine e a suíte de regressao existem em caminho versionado, 'git ls-files' os retorna, e um clone novo executa a suíte sem depender de .workspace/",
+      "acaoNestaMissao": "registrado com medicao nas tres refs; nenhum arquivo movido nem commitado (fora da autorizacao da secao 4)",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F07",
+      "origem": "QODER-06",
+      "titulo": "a Fase N cita nove evidencias de run que nao existem em disco, e o proprio doc confessa carimbo adiantado",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "H",
+        "A"
+      ],
+      "estado": "aberto",
+      "impacto": "A tabela de gates de R42-FASE-N.md:163-169 aponta nove arquivos runs/2026-12-07T06{01,11,12,16,18}Z-T-063-N-*.txt como prova de que N.1-N.3 foram 'executados e provados'. Nenhum existe: a pasta tem 18 entradas, todas da rodada N.4 (console-n4-*.log, n4-navegador.json, shots). As :171-173 admitem que os nomes 'adiantam o relógio' em relacao ao mtime real. A fase de aceitacao principal do programa repousa em evidencia que nao esta la e em carimbo que o documento declara falso.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "sed -n '160,175p' docs/planejamento/R42-FASE-N.md + ls .workspace/logs/r42/runs/ | wc -l = 18, zero arquivos T-063",
+          "fonte": ".workspace/worktrees/r42/docs/planejamento/R42-FASE-N.md#L163",
+          "medido": {
+            "arquivos_na_pasta": 18,
+            "citados_existindo": 0,
+            "citados": [
+              "runs/2026-12-07T0611Z-T-063-N-reuse-proof-final.txt",
+              "runs/2026-12-07T0612Z-T-063-N-reuse-proof.txt",
+              "runs/2026-12-07T0616Z-T-063-N-sonda-midia.txt",
+              "runs/2026-12-07T0618Z-T-063-N-k-regressao.txt",
+              "runs/2026-12-07T0618Z-T-063-N-npm-test.txt",
+              "runs/2026-12-07T0618Z-T-063-N-platform-checks.txt",
+              "runs/2026-12-07T0618Z-T-063-N-fast.txt",
+              "runs/2026-12-07T0601Z-T-063-N-fast.txt",
+              "runs/2026-12-07T0601Z-T-063-N-verificacao-allowlist.txt"
+            ],
+            "confessao": "Os nomes ...0612Z..., ...0616Z... e ...0618Z... desta rodada adiantam o relogio (R42-FASE-N.md:171-173)"
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "tambem citado em :172 como destino do desvio, fases/N.md nao existe (find -name fases vazio)",
+          "fonte": ".workspace/worktrees/r42"
+        }
+      ],
+      "escopo": "docs/planejamento/R42-FASE-N.md (branch feat/r42-presets-comerciais) + .workspace/logs/r42/runs/",
+      "dependencias": [
+        "Q06-F08 (nenhuma evidencia de run e versionada)",
+        "Q05-F24 (historico sem schema)",
+        "etapa M (matriz R4.2)"
+      ],
+      "autorizacao": "autonoma para reescrever a tabela com os caminhos reais e reconstruir a prova dos gates (script existe: tools/ci_studio_preset_reuse_proof.py); reexecucao com servidor/porta exige janela sem tick",
+      "reprodutibilidade": "imediata - ls nos dois caminhos e as linhas citadas do documento",
+      "criterioDeAceite": "cada gate da Fase N aponta um arquivo que existe (ou a linha diz 'evidencia perdida, prova a refazer'), e nenhum nome de evidencia carimba hora futura",
+      "acaoNestaMissao": "medido nesta sessao por amostragem direta apos o levantamento; nenhuma edicao de documento feita",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F08",
+      "origem": "QODER-06",
+      "titulo": "nenhuma evidencia de run do programa esta versionada (zero arquivos em git ls-tree)",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "D",
+        "B"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "git ls-tree -r HEAD | grep -c 'runs/' = 0 na branch: toda prova de fase vive em .workspace/, que e ignorado por .git/info/exclude:7. O AGENTS.md diz explicitamente que evidencia que precisa existir em outra estacao nao pode ficar so em .workspace/. Consequencia pratica: N.4/N.5 e as fases G-M sao inportaveis - outra maquina que puxe a branch nao recebe nenhuma prova, e o achado Q06-F07 so foi possivel porque alguem still tinha os arquivos locais.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "git ls-tree -r --name-only HEAD | grep -c 'runs/' -> 0",
+          "fonte": ".workspace/worktrees/r42"
+        },
+        {
+          "tipo": "medido",
+          "como": ".git/info/exclude:7 contem a regra .workspace/",
+          "fonte": "RAIZ/.git/info/exclude"
+        }
+      ],
+      "escopo": "politica de evidencia do programa (docs/evidencias ou .workspace/archives versionado)",
+      "dependencias": [
+        "Q05-F22",
+        "Q06-F07",
+        "Q04-F08 (refutado - ver Q06-F04)"
+      ],
+      "autorizacao": "titular: autorizar commit de evidencias (a missao proibe commit) ou decidir o layout versionado de prova",
+      "reprodutibilidade": "imediata",
+      "criterioDeAceite": "existe uma rota versionada para evidencia de run, com as provas das fases ja executadas dentro dela",
+      "acaoNestaMissao": "registrado; nada foi commitado",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F09",
+      "origem": "QODER-06",
+      "titulo": "o indice documental do R4.2 esta congelado na Fase B e omite a Fase N",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "MAPA-DOCUMENTAL.md:76 descreve a missao como 'em execucao (Fase B concluida em 06/12/2026)' enquanto os docs de fase G,H,I,J,K,L,M,N existem e registram execucao ate N; e nao ha nenhuma entrada para R42-FASE-N.md em docs/README.md:149 nem no MAPA. Quem retoma pelo indice - que e a instrucao do AGENTS.md - ve um programa em andamento que na verdade esta na fase de aceitacao. Confirmado alem disso que a Fase A nunca teve doc proprio.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "sed -n '76p' docs/governanca/MAPA-DOCUMENTAL.md + grep 'FASE-N' em docs/README.md e MAPA -> zero",
+          "fonte": ".workspace/worktrees/r42"
+        },
+        {
+          "tipo": "lido",
+          "como": "subagente de levantamento (relatorio) e amostra reaberta por mim nesta sessao",
+          "fonte": "docs/planejamento/"
+        }
+      ],
+      "escopo": "docs/governanca/MAPA-DOCUMENTAL.md e docs/README.md da branch",
+      "dependencias": [
+        "Q05-F16 (fase N sem indice - este achado e a parte de status errado, nao duplica)",
+        "Q05-F11"
+      ],
+      "autorizacao": "autonoma para escrever o indice correto; o conte so entra na main depois da decisao de integracao",
+      "reprodutibilidade": "imediata",
+      "criterioDeAceite": "indice com A..N, status real por fase e entrada para R42-FASE-N.md; nenhuma linha afirmando 'Fase B' como fronteira",
+      "acaoNestaMissao": "registrado com a linha exata do indice",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F10",
+      "origem": "QODER-06",
+      "titulo": "run com result NO_ELIGIBLE_WORK nao registra bloqueio: o circuito nunca conta a causa de fila",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "B",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto",
+      "impacto": "A linha 8 do RUN-HISTORY (exec4, 23:45:36Z) tem result=NO_ELIGIBLE_WORK e campo 'breaker' ausente: nenhum break foi registrado. A linha 9 (exec5) descreve a mesma causa como '2a execucao consecutiva com a mesma causa impeditiva e sem evidencia nova' e ainda assim registra consecutive 1, porque - nas palavras do proprio campo - 'o run4 nao registrou a causa'. Consequencia: um bloqueio recorrente do tipo fila-sem-trabalho, que e justamente o estado cronico desta automacao (3 ticks seguidos sem trabalho elegivel), nao pode abrir o circuito nunca, pois cada run recomeca a contagem em zero por ausencia de registro anterior. O limiar 2 esta portanto inatingivel para a causa dominante.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "json.loads(linha 8) -> result NO_ELIGIBLE_WORK, breaker ausente; linha 9 -> breaker 'BLOCK_RECORDED fingerprint da6f312d42dd0113 consecutive 1 threshold 2; circuit.state da ferramenta permanece CLOSED porque o run4 nao registrou a causa'",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+          "sha": "3bf72fb386de",
+          "mtime": {
+            "path": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+            "bytes": 11312,
+            "mtimeUtc": "2026-12-08T03:46:24Z"
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "os tres blocos vivos em BLOCKERS.json: 08898f233f087057 consecutive 1, da6f312d42dd0113 consecutive 1, 7ca03a8ce11f7ae1 consecutive 1; nenhum chegou a 2",
+          "fonte": ".workspace/logs/qoder-foundation/state/BLOCKERS.json",
+          "medido": {
+            "08898f233f087057": {
+              "consecutive": 1,
+              "state": "closed",
+              "blockedSinceResolution": 1,
+              "firstSeenUtc": "2026-12-07T19:44:44.079Z",
+              "category": "ferramenta-ausente-no-harness"
+            },
+            "da6f312d42dd0113": {
+              "consecutive": 1,
+              "state": "open",
+              "blockedSinceResolution": 1,
+              "firstSeenUtc": "2026-12-08T01:44:34.031Z",
+              "category": "fila-sem-trabalho-elegivel-portao-do-titular"
+            },
+            "7ca03a8ce11f7ae1": {
+              "consecutive": 1,
+              "state": "open",
+              "blockedSinceResolution": 2,
+              "firstSeenUtc": "2026-12-08T03:46:16.386Z",
+              "category": "sessao-de-execucao-ativa-no-dominio"
+            }
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "circuit: CLOSED, opens 0, closedAtUtc 2026-12-07T20:14:27.827Z - desde a reabertura tres bloqueios registrados e o circuito jamais abriu",
+          "fonte": ".workspace/logs/qoder-foundation/state/BLOCKERS.json",
+          "medido": {
+            "circuit": "CLOSED",
+            "opens": 0,
+            "closedAtUtc": "2026-12-07T20:14:27.827Z"
+          }
+        }
+      ],
+      "escopo": "qf.py cmd_breaker_record + o caminho do job que encerra NO_ELIGIBLE_WORK sem registrar bloqueio",
+      "dependencias": [
+        "Q05-F13 (a explicacao anterior para o mesmo sintoma - nao confirmada pela observacao do tick)",
+        "Q05-F24",
+        "Q05-F18"
+      ],
+      "autorizacao": "autonoma para corrigir o mecanismo auxiliar: registrar o bloqueio em todo run que terminar BLOCKED ou NO_ELIGIBLE_WORK com causa impeditiva declarada (secao 4 autoriza corrigir F22/F24 no mecanismo e criar testes de regressao)",
+      "reprodutibilidade": "imediata - reler a linha 8: ausencia de campo breaker com result nao verde",
+      "criterioDeAceite": "dois runs consecutivos com a mesma causa NO_ELIGIBLE_WORK produzem consecutive 2 e abrem o circuito no limiar; teste de regressao no candidato cobre o par registro-contagem",
+      "acaoNestaMissao": "medido nesta sessao; nenhuma alteracao em qf.py ou no job foi feita",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F11",
+      "origem": "QODER-06",
+      "titulo": "sessao de missao interativa consome o disparo agendado: o tick BLOCKED por escrita concorrente minha",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "E",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto",
+      "impacto": "A execucao 6 da QODER-03 (03:45-03:46Z) devolveu result=BLOCKED porque o domain-check mediu escrita concorrente no dominio - os meus proprios arquivos de evidencia (t-workspace-doctor.json 03:44:20Z, 05-FINDINGS-CONSOLIDADOS.json 03:42:18Z, t-release-check.json 03:43:42Z) e a sessao 30051992 ativa. O gate funcionou exatamente como desenhado (nenhuma trava adquirida, nenhum checkpoint sobrescrito), mas o disparo foi gasto sem trabalho de fila. Falta uma norma de convivencia: quando uma missao interativa vai escrever no dominio durante a janela do tick, ela declara a janela ou o job e pausado.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "RUN-HISTORY linha 10 (runId 0e5cb5d5-f006-4906-8de6-f1dc42c3a020, kind agendada-qoder03-exec6, result BLOCKED) + monitor de trava das 03:38Z as 03:46Z",
+          "fonte": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl"
+        }
+      ],
+      "escopo": "protocolo das missoes QODER-0N (janela de missao x janela do tick)",
+      "dependencias": [
+        "Q05-F18",
+        "Q05-F13"
+      ],
+      "autorizacao": "autonoma para escrever a norma; pausar o job e competencia exclusiva do titular/supervisor",
+      "reprodutibilidade": "imediata - qualquer missao que escreva no dominio na janela do tick produz o mesmo BLOCKED",
+      "criterioDeAceite": "a missao declara a janela de escrita, ou o contrato do gate passa a distinguir 'escrita de missao' de 'run morto'",
+      "acaoNestaMissao": "registrado como custo real desta missao, nao como defeito do mecanismo",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F12",
+      "origem": "QODER-06",
+      "titulo": "o --check diz 'Ambiente pronto' com o bundle do Studio ausente: frontendBuild nao entra no calculo de ready",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "A",
+      "cestasRelacionadas": [
+        "C",
+        "D"
+      ],
+      "estado": "aberto (reclassificado: na Etapa T foi registrado apenas como o unico sinal de produto divergindo do verde)",
+      "impacto": "check_readiness calcula ready = all(item['ok'] for item in items) e so depois mede o manifest do vite em um campo irmao (frontendBuild), que nunca entra em items. Medido na main: o --check devolveu ready=true e summary='Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.' com frontendBuild.ok=false e as 5 items todos ok. O Studio e servido por /static/app.js a partir desse bundle; sem ele a interface nao funciona, mas o gate de prontidao - que e o comando recomendado (video_studio.py --check --json) e o preludio de qualquer homologacao - afirma o contrario. O mesmo padrao de defeito ja foi corrigido uma vez para o item bash (comentario I-016/D4 no proprio arquivo: 'Sem este item o check dizia Ambiente pronto e o job morria depois'), e permaneceu para o frontend.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "python tools/video_studio.py --check --json na main (HEAD suja) - stdout gravado",
+          "fonte": ".workspace/logs/qoder-finalization/evidencias/t-video-studio-check.json",
+          "mtime": {
+            "path": ".workspace/logs/qoder-finalization/evidencias/t-video-studio-check.json",
+            "bytes": 1681,
+            "mtimeUtc": "2026-12-08T03:42:55Z"
+          },
+          "sha": "0b63833180e3",
+          "medido": {
+            "ready": true,
+            "frontendBuild_ok": false,
+            "manifest": "tools/studio/frontend/dist/.vite/manifest.json",
+            "items": [
+              [
+                "python",
+                true
+              ],
+              [
+                "node",
+                true
+              ],
+              [
+                "platformBuild",
+                true
+              ],
+              [
+                "ffmpeg",
+                true
+              ],
+              [
+                "ffprobe",
+                true
+              ]
+            ],
+            "summary": "Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion."
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "sed -n '640,700p' .workspace/worktrees/r42/tools/video_studio.py - ready em :666, fe_ok em :675-676, frontendBuild no retorno em :685-688",
+          "fonte": ".workspace/worktrees/r42/tools/video_studio.py#L666"
+        },
+        {
+          "tipo": "medido",
+          "como": "mesma assimetria confessada no comentario I-016 (D4) em :650-651",
+          "fonte": ".workspace/worktrees/r42/tools/video_studio.py#L650"
+        }
+      ],
+      "escopo": "tools/video_studio.py check_readiness (main e worktree, mesmo codigo)",
+      "dependencias": [
+        "Q06-F06 (release_check curto-circuita antes dos gates de teste)",
+        "Q06-F05 (84 midias declaradas ausentes)"
+      ],
+      "autorizacao": "autonoma para corrigir no candidato (adicionar frontendBuild aos items do check); o titular precisa decidir se bundle ausente e bloqueante ou aviso",
+      "reprodutibilidade": "imediata - python tools/video_studio.py --check --json na main devolve ready=true com frontendBuild.ok=false; nenhum render ou servidor necessario",
+      "criterioDeAceite": "com frontendBuild.ok=false o --check devolve ready=false e summary='Ambiente incompleto: faltam Video Studio (bundle do frontend)'; com o bundle presente, ready=true",
+      "acaoNestaMissao": "medido nesta sessao; nenhuma alteracao em video_studio.py foi feita",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F13",
+      "origem": "QODER-06",
+      "titulo": "a estacao opera 252 commits atras da origin/main: a auditoria desta missao usou base que nao e o default branch",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P1",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "D",
+        "B"
+      ],
+      "estado": "aberto, exige-decisao-do-titular",
+      "impacto": "Medido ao montar a base real: git status --short --branch na main local devolve '## main...origin/main [behind 252]' com HEAD local em 7f1c7ff, enquanto origin/main esta em 6568f5f (2026-12-05T20:52:14-03:00). Os achados que esta missao atribuiu a main como 'a politica aprovada so existe na branch' sao REFUTADOS pelo remoto: origin/main ja traz AGENTS.md:123 com a regra VIDEO CLEAN / narracao separada de 26/11/2026, ocorrencias de --clean nos quatro ferramentas (2,2,2,1), requireSrt=false em tenants/marca-salao/guardrails.json:82 e as decisoes MKT-VIDEO-002, MKT-VIDEO-003 e MKT-BRAND-001 versionadas. O produto aprovado esta no default branch; o que esta atrasado e o checkout desta estacao - que o proprio AGENTS.md manda colocar em dia (fetch --prune + pull --ff-only) antes de qualquer tarefa, ritual inviavel com a arvore suja em 3 arquivos. O que torna isto P1 e a consequencia metodologica: a base main-vs-branch usada em varias linhas desta missao precisa ser relida contra 6568f5f, e o delta real do R4.2 e origin/main..feat/r42 = 50 commits, nao 302. O texto legado do AGENTS.md que esta sessao carregou como contexto vinculante (video sem audio, legendas queimadas) e artefato do checkout atrasado, nao uma decisao vigente.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "git status --short --branch (main local) + git rev-parse HEAD e origin/main + git log -1 --format=%cI origin/main",
+          "fonte": "git",
+          "medido": {
+            "localMain": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+            "originMain": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+            "originMainDate": "2026-12-05T20:52:14-03:00",
+            "atraso": 252,
+            "main_a_r42": 302,
+            "originmain_a_r42": 50
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "git show origin/main:AGENTS.md | grep -n 'Regra de produção' -> :123 VIDEO CLEAN; git show origin/main:tools/{produce_video,render_local,render_pipeline,video_studio}.py | grep -c -- '--clean' -> 2,2,2,1",
+          "fonte": "origin/main"
+        },
+        {
+          "tipo": "medido",
+          "como": "git show origin/main:tenants/marca-salao/guardrails.json | grep -n requireSrt -> :82 false; git ls-tree -r --name-only origin/main docs/decisoes/ -> 6 arquivos",
+          "fonte": "origin/main"
+        },
+        {
+          "tipo": "medido",
+          "como": "checkout detached de origin/main criado em .workspace/worktrees/om (HEAD 6568f5f, status limpo) para re-medir os achados contra a base real",
+          "fonte": ".workspace/worktrees/om"
+        },
+        {
+          "tipo": "medido",
+          "como": "git diff --stat main origin/main em AGENTS.md, guardrails, video_studio.py e release_check.py -> +667/-47 (so video_studio.py: +645)",
+          "fonte": "git"
+        },
+        {
+          "tipo": "medido",
+          "como": "reconteo desta sessao contra a base real: git ls-tree -r --name-only origin/main renderers/ = 127 arquivos; docs/{operacao,homologacao,hyperframes-criativo,migracao-hyperframes} = 1/2/30/16 arquivos; tools/run_tests.py de origin/main tem FAST_MODULES=34 e RENDER_MODULES=25 (a branch traz 36/25; os 2 exclusivos sao test_studio_engine_consistency e test_studio_preset_identity); git diff --shortstat origin/main..feat/r42 = 159 arquivos, +25.016/-20 (142 A + 17 M)",
+          "fonte": "origin/main"
+        },
+        {
+          "tipo": "medido",
+          "como": "git diff origin/main..feat/r42 -- tenants/marca-salao/guardrails.json -> unica mudanca e um hash a mais na allowlist de midia (blob 7b829d7 -> ed89301); requireSrt ja e false na origin/main, portanto nao ha divergencia de politica entre main remota e branch",
+          "fonte": "git"
+        },
+        {
+          "tipo": "lido",
+          "como": "AGENTS.md do checkout local :123 'Regra de produção: vídeo sem áudio' e :137 '-an' - o texto recebido como contexto vinculante desta sessao",
+          "fonte": "AGENTS.md#L123"
+        }
+      ],
+      "escopo": "estado da estacao (main local em 7f1c7ff, suja) + a base de comparacao usada nesta missao",
+      "dependencias": [
+        "Q05-F11 (contrato de continuidade: ausente na main local E na origin/main, sobrevive)",
+        "Q06-F05 (reprova na base real tambem)",
+        "Q06-F16 (veredito parcialmente derivado da estacao)"
+      ],
+      "autorizacao": "nenhuma desta estacao: git pull --ff-only mexe no ponteiro da main local, e a missao proibe alterar a main, commitar e fazer push. Decisao do titular; a alternativa ja preparada e reauditar contra a worktree detached .workspace/worktrees/om",
+      "reprodutibilidade": "imediata - os tres comandos git acima",
+      "criterioDeAceite": "a estacao fica em dia com origin/main, ou a homologacao passa a declarar 6568f5f como base; cada achado que comparava main vs branch e reetiquetado com a base real",
+      "acaoNestaMissao": "conteudo original refutado e regravado com as medicoes do remoto nesta sessao; nada foi puxado, commitado, movido ou alterado no repositorio",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F14",
+      "origem": "QODER-06",
+      "titulo": "a assercao de --clean do Studio so roda no grupo render, nunca no gate padrao",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "C",
+      "cestasRelacionadas": [
+        "B",
+        "E"
+      ],
+      "estado": "aberto",
+      "impacto": "A cobertura existe e e nomeada - test_video_studio.py:189 assertIn('--clean', hf_cmd) e :495 test_export_clean_omits_srt_and_marks_captions_mode - mas run_tests.py:125 poe test_video_studio em RENDER_MODULES (25 modulos) e nao em FAST_MODULES (36), com DEFAULT_GROUPS=('fast',) em :58. Na main a divergencia e pior: test_produce_video e test_render_local tambem so estao no grupo render. Resultado medido: os 456 casos do --fast desta missao (29 modulos) e os 388 do --smoke (25 modulos) nao executaram nenhuma assercao de VIDEO CLEAN, e como o release_check curto-circuita no gate 5 (Q06-F06) o gate unit_tests nem chegou a rodar. A regra de producao de maior peso comercial do projeto ficou sem rede de regressao no caminho padrao - corrigindo a leitura do inventario de subagente, que dizia 'nenhum teste cobre --clean'.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "python -c parse de run_tests.py: FAST=36 RENDER=25; test_video_studio fast=False render=True; test_produce_video fast=False render=True; test_workspace_doctor fast=True",
+          "fonte": ".workspace/worktrees/r42/tools/run_tests.py#L58"
+        },
+        {
+          "tipo": "medido",
+          "como": "grep -n '--clean' tools/tests/test_video_studio.py -> 189 self.assertIn('--clean', hf_cmd); def test_export_clean_omits_srt_and_marks_captions_mode em :495",
+          "fonte": ".workspace/worktrees/r42/tools/tests/test_video_studio.py#L495"
+        },
+        {
+          "tipo": "medido",
+          "como": "Etapa T: --fast na main = 456 casos / 29 modulos, --smoke = 388 casos / 25 modulos; nenhum dos dois executa o grupo render (evidencias/t-fast-main.json, t-smoke-main.json)",
+          "fonte": "evidencias/t-fast-main.json"
+        }
+      ],
+      "escopo": "tools/run_tests.py (particao de grupos) + tools/release_check.py (gate unit_tests)",
+      "dependencias": [
+        "Q06-F06",
+        "Q06-F13",
+        "Q05-F10 (contagens de teste em documento)"
+      ],
+      "autorizacao": "autonoma para escrever um teste de contrato no grupo fast que confira a propagacao de --clean sem renderizar (sem FFmpeg, sem servidor); rodar o grupo render exige autorizacao de render",
+      "reprodutibilidade": "imediata - python tools/run_tests.py --fast --json | grep -c clean_case == 0",
+      "criterioDeAceite": "o grupo default (fast) contem ao menos uma assercao de que o comando do Studio monta '--clean' e nao monta 'subtitles=' no modo clean, executada sem render; ou o gate de release passa a exigir o grupo render",
+      "acaoNestaMissao": "inventariado e corrigido contra o relatorio do subagente; nenhum teste novo escrito nesta sessao",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F15",
+      "origem": "QODER-06",
+      "titulo": "o cofre de credenciais cai para arquivo em claro por variavel de ambiente, sem aviso no --check",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P3",
+      "reclassificacao": null,
+      "cesta": "E",
+      "cestasRelacionadas": [
+        "C"
+      ],
+      "estado": "aberto",
+      "impacto": "get_credential_store le STUDIO_CREDENTIAL_BACKEND e, com valor 'simulated', devolve SimulatedCredentialStore gravando em STUDIO_CREDENTIAL_STORE_PATH (default em pasta do usuario). Em estacao Windows o caminho normal e o cofre do Windows via advapi32 (CredWriteW, CRED_TYPE_GENERIC, Persist=2), com redacao '[credencial ocultada]' na saida. O override e por desenho (permite teste em CI sem cofre), mas uma variavel de ambiente esquecida numa maquina real troca o cofre por um arquivo em claro sem que nenhuma ferramenta de diagnostico o diga: o --check nao lista o backend de credencial. Risco baixo de exploracao, custo alto de auditoria.",
+      "evidencia": [
+        {
+          "tipo": "lido",
+          "como": "sed -n '195,220p' tools/studio_connections.py - get_credential_store em :206-216, backend 'simulated' -> SimulatedCredentialStore(STUDIO_CREDENTIAL_STORE_PATH)",
+          "fonte": ".workspace/worktrees/r42/tools/studio_connections.py#L206"
+        },
+        {
+          "tipo": "deduzido",
+          "como": "nenhuma execucao foi feita com o override; nao medimos o arquivoresultante nem o conteudo do cofre",
+          "fonte": "inventario de dominios (subagente)"
+        }
+      ],
+      "escopo": "tools/studio_connections.py (backend de credencial) + check_readiness (diagnostico ausente)",
+      "dependencias": [
+        "Q05-F12 (raiz de outra estacao em devlogs)"
+      ],
+      "autorizacao": "autonoma para propor o aviso no --check; nenhuma alteracao de credencial foi lida, escrita ou movida nesta missao (proibido pela secao 4)",
+      "reprodutibilidade": "com-candidato - exige rodar o Studio com a variavel definida, o que a missao nao autoriza",
+      "criterioDeAceite": "o --check mostra o backend de credencial em uso e marca aviso quando nao e o cofre nativo",
+      "acaoNestaMissao": "registrado como melhoria; nenhuma credencial foi tocada",
+      "duplica": null
+    },
+    {
+      "id": "Q06-F04",
+      "origem": "QODER-06",
+      "titulo": "a tabela de preservacao dos findings QODER-04 diverge do registro canônico",
+      "severidadeAnterior": "inexistente: achado criado e classificado pela primeira vez nesta missao (QODER-06); nao havia severidade previa a preservar",
+      "severidadeAuditada": "P2",
+      "reclassificacao": null,
+      "cesta": "D",
+      "cestasRelacionadas": [
+        "B"
+      ],
+      "estado": "aberto",
+      "impacto": "O doc 12 lista Q04-F02, F06 e F08 como 'aberto', mas 09-FINDINGS.json registra respectivamente resolvido-a-montante, aceito-como-decisao e **refutado**. Q05-F08 foi escrito como 'ampliacao' de um achado refutado. A regra 'preservar a classificacao anterior' esta sendo cumprida contra um resumo errado, e um achado duplo entra na fila como novo.",
+      "evidencia": [
+        {
+          "tipo": "medido",
+          "como": "json.load(09-FINDINGS.json) -> findings[].state, comparado com a tabela 'Preservacao (Q04-F01..F14)' do doc 12",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json",
+          "medido": {
+            "registro": {
+              "Q04-F02": "resolvido-a-montante",
+              "Q04-F06": "aceito-como-decisao",
+              "Q04-F08": "refutado"
+            },
+            "doc12": {
+              "Q04-F02": "aberto",
+              "Q04-F06": "aberto (ver doc 07 §6)",
+              "Q04-F08": "aberto"
+            },
+            "resumoRegistro": {
+              "aberto": 11,
+              "refutado": 1,
+              "resolvido-a-montante": 1,
+              "aceito-como-decisao": 1
+            }
+          }
+        },
+        {
+          "tipo": "medido",
+          "como": "resumo do registro: 14 itens, porEstado aberto 11 / refutado 1 / resolvido-a-montante 1 / aceito-como-decisao 1, correcoesAplicadas 0",
+          "fonte": ".workspace/logs/qoder-quality/09-FINDINGS.json"
+        }
+      ],
+      "escopo": ".workspace/logs/qoder-context/12-RELATORIO-FINDINGS.md §1",
+      "dependencias": [
+        "Q05-F08 (rebaixado a P3 por esta razao)"
+      ],
+      "autorizacao": "autonoma (documento auxiliar da missao, dentro de <RAIZ>)",
+      "reprodutibilidade": "imediata - comparar os dois arquivos",
+      "criterioDeAceite": "a tabela de preservacao espelha o campo state do registro canônico, e Q05-F08 passa a referenciar F12 (raiz literal) em vez de F08 refutado",
+      "acaoNestaMissao": "divergencia medida e registrada aqui; edicao do doc 12 fica na consolidacao documental (etapa B/D)",
+      "duplica": null
+    }
+  ]
+}

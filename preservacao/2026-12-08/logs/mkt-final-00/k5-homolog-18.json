@@ -1,0 +1,94 @@
+{
+  "etapa": "K.5 (T-006)",
+  "sha256DriverAntesReconstruido": "ef944e4b11eb061e38ccfd28e906ab2fcc9db87028d8ec47fa6d0462506cc495",
+  "sha256DriverAntesEsperado": "ef944e4b11eb061e38ccfd28e906ab2fcc9db87028d8ec47fa6d0462506cc495",
+  "reconstrucaoByteExata": true,
+  "sha256DriverDepois": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "execucoes": {
+    "antes/sintetica/plano-sintetico": {
+      "rc": 0,
+      "linhaResumo": "18/18 PASS",
+      "total": 18,
+      "pass": 18,
+      "fail": 0,
+      "falhas": []
+    },
+    "depois/sintetica/plano-sintetico": {
+      "rc": 0,
+      "linhaResumo": "18/18 PASS",
+      "total": 18,
+      "pass": 18,
+      "fail": 0,
+      "falhas": []
+    },
+    "depois/sintetica/plano-staging": {
+      "rc": 0,
+      "linhaResumo": "18/18 PASS",
+      "total": 18,
+      "pass": 18,
+      "fail": 0,
+      "falhas": []
+    },
+    "depois/sintetica/sem-plano": {
+      "rc": 1,
+      "linhaResumo": "17/18 PASS",
+      "total": 18,
+      "pass": 17,
+      "fail": 1,
+      "falhas": [
+        "T15"
+      ]
+    },
+    "antes/regressao/plano-sintetico": {
+      "rc": 1,
+      "linhaResumo": "17/18 PASS",
+      "total": 18,
+      "pass": 17,
+      "fail": 1,
+      "falhas": [
+        "QA-AUTO-07"
+      ]
+    },
+    "depois/regressao/plano-sintetico": {
+      "rc": 1,
+      "linhaResumo": "17/18 PASS",
+      "total": 18,
+      "pass": 17,
+      "fail": 1,
+      "falhas": [
+        "QA-AUTO-07"
+      ]
+    },
+    "depois/regressao/plano-staging": {
+      "rc": 0,
+      "linhaResumo": "18/18 PASS",
+      "total": 18,
+      "pass": 18,
+      "fail": 0,
+      "falhas": []
+    },
+    "depois/regressao/sem-plano": {
+      "rc": 1,
+      "linhaResumo": "4/18 PASS",
+      "total": 18,
+      "pass": 4,
+      "fail": 14,
+      "falhas": [
+        "QA-AUTO-01",
+        "QA-AUTO-02",
+        "QA-AUTO-03",
+        "QA04",
+        "QA05",
+        "QA06",
+        "QA-AUTO-07",
+        "QA-AUTO-08",
+        "QA-AUTO-09",
+        "QA-AUTO-10",
+        "QA-AUTO-14",
+        "QA-AUTO-15",
+        "QA-AUTO-16",
+        "QA-AUTO-18"
+      ]
+    }
+  }
+}

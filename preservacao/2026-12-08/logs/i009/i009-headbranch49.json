@@ -1,0 +1,63 @@
+{
+  "name": "codex/ns001-hf-v11-visual-refinement",
+  "commit": {
+    "sha": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+    "node_id": "C_kwDOU4BepdoAKGZjOThiYjhmZThjMmE1MDhjYzE4YzYwN2I0YmQxMDEyNTA5MzYxNzE",
+    "commit": {
+      "author": {
+        "name": "zwork",
+        "email": "zwork@local",
+        "date": "2026-12-03T02:08:11Z"
+      },
+      "committer": {
+        "name": "zwork",
+        "email": "zwork@local",
+        "date": "2026-12-03T02:08:11Z"
+      },
+      "message": "docs(ns001): remove contagem de commits do relatorio\n\nContagem fixa envelhece a cada push de documentacao; o relatorio passa a citar apenas base, head e resultado do CI.",
+      "tree": {
+        "sha": "e2e0eea3329db6e93e1c5bceaa59089c32f76448",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/e2e0eea3329db6e93e1c5bceaa59089c32f76448"
+      },
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/fc98bb8fe8c2a508cc18c607b4bd101250936171",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/fc98bb8fe8c2a508cc18c607b4bd101250936171",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/fc98bb8fe8c2a508cc18c607b4bd101250936171",
+    "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/fc98bb8fe8c2a508cc18c607b4bd101250936171/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "4ccda1a2348339013dd576d851bf61800211fa1f",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/4ccda1a2348339013dd576d851bf61800211fa1f",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/4ccda1a2348339013dd576d851bf61800211fa1f"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/ns001-hf-v11-visual-refinement",
+    "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/tree/codex/ns001-hf-v11-visual-refinement"
+  },
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/ns001-hf-v11-visual-refinement/protection"
+}

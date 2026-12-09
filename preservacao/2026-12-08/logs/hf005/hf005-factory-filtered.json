@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "mode": "filtered",
+  "skipRender": true,
+  "root": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\hf005",
+  "durationMs": 1069,
+  "targets": {
+    "tenants": [
+      "marca-salao"
+    ],
+    "campaigns": [
+      {
+        "tenantId": "marca-salao",
+        "slug": "camp-saas-demo-marca-salao-001",
+        "campaignId": "SAAS-DEMO-MARCA-SALAO-001"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "contratos",
+      "title": "Contratos dos tenants",
+      "status": "ok",
+      "durationMs": 10,
+      "details": {
+        "tenants": [
+          {
+            "tenantId": "marca-salao",
+            "brandName": "Marca Salão",
+            "domain": "marcasalao.com.br",
+            "defaultPreset": "saas-demo"
+          }
+        ],
+        "count": 1
+      },
+      "error": null
+    },
+    {
+      "id": "render",
+      "title": "Render master 9:16",
+      "status": "ok",
+      "durationMs": 0,
+      "details": {
+        "deliveries": [
+          {
+            "tenantId": "marca-salao",
+            "slug": "camp-saas-demo-marca-salao-001",
+            "mode": "verified",
+            "manifestPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/manifest.json",
+            "preset": "saas-demo",
+            "audioStreams": 0
+          }
+        ],
+        "mode": "verified"
+      },
+      "error": null
+    },
+    {
+      "id": "derivados",
+      "title": "Derivados multiformato",
+      "status": "ok",
+      "durationMs": 6,
+      "details": {
+        "campaigns": [
+          {
+            "tenantId": "marca-salao",
+            "slug": "camp-saas-demo-marca-salao-001",
+            "declared": 5
+          }
+        ],
+        "count": 1,
+        "hashesChecked": 0
+      },
+      "error": null
+    },
+    {
+      "id": "cards-estaticos",
+      "title": "Cards estaticos Stories/Carrossel",
+      "status": "ok",
+      "durationMs": 8,
+      "details": {
+        "campaigns": [
+          {
+            "tenantId": "marca-salao",
+            "slug": "camp-saas-demo-marca-salao-001",
+            "stories": 3,
+            "carousel": 4
+          }
+        ],
+        "count": 1,
+        "totalCards": 7,
+        "hashesChecked": 7
+      },
+      "error": null
+    },
+    {
+      "id": "pacotes",
+      "title": "Pacotes sociais e UTMs",
+      "status": "ok",
+      "durationMs": 0,
+      "details": {
+        "packages": [
+          {
+            "tenantId": "marca-salao",
+            "slug": "camp-saas-demo-marca-salao-001",
+            "checklist": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/checklist-publicacao.json"
+          }
+        ],
+        "count": 1
+      },
+      "error": null
+    },
+    {
+      "id": "calendario",
+      "title": "Calendario editorial",
+      "status": "skipped",
+      "durationMs": 0,
+      "details": {
+        "reason": "escopo --tenant"
+      },
+      "error": null
+    },
+    {
+      "id": "portal",
+      "title": "Portal de revisao",
+      "status": "skipped",
+      "durationMs": 0,
+      "details": {
+        "reason": "escopo --tenant"
+      },
+      "error": null
+    },
+    {
+      "id": "utm",
+      "title": "Auditoria UTM",
+      "status": "ok",
+      "durationMs": 10,
+      "details": {
+        "totalUrls": 56,
+        "urlsOk": 56,
+        "derivedUrls": 0,
+        "collisions": 0,
+        "simulation": null
+      },
+      "error": null
+    },
+    {
+      "id": "editorial-qa",
+      "title": "QA editorial",
+      "status": "ok",
+      "durationMs": 292,
+      "details": {
+        "ok": true,
+        "totalChecked": null,
+        "findings": null,
+        "warnings": null,
+        "reportPath": null
+      },
+      "error": null
+    },
+    {
+      "id": "release-gate",
+      "title": "Release Gate final",
+      "status": "failed",
+      "durationMs": 704,
+      "details": {
+        "strict": false,
+        "domains": {
+          "contratos_tenants": "ok",
+          "entregas_video": "ok",
+          "pacotes_sociais": "ok",
+          "derivados_multiformato": "warn",
+          "calendario_utm": "ok",
+          "portal_revisao": "ok",
+          "higiene_git": "fail",
+          "empacotamento_distribuicao": "ok"
+        },
+        "summary": {
+          "domains": {
+            "ok": 6,
+            "warn": 1,
+            "fail": 1
+          },
+          "problems": {
+            "errors": 8,
+            "warnings": 84
+          },
+          "tenants": {
+            "total": 5,
+            "valid": 5,
+            "invalid": 0
+          },
+          "campaigns": {
+            "total": 14,
+            "deliveriesFailed": 0,
+            "packagesFailed": 0,
+            "derivativesFailed": 0
+          }
+        }
+      },
+      "error": "RELEASE_REPROVADO: higiene_git"
+    }
+  ],
+  "counts": {
+    "tenants": 1,
+    "campaigns": 1,
+    "deliveries": 1,
+    "derivatives": 1,
+    "staticCampaigns": 1,
+    "staticCards": 7,
+    "publishPacks": 1,
+    "calendarSlots": null,
+    "portalCampaigns": null,
+    "utmUrls": 56,
+    "utmSimulation": null,
+    "editorialQa": null,
+    "releaseDomains": {
+      "contratos_tenants": "ok",
+      "entregas_video": "ok",
+      "pacotes_sociais": "ok",
+      "derivados_multiformato": "warn",
+      "calendario_utm": "ok",
+      "portal_revisao": "ok",
+      "higiene_git": "fail",
+      "empacotamento_distribuicao": "ok"
+    }
+  }
+}

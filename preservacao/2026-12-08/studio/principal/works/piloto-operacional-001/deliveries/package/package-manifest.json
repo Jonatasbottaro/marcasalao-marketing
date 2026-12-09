@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "packageId": "piloto-operacional-001-pkg-9d7c5228fe",
+  "workId": "piloto-operacional-001",
+  "workName": "PILOTO-OPERACIONAL-001 - Organizacao da agenda",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "createdAt": "2026-11-27T10:44:47Z",
+  "modalities": [
+    "video"
+  ],
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "briefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "pieces": [
+    {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "deliveryVersionId": "video-instagram-reels-video-v1-c9d486ad",
+      "draftFingerprint": "67ff957cb8f909d0dc40d6ae8306e7fa54e3d130a87ea756c44a640b50135f69",
+      "artifactsFingerprint": "c9d486ade0887a1bb0a1d63a165139fe3f26f50e641afc01975eb7b2da0b5161",
+      "reviewedDecision": {
+        "decisionId": "dec-7a674730f0",
+        "decision": "approved_for_local_delivery",
+        "decisionLabel": "Aprovado para entrega local",
+        "deliveryVersionId": "video-instagram-reels-video-v1-c9d486ad",
+        "draftFingerprint": "67ff957cb8f909d0dc40d6ae8306e7fa54e3d130a87ea756c44a640b50135f69",
+        "artifactsFingerprint": "c9d486ade0887a1bb0a1d63a165139fe3f26f50e641afc01975eb7b2da0b5161",
+        "decidedAt": "2026-11-27T10:43:37Z",
+        "note": ""
+      },
+      "folderInZip": "video/instagram-reels-video",
+      "cardOrder": [],
+      "mediaOrigins": [
+        {
+          "mediaId": "m-abertura",
+          "path": ".workspace/studio/works/piloto-operacional-001/media/library/abertura-imagem/v-a058ddd231.png",
+          "type": "image",
+          "origin": "generated-simulator",
+          "license": "simulated-demo",
+          "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084"
+        },
+        {
+          "mediaId": "m-horarios",
+          "path": ".workspace/studio/works/piloto-operacional-001/media/library/horarios-imagem/v-ae7cb2ca40.png",
+          "type": "image",
+          "origin": "generated-simulator",
+          "license": "simulated-demo",
+          "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d"
+        },
+        {
+          "mediaId": "m-status",
+          "path": ".workspace/studio/works/piloto-operacional-001/media/library/status-imagem/v-622c453d88.png",
+          "type": "image",
+          "origin": "generated-simulator",
+          "license": "simulated-demo",
+          "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7"
+        },
+        {
+          "mediaId": "m-fecho",
+          "path": ".workspace/studio/works/piloto-operacional-001/media/library/fecho-imagem/v-2fd2367e45.png",
+          "type": "image",
+          "origin": "generated-simulator",
+          "license": "simulated-demo",
+          "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21"
+        },
+        {
+          "mediaId": "abertura",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+          "type": "image",
+          "origin": null,
+          "license": null,
+          "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084"
+        },
+        {
+          "mediaId": "horarios",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+          "type": "image",
+          "origin": null,
+          "license": null,
+          "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d"
+        },
+        {
+          "mediaId": "status",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+          "type": "image",
+          "origin": null,
+          "license": null,
+          "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7"
+        },
+        {
+          "mediaId": "fecho",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+          "type": "image",
+          "origin": null,
+          "license": null,
+          "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21"
+        }
+      ],
+      "sourceCuts": [
+        {
+          "beatId": "abertura",
+          "assetId": "asset-00-v-a058ddd231",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+          "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084",
+          "durationMs": 4000,
+          "sourceStartMs": 0,
+          "sourceEndMs": 4000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "horarios",
+          "assetId": "asset-01-v-ae7cb2ca40",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+          "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d",
+          "durationMs": 6000,
+          "sourceStartMs": 0,
+          "sourceEndMs": 6000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "status",
+          "assetId": "asset-02-v-622c453d88",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+          "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7",
+          "durationMs": 6000,
+          "sourceStartMs": 0,
+          "sourceEndMs": 6000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "fecho",
+          "assetId": "asset-03-v-2fd2367e45",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+          "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21",
+          "durationMs": 4000,
+          "sourceStartMs": 0,
+          "sourceEndMs": 4000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        }
+      ],
+      "framings": [
+        {
+          "beatId": "abertura",
+          "assetId": "asset-00-v-a058ddd231",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+          "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084",
+          "sourceStartMs": 0,
+          "sourceEndMs": 4000,
+          "durationMs": 4000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "horarios",
+          "assetId": "asset-01-v-ae7cb2ca40",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+          "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d",
+          "sourceStartMs": 0,
+          "sourceEndMs": 6000,
+          "durationMs": 6000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "status",
+          "assetId": "asset-02-v-622c453d88",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+          "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7",
+          "sourceStartMs": 0,
+          "sourceEndMs": 6000,
+          "durationMs": 6000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        },
+        {
+          "beatId": "fecho",
+          "assetId": "asset-03-v-2fd2367e45",
+          "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+          "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21",
+          "sourceStartMs": 0,
+          "sourceEndMs": 4000,
+          "durationMs": 4000,
+          "framing": {
+            "mode": "fit",
+            "centerX": 0.5,
+            "centerY": 0.5,
+            "zoomPercent": 100,
+            "sourceWidth": 1080,
+            "sourceHeight": 1920,
+            "outputWidth": 1080,
+            "outputHeight": 1920,
+            "cropX": 0,
+            "cropY": 0,
+            "cropWidth": 1080,
+            "cropHeight": 1920
+          }
+        }
+      ],
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 20.0,
+        "durationMs": 20000,
+        "audioStreams": 0,
+        "videoSha256": "1259771358a5a813992e6a83fcb66f757c2f1d3c3b0098479d6ce8397d66b011",
+        "videoBytes": 161346
+      },
+      "files": [
+        {
+          "archivePath": "video/instagram-reels-video/primary-output.mp4",
+          "kind": "video",
+          "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-primary-output.mp4",
+          "bytes": 161346,
+          "sha256": "1259771358a5a813992e6a83fcb66f757c2f1d3c3b0098479d6ce8397d66b011"
+        },
+        {
+          "archivePath": "video/instagram-reels-video/subtitles.srt",
+          "kind": "srt",
+          "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-captions.srt",
+          "bytes": 207,
+          "sha256": "91862b01a70b5fdaacb125cdde11a90df47b7d41416a8d32c2dac320ae5fad7f"
+        },
+        {
+          "archivePath": "video/instagram-reels-video/narration.txt",
+          "kind": "narration",
+          "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-narration-script.txt",
+          "bytes": 488,
+          "sha256": "74392ebb889d71a9d6c6cb8fb936b37c60708da95ec1fb1a2efa773a7d757b42"
+        }
+      ]
+    }
+  ],
+  "channels": [],
+  "files": [
+    {
+      "archivePath": "briefing/ficha-editorial.json",
+      "kind": "editorial-json",
+      "sourcePath": null,
+      "bytes": 582,
+      "sha256": "140f7130ef52c768c12549a53db148fc0a2c3bb5f53ffea256b301397d68a1ee"
+    },
+    {
+      "archivePath": "briefing/ficha-editorial.txt",
+      "kind": "editorial-txt",
+      "sourcePath": null,
+      "bytes": 265,
+      "sha256": "de43903530eb8028fe50c90aed72348e7d7b3772e64c0898741aa9ccfc8c92bb"
+    },
+    {
+      "archivePath": "video/instagram-reels-video/primary-output.mp4",
+      "kind": "video",
+      "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-primary-output.mp4",
+      "bytes": 161346,
+      "sha256": "1259771358a5a813992e6a83fcb66f757c2f1d3c3b0098479d6ce8397d66b011"
+    },
+    {
+      "archivePath": "video/instagram-reels-video/subtitles.srt",
+      "kind": "srt",
+      "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-captions.srt",
+      "bytes": 207,
+      "sha256": "91862b01a70b5fdaacb125cdde11a90df47b7d41416a8d32c2dac320ae5fad7f"
+    },
+    {
+      "archivePath": "video/instagram-reels-video/narration.txt",
+      "kind": "narration",
+      "sourcePath": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-narration-script.txt",
+      "bytes": 488,
+      "sha256": "74392ebb889d71a9d6c6cb8fb936b37c60708da95ec1fb1a2efa773a7d757b42"
+    }
+  ]
+}

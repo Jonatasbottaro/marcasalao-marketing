@@ -1,0 +1,15 @@
+=== docs/README.md
+  acréscimo só da pilha      : 7 -> ['AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md', 'AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md', 'AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md', 'AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md', 'AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md', 'PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md', 'RELATORIO-FINAL-N003-2026-12-02.md']
+  acréscimo só da #50        : 1 -> ['RELATORIO-I-006-CONSOLIDACAO-2026-12-02.md']
+  CONFLITO REAL (os dois mudaram, textos diferentes): 1 -> ['JOB-PRESO-EM-RUNNING-I005-2026-12-02.md']
+    chave JOB-PRESO-EM-RUNNING-I005-2026-12-02.md
+      BASE : | Job preso em `running` (I-005) | [auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md) | Causa raiz do I-22 (exceção na finalização engolida pelo e
+      PILHA: | Job preso em `running` (I-005) | [auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md) | Causa raiz do I-22 (exceção na finalização engolida pelo e
+      #50  : | Job preso em `running` (I-005) | [auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md](auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md) | Causa raiz do I-22 (exceção na finalização engolida pelo e
+      pilha termina com '|': True  |  #50 termina com '|': True
+
+=== docs/governanca/MAPA-DOCUMENTAL.md
+  acréscimo só da pilha      : 7 -> ['AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md', 'AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md', 'AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md', 'AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md', 'AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md', 'PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md', 'RELATORIO-FINAL-N003-2026-12-02.md']
+  acréscimo só da #50        : 1 -> ['RELATORIO-I-006-CONSOLIDACAO-2026-12-02.md']
+  CONFLITO REAL (os dois mudaram, textos diferentes): 0 -> []
+

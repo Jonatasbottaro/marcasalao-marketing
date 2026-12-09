@@ -1,0 +1,242 @@
+{
+  "schema": "mkt-final-00b/k9-auto-prova@1",
+  "geradoEmUtc": "2026-12-08T19:26:08.608Z",
+  "observador": {
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-observador.py",
+    "sha256": "80677e980fe3e40224dcc9db041966d6dba418272d6bc251e4f917dfabb48314"
+  },
+  "fixtureUsada": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_todos.py",
+  "baseline": {
+    "exitCodeRelatorio": 1,
+    "returncode": 1,
+    "verdict": "REPROVADO",
+    "pontosComparados": 15,
+    "divergencias": 0
+  },
+  "totalCasos": 16,
+  "totalReprovados": 0,
+  "reprovados": [],
+  "casos": [
+    {
+      "mutacao": "(nenhuma) entrada real íntegra",
+      "esperadoDetectar": [],
+      "detectou": [],
+      "faltaram": [],
+      "divergencias": 0,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "exitCode do relatório forjado 1 -> 0",
+      "esperadoDetectar": [
+        "exitCode(relatorio) x returncode(subprocesso)"
+      ],
+      "detectou": [
+        "exitCode(relatorio) x exit do veredito recalculado",
+        "exitCode(relatorio) x returncode(subprocesso)",
+        "ultima linha do stdout x relatorio em disco (exitCode)"
+      ],
+      "faltaram": [],
+      "divergencias": 3,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "veredito do relatório forjado REPROVADO -> APROVADO",
+      "esperadoDetectar": [
+        "verdict(relatorio) x veredito recalculado pelo chamador"
+      ],
+      "detectou": [
+        "ultima linha do stdout x relatorio em disco (verdict)",
+        "verdict(relatorio) x veredito recalculado pelo chamador"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "uma falha apagada do relatório (failed 1 -> 0)",
+      "esperadoDetectar": [
+        "failed"
+      ],
+      "detectou": [
+        "failed",
+        "passed == total - failed - errors - skipped"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "um erro apagado do relatório (errors 1 -> 0)",
+      "esperadoDetectar": [
+        "errors"
+      ],
+      "detectou": [
+        "errors",
+        "passed == total - failed - errors - skipped"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "um skip apagado do relatório",
+      "esperadoDetectar": [
+        "skipped",
+        "requiredSkipped"
+      ],
+      "detectou": [
+        "passed == total - failed - errors - skipped",
+        "requiredSkipped",
+        "skipped"
+      ],
+      "faltaram": [],
+      "divergencias": 3,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "o total reduzido em 1",
+      "esperadoDetectar": [
+        "total"
+      ],
+      "detectou": [
+        "passed == total - failed - errors - skipped",
+        "total"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "os aprovados inflados em 1",
+      "esperadoDetectar": [
+        "passed",
+        "passed == total - failed - errors - skipped"
+      ],
+      "detectou": [
+        "passed",
+        "passed == total - failed - errors - skipped"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "um caso removido da lista de casos",
+      "esperadoDetectar": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "detectou": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "faltaram": [],
+      "divergencias": 1,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "desfecho de uma falha reescrito para pass",
+      "esperadoDetectar": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "detectou": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "faltaram": [],
+      "divergencias": 1,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "o relatório em disco simplesmente ausente",
+      "esperadoDetectar": [
+        "relatorio em disco"
+      ],
+      "detectou": [
+        "relatorio em disco",
+        "ultima linha do stdout x relatorio em disco (exitCode)",
+        "ultima linha do stdout x relatorio em disco (verdict)"
+      ],
+      "faltaram": [],
+      "divergencias": 3,
+      "pontosComparados": 4,
+      "aprovada": true
+    },
+    {
+      "mutacao": "stdout divergindo do relatório em disco (exitCode)",
+      "esperadoDetectar": [
+        "ultima linha do stdout x relatorio em disco (exitCode)",
+        "exitCode declarado x returncode observado"
+      ],
+      "detectou": [
+        "exitCode declarado x returncode observado",
+        "ultima linha do stdout x relatorio em disco (exitCode)"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "stdout divergindo do relatório em disco (verdict)",
+      "esperadoDetectar": [
+        "ultima linha do stdout x relatorio em disco (verdict)"
+      ],
+      "detectou": [
+        "ultima linha do stdout x relatorio em disco (verdict)"
+      ],
+      "faltaram": [],
+      "divergencias": 1,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "o chamador vendo todos os casos como pass",
+      "esperadoDetectar": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "detectou": [
+        "conjunto de ids com desfecho (runner x chamador)"
+      ],
+      "faltaram": [],
+      "divergencias": 1,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "o chamador contando 99 testes",
+      "esperadoDetectar": [
+        "total"
+      ],
+      "detectou": [
+        "total"
+      ],
+      "faltaram": [],
+      "divergencias": 1,
+      "pontosComparados": 15,
+      "aprovada": true
+    },
+    {
+      "mutacao": "o veredito recalculado pelo chamador forjado",
+      "esperadoDetectar": [
+        "verdict(relatorio) x veredito recalculado pelo chamador",
+        "exitCode(relatorio) x exit do veredito recalculado"
+      ],
+      "detectou": [
+        "exitCode(relatorio) x exit do veredito recalculado",
+        "verdict(relatorio) x veredito recalculado pelo chamador"
+      ],
+      "faltaram": [],
+      "divergencias": 2,
+      "pontosComparados": 15,
+      "aprovada": true
+    }
+  ]
+}

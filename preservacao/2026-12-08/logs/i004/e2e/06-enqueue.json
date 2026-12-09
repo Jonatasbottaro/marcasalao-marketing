@@ -1,0 +1,54 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "batch": {
+   "batchId": "batch-7f2e03052c",
+   "idempotencyKey": null,
+   "label": "i004-e2e-golden",
+   "createdAt": "2026-12-02T18:34:23Z",
+   "updatedAt": "2026-12-02T18:34:23Z",
+   "counts": {
+    "total": 1,
+    "queued": 1,
+    "running": 0,
+    "completed": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "interrupted": 0,
+    "batchStatus": "queued"
+   },
+   "batchStatus": "queued",
+   "items": [
+    {
+     "itemId": "item-427a1319f6",
+     "batchId": "batch-7f2e03052c",
+     "position": 1,
+     "workId": "i004-e2e-hf-native",
+     "workTitle": "i004-e2e-hf-native",
+     "project": "platform/examples/projects/marca-salao-social.project.json",
+     "modality": "hyperframes",
+     "modalityLabel": "HyperFrames",
+     "profileId": "instagram-reels-video",
+     "outputDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes",
+     "status": "queued",
+     "snapshotSha256": "ff35df908cd3a1713ca3adfb6965f1ff8700a3664250739eaac2cfdc895d4327",
+     "draftFingerprint": "7f45a35101e79b2f9e24c6c9b2a2ebdb160dfee27ef3633c06faffd259bba454",
+     "createdAt": "2026-12-02T18:34:23Z",
+     "startedAt": null,
+     "finishedAt": null,
+     "updatedAt": "2026-12-02T18:34:23Z",
+     "errorCode": null,
+     "errorMessage": null,
+     "canUseCurrent": false,
+     "lastAttemptId": null,
+     "deliveryVersionId": null,
+     "deliveryManifestPath": null,
+     "deliveryManifestSha256": null,
+     "attempts": []
+    }
+   ],
+   "deduplicated": false
+  }
+ }
+}

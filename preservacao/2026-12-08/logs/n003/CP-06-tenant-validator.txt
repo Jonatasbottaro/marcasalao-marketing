@@ -1,0 +1,5 @@
+[OK] clinica-vital: 0 erro(s)
+[OK] estudio-flow: 0 erro(s)
+[OK] marca-salao: 0 erro(s)
+[OK] meu-salao: 0 erro(s)
+[OK] multitrack-hub: 0 erro(s)

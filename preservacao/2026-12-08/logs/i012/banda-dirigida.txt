@@ -1,0 +1,8 @@
+inicio 2026-12-03T14:13:35-03:00
+[hf-seguranca] rc=1 pass=0 fail=0
+[i22-trio] rc=0 {"total": 24, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 470.282, "ok": true, "failureNames": []}
+[contratos-46] rc=0 {"total": 58, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 560.074, "ok": true, "failureNames": []}
+[studio-leve] rc=0 {"total": 13, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 104.438, "ok": true, "failureNames": []}
+[video-studio] rc=0 {"total": 57, "failed": 0, "errors": 0, "skipped": 1, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 425.531, "ok": true, "failureNames": []}
+[media-preflight] rc=0 {"total": 49, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 204.399, "ok": true, "failureNames": []}
+fim 2026-12-03T14:43:03-03:00

@@ -1,0 +1,16 @@
+{
+  "when": "2026-12-05 (merge autorizado do titular)",
+  "merge_commit": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+  "parents": [
+    "f8f12093a49cd02a463b8c8500ceb77bb446ed74",
+    "3a454b12dd8f7ec66ce045509f335c82430d1c57"
+  ],
+  "tree": "2dd396de12650966f0bc4f2e49e4b0741f4bca19",
+  "tree_equals_head": true,
+  "main": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+  "merged_at": "2026-12-05T20:58:58Z",
+  "head": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+  "base_was": "f8f12093a49cd02a463b8c8500ceb77bb446ed74",
+  "method": "merge (REST, sha pinado)",
+  "un_draft": "GraphQL markPullRequestReadyForReview"
+}

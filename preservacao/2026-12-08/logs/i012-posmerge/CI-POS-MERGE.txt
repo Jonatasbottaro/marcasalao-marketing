@@ -1,0 +1,3 @@
+Validar contratos da platform            | platform-validation.yml          | evento push          | completed success  | 2026-12-03T18:51:12 -> 2026-12-03T18:52:17
+Validar interface Astryx do Video Studio | studio-frontend-ci.yml           | evento push          | completed success  | 2026-12-03T18:51:12 -> 2026-12-03T18:56:32
+Validar render local de prova            | local-render-validation.yml      | evento push          | completed success  | 2026-12-03T18:51:12 -> 2026-12-03T19:52:34

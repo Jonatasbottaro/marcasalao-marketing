@@ -1,0 +1,124 @@
+{
+  "pacote": "R41-CANDIDATO-C-MOTION-COMERCIAL",
+  "gerado": "2026-12-06",
+  "origem": "worktree r41 (feat/r41-refinamento-motion-comercial)",
+  "arquivos": [
+    {
+      "key": "b_mp4",
+      "dest": "01-candidato-b/candidato-b.mp4",
+      "source": ".workspace/worktrees/r4/.workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4",
+      "bytes": 1549129,
+      "sha256": "0c1518fd347c43b3669cdf04d42ef684ee84341db86f268b0bb2547eeefab60d"
+    },
+    {
+      "key": "b_manifest",
+      "dest": "01-candidato-b/delivery-manifest.json",
+      "source": ".workspace/worktrees/r4/.workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+      "bytes": 1953,
+      "sha256": "fdfd7a1257b0bf6ad3ae9c16df832f16023049dfda03ca6db70ccb4de60a2fec"
+    },
+    {
+      "key": "b_status",
+      "dest": "01-candidato-b/status-candidato-b.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/pacote-avaliacao/04-mp4-candidato.status.md",
+      "bytes": 6847,
+      "sha256": "c8c58fe4cb505d7a44b79467530c72f1c1ad09e195b1bae65fc22bd1897f7cb9"
+    },
+    {
+      "key": "c_mp4",
+      "dest": "02-candidato-c/candidato-c.mp4",
+      "source": ".workspace/worktrees/r41/.workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-primary-output.mp4",
+      "bytes": 2118133,
+      "sha256": "ae7919b1b6db41c4c87c1e1eaac77fdc49dba8eca93b7c6d28c1c3c9098484e5"
+    },
+    {
+      "key": "c_manifest",
+      "dest": "02-candidato-c/delivery-manifest.json",
+      "source": ".workspace/worktrees/r41/.workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+      "bytes": 1876,
+      "sha256": "44bb1cc5f888b9acd6808f081aa0819547d9da1d9d40bc8e7fc08e5a0604a0ca"
+    },
+    {
+      "key": "c_narr_studio",
+      "dest": "02-candidato-c/narracao-studio.txt",
+      "source": ".workspace/worktrees/r41/.workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-narration-script.txt",
+      "bytes": 833,
+      "sha256": "d506c6f604eb6a554830001b01da1b13c39bc8dd081e7c325c55f5499da85740"
+    },
+    {
+      "key": "narracao",
+      "dest": "03-narracao/r41_candidato_c_narracao.txt",
+      "source": ".workspace/worktrees/r41/04-legendas/r41_candidato_c_narracao.txt",
+      "bytes": 1922,
+      "sha256": "e84f18046f0c13296468767c25ab7543e3c07817e2315f2b4c0a4f656015be34"
+    },
+    {
+      "key": "pedido",
+      "dest": "04-roteiro/pedido-r41-candidato-c.video-request.json",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/pedido-r41-candidato-c.video-request.json",
+      "bytes": 4564,
+      "sha256": "5b3154440b66c37d3d88904ec6df5fb3a44af698b6b18f4693394c0c11b2f871"
+    },
+    {
+      "key": "ressalvas",
+      "dest": "04-roteiro/ressalvas-identidade-r41.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/ressalvas-identidade-r41.md",
+      "bytes": 3318,
+      "sha256": "c8a4228ece5623209a7c29a9d4da450ec0a893edfeabaadc0d018fa1d9a179f8"
+    },
+    {
+      "key": "storyboard",
+      "dest": "04-roteiro/storyboard-r41-candidato-c.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/storyboard-r41-candidato-c.md",
+      "bytes": 2979,
+      "sha256": "de64f19e17283d2a7df03b74e66c45de78b08884c818c6ec130794276d1b021b"
+    },
+    {
+      "key": "qa",
+      "dest": "05-comparativo/qa-audiovisual-r41.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/qa-audiovisual-r41.md",
+      "bytes": 5035,
+      "sha256": "fbf7b99487dc0513512a2c9891d3ee269e5300f4f63243b04c5d80bcbc20d419"
+    },
+    {
+      "key": "comparativo_md",
+      "dest": "05-comparativo/comparativo-b-c.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/comparativo-b-c.md",
+      "bytes": 6807,
+      "sha256": "c7efea051b88afb1ef637c8c8e1be0fea672ce1cf30062e7f737290a7b428f0f"
+    },
+    {
+      "key": "comparativo_png",
+      "dest": "05-comparativo/comparativo-b-c-painel.png",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/comparativo-b-c-painel.png",
+      "bytes": 404670,
+      "sha256": "2f0951cfd33a64666ac9ddc3dc2e125886b2a277fef397006bb24947de3222e6"
+    },
+    {
+      "key": "legenda_fb",
+      "dest": "06-legendas/legenda-facebook.txt",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/legenda-facebook-r41-candidato-c.txt",
+      "bytes": 981,
+      "sha256": "7510185800202e35cecb1f29955fbecfab3df970787acc90e565b66993e2d9bd"
+    },
+    {
+      "key": "legenda_ig",
+      "dest": "06-legendas/legenda-instagram.txt",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/legenda-instagram-r41-candidato-c.txt",
+      "bytes": 617,
+      "sha256": "438c461ec59e4d60a66b8aed54f100ca3eaf3c710ffac51394d41f937d3bb327"
+    },
+    {
+      "key": "cta_destinos",
+      "dest": "04-roteiro/cta-e-destinos-r41.md",
+      "source": ".workspace/worktrees/r41/02-reels-shorts/r4-agenda-por-profissional/r41-candidato-c/cta-e-destinos-r41.md",
+      "bytes": 2668,
+      "sha256": "227e8d975186aecc9a18342ba11f52505e91167b2af77bba059e2335931234a1"
+    }
+  ],
+  "pendente": [],
+  "fase_r": "Legendas FB/IG e CTA/destinos adicionadas em 2026-12-06; marcasalao.com.br reconfirmado HTTP 200 (HEAD) na mesma data.",
+  "arquivos_pacote": 19,
+  "nota_hashes": "16 entregaveis nomeados neste manifesto; 19 arquivos presentes no pacote e hashados em 07-hashes.sha256 (MANIFESTO.json, CHECKLIST.md e LEIA-ME.md completam a diferenca).",
+  "nota_fase_t": "Fase T (06/12): hashes do pacote regenerados e validados com sha256sum -c (19/19 OK); entradas deste manifesto realinhadas aos bytes atuais apos a correcao factual do criterio 11 de comparativo-b-c.md (commit de12835). Nenhum MP4 foi re-renderizado."
+}

@@ -1,0 +1,151 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "schemaVersion": 1,
+  "ready": true,
+  "items": [
+   {
+    "workId": "i004-e2e-hf-native",
+    "workTitle": "I-004 E2E HF nativo",
+    "project": "platform/examples/projects/marca-salao-social.project.json",
+    "modality": "hyperframes",
+    "profileId": "instagram-reels-video",
+    "status": "ready",
+    "summary": "Destino pronto para producao local.",
+    "checks": [
+     {
+      "id": "env:python",
+      "label": "Python",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "Python disponivel."
+     },
+     {
+      "id": "env:node",
+      "label": "Node.js",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "Node.js disponivel."
+     },
+     {
+      "id": "env:platformBuild",
+      "label": "Build da platform (TypeScript)",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "Build da platform (TypeScript) disponivel."
+     },
+     {
+      "id": "env:ffmpeg",
+      "label": "FFmpeg",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "FFmpeg disponivel."
+     },
+     {
+      "id": "env:ffprobe",
+      "label": "FFprobe",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "FFprobe disponivel."
+     },
+     {
+      "id": "env:hyperframes",
+      "label": "Runtime HyperFrames",
+      "status": "passed",
+      "code": "ENV_OK",
+      "message": "Runtime HyperFrames e adaptador presentes."
+     },
+     {
+      "id": "work",
+      "label": "Trabalho",
+      "status": "passed",
+      "code": "WORK_OK",
+      "message": "Trabalho 'i004-e2e-hf-native' carregado.",
+      "subject": "i004-e2e-hf-native"
+     },
+     {
+      "id": "profile",
+      "label": "Perfil e allowlist",
+      "status": "passed",
+      "code": "PROFILE_OK",
+      "message": "Perfil 'instagram-reels-video' autorizado para 'hyperframes'.",
+      "subject": "instagram-reels-video"
+     },
+     {
+      "id": "draft",
+      "label": "Rascunho salvo",
+      "status": "passed",
+      "code": "DRAFT_OK",
+      "message": "Rascunho de hyperframes salvo com 4 cena(s)."
+     },
+     {
+      "id": "preview",
+      "label": "Previa do produtor",
+      "status": "passed",
+      "code": "PREVIEW_OK",
+      "message": "Previa aprovada para 'instagram-reels-video'.",
+      "subject": "instagram-reels-video"
+     },
+     {
+      "id": "media:ns001-c1-agenda",
+      "label": "Midia (ns001-c1-agenda)",
+      "status": "passed",
+      "code": "MEDIA_OK",
+      "message": "Midia de 'ns001-c1-agenda' verificada (.workspace/studio/works/i004-e2e-hf-native/media/agenda-semana.png).",
+      "subject": "ns001-c1-agenda"
+     },
+     {
+      "id": "media:ns001-c2-status",
+      "label": "Midia (ns001-c2-status)",
+      "status": "passed",
+      "code": "MEDIA_OK",
+      "message": "Midia de 'ns001-c2-status' verificada (.workspace/studio/works/i004-e2e-hf-native/media/cartao-confirmado.png).",
+      "subject": "ns001-c2-status"
+     },
+     {
+      "id": "media:ns001-c3-filtro",
+      "label": "Midia (ns001-c3-filtro)",
+      "status": "passed",
+      "code": "MEDIA_OK",
+      "message": "Midia de 'ns001-c3-filtro' verificada (.workspace/studio/works/i004-e2e-hf-native/media/filtros-agenda.png).",
+      "subject": "ns001-c3-filtro"
+     },
+     {
+      "id": "media:ns001-c4-cta",
+      "label": "Midia (ns001-c4-cta)",
+      "status": "passed",
+      "code": "MEDIA_OK",
+      "message": "Midia de 'ns001-c4-cta' verificada (.workspace/studio/works/i004-e2e-hf-native/media/endcard-v291.png).",
+      "subject": "ns001-c4-cta"
+     }
+    ],
+    "blockers": [],
+    "warnings": [
+     {
+      "code": "OUTPUT_PLAN_CONTEXT_NOT_DECLARED",
+      "message": "Rule \"R-IG-09\" (@api-publishing) cannot be assessed because the document declares no context; structural validity does not confirm an official requirement.",
+      "subject": "ruleContext"
+     },
+     {
+      "code": "COMPOSITION_RENDERER_UNDECIDED",
+      "message": "renderer.adapter is \"undecided\": no renderer is adopted by this composition yet.",
+      "subject": "renderer.adapter"
+     },
+     {
+      "code": "OUTPUT_PLAN_CONTEXT_NOT_DECLARED",
+      "message": "Rule \"R-IG-09\" (@api-publishing) cannot be assessed because the document declares no context; structural validity does not confirm an official requirement.",
+      "subject": "ruleContext"
+     },
+     {
+      "code": "OUTPUT_PLAN_CONTEXT_NOT_DECLARED",
+      "message": "Rule \"R-IG-09\" (@api-publishing) cannot be assessed because the document declares no context; structural validity does not confirm an official requirement.",
+      "subject": "ruleContext"
+     }
+    ],
+    "pendingChecks": [],
+    "suggestedActions": []
+   }
+  ]
+ }
+}

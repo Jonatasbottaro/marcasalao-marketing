@@ -1,0 +1,5 @@
+### antes= 2026-12-02T23:00:58Z
+antes: draft= True mergeable= True / clean head= 07b9462d4
+PATCH draft=False -> HTTP 200
+depois: draft= True state= open mergeable= True / clean
+updated_at= 2026-12-02T22:09:08Z

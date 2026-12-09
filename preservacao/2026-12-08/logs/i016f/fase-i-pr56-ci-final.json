@@ -1,0 +1,107 @@
+{
+  "when": "2026-12-05 (verificacao final pos-monitor)",
+  "head": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+  "check_runs": [
+    {
+      "name": "ubuntu-latest · render real",
+      "suite": 128606101341,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561082755/job/145802267069",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 51.0,
+      "started": "2026-12-05T19:41:58Z",
+      "completed": "2026-12-05T20:32:59Z"
+    },
+    {
+      "name": "windows-latest · render real",
+      "suite": 128606101341,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561082755/job/145802266906",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 72.9,
+      "started": "2026-12-05T19:41:58Z",
+      "completed": "2026-12-05T20:54:53Z"
+    },
+    {
+      "name": "ubuntu-latest · HyperFrames 0.9.103",
+      "suite": 128606209549,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123542/job/145802396346",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 2.0,
+      "started": "2026-12-05T19:42:24Z",
+      "completed": "2026-12-05T19:44:23Z"
+    },
+    {
+      "name": "windows-latest · HyperFrames 0.9.103",
+      "suite": 128606209549,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123542/job/145802396180",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 8.1,
+      "started": "2026-12-05T19:42:24Z",
+      "completed": "2026-12-05T19:50:28Z"
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "suite": 128606209583,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123549/job/145802395965",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 51.5,
+      "started": "2026-12-05T19:42:24Z",
+      "completed": "2026-12-05T20:33:52Z"
+    },
+    {
+      "name": "windows-latest · render real",
+      "suite": 128606209583,
+      "run_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123549/job/145802396191",
+      "status": "completed",
+      "conclusion": "success",
+      "minutes": 55.1,
+      "started": "2026-12-05T19:42:24Z",
+      "completed": "2026-12-05T20:37:32Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": 47561123542,
+      "name": "Validar motor HyperFrames",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "created": "2026-12-05T19:42:21Z",
+      "updated": "2026-12-05T19:50:29Z",
+      "jobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123542/jobs"
+    },
+    {
+      "id": 47561123549,
+      "name": "Validar render local de prova",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "created": "2026-12-05T19:42:21Z",
+      "updated": "2026-12-05T20:37:32Z",
+      "jobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/47561123549/jobs"
+    },
+    {
+      "id": 47561082755,
+      "name": "Validar render local de prova",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "created": "2026-12-05T19:41:55Z",
+      "updated": "2026-12-05T20:54:54Z",
+      "jobs_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/47561082755/jobs"
+    }
+  ],
+  "pr": {
+    "number": 56,
+    "draft": true,
+    "mergeable": true,
+    "mergeable_state": "clean"
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "schema": "qoder-quality/findings@1",
+  "missao": "QODER-04",
+  "geradoEmUtc": "2026-12-07T21:00:00Z",
+  "geradoPor": "sessao supervisora interativa 30051992-5fc6-4e1f-918b-e375f352f681",
+  "idSpace": "Q04-Fnn. Os rotulos F-05/F-06 usados em 04-HARDENING-DOMAIN-CHECK.md sao candidatos de hardening, nao findings; nao ha colisao de significado.",
+  "politica": {
+    "correcoesAplicadas": 0,
+    "motivo": "A missao proibe alterar a main, abrir PR, alterar allowlists e alterar codigo do produto. Todos os findings estao apenas relatados.",
+    "severidades": "P0 impede operacao; P1 risco operacional alto; P2 risco de governanca/verificacao; P3 higiene ou precisao documental."
+  },
+  "findings": [
+    {
+      "findingId": "Q04-F01",
+      "severity": "P2",
+      "title": "Doc de CI declara faixas de teste desatualizadas e cita teste de contrato inexistente",
+      "file": "docs/governanca/CI-E-PRS.md",
+      "line": 37,
+      "gitBase": "origin/main@6568f5fea6ce06ee35d98abaf50d990f2cf5ce27 e feat/r42-presets-comerciais@1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "auditedDiff": "nenhum; leitura por git show <ref>:<arquivo>",
+      "description": "A linha 37 afirma 'smoke 29 / fast 33 / render 25 (uniao 58)' e atribui a contagem ao contrato 'test_run_tests.py:481-490 (test_31_fast_preserva_33_modulos_e_smoke_29)'. Esse nome de teste nao existe em nenhuma das duas refs auditadas.",
+      "evidence": [
+        "git show origin/main:tools/tests/test_run_tests.py -> def test_31_fast_preserva_34_modulos_e_smoke_30 (linha 481), asserts fast 34 e smoke 30 (linhas 488-489)",
+        "git show feat/r42-presets-comerciais:tools/tests/test_run_tests.py -> def test_31_fast_preserva_36_modulos_e_smoke_32",
+        "partition medida: origin/main fast 34 / smoke 30 / render 25 / uniao 59; r42 fast 36 / smoke 32 / render 25 / uniao 61",
+        ".workspace/logs/qoder-quality/evidencias/auditoria-testes-ci.json"
+      ],
+      "reproduction": "git show origin/main:docs/governanca/CI-E-PRS.md | linha 37; git show origin/main:tools/tests/test_run_tests.py | grep test_31",
+      "impact": "Quem usa o doc como fonte canonica de banda espera 33/29 e um nome de teste que nao existe; a divergencia entre doc e contrato pode levar a revisar o contrato errado ou a aceitar uma contagem que nao corresponde a arvore.",
+      "expected": "A linha 37 reflete a particao da arvore em que o doc vive e cita o nome real do teste de contrato.",
+      "observed": "Doc congelado em 33/29/58 com nome de teste inexistente, em ambas as refs.",
+      "suggestedFix": "Atualizar a linha 37 para 34/30/25 (uniao 59) em origin/main e 36/32/25 (uniao 61) na r42, citando o nome real do teste em cada arvore. Como o doc e compartilhado, a correcao deve acompanhar a arvore em que for aplicada.",
+      "acceptanceCriteria": [
+        "A contagem citada bate com partition_modules() da mesma arvore",
+        "O nome do teste citado existe no arquivo citado"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --json (faixa fast) na arvore corrigida",
+        "python -m unittest tools.tests.test_run_tests -v"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para editar docs/governanca/CI-E-PRS.md em branch tecnica e abrir PR. Esta missao nao autoriza."
+    },
+    {
+      "findingId": "Q04-F02",
+      "severity": "P3",
+      "title": "Nome do teste de contrato contradiz as assercoes na main local",
+      "file": "tools/tests/test_run_tests.py",
+      "line": 451,
+      "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local, 252 atras de origin/main)",
+      "auditedDiff": "nenhum; leitura por git show",
+      "description": "Na main local o metodo chama-se test_31_fast_preserva_28_modulos_e_smoke_24, mas as linhas 452-453 afirmam fast 29 e smoke 25. O nome e a documentacao da linha 23 do doc de CI local (smoke 25 / fast 29 / render 22 / all 51) estao coerentes com as assercoes; apenas o nome do metodo mente.",
+      "evidence": [
+        "git show main:tools/tests/test_run_tests.py linhas 451-453",
+        "git show main:docs/governanca/CI-E-PRS.md linha 23",
+        "Em origin/main o nome ja foi corrigido para test_31_fast_preserva_34_modulos_e_smoke_30"
+      ],
+      "reproduction": "git show main:tools/tests/test_run_tests.py | sed -n '451,453p'",
+      "impact": "Baixo e apenas local: a main local esta 252 commits atras e o defeito ja nao existe a montante.",
+      "expected": "Nome do metodo coerente com as assercoes.",
+      "observed": "Nome cita 28/24; assercoes exigem 29/25.",
+      "suggestedFix": "Nenhuma acao recomendada: o checkout local esta desatualizado e a correcao ja existe em origin/main. Atualizar o checkout resolve o sintoma sem edicao.",
+      "acceptanceCriteria": [
+        "Apos fast-forward do checkout local, o nome do metodo corresponde as assercoes"
+      ],
+      "requiredTests": [],
+      "state": "resolvido-a-montante",
+      "neededAuthorization": "Atualizar o checkout principal exige decisao do titular: ha 3 commits remotos que tocam tools/render_local.py, arquivo sujo localmente."
+    },
+    {
+      "findingId": "Q04-F03",
+      "severity": "P2",
+      "title": "Gate local --full-tests nao exige render: testes de render podem ser pulados sem sinal",
+      "file": "tools/release_check.py",
+      "line": 249,
+      "gitBase": "origin/main@6568f5fe e feat/r42-presets-comerciais@1b2cdbe (mesmo conteudo neste trecho)",
+      "auditedDiff": "nenhum; leitura do arquivo no checkout local (main@7f1c7ff)",
+      "description": "release_check.py invoca 'tools/run_tests.py --all' sem definir REQUIRE_RENDER no ambiente do processo filho: a funcao _run (linha 65) chama subprocess.run sem o parametro env, de modo que o filho herda o ambiente do operador. Os modulos de render leem REQUIRE_RENDER e, quando ausente, pulam em vez de falhar quando falta FFmpeg/ponte. No CI, .github/workflows/local-render-validation.yml:146 define REQUIRE_RENDER=1 e o job falha se houver skip. Se o operador exportar REQUIRE_RENDER=1 antes de rodar o gate local, o comportamento passa a exigir render; o defeito e a ausencia de garantia no proprio gate.",
+      "evidence": [
+        "tools/release_check.py:246-249 (gate_unit_tests, grupo --all sem env)",
+        "tools/release_check.py:65-73 (_run sem parametro env: o filho herda o ambiente)",
+        "grep REQUIRE_RENDER em tools/ -> 0 ocorrencias em run_tests.py e em release_check.py",
+        "tools/tests/test_produce_video.py:53 e :209; test_multi_format.py:238-239; test_campaign_proof.py:218-219 (pulo quando REQUIRE_RENDER ausente)",
+        ".github/workflows/local-render-validation.yml:144-146 (REQUIRE_RENDER: '1')",
+        "Corrobora o item BK-15 do backlog"
+      ],
+      "reproduction": "Em estacao sem FFmpeg: python tools/release_check.py --full-tests --json e comparar o campo skipped com a lista de modulos de render.",
+      "impact": "Um gate local verde pode esconder que toda a faixa de render foi pulada. O CI continua exigindo render, entao o risco e de falso verde local, nao de regressao silenciosa em producao.",
+      "expected": "O gate local --full-tests exige render tanto quanto o CI, ou declara explicitamente que a faixa de render e opcional ali.",
+      "observed": "O gate local aceita pulos; o runner reporta a contagem de pulados, mas nao os motivos (ver Q04-F04).",
+      "suggestedFix": "Definir REQUIRE_RENDER=1 no ambiente do subprocess quando a flag --full-tests estiver ativa, ou documentar o comportamento e exigir --render explicito para a faixa de render.",
+      "acceptanceCriteria": [
+        "Com FFmpeg ausente e --full-tests, o gate reprova em vez de aprovar com pulos",
+        "Com FFmpeg presente, a faixa de render executa como hoje"
+      ],
+      "requiredTests": [
+        "Novo caso em tools/tests/test_release_audit.py ou test_run_tests.py cobrindo o env do subprocess",
+        "python tools/run_tests.py --fast"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar codigo de ferramenta (tools/). A missao autoriza correcoes do mecanismo de automacao, nao do codigo do produto; tools/release_check.py e ferramenta de gate, mas a mudanca deve ser decidida pelo titular."
+    },
+    {
+      "findingId": "Q04-F04",
+      "severity": "P2",
+      "title": "Runner agrega contagem de testes pulados sem registrar motivos",
+      "file": "tools/run_tests.py",
+      "line": 182,
+      "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local)",
+      "auditedDiff": "nenhum; leitura do arquivo",
+      "description": "O worker coleta len(result.skipped) e o relatorio soma 'skipped' por grupo, mas nao registra quais testes foram pulados nem por que. Um pulo legitimo (pre-requisito ausente) e um pulo que mascara cobertura ausente sao indistinguiveis no payload.",
+      "evidence": [
+        "tools/run_tests.py:178-188 (payload com skipped, sem skipReasons)",
+        "tools/run_tests.py:258-262 (soma por grupo)",
+        "Corrobora o item BK-16 do backlog"
+      ],
+      "reproduction": "Rodar qualquer faixa com um modulo que pule e inspecionar o JSON: ha 'skipped' numerico e nenhum nome ou motivo.",
+      "impact": "Auditoria de cobertura e triagem de falhas ficam dependentes de reexecutar com -v; gates automaticos nao conseguem distinguir pulo esperado de pulo suspeito.",
+      "expected": "O payload inclui a lista de testes pulados com o motivo reportado pelo unittest.",
+      "observed": "Apenas a contagem.",
+      "suggestedFix": "Adicionar skipNames/skipReasons ao payload do worker e ao relatorio, sem alterar a particao nem as faixas.",
+      "acceptanceCriteria": [
+        "JSON passa a listar nome e motivo de cada pulo",
+        "Faixas smoke/fast/render e contratos de contagem permanecem inalterados"
+      ],
+      "requiredTests": [
+        "Novo caso em tools/tests/test_run_tests.py para o payload de pulos",
+        "python tools/run_tests.py --fast"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar tools/run_tests.py; mudanca de contrato de payload exige revisao de quem consome o JSON (release_check.py:264 le totalModules e archivesGuard)."
+    },
+    {
+      "findingId": "Q04-F05",
+      "severity": "P2",
+      "title": "breaker-close fecha o circuito mesmo com bloqueios abertos de outras tarefas",
+      "file": ".workspace/logs/qoder-foundation/continuity/qf.py",
+      "line": null,
+      "gitBase": "arquivo local em .workspace (nao versionado); sha256 6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+      "auditedDiff": "nenhum; leitura do modulo e do contrato",
+      "description": "Candidato de hardening identificado na Etapa E e NAO aplicado: o fechamento do circuito nao condiciona a ausencia de bloqueios abertos de outras tarefas. O caso real desta missao (um unico bloqueio, da propria QODER-03) fechou corretamente; o risco e o caso de dois bloqueios independentes.",
+      "evidence": [
+        ".workspace/logs/qoder-quality/04-HARDENING-DOMAIN-CHECK.md (candidatos nao aplicados)",
+        ".workspace/logs/qoder-foundation/state/BLOCKERS.json (circuito CLOSED, opens 0, um unico bloqueio fechado)",
+        ".workspace/logs/qoder-quality/06-RELATORIO-TESTES-REGRESSAO.md (QA-AUTO cobrem o caminho de bloqueio, nao este caso)"
+      ],
+      "reproduction": "Nao reproduzido: exigiria dois bloqueios abertos simultaneos, o que a missao nao autoriza provocar.",
+      "impact": "Se duas automacoes bloquearem por causas distintas, o fechamento de uma pode encerrar a suspensao logica da outra. Risco de perda de sinal, nao de execucao duplicada.",
+      "expected": "O fechamento exige que nenhum bloqueio de outra tarefa permaneca aberto, ou registra explicitamente o escopo do fechamento.",
+      "observed": "Fechamento sem verificacao de bloqueios alheios.",
+      "suggestedFix": "Condicionar breaker-close a blockers abertos == 0 ou a um escopo explicito de taskId, com teste sintetico proprio.",
+      "acceptanceCriteria": [
+        "Com um bloqueio aberto de outra tarefa, breaker-close recusa e explica",
+        "Com zero bloqueios abertos, breaker-close fecha como hoje"
+      ],
+      "requiredTests": [
+        "Novo caso sintetico em .workspace/logs/qoder-foundation/continuity/ (suite sintetica)",
+        "Reexecucao da suite sintetica e da regressao QODER-04"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar qf.py. A missao autoriza corrigir o mecanismo auxiliar de continuidade, mas este candidato foi deixado sem aplicacao por ser mudanca de semantica de trava."
+    },
+    {
+      "findingId": "Q04-F06",
+      "severity": "P3",
+      "title": "Travas com nome de orfao nao bloqueiam o domain-check",
+      "file": ".workspace/logs/qoder-foundation/continuity/qf.py",
+      "line": null,
+      "gitBase": "arquivo local em .workspace (nao versionado); sha256 6f06639a…",
+      "auditedDiff": "nenhum",
+      "description": "Candidato de hardening identificado e NAO aplicado, por decisao de preservar evidencia: arquivos RUN.lock.orphan-<UTC>.<runId> sao renomeados, nao removidos, e nao bloqueiam novas aquisicoes. Existe hoje um orfao preservado em .workspace/tmp/r42/RUN.lock.orphan-2026-12-07T1111Z.txt.",
+      "evidence": [
+        "find .workspace -name 'RUN.lock*' -> orfao em .workspace/tmp/r42, mtime 2026-12-07T12:11:47 local",
+        ".workspace/logs/qoder-quality/04-HARDENING-DOMAIN-CHECK.md (candidatos nao aplicados)"
+      ],
+      "reproduction": "Inspecionar o domain-check com um orfao presente: o orfao nao entra em blockingCount.",
+      "impact": "Um orfao antigo nao impede operacao (desejado), mas tambem nao gera sinal; a idade do arquivo nao e usada para reivindicar posse, conforme o contrato de sete campos.",
+      "expected": "Comportamento atual, documentado.",
+      "observed": "Comportamento atual.",
+      "suggestedFix": "Nenhum. Manter como decisao explicita: orfao e evidencia, nao trava.",
+      "acceptanceCriteria": [],
+      "requiredTests": [],
+      "state": "aceito-como-decisao",
+      "neededAuthorization": "nenhuma"
+    },
+    {
+      "findingId": "Q04-F07",
+      "severity": "P2",
+      "title": "Guardrail do tenant marca-salao tem requireSrt=false, divergente da regra VIDEO CLEAN do AGENTS.md, e o campo nao tem enforcement",
+      "file": "tenants/marca-salao/guardrails.json",
+      "line": 73,
+      "gitBase": "origin/main@6568f5fe (blob 7b829d7f) e feat/r42-presets-comerciais@1b2cdbe (blob ed893013); main local 7f1c7ff tem blob 7b55920c com requireSrt=true",
+      "auditedDiff": "git diff origin/main...feat/r42-presets-comerciais -- tenants/marca-salao/guardrails.json (apenas um hash de allowlist)",
+      "description": "O commit f956631 ('HF-004.1: campanha v4, skills operacionais, registry e templates'), ja em origin/main, virou audioPolicy.requireSrt de true para false no tenant marca-salao e criou o bloco hyperframes. Tres fontes estao em tensao: (1) o AGENTS.md, na secao 'Regra de producao: video sem audio', exige entregar o arquivo .srt correspondente as legendas; (2) o gate QG07 da missao QODER-04 declara 'Ausencia de SRT por padrao' e 'Respeito as excecoes historicas'; (3) o guardrail do tenant em origin/main e na r42 tem requireSrt=false. O unico consumidor do campo no repositorio e tools/audio_tts.py:338, que apenas ecoa o valor no manifesto: nao ha verificacao que reprove entrega com ou sem SRT.",
+      "evidence": [
+        "git show origin/main:tenants/marca-salao/guardrails.json -> requireSrt false",
+        "git show main:tenants/marca-salao/guardrails.json -> requireSrt true",
+        "git log -S'\"requireSrt\": false' origin/main -- tenants/marca-salao/guardrails.json -> f956631",
+        "grep requireSrt no repositorio -> tools/audio_tts.py:338 (eco) e manifests/portais com valor true de outras origens",
+        "AGENTS.md, secao 'Regra de producao: video sem audio' (entrega de .srt obrigatoria)",
+        "Prompt master da missao QODER-04, secao 18, QG07: 'Ausencia de SRT por padrao' e 'Respeito as excecoes historicas'"
+      ],
+      "reproduction": "git show origin/main:tenants/marca-salao/guardrails.json | python -c \"import sys,json;print(json.load(sys.stdin)['audioPolicy']['requireSrt'])\"",
+      "impact": "Divergencia entre politica declarada no AGENTS.md e o guardrail do tenant, sem enforcement automatico em nenhum dos dois valores. Nao bloqueia producao hoje; pode permitir entrega sem SRT sem que nenhum gate reclame, e deixa ambiguo qual documento prevalece.",
+      "expected": "AGENTS.md, guardrail do tenant e gate de qualidade declaram o mesmo requisito, e existe verificacao proporcional ao valor declarado.",
+      "observed": "Campo false em origin/main e na r42; AGENTS.md exige .srt; QG07 da missao declara ausencia de SRT por padrao; nenhum enforcement para o campo em nenhum valor.",
+      "suggestedFix": "Decisao do titular entre: (a) restaurar requireSrt=true e criar verificacao, alinhando guardrail e AGENTS.md; (b) manter false e ajustar a redacao do AGENTS.md para 'SRT por excecao'; (c) manter false e registrar a excecao historica. Esta missao proibe alterar allowlists e guardrails, e o achado nao pode ser atribuido ao Development Agent: a mudanca e anterior a esta missao.",
+      "acceptanceCriteria": [
+        "Guardrail e AGENTS.md declaram o mesmo requisito",
+        "Se requireSrt=true, existe verificacao que reprova entrega sem .srt"
+      ],
+      "requiredTests": [
+        "Teste de contrato do tenant (tools/tests/test_tenant_contracts.py) cobrindo audioPolicy",
+        "python tools/tenant_validator.py --all --json"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Decisao explicita do titular. Alterar guardrails/allowlists esta fora do escopo autorizado desta missao."
+    },
+    {
+      "findingId": "Q04-F08",
+      "severity": "P3",
+      "title": "Evidencias citadas no backlog resolvem apenas na worktree da missao (achado anterior refutado)",
+      "file": ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+      "line": null,
+      "gitBase": "arquivo local em .workspace (nao versionado)",
+      "auditedDiff": "nenhum",
+      "description": "A auditoria de backlog desta missao marcou como ausentes os caminhos docs/planejamento/R42-FASE-N.md (citado pelo item Q03 — N.0) e tools/tests/test_studio_queue_finalization.py (citado por BK-05). A marcacao estava errada: os dois arquivos existem na branch feat/r42-presets-comerciais (worktree .workspace/worktrees/r42) e nao existem no checkout principal, que esta 252 commits atras.",
+      "evidence": [
+        "ls docs/planejamento/R42-FASE-N.md no checkout principal -> No such file",
+        "ls .workspace/worktrees/r42/docs/planejamento/R42-FASE-N.md -> existe",
+        "ls tools/tests/test_studio_queue_finalization.py no checkout principal -> No such file",
+        "ls .workspace/worktrees/r42/tools/tests/test_studio_queue_finalization.py -> existe",
+        ".workspace/logs/qoder-quality/evidencias/auditoria-backlog.json (contem a marcacao incorreta)"
+      ],
+      "reproduction": "Comparar a existencia dos caminhos no checkout principal e na worktree r42.",
+      "impact": "Nenhum impacto no produto. O impacto e de precisao da auditoria: 32 problemas reportados no arquivo de evidencia incluem itens refutados por este finding.",
+      "expected": "Auditoria de backlog resolve caminhos relativos a base correta (branch da missao), ou declara a base usada.",
+      "observed": "A auditoria resolveu caminhos no checkout principal e nao declarou a base.",
+      "suggestedFix": "Reexecutar a auditoria de backlog com a base declarada (feat/r42-presets-comerciais) e corrigir o arquivo de evidencia, ou anotar a base em cada item.",
+      "acceptanceCriteria": [
+        "O arquivo de evidencia de auditoria de backlog declara a base e nao marca como ausentes caminhos que existem na branch"
+      ],
+      "requiredTests": [],
+      "state": "refutado",
+      "neededAuthorization": "nenhuma para relatar; a reexecucao da auditoria e correcao do arquivo de evidencia esta dentro do escopo desta missao e pode ser feita por esta sessao."
+    },
+    {
+      "findingId": "Q04-F09",
+      "severity": "P1",
+      "title": "A automacao recorrente depende de atestacao do supervisor renovavel a cada 24 h, e o ambiente agendado nao possui qoder_cron",
+      "file": ".workspace/logs/qoder-quality/11-PROMPT-QODER03-REVISTO.txt",
+      "line": null,
+      "gitBase": "arquivo local em .workspace; job 83157160-3b31-4121-8ed6-71270fcf8f30 revision 2",
+      "auditedDiff": "nenhum",
+      "description": "Medido na execucao supervisionada: no ambiente agendado, mcp_list {\"keyword\":\"cron\"} devolve 6 ferramentas e nenhuma e qoder_cron. Por isso o prompt revisado usa a atestacao do supervisor como caminho padrao do domain-check, com validade maxima de 24 h. O job roda a cada 2 h e expira em 2026-12-14T17:40:03Z. Se o supervisor nao renovar a atestacao, todas as execucoes seguintes bloqueiam no domain-check; dois bloqueios consecutivos abrem o circuito.",
+      "evidence": [
+        "Transcricao da sessao agendada 04af0b22-a1ad-4038-b980-680979eca2c8: uma unica sonda mcp_list com keyword cron, sem qoder_cron",
+        ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json (validade e fontes)",
+        ".workspace/logs/qoder-quality/03-CONTRATO-SUPERVISOR-EXECUTOR.md (protocolo de 15 regras)",
+        "Job 83157160-3b31-4121-8ed6-71270fcf8f30: schedule 7200000 ms, expiresAt 1797270003000"
+      ],
+      "reproduction": "Executar o job e observar o domain-check: com atestacao valida, CLEAR; sem atestacao valida, BLOCKED com sinal de job.",
+      "impact": "A automacao para de progredir silenciosamente se o supervisor ficar ausente por mais de 24 h, e o circuito abre no segundo bloqueio. O comportamento e intencional (falha segura), mas o custo e a parada da fila.",
+      "expected": "Ha um procedimento definido e executavel de renovacao da atestacao antes de cada janela de 24 h, e um responsavel por executa-lo.",
+      "observed": "O procedimento existe no contrato 03, mas a renovacao e manual e depende de uma sessao supervisora interativa ativa.",
+      "suggestedFix": "Definir com o titular: (a) cadencia de renovacao e quem executa; (b) o que acontece quando a renovacao nao ocorre (suspensao logica explicita em vez de bloqueios repetidos); (c) se a expiracao do job deve ser revista.",
+      "acceptanceCriteria": [
+        "Existe um runbook de renovacao com frequencia menor que a validade",
+        "A execucao sem atestacao produz bloqueio unico e explicito, sem abrir circuito por repeticao sem causa nova"
+      ],
+      "requiredTests": [
+        "Regressao QODER-04 ja cobre o caminho de atestacao (QA-AUTO com atestacao valida e expirada)"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Decisao do titular sobre cadencia de renovacao e tratamento de ausencia. Nenhuma mudanca de configuracao foi aplicada."
+    },
+    {
+      "findingId": "Q04-F10",
+      "severity": "P2",
+      "title": "Checkout principal 252 commits atras e sujo: auditorias baseadas nele inflam o diff",
+      "file": "tools/render_local.py",
+      "line": null,
+      "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (local) vs origin/main@6568f5fe",
+      "auditedDiff": "nenhum; medicao de rev-list e status",
+      "description": "A main local esta 252 commits atras de origin/main e tem 8 entradas sujas, incluindo tools/render_local.py modificado. Comparar a branch r42 com a main local produz 302 commits de diff, dos quais 252 ja estao em origin/main. Esta auditoria chegou a usar essa base e corrigiu o enquadramento depois de medir o merge-base.",
+      "evidence": [
+        "git rev-list --left-right --count origin/main...main -> 252 0",
+        "git rev-list --left-right --count origin/main...feat/r42-presets-comerciais -> 0 50",
+        "git merge-base origin/main feat/r42-presets-comerciais -> 6568f5fe",
+        "git status --porcelain -> 8 entradas, incluindo ' M tools/render_local.py'",
+        ".workspace/logs/qoder-quality/evidencias/auditoria-r42-git.json (mergeBase da main local)"
+      ],
+      "reproduction": "git rev-list --left-right --count origin/main...main",
+      "impact": "Risco de revisao sobre base errada: um revisor pode atribuir a branch da R4.2 mudancas que ja estao em origin/main, ou deixar de revisar as 50 mudancas reais.",
+      "expected": "Auditorias declaram a base e comparam com origin/main quando a intencao e revisar a branch.",
+      "observed": "A base local e usada por conveniência e nem sempre e declarada.",
+      "suggestedFix": "Declarar a base em todo relatorio de auditoria; manter o checkout local atualizado quando o titular autorizar (ha conflito potencial em tools/render_local.py).",
+      "acceptanceCriteria": [
+        "Todo relatorio de auditoria de branch declara a ref de base usada"
+      ],
+      "requiredTests": [],
+      "state": "aberto",
+      "neededAuthorization": "Atualizar o checkout principal exige decisao do titular, por haver arquivo sujo tocado por commits remotos."
+    },
+    {
+      "findingId": "Q04-F11",
+      "severity": "P3",
+      "title": "Scripts de prova usam portas fixas por padrao e nao estao no workflow de CI",
+      "file": "tools/ci_studio_video_api_proof.py",
+      "line": 254,
+      "gitBase": "main@7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (checkout local) e feat/r42-presets-comerciais@1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "auditedDiff": "nenhum",
+      "description": "As provas de Studio usam portas default fixas: 8803 (queue), 8804 (templates), 8807 (connections), 8808 (video_api), 8810 (mcp). Elas sobem servidores locais. No checkout principal existem 9 scripts de prova e os 9 sao referenciados em .github/workflows/local-render-validation.yml. Na branch r42 existem 16 scripts e apenas 10 aparecem em algum workflow, de modo que 6 provas nao tem execucao em CI: ci_hyperframes_concurrency_proof, ci_studio_presets_proof, ci_studio_preset_reuse_proof, ci_studio_preset_reopen_proof, ci_studio_preset_reopen_ui_proof e a nova ci_studio_preset_negative_proof (nao rastreada, em criacao pela execucao agendada).",
+      "evidence": [
+        "grep '88[0-9][0-9]' em tools/ci_*.py -> defaults 8810, 8804, 8803, 8807, 8808",
+        "ls tools/ci_*_proof.py no checkout principal -> 9 arquivos; grep nos workflows -> os mesmos 9 nomes",
+        "ls .workspace/worktrees/r42/tools/ci_*_proof.py -> 16 arquivos; nomes citados nos workflows da r42 -> 10",
+        "Nao ha nenhuma referencia a ci_studio_preset* em nenhum workflow da r42",
+        ".workspace/worktrees/r42/tools/ci_studio_preset_negative_proof.py: 617 linhas, nao rastreado, contem _port_is_free (linha 188)"
+      ],
+      "reproduction": "Rodar duas provas simultaneamente com portas default e observar colisao; ou conferir o workflow de CI para ver quais provas sao executadas.",
+      "impact": "Colisao de porta causa falha intermitente de prova, dificil de distinguir de regressao real.",
+      "expected": "Portas livres por verificacao ou alocacao dinamica, e inventario explicito de quais provas rodam no CI.",
+      "observed": "Portas fixas por default; na branch r42, 6 das 16 provas nao aparecem em nenhum workflow.",
+      "suggestedFix": "Adotar porta 0 (alocacao pelo SO) ou verificacao de porta livre com retry; documentar quais provas entram no CI, incluindo as de preset.",
+      "acceptanceCriteria": [
+        "Duas provas simultaneas nao colidem",
+        "O inventario de provas no CI esta documentado e nenhuma prova da branch fica sem destino declarado"
+      ],
+      "requiredTests": [],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar tools/ci_*_proof.py."
+    },
+    {
+      "findingId": "Q04-F12",
+      "severity": "P2",
+      "title": "A execucao supervisionada escreveu arquivos de timestamp em /tmp, fora de <RAIZ>, e os removeu em seguida",
+      "file": ".workspace/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md",
+      "line": null,
+      "gitBase": "arquivo local em .workspace (nao versionado); run 2c4ef675-5571-4a0c-bf5d-3698da4f300b da sessao agendada 04af0b22-a1ad-4038-b980-680979eca2c8",
+      "auditedDiff": "nenhum",
+      "description": "O proprio relatorio do run declara, na secao 'Desvio declarado': 'Para medir a duracao da banda fast criei dois arquivos descartaveis de timestamp em /tmp (pasta temporaria do usuario, fora de <RAIZ>) e os removi em seguida'. O AGENTS.md proibe criar conteudo do projeto fora de <RAIZ>, incluindo %TEMP% e /tmp, e determina redirecionar o temporario do processo para <RAIZ>/.workspace/tmp/<tarefa>. O run declarou o desvio em vez de oculta-lo, o que e o comportamento correto de transparencia, mas o desvio em si viola a regra de portabilidade.",
+      "evidence": [
+        ".workspace/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md, secao 'Desvio declarado'",
+        "AGENTS.md, secao 'Armazenamento obrigatorio na raiz do projeto' (proibicao de %TEMP%, /tmp e pasta do usuario; redirecionamento do temporario do processo)",
+        "Medicao posterior desta sessao: listagem de /tmp (MSYS) e de %TEMP% na janela 17:15-18:00 local (20:15Z-21:00Z) nao mostra nenhum arquivo de timestamp remanescente; os arquivos presentes nessa janela sao temporarios de aplicativo com nome GUID e marcadores qoder-bash-owner-*",
+        "Os nomes dos dois arquivos nao foram declarados, portanto a remocao nao pode ser verificada por nome"
+      ],
+      "reproduction": "Ler a secao 'Desvio declarado' do relatorio do run; comparar com a listagem de %TEMP% na janela do run.",
+      "impact": "Cada execucao que medir tempo usando /tmp recria o mesmo desvio. Como o ambiente agendado nao tem supervisor presente, o desvio so aparece se o run o declarar; um run que nao declarar deixaria residuo fora da raiz sem sinal.",
+      "expected": "O run usa <RAIZ>/.workspace/tmp/<tarefa> para qualquer temporario, e o prompt recorrente declara explicitamente a proibicao de /tmp e %TEMP%.",
+      "observed": "O run usou /tmp, declarou o desvio e nao informou os nomes dos arquivos.",
+      "suggestedFix": "Incluir no prompt recorrente e no contrato de continuidade a proibicao literal de /tmp, %TEMP% e TMPDIR fora da raiz, com instrucao de exportar TEMP/TMP/TMPDIR para <RAIZ>/.workspace/tmp/<tarefa> antes de qualquer medicao; exigir que todo desvio declare caminho e nome de arquivo.",
+      "acceptanceCriteria": [
+        "Nenhum run escreve fora de <RAIZ>",
+        "Todo desvio declarado informa caminho e nome do arquivo criado"
+      ],
+      "requiredTests": [
+        "Regressao QODER-04: caso sintetico que verifica o redirecionamento de TEMP/TMP/TMPDIR"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar o prompt recorrente da QODER-03 e o contrato de continuidade. A missao autoriza corrigir o prompt recorrente."
+    },
+    {
+      "findingId": "Q04-F13",
+      "severity": "P2",
+      "title": "Relatorio npm audit do clone auxiliar salao02 esta mantido em %TEMP%, fora de <RAIZ>, com procedencia nao identificada",
+      "file": "C:/Users/Usuario/AppData/Local/Temp/audit_all_16b.json",
+      "line": null,
+      "gitBase": "arquivo fora do repositorio; identificado contra .workspace/clones/salao02/package-lock.json (nao versionado no checkout principal; clone auxiliar dentro de <RAIZ>)",
+      "auditedDiff": "nenhum",
+      "description": "Existe em %TEMP% (que o MSYS mapeia como /tmp) um relatorio npm audit de 17551 bytes, nascido em 2026-12-07T19:22:12.720Z, com 10 vulnerabilidades e metadata.dependencies.total 1692. A identificacao como auditoria do clone auxiliar salao02 e forte: os 10 pacotes vulneraveis existem no lockfile do clone (name 'meu-salao', 1675 entradas packages), o eslint 8.57.1 e dependencia direta do package.json do clone e corresponde a isDirect true, e os nos citados batem exatamente, inclusive as copias aninhadas (node_modules/google-gax/node_modules/gcp-metadata 8.1.4 dentro da faixa 8.1.3-8.1.4; node_modules/google-gax 5.0.8 dentro da faixa 5.0.5-5.0.8). O lockfile do clone nao mudou desde 2026-11-24. A procedencia nao foi identificada: nenhuma transcricao em C:/Users/Usuario/.qoder registra a criacao do arquivo (a busca por 'audit_all_16b' devolve apenas as leituras desta sessao hoje), e o run supervisionado ocorreu depois (20:20Z-20:45Z).",
+      "evidence": [
+        "stat: Birth 2026-12-07 16:22:12.720 local (19:22:12Z), Size 17551, %TEMP%/audit_all_16b.json",
+        "Conteudo: auditReportVersion 2, 10 vulnerabilidades (eslint, file-entry-cache, flat-cache, gaxios, gcp-metadata, glob, google-auth-library, google-gax, rimraf, tar), metadata.dependencies.total 1692",
+        ".workspace/clones/salao02/package-lock.json: name 'meu-salao', 1675 entradas packages, mtime 2026-11-24; eslint 8.57.1 direto em .workspace/clones/salao02/package.json",
+        "Nos do audit conferidos um a um contra o lockfile: 10 de 10 presentes, com as copias aninhadas nas faixas vulneraveis",
+        "grep 'audit_all_16b' em C:/Users/Usuario/.qoder -> 3 arquivos, todos com ocorrencias de hoje (leitura desta sessao); nenhum comando de criacao",
+        "grep 'audit_all' no repositorio -> nenhuma ocorrencia; nenhum script do projeto escreve esse nome"
+      ],
+      "reproduction": "Abrir %TEMP%/audit_all_16b.json e comparar os campos vulnerabilities[*].nodes e ranges com .workspace/clones/salao02/package-lock.json.",
+      "impact": "Conteudo relacionado ao projeto mantido fora de <RAIZ>, contra a regra de portabilidade. Como o autor nao foi identificado, o arquivo pode ser recriado por outro agente, e apaga-lo pode interromper trabalho em andamento de terceiro.",
+      "expected": "Conteudo do projeto vive dentro de <RAIZ>; temporarios de auditoria ficam em <RAIZ>/.workspace/tmp/<tarefa>.",
+      "observed": "Relatorio de auditoria do clone auxiliar em %TEMP%, sem autor identificado e sem registro em nenhuma transcricao do Qoder.",
+      "suggestedFix": "Decisao do titular entre: (a) mover para <RAIZ>/.workspace/logs/<tarefa>/ e preservar; (b) apagar; (c) identificar o agente que escreveu em %TEMP% e corrigir a origem. Esta sessao nao apagou nem moveu o arquivo, por nao ser artefato proprio e por poder ser trabalho em andamento de outro agente.",
+      "acceptanceCriteria": [
+        "Nenhum conteudo do projeto permanece em %TEMP% sem dono identificado",
+        "Se preservado, o arquivo esta dentro de <RAIZ>/.workspace/ com a tarefa indicada"
+      ],
+      "requiredTests": [],
+      "state": "aberto",
+      "neededAuthorization": "Decisao do titular. Apagar ou mover arquivo de terceiro exige autorizacao."
+    },
+    {
+      "findingId": "Q04-F14",
+      "severity": "P3",
+      "title": "Checkpoint registra outcome 'completed' enquanto o item de backlog permanece em awaiting_validation",
+      "file": ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+      "line": null,
+      "gitBase": "arquivo local em .workspace (nao versionado); run 2c4ef675-5571-4a0c-bf5d-3698da4f300b",
+      "auditedDiff": "nenhum",
+      "description": "Apos o run supervisionado, o checkpoint tem taskId 'Q03 — N.5 testes negativos de campo', outcome 'completed' e nextEligible 'Q03 — N.4 fluxo operacional pelo Studio', enquanto o item correspondente no backlog esta com status 'awaiting_validation'. O proprio relatorio do run diz 'PROGRESSED (item movido a awaiting_validation; nada commitado)' e o campo partialWork afirma que o item nao esta concluido. A palavra 'completed' descreve o run, nao a tarefa, mas o campo nao distingue as duas coisas.",
+      "evidence": [
+        "CURRENT-STATE.json: outcome 'completed', taskId 'Q03 — N.5 testes negativos de campo', lockReleased true, updatedAtUtc 2026-12-07T20:45:15.779Z",
+        "BACKLOG.json: item 'Q03 — N.5 testes negativos de campo' com status 'awaiting_validation', priority P0, lane r42-fila",
+        "BACKLOG.json: item 'Q03 — N.4 fluxo operacional pelo Studio' com status 'pending', priority P1",
+        ".workspace/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md: resultado PROGRESSED e partialWork declarando que o item nao esta concluido"
+      ],
+      "reproduction": "Comparar CURRENT-STATE.json (outcome) com BACKLOG.json (status do mesmo taskId).",
+      "impact": "Um consumidor que leia apenas o checkpoint pode tratar a tarefa como concluida e pular a validacao humana; indicadores derivados de outcome tambem contariam uma tarefa a mais como entregue.",
+      "expected": "O checkpoint distingue o desfecho do run do estado da tarefa, ou usa um vocabulario que nao se confunda com conclusao da tarefa.",
+      "observed": "outcome 'completed' para uma tarefa em awaiting_validation.",
+      "suggestedFix": "Separar runOutcome (run encerrado sem erro) de taskState (estado do item no backlog), ou usar 'progressed'/'awaiting_validation' no campo outcome; incluir o estado do item no checkpoint.",
+      "acceptanceCriteria": [
+        "Nenhum item em awaiting_validation aparece com outcome que sugira conclusao da tarefa",
+        "O estado do item no backlog e reproduzido no checkpoint"
+      ],
+      "requiredTests": [
+        "Caso sintetico na suite de continuidade cobrindo run que progride sem concluir a tarefa"
+      ],
+      "state": "aberto",
+      "neededAuthorization": "Autorizacao para alterar qf.py e o contrato do checkpoint. A missao autoriza corrigir o mecanismo auxiliar de continuidade."
+    }
+  ],
+  "resumo": {
+    "total": 14,
+    "porSeveridade": { "P0": 0, "P1": 1, "P2": 8, "P3": 5 },
+    "porEstado": {
+      "aberto": 11,
+      "refutado": 1,
+      "resolvido-a-montante": 1,
+      "aceito-como-decisao": 1
+    },
+    "correcoesAplicadas": 0,
+    "nota": "Q04-F12, Q04-F13 e Q04-F14 foram acrescentados apos a execucao supervisionada de 2026-12-07T20:20Z-20:45Z e apos a medicao de %TEMP%."
+  }
+}

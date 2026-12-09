@@ -1,0 +1,140 @@
+{
+  "schema": "qoder-foundation/foundation-state@1",
+  "mission": "QODER-02 — fundação, engenharia de contexto e homologação",
+  "session": "30051992-5fc6-4e1f-918b-e375f352f681",
+  "runId": "qoder02-fundacao",
+  "startedUtc": "2026-12-07T16:51:09Z",
+  "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "git": {
+    "branch": "main",
+    "headLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+    "ahead": 0,
+    "behind": 252,
+    "originMain": "6568f5f",
+    "originR42": "1b2cdbe",
+    "r42OverMain": 50,
+    "worktrees": 30,
+    "preexistingDirty": [
+      "M tools/render_local.py",
+      "?? .qoder/",
+      "?? skills-lock.json",
+      "?? 04-legendas/ns001_roteiro_001_v2.srt",
+      "?? 04-legendas/ns001_roteiro_001_v2_narracao.txt",
+      "?? 04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+      "?? 04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+      "?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/"
+    ],
+    "changedByThisMission": []
+  },
+  "automationOld": {
+    "id": "5d018f81-f900-4e98-92f3-77791a119f64",
+    "enabled": false,
+    "pauseReason": "manual",
+    "nextRunAt": null,
+    "runningAt": null,
+    "revision": 3,
+    "model": "efficient",
+    "permissionMode": "auto",
+    "outputMode": "independent",
+    "expiresAt": null,
+    "residualDefect": "o prompt armazenado ainda instrui 'lock com mais de 90 minutos = reivindique sobrescrevendo o arquivo', fora do contrato canônico",
+    "measuredAtUtc": "2026-12-07T16:51:40Z"
+  },
+  "decisions": {
+    "D01": "plano herdado preservado, sem attach, ledger intocado",
+    "D02": "fonte da verdade = Git/código/docs/backlog/testes/checkpoint; TaskFlow auxiliar",
+    "D03": "identidade por conteúdo (sessionId,runId); provado funcionar com sessão diferente (T03)",
+    "D05": "expiração = ativação + 7 dias, UTC e local registrados",
+    "D06": "tolerância de estagnação = 2 repetições com a mesma digital estável",
+    "D07": "modo mais restrito: executionAuthorization=false (Auto Approval), explícito porque o padrão do add é true",
+    "D08": "separação de missões mantida (01 encerramento / 02 fundação / 03 desenvolvimento / 04 qualidade / 05 contexto / 06 finalização)"
+  },
+  "etapas": {
+    "A_encerramento_automacao_antiga": "CONCLUÍDA [medido]",
+    "B_auditoria_repositorio": "CONCLUÍDA [medido] -> 01-RELATORIO-ESTADO-ATUAL.md §1",
+    "C_engenharia_contexto": "CONCLUÍDA -> 01 §2 (10 documentos lidos, 5 contradições documentais medidas)",
+    "D_reconciliacao_r42": "CONCLUÍDA -> 02-RECONCILIACAO-R42.md (11 itens, 13 campos)",
+    "E_inventario_tecnico": "CONCLUÍDA -> 03-BACKLOG-CONSOLIDADO.json (32 candidatos)",
+    "F_fila_persistente": "CONCLUÍDA -> state/BACKLOG.json (43 itens, VALID) + faixas separadas",
+    "G_controle_concorrencia": "CONCLUÍDA -> 05-CONTRATO-CONCORRENCIA.md + T01–T07/T15",
+    "H_checkpoint_handoff": "CONCLUÍDA -> state/CURRENT-STATE.json (16 chaves, revalidado) + RUN-HISTORY.jsonl + HANDOFF.md",
+    "I_circuit_breaker": "CONCLUÍDA -> T11/T12 com threshold 2; desativação programática PREPARADA, não executada (07 §7)",
+    "J_homologacao_sintetica": "CONCLUÍDA -> 15/15 PASS (REAL=14, SIM=1)",
+    "K_revisao_artefato_06": "CONCLUÍDA -> 08-PROPOSTA-PROMPT-QODER03.md",
+    "L_ficha_configuracao": "CONCLUÍDA -> 07-CONFIGURACAO-QODER03.md (schema real)",
+    "M_artefatos": "CONCLUÍDA -> 9 arquivos + state/"
+  },
+  "backlog": {
+    "itens": 43,
+    "filaR42": 11,
+    "tecnico": 32,
+    "counts": {"partial": 8, "pending": 19, "needs_human": 6, "completed": 5, "validated": 4, "blocked": 1},
+    "validacao": "VALID, 0 problems",
+    "elegiveis": 1,
+    "proxima": "Q03 — N.0 revalidar reuse do preset",
+    "p0PorFaixa": {"r42-fila": ["N.0", "N.4", "N.5", "P"], "backlog-tecnico": 11}
+  },
+  "suite": {
+    "arquivo": "continuity/synthetic-results.json",
+    "executadasEmUtc": "2026-12-07T16:50:12Z",
+    "python": "3.15.2",
+    "pass": 15,
+    "total": 15,
+    "real": 14,
+    "sim": 1,
+    "deficitsMecanismoCorrigidos": [
+      "colisão de quarentena no mesmo segundo destruí a 1ª evidência (T08)",
+      "circuit breaker nunca abria porque consecutive reiniciava por evidence-ref novo (T11)"
+    ],
+    "deficitsRunnerCorrigidos": [
+      "T15 resolvia caminho da trava órfã pelo cwd (quebrava fora de <RAIZ>)"
+    ],
+    "naoProvado": [
+      "comportamento real do harness com TaskFlow indisponível (T09 é SIM)",
+      "agendamento, expiração de job, injeção de sessionId e permissionMode exercitados por tick real",
+      "exclusão mútua entre estações diferentes"
+    ]
+  },
+  "authorizations": {
+    "given": ["ler repositório e docs", "consultar estados locais/remotos", "auditar automação anterior", "desativar a antiga se ativa", "preservar evidências", "preparar fila", "criar arquivos auxiliares locais", "implementar/testar mecanismos em ambiente isolado", "criar fixtures sintéticas", "preparar proposta de configuração", "testes locais não destrutivos"],
+    "refused": ["criar/ativar job recorrente", "alterar main", "commit", "push", "abrir/mesclar PR", "excluir branches/worktrees", "editar arquivos internos do Qoder", "publicar", "deploy", "API paga", "alterar credenciais", "campanha comercial real", "mudar política de segurança", "funcionalidade de produto fora da infraestrutura auxiliar"],
+    "executedWrites": "somente dentro de <RAIZ>/.workspace/; zero escrita versionada; zero chamada de escrita a qoder_cron (list apenas)"
+  },
+  "limitations": [
+    "qf.py e BACKLOG.json vivem só em .workspace/ desta estação; sem commit autorizado não há como outro computador usar a fundação (exigência de portabilidade do AGENTS.md)",
+    "exclusão mútua é por sistema de arquivos local; duas estações ou checkout sincronizado por nuvem anulam a garantia",
+    "não existe watchdog: trava de run morto leva até ~3 intervalos de heartbeat para ser reivindicável, e só com 4 corroborações",
+    "T09 é simulação: a independência do TaskFlow não foi observada no harness real",
+    "docs/governanca/CI-E-PRS.md:37 está defasado na própria origin/main (declara fast 33/smoke 29; medido 34/30 e o nome de teste citado não existe)"
+  ],
+  "activationConditions": [
+    "habilitar em uma única estação, com o checkout em disco local e sem sincronizador de nuvem sobre <RAIZ>",
+    "outputMode=independent nas primeiras ativações; merged só após ≥3 ticks limpos",
+    "executionAuthorization=false explícito no add",
+    "expiresAt = ativação + 7 dias, com UTC e local registrados no primeiro RUN-HISTORY",
+    "qoder_cron list deve seguir mostrando 5d018f81 com enabled:false e apenas um task da Marca Salão ativo",
+    "domain-check CLEAR antes de cada aquisição"
+  ],
+  "verdict": "GO PARCIAL",
+  "verdictReason": "as 15 condições do §18 estão satisfeitas com evidência, mas D02 depende de um caso provado por simulação (T09) e a exclusão entre estações é limitation estrutural documentada; ativação só com as conditions[] acima",
+  "artifacts": [
+    "01-RELATORIO-ESTADO-ATUAL.md",
+    "02-RECONCILIACAO-R42.md",
+    "03-BACKLOG-CONSOLIDADO.json",
+    "04-CONTRATO-CONTINUIDADE.md",
+    "05-CONTRATO-CONCORRENCIA.md",
+    "06-RELATORIO-TESTES-SINTETICOS.md",
+    "07-CONFIGURACAO-QODER03.md",
+    "08-PROPOSTA-PROMPT-QODER03.md",
+    "09-HANDOFF.md",
+    "foundation-state.json",
+    "state/BACKLOG.json",
+    "state/CURRENT-STATE.json",
+    "state/RUN-HISTORY.jsonl",
+    "state/HANDOFF.md",
+    "continuity/qf.py",
+    "continuity/build_backlog.py",
+    "continuity/synthetic_tests.py",
+    "continuity/synthetic-results.json"
+  ]
+}

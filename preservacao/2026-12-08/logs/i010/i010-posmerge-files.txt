@@ -1,0 +1,6 @@
+docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md
+docs/migracao-hyperframes/MATRIZ-DE-MIGRACAO.md
+tools/produce_video.py
+tools/render_hyperframes.py
+tools/tests/test_produce_video.py
+tools/tests/test_render_hyperframes.py

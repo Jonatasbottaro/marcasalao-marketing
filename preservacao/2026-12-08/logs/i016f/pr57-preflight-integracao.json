@@ -1,0 +1,136 @@
+{
+  "ts": "2026-12-05T23:37:10+00:00",
+  "main_branch_head": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+  "pr": {
+    "number": 57,
+    "state": "open",
+    "updated_at": "2026-12-05T22:23:36Z",
+    "merge_commit_sha": "0b7248b4362f3d379da56114cf60448bba721c1d",
+    "requested_reviewers": [],
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "commits": 1,
+    "additions": 79,
+    "deletions": 5,
+    "changed_files": 3,
+    "head_sha": "895da82686afe9bf740172c23996195ebb5abc24",
+    "head_ref": "docs/i016f-fechamento-pos-merge",
+    "base_sha": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+    "base_ref": "main"
+  },
+  "compare_main_to_head": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1
+  },
+  "files": [
+    {
+      "filename": "docs/contexto/ESTADO-ATUAL.md",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 3,
+      "sha": "59583f1b4769d716f165fd64ca212b63249e80bb",
+      "previous_sha": null
+    },
+    {
+      "filename": "docs/contexto/HANDOFF.md",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 0,
+      "sha": "e359eb7e2f4fc69df360d852e5c1a29fa7f70980",
+      "previous_sha": null
+    },
+    {
+      "filename": "docs/contexto/PROXIMOS-PASSOS.md",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 2,
+      "sha": "ee7dd2b65ab883e3c3356f07d8d580daf04aa377",
+      "previous_sha": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851296466
+    },
+    {
+      "name": "windows-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851296449
+    },
+    {
+      "name": "ubuntu-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851296066
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851295856
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851188882
+    },
+    {
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "app": "github-actions",
+      "id": 145851188593
+    }
+  ],
+  "checks_summary": {
+    "total": 6,
+    "success": 6,
+    "other": []
+  },
+  "runs": [
+    {
+      "id": 47576626530,
+      "name": "Validar motor HyperFrames",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 47576626520,
+      "name": "Validar render local de prova",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 47576593527,
+      "name": "Validar render local de prova",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "pr51": {
+    "state": "open",
+    "draft": true,
+    "head": "6f60874b8821bdef289eb1d5d94749f9edf532c3"
+  },
+  "branch_ref": "895da82686afe9bf740172c23996195ebb5abc24\trefs/heads/docs/i016f-fechamento-pos-merge\n8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466\trefs/heads/main"
+}

@@ -1,0 +1,411 @@
+{
+  "schema": "qoder-foundation/context-state@1",
+  "missao": "QODER-05",
+  "geradoEmUtc": "2026-12-07T21:43:00Z",
+  "geradoPor": "sessao interativa 30051992-5fc6-4e1f-918b-e375f352f681",
+  "estacao": {
+    "host": "ESCRITORIO",
+    "raizResolvidaPor": "git rev-parse --show-toplevel",
+    "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+    "portabilidadeDaRaiz": "caminho de máquina NÃO é contrato; usar <RAIZ> em documento"
+  },
+  "git": {
+    "head": "7f1c7ff",
+    "headDataLocal": "2026-11-24T18:55:17-03:00",
+    "originMain": "6568f5f",
+    "originMainDataLocal": "2026-12-05T20:52:14-03:00",
+    "atras": 252,
+    "aFrente": 0,
+    "fetchFeito": "2026-12-07T21:36Z git fetch origin --prune",
+    "statusShort": [
+      "M tools/render_local.py"
+    ],
+    "naoRastreados": [
+      ".qoder/",
+      "skills-lock.json",
+      "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/",
+      "04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+      "04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+      "04-legendas/ns001_roteiro_001_v2_studio_bella.srt",
+      "04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt"
+    ],
+    "commitsRemotosTocandoOSujo": [
+      "8edc311",
+      "a581b52",
+      "afaafa1"
+    ],
+    "diffSujo": "1 arquivo, +7/-1",
+    "worktreesRegistradas": 30,
+    "escritasProibidas": {
+      "commit": 0,
+      "push": 0,
+      "pr": 0,
+      "merge": 0,
+      "branchCriada": 0,
+      "gitignoreEditado": 0
+    }
+  },
+  "automacoes": {
+    "fonte": "qoder_cron list medido em 2026-12-07T21:45Z",
+    "jobAntigo": {
+      "id": "5d018f81-f900-4e98-92f3-77791a119f64",
+      "enabled": false,
+      "pauseReason": "manual",
+      "everyMs": 3600000,
+      "revision": 3,
+      "lastRunAtUtc": "2026-12-07T15:10:00.018Z",
+      "preservado": true
+    },
+    "qoder03": {
+      "id": "83157160-3b31-4121-8ed6-71270fcf8f30",
+      "enabled": true,
+      "pauseReason": null,
+      "everyMs": 7200000,
+      "intervaloReal": "2 horas (nao 1)",
+      "anchorAtUtc": "2026-12-07T19:40:03Z",
+      "runningAtUtc": "2026-12-07T21:40:03.013Z",
+      "nextRunAtUtc": "2026-12-07T23:40:03Z",
+      "lastRunAtUtc": "2026-12-07T20:18:33.081Z",
+      "lastDurationMin": 28.4,
+      "lastRunStatus": "succeeded (nao equivale a progresso)",
+      "consecutiveFailures": 0,
+      "model": "efficient",
+      "permissionMode": "auto",
+      "outputMode": "independent",
+      "revision": 2,
+      "expiresAtUtc": "2026-12-14T17:40:03Z",
+      "workspaceId": "0df45163-cebc-45cc-909b-660e4196bc94"
+    },
+    "qoder04": {
+      "criada": false,
+      "elegivel": "design sim / execucao nao",
+      "motivo": "faltam 3 execucoes limpas; provas fora do CI"
+    },
+    "qoder05": {
+      "criada": false,
+      "especificadaEm": "13-CONFIGURACAO-QODER05.md"
+    }
+  },
+  "atestacao": {
+    "id": "att-3c9179cc2dfb33e0ec22f62c",
+    "observadaEmUtc": "2026-12-07T21:11:58.189Z",
+    "expiraEmUtc": "2026-12-08T21:11:58Z",
+    "arquivoSha256Prefixo": "c4528500",
+    "attestVerify": "VALID",
+    "gateCheck": "CLEAR",
+    "domainCheckComAtestacaoInvalida": "BLOCKED exit 2",
+    "limiteEstrutural": "ambiente agendado nao expoe qoder_cron (Q04-F09 / Q05-F05)",
+    "renovacaoNestaMissao": true,
+    "ponteDeEstacao": "nao; arquivo nao deve ser copiado entre maquinas"
+  },
+  "r42": {
+    "fila": {
+      "itens": 43,
+      "valido": true,
+      "distribuicao": "6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 4 validated / 18 pending = 43 [medido 22:15:36Z]",
+      "nextEligible": "NO_ELIGIBLE_WORK [medido 22:16:06Z, campo nextEligible da 7a linha de RUN-HISTORY.jsonl]",
+      "exec4Observada": "tick 23:40:03Z executado e FECHADO: nenhum trabalho elegivel, resultado NO_ELIGIBLE_WORK em vez de NEEDS_HUMAN/BLOCKED"
+    },
+    "N.0": "completed",
+    "N.4": "awaiting_validation desde 22:15:06Z; prova UI ok 22:06:45Z; 7a linha com result PROGRESSED as 22:16:06Z; trava liberada 22:16:26Z [medido]",
+    "N.5": "awaiting_validation",
+    "A-04": "corrigido apenas na worktree (HEAD 1b2cdbe, commitado false)",
+    "matrizNegativa": {
+      "linhas": 29,
+      "recusas": 27,
+      "aceites": 2,
+      "lacunas": 2
+    },
+    "lacunas": [
+      "camada fisica sem ponto de chamada em producao",
+      "mensagem duplicada em studio_presets.py:742-748",
+      "N.4: origens do formulario (imported-manual/external-tool/screenshot/photo) disjuntas das aceitas pelo preset (screen-capture/tenant-asset-library) - nenhuma midia cadastravel pela UI [Q05-F20]",
+      "N.4: HTTP 400 ao cadastrar o projeto marca-salao ('pertence a um projeto de exemplo versionado') [medido no log do run agendado]",
+      "F8: 'Ir para a Fila de Produção' deixa #q-filter-work vazio quando o trabalho ainda nao tem tentativa (tools/studio/presets.js:993) [medido no log do run agendado]"
+    ],
+    "trava": "LIBERADA as 22:16:26Z: RUN.lock ausente em .workspace/tmp/qoder02/, sem orfao novo; vida do run 21:42:48.450Z -> 22:16:26Z (33 min 38 s)",
+    "tick2140": {
+      "sessao": "aa931d3f-d919-4055-a855-520e3f8d11ad",
+      "tarefa": "Q03 — N.4 fluxo operacional pelo Studio",
+      "transicao": "ready -> running em 21:42:35.233Z",
+      "camposDaTrava": 7,
+      "backlogAntesDepois": "43 itens, 0 novos, 0 perdidos",
+      "estado": "FECHOU O CONTRATO as 22:16:26Z (fotografia das 21:44Z, superada)",
+      "status2157Z": "em execucao as 21:57Z (trava viva, 6 linhas no historico) - fotografia superada pelo fechamento das 22:16Z",
+      "heartbeatUtcAdquirido": "2026-12-07T21:42:48.451Z",
+      "heartbeatUtcRenovado": "2026-12-07T21:55:20.809Z",
+      "intervaloHeartbeatReal": "12 min 32 s (teto contratual 10 min) -> Q05-F18",
+      "trabalhoProdutivo": "tools/ci_studio_preset_flow_ui_proof.py escrito 21:54:43Z; preset-media-verify.ts + teste alterados na worktree",
+      "navegador": "sem porta 88xx em escuta e sem python/Chrome vivos as 21:52Z",
+      "escritorExternoVivo": "tmp/r42/watch/n-state.mjs reescreve n.prev.new a cada ~2 min e reporta lock=ABSENT (root errado) -> Q05-F19",
+      "terceiraExecucaoLimpia": "COMPROVADA as 22:16:26Z: trava liberada + result PROGRESSED + backlog movido + checkpoint + breaker. A alegacao original de Q05-F21 foi REFUTADA por esta medicao; sobra a janela cega de 8 min 21 s",
+      "heartbeatUtcRenovado2": "2026-12-07T22:07:17.561Z",
+      "intervaloHeartbeatReal2": "11 min 57 s (21:55:20.809Z -> 22:07:17.561Z): acima do teto de 10 min pela 2a vez",
+      "provaN4": {
+        "log": ".workspace/logs/r42/runs/n4-run-stdout.log",
+        "bytes": 12008,
+        "linhas": 127,
+        "mtimeUtc": "2026-12-07T22:06:45Z",
+        "resultado": "studio-preset-flow N.4 UI proof ok - 17 passos, VIDEO CLEAN preservado, 1 HTTP 400 esperado",
+        "scriptReescritoUtc": "2026-12-07T22:05:58Z (tools/ci_studio_preset_flow_ui_proof.py, 31123 B)",
+        "fonte": "log escrito pela sessao agendada aa931d3f, nao por esta missao"
+      },
+      "estado2210Z": {
+        "trava": "VIVA (runId 62979d4b), heartbeat 22:07:17.561Z",
+        "historicoLinhas": 6,
+        "novoRunLogQoderFoundation": "nenhum",
+        "backlogMtimeUtc": "2026-12-07T21:42:35Z (inalterado desde ready->running)",
+        "portas88xx": "nenhuma em escuta",
+        "conclusao": "run produziu prova ok e nao registrou result no contrato -> Q05-F21"
+      },
+      "fechamento": {
+        "22:13:09Z": "n4-fast-suite.json.log - 555 casos, 552 pass, 0 fail, 3 skip, 358,8 s",
+        "22:14:46Z": "log narrativo do run gravado DENTRO da worktree (Q05-F22)",
+        "22:15:06Z": "BACKLOG.json - N.4 running -> awaiting_validation, 43 itens, 0 novos, 0 perdidos",
+        "22:15:49Z": "CURRENT-STATE.json - state-write ACCEPTED com ownership verified",
+        "22:16:06Z": "RUN-HISTORY.jsonl - 7a linha result PROGRESSED",
+        "22:16:19Z": "BLOCKERS.json - registro de avanco (outcome success)",
+        "22:16:26Z": "RUN.lock ausente = trava liberada",
+        "atrasoProvaRegistro": "9 min 21 s (22:06:45Z -> 22:16:06Z)",
+        "janelaCega": "22:07:17Z -> 22:15:06Z = 8 min 21 s sem sinal de contrato, com trava dentro do teto de heartbeat"
+      }
+    },
+    "breaker": "CLOSED opens 0 (closedAt 20:14:27Z), 1 bloqueio registrado",
+    "runHistoryLinhas": 8,
+    "ticks": {
+      "recusasContinuidade": 7,
+      "exec1": "BLOCKED (qoder_cron indisponivel)",
+      "exec2": "PROGRESSED",
+      "exec3": "PROGRESSED 22:16:06Z (kind agendada-qoder03-exec3, runId 62979d4b-72d3-48c0-bdb4-6a40564a261b igual ao da trava); N.4 -> awaiting_validation; fila NO_ELIGIBLE_WORK",
+      "execucoesContratuais": "3 execucoes contratuais limpas (exec1 BLOCKED correto, exec2 + exec3 PROGRESSED); leitura estrita de §26 (exige progresso) mantem 2/3",
+      "exec4": {
+        "result": "NO_ELIGIBLE_WORK",
+        "kind": "AUSENTE na linha",
+        "taskId": "none",
+        "sessionId": "72295eb3-129e-46c3-a435-81c4db57f55c",
+        "runId": "73a28b93-0713-4f85-8879-5b196722c3f3",
+        "travaAdquirida": "23:43:04.895Z",
+        "heartbeat": "23:45:29.037Z",
+        "stateWrite": "23:45:29Z",
+        "historyAppend": "23:45:36.528Z",
+        "lockRelease": "23:45:36Z (observado ausente 23:45:51Z)",
+        "runLog": "2026-12-07T2343Z-nada-a-fazer.md no root do driver, mtime 23:46:17Z",
+        "duracao": "~5 min 24 s efetivos (23:40:20Z primeira medicao -> 23:45:44Z verificacao final); contrato aberto->fechado em 2 min 32 s",
+        "backlog": "intacto - mtime 22:15:06Z, 43 itens, distribuicao identica, N.4 awaiting_validation, ZERO transicoes",
+        "breakers": "intacto - mtime 22:16:19Z, nenhum registro (coerente com taskId none)",
+        "causa": "19 itens authorization=proposed + 5 dependencias nao completed",
+        "f22NaoRepetido": "4 caminhos citados existem; nenhum arquivo em worktrees/r42/.workspace tocado apos 23:40Z",
+        "cron": "qoder_cron ausente no harness agendado, sondado uma unica vez e registrado como limitacao",
+        "observacaoHost": "host: \"Escritorio | <RAIZ>\" (exec3 trazia \"ESCRITORIO\") -> variacao de caixa nao normalizada, ligada a F13"
+      }
+    },
+    "medicoes": {
+      "fast": "555/0/0/3 em 36 modulos",
+      "npm": "1139/1132/0/7",
+      "platform": "1138/1131/0/7"
+    },
+    "evidenciasForaDaRaizDoDriver": "exec3 gravou 2 das 3 evidencias em .workspace/worktrees/r42/.workspace/logs/r42/runs/ e nenhum run log em logs/qoder-foundation/runs/ -> Q05-F22 [medido 22:16:26Z]"
+  },
+  "candidato": {
+    "origem": ".workspace/logs/qoder-foundation/continuity/qf.py",
+    "origemSha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+    "origemLinhas": 1432,
+    "moduloAtivoAlterado": false,
+    "alvo": ".workspace/logs/qoder-context/staging/tools/qoder_continuity.py",
+    "alvoSha256": "29db5650de3397b0378648480f54cb0c785040058f2691cae2254e5f0040edc2",
+    "alvoLinhas": 1653,
+    "patchesAncorados": 21,
+    "gerador": ".workspace/logs/qoder-context/evidencias/build_candidate.py",
+    "uuidsDeEstacaoNoCodigo": 0,
+    "caminhosLiteraisNoCodigo": 0,
+    "importsForaDaAllowlistT09": 0,
+    "suites": {
+      "synthetic_baseline": "18/18 (REAL 17, SIM 1) exit 0",
+      "synthetic_candidato": "18/18 (REAL 17, SIM 1) exit 0",
+      "regression_baseline": "18/18 (REAL 16, SIM 2) exit 0",
+      "regression_candidato": "18/18 (REAL 16, SIM 2) exit 0"
+    },
+    "convencaoLinhas": "contagem por wc -l (medido 22:23:13Z); evidencias/candidate-generation.json registra 1433/1654 porque o gerador conta segmentos de split('\n') e o arquivo termina em newline. O invariante contratual e o sha256 (origem 6f06639afd5e..., alvo 29db5650de33...), ambos reconfirmados."
+  },
+  "testesContexto": {
+    "arquivo": ".workspace/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py",
+    "manifest": ".workspace/logs/qoder-context/evidencias/ctx-relatorio.json",
+    "executadoEmUtc": "2026-12-07T21:30:53.416Z",
+    "total": 20,
+    "falhas": 0,
+    "erros": 0,
+    "omitidos": 0,
+    "classificacoes": {
+      "REAL": 15,
+      "SIMULACAO": 4,
+      "ESTATICA": 0,
+      "NAO_COMPROVADO": 1
+    },
+    "naoComprovado": [
+      "CTX-08 handoff com HEAD obsoleto: driver aceita SHA fantasma, git rejeita"
+    ],
+    "limiteDeclarado": "fixtures de uma estacao nao comprovam portabilidade entre computadores reais",
+    "reexecutadoEmUtc": "2026-12-07T22:26Z",
+    "reexecucao": "python tests/test_qoder_continuity.py com QODER_CTX_BASE=<raiz>/.workspace/logs/qoder-foundation/continuity/qf.py: 20 total, 0 falhas, 0 erros, 0 omitidos, exit 0, REAL 15 / SIMULACAO 4 / NAO_COMPROVADO 1 [medido]",
+    "condicaoDeExecucao": "Sem QODER_CTX_BASE a suíte roda 19 + 1 omitido (CTX-19 skipTest 'linha de base ausente' -> NAO_COMPROVADO). O '20/20' versionado exige a variavel.",
+    "achadoProprio": "Q05-F23: subprocess sem encoding em tests/test_qoder_continuity.py:286-287 (mklink) e :661-662 (git); UnicodeDecodeError 0x87 (cp850 'í') no thread leitor; veredito CTX-14 nao afetado (returncode + os.path.exists)"
+  },
+  "documentos": {
+    "destino": ".workspace/logs/qoder-context/",
+    "produzidos": [
+      "01-ESTADO-ATUAL-CONSOLIDADO.md",
+      "02-ARQUITETURA-ENGENHARIA-CONTEXTO.md",
+      "03-MATRIZ-CONTEXTO-PERMANENTE-LOCAL.md",
+      "04-CONTRATO-MULTIAGENTE.md",
+      "05-POLITICA-SUPERVISAO-ATESTACAO.md",
+      "06-RELATORIO-PORTABILIDADE.md",
+      "07-RELATORIO-TESTES-CONTEXTO.md",
+      "08-POLITICA-VERSIONAMENTO.md",
+      "09-PLANO-REGULARIZACAO-MAIN.md",
+      "10-PLANO-MIGRACAO-ROLLBACK.md",
+      "11-INVENTARIO-DOCUMENTAL.md",
+      "12-RELATORIO-FINDINGS.md",
+      "13-CONFIGURACAO-QODER05.md",
+      "14-PROMPT-RECORRENTE-QODER05.md",
+      "15-HANDOFF-QODER06.md",
+      "context-state.json"
+    ],
+    "stagingPermanente": [
+      "staging/tools/qoder_continuity.py",
+      "staging/tools/tests/test_qoder_continuity.py",
+      "staging/control-plane.example.json"
+    ],
+    "stagingPendente": [
+      "docs/planejamento/QODER-03-DRIVER.md",
+      "docs/planejamento/QODER-04-QUALITY.md",
+      "docs/operacao/QODER-RUNBOOK.md"
+    ],
+    "documentosAlheiosEditados": 0,
+    "documentosAlheiosExcluidos": 0,
+    "versionados": false
+  },
+  "inventario": {
+    "docsMdLocalHead": 58,
+    "docsDivergentesDeOriginMain": 87,
+    "docsInsercoes": 17144,
+    "docsRemocoes": 43,
+    "r42DocsNaBranch": 15,
+    "r42DocsNaOriginMain": 0,
+    "devlogsComRaizLiteral": 19,
+    "arquivosQoderFoundation": 35,
+    "arquivosR42": 130,
+    "linksRelativosQuebradosEmDocs": 0,
+    "alegacoesDeSubagenteRefutadas": [
+      "MAPA-DOCUMENTAL.md:127 link quebrado (NAO confirmado)",
+      "duas arvores de evidencia 87x3 arquivos (numeros errados)"
+    ]
+  },
+  "findings": {
+    "qoder04Preservados": 14,
+    "qoder04CorrecoesAplicadas": 0,
+    "qoder05Novos": 24,
+    "qoder05P1": [
+      "Q05-F01",
+      "Q05-F02",
+      "Q05-F05",
+      "Q05-F06",
+      "Q05-F11",
+      "Q05-F20"
+    ],
+    "qoder05P2": [
+      "Q05-F03",
+      "Q05-F04",
+      "Q05-F07",
+      "Q05-F08",
+      "Q05-F09",
+      "Q05-F10",
+      "Q05-F12",
+      "Q05-F13",
+      "Q05-F17",
+      "Q05-F18",
+      "Q05-F19",
+      "Q05-F21",
+      "Q05-F22",
+      "Q05-F24"
+    ],
+    "qoder05P3": [
+      "Q05-F14",
+      "Q05-F15",
+      "Q05-F16",
+      "Q05-F23"
+    ],
+    "registro": "12-RELATORIO-FINDINGS.md | 24 novos (6 P1, 14 P2, 4 P3). F21 reescrito como ALEGACAO REFUTADA; F22 (caminho na worktree) NAO se repetiu na exec4 mas nao e invariante; F23 codificacao da suíte; F24 history-append sem schema, provado pela exec4."
+  },
+  "consumo": {
+    "subagentesInvocados": 3,
+    "tokensObservados": [
+      751000,
+      922000,
+      1885509
+    ],
+    "orcamentoDeclarado": "nenhum imposto a agentes existentes; proposta em 04-CONTRATO-MULTIAGENTE.md sec 5",
+    "apisPagas": 0,
+    "renders": 0
+  },
+  "gates": {
+    "G01": "GO",
+    "G02": "GO",
+    "G03": "GO",
+    "G04": "GO",
+    "G05": "GO PARCIAL",
+    "G06": "GO",
+    "G07": "GO",
+    "G08": "GO",
+    "G09": "GO",
+    "G10": "GO",
+    "G11": "GO",
+    "G12": "GO",
+    "G13": "GO",
+    "G14": "GO",
+    "G15": "GO PARCIAL",
+    "G16": "GO",
+    "G17": "GO",
+    "G18": "GO",
+    "G19": "GO",
+    "G20": "GO",
+    "G21": "GO",
+    "G22": "GO",
+    "G23": "GO",
+    "G24": "GO",
+    "G25": "GO"
+  },
+  "pendenciasDoTitular": [
+    "destino de %TEMP%/audit_all_16b.json",
+    "inclusao literal de /tmp na proibicao do prompt",
+    "atualizar checkout principal ou usar worktree (252 atras, sujo)",
+    "proxima tarefa: N.4 pelo Studio ou validar N.5",
+    "requireSrt / Q04-F07",
+    "hash c1efc9a4 na allowlist",
+    "autorizar jobs recorrentes QODER-04/05"
+  ],
+  "provasForaDeCobertura": [
+    "portabilidade real entre dois computadores fisicos (NAO_COMPROVADO)",
+    "harness de outro fornecedor consumindo o contrato (CTX-10 simula apenas)",
+    "execucao das suites no workflow de CI (nao registrado)",
+    "watchdog de posse de plano (sem mecanismo)",
+    "revalidacao de HEAD no checkpoint (CTX-08)"
+  ],
+  "frasePortabilidade": "Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido fora de C:/Users/Usuario/Documents/GitHub/marcasalao-marketing, exceto caches do proprio aplicativo e o arquivo %TEMP%/audit_all_16b.json preexistente apenas registrado (Q04-F13).",
+  "remediadoEmUtc": "2026-12-07T23:47:31Z",
+  "gatesNotas": {
+    "G22": "Fechado as 23:45:36Z: 4 execucoes contratuais limpas (exec1 BLOCKED correto, exec2 + exec3 PROGRESSED, exec4 NO_ELIGIBLE_WORK com trava/estado/historico/run log corretos e zero transicao indevida). A janela cega que gerava GO PARCIAL nao se repetiu - exec4 registrou em 7 s depois do heartbeat. Mantem ressalva: prova de suíte ainda fora do CI e N.4/N.5 aguardando validacao humana.",
+    "G05": "Limitacao mantida: servidor MCP builtin desconectado durante o fechamento - re-leitura de qoder_cron list nao foi possivel; vivacao comprovada por arquivos, mtimes e ausencia da trava",
+    "G15": "Adicionada Q05-F22: evidencias do run resolvidas contra cwd e nao contra --raiz"
+  },
+  "stagingHashesAposEdicao": {
+    "staging/docs/operacao/QODER-RUNBOOK.md": "d0e7a2aa3f5d",
+    "staging/tools/qoder_continuity.py": "29db5650de33",
+    "staging/tools/tests/test_qoder_continuity.py": "2239871c2cf8"
+  },
+  "runbookNota": "Runbook editado 22:26Z: regra de caminho contra --raiz (F22), nunca concluir run morto antes de --max-age-min 90 (F21), assinatura de fechamento em cinco passos, janela cega de 8 min 21 s. Candidato .py e suíte permanecem intactos (sha 29db5650de33 / 2239871c2cf8 reconfirmados).",
+  "vigiaExec4": {
+    "monitor": "eventos: lock 23:43:04.895Z / state 23:45:29Z / historico 7->8 23:45:51Z / lock ausente",
+    "disco": "evidencias/exec4-watch.log - 154 amostras 22:30:21Z -> 23:47:31Z, 1 lock=PRESENT",
+    "erroProprio": "a 1a versao do vigia comparava horas como texto ('22:29:41' > '00:35:00' verdadeiro) e emitiu marco falso das 00:35Z as 22:29:41Z; reescrito com epoch e a 2a versao pegou o tick real"
+  }
+}

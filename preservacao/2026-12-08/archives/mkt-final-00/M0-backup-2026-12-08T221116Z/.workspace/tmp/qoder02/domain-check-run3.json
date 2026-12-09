@@ -1,0 +1,22 @@
+{
+  "result": "CLEAR",
+  "signals": [
+    {
+      "kind": "lock",
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\r42\\RUN.lock.orphan-2026-12-07T1111Z.txt",
+      "label": "trava órfã preservada da R4.2",
+      "ageMin": 510.0,
+      "blocking": false
+    },
+    {
+      "kind": "attestation",
+      "label": "comprovação do supervisor aceita (histórica, revalidável)",
+      "blocking": false,
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+      "attestationId": "att-3c9179cc2dfb33e0ec22f62c",
+      "observedAtUtc": "2026-12-07T21:11:58.189Z",
+      "validUntilUtc": "2026-12-08T21:11:58Z"
+    }
+  ],
+  "blockingCount": 0
+}

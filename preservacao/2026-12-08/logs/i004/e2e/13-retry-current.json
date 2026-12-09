@@ -1,0 +1,48 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "item": {
+   "itemId": "item-420e21ff63",
+   "batchId": "batch-db80030e48",
+   "position": 1,
+   "workId": "i004-e2e-hf-falha",
+   "workTitle": "i004-e2e-hf-falha",
+   "project": "platform/examples/projects/marca-salao-social.project.json",
+   "modality": "hyperframes",
+   "modalityLabel": "HyperFrames",
+   "profileId": "instagram-reels-video",
+   "outputDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes",
+   "status": "queued",
+   "snapshotSha256": "37821f6ac66ad5dcd0f993ee74abbf437abd8ea56942cd4fb0b70ec8da221ca1",
+   "draftFingerprint": "0fb1007d8ffd0ef37cd2626c80862b4aed31195c0033a5a5d86111dd0e770806",
+   "createdAt": "2026-12-02T18:36:53Z",
+   "startedAt": null,
+   "finishedAt": null,
+   "updatedAt": "2026-12-02T18:36:59Z",
+   "errorCode": null,
+   "errorMessage": null,
+   "canUseCurrent": false,
+   "lastAttemptId": "att-1b56a990aeef",
+   "deliveryVersionId": null,
+   "deliveryManifestPath": null,
+   "deliveryManifestSha256": null,
+   "attempts": [
+    {
+     "attemptId": "att-1b56a990aeef",
+     "attemptNumber": 1,
+     "snapshotSha256": "578de8f355e2f4fabc699a2edafd507bc2757ec01713a9677e499346fca6eba9",
+     "snapshotSource": "frozen",
+     "status": "failed",
+     "pid": 22000,
+     "startedAt": "2026-12-02T18:36:53Z",
+     "finishedAt": "2026-12-02T18:36:57Z",
+     "errorCode": "EXPORT_FAILED",
+     "errorMessage": "NATIVE_PROJECT_HASH_NOT_ALLOWED: adaptador HyperFrames falhou (codigo 3)",
+     "promotedManifestPath": null,
+     "deliveryVersionId": null
+    }
+   ]
+  }
+ }
+}

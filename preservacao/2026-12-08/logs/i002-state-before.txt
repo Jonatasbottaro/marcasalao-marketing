@@ -1,0 +1,14 @@
+REPO {"default_branch":"main","private":false}
+BRANCH main {"status":200,"protected":true,"sha":"f07c1c9aceb3f9f453147dd854c47973b088ba50"}
+PROTECTION endpoint status 401 "Requires authentication"
+RULES endpoint status 200 []
+PR40 {"status":200,"state":"open","draft":true,"merged":false,"mergeable":true,"mergeable_state":"clean","base":"main","base_sha":"f07c1c9aceb3f9f453147dd854c47973b088ba50","head":"codex/nightly-consolidation-20261130","head_sha":"577f63ab7cf7249ae35c531dec872d4c03aed101","commits":18,"changed_files":28,"title":"chore: consolidar contexto, onboarding e preparação operacional pós-HyperFrames","merge_commit_sha":"b8828867a7f6e534452145734087f1b768c25f21","updated_at":"2026-12-02T03:12:14Z"}
+PR41 {"status":200,"state":"open","draft":true,"merged":false,"mergeable":true,"mergeable_state":"clean","base":"codex/nightly-consolidation-20261130","base_sha":"577f63ab7cf7249ae35c531dec872d4c03aed101","head":"codex/n003-operational-readiness","head_sha":"66ce21b00bb8890bd8afa76328f9e6e3561174c6","commits":17,"changed_files":31,"title":"N-003: estabilização operacional, validações e preparação da v1","merge_commit_sha":"58b33ede20ab7fbb4420b51ce9b09986dd641c88","updated_at":"2026-12-02T15:09:45Z"}
+PR43 {"status":200,"state":"open","draft":true,"merged":false,"mergeable":true,"mergeable_state":"clean","base":"main","base_sha":"f07c1c9aceb3f9f453147dd854c47973b088ba50","head":"codex/n004-campaign-readiness","head_sha":"a24ec8496122f4128fd051093a29397512bb60b9","commits":10,"changed_files":21,"title":"docs(homologacao): pacote N-004 de prontidão de campanhas","merge_commit_sha":"6ee7dbaaab1f3dc82a406f4c062651f90abe6ee8","updated_at":"2026-12-02T14:04:17Z"}
+PR44 {"status":200,"state":"open","draft":true,"merged":false,"mergeable":true,"mergeable_state":"unstable","base":"codex/n004-campaign-readiness","base_sha":"a24ec8496122f4128fd051093a29397512bb60b9","head":"codex/ns001-v29-controlled-production","head_sha":"4482124a9bdc95984f365aa36c3128d8d05e4bb6","commits":1,"changed_files":7,"title":"feat(campaign): NS-001 v2.9 — produção controlada e QA visual","merge_commit_sha":"126b8a1ae403ceff4b7c4adb4c467d7749a09eca","updated_at":"2026-12-02T14:22:28Z"}
+RUNS@577f63ab total 4
+  run 46791734452 Validar interface Astryx do Video Studio | pull_request | completed | success | 2026-12-02T02:00:36Z -> 2026-12-02T02:04:56Z
+  run 46791734706 Validar motor HyperFrames | pull_request | completed | success | 2026-12-02T02:00:36Z -> 2026-12-02T02:09:34Z
+  run 46791734440 Validar render local de prova | pull_request | completed | success | 2026-12-02T02:00:36Z -> 2026-12-02T03:11:10Z
+  run 46791726673 Validar render local de prova | push | completed | success | 2026-12-02T02:00:33Z -> 2026-12-02T03:10:26Z
+CHECKRUNS@577f63ab total 8 {"completed|success":8}

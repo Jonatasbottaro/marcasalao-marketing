@@ -1,0 +1,185 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_plano_de_controle.py",
+    "sha256": "deb23ae36b4d4d0e72f4b0095e948b922e8ae2a2060def909533579d5326422a"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:10:47.234Z",
+  "finishedUtc": "2026-12-08T19:10:53.002Z",
+  "durationS": 5.767,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_P02_ausencia_recusa_comando_obrigatorio_com_searched_e_hint",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P03_ausencia_nao_bloqueia_comando_nao_obrigatorio",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P04_todos_os_comandos_obrigatorios_recusam_sem_plano",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P05_estado_e_criado_antes_da_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P28_schema_declarado_nao_e_validado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P29_tipo_do_identificador_nao_e_validado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P30_campos_desconhecidos_sao_ignorados",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P11_corrupcao_na_flag_nao_faz_fallback_para_env_nem_root",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P12_corrupcao_no_env_nao_faz_fallback_para_root",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P13_json_valido_nao_objeto_e_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P14_plano_vazio_e_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P15_caminho_do_plano_sendo_diretorio_e_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P16_identificador_vazio_e_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P01_fixture_propria_e_bem_formada_e_sem_identidade_real",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P23_variavel_ambiental_do_processo_nao_vaza_para_o_driver",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P24_variavel_ambiental_e_usada_quando_o_teste_a_configura",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P17_normalizacao_de_pares_dicionarios_e_traversal",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P18_legacylocks_nao_lista_e_recusado_fail_closed",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P19_entrada_invalida_em_legacylocks_e_recusada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P20_dicionario_sem_path_e_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P21_legacylocks_valido_continua_sendo_aceito",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P22_legacylocks_ausente_equivale_a_sem_travas",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P25_plano_de_outra_estacao_e_aceito_sem_vinculo_de_identidade",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P26_plano_e_aplicado_a_outro_repositorio_sem_recusa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P27_legacylocks_resolve_contra_a_raiz_informada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P06_flag_vence_env_e_root",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P07_env_vence_root",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P08_root_e_usado_quando_flag_e_env_ausentes",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P09_cli_explicito_vence_o_plano",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_P10_plano_de_outro_diretorio_de_estado_nao_e_encontrado",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

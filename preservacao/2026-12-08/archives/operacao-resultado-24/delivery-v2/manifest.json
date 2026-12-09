@@ -1,0 +1,82 @@
+{
+  "operation": "operacao-resultado-24",
+  "delivery": "v2",
+  "autoPublish": false,
+  "files": [
+    {
+      "path": "01-post-45/01-capa.jpg",
+      "bytes": 30931,
+      "sha256": "5fec2b15caada08b0608f0a54d041462678cc8ada2de41307ecadc02f7c3e397"
+    },
+    {
+      "path": "02-carousel/01-c1.jpg",
+      "bytes": 48277,
+      "sha256": "24d9e1c54905a3367fe750832cba116d26bd8c9c913a68983227709219857264"
+    },
+    {
+      "path": "02-carousel/02-c2.jpg",
+      "bytes": 62318,
+      "sha256": "9f6b605edccd6926cd3a3118c0f453161b61b46f73640b102bc21471eb3ed3e4"
+    },
+    {
+      "path": "02-carousel/03-c3.jpg",
+      "bytes": 68801,
+      "sha256": "ed9a85aaa19719de92307fbdc447b379392a6bf4cc5282121b0cfe0db73afc98"
+    },
+    {
+      "path": "02-carousel/04-c4.jpg",
+      "bytes": 39714,
+      "sha256": "9ab439832fe81e4ca003742eac91781a622dcae3aeed34198c0a43b94c193fe3"
+    },
+    {
+      "path": "02-carousel/carousel.zip",
+      "bytes": 78139,
+      "sha256": "150d7d89f9d368e8ae114dccbf5d06db7717b11622e5f69ff11027c84767840c"
+    },
+    {
+      "path": "03-reel/narracao-reel.txt",
+      "bytes": 599,
+      "sha256": "fd8406bd80284371e9d2be51d2445eecb54056099a731a7b8c0f3a1e7fca8065"
+    },
+    {
+      "path": "03-reel/reel-instagram-9x16.mp4",
+      "bytes": 165233,
+      "sha256": "208426e21ee3fcdaa46c36b39d8be5d1aacb937e591bfa237384d95fc6f76895"
+    },
+    {
+      "path": "review/board-carousel.png",
+      "bytes": 86315,
+      "sha256": "ea949cafed214915f0857d15a970118e2a1a78d525bee0d07477e502232ae394"
+    },
+    {
+      "path": "review/frame-11.png",
+      "bytes": 15204,
+      "sha256": "f5c0dd098db1d36b2401062e5e51c18591f6608e7a120dbad51e40aa37414ac8"
+    },
+    {
+      "path": "review/frame-16.png",
+      "bytes": 11283,
+      "sha256": "89e2e30e0636b94fb63c8fd8980bc4f3203e011b21f34270a902a7006ad7d51f"
+    },
+    {
+      "path": "review/frame-2.png",
+      "bytes": 12650,
+      "sha256": "f3859bbb818739786400b5357ef5184e81e8f85d836d82ea362c3cc370274742"
+    },
+    {
+      "path": "review/frame-6.png",
+      "bytes": 10247,
+      "sha256": "9f9fcb4e804420db483cb8b57484efef1d23bb6d26115a73ee3568ef7f177617"
+    },
+    {
+      "path": "review/review.html",
+      "bytes": 6064,
+      "sha256": "e8fce2eaa68296db7acfd8ae1ee7350753b7d73a8f43f9f7ef7178bf4c64f401"
+    },
+    {
+      "path": "review/storyboard-reel.png",
+      "bytes": 45786,
+      "sha256": "fb551908ecdd47986c643cd3d70c6b23d2ee88e2f8f676483ab004afb4ec09bd"
+    }
+  ]
+}

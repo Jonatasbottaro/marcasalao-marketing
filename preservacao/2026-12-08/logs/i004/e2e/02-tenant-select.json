@@ -1,0 +1,127 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "activeTenantId": "marca-salao",
+  "tenant": {
+   "tenantId": "marca-salao",
+   "brandName": "Marca Salão",
+   "displayTitle": "MARCA SALAO",
+   "monogram": "MS",
+   "domain": "marcasalao.com.br",
+   "url": "https://marcasalao.com.br",
+   "tagline": "AGENDAMENTO ONLINE E AGENDA DO SALAO",
+   "palette": {
+    "primary": "#F5C107",
+    "secondary": "#4F8CFF",
+    "accent": "#28B463",
+    "background": "#121620",
+    "surface": "#222C40",
+    "textPrimary": "#F5F7FA",
+    "textMuted": "#B4C0D2"
+   },
+   "typography": {
+    "fontFamily": "Arial",
+    "titleWeight": "bold",
+    "bodyWeight": "bold"
+   },
+   "uiLabels": {
+    "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+    "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+    "publicRouteFallback": "/booking/[salonId]",
+    "managerRouteFallback": "/gestor/agenda",
+    "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+    "itemUnitLabel": "atendimento",
+    "customerLabel": "Cliente"
+   },
+   "visualStyle": {
+    "schemaVersion": 1,
+    "id": "marca-salao-brand",
+    "title": {
+     "textColor": "#F5F7FA",
+     "outlineColor": "#121620",
+     "fontSize": 44,
+     "marginTop": 170,
+     "marginHorizontal": 70
+    }
+   },
+   "guardrails": {
+    "forbiddenClaims": [
+     "whatsapp",
+     "sms",
+     "lembrete",
+     "24 horas",
+     "24h",
+     "automático",
+     "automatico",
+     "automática",
+     "automatica",
+     "automatizado",
+     "automatizar",
+     "confirmação automática",
+     "confirmacao automatica",
+     "envio automático",
+     "envio automatico",
+     "redução de faltas",
+     "reducao de faltas",
+     "zero faltas",
+     "no-show",
+     "aumento de faturamento",
+     "faturamento garantido",
+     "agenda sempre cheia",
+     "meu salão",
+     "meu salao"
+    ],
+    "forbiddenUiElements": [
+     "pagamento",
+     "cobrança",
+     "cobranca",
+     "a pagar",
+     "checkout",
+     "cartão de crédito",
+     "cartao de credito"
+    ],
+    "routeRules": {
+     "/booking/[salonId]": {
+      "surface": "public-booking",
+      "allowedResponsibilities": [
+       "identificacao-cliente-ficticia",
+       "escolha-servico",
+       "escolha-profissional",
+       "calculo-horarios-livres",
+       "confirmacao-agendamento"
+      ],
+      "forbiddenResponsibilities": [
+       "tela-pagamento",
+       "cobranca-simulada",
+       "envio-automatico-mensagem"
+      ]
+     },
+     "/gestor/agenda": {
+      "surface": "manager-agenda",
+      "allowedResponsibilities": [
+       "visualizacao-agendamentos",
+       "filtro-profissional-status",
+       "alteracao-manual-status"
+      ],
+      "forbiddenResponsibilities": [
+       "calculo-horarios-livres",
+       "exibicao-slots-disponiveis",
+       "tela-pagamento",
+       "namespace-e2e"
+      ]
+     }
+    }
+   },
+   "audioPolicy": {
+    "allowAudioTrack": false,
+    "requireExternalNarration": true,
+    "requireSrt": false,
+    "ffmpegFlag": "-an"
+   },
+   "brandKitPath": "tenants/marca-salao/brand-kit.json",
+   "guardrailsPath": "tenants/marca-salao/guardrails.json",
+   "autoPublish": false
+  }
+ }
+}

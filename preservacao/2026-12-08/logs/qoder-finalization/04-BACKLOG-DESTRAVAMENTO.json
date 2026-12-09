@@ -1,0 +1,212 @@
+{
+  "artifact": "04-BACKLOG-DESTRAVAMENTO.json",
+  "missao": "QODER-06 — etapas D (reconciliação de execuções), J (backlog) e L (liberação seletiva)",
+  "geradoEmUtc": "2026-12-08T03:26:51Z",
+  "estacao": {
+    "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+    "origemDaRaiz": "git rev-parse --show-toplevel",
+    "mainLocal": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57 (252 atrás de origin/main, 0 à frente)",
+    "headR42": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d (idêntico à remota, 0/0)"
+  },
+  "fonte": {
+    "backlog": ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+    "backlogSha256": "8b4926fd3f090877716431303aba17ac2c745aa9ddb9341d633036f34114e7b2",
+    "historico": ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+    "historicoSha256": "bdf8a40a7694b3e86794f09a6401da1ae32ac5470765c318085e775873397e94",
+    "historicoLinhas": 9,
+    "historicoMtimeUtc": "2026-12-08T01:45:06.171Z (inalterado desde a exec5 — G09 preservado)",
+    "metodo": "medição direta nesta estação; nenhum número herdado de relatório anterior"
+  },
+  "distribuicaoMedida": {
+    "itens": 43,
+    "status": {
+      "completed": 6,
+      "awaiting_validation": 2,
+      "partial": 6,
+      "needs_human": 6,
+      "blocked": 1,
+      "pending": 18,
+      "validated": 4
+    },
+    "autorizacao": {
+      "proposed": 32,
+      "autonomous": 8,
+      "needs-holder-approval": 3
+    },
+    "lanes": {
+      "backlog-tecnico": 32,
+      "r42-fila": 11
+    }
+  },
+  "correcoesFactuais": [
+    {
+      "afirmacao": "QODER-05 e §14 da QODER-06: '19 itens proposed'",
+      "medido": 32,
+      "impacto": "a fila não está vazia por falta de tarefa — está travada por falta de autorização. Isso muda a recomendação da etapa L."
+    },
+    {
+      "afirmacao": "QODER-05: histórico com '4 formas em 8 linhas'",
+      "medido": "9 linhas, 9 conjuntos de chaves distintos, 7 grafias de result, colisão completed/COMPLETED, kind ausente em 3 linhas",
+      "impacto": "Q05-F24 é mais grave do que o registro dizia"
+    },
+    {
+      "afirmacao": "linha 9 do histórico: result=CIRCUIT_OPEN (exec5)",
+      "medido": "circuit.state=CLOSED, opens=0, consecutive=1, limiar=2 no mesmo instante",
+      "impacto": "candidato Q06-F01 — o registro afirma escalada que o mecanismo não executou"
+    },
+    {
+      "afirmacao": "CURRENT-STATE dos runs 4 e 5: lockReleased=false",
+      "medido": "lock-release devolveu RELEASED/verified:true e mesmo assim o estado reteve false; o .prev da run4 também false",
+      "impacto": "candidato Q06-F02 — leitura posterior induz o auditor a crer que existe posse (foi como a QODER-05 quase declarou run morto)"
+    }
+  ],
+  "execucoesQoder03": [
+    {
+      "exec": 1,
+      "at": "2026-12-07T19:44:43.922Z",
+      "result": "BLOCKED",
+      "contrato": "nenhuma trava adquirida — gate recusou por atestação inexistente na época",
+      "limpa": false,
+      "nota": "não é defeito do mecanismo, mas não conta como execução limpa"
+    },
+    {
+      "exec": 2,
+      "at": "2026-12-07T20:45:31.509Z",
+      "result": "PROGRESSED",
+      "contrato": "trava 20:20:30Z com taskId, tarefa N.5, 2 evidências, trava liberada",
+      "limpa": true
+    },
+    {
+      "exec": 3,
+      "at": "2026-12-07T22:16:06.047Z",
+      "result": "PROGRESSED",
+      "contrato": "trava 21:42:48Z, tarefa N.4, 3 evidências, backlog transitionado",
+      "limpa": true
+    },
+    {
+      "exec": 4,
+      "at": "2026-12-07T23:45:36.528Z",
+      "result": "NO_ELIGIBLE_WORK",
+      "contrato": "kind ausente; evidências gravadas 41 s depois do carimbo `at` que as cita; artefatos caíram em árvore aninhada",
+      "limpa": false,
+      "nota": "Q05-F22 e Q05-F24 observados nesta execução"
+    },
+    {
+      "exec": 5,
+      "at": "2026-12-08T01:45:06.170Z",
+      "result": "CIRCUIT_OPEN (autodeclarado)",
+      "contrato": "fechou trava e estado, mas lockReleased reteve false e o circuito real permaneceu CLOSED",
+      "limpa": false
+    }
+  ],
+  "gateTresExecucoesLimpas": {
+    "criterioOriginal": "pelo menos três execuções reais limpas da QODER-03 (§26 da missão QODER-04; reapresentado em 12-CONFIGURACAO-QODER04 §2 e 15-GATES G17)",
+    "medido": "2 limpas (exec2, exec3). exec1 bloqueada por atestação ausente; exec4 e exec5 com desvios documentados acima.",
+    "atendido": false,
+    "naoRedefinido": "O termo 'limpa' nunca recebeu definição formal nos documentos da estação. Recuso reinterpretá-lo agora para produzir aprovação (§9). Se o titular quiser definição explícita, é decisão dele e deve ser registrada como mudança de critério, não como constatação.",
+    "consequencia": "Quality Agent (etapa N) permanece com condição impeditiva: gates QA-G01..QA-G12 homologáveis no papel, ativação não."
+  },
+  "filaAgora": {
+    "backlogNextMedido": "NO_ELIGIBLE_WORK, exit 2, sem chave eligible",
+    "selecionaveis": 0,
+    "regra": "qf.py:1025-1036 — status em {ready, pending, partial} E toda dependência completed E authorization em {autonomous, mission:qoder03, reopened-by-holder} E sem bloqueio aberto para o item",
+    "causaDaFilaVazia": [
+      "2 itens autonomous estão em awaiting_validation (N.4, N.5) — status fora do conjunto selecionável até decisão humana",
+      "5 itens autonomous (O, R, S, T, U) estão presos a dependências não completed; a cadeia inteira pende de N.5 e N.4",
+      "32 itens estão como proposed: autorização ausente, não trabalho ausente"
+    ],
+    "prontasSoPorAutorizacao": [
+      "BK-01 D5: exportação pode duplicar o mesmo perfil na fila",
+      "BK-02 Persistência do planejamento não é transacional",
+      "BK-03 Fila sem watchdog de ausência de progresso",
+      "BK-04 Testes de CI compartilham loja e portas fixas",
+      "BK-08 A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "BK-12 Junction/symlink em diagnostic_path sem teste",
+      "BK-13 Códigos estáveis de falha incompletos no render",
+      "BK-14 A-04: JPEG nomeado .png passa na validação de mídia",
+      "BK-15 REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "BK-16 Runner não reporta motivo dos skips",
+      "BK-17 Testes com estado global da estação",
+      "BK-18 Regressões da pilha de preset só na branch",
+      "BK-19 Allowlist de hashes diverge entre refs",
+      "BK-21 HyperFrames virou motor default, não opt-in",
+      "BK-24 Narração fora de 04-legendas no fluxo de preset",
+      "BK-27 Exportação multiformato fora do contrato de preset",
+      "BK-28 Docs de governança divergem das faixas de teste",
+      "BK-29 Caminhos literais de máquina em docs versionados",
+      "BK-31 Evidências locais não sincronizadas"
+    ],
+    "contagemProntasSoPorAutorizacao": 19,
+    "observacao": "o bloqueio 'aberto' do circuito está anexado ao taskId QODER-03, que não é id de item do backlog; logo ele não exclui item algum pelo predicado — a fila está vazia por status/dependência/autorização, não por bloqueio."
+  },
+  "bloqueios": {
+    "abertos": [
+      {
+        "fingerprint": "da6f312d42dd0113",
+        "taskId": "QODER-03",
+        "category": "fila-sem-trabalho-elegivel-portao-do-titular",
+        "consecutive": 1,
+        "limiar": 2
+      }
+    ],
+    "fechados": [
+      {
+        "fingerprint": "08898f233f087057",
+        "taskId": "QODER-03",
+        "category": "ferramenta-ausente-no-harness"
+      }
+    ],
+    "circuit": {
+      "state": "CLOSED",
+      "opens": 0,
+      "closedAtUtc": "2026-12-07T20:14:27.827Z"
+    },
+    "proximoTickEstimadoUtc": "2026-12-08T03:40:03Z",
+    "previsaoMedida": "se o próximo run registrar a mesma causa (fingerprint da6f312d42dd0113), consecutive chega a 2 e o circuito abre de fato → suspensão lógica do backlog-next. É o mecanismo funcionando como projetado, não uma falha.",
+    "limitacao": "mcp__builtin__qoder_cron desconectado nesta sessão. Não posso confirmar o campo enabled do job nem pausá-lo, e §4 proíbe alterar arquivos internos do aplicativo; §11 proíbe criar agendamento externo. Registrado como bloqueio com condição impeditiva, não contornado."
+  },
+  "primeiraOndaProposta": {
+    "total": 5,
+    "base": "os 14 critérios cumulativos de §20; cada item declara o que falta em vez de presumir aprovação",
+    "itens": [
+      {
+        "id": "Q03 — N.5 testes negativos de campo",
+        "de": "awaiting_validation",
+        "acao": "auditar a matriz e reabrir como running apenas para as 2 lacunas reais",
+        "bloqueio": "validação humana + lacuna JPEG→.png (BK-14) aberta",
+        "prioridade": "P0",
+        "porquePrimeiro": "destrava O (testes automatizados) e, por cascata, a cadeia R→S→T→U"
+      },
+      {
+        "id": "Q03 — N.4 fluxo operacional pelo Studio",
+        "de": "awaiting_validation",
+        "acao": "ficha de validação do titular + reexecução do passo Exportar, que não foi executado",
+        "bloqueio": "decisão do titular; evidência está em árvore aninhada (Q05-F22)",
+        "prioridade": "P1",
+        "porquePrimeiro": "sem N.4 não há R, e R é a experiência do operador que a missão §1 pede para priorizar"
+      },
+      {
+        "id": "BK-14 A-04: JPEG nomeado .png passa na validação de mídia",
+        "de": "proposed",
+        "acao": "promover a autonomous se o titular autorizar",
+        "bloqueio": "somente autorização — os demais critérios já passam",
+        "porquePrimeiro": "é a mesma lacuna que a N.5 ainda não cobre; corrigi-la fecha 1 das 2 lacunas declaradas"
+      },
+      {
+        "id": "BK-13 Códigos estáveis de falha incompletos no render",
+        "de": "proposed",
+        "acao": "promover a autonomous se o titular autorizar",
+        "bloqueio": "somente autorização",
+        "porquePrimeiro": "sem código estável a matriz de N.5 fica narrada em prosa, não asserida em teste"
+      },
+      {
+        "id": "BK-16 Runner não reporta motivo dos skips",
+        "de": "proposed",
+        "acao": "promover a autonomous se o titular autorizar",
+        "bloqueio": "somente autorização",
+        "porquePrimeiro": "skip silencioso já distorceu contagem de suíte; risco direto de homologação falsa (etapa T)"
+      }
+    ],
+    "advertencia": "Nenhum item deste arquivo está autorizado por este documento. Promover autorização é ato do titular; a missão §4 autoriza PREPARAR a promoção seletiva, não executá-la."
+  }
+}

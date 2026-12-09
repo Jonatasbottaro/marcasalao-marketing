@@ -1,0 +1,26 @@
+{
+  "jobId": "101311fc22ce",
+  "kind": "carousel",
+  "profile": null,
+  "outputDir": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square",
+  "workId": "t-mf-carousel",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "t-mf-carousel-carrossel",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square",
+    "manifest": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/carousel-manifest.json",
+    "index": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/index.json",
+    "cards": [
+      "01-capa.jpg",
+      "02-conteudo.jpg",
+      "03-fechamento.jpg"
+    ],
+    "zip": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/carousel.zip"
+  },
+  "startedAt": "2026-12-02T11:01:14Z",
+  "finishedAt": "2026-12-02T11:01:16Z"
+}

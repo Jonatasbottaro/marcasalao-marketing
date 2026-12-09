@@ -1,0 +1,51 @@
+
+> marcasalao-marketing-platform@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+typecheck rc=0
+Catalogo de presets (presets): 1 definicao(oes), 1 preset(s), 1 entrada(s) no registro.
+pc-saas-product-showcase@1.0.0 — SaaS Product Showcase
+  definicao: presets/pc-saas-product-showcase/1.0.0.json
+  categoria: demonstracao-produto-saas
+  estado: experimental
+  motor: hyperframes, min 0.9.103, pin 0.9.103, registro 0.9.103
+  cenas: 5 somando 25s (janela declarada 25s-25s, teto do catalogo 90s)
+  formatos: facebook-reels-video@r2 9:16 1080x1920 (tool-export-observed) | instagram-reels-video@r2 9:16 1080x1920 (tool-export-observed) | youtube-shorts@r3 9:16 1080x1920 (canvas-template-mapped)
+  campos configuraveis: 21 de 23
+    - hook-categoria (string, opcional, cena s1-abertura): Categoria da abertura; default "ROTINA DA EQUIPE", ate 26 caracteres
+    - hook-titulo (string, obrigatorio, cena s1-abertura): Titulo principal; default "Cada pessoa do time", ate 20 caracteres
+    - hook-destaque (string, obrigatorio, cena s1-abertura): Texto de destaque; default "com a semana em dia", ate 20 caracteres
+    - hook-subtitulo (string, opcional, cena s1-abertura): Subtitulo; default "Abra a visão do dia.", ate 22 caracteres
+    - demo-titulo (string, obrigatorio, cena s2-demonstracao): Titulo da demonstracao; default "A rotina em uma tela", ate 30 caracteres
+    - demo-subtitulo (string, opcional, cena s2-demonstracao): Subtitulo da demonstracao; default "Filtre por período e veja o atendimento.", ate 46 caracteres
+    - demo-texto (string, opcional, cena s2-demonstracao): Texto demonstrativo; default "Ambiente de demonstração — dados fictícios", ate 52 caracteres
+    - destaque-x (number, opcional, cena s2-demonstracao): Destaque — deslocamento X; default 200, entre 0 e 540
+    - destaque-y (number, opcional, cena s2-demonstracao): Destaque — deslocamento Y; default 118, entre 0 e 440
+    - recursos-titulo (string, obrigatorio, cena s3-recursos): Titulo dos recursos; default "Dois pontos da tela", ate 30 caracteres
+    - recursos-texto (string, opcional, cena s3-recursos): Texto auxiliar dos recursos; default "Mostre o fluxo sem esconder o detalhe.", ate 46 caracteres
+    - recurso-a-rotulo (string, opcional, cena s3-recursos): Rotulo do recurso A; default "Filtro rápido", ate 18 caracteres
+    - recurso-b-rotulo (string, opcional, cena s3-recursos): Rotulo do recurso B; default "Detalhe do card", ate 18 caracteres
+    - beneficio-titulo (string, obrigatorio, cena s4-valor): Titulo do beneficio; default "O que muda no dia", ate 30 caracteres
+    - beneficio-a-rotulo (string, opcional, cena s4-valor): Rotulo do elemento A; default "Visão por pessoa", ate 18 caracteres
+    - beneficio-a-valor (string, opcional, cena s4-valor): Valor do elemento A; default "1 tela", ate 16 caracteres
+    - beneficio-b-rotulo (string, opcional, cena s4-valor): Rotulo do elemento B; default "Mudança de status", ate 18 caracteres
+    - beneficio-b-valor (string, opcional, cena s4-valor): Valor do elemento B; default "3 cliques", ate 16 caracteres
+    - beneficio-info (string, opcional, cena s4-valor): Informacoes auxiliares; default "Exemplo de uso — dados fictícios", ate 52 caracteres
+    - cta-encerramento (string, obrigatorio, cena s5-encerramento): Chamada final; default "Conheça o sistema", ate 24 caracteres
+    - apoio-encerramento (string, opcional, cena s5-encerramento): Texto de apoio; default "Imagens de ambiente de demonstração", ate 40 caracteres
+  midias necessarias: 3 obrigatoria(s) de 5
+    - midia-abertura (image, 16:9, cena s1-abertura, opcional, ausente => authored-fallback, corte authored)
+    - captura-principal (image, 16:9, cena s2-demonstracao, obrigatoria, ausente => block, corte authored)
+    - captura-recurso-a (image, 16:9, cena s3-recursos, obrigatoria, ausente => block, corte authored)
+    - captura-recurso-b (image, 16:9, cena s3-recursos, obrigatoria, ausente => block, corte authored)
+    - selo-encerramento (image, 1:1, cena s5-encerramento, opcional, ausente => authored-fallback, corte authored)
+  preview: still declarado, entrada renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/index.html presente, still pronto: nenhum versionado
+  integridade: registrada; identidade c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a; projeto nativo not-allowlisted; escopo internal-draft; registrado em a29bbf4b1f673e8a3820909a95374c54344f51f2
+  limitacoes: 
+    - [DURATION_FIXED] Duracao fixa de 25000 ms (soma das cenas: 25000 ms); a v1 nao ajusta timing por campanha.
+    - [STATUS_EXPERIMENTAL] Definicao experimental: aprovacao editorial e comercial continua sendo decisao do titular.
+    - [TEMPLATE_NOT_ALLOWLISTED] O hash registrado nao esta na allowlist de tenants/marca-salao/guardrails.json; o guardrail do tenant bloqueia o render.
+    - [FORMAT_SOURCE_PENDING] Perfis com pendencia de fonte no catalogo de saida: facebook-reels-video (P-FB-03); youtube-shorts (P-YT-03).
+    - [FORMAT_EXPORT_UNVERIFIED] Exportacao nao observada para: youtube-shorts (canvas-template-mapped). Estar no catalogo nao significa existir exportador pronto.
+A biblioteca lista somente presets com definicao versionada; nomes futuros da missao nao aparecem aqui antes de existirem.
+content:presets rc=0

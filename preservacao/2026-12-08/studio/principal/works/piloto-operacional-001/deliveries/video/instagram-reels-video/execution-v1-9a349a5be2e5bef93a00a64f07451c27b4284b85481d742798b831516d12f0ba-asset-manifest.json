@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "caseId": "piloto-operacional-001-video-instagram-reels-video",
+  "packageId": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba",
+  "assets": [
+    {
+      "id": "asset-00-v-a058ddd231",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+      "bytes": 11114,
+      "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "asset-01-v-ae7cb2ca40",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+      "bytes": 11552,
+      "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "asset-02-v-622c453d88",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+      "bytes": 11684,
+      "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "asset-03-v-2fd2367e45",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+      "bytes": 11229,
+      "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-00-v-a058ddd231"
+    },
+    {
+      "beatId": "horarios",
+      "assetId": "asset-01-v-ae7cb2ca40"
+    },
+    {
+      "beatId": "status",
+      "assetId": "asset-02-v-622c453d88"
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-03-v-2fd2367e45"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+### consulta= 2026-12-02T23:02:55Z
+== PR #49 head=c583763f5 checks=6 ==
+  windows-latest · HyperFrames 0.9.103       completed  failure    2026-12-02T22:16:05Z
+  ubuntu-latest · HyperFrames 0.9.103        completed  failure    2026-12-02T22:15:39Z
+  windows-latest · render real               completed  failure    2026-12-02T22:18:55Z
+  ubuntu-latest · render real                completed  failure    2026-12-02T22:17:43Z
+  ubuntu-latest · render real                completed  failure    2026-12-02T22:14:28Z
+  windows-latest · render real               completed  failure    2026-12-02T22:17:08Z
+== PR #48 head=07b9462d4 checks=7 ==
+  CodeRabbit                                 completed  skipped    2026-12-02T23:01:15Z
+  ubuntu-latest · HyperFrames 0.9.103        completed  success    2026-12-02T20:54:21Z
+  windows-latest · HyperFrames 0.9.103       completed  success    2026-12-02T20:59:20Z
+  ubuntu-latest · render real                completed  success    2026-12-02T21:54:05Z
+  windows-latest · render real               completed  success    2026-12-02T21:52:52Z
+  ubuntu-latest · render real                completed  success    2026-12-02T21:42:51Z
+  windows-latest · render real               completed  success    2026-12-02T22:07:27Z

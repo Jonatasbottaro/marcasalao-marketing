@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "status": "error",
+  "failureCode": "HF_CHECK_FAILED",
+  "error": "HF_CHECK_FAILED: adaptador HyperFrames falhou (codigo 4)",
+  "profiles": [
+    {
+      "profileId": "instagram-reels-video",
+      "status": "failed",
+      "failureCode": "HF_CHECK_FAILED",
+      "error": "HF_CHECK_FAILED: adaptador HyperFrames falhou (codigo 4)"
+    }
+  ],
+  "adapterExitCode": 4,
+  "adapterStderr": "",
+  "adapterVerdict": {
+    "ok": false,
+    "failureCode": "HF_CHECK_FAILED",
+    "exitCode": 1,
+    "detail": "[hyperframes] check: the report is saved to C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\hf005\\.workspace\\tmp\\hf005-h264-proof2\\composicao\\.hyperframes\\artifacts\\checks\\d0437442-1c44-4a6b-a685-5b4b859d2643.json when the check ends, unless a warning says it could not be saved\n[hyperframes] check: starting Chrome\n[hf-network-guard] ativo em http://127.0.0.1:50287\n[hyperframes] browserGpuMode probe → software (probe failed (Protocol error (Target.setDiscoverTargets): Target closed))\n[hf-network-guard] ativo em http://127.0.0.1:61627\n[hf-network-guard] ativo em http://127.0.0.1:61628"
+  },
+  "diagCheckpoints": "PY_RUN_ADAPTER wrapper=C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\hf005\\renderers\\hyperframes\\scripts\\hf-adapter.sh exists=True\n1796015856234 WRAPPER_STARTED\n1796015856494 SCRIPT_DIR_OK\n1796015856551 ENV_STARTED\n1796015857094 ENV_COMPLETED\n1796015857179 NODE_RESOLVED:/c/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tools/node22/node\n1796015857525 ADAPTER_ENTRY\n1796015857526 ARGUMENTS_VALIDATED\n1796015857543 COMPOSE_STARTED\n1796015857565 COMPOSE_COMPLETED\n1796015857565 CHECK_STARTED\n1796015862627 CHECK_COMPLETED:1\n1796015862628 VERDICT_EMITTED:HF_CHECK_FAILED\nPY_ADAPTER_RETURNED rc=4 stdout_len=708 stderr_len=0\nPY_ADAPTER_STDOUT {\"ok\":false,\"failureCode\":\"HF_CHECK_FAILED\",\"exitCode\":1,\"detail\":\"[hyperframes] check: the report is saved to C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\worktrees\\\\hf005\\\\.workspace\\\\tmp\\\\hf005-h264-proof2\\\\composicao\\\\.hyperframes\\\\artifacts\\\\checks\\\\d0437442-1c44-4a6b-a685-5b4b859d2643.json when the check ends, unless a warning says it could not be saved\\n[hyperframes] check: starting Chrome\\n[hf-network-guard] ativo em http://127.0.0.1:50287\\n[hyperframes] browserGpuMode probe → software (probe failed (Protocol error (Target.setDiscoverTargets): Target closed)"
+}

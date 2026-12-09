@@ -1,0 +1,4418 @@
+{
+  "root": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\n003",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "seed": {
+    "work": true,
+    "work2": true,
+    "template": true,
+    "queued": true
+  },
+  "probe": [
+    {
+      "width": 320,
+      "view": "home",
+      "innerWidth": 320,
+      "docScrollWidth": 320,
+      "docOverflow": false,
+      "bodyScrollWidth": 320,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-marca-salao > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 249,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Marca Salão"
+        },
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Projetos (ProjectManifest v1)Cadastre um projeto válido sem "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > form",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Cadastrar novo projetoNome do projetoID (kebab-case)LocaleTi"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 22,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 320,
+      "view": "home+dialogo-lote",
+      "innerWidth": 320,
+      "docScrollWidth": 320,
+      "docOverflow": false,
+      "bodyScrollWidth": 320,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-marca-salao > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 249,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Marca Salão"
+        },
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Projetos (ProjectManifest v1)Cadastre um projeto válido sem "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > form",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Cadastrar novo projetoNome do projetoID (kebab-case)LocaleTi"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 22,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 320,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 320,
+      "docScrollWidth": 320,
+      "docOverflow": false,
+      "bodyScrollWidth": 320,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-marca-salao > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 249,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Marca Salão"
+        },
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 212,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Projetos (ProjectManifest v1)Cadastre um projeto válido sem "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > form",
+          "scrollWidth": 250,
+          "clientWidth": 240,
+          "overflowX": "visible",
+          "text": "Cadastrar novo projetoNome do projetoID (kebab-case)LocaleTi"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 232,
+          "clientWidth": 224,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 256,
+          "clientWidth": 240,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 272,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 24,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 320,
+      "view": "queue",
+      "innerWidth": 320,
+      "docScrollWidth": 320,
+      "docOverflow": false,
+      "bodyScrollWidth": 320,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 320,
+      "view": "review",
+      "innerWidth": 320,
+      "docScrollWidth": 320,
+      "docOverflow": false,
+      "bodyScrollWidth": 320,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 360,
+      "view": "home",
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docOverflow": false,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 252,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 19,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 360,
+      "view": "home+dialogo-lote",
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docOverflow": false,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 252,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 19,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 360,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docOverflow": false,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#btn-demo-multitrack > span.x78zum5.x1iyjqo2 > span.xb3r6kr.xlyipyv",
+          "scrollWidth": 267,
+          "clientWidth": 252,
+          "overflowX": "hidden",
+          "text": "Demonstração guiada — Multitrack Hub"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 272,
+          "clientWidth": 264,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 296,
+          "clientWidth": 280,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 312,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 21,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 360,
+      "view": "queue",
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docOverflow": false,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 360,
+      "view": "review",
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docOverflow": false,
+      "bodyScrollWidth": 360,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 390,
+      "view": "home",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docOverflow": false,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 18,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 390,
+      "view": "home+dialogo-lote",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docOverflow": false,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 18,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 390,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docOverflow": false,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 302,
+          "clientWidth": 294,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 326,
+          "clientWidth": 310,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 342,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 20,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 390,
+      "view": "queue",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docOverflow": false,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 390,
+      "view": "review",
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docOverflow": false,
+      "bodyScrollWidth": 390,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 430,
+      "view": "home",
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docOverflow": false,
+      "bodyScrollWidth": 430,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 18,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 430,
+      "view": "home+dialogo-lote",
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docOverflow": false,
+      "bodyScrollWidth": 430,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 18,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 430,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docOverflow": false,
+      "bodyScrollWidth": 430,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "visible",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 342,
+          "clientWidth": 334,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 366,
+          "clientWidth": 350,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 680,
+          "clientWidth": 382,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 20,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 430,
+      "view": "queue",
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docOverflow": false,
+      "bodyScrollWidth": 430,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 430,
+      "view": "review",
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docOverflow": false,
+      "bodyScrollWidth": 430,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 768,
+      "view": "home",
+      "innerWidth": 768,
+      "docScrollWidth": 768,
+      "docOverflow": false,
+      "bodyScrollWidth": 768,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 768,
+      "view": "home+dialogo-lote",
+      "innerWidth": 768,
+      "docScrollWidth": 768,
+      "docOverflow": false,
+      "bodyScrollWidth": 768,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 768,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 768,
+      "docScrollWidth": 768,
+      "docOverflow": false,
+      "bodyScrollWidth": 768,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 664,
+          "clientWidth": 656,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 720,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 704,
+          "clientWidth": 688,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 19,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 768,
+      "view": "queue",
+      "innerWidth": 768,
+      "docScrollWidth": 768,
+      "docOverflow": false,
+      "bodyScrollWidth": 768,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 768,
+      "view": "review",
+      "innerWidth": 768,
+      "docScrollWidth": 768,
+      "docOverflow": false,
+      "bodyScrollWidth": 768,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1024,
+      "view": "home",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "docOverflow": false,
+      "bodyScrollWidth": 1024,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1024,
+      "view": "home+dialogo-lote",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "docOverflow": false,
+      "bodyScrollWidth": 1024,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 1024,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "docOverflow": false,
+      "bodyScrollWidth": 1024,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 664,
+          "clientWidth": 656,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 976,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 960,
+          "clientWidth": 944,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 19,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1024,
+      "view": "queue",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "docOverflow": false,
+      "bodyScrollWidth": 1024,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 1024,
+      "view": "review",
+      "innerWidth": 1024,
+      "docScrollWidth": 1024,
+      "docOverflow": false,
+      "bodyScrollWidth": 1024,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1440,
+      "view": "home",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "docOverflow": false,
+      "bodyScrollWidth": 1440,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1440,
+      "view": "home+dialogo-lote",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "docOverflow": false,
+      "bodyScrollWidth": 1440,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        },
+        {
+          "sel": "#batch-options-groups > div.batch-work-group > div.batch-option-row > label.inline-check.batch-option-main > input.batch-opt-cb",
+          "w": 16,
+          "h": 16,
+          "label": ""
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 17,
+      "smallTargetCount": 11
+    },
+    {
+      "width": 1440,
+      "view": "home+dialogo-modelo",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "docOverflow": false,
+      "bodyScrollWidth": 1440,
+      "offenders": [],
+      "clipped": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc > div",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "visible",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#proj-profiles-boxes > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "#project-form-fieldset > div > div.astryx-checks-grid > div.astryx-checkbox-input > div.x78zum5.x6s0dn4 > div.x1n2onr6.x78zum5",
+          "scrollWidth": 102,
+          "clientWidth": 24,
+          "overflowX": "visible",
+          "text": ""
+        },
+        {
+          "sel": "div[testid=astryx-home-pilot] > dialog.astryx-dialog.x1k57tk5 > div.x78zum5.xdt5ytf > div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5",
+          "scrollWidth": 664,
+          "clientWidth": 656,
+          "overflowX": "visible",
+          "text": "Criar a partir de modeloSelecione um modelo, revise as alter"
+        },
+        {
+          "sel": "div.astryx-layout-header.xo0ftvq > div.x9f619.xjl2t3p > div.astryx-dialog-header.x78zum5 > div.astryx-dialog-header-end-content.x78zum5 > button.astryx-button.x1k57tk5 > span.x78zum5.x1iyjqo2",
+          "scrollWidth": 10,
+          "clientWidth": 4,
+          "overflowX": "visible",
+          "text": ""
+        }
+      ],
+      "scrollRegions": [
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-works-list > div.astryx-stack.x78zum5 > div.astryx-table-scroll > div.astryx-table-scroll-wrapper.xw2csxc",
+          "scrollWidth": 1251,
+          "clientWidth": 1072,
+          "overflowX": "auto",
+          "text": "Selecionar todosIDTrabalhoProjetoVídeoCarrosselMotionAtualiz"
+        },
+        {
+          "sel": "#sec-projects-register > div.astryx-stack.x78zum5 > div.astryx-table-scroll",
+          "scrollWidth": 1056,
+          "clientWidth": 1040,
+          "overflowX": "auto",
+          "text": "IDNomeOrigemLocaleDestinos permitidosfixture-projectFixture "
+        }
+      ],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 19,
+      "smallTargetCount": 0
+    },
+    {
+      "width": 1440,
+      "view": "queue",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "docOverflow": false,
+      "bodyScrollWidth": 1440,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [
+        {
+          "sel": "#q-batches-list > div.astryx-stack.x78zum5 > div.astryx-variation-card > a.astryx-queue-link",
+          "w": 172,
+          "h": 21,
+          "label": "Baixar resumo JSON do lote"
+        }
+      ],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 1
+    },
+    {
+      "width": 1440,
+      "view": "review",
+      "innerWidth": 1440,
+      "docScrollWidth": 1440,
+      "docOverflow": false,
+      "bodyScrollWidth": 1440,
+      "offenders": [],
+      "clipped": [],
+      "scrollRegions": [],
+      "smallTargets": [],
+      "offenderCount": 0,
+      "clippedCount": 0,
+      "smallTargetCount": 0
+    }
+  ],
+  "jsErrors": [],
+  "httpErrors": []
+}

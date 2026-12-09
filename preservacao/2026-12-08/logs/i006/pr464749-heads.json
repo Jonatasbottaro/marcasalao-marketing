@@ -1,0 +1,26 @@
+{
+  "46": {
+    "head": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+    "branch": "codex/hf006-trilha-a",
+    "draft": true,
+    "base": "f07c1c9aceb3f9f453147dd854c47973b088ba50",
+    "mergeable": true,
+    "mergeable_state": "clean"
+  },
+  "47": {
+    "head": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+    "branch": "codex/hf006-hyperframes-production-consolidation",
+    "draft": true,
+    "base": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+    "mergeable": true,
+    "mergeable_state": "clean"
+  },
+  "49": {
+    "head": "79fe146c6e86c985b2bd2bd0a4fb70cc67d8f56f",
+    "branch": "codex/ns001-hf-v11-visual-refinement",
+    "draft": true,
+    "base": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+    "mergeable": true,
+    "mergeable_state": "unstable"
+  }
+}

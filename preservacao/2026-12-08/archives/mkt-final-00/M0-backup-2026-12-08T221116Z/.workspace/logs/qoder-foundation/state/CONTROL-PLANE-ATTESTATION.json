@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "qoder-foundation/attestation@1",
+  "attestationId": "att-3c9179cc2dfb33e0ec22f62c",
+  "repositoryIdentity": "github.com/jonatasbottaro/marcasalao-marketing",
+  "stationIdentity": "Escritorio",
+  "workspaceIdentity": "0df45163-cebc-45cc-909b-660e4196bc94",
+  "observedAtUtc": "2026-12-07T21:11:58.189Z",
+  "validUntilUtc": "2026-12-08T21:11:58Z",
+  "supervisorIdentity": {
+    "sessionId": "30051992-5fc6-4e1f-918b-e375f352f681",
+    "host": "Escritorio",
+    "role": "supervisor-interativo"
+  },
+  "source": "qoder_cron list",
+  "oldAutomationId": "5d018f81-f900-4e98-92f3-77791a119f64",
+  "oldAutomationEnabled": false,
+  "oldAutomationRunningAt": null,
+  "oldAutomationNextRunAt": null,
+  "oldAutomationRevision": "3",
+  "newAutomationId": "83157160-3b31-4121-8ed6-71270fcf8f30",
+  "authorizedScope": "qoder03-continuity",
+  "evidenceReference": ".workspace/logs/qoder-context/evidencias/observacao-renovacao-2026-12-07T2107Z.json",
+  "newAutomationExpiresAtUtc": "1797270003000",
+  "validityHours": 24.0,
+  "integrityNote": "sha256 do corpo canônico: detecta corrupção; não é assinatura digital",
+  "integrityHash": "0d3bef6f510b2ea1172f2e5a9a95051c3a6adfd4f52d4ffb96d5d7a6a4e2f83c"
+}

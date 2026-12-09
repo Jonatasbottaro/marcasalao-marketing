@@ -1,0 +1,18 @@
+### consulta= 2026-12-02T23:02:30Z
+#41 state=open draft=True mergeable=None/unknown base=main@a89604c5b head=108a1146d commits=17 files=31 checks=18/18 ok=18 updated=2026-12-02T18:26:16Z
+    title: N-003: estabilização operacional, validações e preparação da v1
+#43 state=open draft=True mergeable=None/unknown base=main@f07c1c9ac head=a24ec8496 commits=10 files=21 checks=6/6 ok=6 updated=2026-12-02T14:04:17Z
+    title: docs(homologacao): pacote N-004 de prontidão de campanhas
+#44 state=open draft=True mergeable=True/clean base=codex/n004-campaign-readiness@a24ec8496 head=4482124a9 commits=1 files=7 checks=6/6 ok=6 updated=2026-12-02T14:22:28Z
+    title: feat(campaign): NS-001 v2.9 — produção controlada e QA visual
+#45 state=open draft=True mergeable=True/clean base=codex/ns001-v29-controlled-production@4482124a9 head=ea9e22636 commits=4 files=7 checks=6/6 ok=6 updated=2026-12-02T15:19:27Z
+    title: feat(campaign): NS-001 v2.9.1 — refinamento visual
+#46 state=open draft=True mergeable=None/unknown base=main@f07c1c9ac head=fa015939d commits=4 files=6 checks=4/4 ok=4 updated=2026-12-02T20:27:54Z
+    title: HF-006 Trilha A — auditoria do pipeline e roteamento explícito de motor
+#47 state=open draft=True mergeable=True/clean base=codex/hf006-trilha-a@fa015939d head=68761d8b4 commits=8 files=30 checks=10/10 ok=10 updated=2026-12-02T20:27:44Z
+    title: HF-006 Trilha B — composição nativa NS-001 HF v1 + gates G7
+#48 state=closed draft=False mergeable=None/unknown base=main@a89604c5b head=07b9462d4 commits=3 files=10 checks=7/7 ok=6 updated=2026-12-02T23:02:11Z
+    title: fix(fila): I-005 - liquida item preso em running quando a finalizacao aborta
+#49 state=open draft=True mergeable=True/unstable base=codex/hf006-hyperframes-production-consolidation@68761d8b4 head=c583763f5 commits=7 files=27 checks=6/6 ok=0 updated=2026-12-02T22:15:17Z
+    title: feat(ns001): HF v1.1 — refinamento visual nativo (hierarquia, evidência, endcard)
+ABERTAS= 13 [1, 30, 31, 34, 35, 39, 41, 43, 44, 45, 46, 47, 49]

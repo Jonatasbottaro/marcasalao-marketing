@@ -1,0 +1,8 @@
+### pre-merge 2026-12-02T23:01:22Z
+draft= False mergeable= True / clean head= 07b9462d409e7c46c0d721c76261c38f2adcdd23 base= a89604c5b5a861e9a2e80a74135e1a876ec038e8
+main remota antes = a89604c5b5a861e9a2e80a74135e1a876ec038e8
+PUT /merge -> HTTP 200
+{"sha": "823d75198ee367ad5b0da4390677a54ff4daac1c", "merged": true, "message": "Pull Request successfully merged"}
+Traceback (most recent call last):
+  File "<stdin>", line 34, in <module>
+KeyError: 'merge_at'

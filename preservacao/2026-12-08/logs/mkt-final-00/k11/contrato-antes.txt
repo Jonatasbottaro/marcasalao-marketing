@@ -1,0 +1,11 @@
+TestParticao (unittest.loader._FailedTest.TestParticao) ... ERROR
+
+======================================================================
+ERROR: TestParticao (unittest.loader._FailedTest.TestParticao)
+----------------------------------------------------------------------
+AttributeError: module 'tools.tests.test_run_tests' has no attribute 'TestParticao'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (errors=1)

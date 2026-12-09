@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "workId": "piloto-operacional-001",
+  "updatedAt": "2026-11-27T10:37:34Z",
+  "currentStage": "apply",
+  "ideaText": "",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "Sua agenda organizada em um so lugar",
+    "scriptSummary": "Organize os atendimentos do salao com a agenda do Marca Salao",
+    "cta": ""
+  },
+  "briefingExtended": {
+    "product": "",
+    "tone": "",
+    "recommendedProfiles": [
+      "instagram-reels-video",
+      "instagram-feed-image-square"
+    ]
+  },
+  "carouselProfileId": "",
+  "gaps": [],
+  "questions": [
+    {
+      "id": "q-product",
+      "dimension": "product",
+      "question": "Qual produto, funcionalidade ou servico especifico esta em foco nesta peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-audience",
+      "dimension": "audience",
+      "question": "Quem e o publico principal que deve assistir ou ler este conteudo?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-objective",
+      "dimension": "objective",
+      "question": "Qual resultado pratico esta campanha busca gerar (ex.: clareza, visitas, pedidos)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-coremessage",
+      "dimension": "coreMessage",
+      "question": "Em uma frase direta, qual ideia central precisa ficar clara?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-supportevidence",
+      "dimension": "supportEvidence",
+      "question": "Qual evidencia real ou tela do trabalho comprova essa mensagem?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-cta",
+      "dimension": "cta",
+      "question": "Qual chamada para acao e destino final devem orientar quem viu a peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-tone",
+      "dimension": "tone",
+      "question": "Qual tom de voz combina com esta entrega (ex.: pratico, objetivo, didatico)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-channels",
+      "dimension": "channels",
+      "question": "Quais perfis permitidos pelo projeto receberao o video, o carrossel ou os textos?",
+      "suggestedAnswer": "",
+      "answer": ""
+    }
+  ],
+  "claims": [],
+  "creative": {
+    "basedOnBriefingSha256": "f30272946d7d6269aa8d6294be74d279e065bbb7c1661bf57472cdbe4ac443bc",
+    "hookOptions": [
+      {
+        "id": "hook-1",
+        "text": "Sua agenda organizada em um so lugar",
+        "angle": ""
+      }
+    ],
+    "selectedHookId": "hook-1",
+    "scriptSummary": "Organize os atendimentos do salao com a agenda do Marca Salao",
+    "videoScenes": [
+      {
+        "id": "abertura",
+        "objective": "apresentar o tema",
+        "narrativeFunction": "hook",
+        "durationMs": 4000,
+        "titleOverlay": "Agenda organizada",
+        "caption": "Agenda organizada",
+        "narration": "Uma agenda organizada faz diferenca no seu salao",
+        "requiredMediaDescriptor": "tela de agenda de salao",
+        "mediaId": "abertura-imagem",
+        "motionIntent": "none"
+      },
+      {
+        "id": "horarios",
+        "objective": "demonstrar agenda",
+        "narrativeFunction": "demonstration",
+        "durationMs": 6000,
+        "titleOverlay": "Horarios",
+        "caption": "Visualize horarios",
+        "narration": "Visualize seus atendimentos e horarios",
+        "requiredMediaDescriptor": "tela de horarios de atendimento",
+        "mediaId": "horarios-imagem",
+        "motionIntent": "none"
+      },
+      {
+        "id": "status",
+        "objective": "demonstrar acompanhamento",
+        "narrativeFunction": "demonstration",
+        "durationMs": 6000,
+        "titleOverlay": "Status",
+        "caption": "Acompanhe status",
+        "narration": "Acompanhe os status dos agendamentos",
+        "requiredMediaDescriptor": "tela de status de agendamentos",
+        "mediaId": "status-imagem",
+        "motionIntent": "none"
+      },
+      {
+        "id": "fecho",
+        "objective": "chamada para acao",
+        "narrativeFunction": "cta",
+        "durationMs": 4000,
+        "titleOverlay": "Marca Salao",
+        "caption": "Conheca o Marca Salao",
+        "narration": "Conheca o Marca Salao",
+        "requiredMediaDescriptor": "tela final com marca Marca Salao",
+        "mediaId": "fecho-imagem",
+        "motionIntent": "none"
+      }
+    ],
+    "carouselCards": [
+      {
+        "id": "capa",
+        "role": "cover",
+        "title": "Uma agenda organizada faz diferenca no seu salao",
+        "body": "Organize os atendimentos",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      },
+      {
+        "id": "horarios",
+        "role": "content",
+        "title": "Visualize seus atendimentos e horarios",
+        "body": "Agenda clara",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      },
+      {
+        "id": "status",
+        "role": "content",
+        "title": "Acompanhe os status dos agendamentos",
+        "body": "Tudo em um lugar",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      },
+      {
+        "id": "convite",
+        "role": "cta",
+        "title": "Conheca o Marca Salao",
+        "body": "link na bio",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      }
+    ],
+    "channelCopies": {
+      "instagram-reels-video": {
+        "profileId": "instagram-reels-video",
+        "title": "Agenda organizada",
+        "postText": "Conheca o Marca Salao - link na bio",
+        "cta": "Saiba mais",
+        "destinationUrl": "https://marcasalao.com.br",
+        "hashtags": "#marcasalao #salao #agenda",
+        "flags": [
+          "Contem URL: confirmar se o destino e oficial e se o link na bio/descricao esta ativo."
+        ]
+      },
+      "facebook-reels-video": {
+        "profileId": "facebook-reels-video",
+        "title": "Agenda organizada",
+        "postText": "Conheca o Marca Salao: https://marcasalao.com.br",
+        "cta": "Acesse pelo link da descricao",
+        "destinationUrl": "https://marcasalao.com.br",
+        "hashtags": "#marcasalao #salao #agenda",
+        "flags": [
+          "Contem URL: confirmar se o destino e oficial e se o link na bio/descricao esta ativo."
+        ]
+      }
+    },
+    "motionSuggestions": []
+  },
+  "suggestionHistory": [
+    {
+      "suggestionId": "sug-e69278aa8e",
+      "schemaVersion": 1,
+      "stage": "creative",
+      "mode": "import",
+      "model": null,
+      "createdAt": "2026-11-27T10:36:54Z",
+      "baseContextFingerprint": "6602c67f309b1f27c3b2f21b784515508a85ed451b2bd0823396a5ff3519319a",
+      "baseBriefingSha256": "f30272946d7d6269aa8d6294be74d279e065bbb7c1661bf57472cdbe4ac443bc",
+      "baseEditorialBriefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f",
+      "baseDraftsSha256": "da788e07c9082337c81b42e8a44e10c6f62f5b24e594d5339bd25abbd6bde776",
+      "warnings": [
+        "Contem URL: confirmar se o destino e oficial e se o link na bio/descricao esta ativo."
+      ],
+      "diffPreview": {
+        "stage": "creative",
+        "hookOptionsCount": 1,
+        "selectedHookId": "hook-1",
+        "videoScenesAdded": [
+          "abertura",
+          "horarios",
+          "status",
+          "fecho"
+        ],
+        "videoScenesUpdated": [],
+        "carouselCardsAdded": [
+          "capa",
+          "horarios",
+          "status",
+          "convite"
+        ],
+        "carouselCardsUpdated": [],
+        "channelsProposed": [
+          "instagram-reels-video",
+          "facebook-reels-video"
+        ],
+        "channelsAlreadyPresent": [],
+        "motionSuggestionsCount": 0
+      },
+      "suggestion": {
+        "schemaVersion": 1,
+        "stage": "creative",
+        "hookOptions": [
+          {
+            "id": "hook-1",
+            "text": "Sua agenda organizada em um so lugar"
+          }
+        ],
+        "selectedHookId": "hook-1",
+        "scriptSummary": "Organize os atendimentos do salao com a agenda do Marca Salao",
+        "videoScenes": [
+          {
+            "id": "abertura",
+            "objective": "apresentar o tema",
+            "narrativeFunction": "hook",
+            "durationMs": 4000,
+            "titleOverlay": "Agenda organizada",
+            "caption": "Agenda organizada",
+            "narration": "Uma agenda organizada faz diferenca no seu salao",
+            "requiredMediaDescriptor": "tela de agenda de salao"
+          },
+          {
+            "id": "horarios",
+            "objective": "demonstrar agenda",
+            "narrativeFunction": "demonstration",
+            "durationMs": 6000,
+            "titleOverlay": "Horarios",
+            "caption": "Visualize horarios",
+            "narration": "Visualize seus atendimentos e horarios",
+            "requiredMediaDescriptor": "tela de horarios de atendimento"
+          },
+          {
+            "id": "status",
+            "objective": "demonstrar acompanhamento",
+            "narrativeFunction": "demonstration",
+            "durationMs": 6000,
+            "titleOverlay": "Status",
+            "caption": "Acompanhe status",
+            "narration": "Acompanhe os status dos agendamentos",
+            "requiredMediaDescriptor": "tela de status de agendamentos"
+          },
+          {
+            "id": "fecho",
+            "objective": "chamada para acao",
+            "narrativeFunction": "cta",
+            "durationMs": 4000,
+            "titleOverlay": "Marca Salao",
+            "caption": "Conheca o Marca Salao",
+            "narration": "Conheca o Marca Salao",
+            "requiredMediaDescriptor": "tela final com marca Marca Salao"
+          }
+        ],
+        "carouselCards": [
+          {
+            "id": "capa",
+            "role": "cover",
+            "title": "Uma agenda organizada faz diferenca no seu salao",
+            "body": "Organize os atendimentos"
+          },
+          {
+            "id": "horarios",
+            "role": "content",
+            "title": "Visualize seus atendimentos e horarios",
+            "body": "Agenda clara"
+          },
+          {
+            "id": "status",
+            "role": "content",
+            "title": "Acompanhe os status dos agendamentos",
+            "body": "Tudo em um lugar"
+          },
+          {
+            "id": "convite",
+            "role": "cta",
+            "title": "Conheca o Marca Salao",
+            "body": "link na bio"
+          }
+        ],
+        "channelCopies": [
+          {
+            "profileId": "instagram-reels-video",
+            "title": "Agenda organizada",
+            "postText": "Conheca o Marca Salao - link na bio",
+            "cta": "Saiba mais",
+            "destinationUrl": "https://marcasalao.com.br",
+            "hashtags": "#marcasalao #salao #agenda"
+          },
+          {
+            "profileId": "facebook-reels-video",
+            "title": "Agenda organizada",
+            "postText": "Conheca o Marca Salao: https://marcasalao.com.br",
+            "cta": "Acesse pelo link da descricao",
+            "destinationUrl": "https://marcasalao.com.br",
+            "hashtags": "#marcasalao #salao #agenda"
+          }
+        ]
+      }
+    }
+  ],
+  "lastApplied": null,
+  "lastSyncedEditorialBriefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f"
+}

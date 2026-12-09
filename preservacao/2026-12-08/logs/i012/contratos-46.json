@@ -1,0 +1,17 @@
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/ms
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/report-final
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/mh
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/det-a
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/det-b
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-invalid
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-missing
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-outside
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-render
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-ffmpeg
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-promote
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-restore
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/lock-dispute
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/lock-dispute
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/staging-kept-out
+Entrega promovida: .workspace/tmp/local-render-adapter-v1-tests/tmpl4zr950n/preserve-config
+{"total": 58, "failed": 0, "errors": 0, "skipped": 0, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 560.074, "ok": true, "failureNames": []}

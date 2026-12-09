@@ -1,0 +1,565 @@
+{
+  "port": 55306,
+  "readiness": {
+    "ok": true,
+    "readiness": {
+      "ready": true,
+      "summary": "Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion. Avisos: Node vs engines declarados: Node 26.13.1 fora de: orchestration/temporal/package.json -> >=22 <25; platform/package.json -> >=22 <25; tools/studio/frontend/package.json -> >=22.12.0 <25.0.0.; Runtime HyperFrames (motor principal): Runtime HyperFrames ausente: rode npm install em renderers/hyperframes.",
+      "items": [
+        {
+          "id": "python",
+          "label": "Python",
+          "ok": true,
+          "detail": "Python 3.15.2 ativo (piso 3.12, o mesmo do CI).",
+          "instruction": null
+        },
+        {
+          "id": "node",
+          "label": "Node.js",
+          "ok": true,
+          "detail": "v26.13.1 (C:\\Program Files\\nodejs\\node.EXE)",
+          "instruction": null
+        },
+        {
+          "id": "platformBuild",
+          "label": "Build da platform (TypeScript)",
+          "ok": true,
+          "detail": "Modulos compilados disponiveis em platform/dist/src/.",
+          "instruction": null
+        },
+        {
+          "id": "ffmpeg",
+          "label": "FFmpeg",
+          "ok": true,
+          "detail": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers (C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tools/ffmpeg\\ffmpeg.EXE)",
+          "instruction": null
+        },
+        {
+          "id": "ffprobe",
+          "label": "FFprobe",
+          "ok": true,
+          "detail": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers (C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tools/ffmpeg\\ffprobe.EXE)",
+          "instruction": null
+        }
+      ],
+      "advisories": [
+        {
+          "id": "pythonVersion",
+          "label": "Python vs piso do CI",
+          "ok": true,
+          "detail": "Python 3.15.2 ativo; os workflows de CI declaram 3.12.",
+          "instruction": null
+        },
+        {
+          "id": "nodeEngines",
+          "label": "Node vs engines declarados",
+          "ok": false,
+          "detail": "Node 26.13.1 fora de: orchestration/temporal/package.json -> >=22 <25; platform/package.json -> >=22 <25; tools/studio/frontend/package.json -> >=22.12.0 <25.0.0.",
+          "instruction": "Instale um Node dentro do range declarado (>=22 <25 nos package.json desta base). A fila pode subir, mas o build da platform e o runtime HyperFrames nao sao suportados fora do range."
+        },
+        {
+          "id": "hyperframesRuntime",
+          "label": "Runtime HyperFrames (motor principal)",
+          "ok": false,
+          "detail": "Runtime HyperFrames ausente: rode npm install em renderers/hyperframes.",
+          "instruction": "Execute \"npm install\" em renderers/hyperframes/ (pins exatos em package.json). A fabrica FFmpeg continua funcionando sem isto."
+        },
+        {
+          "id": "ffmpegPortable",
+          "label": "FFmpeg portatil (workspace)",
+          "ok": true,
+          "detail": "ambos os binarios em C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg (raiz principal: C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing — worktree atual e outra pasta).",
+          "instruction": null
+        },
+        {
+          "id": "windowsPathBudget",
+          "label": "Windows MAX_PATH (260)",
+          "ok": true,
+          "detail": "Raiz com 80 caracteres; limite de aviso 220. core.longpaths = (nao definido). Nao verificado em Linux/macOS a partir desta estacao.",
+          "instruction": "Worktrees e node_modules profundos estouram MAX_PATH no Windows. Encurte a raiz ou habilite longpaths **por comando** (`git -c core.longpaths=true ...`); esta ferramenta so le a config, nunca escreve. Worktree deve ficar sob <RAIZ>/.workspace/worktrees/<tarefa>."
+        }
+      ],
+      "advisorySummary": [
+        "Node vs engines declarados: Node 26.13.1 fora de: orchestration/temporal/package.json -> >=22 <25; platform/package.json -> >=22 <25; tools/studio/frontend/package.json -> >=22.12.0 <25.0.0.",
+        "Runtime HyperFrames (motor principal): Runtime HyperFrames ausente: rode npm install em renderers/hyperframes."
+      ],
+      "frontendBuild": {
+        "ok": true,
+        "manifestPath": "tools/studio/frontend/dist/.vite/manifest.json"
+      },
+      "recommendedCommands": {
+        "check": "python tools/video_studio.py --check --json",
+        "prepare": "python tools/video_studio.py --prepare --check",
+        "start": "python tools/video_studio.py --prepare --port 8765",
+        "installHyperFrames": "cd renderers/hyperframes && npm install",
+        "doctor": "python tools/workspace_doctor.py --check --json"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "work-captions-clean",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-renderer-select",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-native-project",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-save-work",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-work-home",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-home-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-planning-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-media-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-video-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-carousel-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-motion-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-review-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-queue-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "mode-connections-btn",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-demo-marca-salao",
+      "tag": "button",
+      "type": "button",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-demo-multitrack",
+      "tag": "button",
+      "type": "button",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-refresh-readiness",
+      "tag": "button",
+      "type": "button",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-open-template-create",
+      "tag": "button",
+      "type": "button",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-open-batch-export",
+      "tag": "button",
+      "type": "button",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-name",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-id",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-project",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "work-template",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-create-work",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-name",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-id",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-locale",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-tz",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-theme",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-asset-root",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-pol-briefing",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-pol-script",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-pol-pii",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "proj-pol-evidence",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "btn-create-project",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "id": "tpl-save-name",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "tpl-save-target",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "tpl-save-label",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-tpl-save-confirm",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "tpl-dup-id",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "tpl-dup-name",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-tpl-dup-confirm",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "project-select",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-load-profiles",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "video-show-all-profiles",
+      "tag": "input",
+      "type": "checkbox",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "req-id",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "req-title",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "req-locale",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-save-video-work",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-id",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-text",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-outline",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-font",
+      "tag": "input",
+      "type": "number",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-top",
+      "tag": "input",
+      "type": "number",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "style-horiz",
+      "tag": "input",
+      "type": "number",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "example-select",
+      "tag": "select",
+      "type": "select-one",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-load-example",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "draft-path",
+      "tag": "input",
+      "type": "text",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-save-draft",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    },
+    {
+      "id": "btn-open-draft",
+      "tag": "button",
+      "type": "submit",
+      "disabled": false,
+      "visible": false
+    }
+  ],
+  "afterCreate": {
+    "worksTable": false,
+    "worksTableVisible": false,
+    "dialogs": [
+      {
+        "id": "",
+        "open": false
+      },
+      {
+        "id": "",
+        "open": false
+      },
+      {
+        "id": "",
+        "open": false
+      }
+    ],
+    "feedback": [
+      {
+        "id": "md-feedback",
+        "text": "",
+        "visible": false
+      },
+      {
+        "id": "r-editorial-feedback",
+        "text": "",
+        "visible": false
+      },
+      {
+        "id": "conn-selection-feedback",
+        "text": "",
+        "visible": false
+      }
+    ],
+    "homeText": "Primeira execução e demonstração guiada\nCrie com 1 clique um trabalho completo usando exemplos fictícios versionados para testar Vídeo vertical, Carrossel quadrado e Motion no navegador, sem digitar caminhos.\nDemonstração guiada — Marca Salão\nDemonstração guiada — Multitrack Hub\nReverificar ambiente\nTrabalhos recentes (retomada)\n0 selecionado(s)\nCriar a partir de modelo\nExportar em lote\nFeche o painel e reabra qualquer trabalho depois mantendo rascunhos, mídias, últimas tentativas e entregas válidas.\nNenhum trabalho criado ainda\nUse a demonstração guiada acima ou crie um trabalho no formulário abaixo.\nCriar novo trabalho\nNome do trabalho\nID do trabalho (kebab-case)\n∙ Required\nProjeto\n— selecione —\n[Exemplo] fixture-project — Fixture Project\n[Exemplo] marca-salao — Marca Salao (manifesto tecnico de allowlist social)\n[Exemplo] marca-salao — Marca Salão\n[Exemplo] multitrack-hub — Multitrack Hub (manifesto tecnico de consumidor social)\nModelo inicial\nModelo fictício Marca Salão (3 módulos prontos)\nModelo fictício Multitrack Hub (3 módulos prontos)\nTrabalho em branco com estrutura e mídia inicial\nPedido exemplo: marca-salao-motion-demo — Marca Salao - agenda com destaque\nPedido exemplo: marca-salao-ns-001-p001 — NS-001 — Organização e visibilidade da agenda — Reels\nPedido exemplo: marca-salao-ns-002-p001 — NS-002 — Agendamento online no Marca Salão — Reels\nPedido exemplo: marca-sala"
+  },
+  "pageErrors": [],
+  "httpErrors": [
+    [
+      400,
+      "POST",
+      "http://127.0.0.1:55306/api/works/create"
+    ]
+  ]
+}

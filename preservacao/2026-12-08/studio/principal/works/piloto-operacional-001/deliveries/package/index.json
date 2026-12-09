@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "workId": "piloto-operacional-001",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "piloto-operacional-001-pkg-9d7c5228fe",
+    "attemptedAt": "2026-11-27T10:44:47Z",
+    "finishedAt": "2026-11-27T10:44:47Z",
+    "zipSha256": "494e7dceaf1e05051f576555aae946c90acaadc1c577644ca8c13a7710311bfb",
+    "zipBytes": 101705
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "piloto-operacional-001-pkg-9d7c5228fe",
+    "createdAt": "2026-11-27T10:44:47Z",
+    "modalities": [
+      "video"
+    ],
+    "profiles": [
+      "instagram-reels-video"
+    ],
+    "pieceCount": 1,
+    "channelCount": 0,
+    "zipPath": ".workspace/studio/works/piloto-operacional-001/deliveries/package/delivery-package.zip",
+    "zipSha256": "494e7dceaf1e05051f576555aae946c90acaadc1c577644ca8c13a7710311bfb",
+    "zipBytes": 101705,
+    "manifestPath": ".workspace/studio/works/piloto-operacional-001/deliveries/package/package-manifest.json",
+    "manifestSha256": "0e8064bd51af4d8db29a97552494d7e238ab369e5e1d3f3bbb1c23b77a67e3f5",
+    "manifestBytes": 13894
+  }
+}

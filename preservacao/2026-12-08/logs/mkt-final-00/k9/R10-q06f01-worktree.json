@@ -1,0 +1,125 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_q06f01.py",
+    "sha256": "354d8bdd335cc5857c9e1563a4e0e018aeb848227daa6941adae275c13252833"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:30:13.873Z",
+  "finishedUtc": "2026-12-08T19:30:21.570Z",
+  "durationS": 7.697,
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_k7_10_classify_expoe_declaracao_nao_confrontada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_11_history_read_conta_linhas_nao_confrontadas",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_12_closure_status_expoe_declaracao_nao_confrontada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_13_closure_status_sem_declaracao_pendente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_14_closure_status_nao_afirma_evento_final_inexistente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_15_closure_status_sinaliza_estado_sem_carimbo",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_16_closure_status_carimbado_nao_sinaliza",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_08_evidencia_diretorio_e_recusada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_09_evidencia_arquivo_continua_aceita",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_17_idempotencia_por_eventid_preservada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_18_leituras_nao_alteram_historico_bruto",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_01_blockers_corrompido_nao_vira_circuito_fechado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_02_blockers_corrompido_com_resultado_comum",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_03_blockers_sem_chave_circuit",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_04_circuit_fora_do_enum",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_05_circuito_fechado_valido_continua_medido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_06_circuito_aberto_valido_continua_medido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k7_07_ausencia_continua_desconhecida",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

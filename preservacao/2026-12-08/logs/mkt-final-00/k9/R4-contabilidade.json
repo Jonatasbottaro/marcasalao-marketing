@@ -1,0 +1,105 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_contabilidade.py",
+    "sha256": "ed51fcd2ecb5d359b7bb696def10d07ff21e7e3bd1b708b573e60618e4c28fa0"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:28:12.120Z",
+  "finishedUtc": "2026-12-08T19:28:20.546Z",
+  "durationS": 8.426,
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_j01_circuito_fechado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j02_primeiro_bloqueio",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j03_segundo_bloqueio_equivalente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j04_circuito_aberto",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j05_resolucao_autorizada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j06_trava_ainda_presente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j07_liberacao_confirmada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j08_falha_apos_liberacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j09_encerramento_parcial",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j10_recuperacao_idempotente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j11_no_eligible_work",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j12_ausencia_de_taskid",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j13_estado_ainda_desconhecido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_j14_contradiccao_nao_toca_arquivo",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

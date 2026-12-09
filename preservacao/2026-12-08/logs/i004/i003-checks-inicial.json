@@ -1,0 +1,73 @@
+{
+ "ts": "2026-12-02T18:06:23.741542+00:00",
+ "pr41_head_108a114_checkruns": [
+  {
+   "name": "windows-latest \u00b7 Node 22",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "windows-latest \u00b7 Node 24",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "ubuntu-latest \u00b7 Node 22",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "name": "ubuntu-latest \u00b7 Node 24",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "ubuntu-latest \u00b7 render real",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "ubuntu-latest \u00b7 Astryx Studio Frontend",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "windows-latest \u00b7 render real",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "windows-latest \u00b7 Astryx Studio Frontend",
+   "status": "in_progress",
+   "conclusion": null
+  }
+ ],
+ "pr41_head_108a114_runs": [],
+ "main_a89604c5_checkruns": [
+  {
+   "name": "ubuntu-latest \u00b7 Astryx Studio Frontend",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "ubuntu-latest \u00b7 render real",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "windows-latest \u00b7 Astryx Studio Frontend",
+   "status": "in_progress",
+   "conclusion": null
+  },
+  {
+   "name": "windows-latest \u00b7 render real",
+   "status": "in_progress",
+   "conclusion": null
+  }
+ ],
+ "main_a89604c5_runs": [],
+ "pr41_mergeable": {
+  "mergeable": true,
+  "state": "unstable"
+ }
+}

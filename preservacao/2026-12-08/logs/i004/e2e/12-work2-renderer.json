@@ -1,0 +1,79 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "work": {
+   "schemaVersion": 1,
+   "id": "i004-e2e-hf-falha",
+   "name": "I-004 E2E falha controlada",
+   "project": "platform/examples/projects/marca-salao-social.project.json",
+   "projectId": "marca-salao",
+   "tenantId": "marca-salao",
+   "autoPublish": false,
+   "captionsMode": "burned",
+   "renderer": {
+    "adapter": "hyperframes",
+    "mode": "native",
+    "nativeProject": ".workspace/tmp/i004-e2e/native-copy"
+   },
+   "brand": {
+    "brandName": "Marca Salão",
+    "monogram": "MS",
+    "palette": {
+     "primary": "#F5C107",
+     "secondary": "#4F8CFF",
+     "accent": "#28B463",
+     "background": "#121620",
+     "surface": "#222C40",
+     "textPrimary": "#F5F7FA",
+     "textMuted": "#B4C0D2"
+    },
+    "typography": {
+     "fontFamily": "Arial",
+     "titleWeight": "bold",
+     "bodyWeight": "bold"
+    },
+    "uiLabels": {
+     "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+     "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+     "publicRouteFallback": "/booking/[salonId]",
+     "managerRouteFallback": "/gestor/agenda",
+     "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+     "itemUnitLabel": "atendimento",
+     "customerLabel": "Cliente"
+    },
+    "visualStyle": {
+     "schemaVersion": 1,
+     "id": "marca-salao-brand",
+     "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+     }
+    }
+   },
+   "createdAt": "2026-12-02T18:36:47Z",
+   "updatedAt": "2026-12-02T18:36:50Z",
+   "paths": {
+    "workDir": ".workspace/studio/works/i004-e2e-hf-falha",
+    "workFile": ".workspace/studio/works/i004-e2e-hf-falha/work.json",
+    "mediaDir": ".workspace/studio/works/i004-e2e-hf-falha/media",
+    "videoDraft": ".workspace/studio/works/i004-e2e-hf-falha/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/i004-e2e-hf-falha/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/i004-e2e-hf-falha/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/i004-e2e-hf-falha/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/i004-e2e-hf-falha/review-state.json",
+    "planningFile": ".workspace/studio/works/i004-e2e-hf-falha/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/i004-e2e-hf-falha/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/i004-e2e-hf-falha/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/package"
+   }
+  }
+ }
+}

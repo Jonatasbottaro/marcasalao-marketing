@@ -1,0 +1,512 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 2,
+    "findings": [
+      {
+        "selector": "#s3-rotulo-b",
+        "dataAttributes": {
+          "data-var-text": "recurso-b-rotulo"
+        },
+        "sourceFile": "compositions/s3-recursos.html",
+        "bbox": {
+          "x": 196,
+          "y": 1373,
+          "width": 249.97,
+          "height": 38
+        },
+        "time": 12.5,
+        "rect": {
+          "left": 196,
+          "top": 1373,
+          "right": 445.97,
+          "bottom": 1411,
+          "width": 249.97,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Detalhe do card",
+        "message": "<div> \"Detalhe do card\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.5,
+        "lastSeen": 12.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.5
+        ]
+      },
+      {
+        "selector": "#s4-value-a",
+        "dataAttributes": {
+          "data-var-text": "beneficio-a-valor"
+        },
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 97,
+          "y": 567.8,
+          "width": 180.67,
+          "height": 85
+        },
+        "time": 18.056,
+        "rect": {
+          "left": 97,
+          "top": 567.8,
+          "right": 277.67,
+          "bottom": 652.8,
+          "width": 180.67,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1 tela",
+        "message": "<div> \"1 tela\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.056,
+        "lastSeen": 20.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.056,
+          20.833
+        ]
+      },
+      {
+        "selector": "#s4-label-a",
+        "dataAttributes": {
+          "data-var-text": "beneficio-a-rotulo"
+        },
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 97,
+          "y": 720.8,
+          "width": 264.41,
+          "height": 36
+        },
+        "time": 18.056,
+        "rect": {
+          "left": 97,
+          "top": 720.8,
+          "right": 361.41,
+          "bottom": 756.8,
+          "width": 264.41,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Visão por pessoa",
+        "message": "<div> \"Visão por pessoa\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.056,
+        "lastSeen": 20.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.056,
+          20.833
+        ]
+      },
+      {
+        "selector": "#s4-value-b",
+        "dataAttributes": {
+          "data-var-text": "beneficio-b-valor"
+        },
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 587,
+          "y": 568,
+          "width": 304.75,
+          "height": 85
+        },
+        "time": 18.056,
+        "rect": {
+          "left": 587,
+          "top": 568,
+          "right": 891.75,
+          "bottom": 653,
+          "width": 304.75,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3 cliques",
+        "message": "<div> \"3 cliques\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.056,
+        "lastSeen": 20.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          18.056,
+          20.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.944,
+        "selector": "#s2-capture",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 40.89,
+          "top": 459.69,
+          "right": 1041.11,
+          "bottom": 1022.31,
+          "width": 1000.22,
+          "height": 562.63
+        },
+        "containerSelector": "#s2-panel",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 60,
+          "top": 470,
+          "right": 1020,
+          "bottom": 1010,
+          "width": 960,
+          "height": 540
+        },
+        "overflow": {
+          "left": 19.11,
+          "right": 21.11,
+          "top": 10.31,
+          "bottom": 12.31
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "s2-capture",
+          "data-var-src": "captura-principal",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s2-demo.html",
+        "bbox": {
+          "x": 40.89,
+          "y": 459.69,
+          "width": 1000.22,
+          "height": 562.63
+        },
+        "firstSeen": 6.944,
+        "lastSeen": 9.722,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.944,
+          9.722
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 20.833,
+        "selector": "#s4-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -4.72,
+          "right": 1080,
+          "bottom": 1915.28,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#pc-s4-slot > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 4.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 0,
+          "y": -4.72,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 20.833,
+        "lastSeen": 20.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.833
+        ]
+      }
+    ],
+    "duration": 25,
+    "samples": [
+      1.389,
+      4.167,
+      6.944,
+      9.722,
+      12.5,
+      15.278,
+      18.056,
+      20.833,
+      23.611
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\r42\\renderers\\hyperframes\\compositions\\marca-salao\\pc-saas-product-showcase\\index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.389,
+      6.944,
+      12.5,
+      18.056,
+      23.611
+    ],
+    "checked": 32,
+    "passed": 32
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 25 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"demonstração\" at 26 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "demonstração",
+        "selector": "#s4-tag-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 120,
+          "y": 800,
+          "width": 164.77,
+          "height": 30
+        },
+        "time": 16.375,
+        "times": [
+          16.375,
+          17
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 4.625,
+        "elements": [
+          {
+            "selector": "#s4-tag-a",
+            "text": "demonstração",
+            "fontPx": 26,
+            "time": 16.375,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#s4-tag-b",
+            "text": "demonstração",
+            "fontPx": 26,
+            "time": 17,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Exemplo de uso — dados fictícios\" (5 words) is on screen 1.40 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Exemplo de uso — dados fictícios",
+        "selector": "#s4-info",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-valor.html",
+        "bbox": {
+          "x": 120,
+          "y": 1050,
+          "width": 439.69000000000005,
+          "height": 31
+        },
+        "time": 19.57,
+        "words": 5,
+        "seconds": 1.398,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 19.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.5,
+            "opacity": 0.36,
+            "heightPx": 31
+          },
+          {
+            "time": 19.625,
+            "opacity": 0.64,
+            "heightPx": 31
+          },
+          {
+            "time": 19.75,
+            "opacity": 0.89,
+            "heightPx": 31
+          },
+          {
+            "time": 19.875,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 20,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 20.5,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 20.625,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 20.75,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 20.875,
+            "opacity": 0.85,
+            "heightPx": 31
+          },
+          {
+            "time": 21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 200
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "dc71faa9-7e4a-4183-a989-ba707842f0b0",
+    "revision": null,
+    "report": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\r42\\renderers\\hyperframes\\compositions\\marca-salao\\pc-saas-product-showcase\\.hyperframes\\artifacts\\checks\\dc71faa9-7e4a-4183-a989-ba707842f0b0.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.9.103",
+    "latestVersion": "0.10.15",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-06T22:42:21.931Z",
+    "updateNotice": "For the user: HyperFrames CLI 0.10.15 is available (this run is 0.9.103). To update, run: npm install hyperframes@0.10.15"
+  }
+}

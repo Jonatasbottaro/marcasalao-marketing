@@ -1,0 +1,61 @@
+{
+ "httpStatus": 200,
+ "response": {
+  "ok": true,
+  "returncode": 0,
+  "verdict": {
+   "ok": true,
+   "adapter": "hyperframes",
+   "caseId": "i004-e2e-hf-native-video-instagram-reels-video",
+   "profileId": "instagram-reels-video",
+   "rendered": false,
+   "workdir": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i004-e2e\\renderers\\hyperframes\\compositions\\marca-salao\\ns001-hf-v1",
+   "narrationFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i004-e2e\\renderers\\hyperframes\\compositions\\marca-salao\\ns001-hf-v1\\narration-pt-br.txt",
+   "geometry": {
+    "width": 1080,
+    "height": 1920
+   },
+   "totalSeconds": 22,
+   "beats": 4,
+   "quality": "draft",
+   "still": false,
+   "nativeProject": true,
+   "nativeSlots": [
+    {
+     "id": "ns001-hf-v1-c1",
+     "source": "compositions/c1-agenda.html",
+     "start": 0,
+     "duration": 6
+    },
+    {
+     "id": "ns001-hf-v1-c2",
+     "source": "compositions/c2-status.html",
+     "start": 6,
+     "duration": 6
+    },
+    {
+     "id": "ns001-hf-v1-c3",
+     "source": "compositions/c3-filtro.html",
+     "start": 12,
+     "duration": 5
+    },
+    {
+     "id": "ns001-hf-v1-c4",
+     "source": "compositions/c4-cta.html",
+     "start": 17,
+     "duration": 5
+    }
+   ],
+   "motionSidecars": [
+    "index.motion.json",
+    "compositions/c1-agenda.motion.json",
+    "compositions/c2-status.motion.json",
+    "compositions/c3-filtro.motion.json",
+    "compositions/c4-cta.motion.json"
+   ],
+   "projectHash": "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
+   "projectFileCount": 21
+  },
+  "stderr": ""
+ }
+}

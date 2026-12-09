@@ -1,0 +1,35 @@
+{
+  "geradoEmUtc": "2026-12-08T18:39:17.315Z",
+  "driver": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/tools/qoder_continuity.py",
+  "mutacao": "inside_any: os.path.realpath(path) -> os.path.abspath(path)",
+  "sha256Original": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "sha256Mutado": "66a4611bcbbf1799766049e63d81c271ab55618d6f276ab430cbc7bcb52b166c",
+  "sha256Restaurado": "96181999300c0e7cc4b0768a921f055ac4d03e1d6e63f94c0078adcd329993c9",
+  "restauracaoIdentica": true,
+  "suiteAntes": {
+    "rc": 0,
+    "falhas": 0,
+    "omitidos": 2,
+    "linhaFinal": [
+      "OK (skipped=2)"
+    ]
+  },
+  "suiteComMutacao": {
+    "rc": 1,
+    "falhas": 4,
+    "omitidos": 2,
+    "linhaFinal": [
+      "FAILED (failures=4, skipped=2)"
+    ]
+  },
+  "suiteDepois": {
+    "rc": 0,
+    "falhas": 0,
+    "omitidos": 2,
+    "linhaFinal": [
+      "OK (skipped=2)"
+    ]
+  },
+  "mutacaoDetectada": true,
+  "suiteVerdeDepois": true
+}

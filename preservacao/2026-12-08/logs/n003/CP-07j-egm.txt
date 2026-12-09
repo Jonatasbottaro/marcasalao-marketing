@@ -1,0 +1,1 @@
+EGM verification OK: 8 skills, 10 agents, 5 standards, manifests and workspace wiring verified.

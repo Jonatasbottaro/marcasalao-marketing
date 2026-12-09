@@ -1,0 +1,103 @@
+{
+  "name": "codex/hf006-trilha-a",
+  "commit": {
+    "sha": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+    "node_id": "C_kwDOU4BepdoAKGZhMDE1OTM5ZDE4MDFiNzdiZDBlMWYwODgwNGVmNzlkMDhlZjYxYTQ",
+    "commit": {
+      "author": {
+        "name": "Jonatasbottaro",
+        "email": "jonatas.bottaro@gmail.com",
+        "date": "2026-12-02T16:49:48Z"
+      },
+      "committer": {
+        "name": "Jonatasbottaro",
+        "email": "jonatas.bottaro@gmail.com",
+        "date": "2026-12-02T16:49:48Z"
+      },
+      "message": "docs(hf006): secoes F/G do relatorio — implementacoes da Trilha A e estado do Studio/fila",
+      "tree": {
+        "sha": "307b44d48f25686dd6a6bbec0fc11a217c11bcf7",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/307b44d48f25686dd6a6bbec0fc11a217c11bcf7"
+      },
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+    "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/fa015939d1801b77bd0e1f08804ef79d08ef61a4/comments",
+    "author": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a856e275f0e746156fb7605fb89dd734887939e2",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/a856e275f0e746156fb7605fb89dd734887939e2",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/a856e275f0e746156fb7605fb89dd734887939e2"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/hf006-trilha-a",
+    "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/tree/codex/hf006-trilha-a"
+  },
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/hf006-trilha-a/protection"
+}

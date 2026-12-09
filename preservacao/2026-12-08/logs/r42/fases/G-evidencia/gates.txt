@@ -1,0 +1,23 @@
+=== 1. content:validate-preset ===
+Preset contract is valid.
+preset: pc-saas-product-showcase@1.0.0
+profiles: facebook-reels-video, instagram-reels-video, youtube-shorts
+cenas/parametros/slots: 5/23/5
+teto de duracao: 90000 ms (R-FB-06)
+instancia: pc-saas-product-showcase-c001 com 20 valor(es)
+  NATIVE_PROJECT_HASH_NOT_CHECKED @composition: NATIVE_PROJECT_HASH_NOT_CHECKED: a camada de contrato nao toca disco nem HTML.
+  VARIABLES_NOT_DECLARED_IN_COMPOSITION @composition: VARIABLES_NOT_DECLARED_IN_COMPOSITION: a camada de contrato nao toca disco nem HTML.
+  PRESET_PENDING_SOURCE_RULE @P-FB-03: P-FB-03: pendencia de fonte oficial do perfil declarado.
+  PRESET_PENDING_SOURCE_RULE @P-YT-03: P-YT-03: pendencia de fonte oficial do perfil declarado.
+  MEDIA_FILE_NOT_CHECKED @media: MEDIA_FILE_NOT_CHECKED: existencia de arquivo e render ficam fora desta camada.
+EXIT=0
+=== 2. check-motion ===
+ok true | sidecars 6 | issues []
+EXIT=0
+=== 3. validate-brand ===
+index.html -> Revisao visual, editorial e comercial humana continua obrigatoria.
+compositions/s1-abertura.html -> Revisao visual, editorial e comercial humana continua obrigatoria.
+compositions/s2-demo.html -> Revisao visual, editorial e comercial humana continua obrigatoria.
+compositions/s3-recursos.html -> Revisao visual, editorial e comercial humana continua obrigatoria.
+compositions/s4-valor.html -> Revisao visual, editorial e comercial humana continua obrigatoria.
+compositions/s5-encerramento.html -> Revisao visual, editorial e comercial humana continua obrigatoria.

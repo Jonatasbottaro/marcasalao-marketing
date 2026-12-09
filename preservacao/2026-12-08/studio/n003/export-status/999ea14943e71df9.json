@@ -1,0 +1,16 @@
+{
+  "jobId": "3b9ea47a409a",
+  "kind": "carousel",
+  "profile": null,
+  "outputDir": ".workspace/studio/works/t-mf-overflow/deliveries/carousel",
+  "workId": "t-mf-overflow",
+  "status": "failed",
+  "returncode": 3,
+  "error": "Erro: entrada invalida (CAROUSEL_TEXT_OVERFLOW: conteudo)",
+  "result": {
+    "status": "error",
+    "error": "Erro: entrada invalida (CAROUSEL_TEXT_OVERFLOW: conteudo)"
+  },
+  "startedAt": "2026-12-02T11:01:05Z",
+  "finishedAt": "2026-12-02T11:01:06Z"
+}

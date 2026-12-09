@@ -1,0 +1,30 @@
+[studio] 127.0.0.1 - "GET /api/presets HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/presets.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/style.css HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/presets/get?id=pc-saas-product-showcase HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 404 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 404 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-showcase HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-x HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 404 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 404 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=ci-preset-showcase HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-showcase HTTP/1.1" 200 -
+studio-presets CI HTTP proof ok
+{"presetId": "pc-saas-product-showcase", "workId": "ci-preset-showcase", "instanceFile": ".workspace/studio/works/ci-preset-showcase/preset-instance.json", "narrationTextFile": ".workspace/studio/works/ci-preset-showcase/preset-narracao.txt", "valueCount": 9, "mediaCount": 5, "validateExitCode": 0, "exportBlock": "TENANT_ALLOWLIST", "environment": "ready", "guardrailsUnchanged": true}

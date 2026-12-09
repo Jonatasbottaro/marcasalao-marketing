@@ -1,0 +1,19 @@
+{
+  "pr": 38,
+  "sha": "5929b2799b4405f77f0b21da2f5637a908d25f6d",
+  "runId": "46410687632",
+  "jobId": "141820504538",
+  "os": "windows-latest",
+  "status": "completed",
+  "conclusion": "failure",
+  "failedStep": "Prova de edicao de gravacoes e cortes por cena (Studio HTTP)",
+  "script": "tools/ci_recording_cuts_proof.py",
+  "line": 263,
+  "assertion": "color_signature(frame_pixel(video_rel, 0.10, fx, fy)) == 'B'",
+  "profile": "instagram-reels-video",
+  "error": "AssertionError: instagram-reels-video",
+  "ciFfmpeg": "6.1-full_build-www.gyan.dev",
+  "localFfmpeg": "9.1-essentials_build-www.gyan.dev",
+  "log": ".workspace/logs/hf005/run-46410687632-job-141820504538-failed.log",
+  "note": "SHA anterior ao merge fa6413b, que incorpora a seleção explícita de FFmpeg e cwd=ROOT nas provas HTTP. A causa exata da divergência de pixel no CI ainda não foi reproduzida localmente; não declarar incompatibilidade H.264 nem remover a asserção."
+}

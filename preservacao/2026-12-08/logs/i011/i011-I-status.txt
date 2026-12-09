@@ -1,0 +1,10 @@
+ M tools/render_local.py
+?? .qoder/skills/web-design-guidelines/SKILL.md
+?? .qoder/skills/web-design-guidelines/references/command.md
+?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md
+?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/pedido-editorial-v2.video-request.json
+?? 04-legendas/ns001_roteiro_001_v21_studio_bella.srt
+?? 04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt
+?? 04-legendas/ns001_roteiro_001_v2_studio_bella.srt
+?? 04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt
+?? skills-lock.json

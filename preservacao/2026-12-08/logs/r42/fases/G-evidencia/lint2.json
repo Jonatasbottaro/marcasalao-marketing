@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "findings": [],
+  "filesScanned": 6,
+  "unmountedCompositions": [],
+  "_meta": {
+    "version": "0.9.103",
+    "latestVersion": "0.10.15",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-06T22:42:21.931Z",
+    "skillsOutdated": 1,
+    "skillsMissing": 6
+  }
+}

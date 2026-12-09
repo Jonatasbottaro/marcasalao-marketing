@@ -1,0 +1,72 @@
+{
+  "capturedAtUtc": "2026-12-07T20:18:24.141Z",
+  "purpose": "Etapa P/J: isolamento antes do experimento supervisionado no ambiente agendado",
+  "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "mainCheckout": {
+    "head": {
+      "rc": 0,
+      "out": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "err": ""
+    },
+    "branch": {
+      "rc": 0,
+      "out": "main",
+      "err": ""
+    },
+    "status": {
+      "rc": 0,
+      "out": "## main...origin/main [behind 252]\n M tools/render_local.py\n?? .qoder/\n?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/\n?? 04-legendas/ns001_roteiro_001_v21_studio_bella.srt\n?? 04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt\n?? 04-legendas/ns001_roteiro_001_v2_studio_bella.srt\n?? 04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt\n?? skills-lock.json",
+      "err": ""
+    },
+    "diffStat": {
+      "rc": 0,
+      "out": "tools/render_local.py | 8 +++++++-\n 1 file changed, 7 insertions(+), 1 deletion(-)",
+      "err": ""
+    },
+    "treeHash": {
+      "rc": 0,
+      "out": "f9d3bb011dfb1820fec0d4de507c1e2d93c5d22c",
+      "err": ""
+    }
+  },
+  "worktreeR42": {
+    "head": {
+      "rc": 0,
+      "out": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+      "err": ""
+    },
+    "branch": {
+      "rc": 0,
+      "out": "feat/r42-presets-comerciais",
+      "err": ""
+    },
+    "status": {
+      "rc": 0,
+      "out": "## feat/r42-presets-comerciais...origin/feat/r42-presets-comerciais",
+      "err": ""
+    },
+    "diffStat": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "treeHash": {
+      "rc": 0,
+      "out": "922edc065adc7413987081480ee466b1fc1d96dd",
+      "err": ""
+    }
+  },
+  "fileSha256": {
+    ".workspace/logs/qoder-foundation/state/BACKLOG.json": "031cd77f0069e566eeea353aaacb797fa1d6191d3a98f0301f6a490eb2686d2e",
+    ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json": "da0e5970d5344952eda5dc9fdbc6a29e91a2d63b9a266062cc44fbe60755def4",
+    ".workspace/logs/qoder-foundation/state/RUN-HISTORY.json": null,
+    ".workspace/logs/qoder-foundation/state/BLOCKERS.json": "86b8ecb88cf3add712fbaf4eb6f9c66038b841b28e22094ceddde2675b889e27",
+    ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json": "b70162fcde6d7960379ddd2e7b36399a569a7cc723963cc63e2315953c884621",
+    ".workspace/logs/qoder-foundation/continuity/qf.py": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e",
+    ".workspace/logs/qoder-quality/11-PROMPT-QODER03-REVISTO.txt": "28731a7451e00ecaeaed87f67082125fa09bae30e21c7311eb5f567c6168def6"
+  },
+  "lockRootListing": [
+    "RUN.lock.guard"
+  ],
+  "lockRoot": ".workspace/tmp/qoder02"
+}

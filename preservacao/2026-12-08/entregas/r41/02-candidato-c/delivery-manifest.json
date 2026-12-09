@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "adapter": "hyperframes",
+  "renderer": {
+    "adapter": "hyperframes",
+    "engine": "hyperframes",
+    "version": "0.9.103"
+  },
+  "caseId": "r41-candidato-c-video-instagram-reels-video",
+  "packageId": "execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73",
+  "projectId": "marca-salao",
+  "compositionId": "r41-candidato-c-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "r41-candidato-c-video-instagram-reels-video-beats",
+  "profileId": "instagram-reels-video",
+  "command": "python tools/render_hyperframes.py --input .workspace/tmp/video-studio/drafts/studio-request-pbxdne6i.json --profile instagram-reels-video --output-dir .workspace/studio/works/r41-candidato-c/deliveries/hyperframes",
+  "outputDir": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video",
+  "captionsMode": "clean",
+  "artifacts": {
+    "video": {
+      "id": "video",
+      "path": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-primary-output.mp4",
+      "sha256": "ae7919b1b6db41c4c87c1e1eaac77fdc49dba8eca93b7c6d28c1c3c9098484e5",
+      "bytes": 2118133,
+      "ffprobe": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 25.0
+      }
+    },
+    "narration": {
+      "id": "narration",
+      "path": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-narration-script.txt",
+      "sha256": "d506c6f604eb6a554830001b01da1b13c39bc8dd081e7c325c55f5499da85740",
+      "bytes": 833
+    }
+  }
+}

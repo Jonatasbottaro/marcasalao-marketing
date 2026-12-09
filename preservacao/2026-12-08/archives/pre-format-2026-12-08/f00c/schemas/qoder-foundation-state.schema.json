@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-foundation-state",
+  "title": "Estado corrente do driver de continuidade",
+  "description": "snapshot do trabalho em curso que o driver escreve em CURRENT-STATE.json. `updatedAtUtc` é sempre reescrito pelo driver, nunca pelo autor. A escrita só é aceita sob lock cuja sessão/execução coincidam com `ownerSessionId`/`ownerRunId`.",
+  "x-fonte-da-observacao": [
+    "`state-write` do candidato D",
+    "STATE_KEYS"
+  ],
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "qoder-foundation/state@1"
+    },
+    "ownerSessionId": {
+      "type": "string"
+    },
+    "ownerRunId": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "worktree": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "attemptId": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "completed",
+        "blocked",
+        "failed",
+        "none",
+        "noop",
+        null
+      ]
+    },
+    "changedFiles": {
+      "type": "array"
+    },
+    "testsRun": {
+      "type": "array"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "partialWork": {
+      "type": "string"
+    },
+    "nextEligible": {
+      "type": "string"
+    },
+    "lockReleased": {
+      "type": "boolean"
+    },
+    "updatedAtUtc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    }
+  },
+  "required": [
+    "schema",
+    "updatedAtUtc",
+    "ownerSessionId",
+    "ownerRunId",
+    "branch",
+    "head",
+    "worktree",
+    "taskId",
+    "attemptId",
+    "outcome",
+    "changedFiles",
+    "testsRun",
+    "evidence",
+    "partialWork",
+    "nextEligible",
+    "lockReleased"
+  ],
+  "additionalProperties": true,
+  "x-nota": "estado de estação: o arquivo real contém session/run IDs locais e NÃO é versionável. Este schema descreve o formato, não um exemplar."
+}

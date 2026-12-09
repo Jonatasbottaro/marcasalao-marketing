@@ -1,0 +1,12 @@
+{
+  "result": "NO_ELIGIBLE_WORK",
+  "counts": {
+    "completed": 6,
+    "awaiting_validation": 2,
+    "partial": 6,
+    "needs_human": 6,
+    "blocked": 1,
+    "pending": 18,
+    "validated": 4
+  }
+}

@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Revisão — Content Factory Multi-Tenant</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--ok:#2ea043;--warn:#d29922;--info:#1f6feb;--danger:#f85149}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:16px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:20}
+h1{margin:0 0 2px;font-size:19px}
+.sub{margin:0 0 10px;color:var(--muted);font-size:13px}
+.metricas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.metrica{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;min-width:104px}
+.metrica-valor{display:block;font-size:17px;font-weight:700}
+.metrica-rotulo{display:block;font-size:11px;color:var(--muted)}
+#resumo-executivo{padding:0 22px 6px}
+#resumo-executivo h2{font-size:14px;margin:0 0 8px}
+#resumo-executivo .aviso{color:var(--muted);font-size:12px;margin:0 0 8px}
+#tabela-executiva{border-collapse:collapse;font-size:12px;width:100%}
+#tabela-executiva th,#tabela-executiva td{border:1px solid var(--border);padding:5px 8px;text-align:left}
+#tabela-executiva th{background:var(--surface);color:var(--muted);font-weight:600}
+#tabela-executiva code{font-size:11px;color:var(--muted)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filtros label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,button,input,textarea{background:#0b0f14;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;font-family:inherit}
+button{cursor:pointer}
+button:hover{border-color:#58a6ff}
+button.desabilitado{opacity:.45;cursor:not-allowed}
+#busca{min-width:240px}
+.swatch{width:16px;height:16px;border-radius:4px;border:1px solid var(--border);display:inline-block;flex:none}
+#btn-exportar-aprovacoes{background:var(--info);border-color:var(--info);font-weight:600;color:#fff}
+#btn-importar-aprovacoes{background:var(--ok);border-color:var(--ok);font-weight:600;color:#fff}
+main{padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card-head{padding:10px 14px;border-bottom:1px solid var(--border);border-left:4px solid var(--c-primary);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.monogram{width:30px;height:30px;border-radius:8px;background:var(--c-primary);color:#0b0f14;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.card-titulo{display:flex;flex-direction:column;margin-right:auto;min-width:180px}
+.card-titulo strong{font-size:14px}
+.card-titulo span{font-size:11px;color:var(--muted)}
+.chip{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted)}
+.chip.audio-an{background:rgba(31,111,235,.12);color:#58a6ff;border-color:#1f6feb}
+.chip.audio-aac{background:rgba(46,160,67,.15);color:#3fb950;border-color:#2ea043}
+.chip.status.aguardando{background:rgba(210,153,34,.15);color:#d29922;border-color:#9e6a03}
+.chip.status.aprovado{background:rgba(46,160,67,.2);color:#3fb950;border-color:#2ea043}
+.chip.stale{background:rgba(248,81,73,.18);color:#ff7b72;border-color:#f85149}
+.alerta{font-size:11px;color:#ff7b72;border:1px solid #f85149;border-radius:6px;padding:6px 8px;margin:6px 0}
+.chip.status.ajuste{background:rgba(248,81,73,.15);color:#f85149;border-color:#da3633}
+.card-media{padding:10px 14px 0;display:flex;flex-direction:column;gap:6px}
+.viewer img,.viewer video{width:100%;max-height:430px;object-fit:contain;background:#000;border-radius:8px;display:block}
+.viewer img{cursor:zoom-in}
+.modo-botoes{display:flex;gap:6px;flex-wrap:wrap}
+.nota{font-size:11px;color:var(--muted)}
+.abas{display:flex;gap:4px;padding:10px 14px 0;flex-wrap:wrap}
+.aba{padding:5px 10px;font-size:12px;border-radius:6px 6px 0 0;color:var(--muted)}
+.aba.ativa{color:var(--text);background:#0b0f14}
+.aba-conteudo{margin:0 14px;border:1px solid var(--border);border-radius:0 8px 8px 8px;padding:10px;background:#0b0f14;max-height:340px;overflow:auto}
+.aba-conteudo pre{margin:0 0 8px;white-space:pre-wrap;font-size:12px;font-family:Consolas,monospace}
+.srt-bloco{border-bottom:1px dashed var(--border);padding:4px 0}
+.srt-tempo{font-size:11px;color:#58a6ff;font-family:Consolas,monospace}
+.srt-texto{font-size:12px;white-space:pre-wrap}
+.linha-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linha-acoes a{color:#58a6ff;font-size:12px;text-decoration:none;word-break:break-all}
+.contador{font-size:11px;color:var(--muted)}
+.utm-box{border:1px solid var(--border);border-left:3px solid var(--ok);border-radius:6px;padding:6px 8px;margin:0 0 8px;font-size:12px;word-break:break-all}
+.guardrails-lista{margin:4px 0 10px;padding-left:18px;font-size:12px}
+.hash-linha{font-family:Consolas,monospace;font-size:11px;word-break:break-all;color:var(--muted);margin:2px 0}
+.aprovacao{padding:12px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.aprovacao .linha{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.aprovacao label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.aprovacao textarea{width:100%}
+footer{padding:14px 22px;color:var(--muted);font-size:12px}
+#vazio{text-align:center;color:var(--muted);padding:30px}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:50}
+#lightbox[hidden]{display:none}
+#lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:8px}
+#lightbox button{position:fixed;top:14px;right:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portal de Revisão — Content Factory Multi-Tenant</h1>
+  <p class="sub"><span id="sub-titulo"></span> · <span id="contagem"></span> · <span id="badge-servidor"></span></p>
+  <div id="painel-metricas" class="metricas">
+    <div class="metrica"><span class="metrica-valor" id="metrica-nichos">—</span><span class="metrica-rotulo">Nichos</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-campanhas">—</span><span class="metrica-rotulo">Campanhas</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-videos-an">—</span><span class="metrica-rotulo">Vídeos -an</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-videos-aac">—</span><span class="metrica-rotulo">Vídeos AAC</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-guardrails">—</span><span class="metrica-rotulo">Guardrails</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-aprovados">—</span><span class="metrica-rotulo">Aprovados</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-pendentes">—</span><span class="metrica-rotulo">Pendentes</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-ajustes">—</span><span class="metrica-rotulo">Ajustes</span></div>
+    <div class="metrica"><span class="metrica-valor" id="metrica-fadiga">—</span><span class="metrica-rotulo">Fadiga de Hook</span></div>
+  </div>
+  <div class="filtros">
+    <label>Tenant <select id="filtro-tenant"><option value="">Todos</option></select></label>
+    <span id="swatch-tenant" class="swatch" title="Cor do tenant selecionado"></span>
+    <label>Preset <select id="filtro-preset"><option value="">Todos</option><option value="saas-demo">saas-demo</option><option value="shorts-completo">shorts-completo</option></select></label>
+    <label>Áudio <select id="filtro-audio"><option value="">Todos</option><option value="-an">-an (sem áudio)</option><option value="AAC">AAC (com áudio)</option></select></label>
+    <label>Status <select id="filtro-status"><option value="">Todos</option><option value="aguardando">Aguardando Revisão</option><option value="aprovado">Aprovado para Publicação Manual</option><option value="ajuste">Solicitar Ajuste</option></select></label>
+    <input id="busca" type="search" placeholder="Buscar slug, título, legenda, roteiro ou rota">
+    <label>Revisor <input id="input-revisor" type="text" placeholder="Revisor"></label>
+    <button id="btn-exportar-aprovacoes" type="button">Exportar aprovacoes-titular.json</button>
+    <button id="btn-importar-aprovacoes" type="button">Importar JSON</button>
+    <input id="input-importar" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<section id="resumo-executivo" hidden>
+  <h2>Resumo executivo por tenant</h2>
+  <p class="aviso">Gerado por <code>tools/executive_summary.py</code> · autoPublish: false · nenhuma acao e executada automaticamente.</p>
+  <table id="tabela-executiva">
+    <thead>
+      <tr>
+        <th>Tenant</th><th>Campanhas</th><th>Aprovadas</th><th>Pendentes</th><th>QA</th>
+        <th>Fadiga</th><th>Vitoria A/B</th><th>Pacotes</th><th>Reconciliados</th>
+        <th>Acoes</th><th>Relatorio</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+<main id="grid"></main>
+<p id="vazio" hidden>Nenhuma campanha corresponde aos filtros.</p>
+<div id="lightbox" hidden>
+  <button id="lightbox-fechar" type="button">Fechar</button>
+  <img id="lightbox-img" alt="Prévia ampliada">
+</div>
+<footer>Portal de Revisão gerado por <code>tools/review_dashboard.py</code> · Decisões persistem no <code>localStorage</code> (reviewPortal.aprovacoes.v2) e sincronizam via <code>/api/approvals</code> quando servido · Vídeos são servidos de <code>.workspace/archives/</code> (local por estação).</footer>
+<script id="portal-data" type="application/json">{
+  "schemaVersion": 1,
+  "generatedBy": "tools/review_dashboard.py",
+  "deliveriesRoot": "02-reels-shorts/deliveries",
+  "pacotesRoot": "04-legendas/pacotes-publicacao",
+  "archivesRoot": ".workspace/archives",
+  "autoPublish": false,
+  "totals": {
+    "tenants": 5,
+    "campaigns": 14
+  },
+  "tenants": [
+    {
+      "tenantId": "clinica-vital",
+      "brandName": "Clínica Vital",
+      "displayTitle": "CLINICA VITAL",
+      "monogram": "CV",
+      "domain": "clinicavital.com.br",
+      "tagline": "Organizacao de consultas e agenda clinica com clareza",
+      "palette": {
+        "primary": "#0EA5E9",
+        "secondary": "#14B8A6",
+        "accent": "#F59E0B",
+        "background": "#0B1324",
+        "surface": "#12203A",
+        "textPrimary": "#F1F5F9",
+        "textMuted": "#94A3B8"
+      },
+      "audioPolicy": {
+        "allowAudioTrack": false,
+        "ffmpegFlag": "-an",
+        "requireSrt": true,
+        "requireExternalNarration": true
+      },
+      "routeRules": {
+        "/avaliacao/[clinicId]": {
+          "surface": "public-booking",
+          "allowedResponsibilities": [
+            "identificacao-paciente-ficticia",
+            "escolha-procedimento",
+            "escolha-especialista",
+            "selecao-horario-avaliacao",
+            "confirmacao-avaliacao"
+          ],
+          "forbiddenResponsibilities": [
+            "tela-pagamento",
+            "cobranca-simulada",
+            "diagnostico-online",
+            "exposicao-prontuario",
+            "promessa-cura",
+            "envio-automatico-mensagem"
+          ]
+        },
+        "/gestor/consultas": {
+          "surface": "manager-agenda",
+          "allowedResponsibilities": [
+            "visualizacao-grade-consultas",
+            "filtro-especialista",
+            "filtro-status",
+            "busca-paciente",
+            "alteracao-manual-status"
+          ],
+          "forbiddenResponsibilities": [
+            "calculo-horarios-livres",
+            "exibicao-slots-disponiveis",
+            "tela-pagamento",
+            "prontuario-sensivel",
+            "namespace-e2e"
+          ]
+        }
+      },
+      "forbiddenClaims": [
+        "cura",
+        "cura clínica",
+        "cura clinica",
+        "cura garantida",
+        "promessa de cura",
+        "tratamento garantido",
+        "resultado garantido",
+        "resultado estético garantido",
+        "resultado estetico garantido",
+        "resultado imediato",
+        "tratamento sem dor garantido",
+        "sem dor garantida",
+        "diagnóstico online",
+        "diagnostico online",
+        "diagnóstico médico",
+        "diagnostico medico",
+        "diagnóstico odontológico",
+        "diagnostico odontologico",
+        "diagnóstico por mensagem",
+        "diagnostico por mensagem",
+        "antes e depois",
+        "fotos antes e depois",
+        "mensagem automática",
+        "mensagem automatica",
+        "mensagens automáticas",
+        "mensagens automaticas",
+        "mensagem automatizada",
+        "mensagens automatizadas",
+        "envio automático",
+        "envio automatico",
+        "confirmação automática",
+        "confirmacao automatica",
+        "whatsapp",
+        "sms",
+        "e-mail",
+        "email",
+        "lembrete automático",
+        "lembrete automatico",
+        "lembretes automáticos",
+        "lembretes automaticos",
+        "lembrete de 24 horas",
+        "lembrete 24h",
+        "24 horas",
+        "24h",
+        "redução de faltas",
+        "reducao de faltas",
+        "zero faltas",
+        "zero absenteísmo",
+        "zero absenteismo",
+        "absenteísmo zero",
+        "absenteismo zero",
+        "aumento de faturamento",
+        "aumento do faturamento",
+        "faturamento garantido",
+        "lucro garantido"
+      ],
+      "forbiddenUiElements": [
+        "checkout",
+        "pagamento",
+        "cobrança",
+        "cobranca",
+        "a pagar",
+        "cartão de crédito",
+        "cartao de credito",
+        "prontuário",
+        "prontuario",
+        "receita digital",
+        "receita médica",
+        "receita medica",
+        "fotos antes e depois",
+        "antes e depois",
+        "meu salão",
+        "meu salao",
+        "e2e",
+        "lorem ipsum"
+      ]
+    },
+    {
+      "tenantId": "estudio-flow",
+      "brandName": "Estúdio Flow",
+      "displayTitle": "ESTUDIO FLOW",
+      "monogram": "EF",
+      "domain": "estudioflow.com.br",
+      "tagline": "PILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS",
+      "palette": {
+        "primary": "#C86D51",
+        "secondary": "#6B8E78",
+        "accent": "#E6D5B8",
+        "background": "#1C1917",
+        "surface": "#292524",
+        "textPrimary": "#FAF7F2",
+        "textMuted": "#B8B0A4"
+      },
+      "audioPolicy": {
+        "allowAudioTrack": false,
+        "ffmpegFlag": "-an",
+        "requireSrt": true,
+        "requireExternalNarration": true
+      },
+      "routeRules": {
+        "/aulas/[studioId]": {
+          "surface": "public-booking",
+          "allowedResponsibilities": [
+            "identificacao-aluno-ficticia",
+            "escolha-modalidade",
+            "escolha-instrutor",
+            "calculo-horarios-livres",
+            "reserva-aula-experimental"
+          ],
+          "forbiddenResponsibilities": [
+            "tela-pagamento",
+            "cobranca-simulada",
+            "promessa-cura-clinica",
+            "envio-automatico-mensagem"
+          ]
+        },
+        "/gestor/turmas": {
+          "surface": "manager-agenda",
+          "allowedResponsibilities": [
+            "visualizacao-grade-turmas",
+            "filtro-instrutor-status",
+            "alteracao-manual-status"
+          ],
+          "forbiddenResponsibilities": [
+            "calculo-horarios-livres",
+            "exibicao-slots-disponiveis",
+            "tela-pagamento",
+            "namespace-e2e"
+          ]
+        }
+      },
+      "forbiddenClaims": [
+        "cura clínica",
+        "cura clinica",
+        "cura garantida",
+        "tratamento médico",
+        "tratamento medico",
+        "emagrecimento garantido",
+        "perda de peso garantida",
+        "resultado imediato",
+        "whatsapp",
+        "sms",
+        "lembrete",
+        "24 horas",
+        "24h",
+        "automático",
+        "automatico",
+        "automática",
+        "automatica",
+        "automatizado",
+        "automatizar",
+        "confirmação automática",
+        "confirmacao automatica",
+        "envio automático",
+        "envio automatico",
+        "redução de faltas",
+        "reducao de faltas",
+        "zero faltas",
+        "no-show"
+      ],
+      "forbiddenUiElements": [
+        "pagamento",
+        "cobrança",
+        "cobranca",
+        "a pagar",
+        "checkout",
+        "cartão de crédito",
+        "cartao de credito"
+      ]
+    },
+    {
+      "tenantId": "marca-salao",
+      "brandName": "Marca Salão",
+      "displayTitle": "MARCA SALAO",
+      "monogram": "MS",
+      "domain": "marcasalao.com.br",
+      "tagline": "AGENDAMENTO ONLINE E AGENDA DO SALAO",
+      "palette": {
+        "primary": "#F5C107",
+        "secondary": "#4F8CFF",
+        "accent": "#28B463",
+        "background": "#121620",
+        "surface": "#222C40",
+        "textPrimary": "#F5F7FA",
+        "textMuted": "#B4C0D2"
+      },
+      "audioPolicy": {
+        "allowAudioTrack": false,
+        "ffmpegFlag": "-an",
+        "requireSrt": true,
+        "requireExternalNarration": true
+      },
+      "routeRules": {
+        "/booking/[salonId]": {
+          "surface": "public-booking",
+          "allowedResponsibilities": [
+            "identificacao-cliente-ficticia",
+            "escolha-servico",
+            "escolha-profissional",
+            "calculo-horarios-livres",
+            "confirmacao-agendamento"
+          ],
+          "forbiddenResponsibilities": [
+            "tela-pagamento",
+            "cobranca-simulada",
+            "envio-automatico-mensagem"
+          ]
+        },
+        "/gestor/agenda": {
+          "surface": "manager-agenda",
+          "allowedResponsibilities": [
+            "visualizacao-agendamentos",
+            "filtro-profissional-status",
+            "alteracao-manual-status"
+          ],
+          "forbiddenResponsibilities": [
+            "calculo-horarios-livres",
+            "exibicao-slots-disponiveis",
+            "tela-pagamento",
+            "namespace-e2e"
+          ]
+        }
+      },
+      "forbiddenClaims": [
+        "whatsapp",
+        "sms",
+        "lembrete",
+        "24 horas",
+        "24h",
+        "automático",
+        "automatico",
+        "automática",
+        "automatica",
+        "automatizado",
+        "automatizar",
+        "confirmação automática",
+        "confirmacao automatica",
+        "envio automático",
+        "envio automatico",
+        "redução de faltas",
+        "reducao de faltas",
+        "zero faltas",
+        "no-show",
+        "aumento de faturamento",
+        "faturamento garantido",
+        "agenda sempre cheia",
+        "meu salão",
+        "meu salao"
+      ],
+      "forbiddenUiElements": [
+        "pagamento",
+        "cobrança",
+        "cobranca",
+        "a pagar",
+        "checkout",
+        "cartão de crédito",
+        "cartao de credito"
+      ]
+    },
+    {
+      "tenantId": "meu-salao",
+      "brandName": "Meu Salão",
+      "displayTitle": "MEU SALAO",
+      "monogram": "MS",
+      "domain": "meusalao.com.br",
+      "tagline": "GESTAO DE AGENDA E ATENDIMENTOS",
+      "palette": {
+        "primary": "#10B981",
+        "secondary": "#3B82F6",
+        "accent": "#F59E0B",
+        "background": "#0F172A",
+        "surface": "#1E293B",
+        "textPrimary": "#F8FAFC",
+        "textMuted": "#94A3B8"
+      },
+      "audioPolicy": {
+        "allowAudioTrack": false,
+        "ffmpegFlag": "-an",
+        "requireSrt": true,
+        "requireExternalNarration": true
+      },
+      "routeRules": {
+        "/booking/[salonId]": {
+          "surface": "public-booking",
+          "allowedResponsibilities": [
+            "identificacao-cliente-ficticia",
+            "escolha-servico",
+            "escolha-profissional",
+            "calculo-horarios-livres",
+            "confirmacao-agendamento"
+          ],
+          "forbiddenResponsibilities": [
+            "tela-pagamento",
+            "cobranca-simulada",
+            "envio-automatico-mensagem"
+          ]
+        },
+        "/gestor/agenda": {
+          "surface": "manager-agenda",
+          "allowedResponsibilities": [
+            "visualizacao-agendamentos",
+            "filtro-profissional-status",
+            "alteracao-manual-status"
+          ],
+          "forbiddenResponsibilities": [
+            "calculo-horarios-livres",
+            "exibicao-slots-disponiveis",
+            "tela-pagamento",
+            "namespace-e2e"
+          ]
+        }
+      },
+      "forbiddenClaims": [
+        "whatsapp",
+        "sms",
+        "lembrete",
+        "24 horas",
+        "24h",
+        "automático",
+        "automatico",
+        "automática",
+        "automatica",
+        "automatizado",
+        "automatizar",
+        "confirmação automática",
+        "confirmacao automatica",
+        "envio automático",
+        "envio automatico",
+        "redução de faltas",
+        "reducao de faltas",
+        "zero faltas",
+        "no-show",
+        "aumento de faturamento",
+        "faturamento garantido",
+        "agenda sempre cheia"
+      ],
+      "forbiddenUiElements": [
+        "pagamento",
+        "cobrança",
+        "cobranca",
+        "a pagar",
+        "checkout",
+        "cartão de crédito",
+        "cartao de credito"
+      ]
+    },
+    {
+      "tenantId": "multitrack-hub",
+      "brandName": "Multitrack Hub",
+      "displayTitle": "MULTITRACK HUB",
+      "monogram": "MH",
+      "domain": "multitrackhub.com.br",
+      "tagline": "CATALOGO, STEMS E RATEIOS ORGANIZADOS",
+      "palette": {
+        "primary": "#06B6D4",
+        "secondary": "#8B5CF6",
+        "accent": "#22C55E",
+        "background": "#090D16",
+        "surface": "#161F30",
+        "textPrimary": "#F1F5F9",
+        "textMuted": "#94A3B8"
+      },
+      "audioPolicy": {
+        "allowAudioTrack": true,
+        "ffmpegFlag": "-an",
+        "requireSrt": true,
+        "requireExternalNarration": false
+      },
+      "routeRules": {
+        "/": {
+          "surface": "public-catalog",
+          "allowedResponsibilities": [
+            "busca-catalogo-multitracks",
+            "visualizacao-stems-bpm-tom",
+            "direcionamento-site-oficial"
+          ],
+          "forbiddenResponsibilities": [
+            "configuracao-whatsapp-comercial",
+            "alteracao-marca-salao"
+          ]
+        },
+        "/rateios": {
+          "surface": "group-splits",
+          "allowedResponsibilities": [
+            "listagem-rateios-disponiveis",
+            "status-vagas-rateio",
+            "detalhes-faixas-inclusas"
+          ],
+          "forbiddenResponsibilities": [
+            "cobranca-automatica-externa",
+            "garantia-entrega-instantanea-sem-revisao"
+          ]
+        }
+      },
+      "forbiddenClaims": [
+        "whatsapp comercial",
+        "telefone comercial",
+        "faturamento garantido",
+        "lucro garantido",
+        "sem direitos autorais garantido",
+        "gratuito ilimitado",
+        "100% livre de licenciamento",
+        "download automatico ilimitado"
+      ],
+      "forbiddenUiElements": [
+        "whatsapp",
+        "telefone comercial",
+        "checkout simulado"
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "tenantId": "clinica-vital",
+      "slug": "camp-clinica-vital-002",
+      "campaignId": "CLINICA-VITAL-002",
+      "titulo": "Conheca o Clínica Vital",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-clinica-vital-002/camp-clinica-vital-002.mp4",
+        "sha256": "b795fbed2125b5647d30832c7c3a062fcf4bdb6f5fb4a3730a65e64f0f9a6938",
+        "bytes": 473376,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/camp-clinica-vital-002.srt",
+        "sha256": "41ee28cf56d86835fe6d1eee99ee1c51d1ab2da032704d9735677e97045b35cd",
+        "bytes": 504,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo organizar o retorno de pacientes na agenda?\n\n2\n00:00:04,000 --> 00:00:10,000\nA paciente escolhe o procedimento\ne a especialista.\n\n3\n00:00:10,000 --> 00:00:16,000\nO horário livre é escolhido na rota pública.\n\n4\n00:00:16,000 --> 00:00:21,000\nO retorno fica registrado com horário definido.\n\n5\n00:00:21,000 --> 00:00:26,000\nA recepção vê o retorno em /gestor/consultas.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça a agenda da Clínica Vital —\nclinicavital.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/camp-clinica-vital-002_narracao.txt",
+        "sha256": "1fc36ab2743d12d33bcd2370fe6cd9212fc58b40cb74111b3b536f8e89fa0a98",
+        "bytes": 893,
+        "text": "Roteiro de narracao - camp-clinica-vital-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nVeja como a Clínica Vital organiza o retorno de pacientes na agenda.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-procedimento\nNa rota pública /avaliacao, a paciente escolhe o procedimento e a especialista.\n\n[00:00:10,000 --> 00:00:16,000] cena-03-horario\nOs horários livres aparecem na rota pública e a paciente confirma a escolha.\n\n[00:00:16,000 --> 00:00:21,000] cena-04-registro\nO retorno da paciente fica registrado com horário definido.\n\n[00:00:21,000 --> 00:00:26,000] cena-05-recepcao\nNa visão /gestor/consultas, a recepção acompanha o retorno e atualiza o status manualmente.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça a organização da agenda da Clínica Vital em clinicavital.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/preview-storyboard.png",
+        "sha256": "bf4e8afda57b5429e526a22cf131e72be692d347974f6ff703d1b9799ea467b2",
+        "bytes": 618904,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/cover.png",
+        "sha256": "79e6b08ac101a8bf7bdcda9dc90883033d76e01d747a84717a01a76864cb8209",
+        "bytes": 247719
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-clinica-vital-002/preview-formats.png",
+        "sha256": "abe3122f05e3d254c04afe82b70fb9d7a2dd65ca864e253759e4b9f901a252ff",
+        "bytes": 161097
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-clinica-vital-002-1x1.mp4",
+          "sha256": "e41716ac441a9c66e9dd4c09442eafb6810be488f00f5aff5fc40d52dbf87d9c",
+          "bytes": 398279
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-clinica-vital-002-16x9.mp4",
+          "sha256": "18d29e4fb4144f820bcf558d3ff0b63765a4ba44706d7691529db6e6ea1038e4",
+          "bytes": 465338
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/instagram-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/youtube-shorts.md",
+          "text": "Clínica Vital — Organizacao de consultas e agenda clinica com clareza\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como organizar o retorno de pacientes na agenda?\n- 00:00:04,000 — A paciente escolhe o procedimento\ne a especialista.\n- 00:00:10,000 — O horário livre é escolhido na rota pública.\n- 00:00:16,000 — O retorno fica registrado com horário definido.\n- 00:00:21,000 — A recepção vê o retorno em /gestor/consultas.\n\nhttps://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/facebook-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-clinica-vital-002&utm_content=clinica-vital"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "clinica-vital",
+      "slug": "camp-saas-demo-clinica-vital-001",
+      "campaignId": "SAAS-DEMO-CLINICA-VITAL-001",
+      "titulo": "Conheca o Clínica Vital",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-clinica-vital-001/camp-saas-demo-clinica-vital-001.mp4",
+        "sha256": "74596cda29193704687f2682d227451698cb0e6b79c8ca444be9af80254ccd11",
+        "bytes": 498179,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/camp-saas-demo-clinica-vital-001.srt",
+        "sha256": "7ead3171cfd5b06365a1ee043caa416191d5d95a09e2886fd3e5182449a743cc",
+        "bytes": 606,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo organizar avaliações da clínica\nsem depender de troca de mensagens?\n\n2\n00:00:04,000 --> 00:00:10,000\nA paciente escolhe o procedimento\ne a especialista disponível.\n\n3\n00:00:10,000 --> 00:00:17,000\nSeleciona o horário livre\npara a avaliação e confirma o agendamento.\n\n4\n00:00:17,000 --> 00:00:20,000\nA avaliação fica agendada com horário definido.\n\n5\n00:00:20,000 --> 00:00:26,000\nA recepção acompanha a consulta de\nPatricia Monteiro em /gestor/consultas.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça a agenda clínica da Clínica Vital —\nclinicavital.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/camp-saas-demo-clinica-vital-001_narracao.txt",
+        "sha256": "f43449c4e67c87196158e349c91e336112e7426a43a3f72721e1305762554deb",
+        "bytes": 952,
+        "text": "Roteiro de narracao - camp-saas-demo-clinica-vital-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nConheça o fluxo da Clínica Vital, da marcação da avaliação até a agenda da recepção.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-escolha\nNa rota pública /avaliacao, a paciente escolhe o procedimento e a especialista.\n\n[00:00:10,000 --> 00:00:17,000] cena-03-confirma\nOs horários livres de avaliação aparecem na rota pública e a marcação é confirmada.\n\n[00:00:17,000 --> 00:00:20,000] cena-04-sucesso\nA marcação da avaliação é registrada e aparece na agenda da recepção.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-recepcao\nNa visão /gestor/consultas, a recepção vê a grade do dia e atualiza o status manualmente.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça a organização de consultas da Clínica Vital em clinicavital.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/preview-storyboard.png",
+        "sha256": "97610db3d36a45e6df3a47279100f8df02e79e74de19cb9a80d2b1c9432e1763",
+        "bytes": 760778,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/cover.png",
+        "sha256": "5d85415944e2ea31d7c549424bbed478046714e2ca9190a96a9178548e2bc452",
+        "bytes": 316524
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-001/preview-formats.png",
+        "sha256": "fa0f1ea6b6225fb44758ede402af820faa111d0653265a4d01a9451879e12f60",
+        "bytes": 187472
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-clinica-vital-001-1x1.mp4",
+          "sha256": "7612457883f2009d49bbd29f006247a7c8d6e10e69c981900175bd9c58c97a64",
+          "bytes": 439868
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-clinica-vital-001-16x9.mp4",
+          "sha256": "232c288b0c16f869fd1406256b616c047de216fb2e9a7f792b1a3f4faf3d378f",
+          "bytes": 502996
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/instagram-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/youtube-shorts.md",
+          "text": "Clínica Vital — Organizacao de consultas e agenda clinica com clareza\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como organizar avaliações da clínica\nsem depender de troca de mensagens?\n- 00:00:04,000 — A paciente escolhe o procedimento\ne a especialista disponível.\n- 00:00:10,000 — Seleciona o horário livre\npara a avaliação e confirma o agendamento.\n- 00:00:17,000 — A avaliação fica agendada com horário definido.\n- 00:00:20,000 — A recepção acompanha a consulta de\nPatricia Monteiro em /gestor/consultas.\n\nhttps://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/facebook-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-001&utm_content=clinica-vital"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "clinica-vital",
+      "slug": "camp-saas-demo-clinica-vital-002",
+      "campaignId": "SAAS-DEMO-CLINICA-VITAL-002",
+      "titulo": "Conheca o Clínica Vital",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-clinica-vital-002/camp-saas-demo-clinica-vital-002.mp4",
+        "sha256": "bc35c55121627fb2f35ae2441499ba181b48fcca7858d8baf87d42c21ba36a54",
+        "bytes": 586826,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/camp-saas-demo-clinica-vital-002.srt",
+        "sha256": "7ddaeecfced5e4abe475018e1af0e13d12ae32ac63591026a2780a9324afa303",
+        "bytes": 638,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo a recepção da clínica organiza\na agenda de consultas do dia?\n\n2\n00:00:04,000 --> 00:00:10,000\nA recepção abre a grade de consultas\ndo dia em /gestor/consultas.\n\n3\n00:00:10,000 --> 00:00:15,000\nO filtro por especialista mostra apenas\nas consultas da Dra. Camila Ferraz.\n\n4\n00:00:15,000 --> 00:00:20,000\nA recepção altera o status da consulta\nmanualmente, de Aguardando para Confirmado.\n\n5\n00:00:20,000 --> 00:00:26,000\nA busca por paciente localiza a\nconsulta de Luciana Farias na grade.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça a rotina de recepção da Clínica Vital —\nclinicavital.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/camp-saas-demo-clinica-vital-002_narracao.txt",
+        "sha256": "fdd487dd19a0efd621b396b824d08668af92cc11cce23495ca5fc6099de71491",
+        "bytes": 882,
+        "text": "Roteiro de narracao - camp-saas-demo-clinica-vital-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nVeja a rotina da recepção da Clínica Vital na agenda de consultas.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-grade\nEm /gestor/consultas, a recepção visualiza a grade de consultas do dia.\n\n[00:00:10,000 --> 00:00:15,000] cena-03-filtro\nA recepção filtra a grade por especialista para acompanhar cada profissional.\n\n[00:00:15,000 --> 00:00:20,000] cena-04-status\nO status é atualizado manualmente pela recepção, sem automação de envio.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-busca\nA recepção busca pelo nome da paciente e encontra a consulta na hora.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça a organização da recepção da Clínica Vital em clinicavital.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/preview-storyboard.png",
+        "sha256": "c14a433bd6b4ccb6d986e70d5b4d2f40a1d495da41b83ac04afd56bc72322362",
+        "bytes": 707261,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/cover.png",
+        "sha256": "34bc51bcf7ee0059827c3bcc8b8d84369ff2b9f8f9eca770253815dbe92f29de",
+        "bytes": 300176
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/clinica-vital/camp-saas-demo-clinica-vital-002/preview-formats.png",
+        "sha256": "84b83178e102a181cdb8c256375ddcd278e0ffa6e561ab1c33b13934cb3f269a",
+        "bytes": 178885
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-clinica-vital-002-1x1.mp4",
+          "sha256": "c24c2b655a728f4f4b8da4a119cd826daac697be6f535bdf73e679a24cf4b0c4",
+          "bytes": 503051
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-clinica-vital-002-16x9.mp4",
+          "sha256": "93a30e0316eaf82744bc16746c04310805c89363cb3604be026d991704c6fcdc",
+          "bytes": 626229
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/instagram-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/youtube-shorts.md",
+          "text": "Clínica Vital — Organizacao de consultas e agenda clinica com clareza\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como a recepção da clínica organiza\na agenda de consultas do dia?\n- 00:00:04,000 — A recepção abre a grade de consultas\ndo dia em /gestor/consultas.\n- 00:00:10,000 — O filtro por especialista mostra apenas\nas consultas da Dra. Camila Ferraz.\n- 00:00:15,000 — A recepção altera o status da consulta\nmanualmente, de Aguardando para Confirmado.\n- 00:00:20,000 — A busca por paciente localiza a\nconsulta de Luciana Farias na grade.\n\nhttps://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/facebook-reels.md",
+          "text": "Conheca o Clínica Vital\n\nOrganizacao de consultas e agenda clinica com clareza\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://clinicavital.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-clinica-vital-002&utm_content=clinica-vital"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "estudio-flow",
+      "slug": "camp-saas-demo-estudio-flow-001",
+      "campaignId": "SAAS-DEMO-ESTUDIO-FLOW-001",
+      "titulo": "Conheca o Estúdio Flow",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-estudio-flow-001/camp-saas-demo-estudio-flow-001.mp4",
+        "sha256": "fe6f1dd2e1b6b85d7befdcc09f6333dee18b6d0b137a3407a8ba00b17e92ae19",
+        "bytes": 438879,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/camp-saas-demo-estudio-flow-001.srt",
+        "sha256": "771a38c5c77e10cb38e6cb37ddf88592b7303b8e9b5290d4c501d6fed317be1a",
+        "bytes": 572,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo organizar reservas de aulas\nexperimentais no seu estúdio de Pilates?\n\n2\n00:00:04,000 --> 00:00:10,000\nA aluna escolhe a modalidade\ne a instrutora disponível.\n\n3\n00:00:10,000 --> 00:00:17,000\nSeleciona o horário livre na turma\ne confirma a reserva.\n\n4\n00:00:17,000 --> 00:00:20,000\nAula experimental reservada\ncom horário definido.\n\n5\n00:00:20,000 --> 00:00:26,000\nO gestor acompanha a reserva em /gestor/turmas\ncom status manual.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça a reserva de aulas no Estúdio Flow —\nestudioflow.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/camp-saas-demo-estudio-flow-001_narracao.txt",
+        "sha256": "476a19bac49333ab030d02975f57c612e75b234f6ee8d157ccc1801aa7f71760",
+        "bytes": 923,
+        "text": "Roteiro de narracao - camp-saas-demo-estudio-flow-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nConheça o fluxo organizado do Estúdio Flow, da reserva experimental à grade do estúdio.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-escolha\nNa rota pública /aulas, a aluna escolhe a modalidade de Pilates e a instrutora.\n\n[00:00:10,000 --> 00:00:17,000] cena-03-confirma\nOs horários livres são calculados em /aulas/[studioId] e a reserva é confirmada.\n\n[00:00:17,000 --> 00:00:20,000] cena-04-ponte\nA reserva fica registrada e visível imediatamente na grade do estúdio.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-salao-ve\nNa visão /gestor/turmas, a equipe visualiza a grade e atualiza o status manualmente.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça a organização de turmas do Estúdio Flow em estudioflow.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/preview-storyboard.png",
+        "sha256": "e389a0d3d0b107fd82cb05f502d5b03883e1007b401df0c3f6f51d7c7e5ac1cd",
+        "bytes": 625675,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/cover.png",
+        "sha256": "a32017f139a8dff59b6a0618c0f868852c3bc3b1dd0de15abd60fde58ff769cc",
+        "bytes": 271158
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-001/preview-formats.png",
+        "sha256": "bb967e07c25ab6b6dfed559f028f4604700bf05764680ae13f2a8fcc706f520b",
+        "bytes": 163538
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-estudio-flow-001-1x1.mp4",
+          "sha256": "d5e6c5c8ddff3ea791c96469e536279e97c0b5e2f35617da7e328676793435e3",
+          "bytes": 387716
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-estudio-flow-001-16x9.mp4",
+          "sha256": "2cc730fffc6cfc80347aed0916312010318ab73b0cfd7d642573aa81a23b4616",
+          "bytes": 446786
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/instagram-reels.md",
+          "text": "Conheca o Estúdio Flow\n\nPILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://estudioflow.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/youtube-shorts.md",
+          "text": "Estúdio Flow — PILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como organizar reservas de aulas\nexperimentais no seu estúdio de Pilates?\n- 00:00:04,000 — A aluna escolhe a modalidade\ne a instrutora disponível.\n- 00:00:10,000 — Seleciona o horário livre na turma\ne confirma a reserva.\n- 00:00:17,000 — Aula experimental reservada\ncom horário definido.\n- 00:00:20,000 — O gestor acompanha a reserva em /gestor/turmas\ncom status manual.\n\nhttps://estudioflow.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/facebook-reels.md",
+          "text": "Conheca o Estúdio Flow\n\nPILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://estudioflow.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-001&utm_content=estudio-flow"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "estudio-flow",
+      "slug": "camp-saas-demo-estudio-flow-002",
+      "campaignId": "SAAS-DEMO-ESTUDIO-FLOW-002",
+      "titulo": "Conheca o Estúdio Flow",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-estudio-flow-002/camp-saas-demo-estudio-flow-002.mp4",
+        "sha256": "9c5f094878986c8f3185e7109ec5342ffb06fb92d8df27dd18ee32380d308141",
+        "bytes": 460194,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/camp-saas-demo-estudio-flow-002.srt",
+        "sha256": "3421fdf8e63322d116f047dcc6af402b596c16ccbe95141144994ac6236e211f",
+        "bytes": 454,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo organizar a grade de turmas do dia?\n\n2\n00:00:04,000 --> 00:00:10,000\nA grade do dia aparece em /gestor/turmas.\n\n3\n00:00:10,000 --> 00:00:15,000\nO filtro mostra as turmas da Clara Nogueira.\n\n4\n00:00:15,000 --> 00:00:20,000\nO status muda de Aguardando para Confirmado.\n\n5\n00:00:20,000 --> 00:00:26,000\nA busca localiza Andréia Silveira na grade.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça a grade em estudioflow.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/camp-saas-demo-estudio-flow-002_narracao.txt",
+        "sha256": "edaf9602a4e65cfe9730dceb7efe032abda2de206708f3a4ad619dfd20843d63",
+        "bytes": 802,
+        "text": "Roteiro de narracao - camp-saas-demo-estudio-flow-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nVeja a rotina da equipe do Estúdio Flow na grade de turmas.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-grade\nEm /gestor/turmas, a equipe visualiza a grade de turmas do dia.\n\n[00:00:10,000 --> 00:00:15,000] cena-03-filtro\nO filtro por instrutora destaca as aulas da Clara Nogueira.\n\n[00:00:15,000 --> 00:00:20,000] cena-04-status\nA presença e o status são atualizados manualmente pela equipe.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-busca\nA busca pelo nome localiza a aluna na grade do dia.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça a organização da grade do Estúdio Flow em estudioflow.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/preview-storyboard.png",
+        "sha256": "edbef0c4944f0613e02ce8f6d4cac094839e5bdd5363e2a48029a7b779074c1b",
+        "bytes": 513172,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/cover.png",
+        "sha256": "a79f44c21cc6af295337cc9e06ca72cd390464dd2a88ef783932a5aea3e06205",
+        "bytes": 198839
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/estudio-flow/camp-saas-demo-estudio-flow-002/preview-formats.png",
+        "sha256": "861b51f53dadc0586a7624f0e1f805fda34b8eb123b920aff9564650091ff7a0",
+        "bytes": 132836
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-estudio-flow-002-1x1.mp4",
+          "sha256": "5eb9a2247847721b4437704a76bdbefcb55d8d76d9049ff71104ff1664ef5e16",
+          "bytes": 366419
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-estudio-flow-002-16x9.mp4",
+          "sha256": "d80047ed8409b7c13337397b4e6d7574a48ccf57faa7a287d7720d993387646b",
+          "bytes": 426532
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/instagram-reels.md",
+          "text": "Conheca o Estúdio Flow\n\nPILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://estudioflow.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/youtube-shorts.md",
+          "text": "Estúdio Flow — PILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como organizar a grade de turmas do dia?\n- 00:00:04,000 — A grade do dia aparece em /gestor/turmas.\n- 00:00:10,000 — O filtro mostra as turmas da Clara Nogueira.\n- 00:00:15,000 — O status muda de Aguardando para Confirmado.\n- 00:00:20,000 — A busca localiza Andréia Silveira na grade.\n\nhttps://estudioflow.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/facebook-reels.md",
+          "text": "Conheca o Estúdio Flow\n\nPILATES E BEM-ESTAR COM HORARIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://estudioflow.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://estudioflow.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-estudio-flow-002&utm_content=estudio-flow"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "marca-salao",
+      "slug": "camp-saas-demo-marca-salao-001",
+      "campaignId": "SAAS-DEMO-MARCA-SALAO-001",
+      "titulo": "Conheca o Marca Salão",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-marca-salao-001/camp-saas-demo-marca-salao-001.mp4",
+        "sha256": "12a096152dc170b16bdd7d40f4bbb93309a137c9420f065e6f5946d62716a35d",
+        "bytes": 449830,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/camp-saas-demo-marca-salao-001.srt",
+        "sha256": "14b560ff6667789c892acad515aa6625c7fb0b47e5cbbf1587c2f07bc7710ff8",
+        "bytes": 496,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo um horário escolhido pela\ncliente chega à agenda do salão?\n\n2\n00:00:04,000 --> 00:00:10,000\nA cliente escolhe o serviço e o profissional.\n\n3\n00:00:10,000 --> 00:00:17,000\nSeleciona o horário disponível e confirma.\n\n4\n00:00:17,000 --> 00:00:20,000\nAgendamento realizado.\n\n5\n00:00:20,000 --> 00:00:26,000\nO mesmo atendimento aparece na agenda do salão.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça o agendamento online no Marca Salão —\nmarcasalao.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/camp-saas-demo-marca-salao-001_narracao.txt",
+        "sha256": "5399ea58058cec2551f8f9843ed1c1196d337400bcbe1d561162014cba4bc36d",
+        "bytes": 906,
+        "text": "Roteiro de narracao - camp-saas-demo-marca-salao-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nConheça o fluxo conectado do Marca Salão, do horário escolhido pela cliente à agenda do salão.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-escolha\nNa rota pública /booking, a cliente escolhe o serviço e o profissional.\n\n[00:00:10,000 --> 00:00:17,000] cena-03-confirma\nOs horários livres são calculados em /booking/[salonId] e a cliente confirma o agendamento.\n\n[00:00:17,000 --> 00:00:20,000] cena-04-ponte\nO agendamento é realizado e fica visível na agenda do salão.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-salao-ve\nNa visão do gestor /gestor/agenda, o atendimento aparece com status manual.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça o agendamento online no Marca Salão, marcasalao.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/preview-storyboard.png",
+        "sha256": "676a58f6040fa2ea0550275d24de8185dd8ca2cb1a60a406cc66ffc076cd44e5",
+        "bytes": 674781,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/cover.png",
+        "sha256": "d2636e4e61f7a8a6d49235096539fd64c7b5d09df1cd6e63cd27ead2c9a94983",
+        "bytes": 301174
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-marca-salao-001/preview-formats.png",
+        "sha256": "499186a8a6c4d4e4cd8a0b7c11f9b2248a2737c454e462430480667148964122",
+        "bytes": 198084
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-marca-salao-001-1x1.mp4",
+          "sha256": "45653132aee7963007f2096fa90ddc79f01faf0da2c9322996eb8919defcc14f",
+          "bytes": 410131
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-marca-salao-001-16x9.mp4",
+          "sha256": "8a8c27dd1593d5a54e9aa4c948823158f268a9595c9e451a96478d0ec240b681",
+          "bytes": 481406
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/instagram-reels.md",
+          "text": "Conheca o Marca Salão\n\nAGENDAMENTO ONLINE E AGENDA DO SALAO\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://marcasalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/youtube-shorts.md",
+          "text": "Marca Salão — AGENDAMENTO ONLINE E AGENDA DO SALAO\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como um horário escolhido pela\ncliente chega à agenda do salão?\n- 00:00:04,000 — A cliente escolhe o serviço e o profissional.\n- 00:00:10,000 — Seleciona o horário disponível e confirma.\n- 00:00:17,000 — Agendamento realizado.\n- 00:00:20,000 — O mesmo atendimento aparece na agenda do salão.\n\nhttps://marcasalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/facebook-reels.md",
+          "text": "Conheca o Marca Salão\n\nAGENDAMENTO ONLINE E AGENDA DO SALAO\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://marcasalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-marca-salao-001&utm_content=marca-salao"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "marca-salao",
+      "slug": "camp-saas-demo-ns001-agenda-001",
+      "campaignId": "SAAS-DEMO-NS001-AGENDA-001",
+      "titulo": "Conheca o Marca Salão",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-ns001-agenda-001/camp-saas-demo-ns001-agenda-001.mp4",
+        "sha256": "af5e9c5952b52575810971598947fd6be0415b1dd64d48342998637468189a2d",
+        "bytes": 585051,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/camp-saas-demo-ns001-agenda-001.srt",
+        "sha256": "85a7ce46d868677c581b2829627cb7f64a80f0f80a47a656c4fc775be91f21e8",
+        "bytes": 584,
+        "text": "1\n00:00:00,000 --> 00:00:05,000\nVocê consegue visualizar os\nagendamentos do seu salão com clareza?\n\n2\n00:00:05,000 --> 00:00:11,000\nTodos os atendimentos do dia\nreunidos na agenda do salão.\n\n3\n00:00:11,000 --> 00:00:17,000\nFiltre por profissional ou por status\npara localizar um atendimento.\n\n4\n00:00:17,000 --> 00:00:23,000\nA equipe acompanha cada atendimento\ne atualiza o status manualmente.\n\n5\n00:00:23,000 --> 00:00:27,000\nNa hora da dúvida,\nlocalize o atendimento pelo nome do cliente.\n\n6\n00:00:27,000 --> 00:00:30,000\nConheça a agenda do Marca Salão —\nmarcasalao.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/camp-saas-demo-ns001-agenda-001_narracao.txt",
+        "sha256": "ad925a6784c6a7baf59c5be095e94f152e35788598294fdab2f3b3d17d4382a7",
+        "bytes": 958,
+        "text": "Roteiro de narracao - camp-saas-demo-ns001-agenda-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:05,000] cena-01-hook\nVocê consegue visualizar os agendamentos do seu salão com clareza? Acompanhe o dia na agenda do Marca Salão.\n\n[00:00:05,000 --> 00:00:11,000] cena-02-visao-do-dia\nNa rota /gestor/agenda, todos os atendimentos do dia ficam reunidos em uma única tela.\n\n[00:00:11,000 --> 00:00:17,000] cena-03-filtros\nUse os filtros por profissional e por status para localizar um atendimento na agenda.\n\n[00:00:17,000 --> 00:00:23,000] cena-04-status-manual\nDurante o dia, a equipe acompanha cada atendimento e atualiza o status manualmente.\n\n[00:00:23,000 --> 00:00:27,000] cena-05-busca-cliente\nNa hora da dúvida, localize o atendimento pelo nome do cliente na agenda do salão.\n\n[00:00:27,000 --> 00:00:30,000] cena-06-cta\nConheça a agenda do Marca Salão, marcasalao.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/preview-storyboard.png",
+        "sha256": "837c7f251c4c96616d2611045b5437686533e6da29d96d2cb6a6a677d466e8aa",
+        "bytes": 731518,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/cover.png",
+        "sha256": "74ec7611a1e88eb7c10cecb89859bb416e8272162edff078c52121081abc1ff2",
+        "bytes": 311220
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/marca-salao/camp-saas-demo-ns001-agenda-001/preview-formats.png",
+        "sha256": "88732e10b1071f779b41385dd34a61098eadfec159679e676b8d453ce969382c",
+        "bytes": 202162
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-ns001-agenda-001-1x1.mp4",
+          "sha256": "e63a3e27cb97562c197cbe7dc6a24bb57481e0ddae4ecc2729ff6ae89d7fbd49",
+          "bytes": 528193
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-ns001-agenda-001-16x9.mp4",
+          "sha256": "49159fbead9e857cdfcbef88aef8b3c7f6b65b95a561065ca3cf3b71fb1bd436",
+          "bytes": 655604
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/instagram-reels.md",
+          "text": "Conheca o Marca Salão\n\nAGENDAMENTO ONLINE E AGENDA DO SALAO\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://marcasalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/youtube-shorts.md",
+          "text": "Marca Salão — AGENDAMENTO ONLINE E AGENDA DO SALAO\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Você consegue visualizar os\nagendamentos do seu salão com clareza?\n- 00:00:05,000 — Todos os atendimentos do dia\nreunidos na agenda do salão.\n- 00:00:11,000 — Filtre por profissional ou por status\npara localizar um atendimento.\n- 00:00:17,000 — A equipe acompanha cada atendimento\ne atualiza o status manualmente.\n- 00:00:23,000 — Na hora da dúvida,\nlocalize o atendimento pelo nome do cliente.\n\nhttps://marcasalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/facebook-reels.md",
+          "text": "Conheca o Marca Salão\n\nAGENDAMENTO ONLINE E AGENDA DO SALAO\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://marcasalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://marcasalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-ns001-agenda-001&utm_content=marca-salao"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "meu-salao",
+      "slug": "camp-meu-salao-002",
+      "campaignId": "MEU-SALAO-002",
+      "titulo": "Conheca o Meu Salão",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-meu-salao-002/camp-meu-salao-002.mp4",
+        "sha256": "9a0bd3acc0a8939b2dd9d316bd6475dc59d0f07be59816018c2abab93d89171d",
+        "bytes": 432075,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/camp-meu-salao-002.srt",
+        "sha256": "7755e7a7379e6cd3205ac46340f69d8490a3d30b4a1a8a891cef43abd5388f4b",
+        "bytes": 499,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nVeja a vitrine pública\ne a rotina interna do salão.\n\n2\n00:00:04,000 --> 00:00:10,000\nNa vitrine pública, a cliente escolhe o serviço.\n\n3\n00:00:10,000 --> 00:00:16,000\nA cliente confirma o horário\nescolhido na vitrine.\n\n4\n00:00:16,000 --> 00:00:22,000\nNa agenda interna,\na equipe vê o dia em uma tela.\n\n5\n00:00:22,000 --> 00:00:27,000\nO status de cada atendimento é atualizado à mão.\n\n6\n00:00:27,000 --> 00:00:30,000\nConheça o Meu Salão — meusalao.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/camp-meu-salao-002_narracao.txt",
+        "sha256": "39b9b74f4f35b4101bb07de2036ad6a3ad65522c443f2ef044093155382f78db",
+        "bytes": 885,
+        "text": "Roteiro de narracao - camp-meu-salao-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nVeja a diferença entre a vitrine pública de horários e a rotina interna da equipe.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-vitrine-escolha\nNa vitrine pública /booking, a cliente escolhe o serviço e o profissional.\n\n[00:00:10,000 --> 00:00:16,000] cena-03-vitrine-confirma\nA cliente confirma o horário escolhido na vitrine pública.\n\n[00:00:16,000 --> 00:00:22,000] cena-04-interna-abertura\nNa rota /gestor/agenda, a equipe acompanha os atendimentos do dia em uma tela.\n\n[00:00:22,000 --> 00:00:27,000] cena-05-interna-status\nA equipe atualiza o status de cada atendimento manualmente em /gestor/agenda.\n\n[00:00:27,000 --> 00:00:30,000] cena-06-cta\nConheça a agenda do Meu Salão em meusalao.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/preview-storyboard.png",
+        "sha256": "bdb4049324ae76fd060cf407a97f4cee9e27bbc374bf3f3f1117f14b63ec2c48",
+        "bytes": 613390,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/cover.png",
+        "sha256": "0b963bba3fc6cc0197a3c17e9db19a66a21d57db08fe267e71d7043725b63f05",
+        "bytes": 220919
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-meu-salao-002/preview-formats.png",
+        "sha256": "858e6bb1f42ebbf0b1450727a2434f12f823ee9ab98575d448efa5e66166ce98",
+        "bytes": 147380
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-meu-salao-002-1x1.mp4",
+          "sha256": "87ec20b05fb176b64599869452e9fbc583d6a5e5a9be1b9daf00aa0c55a85dba",
+          "bytes": 409939
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-meu-salao-002-16x9.mp4",
+          "sha256": "b3cccf7c7b59a9c824927f3b40a2121b9f72291b0444c4b218f74b6a1f7a166a",
+          "bytes": 499170
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/instagram-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-meu-salao-002&utm_content=meu-salao\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-meu-salao-002&utm_content=meu-salao"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/youtube-shorts.md",
+          "text": "Meu Salão — GESTAO DE AGENDA E ATENDIMENTOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Veja a vitrine pública\ne a rotina interna do salão.\n- 00:00:04,000 — Na vitrine pública, a cliente escolhe o serviço.\n- 00:00:10,000 — A cliente confirma o horário\nescolhido na vitrine.\n- 00:00:16,000 — Na agenda interna,\na equipe vê o dia em uma tela.\n- 00:00:22,000 — O status de cada atendimento é atualizado à mão.\n\nhttps://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-meu-salao-002&utm_content=meu-salao\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-meu-salao-002&utm_content=meu-salao"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/facebook-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-meu-salao-002&utm_content=meu-salao\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-meu-salao-002&utm_content=meu-salao"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "meu-salao",
+      "slug": "camp-saas-demo-meu-salao-001",
+      "campaignId": "SAAS-DEMO-MEU-SALAO-001",
+      "titulo": "Conheca o Meu Salão",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-meu-salao-001/camp-saas-demo-meu-salao-001.mp4",
+        "sha256": "922e99024680466d841ee68fbc93e2f54943ebba7df8c210bd7651a0dc78b0aa",
+        "bytes": 423205,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/camp-saas-demo-meu-salao-001.srt",
+        "sha256": "bd04bd659a960000565161a8d3368c6802e84641e456bcd3339dd5aaa0685898",
+        "bytes": 492,
+        "text": "1\n00:00:00,000 --> 00:00:04,000\nComo um horário escolhido pela\ncliente chega à agenda do salão?\n\n2\n00:00:04,000 --> 00:00:10,000\nA cliente escolhe o serviço e o profissional.\n\n3\n00:00:10,000 --> 00:00:17,000\nSeleciona o horário disponível e confirma.\n\n4\n00:00:17,000 --> 00:00:20,000\nAgendamento realizado.\n\n5\n00:00:20,000 --> 00:00:26,000\nO mesmo atendimento aparece na agenda do salão.\n\n6\n00:00:26,000 --> 00:00:30,000\nConheça o agendamento online no Meu Salão —\nmeusalao.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/camp-saas-demo-meu-salao-001_narracao.txt",
+        "sha256": "304d4a93157f8ef09fc094417f21d657a2c0b0567a8c701b41bc2fa8265d60a7",
+        "bytes": 898,
+        "text": "Roteiro de narracao - camp-saas-demo-meu-salao-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:04,000] cena-01-hook\nConheça o fluxo conectado do Meu Salão, do horário escolhido pela cliente à agenda do salão.\n\n[00:00:04,000 --> 00:00:10,000] cena-02-escolha\nNa rota pública /booking, a cliente escolhe o serviço e o profissional.\n\n[00:00:10,000 --> 00:00:17,000] cena-03-confirma\nOs horários livres são calculados em /booking/[salonId] e a cliente confirma o agendamento.\n\n[00:00:17,000 --> 00:00:20,000] cena-04-ponte\nO agendamento é realizado e fica visível na agenda do salão.\n\n[00:00:20,000 --> 00:00:26,000] cena-05-salao-ve\nNa visão do gestor /gestor/agenda, o atendimento aparece com status manual.\n\n[00:00:26,000 --> 00:00:30,000] cena-06-cta\nConheça o agendamento online no Meu Salão, meusalao.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/preview-storyboard.png",
+        "sha256": "8447b3f80a7b2d07052908359e7ab5a34a58259cc3fccfbc5ad9039115998bca",
+        "bytes": 649672,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/cover.png",
+        "sha256": "b872ea20b55f1c77d8a79ed4fd55de9fff33265619d628f730f8a2069b5c0b83",
+        "bytes": 293060
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-001/preview-formats.png",
+        "sha256": "f37e95bef0810f2a823592d06d190d52b7be2c64f74e56e4785e9132030a6ae4",
+        "bytes": 187578
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-meu-salao-001-1x1.mp4",
+          "sha256": "f5f42e2c575af75e214494ca8acc680d2ce81b21bab7c9059a2abc7c624488e5",
+          "bytes": 377281
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-meu-salao-001-16x9.mp4",
+          "sha256": "7c468159bab2799fd14747ca6620bec3c1e38b519fb419d70f9121e64c3f0e95",
+          "bytes": 444942
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/instagram-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/youtube-shorts.md",
+          "text": "Meu Salão — GESTAO DE AGENDA E ATENDIMENTOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como um horário escolhido pela\ncliente chega à agenda do salão?\n- 00:00:04,000 — A cliente escolhe o serviço e o profissional.\n- 00:00:10,000 — Seleciona o horário disponível e confirma.\n- 00:00:17,000 — Agendamento realizado.\n- 00:00:20,000 — O mesmo atendimento aparece na agenda do salão.\n\nhttps://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/facebook-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-001&utm_content=meu-salao"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "meu-salao",
+      "slug": "camp-saas-demo-meu-salao-002",
+      "campaignId": "SAAS-DEMO-MEU-SALAO-002",
+      "titulo": "Conheca o Meu Salão",
+      "preset": "saas-demo",
+      "politicaAudio": "-an",
+      "audioStreams": 0,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 6,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-saas-demo-meu-salao-002/camp-saas-demo-meu-salao-002.mp4",
+        "sha256": "78b2be1358626fa0a099a16ba7ca4f28194375caf3c70b05cf0a88e6ce4cdc66",
+        "bytes": 513906,
+        "audioStreams": 0,
+        "audioCodec": null,
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-002/camp-saas-demo-meu-salao-002.srt",
+        "sha256": "2c2babf3abc64ed5fb0b4728ddfbf461a0e1c4f4381572a26280fb67730be5f7",
+        "bytes": 573,
+        "text": "1\n00:00:00,000 --> 00:00:05,000\nComo a equipe acompanha os\natendimentos do dia no Meu Salão?\n\n2\n00:00:05,000 --> 00:00:11,000\nO dia da equipe começa\ncom todos os atendimentos em uma tela.\n\n3\n00:00:11,000 --> 00:00:17,000\nCada profissional acompanha os\npróprios atendimentos na agenda.\n\n4\n00:00:17,000 --> 00:00:23,000\nA equipe atualiza o status de\ncada atendimento durante o dia.\n\n5\n00:00:23,000 --> 00:00:27,000\nDo primeiro ao último atendimento,\na rotina fica registrada na agenda.\n\n6\n00:00:27,000 --> 00:00:30,000\nConheça a agenda do Meu Salão — meusalao.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-002/camp-saas-demo-meu-salao-002_narracao.txt",
+        "sha256": "1d05c23c8c48566fc3de547b1a94127b0e62d44523f9f8b6d9f3f6bca1a465eb",
+        "bytes": 896,
+        "text": "Roteiro de narracao - camp-saas-demo-meu-salao-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:05,000] cena-01-hook\nVeja como a equipe acompanha os atendimentos do dia na agenda do Meu Salão.\n\n[00:00:05,000 --> 00:00:11,000] cena-02-abertura-do-dia\nNa rota /gestor/agenda, o dia da equipe começa com todos os atendimentos reunidos em uma tela.\n\n[00:00:11,000 --> 00:00:17,000] cena-03-equipe\nCada profissional encontra os próprios atendimentos na agenda do salão.\n\n[00:00:17,000 --> 00:00:23,000] cena-04-status-manual\nDurante o dia, a equipe atualiza o status de cada atendimento manualmente.\n\n[00:00:23,000 --> 00:00:27,000] cena-05-fim-do-dia\nDo primeiro ao último atendimento, a rotina do dia fica registrada na agenda.\n\n[00:00:27,000 --> 00:00:30,000] cena-06-cta\nConheça a agenda do Meu Salão, meusalao.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-002/preview-storyboard.png",
+        "sha256": "8cc577e1cf1c662f82cefb40f5020afd536bcbb9be219e18677147b7e7e1b244",
+        "bytes": 674337,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-002/cover.png",
+        "sha256": "3b69337c68df9670defa7b4c7e08aada1491e81d05d080342ea6e217058efcab",
+        "bytes": 283264
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/meu-salao/camp-saas-demo-meu-salao-002/preview-formats.png",
+        "sha256": "c9bf40cbfd8db112b0e26510a29a7c8a4340e611cfd874c8acffc3b1b4cdf683",
+        "bytes": 176561
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-saas-demo-meu-salao-002-1x1.mp4",
+          "sha256": "218b987df95a0879a66368d30670a435fe17f1156f0ea677204645e19e09b00a",
+          "bytes": 460102
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-saas-demo-meu-salao-002-16x9.mp4",
+          "sha256": "b466b32956232ebfee18697935cd2ef897ad2695dae9745b89ed5898fbb4af3a",
+          "bytes": 546022
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/instagram-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://meusalao.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/youtube-shorts.md",
+          "text": "Meu Salão — GESTAO DE AGENDA E ATENDIMENTOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Como a equipe acompanha os\natendimentos do dia no Meu Salão?\n- 00:00:05,000 — O dia da equipe começa\ncom todos os atendimentos em uma tela.\n- 00:00:11,000 — Cada profissional acompanha os\npróprios atendimentos na agenda.\n- 00:00:17,000 — A equipe atualiza o status de\ncada atendimento durante o dia.\n- 00:00:23,000 — Do primeiro ao último atendimento,\na rotina fica registrada na agenda.\n\nhttps://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao\n\nAssista ate o fim e acesse o link na descricao\n\n#MarcaSalao #AgendamentoOnline #Shorts",
+          "utmUrl": "https://meusalao.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/facebook-reels.md",
+          "text": "Conheca o Meu Salão\n\nGESTAO DE AGENDA E ATENDIMENTOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://meusalao.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-saas-demo-meu-salao-002&utm_content=meu-salao"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "multitrack-hub",
+      "slug": "camp-multitrack-hub-002",
+      "campaignId": "MULTITRACK-HUB-002",
+      "titulo": "Conheca o Multitrack Hub",
+      "preset": "shorts-completo",
+      "politicaAudio": "AAC",
+      "audioStreams": 1,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 5,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-multitrack-hub-002/camp-multitrack-hub-002.mp4",
+        "sha256": "078d1cf73026e60cae395b128564af509582d49c54df876f3ad4df525968d436",
+        "bytes": 424520,
+        "audioStreams": 1,
+        "audioCodec": "aac",
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/camp-multitrack-hub-002.srt",
+        "sha256": "78f2338f792ac83410f434bc12d1efae869c650fe567003cb5fbefc890172fa1",
+        "bytes": 423,
+        "text": "1\n00:00:00,000 --> 00:00:06,000\nCada sessão reúne stems\ne entregas técnicas organizadas.\n\n2\n00:00:06,000 --> 00:00:15,000\nHorizonte Vivo: 124 BPM e nove stems separados.\n\n3\n00:00:15,000 --> 00:00:21,000\nAs entregas técnicas mantêm WAV 48 kHz\ne 24 bits.\n\n4\n00:00:21,000 --> 00:00:27,000\nEm /rateios,\nveja faixas inclusas e vagas do pacote.\n\n5\n00:00:27,000 --> 00:00:30,000\nConheça os projetos em multitrackhub.com.br.\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/camp-multitrack-hub-002_narracao.txt",
+        "sha256": "4d3f8032c927998c8d83ad54e3ae0d271b36cdc1e34ff3db803f8455543f54bd",
+        "bytes": 722,
+        "text": "Roteiro de narracao - camp-multitrack-hub-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:06,000] cena-01-hook\nCada sessão do Multitrack Hub reúne stems e entregas técnicas organizadas.\n\n[00:00:06,000 --> 00:00:15,000] cena-02-projetos\nHorizonte Vivo traz 124 BPM e nove stems separados por instrumento.\n\n[00:00:15,000 --> 00:00:21,000] cena-03-entregas\nAs entregas técnicas mantêm o padrão WAV 48 kHz e 24 bits.\n\n[00:00:21,000 --> 00:00:27,000] cena-04-rateios\nNa rota /rateios, confira as faixas inclusas e as vagas do pacote.\n\n[00:00:27,000 --> 00:00:30,000] cena-05-cta\nConheça os projetos e as entregas técnicas em multitrackhub.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/preview-storyboard.png",
+        "sha256": "d9a00dbbd4a8dd0da11d8878a28d5eaf52f03542e9bf52fd3c097806e71f5d32",
+        "bytes": 535728,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/cover.png",
+        "sha256": "8a0b45df647e19029d1a000b9b89d3e8022f9cf7c91b1337c88d779e80347b34",
+        "bytes": 227533
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-multitrack-hub-002/preview-formats.png",
+        "sha256": "af06d4e859d59a51ef98c49f3328637e809e2dac670cca6537abc4656de66866",
+        "bytes": 129101
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-multitrack-hub-002-1x1.mp4",
+          "sha256": "1cfec650caa0a3c8319130b4844ef04a62915e62fb853a10ee89e003e73988d8",
+          "bytes": 371064
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-multitrack-hub-002-16x9.mp4",
+          "sha256": "511a1e03c9adf555ef1de8b18693294516d9cdaec0ee8c3e0938409b7ca6e234",
+          "bytes": 413130
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/instagram-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/youtube-shorts.md",
+          "text": "Multitrack Hub — CATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Cada sessão reúne stems\ne entregas técnicas organizadas.\n- 00:00:06,000 — Horizonte Vivo: 124 BPM e nove stems separados.\n- 00:00:15,000 — As entregas técnicas mantêm WAV 48 kHz\ne 24 bits.\n- 00:00:21,000 — Em /rateios,\nveja faixas inclusas e vagas do pacote.\n- 00:00:27,000 — Conheça os projetos em multitrackhub.com.br.\n\nhttps://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub\n\nAssista ate o fim e acesse o link na descricao\n\n#MultitrackHub #Shorts #Stems #Rateios",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/facebook-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-multitrack-hub-002&utm_content=multitrack-hub"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "multitrack-hub",
+      "slug": "camp-shorts-completo-multitrack-001",
+      "campaignId": "SHORTS-COMPLETO-MULTITRACK-001",
+      "titulo": "Conheca o Multitrack Hub",
+      "preset": "shorts-completo",
+      "politicaAudio": "AAC",
+      "audioStreams": 1,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 5,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-shorts-completo-multitrack-001/camp-shorts-completo-multitrack-001.mp4",
+        "sha256": "5b5d44a0b208f35d632744d0e95d6eb1cbd2063b0c003f44f297f6f647b87d8f",
+        "bytes": 352456,
+        "audioStreams": 1,
+        "audioCodec": "aac",
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-completo-multitrack-001/camp-shorts-completo-multitrack-001.srt",
+        "sha256": "88c9f93934efe07ad195c8225fb66b6f48dc407ec1e2b55a8a7ac2e8f76a4582",
+        "bytes": 444,
+        "text": "1\n00:00:00,000 --> 00:00:07,000\nCatalogo,\nstems e rateios organizados no Multitrack Hub.\n\n2\n00:00:07,000 --> 00:00:15,000\nTrês projetos\ncom stems organizados por instrumento.\n\n3\n00:00:15,000 --> 00:00:21,000\nMultitrack Hub em números:\nprojetos, stems e rateios.\n\n4\n00:00:21,000 --> 00:00:27,000\nParticipe dos rateios de faixas\ncom cota a partir de R$ 24,90.\n\n5\n00:00:27,000 --> 00:00:30,000\nConheça o Multitrack Hub — multitrackhub.com.br\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-completo-multitrack-001/camp-shorts-completo-multitrack-001_narracao.txt",
+        "sha256": "71afbf1558edf21f66553d6aba60c34517344f86738d590e2afcbc9fb04e16f1",
+        "bytes": 743,
+        "text": "Roteiro de narracao - camp-shorts-completo-multitrack-001\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:07,000] cena-01-hook\nConheça o catálogo de projetos, stems e rateios do Multitrack Hub.\n\n[00:00:07,000 --> 00:00:15,000] cena-02-catalogo\nTrês projetos no catálogo, cada um com BPM, tom e stems prontos para baixar.\n\n[00:00:15,000 --> 00:00:21,000] cena-03-metricas\nVeja os números do Multitrack Hub: projetos, stems e rateios disponíveis.\n\n[00:00:21,000 --> 00:00:27,000] cena-04-rateios\nParticipe dos rateios de faixas com cota a partir de R$ 24,90 no Multitrack Hub.\n\n[00:00:27,000 --> 00:00:30,000] cena-05-cta\nConheça o Multitrack Hub, multitrackhub.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-completo-multitrack-001/preview-storyboard.png",
+        "sha256": "67319770f306773e738a72f90d532c293a6a25d35e7527e8bd7271039dbe0700",
+        "bytes": 506984,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-completo-multitrack-001/cover.png",
+        "sha256": "0c78ac098b06dc5df7080607d7db8fd207d4d29b693f59f989dcc68923d5b742",
+        "bytes": 214732
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-completo-multitrack-001/preview-formats.png",
+        "sha256": "f597fe825dfec00925d31ca979e00c6b22fb06381a286171d88eacde726df54b",
+        "bytes": 128999
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-shorts-completo-multitrack-001-1x1.mp4",
+          "sha256": "75e3a396c7673ec7a57c97276e44ab7f39d5261ace8bd524d9d4ffb3a7eb946b",
+          "bytes": 301340
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-shorts-completo-multitrack-001-16x9.mp4",
+          "sha256": "cd0cde3f3f112eb73d71ed9fdaaae3c11efef290ca5a7402ab681091f02fe292",
+          "bytes": 322913
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/instagram-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/youtube-shorts.md",
+          "text": "Multitrack Hub — CATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Catalogo,\nstems e rateios organizados no Multitrack Hub.\n- 00:00:07,000 — Três projetos\ncom stems organizados por instrumento.\n- 00:00:15,000 — Multitrack Hub em números:\nprojetos, stems e rateios.\n- 00:00:21,000 — Participe dos rateios de faixas\ncom cota a partir de R$ 24,90.\n- 00:00:27,000 — Conheça o Multitrack Hub — multitrackhub.com.br\n\nhttps://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub\n\nAssista ate o fim e acesse o link na descricao\n\n#MultitrackHub #Shorts #Stems #Rateios",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/facebook-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-completo-multitrack-001&utm_content=multitrack-hub"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "multitrack-hub",
+      "slug": "camp-shorts-rateios-002",
+      "campaignId": "SHORTS-RATEIOS-MULTITRACK-002",
+      "titulo": "Conheca o Multitrack Hub",
+      "preset": "shorts-completo",
+      "politicaAudio": "AAC",
+      "audioStreams": 1,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 5,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-shorts-rateios-002/camp-shorts-rateios-002.mp4",
+        "sha256": "f364e281cb5729061c1343fdf958fdd6829c4e559493e7d32f5258c681eb1109",
+        "bytes": 354015,
+        "audioStreams": 1,
+        "audioCodec": "aac",
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-rateios-002/camp-shorts-rateios-002.srt",
+        "sha256": "daeb5d71ef29ce8be3a21844ca1a72e6341d935a307a3eed0049b9ba0da58791",
+        "bytes": 516,
+        "text": "1\n00:00:00,000 --> 00:00:07,000\nRateios organizados por faixas,\ncotas e vagas no Multitrack Hub.\n\n2\n00:00:07,000 --> 00:00:15,000\nCada rateio mostra faixas inclusas,\ncota por faixa e vagas restantes.\n\n3\n00:00:15,000 --> 00:00:21,000\nStatus de cada rateio: aberto,\nvagas restantes e cota a partir de R$ 24,90.\n\n4\n00:00:21,000 --> 00:00:27,000\nPacote Louvor Contemporaneo\ne Sessao Acustica com faixas e cotas claras.\n\n5\n00:00:27,000 --> 00:00:30,000\nAbra a secao Rateios no site oficial:\nmultitrackhub.com.br/rateios.\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-rateios-002/camp-shorts-rateios-002_narracao.txt",
+        "sha256": "570a33fda5d10ff6cb839d2fa7b5717b2e6ae56d4d988c239100f9d7bd60c952",
+        "bytes": 825,
+        "text": "Roteiro de narracao - camp-shorts-rateios-002\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:07,000] cena-01-hook\nVeja os rateios de multitracks organizados por faixas, cotas e vagas no Multitrack Hub.\n\n[00:00:07,000 --> 00:00:15,000] cena-02-rateios\nCada rateio mostra as faixas inclusas, a cota por faixa e as vagas restantes.\n\n[00:00:15,000 --> 00:00:21,000] cena-03-metricas\nAcompanhe o status de cada rateio, com vagas restantes e cota a partir de vinte e quatro reais e noventa centavos.\n\n[00:00:21,000 --> 00:00:27,000] cena-04-rateios\nDois rateios no catalogo: Pacote Louvor Contemporaneo e Sessao Acustica, com faixas e cotas claras.\n\n[00:00:27,000 --> 00:00:30,000] cena-05-cta\nAbra a secao Rateios no site oficial, multitrackhub.com.br/rateios.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-rateios-002/preview-storyboard.png",
+        "sha256": "54364d28640bccdc225ebf2bacd4c4cc3793f654ce8c974f8108816fb867675f",
+        "bytes": 510322,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-rateios-002/cover.png",
+        "sha256": "7d234c1d472d7fddc264520a1d2513bfc816d76cce0fdb2a942061cd8d83b078",
+        "bytes": 231801
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-rateios-002/preview-formats.png",
+        "sha256": "3cd154b34b71a755e94f35ebe32e11abf9d60dd45745dda2efd22773c95192ad",
+        "bytes": 135932
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-shorts-rateios-002-1x1.mp4",
+          "sha256": "551c8527c481bfddda414edbc73f6734299e4bd9db21a9750c1f758fe3a9f9d1",
+          "bytes": 303954
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-shorts-rateios-002-16x9.mp4",
+          "sha256": "95ac82b9bf027c0252a1bc8fcf9f38c7a2aaa1594c15cf7f7d83bb8bf7df324c",
+          "bytes": 311185
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/instagram-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/youtube-shorts.md",
+          "text": "Multitrack Hub — CATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Rateios organizados por faixas,\ncotas e vagas no Multitrack Hub.\n- 00:00:07,000 — Cada rateio mostra faixas inclusas,\ncota por faixa e vagas restantes.\n- 00:00:15,000 — Status de cada rateio: aberto,\nvagas restantes e cota a partir de R$ 24,90.\n- 00:00:21,000 — Pacote Louvor Contemporaneo\ne Sessao Acustica com faixas e cotas claras.\n- 00:00:27,000 — Abra a secao Rateios no site oficial:\nmultitrackhub.com.br/rateios.\n\nhttps://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub\n\nAssista ate o fim e acesse o link na descricao\n\n#MultitrackHub #Shorts #Stems #Rateios",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/facebook-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-rateios-002&utm_content=multitrack-hub"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    },
+    {
+      "tenantId": "multitrack-hub",
+      "slug": "camp-shorts-stems-workflow-003",
+      "campaignId": "SHORTS-STEMS-WORKFLOW-MULTITRACK-003",
+      "titulo": "Conheca o Multitrack Hub",
+      "preset": "shorts-completo",
+      "politicaAudio": "AAC",
+      "audioStreams": 1,
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 30.0
+      },
+      "scenes": 5,
+      "video": {
+        "archiveRelPath": ".workspace/archives/camp-shorts-stems-workflow-003/camp-shorts-stems-workflow-003.mp4",
+        "sha256": "155eb9fe8fb08d46bdf66d66611b98d828d7104834471c3d1b5666b3246575b4",
+        "bytes": 446175,
+        "audioStreams": 1,
+        "audioCodec": "aac",
+        "variants": [
+          "9x16",
+          "1x1",
+          "16x9"
+        ]
+      },
+      "srt": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/camp-shorts-stems-workflow-003.srt",
+        "sha256": "901df302c3e8db10ca46387f0047a2d4645d808f9637f4f175ea4ff715a81e93",
+        "bytes": 488,
+        "text": "1\n00:00:00,000 --> 00:00:06,000\nCada projeto traz stems Click,\nGuide e banda separados por instrumento.\n\n2\n00:00:06,000 --> 00:00:15,000\nStems Click, Guide, Drums,\nBass e harmonicos prontos para baixar.\n\n3\n00:00:15,000 --> 00:00:21,000\nDo Click e Guide a banda completa:\nstems sincronizados por projeto.\n\n4\n00:00:21,000 --> 00:00:27,000\nOrganize Click, Guide\ne banda na ordem certa de edicao e mixagem.\n\n5\n00:00:27,000 --> 00:00:30,000\nConheca os stems disponiveis:\nmultitrackhub.com.br.\n"
+      },
+      "narracao": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/camp-shorts-stems-workflow-003_narracao.txt",
+        "sha256": "00a866f508f85b114b42a848bb1b9384255dc8d1a0e5665318efd363be0cb79b",
+        "bytes": 759,
+        "text": "Roteiro de narracao - camp-shorts-stems-workflow-003\nVideo com suporte a legendas; texto para ferramenta externa, organizado por cena e tempos.\n\n[00:00:00,000 --> 00:00:06,000] cena-01-hook\nCada projeto do Multitrack Hub traz stems Click, Guide e banda separados por instrumento.\n\n[00:00:06,000 --> 00:00:15,000] cena-02-catalogo\nStems Click, Guide, Drums, Bass e harmonicos prontos para baixar em cada projeto.\n\n[00:00:15,000 --> 00:00:21,000] cena-03-metricas\nDo Click e Guide a banda completa: stems sincronizados por projeto.\n\n[00:00:21,000 --> 00:00:27,000] cena-04-catalogo\nOrganize Click, Guide e banda na ordem certa de edicao e mixagem.\n\n[00:00:27,000 --> 00:00:30,000] cena-05-cta\nConheca os stems disponiveis no site oficial, multitrackhub.com.br.\n"
+      },
+      "storyboard": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/preview-storyboard.png",
+        "sha256": "8d2b9777d0f36f42ef5cc06c4ffbfb193e8f0d4a5e99a1176e01fbd9baa87a55",
+        "bytes": 570636,
+        "timestampsSeconds": [
+          2.0,
+          8.0,
+          16.0,
+          24.0
+        ]
+      },
+      "cover": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/cover.png",
+        "sha256": "3a5f80da46334cbdd4c7c30986824b623e47a6a7b5e93f978f357d887d480e86",
+        "bytes": 240727
+      },
+      "formats": {
+        "relPath": "02-reels-shorts/deliveries/multitrack-hub/camp-shorts-stems-workflow-003/preview-formats.png",
+        "sha256": "6ce7d31fba91506d054578ada877e03b7e5ce91169ef20bcdb5e2e7bd060a233",
+        "bytes": 134705
+      },
+      "derivatives": [
+        {
+          "variant": "1x1",
+          "path": "derivatives/camp-shorts-stems-workflow-003-1x1.mp4",
+          "sha256": "dda2b9afb177fe0ceb981b3b6770dd798043cf35d1c58bf5bbaf87169d6f0885",
+          "bytes": 383287
+        },
+        {
+          "variant": "16x9",
+          "path": "derivatives/camp-shorts-stems-workflow-003-16x9.mp4",
+          "sha256": "51d585fc07b52612b892280906b3491d04fb0a11da111d3923e9c22b2e4ed772",
+          "bytes": 421761
+        }
+      ],
+      "copies": {
+        "instagram": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/instagram-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgendamento online, agenda do salao e profissionais a poucos toques.\n\nhttps://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub\n\nConheca o sistema — link na bio\n\n#MarcaSalao #AgendamentoOnline #AgendaDoSalao",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=instagram&utm_medium=reels&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub"
+        },
+        "youtube": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/youtube-shorts.md",
+          "text": "Multitrack Hub — CATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nDescubra como organizar a agenda do seu salao em poucos minutos.\n\nCapitulos:\n- 00:00:00,000 — Cada projeto traz stems Click,\nGuide e banda separados por instrumento.\n- 00:00:06,000 — Stems Click, Guide, Drums,\nBass e harmonicos prontos para baixar.\n- 00:00:15,000 — Do Click e Guide a banda completa:\nstems sincronizados por projeto.\n- 00:00:21,000 — Organize Click, Guide\ne banda na ordem certa de edicao e mixagem.\n- 00:00:27,000 — Conheca os stems disponiveis:\nmultitrackhub.com.br.\n\nhttps://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub\n\nAssista ate o fim e acesse o link na descricao\n\n#MultitrackHub #Shorts #Stems #Rateios",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=youtube&utm_medium=shorts&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub"
+        },
+        "facebook": {
+          "relPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/facebook-reels.md",
+          "text": "Conheca o Multitrack Hub\n\nCATALOGO, STEMS E RATEIOS ORGANIZADOS\n\nAgende cortes, escovas, hidratacoes e muito mais direto pela agenda online.\n\nhttps://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub\n\nAcesse pelo link da descricao\n\n#MarcaSalao #AgendamentoOnline #Reels",
+          "utmUrl": "https://multitrackhub.com.br/?utm_source=facebook&utm_medium=reels&utm_campaign=camp-shorts-stems-workflow-003&utm_content=multitrack-hub"
+        }
+      },
+      "pacote": {
+        "checklistRelPath": "04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/checklist-publicacao.json",
+        "guardrailsAudited": true,
+        "guardrailStatus": {
+          "srt": "ok",
+          "narration": "ok",
+          "srt_violations": [],
+          "narration_violations": []
+        },
+        "autoPublish": false
+      }
+    }
+  ],
+  "executiveSummary": {
+    "reportsDir": ".workspace/reports",
+    "generatedBy": "tools/executive_summary.py",
+    "autoPublish": false,
+    "byTenant": [
+      {
+        "tenantId": "clinica-vital",
+        "brandName": "Clínica Vital",
+        "status": "ausente",
+        "reportPath": ".workspace/reports/clinica-vital/relatorio-executivo-clinica-vital.json",
+        "markdownPath": ".workspace/reports/clinica-vital/relatorio-executivo-clinica-vital.md",
+        "generatedAt": null,
+        "week": null,
+        "campaigns": 3,
+        "byStatus": null,
+        "qaOk": null,
+        "fatigueAlerts": null,
+        "abWinRatePct": null,
+        "bundlesTotal": null,
+        "bundlesVerified": null,
+        "reconciliados": null,
+        "actions": null
+      },
+      {
+        "tenantId": "estudio-flow",
+        "brandName": "Estúdio Flow",
+        "status": "ausente",
+        "reportPath": ".workspace/reports/estudio-flow/relatorio-executivo-estudio-flow.json",
+        "markdownPath": ".workspace/reports/estudio-flow/relatorio-executivo-estudio-flow.md",
+        "generatedAt": null,
+        "week": null,
+        "campaigns": 2,
+        "byStatus": null,
+        "qaOk": null,
+        "fatigueAlerts": null,
+        "abWinRatePct": null,
+        "bundlesTotal": null,
+        "bundlesVerified": null,
+        "reconciliados": null,
+        "actions": null
+      },
+      {
+        "tenantId": "marca-salao",
+        "brandName": "Marca Salão",
+        "status": "ausente",
+        "reportPath": ".workspace/reports/marca-salao/relatorio-executivo-marca-salao.json",
+        "markdownPath": ".workspace/reports/marca-salao/relatorio-executivo-marca-salao.md",
+        "generatedAt": null,
+        "week": null,
+        "campaigns": 2,
+        "byStatus": null,
+        "qaOk": null,
+        "fatigueAlerts": null,
+        "abWinRatePct": null,
+        "bundlesTotal": null,
+        "bundlesVerified": null,
+        "reconciliados": null,
+        "actions": null
+      },
+      {
+        "tenantId": "meu-salao",
+        "brandName": "Meu Salão",
+        "status": "ausente",
+        "reportPath": ".workspace/reports/meu-salao/relatorio-executivo-meu-salao.json",
+        "markdownPath": ".workspace/reports/meu-salao/relatorio-executivo-meu-salao.md",
+        "generatedAt": null,
+        "week": null,
+        "campaigns": 3,
+        "byStatus": null,
+        "qaOk": null,
+        "fatigueAlerts": null,
+        "abWinRatePct": null,
+        "bundlesTotal": null,
+        "bundlesVerified": null,
+        "reconciliados": null,
+        "actions": null
+      },
+      {
+        "tenantId": "multitrack-hub",
+        "brandName": "Multitrack Hub",
+        "status": "ausente",
+        "reportPath": ".workspace/reports/multitrack-hub/relatorio-executivo-multitrack-hub.json",
+        "markdownPath": ".workspace/reports/multitrack-hub/relatorio-executivo-multitrack-hub.md",
+        "generatedAt": null,
+        "week": null,
+        "campaigns": 4,
+        "byStatus": null,
+        "qaOk": null,
+        "fatigueAlerts": null,
+        "abWinRatePct": null,
+        "bundlesTotal": null,
+        "bundlesVerified": null,
+        "reconciliados": null,
+        "actions": null
+      }
+    ]
+  }
+}</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("portal-data").textContent);
+const SERVIDO = location.protocol === "http:" || location.protocol === "https:";
+const LS_KEY = "reviewPortal.aprovacoes.v2";
+const DECISOES = {
+  aguardando: "Aguardando Revisão",
+  aprovado: "Aprovado para Publicação Manual",
+  ajuste: "Solicitar Ajuste"
+};
+const ABAS = [
+  ["srt", "Legenda .srt"],
+  ["narracao", "Narração"],
+  ["instagram", "Instagram"],
+  ["youtube", "YouTube"],
+  ["facebook", "Facebook"],
+  ["guardrails", "Guardrails & Hashes"]
+];
+
+function normalizar(texto) {
+  return String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      if (k === "class") { node.className = attrs[k]; }
+      else if (k === "text") { node.textContent = attrs[k]; }
+      else if (k.indexOf("on") === 0) { node.addEventListener(k.slice(2), attrs[k]); }
+      else { node.setAttribute(k, attrs[k]); }
+    });
+  }
+  (children || []).forEach(function (ch) { node.appendChild(ch); });
+  return node;
+}
+
+function carregarEstado() {
+  try {
+    const st = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    if (st && typeof st === "object") { return st; }
+  } catch (e) { /* estado corrompido: recomeca vazio */ }
+  return {};
+}
+function salvarEstado(estado) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(estado)); }
+  catch (e) { /* localStorage indisponivel: segue sem persistencia */ }
+}
+function chaveCampanha(c) { return c.tenantId + "/" + c.slug; }
+function hashesAtuais(c) {
+  return {
+    video: c.video.sha256,
+    srt: c.srt.sha256,
+    narracao: c.narracao.sha256,
+    storyboard: c.storyboard.sha256
+  };
+}
+function hashesValidos(valor) {
+  if (!valor || typeof valor !== "object" || Array.isArray(valor)) { return null; }
+  const limpo = {};
+  Object.keys(valor).forEach(function (k) {
+    if (typeof valor[k] === "string") { limpo[k] = valor[k]; }
+  });
+  return Object.keys(limpo).length ? limpo : null;
+}
+function estadoCampanha(c) {
+  const item = (carregarEstado().campanhas || {})[chaveCampanha(c)];
+  return {
+    decisao: item && DECISOES[item.decisao] ? item.decisao : "aguardando",
+    locucaoExternaConferida: !!(item && item.locucaoExternaConferida),
+    observacoes: item && item.observacoes ? item.observacoes : "",
+    updatedAt: item && typeof item.updatedAt === "string" ? item.updatedAt : "",
+    hashes: hashesValidos(item && item.hashes)
+  };
+}
+function avaliarStale(c) {
+  const e = estadoCampanha(c);
+  if (e.decisao !== "aprovado" || !e.hashes) { return { stale: false, changed: [] }; }
+  const atuais = hashesAtuais(c);
+  const mudados = [];
+  Object.keys(e.hashes).forEach(function (chave) {
+    if (atuais[chave] && atuais[chave] !== e.hashes[chave]) { mudados.push(chave); }
+  });
+  return { stale: mudados.length > 0, changed: mudados };
+}
+function registrar(c, campo, valor) {
+  const estado = carregarEstado();
+  estado.campanhas = estado.campanhas || {};
+  const chave = chaveCampanha(c);
+  const item = estado.campanhas[chave] || { decisao: "aguardando", locucaoExternaConferida: false, observacoes: "" };
+  item[campo] = valor;
+  item.updatedAt = new Date().toISOString();
+  if (campo === "decisao") {
+    if (valor === "aprovado") { item.hashes = hashesAtuais(c); }
+    else { delete item.hashes; }
+  }
+  estado.campanhas[chave] = item;
+  salvarEstado(estado);
+  agendarSync();
+  atualizarPainel();
+}
+function registrarRevisor(nome) {
+  const estado = carregarEstado();
+  estado.revisor = nome;
+  salvarEstado(estado);
+  agendarSync();
+}
+
+function docAprovacoes() {
+  const estado = carregarEstado();
+  const campanhas = DATA.campaigns.map(function (c) {
+    const e = estadoCampanha(c);
+    const item = {
+      tenantId: c.tenantId,
+      slug: c.slug,
+      campaignId: c.campaignId,
+      preset: c.preset,
+      politicaAudio: c.politicaAudio,
+      decisao: e.decisao,
+      locucaoExternaConferida: e.locucaoExternaConferida,
+      observacoes: e.observacoes,
+      hashes: e.hashes || hashesAtuais(c)
+    };
+    if (e.updatedAt) { item.updatedAt = e.updatedAt; }
+    return item;
+  });
+  const resumo = { totalCampanhas: campanhas.length, aprovadas: 0, ajustes: 0, pendentes: 0 };
+  campanhas.forEach(function (k) {
+    if (k.decisao === "aprovado") { resumo.aprovadas += 1; }
+    else if (k.decisao === "ajuste") { resumo.ajustes += 1; }
+    else { resumo.pendentes += 1; }
+  });
+  return {
+    schemaVersion: 2,
+    arquivo: "aprovacoes-titular.json",
+    origem: "05-review-portal",
+    exportadoEm: new Date().toISOString(),
+    revisor: typeof estado.revisor === "string" ? estado.revisor : "",
+    resumo: resumo,
+    campanhas: campanhas
+  };
+}
+
+let syncTimer = null;
+function agendarSync() {
+  if (!SERVIDO) { return; }
+  if (syncTimer) { clearTimeout(syncTimer); }
+  syncTimer = setTimeout(sincronizar, 800);
+}
+function sincronizar() {
+  if (!SERVIDO) { return; }
+  fetch("/api/approvals", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(docAprovacoes())
+  }).catch(function () { /* servidor fora do ar: localStorage segue como fonte */ });
+}
+
+function exportarAprovacoes() {
+  const blob = new Blob([JSON.stringify(docAprovacoes(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "aprovacoes-titular.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+function importarAprovacoes(arquivo) {
+  const leitor = new FileReader();
+  leitor.onload = function () {
+    let doc = null;
+    try { doc = JSON.parse(String(leitor.result)); }
+    catch (e) { window.alert("Arquivo nao e um JSON valido."); return; }
+    if (!doc || typeof doc !== "object" || !Array.isArray(doc.campanhas)) {
+      window.alert("Documento sem a lista de campanhas.");
+      return;
+    }
+    const estado = carregarEstado();
+    estado.campanhas = estado.campanhas || {};
+    if (typeof doc.revisor === "string") {
+      estado.revisor = doc.revisor;
+      document.getElementById("input-revisor").value = doc.revisor;
+    }
+    doc.campanhas.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      const alvo = DATA.campaigns.filter(function (c) {
+        return c.tenantId === item.tenantId && c.slug === item.slug;
+      })[0];
+      if (!alvo) { return; }
+      const importado = {
+        decisao: DECISOES[item.decisao] ? item.decisao : "aguardando",
+        locucaoExternaConferida: !!item.locucaoExternaConferida,
+        observacoes: typeof item.observacoes === "string" ? item.observacoes : "",
+        hashes: hashesValidos(item.hashes)
+      };
+      if (typeof item.updatedAt === "string") { importado.updatedAt = item.updatedAt; }
+      estado.campanhas[chaveCampanha(alvo)] = importado;
+    });
+    salvarEstado(estado);
+    agendarSync();
+    render();
+  };
+  leitor.readAsText(arquivo);
+}
+
+function urlStoryboard(c) {
+  return SERVIDO ? "/media/storyboard/" + c.tenantId + "/" + c.slug : "../" + c.storyboard.relPath;
+}
+function urlCover(c) {
+  return SERVIDO ? "/media/cover/" + c.tenantId + "/" + c.slug : "../" + c.cover.relPath;
+}
+function urlFormats(c) {
+  return SERVIDO ? "/media/formats/" + c.tenantId + "/" + c.slug : "../" + c.formats.relPath;
+}
+function urlVideo(c, variante) {
+  return "/media/video/" + c.tenantId + "/" + c.slug + "/" + variante;
+}
+
+function copiar(texto, botao) {
+  function concluido() {
+    const antigo = botao.textContent;
+    botao.textContent = "Copiado!";
+    setTimeout(function () { botao.textContent = antigo; }, 1500);
+  }
+  function alternativa() {
+    const ta = document.createElement("textarea");
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); concluido(); }
+    catch (e) { window.prompt("Copie manualmente:", texto); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(concluido).catch(alternativa);
+  } else { alternativa(); }
+}
+function blocosSrt(texto) {
+  const blocos = [];
+  String(texto || "").replace(/\r\n/g, "\n").split(/\n\s*\n/).forEach(function (bruto) {
+    const linhas = bruto.split("\n").filter(function (l) { return l.trim() !== ""; });
+    if (linhas.length >= 2) {
+      blocos.push({ numero: linhas[0], tempo: linhas[1], texto: linhas.slice(2).join("\n") });
+    }
+  });
+  return blocos;
+}
+
+function painelGuardrails(c) {
+  const tenant = DATA.tenants.filter(function (t) { return t.tenantId === c.tenantId; })[0] || {};
+  const painel = el("div", { class: "aba-conteudo" });
+  painel.appendChild(el("strong", { text: "Rotas autorizadas" }));
+  const rotas = el("ul", { class: "guardrails-lista" });
+  Object.keys(tenant.routeRules || {}).forEach(function (rota) {
+    rotas.appendChild(el("li", { text: rota }));
+  });
+  painel.appendChild(rotas);
+  painel.appendChild(el("strong", { text: "Claims bloqueados" }));
+  const claims = el("ul", { class: "guardrails-lista" });
+  (tenant.forbiddenClaims || []).forEach(function (claim) {
+    claims.appendChild(el("li", { text: claim }));
+  });
+  painel.appendChild(claims);
+  painel.appendChild(el("p", {
+    class: "nota",
+    text: "autoPublish: " + (c.pacote && c.pacote.autoPublish ? "true" : "false")
+      + " · guardrailsAudited: " + (c.pacote && c.pacote.guardrailsAudited ? "true" : "false")
+  }));
+  painel.appendChild(el("strong", { text: "Hashes SHA-256" }));
+  [["video", c.video.sha256], ["srt", c.srt.sha256], ["narracao", c.narracao.sha256], ["storyboard", c.storyboard.sha256]].forEach(function (par) {
+    painel.appendChild(el("div", { class: "hash-linha", text: par[0] + ": " + par[1] }));
+  });
+  const aprovacao = estadoCampanha(c);
+  if (aprovacao.decisao === "aprovado" && aprovacao.hashes) {
+    const integridade = avaliarStale(c);
+    if (integridade.stale) {
+      painel.appendChild(el("p", {
+        class: "alerta",
+        text: "APROVAÇÃO STALE: hashes divergentes do manifesto atual ("
+          + integridade.changed.join(", ") + "). Reaprove a campanha antes de empacotar."
+      }));
+    } else {
+      painel.appendChild(el("p", {
+        class: "nota",
+        text: "Aprovação íntegra: hashes da aprovação conferem com o manifesto atual."
+      }));
+    }
+    if (aprovacao.updatedAt) {
+      painel.appendChild(el("p", { class: "nota", text: "Aprovação registrada em " + aprovacao.updatedAt }));
+    }
+    Object.keys(aprovacao.hashes).forEach(function (chave) {
+      painel.appendChild(el("div", { class: "hash-linha", text: "aprovado/" + chave + ": " + aprovacao.hashes[chave] }));
+    });
+  }
+  return painel;
+}
+
+function painelAba(c, aba) {
+  if (aba === "guardrails") { return painelGuardrails(c); }
+  const painel = el("div", { class: "aba-conteudo" });
+  if (aba === "srt") {
+    blocosSrt(c.srt.text).forEach(function (b) {
+      const bloco = el("div", { class: "srt-bloco" });
+      bloco.appendChild(el("div", { class: "srt-tempo", text: "#" + b.numero + " · " + b.tempo }));
+      bloco.appendChild(el("div", { class: "srt-texto", text: b.texto }));
+      painel.appendChild(bloco);
+    });
+    const botaoSrt = el("button", { type: "button", text: "Copiar Texto" });
+    botaoSrt.addEventListener("click", function () { copiar(c.srt.text, botaoSrt); });
+    painel.appendChild(el("div", { class: "linha-acoes" }, [botaoSrt]));
+    return painel;
+  }
+  if (aba === "narracao") {
+    const botaoNarr = el("button", { type: "button", text: "Copiar Texto" });
+    botaoNarr.addEventListener("click", function () { copiar(c.narracao.text, botaoNarr); });
+    painel.appendChild(el("pre", { text: c.narracao.text }));
+    painel.appendChild(el("div", { class: "linha-acoes" }, [botaoNarr]));
+    return painel;
+  }
+  const copy = c.copies ? c.copies[aba] : null;
+  if (!copy || !copy.text) {
+    painel.appendChild(el("p", { class: "nota", text: "Pacote de publicação não gerado para esta campanha." }));
+    return painel;
+  }
+  if (copy.utmUrl) {
+    painel.appendChild(el("div", { class: "utm-box", text: "URL UTM: " + copy.utmUrl }));
+  }
+  painel.appendChild(el("pre", { text: copy.text }));
+  const botaoCopy = el("button", { type: "button", text: "Copiar Copy" });
+  botaoCopy.addEventListener("click", function () { copiar(copy.text, botaoCopy); });
+  const acoes = el("div", { class: "linha-acoes" }, [
+    el("span", { class: "contador", text: copy.text.length + " caracteres" }),
+    botaoCopy
+  ]);
+  if (copy.utmUrl) {
+    const botaoUrl = el("button", { type: "button", text: "Copiar URL UTM" });
+    botaoUrl.addEventListener("click", function () { copiar(copy.utmUrl, botaoUrl); });
+    acoes.appendChild(botaoUrl);
+    acoes.appendChild(el("a", { href: copy.utmUrl, target: "_blank", rel: "noopener", text: copy.utmUrl }));
+  }
+  painel.appendChild(acoes);
+  return painel;
+}
+
+function abrirLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").hidden = false;
+}
+function fecharLightbox() {
+  document.getElementById("lightbox").hidden = true;
+  document.getElementById("lightbox-img").src = "";
+}
+
+function card(c) {
+  const tenant = DATA.tenants.filter(function (t) { return t.tenantId === c.tenantId; })[0] || { palette: {} };
+  const cardEl = el("article", { class: "card" });
+  cardEl.style.setProperty("--c-primary", (tenant.palette && tenant.palette.primary) || "#1f6feb");
+
+  const chipStatus = el("span", { class: "chip status aguardando" });
+  const chipStale = el("span", { class: "chip stale", text: "HASH DIVERGENTE (STALE)" });
+  chipStale.hidden = true;
+  function atualizarChip() {
+    const e = estadoCampanha(c);
+    chipStatus.textContent = DECISOES[e.decisao];
+    chipStatus.className = "chip status " + e.decisao;
+    const integridade = avaliarStale(c);
+    chipStale.hidden = !integridade.stale;
+    if (integridade.stale) {
+      chipStale.title = "Hashes divergentes: " + integridade.changed.join(", ");
+    }
+  }
+
+  const cabecalho = el("div", { class: "card-head" }, [
+    el("div", { class: "monogram", text: tenant.monogram || "" }),
+    el("div", { class: "card-titulo" }, [
+      el("strong", { text: c.titulo }),
+      el("span", { text: c.slug + " · " + (tenant.domain || "") })
+    ]),
+    el("span", { class: "chip", text: c.preset }),
+    el("span", { class: "chip", text: c.format.width + "x" + c.format.height + " @ " + c.format.fps + "fps · " + c.format.duration + "s · " + c.scenes + " cenas" }),
+    el("span", {
+      class: "chip " + (c.politicaAudio === "AAC" ? "audio-aac" : "audio-an"),
+      text: c.politicaAudio === "AAC" ? "ÁUDIO AAC" : "SEM ÁUDIO (-an)"
+    }),
+    chipStatus,
+    chipStale
+  ]);
+  atualizarChip();
+  cardEl.appendChild(cabecalho);
+
+  const media = el("div", { class: "card-media" });
+  const modos = el("div", { class: "modo-botoes" });
+  const viewer = el("div", { class: "viewer" });
+  function imgStoryboard() {
+    const img = el("img", { src: urlStoryboard(c), alt: "Storyboard 2x2 da campanha " + c.slug });
+    img.addEventListener("click", function () { abrirLightbox(img.src); });
+    return img;
+  }
+  function mostrarStoryboard() { viewer.replaceChildren(imgStoryboard()); }
+  function mostrarPlayer(variante) {
+    if (!SERVIDO) { return; }
+    const video = el("video", { controls: "", preload: "metadata" });
+    video.poster = urlStoryboard(c);
+    video.addEventListener("error", function () {
+      viewer.replaceChildren(
+        imgStoryboard(),
+        el("p", { class: "nota", text: "MP4 não disponível nesta estação (.workspace/archives é local por estação)." })
+      );
+    });
+    video.src = urlVideo(c, variante);
+    viewer.replaceChildren(video);
+  }
+  const botaoStoryboard = el("button", { type: "button", text: "Storyboard 2x2" });
+  botaoStoryboard.addEventListener("click", mostrarStoryboard);
+  modos.appendChild(botaoStoryboard);
+  (c.video.variants || []).forEach(function (variante) {
+    const botao = el("button", { type: "button", text: "Player " + variante.replace("x", ":") });
+    if (!SERVIDO) {
+      botao.className = "desabilitado";
+      botao.title = "Disponível apenas com --serve";
+    }
+    botao.addEventListener("click", function () { mostrarPlayer(variante); });
+    modos.appendChild(botao);
+  });
+  if (c.cover) {
+    const botaoCover = el("button", { type: "button", text: "Capa (cover.png)" });
+    botaoCover.addEventListener("click", function () {
+      const img = el("img", { src: urlCover(c), alt: "Capa da campanha " + c.slug });
+      img.addEventListener("click", function () { abrirLightbox(img.src); });
+      viewer.replaceChildren(img);
+    });
+    modos.appendChild(botaoCover);
+  }
+  if (c.formats) {
+    const botaoFormats = el("button", { type: "button", text: "Formatos (preview-formats.png)" });
+    botaoFormats.addEventListener("click", function () {
+      const img = el("img", { src: urlFormats(c), alt: "Prévia de formatos da campanha " + c.slug });
+      img.addEventListener("click", function () { abrirLightbox(img.src); });
+      viewer.replaceChildren(img);
+    });
+    modos.appendChild(botaoFormats);
+  }
+  mostrarStoryboard();
+  media.appendChild(modos);
+  media.appendChild(viewer);
+  if (!SERVIDO) {
+    media.appendChild(el("p", { class: "nota", text: "Aberto via arquivo: player e sincronização de aprovações exigem python tools/review_dashboard.py --serve." }));
+  }
+  cardEl.appendChild(media);
+
+  const abas = el("div", { class: "abas" });
+  const area = el("div");
+  function ativar(aba, botao) {
+    Array.prototype.forEach.call(abas.children, function (b) { b.classList.remove("ativa"); });
+    botao.classList.add("ativa");
+    area.replaceChildren(painelAba(c, aba));
+  }
+  ABAS.forEach(function (par, i) {
+    const botao = el("button", { class: "aba" + (i === 0 ? " ativa" : ""), type: "button", text: par[1] });
+    botao.addEventListener("click", function () { ativar(par[0], botao); });
+    abas.appendChild(botao);
+  });
+  area.appendChild(painelAba(c, ABAS[0][0]));
+  cardEl.appendChild(abas);
+  cardEl.appendChild(area);
+
+  const aprovacao = el("div", { class: "aprovacao" });
+  const e0 = estadoCampanha(c);
+  const selDecisao = el("select");
+  Object.keys(DECISOES).forEach(function (chave) {
+    const opt = el("option", { value: chave, text: DECISOES[chave] });
+    if (chave === e0.decisao) { opt.selected = true; }
+    selDecisao.appendChild(opt);
+  });
+  selDecisao.addEventListener("change", function () {
+    registrar(c, "decisao", selDecisao.value);
+    atualizarChip();
+  });
+  const linhaDecisao = el("div", { class: "linha" }, [
+    el("label", {}, [document.createTextNode("Decisão "), selDecisao])
+  ]);
+  if (c.politicaAudio === "-an") {
+    const cbLocucao = el("input", { type: "checkbox" });
+    cbLocucao.checked = e0.locucaoExternaConferida;
+    cbLocucao.addEventListener("change", function () {
+      registrar(c, "locucaoExternaConferida", cbLocucao.checked);
+    });
+    linhaDecisao.appendChild(el("label", {}, [
+      cbLocucao,
+      document.createTextNode(" Locução externa conferida")
+    ]));
+  }
+  aprovacao.appendChild(linhaDecisao);
+  const obs = el("textarea", { placeholder: "Observações do titular", rows: "2" });
+  obs.value = e0.observacoes;
+  obs.addEventListener("input", function () { registrar(c, "observacoes", obs.value); });
+  aprovacao.appendChild(obs);
+
+  // Historico de promocoes de hook (Etapa 10): exibe cada entrada persistida.
+  if (c.promotionHistory && c.promotionHistory.length) {
+    const secaoPromo = el("div", { class: "linha" });
+    secaoPromo.appendChild(
+      el("strong", {}, [document.createTextNode("Promoção de hook (auditoria):")])
+    );
+    const lista = el("ul", { class: "promocao-lista" });
+    c.promotionHistory.forEach(function (e) {
+      const item = el("li", {}, [
+        el("strong", {}, [document.createTextNode("Variante promovida: " + e.promotedVariant)]),
+        el("span", { text: " · Revisor: " + (e.promotedBy || "-") }),
+        el("span", { text: " · Em: " + (e.promotedAt || "-") }),
+        el("span", { text: " · z=" + (e.zScore != null ? e.zScore : "-") + ", p=" + (e.pValue != null ? e.pValue : "-") }),
+        el("span", { text: " · Fadiga: " + (e.fatigueDetected ? "DETECTADA (" + (e.fatigueStatus || "-") + ")" : "não detectada") }),
+        el("span", { text: " · Fonte: " + (e.sourceReport || "-") }),
+      ]);
+      if (e.classificationReason) {
+        item.appendChild(el("p", { class: "nota", text: e.classificationReason }));
+      }
+      lista.appendChild(item);
+    });
+    secaoPromo.appendChild(lista);
+    aprovacao.appendChild(secaoPromo);
+  }
+
+  // Atribuicao de bundle (Etapa 12): exibe status de atribuicao do pacote entregue.
+  if (c.bundleAttribution) {
+    const secaoAttr = el("div", { class: "linha" });
+    secaoAttr.appendChild(
+      el("strong", {}, [document.createTextNode("Atribuição de bundle (Etapa 12):")])
+    );
+    const m = c.bundleAttribution;
+    const metrica = m.metrics || {};
+    const info = el("ul", { class: "atribuicao-lista" });
+    const liStatus = el("li", {}, [
+      el("strong", {}, [document.createTextNode("Status: ")]),
+      document.createTextNode(m.attributionStatus || "-"),
+    ]);
+    info.appendChild(liStatus);
+    if (m.approvalStatus) {
+      info.appendChild(el("li", {}, [
+        el("strong", {}, [document.createTextNode("Aprovação: ")]),
+        document.createTextNode(m.approvalStatus),
+      ]));
+    }
+    if (m.bundleSha256) {
+      info.appendChild(el("li", {}, [
+        el("strong", {}, [document.createTextNode("SHA-256: ")]),
+        document.createTextNode(m.bundleSha256),
+      ]));
+    }
+    if (metrica.conversionRate != null || metrica.conversions != null || metrica.impressions != null) {
+      const linhaMetrica = el("li", {}, [
+        el("strong", {}, [document.createTextNode("Métricas entregues: ")]),
+        document.createTextNode(
+          "impressões=" + (metrica.impressions != null ? metrica.impressions : "-") +
+          ", cliques=" + (metrica.clicks != null ? metrica.clicks : "-") +
+          ", CTR=" + (metrica.ctr != null ? metrica.ctr + "%" : "-") +
+          ", conversões=" + (metrica.conversions != null ? metrica.conversions : "-") +
+          ", CVR=" + (metrica.conversionRate != null ? metrica.conversionRate + "%" : "-")
+        ),
+      ]);
+      info.appendChild(linhaMetrica);
+    }
+    if (metrica.observedUpliftPct != null) {
+      info.appendChild(el("li", {}, [
+        el("strong", {}, [document.createTextNode("Uplift observado: ")]),
+        document.createTextNode(metrica.observedUpliftPct + "%"),
+      ]));
+    }
+    if (metrica.winnerSustained != null) {
+      info.appendChild(el("li", {}, [
+        el("strong", {}, [document.createTextNode("Vencedor sustentado: ")]),
+        document.createTextNode(metrica.winnerSustained ? "sim" : "não"),
+      ]));
+    }
+    if (m.attributionReason) {
+      info.appendChild(el("p", { class: "nota", text: m.attributionReason }));
+    }
+    secaoAttr.appendChild(info);
+    aprovacao.appendChild(secaoAttr);
+  }
+
+  cardEl.appendChild(aprovacao);
+  return cardEl;
+}
+
+function correspondeBusca(c, termo) {
+  if (!termo) { return true; }
+  const alvo = [c.slug, c.campaignId, c.titulo, c.srt.text, c.narracao.text];
+  Object.keys(c.routeRules || {}).forEach(function (rota) { alvo.push(rota); });
+  Object.keys(c.copies || {}).forEach(function (canal) {
+    const copy = c.copies[canal];
+    if (copy) {
+      if (copy.text) { alvo.push(copy.text); }
+      if (copy.utmUrl) { alvo.push(copy.utmUrl); }
+    }
+  });
+  return normalizar(alvo.join(" ")).indexOf(termo) >= 0;
+}
+
+function atualizarPainel() {
+  const total = DATA.campaigns.length;
+  const an = DATA.campaigns.filter(function (c) { return c.politicaAudio === "-an"; }).length;
+  const conformes = DATA.campaigns.filter(function (c) {
+    return c.pacote && c.pacote.guardrailsAudited && !c.pacote.autoPublish;
+  }).length;
+  const contagens = { aprovado: 0, ajuste: 0, aguardando: 0 };
+  DATA.campaigns.forEach(function (c) {
+    contagens[estadoCampanha(c).decisao] += 1;
+  });
+  document.getElementById("metrica-nichos").textContent = DATA.totals.tenants;
+  document.getElementById("metrica-campanhas").textContent = DATA.totals.campaigns;
+  document.getElementById("metrica-videos-an").textContent = an;
+  document.getElementById("metrica-videos-aac").textContent = total - an;
+  document.getElementById("metrica-guardrails").textContent =
+    total ? Math.round((conformes / total) * 100) + "% conformes" : "0%";
+  document.getElementById("metrica-aprovados").textContent = contagens.aprovado;
+  document.getElementById("metrica-ajustes").textContent = contagens.ajuste;
+  document.getElementById("metrica-pendentes").textContent = contagens.aguardando;
+  const fadiga = DATA.hookBenchmarks && DATA.hookBenchmarks.byTenant
+    ? DATA.hookBenchmarks.byTenant.filter(function (b) { return b.hooksComFadiga; }).length
+    : 0;
+  document.getElementById("metrica-fadiga").textContent =
+    fadiga ? fadiga + " tenant(s) com fadiga" : "sem fadiga detectada";
+  renderResumoExecutivo();
+}
+
+function renderResumoExecutivo() {
+  const secao = document.getElementById("resumo-executivo");
+  const resumo = DATA.executiveSummary;
+  if (!resumo || !resumo.byTenant || !resumo.byTenant.length) {
+    secao.hidden = true;
+    return;
+  }
+  secao.hidden = false;
+  const corpo = document.querySelector("#tabela-executiva tbody");
+  corpo.replaceChildren();
+  const valor = function (v, sufixo) {
+    return v === null || v === undefined ? "—" : v + (sufixo || "");
+  };
+  resumo.byTenant.forEach(function (linha) {
+    const tr = document.createElement("tr");
+    const status = linha.byStatus || {};
+    const celulas = [
+      linha.brandName + " (" + linha.tenantId + ")",
+      valor(linha.campaigns),
+      valor(status.aprovado),
+      valor(status.aguardando),
+      linha.qaOk === null ? "—" : (linha.qaOk ? "OK" : "FALHOU"),
+      valor(linha.fatigueAlerts),
+      valor(linha.abWinRatePct, "%"),
+      linha.bundlesTotal === null ? "—" : linha.bundlesVerified + "/" + linha.bundlesTotal,
+      valor(linha.reconciliados),
+      valor(linha.actions)
+    ];
+    celulas.forEach(function (texto) {
+      const td = document.createElement("td");
+      td.textContent = texto;
+      tr.appendChild(td);
+    });
+    const tdRel = document.createElement("td");
+    if (linha.status === "gerado") {
+      const code = document.createElement("code");
+      code.textContent = linha.markdownPath;
+      tdRel.appendChild(code);
+      tdRel.title = "Gerado em " + linha.generatedAt;
+    } else {
+      tdRel.textContent = "ausente — rode executive_summary.py";
+      tdRel.title = linha.markdownPath;
+    }
+    tr.appendChild(tdRel);
+    corpo.appendChild(tr);
+  });
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  grid.replaceChildren();
+  const fTenant = document.getElementById("filtro-tenant").value;
+  const fPreset = document.getElementById("filtro-preset").value;
+  const fAudio = document.getElementById("filtro-audio").value;
+  const fStatus = document.getElementById("filtro-status").value;
+  const termo = normalizar(document.getElementById("busca").value.trim());
+  const visiveis = DATA.campaigns.filter(function (c) {
+    return (!fTenant || c.tenantId === fTenant)
+      && (!fPreset || c.preset === fPreset)
+      && (!fAudio || c.politicaAudio === fAudio)
+      && (!fStatus || estadoCampanha(c).decisao === fStatus)
+      && correspondeBusca(c, termo);
+  });
+  visiveis.forEach(function (c) { grid.appendChild(card(c)); });
+  document.getElementById("vazio").hidden = visiveis.length > 0;
+  document.getElementById("contagem").textContent =
+    visiveis.length + " de " + DATA.campaigns.length + " campanhas exibidas";
+}
+
+function atualizarSwatch() {
+  const tenant = DATA.tenants.filter(function (t) {
+    return t.tenantId === document.getElementById("filtro-tenant").value;
+  })[0];
+  document.getElementById("swatch-tenant").style.background =
+    tenant && tenant.palette && tenant.palette.primary ? tenant.palette.primary : "#1f6feb";
+}
+
+(function init() {
+  const selTenant = document.getElementById("filtro-tenant");
+  DATA.tenants.forEach(function (t) {
+    const opt = document.createElement("option");
+    opt.value = t.tenantId;
+    opt.textContent = t.monogram + " · " + t.brandName;
+    selTenant.appendChild(opt);
+  });
+  selTenant.addEventListener("change", function () { atualizarSwatch(); render(); });
+  ["filtro-preset", "filtro-audio", "filtro-status"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", render);
+  });
+  document.getElementById("busca").addEventListener("input", render);
+  const inputRevisor = document.getElementById("input-revisor");
+  inputRevisor.value = carregarEstado().revisor || "";
+  inputRevisor.addEventListener("input", function () { registrarRevisor(inputRevisor.value); });
+  document.getElementById("btn-exportar-aprovacoes").addEventListener("click", exportarAprovacoes);
+  document.getElementById("btn-importar-aprovacoes").addEventListener("click", function () {
+    document.getElementById("input-importar").click();
+  });
+  document.getElementById("input-importar").addEventListener("change", function (ev) {
+    if (ev.target.files && ev.target.files[0]) { importarAprovacoes(ev.target.files[0]); }
+  });
+  document.getElementById("lightbox").addEventListener("click", function (ev) {
+    if (ev.target.id === "lightbox") { fecharLightbox(); }
+  });
+  document.getElementById("lightbox-fechar").addEventListener("click", fecharLightbox);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { fecharLightbox(); }
+  });
+  document.getElementById("sub-titulo").textContent =
+    DATA.totals.tenants + " tenants · " + DATA.totals.campaigns + " campanhas";
+  if (SERVIDO) {
+    fetch("/api/health").then(function (r) { return r.json(); }).then(function (s) {
+      document.getElementById("badge-servidor").textContent =
+        "Servidor ativo · " + s.tenants + " tenants · " + s.campaigns + " campanhas";
+    }).catch(function () { /* servidor fora do ar: segue sem badge */ });
+  }
+  atualizarSwatch();
+  render();
+  atualizarPainel();
+})();
+</script>
+</body>
+</html>

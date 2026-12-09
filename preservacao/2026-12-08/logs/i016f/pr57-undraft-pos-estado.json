@@ -1,0 +1,94 @@
+{
+  "ts": "2026-12-05T23:37:41+00:00",
+  "mutation_raw": {
+    "data": {
+      "markPullRequestReadyForReview": {
+        "pullRequest": {
+          "number": 57,
+          "isDraft": false,
+          "updatedAt": "2026-12-05T23:37:36Z",
+          "headRefOid": "895da82686afe9bf740172c23996195ebb5abc24"
+        }
+      }
+    }
+  },
+  "pr": {
+    "number": 57,
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "updated_at": "2026-12-05T23:37:36Z",
+    "commits": 1,
+    "changed_files": 3,
+    "additions": 79,
+    "deletions": 5
+  },
+  "head": "895da82686afe9bf740172c23996195ebb5abc24",
+  "base": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+  "checks": [
+    {
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "windows-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ubuntu-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "checks_summary": {
+    "total": 6,
+    "success": 6,
+    "other": []
+  },
+  "runs": [
+    {
+      "id": 47576626530,
+      "name": "Validar motor HyperFrames",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 47576626520,
+      "name": "Validar render local de prova",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "id": 47576593527,
+      "name": "Validar render local de prova",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "main_head": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466"
+}

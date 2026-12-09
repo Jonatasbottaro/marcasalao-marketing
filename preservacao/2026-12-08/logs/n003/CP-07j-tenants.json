@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "tenants": [
+    {
+      "ok": true,
+      "tenantId": "clinica-vital",
+      "brandKitPath": "tenants/clinica-vital/brand-kit.json",
+      "guardrailsPath": "tenants/clinica-vital/guardrails.json",
+      "fixturePath": "tenants/clinica-vital/fixtures/fixture-editorial-clinica-vital.json",
+      "errors": []
+    },
+    {
+      "ok": true,
+      "tenantId": "estudio-flow",
+      "brandKitPath": "tenants/estudio-flow/brand-kit.json",
+      "guardrailsPath": "tenants/estudio-flow/guardrails.json",
+      "fixturePath": "tenants/estudio-flow/fixtures/fixture-editorial-estudio-flow.json",
+      "errors": []
+    },
+    {
+      "ok": true,
+      "tenantId": "marca-salao",
+      "brandKitPath": "tenants/marca-salao/brand-kit.json",
+      "guardrailsPath": "tenants/marca-salao/guardrails.json",
+      "fixturePath": "tenants/marca-salao/fixtures/fixture-editorial-marca-salao.json",
+      "errors": []
+    },
+    {
+      "ok": true,
+      "tenantId": "meu-salao",
+      "brandKitPath": "tenants/meu-salao/brand-kit.json",
+      "guardrailsPath": "tenants/meu-salao/guardrails.json",
+      "fixturePath": "tenants/meu-salao/fixtures/fixture-editorial-meu-salao.json",
+      "errors": []
+    },
+    {
+      "ok": true,
+      "tenantId": "multitrack-hub",
+      "brandKitPath": "tenants/multitrack-hub/brand-kit.json",
+      "guardrailsPath": "tenants/multitrack-hub/guardrails.json",
+      "fixturePath": "tenants/multitrack-hub/fixtures/fixture-editorial-multitrack-hub.json",
+      "errors": []
+    }
+  ]
+}

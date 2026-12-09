@@ -1,0 +1,44 @@
+# I-008 §5 — simulação da pilha (git merge-tree --write-tree, read-only)
+UTC: 2026-12-03T00:49:14Z
+origin/main: 823d75198ee367ad5b0da4390677a54ff4daac1c
+#41 head publicado: 108a1146d8d479025773c6b7628d37f9fefad2c5
+#41 reconciliada (T0, pais 823d751+108a114): 0899ac7007c05b8731a4b3d0ed6b519da2300121
+
+| passo | base | head | rc | árvore | conflitos |
+| --- | --- | --- | --- | --- | --- |
+| main × #41 (sem reconciliar) | 823d75198 | 108a1146d | 1 | d3e76dba7 | docs/README.md docs/contexto/ESTADO-ATUAL.md docs/governanca/CI-E-PRS.md docs/governanca/MAPA-DOCUMENTAL.md  Auto-merging docs/README.md CONFLICT (content): Merge conflict in docs/README.md Auto-merging docs/contexto/ESTADO-ATUAL.md CONFLICT (content): Merge conflict in docs/contexto/ESTADO-ATUAL.md Auto-merging docs/contexto/PROXIMOS-PASSOS.md Auto-merging docs/governanca/CI-E-PRS.md CONFLICT (content): Merge conflict in docs/governanca/CI-E-PRS.md Auto-merging docs/governanca/MAPA-DOCUMENTAL.md CONFLICT (content): Merge conflict in docs/governanca/MAPA-DOCUMENTAL.md Auto-merging tools/run_tests.py  |
+| main × #41 (T0 reconciliada) | 823d75198 | 0899ac700 | 0 | 06e0638cb | nenhum |
+| T0 × #46 | 0899ac700 | fa015939d | 0 | 321d5eb71 | nenhum |
+| C1 × #47 | 636e80481 | 68761d8b4 | 0 | a9ad74ee5 | nenhum |
+| C2 × #49 | 46d89f6e7 | 79fe146c6 | 0 | f33d2d0d6 | nenhum |
+| T0 × #49 (atalho linear) | 0899ac700 | 79fe146c6 | 0 | f33d2d0d6 | nenhum |
+
+commits sintéticos da pilha (dangling, nenhuma ref criada):
+  C1=636e804810186b6fe165c31afd529e8ea0a6d81e  C2=46d89f6e750b8abb547201c48a1a9cef9463f6e9  C3=943476f795787967c14e2c8033c803980a35eac5
+  árvores: C1=321d5eb71476a3d782e7f8fd7c4a2296fb697f10 C2=a9ad74ee5f440f0096d4502ff38e3fc60d5a3fb1 C3=f33d2d0d6f87ba620a54cf780a3c14945beff9c8
+
+T0 é fast-forward a partir de main? SIM (main é pai de T0)
+C3 contém tudo? pais de C3: 46d89f6 79fe146
+
+diff C3 × T0 (o que #46+#47+#49 acrescentam sobre a #41 reconciliada):
+ tools/tests/test_render_hyperframes.py             |  14 +
+ tools/tests/test_tenant_contracts.py               |   3 +
+ 60 files changed, 2738 insertions(+), 13 deletions(-)
+
+arquivos alterados pela pilha completa vs origin/main, por área:
+     45 renderers
+     22 docs
+     18 tools
+      4 .github
+      1 tenants
+      1 .gitattributes
+
+verificação de sobreposição de arquivos entre as PRs (mesmo arquivo em 2+ PRs):
+  #41: 32 arquivos
+  #46: 6 arquivos
+  #47: 30 arquivos
+  #49: 28 arquivos
+  sobreposição #41 ∩ #47 = 1: ['tools/tests/test_tenant_contracts.py']
+  sobreposição #41 ∩ #49 = 1: ['tools/tests/test_tenant_contracts.py']
+  sobreposição #46 ∩ #47 = 1: ['docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md']
+  sobreposição #47 ∩ #49 = 3: ['.gitattributes', 'tenants/marca-salao/guardrails.json', 'tools/tests/test_tenant_contracts.py']

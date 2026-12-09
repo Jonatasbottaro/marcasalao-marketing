@@ -1,0 +1,42 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_passa.py",
+    "sha256": "efdc8f8f8972b2e34a0d8fc45c348ab0564f59864a456fab725d10fb65d0ee90"
+  },
+  "mode": "regressao",
+  "target": null,
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:27:46.044Z",
+  "finishedUtc": "2026-12-08T19:27:46.072Z",
+  "durationS": 0.028,
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_k9_01_passa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k9_02_passa",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

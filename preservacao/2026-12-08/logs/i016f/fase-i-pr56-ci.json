@@ -1,0 +1,134 @@
+{
+  "pr": {
+    "number": 56,
+    "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/56",
+    "draft": true,
+    "head": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+    "base_sha": "f8f12093a49cd02a463b8c8500ceb77bb446ed74",
+    "changed_files": 9,
+    "additions": 725,
+    "deletions": 12,
+    "files": [
+      {
+        "filename": "docs/README.md",
+        "status": "modified",
+        "additions": 12,
+        "deletions": 0
+      },
+      {
+        "filename": "docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md",
+        "status": "added",
+        "additions": 273,
+        "deletions": 0
+      },
+      {
+        "filename": "docs/contexto/ESTADO-ATUAL.md",
+        "status": "modified",
+        "additions": 62,
+        "deletions": 4
+      },
+      {
+        "filename": "docs/contexto/HANDOFF.md",
+        "status": "modified",
+        "additions": 41,
+        "deletions": 0
+      },
+      {
+        "filename": "docs/contexto/PROXIMOS-PASSOS.md",
+        "status": "modified",
+        "additions": 42,
+        "deletions": 5
+      },
+      {
+        "filename": "docs/governanca/MAPA-DOCUMENTAL.md",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 0
+      },
+      {
+        "filename": "docs/migracao-hyperframes/RUNBOOK-OPERACIONAL.md",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 3
+      },
+      {
+        "filename": "docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md",
+        "status": "added",
+        "additions": 223,
+        "deletions": 0
+      },
+      {
+        "filename": "tools/tests/test_render_hyperframes.py",
+        "status": "modified",
+        "additions": 41,
+        "deletions": 0
+      }
+    ]
+  },
+  "workflow_runs": [
+    {
+      "id": 47561123542,
+      "name": "Validar motor HyperFrames",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "pull_request",
+      "created_at": "2026-12-05T19:42:21Z"
+    },
+    {
+      "id": 47561123549,
+      "name": "Validar render local de prova",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "pull_request",
+      "created_at": "2026-12-05T19:42:21Z"
+    },
+    {
+      "id": 47561082755,
+      "name": "Validar render local de prova",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "created_at": "2026-12-05T19:41:55Z"
+    }
+  ],
+  "check_runs": {
+    "ubuntu-latest · HyperFrames 0.9.103": [
+      [
+        145802396346,
+        "in_progress",
+        null
+      ]
+    ],
+    "windows-latest · render real": [
+      [
+        145802396191,
+        "in_progress",
+        null
+      ],
+      [
+        145802266906,
+        "in_progress",
+        null
+      ]
+    ],
+    "windows-latest · HyperFrames 0.9.103": [
+      [
+        145802396180,
+        "in_progress",
+        null
+      ]
+    ],
+    "ubuntu-latest · render real": [
+      [
+        145802395965,
+        "in_progress",
+        null
+      ],
+      [
+        145802267069,
+        "in_progress",
+        null
+      ]
+    ]
+  }
+}

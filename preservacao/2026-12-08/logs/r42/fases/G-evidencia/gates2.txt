@@ -1,0 +1,51 @@
+=== 3b. validate-brand (full, primeiro arquivo + resumo dos demais) ===
+index.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+compositions/s1-abertura.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+compositions/s2-demo.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+compositions/s3-recursos.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+compositions/s4-valor.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+compositions/s5-encerramento.html | OK: conformidade tecnica de marca e VIDEO CLEAN verificada. Revisao visual, editorial e comercial humana continua obrigatoria. 
+=== 4. verify-g2 ===
+sem data-composition-variables: renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/index.html
+arquivos do projeto (sem vendor): 16
+variáveis declaradas: 28 | parâmetros: 23 | slots: 5
+VARIÁVEIS × CONTRATO: OK
+G.4 (conteúdo de campanha): NENHUMA OCORRÊNCIA
+tokens de identidade do tenant (brand-kit, esperados):
+  - marca salao
+  - agendamento online
+EXIT=0
+=== 5. hash canonico ===
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\r42\fase-g\native_sha.py", line 7, in <module>
+    project = sys.argv[1]
+              ~~~~~~~~^^^
+IndexError: list index out of range
+=== 6. allowlist intocada ===
+hashes na allowlist: 5
+cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3
+cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888
+05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1
+58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7
+5496f905ff6f03ff070732164fbc1bfe3aa3ce06a9733554990ef204fee924d9
+arquivos: 19 bytes: 240591
+sha256: c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a
+  assets/captura-placeholder-b.png  37400
+  assets/captura-placeholder.png  37076
+  assets/provenance.json  3795
+  assets/selo-placeholder.png  20131
+  compositions/s1-abertura.html  7819
+  compositions/s1-abertura.motion.json  634
+  compositions/s2-demo.html  7406
+  compositions/s2-demo.motion.json  620
+  compositions/s3-recursos.html  7544
+  compositions/s3-recursos.motion.json  712
+  compositions/s4-valor.html  8770
+  compositions/s4-valor.motion.json  783
+  compositions/s5-encerramento.html  7335
+  compositions/s5-encerramento.motion.json  625
+  index.html  3071
+  index.motion.json  995
+  vendor/arimo-latin-400-normal.woff2  11456
+  vendor/arimo-latin-700-normal.woff2  11484
+  vendor/gsap.min.js  72935

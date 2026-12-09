@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "packageId": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1",
+  "projectId": "t-mf-proj",
+  "compositionId": "t-mf-zip-video-youtube-video-horizontal",
+  "outputPlanId": "youtube-video-horizontal",
+  "beatPlanId": "t-mf-zip-video-youtube-video-horizontal-beats",
+  "output": {
+    "profileId": "youtube-video-horizontal",
+    "mediaKind": "video",
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "fps": 30,
+    "plannedContainer": "mp4",
+    "rendererAdapter": "undecided",
+    "durationMs": 8000
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "beatId": "cena-abertura",
+      "sceneIds": [
+        "cena-abertura"
+      ],
+      "startMs": 0,
+      "durationMs": 4000,
+      "endMs": 4000,
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "transitionIn": "none",
+      "transitionOut": "cut",
+      "onScreenText": "Legenda de prova do quadro horizontal",
+      "narrationText": "Narracao 1"
+    },
+    {
+      "order": 2,
+      "beatId": "cena-prova",
+      "sceneIds": [
+        "cena-prova"
+      ],
+      "startMs": 4000,
+      "durationMs": 4000,
+      "endMs": 8000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "fade",
+      "onScreenText": "Segunda legenda de prova",
+      "narrationText": "Narracao 2"
+    }
+  ],
+  "expectedArtifacts": [
+    {
+      "id": "primary-output",
+      "kind": "primary-output",
+      "required": true,
+      "logicalName": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-primary-output.mp4",
+      "contentType": "video"
+    },
+    {
+      "id": "captions",
+      "kind": "captions",
+      "required": true,
+      "logicalName": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-captions.srt",
+      "contentType": "text/srt"
+    },
+    {
+      "id": "narration-script",
+      "kind": "narration-script",
+      "required": true,
+      "logicalName": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-narration-script.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "execution-report",
+      "kind": "execution-report",
+      "required": true,
+      "logicalName": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json",
+      "contentType": "application/json"
+    }
+  ],
+  "source": {
+    "projectId": "t-mf-proj",
+    "compositionId": "t-mf-zip-video-youtube-video-horizontal",
+    "outputPlanId": "youtube-video-horizontal",
+    "beatPlanId": "t-mf-zip-video-youtube-video-horizontal-beats",
+    "projectSchemaVersion": 1,
+    "compositionSchemaVersion": 1,
+    "outputPlanSchemaVersion": 1,
+    "beatPlanSchemaVersion": 1
+  }
+}

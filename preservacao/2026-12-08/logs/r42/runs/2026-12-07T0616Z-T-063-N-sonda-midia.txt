@@ -1,0 +1,3 @@
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+{"fonte": "01-insta-stories/01_dashboard.png", "magic": "ffd8ff", "wH": [1080, 1920], "bytes": 108435, "veredito": {"aceito": true, "validateExitCode": 0, "valid": true}}

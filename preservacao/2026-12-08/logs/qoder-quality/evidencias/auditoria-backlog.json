@@ -1,0 +1,1824 @@
+{
+  "auditadoEmUtc": "2026-12-07T20:19:51.879Z",
+  "arquivo": ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+  "totalItens": 43,
+  "idsDuplicados": [],
+  "contagemPorStatus": {
+    "completed": 6,
+    "pending": 19,
+    "partial": 7,
+    "needs_human": 6,
+    "blocked": 1,
+    "validated": 4
+  },
+  "contagemPorLane": {
+    "r42-fila": 11,
+    "backlog-tecnico": 32
+  },
+  "contagemPorAutorizacao": {
+    "autonomous": 8,
+    "needs-holder-approval": 3,
+    "proposed": 32
+  },
+  "contagemPorPrioridade": {
+    "P0": 9,
+    "P1": 18,
+    "P2": 12,
+    "P3": 4
+  },
+  "contagemPorOwnership": {
+    "automation": 43
+  },
+  "itens": [
+    {
+      "id": "Q03 — N.0 revalidar reuse do preset",
+      "status": "completed",
+      "priority": "P0",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Reexecutar NESTA estação: 2 instâncias com presetId/version corretos",
+        "git diff --name-only vazio nos arquivos de template/registro/catálogo",
+        "sha256 idênticos antes/depois",
+        "11 dimensões preenchidas sem declarar aprovação visual."
+      ],
+      "requiredTests": [
+        "python tools/ci_studio_preset_reuse_proof.py --port 8808",
+        "python tools/ci_studio_presets_proof.py",
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/planejamento/R42-FASE-N.md"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 4,
+      "blocker": null,
+      "risks": "A-04 (JPEG com extensão .png passa), A-05 (guardrails.json diverge entre refs — medir git ls-files -s).",
+      "missionSection": "§18",
+      "nextAction": "Rodar a prova de reuse na worktree .workspace/worktrees/r42 e gravar o log em .workspace/logs/r42/runs/<UTC>-N.0-revalidacao.md.",
+      "lastUpdatedUtc": "2026-12-07T17:33:22.091Z"
+    },
+    {
+      "id": "Q03 — N.4 fluxo operacional pelo Studio",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — N.0 revalidar reuse do preset",
+          "estado": "completed"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Fluxo completo em navegador a partir da instância criada pela interface, captura por etapa, registro de console, ausência de pageerror, exportação projetada pela fila, e lista explícita de toda intervenção técnica."
+      ],
+      "requiredTests": [
+        "adaptar tools/ci_studio_preset_reopen_ui_proof.py para o fluxo N.4",
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Bloqueio histórico do Chrome nesta estação: preservar evidência, marcar blocked, não repetir tentativa equivalente, não desativar sandbox, não trocar de motor.",
+      "missionSection": "§18",
+      "nextAction": "Subir o Studio em porta dedicada e executar o roteiro UI derivado do provedor existente; em bloqueio de Chrome, registrar e encerrar sem segunda tentativa.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — N.5 testes negativos de campo",
+      "status": "partial",
+      "priority": "P0",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — N.0 revalidar reuse do preset",
+          "estado": "completed"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Dez recusas executadas pelas rotas oficiais e pela CLI, cada uma com código+mensagem",
+        "diff apenas adiciona recusa/registro",
+        "nenhuma asserção removida ou enfraquecida."
+      ],
+      "requiredTests": [
+        "novo tools/ci_studio_preset_negative_proof.py",
+        "npm test (platform)",
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "R42-FASE-N.md"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "A-04 CONFIRMADO VIVO: preset-media-verify.ts:264 compara a extensão só contra o conjunto aceito e :274-283 calcula realType sem jamais compará-lo à extensão — JPEG nomeado .png passa. Corrigir exige FORTALECER o validador.",
+      "missionSection": "§18",
+      "nextAction": "Escrever a asserção realType↔extensão e o caso JPEG-com-.png; depois a matriz dos dez cenários.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — O testes automatizados",
+      "status": "partial",
+      "priority": "P1",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — N.5 testes negativos de campo",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Matriz O.1–O.4 coberta item a item com mapa teste→requisito",
+        "--smoke, --fast e a suíte render com rc 0",
+        "regressão R4/R4.1/NS-001/fila preservada",
+        "zero asserção removida."
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --smoke --json",
+        "python tools/run_tests.py --fast --json",
+        "python tools/run_tests.py --render --json",
+        "npm test && npm run typecheck"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            ".test.ts",
+            "docs/planejamento/R42-FASE-O.md",
+            "run_tests.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Fechar O sem corrigir A-04 repete a lacuna de segurança. R-1 não tem teste de propagação às sub-composições.",
+      "missionSection": "§19",
+      "nextAction": "Rodar --fast e npm test, escrever docs/planejamento/R42-FASE-O.md com o mapa teste→requisito e a primeira lacuna (JPEG→.png) herdada de N.5.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — P renderizações reais",
+      "status": "needs_human",
+      "priority": "P0",
+      "lane": "r42-fila",
+      "authorization": "needs-holder-approval",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — O testes automatizados",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Dois MP4 com os onze atributos medidos por ffprobe, zero faixas de áudio (VIDEO CLEAN), manifesto e hashes conferidos."
+      ],
+      "requiredTests": [
+        "ffprobe por MP4",
+        "python tools/run_tests.py --render --json",
+        "conferência de hashes da árvore derivada"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "R42-FASE-N.md"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": "R-1: o host index.html declara zero data-composition-variables; as 28 vivem nas cinco subcomposições (R42-FASE-J.md:200-233). Passar variáveis pelo âmbito raiz pode renderizar sem as substituições silenciosamente; materializar no host cai em NATIVE_PROJECT_HASH_NOT_ALLOWED. A allowlist do tenant não contém o hash canônico c1efc9a4… de propósito → exportação bloqueia em TENANT_ALLOWLIST.",
+      "risks": "R-1: o host index.html declara zero data-composition-variables; as 28 vivem nas cinco subcomposições (R42-FASE-J.md:200-233). Passar variáveis pelo âmbito raiz pode renderizar sem as substituições silenciosamente; materializar no host cai em NATIVE_PROJECT_HASH_NOT_ALLOWED. A allowlist do tenant não contém o hash canônico c1efc9a4… de propósito → exportação bloqueia em TENANT_ALLOWLIST.",
+      "missionSection": "§20",
+      "nextAction": "Abrir a decisão R-1 ao titular com as duas opções e a constatação do bloqueio de allowlist; registrar a resposta em docs/planejamento/R42-FASE-P.md.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — Q QA visual e criativo",
+      "status": "blocked",
+      "priority": "P2",
+      "lane": "r42-fila",
+      "authorization": "needs-holder-approval",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — P renderizações reais",
+          "estado": "needs_human"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Comparativo de três objetos nas catorze dimensões, com diferença visual relevante registrada",
+        "aprovação final é do titular."
+      ],
+      "requiredTests": [
+        "capturas/fotogramas por cena pela suíte --render",
+        "conferência de áreas seguras por perfil de saída"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "provenance.json"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": "A-01 (CTA redundante) é defeito editorial herdado que a N.3 vetou corrigir; A-03 (contagem de movimento) diverge do número citado pela missão.",
+      "risks": "A-01 (CTA redundante) é defeito editorial herdado que a N.3 vetou corrigir; A-03 (contagem de movimento) diverge do número citado pela missão.",
+      "missionSection": "§21",
+      "nextAction": "Adiar; pré-registrar A-01 e A-03 na documentação da fase.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — R experiência do operador",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — Q QA visual e criativo",
+          "estado": "blocked"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Doze linhas com evidência apontando arquivo/commit",
+        "métrica com denominador declarado",
+        "frase de que a execução do agente não substitui homologação humana."
+      ],
+      "requiredTests": [
+        "reaproveitar capturas de N.4; nenhuma suíte nova"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "R42-FASE-K.md",
+            "R42-FASE-L.md"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Sem N.4 executado, a tabela vira presunção — o que o DRIVER l.113 veda.",
+      "missionSection": "§22",
+      "nextAction": "Extrair da evidência de N.4 as linhas 'Criar trabalho/Validar/Salvar/Reabrir/Exportar' e escrever R42-FASE-R.md.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — S entregas físicas",
+      "status": "pending",
+      "priority": "P3",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — R experiência do operador",
+          "estado": "pending"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Cada caminho absoluto informado com existence+size+sha256+decode conferidos",
+        "manifesto íntegro."
+      ],
+      "requiredTests": [
+        "sha256sum contra HASHES-SHA256.txt",
+        "ffprobe de cada MP4",
+        "conferência do manifesto"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Se o resumo não for promovido para docs/planejamento/, a próxima estação reabre tudo.",
+      "missionSection": "§23",
+      "nextAction": "Adiar até P/Q; ao executar, gerar também R42-FASE-S.md declarando o que é local.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — T documentação",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — S entregas físicas",
+          "estado": "pending"
+        }
+      ],
+      "acceptanceCriteria": [
+        "T.1–T.4 presentes com os itens listados",
+        "zero afirmação de 'validado' sem evidência",
+        "limitações A-01…A-05 e R-1 nomeadas."
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast (portabilidade de doc)",
+        "conferência de links relativos"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Documentar parametrização como concluída violaria R42-FASE-J.md:224.",
+      "missionSection": "§24",
+      "nextAction": "Escrever docs/planejamento/R42-FASE-T.md ancorado nos docs F–J, com R-1 e A-04 como limitação.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — U Git, commits e PR Draft",
+      "status": "partial",
+      "priority": "P1",
+      "lane": "r42-fila",
+      "authorization": "autonomous",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — T documentação",
+          "estado": "pending"
+        }
+      ],
+      "acceptanceCriteria": [
+        "PR Draft criada com base na branch da #59 enquanto ela estiver aberta",
+        "git diff --check limpo",
+        "nenhum segredo staged",
+        "workflows consultados sem rerun indiscriminado."
+      ],
+      "requiredTests": [
+        "git diff --check origin/main...HEAD",
+        "python tools/run_tests.py --fast antes do push"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": "Abrir PR antes de P/Q apresenta parametrização como pronta. Força-push e merge permanecem proibidos.",
+      "missionSection": "§25",
+      "nextAction": "Ao fechar T: rodar git diff --check e criar a PR Draft com base em feat/r41-refinamento-motion-comercial.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "Q03 — V relatório final, aceite e parecer",
+      "status": "needs_human",
+      "priority": "P3",
+      "lane": "r42-fila",
+      "authorization": "needs-holder-approval",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — U Git, commits e PR Draft",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "V.1–V.15 completos",
+        "§27 julgado item a item com evidência versionada",
+        "no-go declarado quando aplicável",
+        "nenhuma fase 'aprovada' sem aprovação humana."
+      ],
+      "requiredTests": [
+        "nenhum novo; consolidar saídas de O/P"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": "§28 provavelmente dispara no-go hoje: sem render real nem prova de R-1, 'reutilização comprovada' e 'qualidade preservada' não se sustentam.",
+      "risks": "§28 provavelmente dispara no-go hoje: sem render real nem prova de R-1, 'reutilização comprovada' e 'qualidade preservada' não se sustentam.",
+      "missionSection": "§26–§29",
+      "nextAction": "Adiar; ao chegar, declarar R-1 e A-04 como pendências e P/Q como não concluídas.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-01 D5: exportação pode duplicar o mesmo perfil na fila",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "studio_queue.py",
+            "tools/studio_queue.py"
+          ],
+          "existemNaRaiz": [
+            "tools/studio_queue.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-02 Persistência do planejamento não é transacional",
+      "status": "partial",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/studio_planning.py",
+            "tools/video_studio.py"
+          ],
+          "existemNaRaiz": [
+            "tools/studio_planning.py",
+            "tools/video_studio.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-03 Fila sem watchdog de ausência de progresso",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/studio_queue.py",
+            "tools/tests/test_queue_process_restart.py"
+          ],
+          "existemNaRaiz": [
+            "tools/studio_queue.py",
+            "tools/tests/test_queue_process_restart.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-04 Testes de CI compartilham loja e portas fixas",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "_proof.py",
+            "tools/run_tests.py",
+            "tools/tests/test_studio_templates.py"
+          ],
+          "existemNaRaiz": [
+            "tools/run_tests.py",
+            "tools/tests/test_studio_templates.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-05 I-22: fila presa em running sem watchdog",
+      "status": "completed",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/tests/test_studio_queue_finalization.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-06 Fila pode rodar motor diferente do escolhido",
+      "status": "validated",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — U Git, commits e PR Draft",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "studio_queue.py",
+            "tools/studio_queue.py",
+            "tools/tests/test_studio_engine_consistency.py"
+          ],
+          "existemNaRaiz": [
+            "tools/studio_queue.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-07 Paridade Python × Ajv nos presets",
+      "status": "validated",
+      "priority": "P3",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/studio_presets.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-08 A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/contexto/PROXIMOS-PASSOS.md"
+          ],
+          "existemNaRaiz": [
+            "docs/contexto/PROXIMOS-PASSOS.md"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-09 Validação de caminhos de mídia (path escape)",
+      "status": "validated",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — U Git, commits e PR Draft",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/preset-media-verify.ts"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-10 Validação de URLs (SSRF)",
+      "status": "completed",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/relative-path.ts",
+            "platform/tests/path-url-validation.test.ts"
+          ],
+          "existemNaRaiz": [
+            "platform/src/relative-path.ts",
+            "platform/tests/path-url-validation.test.ts"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-11 Isolamento multi-tenant na camada preset",
+      "status": "validated",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [
+        {
+          "id": "Q03 — U Git, commits e PR Draft",
+          "estado": "partial"
+        }
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/validate-preset.ts",
+            "tools/studio_presets.py",
+            "tools/tests/test_studio_preset_identity.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-12 Junction/symlink em diagnostic_path sem teste",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/tests/preset-media-verify.test.ts",
+            "preset-integrity.test.ts",
+            "tools/tests/test_render_hyperframes.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-13 Códigos estáveis de falha incompletos no render",
+      "status": "partial",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/validate-preset.ts",
+            "tools/produce_video.py"
+          ],
+          "existemNaRaiz": [
+            "tools/produce_video.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-14 A-04: JPEG nomeado .png passa na validação de mídia",
+      "status": "pending",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/preset-contract.ts",
+            "platform/src/preset-media-verify.ts"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-15 REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "status": "pending",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            ".github/workflows/local-render-validation.yml",
+            "test_campaign_proof.py",
+            "test_produce_video.py",
+            "tools/run_tests.py",
+            "tools/tests/test_multi_format.py"
+          ],
+          "existemNaRaiz": [
+            ".github/workflows/local-render-validation.yml",
+            "tools/run_tests.py",
+            "tools/tests/test_multi_format.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-16 Runner não reporta motivo dos skips",
+      "status": "partial",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/governanca/CI-E-PRS.md",
+            "tools/run_tests.py"
+          ],
+          "existemNaRaiz": [
+            "docs/governanca/CI-E-PRS.md",
+            "tools/run_tests.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-17 Testes com estado global da estação",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            ".test.ts",
+            "tools/tests/test_studio_templates.py"
+          ],
+          "existemNaRaiz": [
+            "tools/tests/test_studio_templates.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-18 Regressões da pilha de preset só na branch",
+      "status": "partial",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "test_studio_preset_identity.py",
+            "test_studio_queue_finalization.py",
+            "test_tenant_contracts.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-19 Allowlist de hashes diverge entre refs",
+      "status": "pending",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tenants/marca-salao/guardrails.json",
+            "tools/tests/test_tenant_contracts.py"
+          ],
+          "existemNaRaiz": [
+            "tenants/marca-salao/guardrails.json",
+            "tools/tests/test_tenant_contracts.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-20 Proteção da main sem nenhum required check",
+      "status": "needs_human",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-21 HyperFrames virou motor default, não opt-in",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/video_studio.py"
+          ],
+          "existemNaRaiz": [
+            "tools/video_studio.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-22 Resolução de FFmpeg em worktree",
+      "status": "completed",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/render_local.py"
+          ],
+          "existemNaRaiz": [
+            "tools/render_local.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-23 VIDEO CLEAN (--clean) com -an",
+      "status": "completed",
+      "priority": "P0",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "render_local.py",
+            "render_pipeline.py",
+            "studio_queue.py",
+            "test_build_video.py",
+            "test_render_pipeline.py",
+            "tools/produce_video.py"
+          ],
+          "existemNaRaiz": [
+            "tools/produce_video.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-24 Narração fora de 04-legendas no fluxo de preset",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "tools/render_hyperframes.py",
+            "tools/studio_presets.py"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-25 Manifestos de entrega",
+      "status": "completed",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "render_hyperframes.py",
+            "studio_queue.py",
+            "studio_work_backup.py",
+            "tools/render_pipeline.py"
+          ],
+          "existemNaRaiz": [
+            "tools/render_pipeline.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-26 Render não interativo não homologado",
+      "status": "needs_human",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md",
+            "docs/contexto/PROXIMOS-PASSOS.md",
+            "docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md"
+          ],
+          "existemNaRaiz": [
+            "docs/contexto/PROXIMOS-PASSOS.md"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-27 Exportação multiformato fora do contrato de preset",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "platform/src/preset-contract.ts"
+          ],
+          "existemNaRaiz": []
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-28 Docs de governança divergem das faixas de teste",
+      "status": "pending",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/contexto/ESTADO-ATUAL.md",
+            "docs/governanca/CI-E-PRS.md",
+            "tools/tests/test_run_tests.py"
+          ],
+          "existemNaRaiz": [
+            "docs/contexto/ESTADO-ATUAL.md",
+            "docs/governanca/CI-E-PRS.md",
+            "tools/tests/test_run_tests.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-29 Caminhos literais de máquina em docs versionados",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            ".workspace/devlogs/etapa5-agente3.md",
+            "02-reels-shorts/ns-001-.../resultado-03/RELATORIO.md",
+            "contexto_projeto.md",
+            "etapa5-agente9.md"
+          ],
+          "existemNaRaiz": [
+            ".workspace/devlogs/etapa5-agente3.md",
+            "contexto_projeto.md"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-30 19 arquivos versionados dentro de .workspace/",
+      "status": "needs_human",
+      "priority": "P3",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "docs/governanca/CI-E-PRS.md",
+            "tools/devlog_sync.py"
+          ],
+          "existemNaRaiz": [
+            "docs/governanca/CI-E-PRS.md",
+            "tools/devlog_sync.py"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-31 Evidências locais não sincronizadas",
+      "status": "pending",
+      "priority": "P2",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "_narracao.txt",
+            "skills-lock.json"
+          ],
+          "existemNaRaiz": [
+            "skills-lock.json"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-32 NS-001: pendências comerciais do resultado-03",
+      "status": "needs_human",
+      "priority": "P1",
+      "lane": "backlog-tecnico",
+      "authorization": "proposed",
+      "ownership": "automation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "evidenceCount": 1,
+      "evidenceProbe": [
+        {
+          "caminhosCitados": [
+            "02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md"
+          ],
+          "existemNaRaiz": [
+            "02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md"
+          ]
+        }
+      ],
+      "attempts": 0,
+      "blocker": null,
+      "risks": null,
+      "missionSection": null,
+      "nextAction": null,
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    }
+  ],
+  "problemas": [
+    {
+      "item": "Q03 — N.0 revalidar reuse do preset",
+      "tipo": "evidencia-citada-ausente-na-raiz",
+      "detalhe": [
+        "docs/planejamento/R42-FASE-N.md"
+      ]
+    },
+    {
+      "item": "Q03 — P renderizações reais",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "needs-holder-approval",
+      "estado": "needs_human"
+    },
+    {
+      "item": "Q03 — Q QA visual e criativo",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "needs-holder-approval",
+      "estado": "blocked"
+    },
+    {
+      "item": "Q03 — V relatório final, aceite e parecer",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "needs-holder-approval",
+      "estado": "needs_human"
+    },
+    {
+      "item": "BK-01 D5: exportação pode duplicar o mesmo perfil na fila",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-02 Persistência do planejamento não é transacional",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "partial"
+    },
+    {
+      "item": "BK-03 Fila sem watchdog de ausência de progresso",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-04 Testes de CI compartilham loja e portas fixas",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-05 I-22: fila presa em running sem watchdog",
+      "tipo": "evidencia-citada-ausente-na-raiz",
+      "detalhe": [
+        "tools/tests/test_studio_queue_finalization.py"
+      ]
+    },
+    {
+      "item": "BK-06 Fila pode rodar motor diferente do escolhido",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "validated"
+    },
+    {
+      "item": "BK-07 Paridade Python × Ajv nos presets",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "validated"
+    },
+    {
+      "item": "BK-08 A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-09 Validação de caminhos de mídia (path escape)",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "validated"
+    },
+    {
+      "item": "BK-11 Isolamento multi-tenant na camada preset",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "validated"
+    },
+    {
+      "item": "BK-12 Junction/symlink em diagnostic_path sem teste",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-13 Códigos estáveis de falha incompletos no render",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "partial"
+    },
+    {
+      "item": "BK-14 A-04: JPEG nomeado .png passa na validação de mídia",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-15 REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-16 Runner não reporta motivo dos skips",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "partial"
+    },
+    {
+      "item": "BK-17 Testes com estado global da estação",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-18 Regressões da pilha de preset só na branch",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "partial"
+    },
+    {
+      "item": "BK-19 Allowlist de hashes diverge entre refs",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-20 Proteção da main sem nenhum required check",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "needs_human"
+    },
+    {
+      "item": "BK-21 HyperFrames virou motor default, não opt-in",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-24 Narração fora de 04-legendas no fluxo de preset",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-26 Render não interativo não homologado",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "needs_human"
+    },
+    {
+      "item": "BK-27 Exportação multiformato fora do contrato de preset",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-28 Docs de governança divergem das faixas de teste",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-29 Caminhos literais de máquina em docs versionados",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-30 19 arquivos versionados dentro de .workspace/",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "needs_human"
+    },
+    {
+      "item": "BK-31 Evidências locais não sincronizadas",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "pending"
+    },
+    {
+      "item": "BK-32 NS-001: pendências comerciais do resultado-03",
+      "tipo": "autorizacao-fora-do-conjunto",
+      "detalhe": "proposed",
+      "estado": "needs_human"
+    }
+  ],
+  "destaques": {
+    "N.0": [
+      {
+        "id": "Q03 — N.0 revalidar reuse do preset",
+        "status": "completed",
+        "priority": "P0",
+        "lane": "r42-fila",
+        "authorization": "autonomous",
+        "ownership": "automation",
+        "dependencies": [],
+        "acceptanceCriteria": [
+          "Reexecutar NESTA estação: 2 instâncias com presetId/version corretos",
+          "git diff --name-only vazio nos arquivos de template/registro/catálogo",
+          "sha256 idênticos antes/depois",
+          "11 dimensões preenchidas sem declarar aprovação visual."
+        ],
+        "requiredTests": [
+          "python tools/ci_studio_preset_reuse_proof.py --port 8808",
+          "python tools/ci_studio_presets_proof.py",
+          "python tools/run_tests.py --fast"
+        ],
+        "evidenceCount": 1,
+        "evidenceProbe": [
+          {
+            "caminhosCitados": [
+              "docs/planejamento/R42-FASE-N.md"
+            ],
+            "existemNaRaiz": []
+          }
+        ],
+        "attempts": 4,
+        "blocker": null,
+        "risks": "A-04 (JPEG com extensão .png passa), A-05 (guardrails.json diverge entre refs — medir git ls-files -s).",
+        "missionSection": "§18",
+        "nextAction": "Rodar a prova de reuse na worktree .workspace/worktrees/r42 e gravar o log em .workspace/logs/r42/runs/<UTC>-N.0-revalidacao.md.",
+        "lastUpdatedUtc": "2026-12-07T17:33:22.091Z"
+      }
+    ],
+    "N.4": [
+      {
+        "id": "Q03 — N.4 fluxo operacional pelo Studio",
+        "status": "pending",
+        "priority": "P1",
+        "lane": "r42-fila",
+        "authorization": "autonomous",
+        "ownership": "automation",
+        "dependencies": [
+          {
+            "id": "Q03 — N.0 revalidar reuse do preset",
+            "estado": "completed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Fluxo completo em navegador a partir da instância criada pela interface, captura por etapa, registro de console, ausência de pageerror, exportação projetada pela fila, e lista explícita de toda intervenção técnica."
+        ],
+        "requiredTests": [
+          "adaptar tools/ci_studio_preset_reopen_ui_proof.py para o fluxo N.4",
+          "python tools/run_tests.py --fast"
+        ],
+        "evidenceCount": 1,
+        "evidenceProbe": [
+          {
+            "caminhosCitados": [],
+            "existemNaRaiz": []
+          }
+        ],
+        "attempts": 0,
+        "blocker": null,
+        "risks": "Bloqueio histórico do Chrome nesta estação: preservar evidência, marcar blocked, não repetir tentativa equivalente, não desativar sandbox, não trocar de motor.",
+        "missionSection": "§18",
+        "nextAction": "Subir o Studio em porta dedicada e executar o roteiro UI derivado do provedor existente; em bloqueio de Chrome, registrar e encerrar sem segunda tentativa.",
+        "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+      }
+    ],
+    "N.5": [
+      {
+        "id": "Q03 — N.5 testes negativos de campo",
+        "status": "partial",
+        "priority": "P0",
+        "lane": "r42-fila",
+        "authorization": "autonomous",
+        "ownership": "automation",
+        "dependencies": [
+          {
+            "id": "Q03 — N.0 revalidar reuse do preset",
+            "estado": "completed"
+          }
+        ],
+        "acceptanceCriteria": [
+          "Dez recusas executadas pelas rotas oficiais e pela CLI, cada uma com código+mensagem",
+          "diff apenas adiciona recusa/registro",
+          "nenhuma asserção removida ou enfraquecida."
+        ],
+        "requiredTests": [
+          "novo tools/ci_studio_preset_negative_proof.py",
+          "npm test (platform)",
+          "python tools/run_tests.py --fast"
+        ],
+        "evidenceCount": 1,
+        "evidenceProbe": [
+          {
+            "caminhosCitados": [
+              "R42-FASE-N.md"
+            ],
+            "existemNaRaiz": []
+          }
+        ],
+        "attempts": 0,
+        "blocker": null,
+        "risks": "A-04 CONFIRMADO VIVO: preset-media-verify.ts:264 compara a extensão só contra o conjunto aceito e :274-283 calcula realType sem jamais compará-lo à extensão — JPEG nomeado .png passa. Corrigir exige FORTALECER o validador.",
+        "missionSection": "§18",
+        "nextAction": "Escrever a asserção realType↔extensão e o caso JPEG-com-.png; depois a matriz dos dez cenários.",
+        "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+      }
+    ]
+  }
+}

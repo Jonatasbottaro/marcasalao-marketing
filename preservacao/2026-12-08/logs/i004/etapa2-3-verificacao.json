@@ -1,0 +1,130 @@
+{
+ "pr40": {
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "mergeable_state": "clean",
+  "node_id": "PR_kwDOU4Bepc8AAAABTIYMag",
+  "title": "chore: consolidar contexto, onboarding e prepara\u00e7\u00e3o operacional p\u00f3s-HyperFrames",
+  "head_sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+  "base_sha": "f07c1c9aceb3f9f453147dd854c47973b088ba50",
+  "base_ref": "main"
+ },
+ "reviews": [],
+ "protection_status": 200,
+ "protection": {
+  "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection",
+  "required_signatures": {
+   "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/required_signatures",
+   "enabled": false
+  },
+  "enforce_admins": {
+   "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/main/protection/enforce_admins",
+   "enabled": true
+  },
+  "required_linear_history": {
+   "enabled": false
+  },
+  "allow_force_pushes": {
+   "enabled": false
+  },
+  "allow_deletions": {
+   "enabled": false
+  },
+  "block_creations": {
+   "enabled": false
+  },
+  "required_conversation_resolution": {
+   "enabled": false
+  },
+  "lock_branch": {
+   "enabled": false
+  },
+  "allow_fork_syncing": {
+   "enabled": false
+  }
+ },
+ "rules_status": 200,
+ "rules": [],
+ "checkruns": [
+  {
+   "name": "windows-latest \u00b7 HyperFrames 0.9.103",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "ubuntu-latest \u00b7 HyperFrames 0.9.103",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "windows-latest \u00b7 render real",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "ubuntu-latest \u00b7 Astryx Studio Frontend",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "ubuntu-latest \u00b7 render real",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "windows-latest \u00b7 Astryx Studio Frontend",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "ubuntu-latest \u00b7 render real",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  },
+  {
+   "name": "windows-latest \u00b7 render real",
+   "status": "completed",
+   "conclusion": "success",
+   "app": "github-actions"
+  }
+ ],
+ "runs": [
+  {
+   "id": 46791734452,
+   "name": "Validar interface Astryx do Video Studio",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "id": 46791734706,
+   "name": "Validar motor HyperFrames",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "id": 46791734440,
+   "name": "Validar render local de prova",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success"
+  },
+  {
+   "id": 46791726673,
+   "name": "Validar render local de prova",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success"
+  }
+ ]
+}

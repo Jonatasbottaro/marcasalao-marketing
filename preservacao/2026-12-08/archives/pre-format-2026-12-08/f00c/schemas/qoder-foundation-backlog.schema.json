@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-foundation-backlog",
+  "title": "Backlog do mecanismo de continuidade",
+  "description": "fila de trabalho do mecanismo. As transições entre estados são a autoridade operacional: não existe pending -> completed sem validação.",
+  "x-fonte-da-observacao": [
+    "`backlog-validate` do candidato D",
+    "STATUSES/TRANSITIONS"
+  ],
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "qoder-foundation/backlog@1"
+    },
+    "sequence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "ready",
+              "running",
+              "partial",
+              "awaiting_validation",
+              "validated",
+              "blocked",
+              "needs_human",
+              "completed"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {},
+            "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+          },
+          "acceptanceCriteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {},
+            "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+          },
+          "requiredTests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ownership": {
+            "type": "string"
+          },
+          "authorization": {
+            "type": "string",
+            "enum": [
+              "autonomous",
+              "mission:qoder03",
+              "reopened-by-holder"
+            ]
+          },
+          "attempts": {
+            "type": "array",
+            "items": {},
+            "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+          },
+          "blocker": {
+            "type": "null"
+          },
+          "lastUpdatedUtc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "priority",
+          "status",
+          "acceptanceCriteria",
+          "authorization"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "items"
+  ],
+  "additionalProperties": true,
+  "x-transicoes-permitidas": {
+    "pending": [
+      "ready",
+      "blocked",
+      "needs_human"
+    ],
+    "ready": [
+      "running",
+      "blocked",
+      "needs_human"
+    ],
+    "running": [
+      "partial",
+      "awaiting_validation",
+      "blocked",
+      "needs_human"
+    ],
+    "partial": [
+      "running",
+      "awaiting_validation",
+      "blocked",
+      "needs_human"
+    ],
+    "awaiting_validation": [
+      "validated",
+      "running",
+      "blocked",
+      "needs_human"
+    ],
+    "validated": [
+      "completed",
+      "running",
+      "blocked"
+    ],
+    "blocked": [
+      "ready",
+      "running",
+      "needs_human"
+    ],
+    "needs_human": [
+      "ready",
+      "blocked"
+    ],
+    "completed": []
+  },
+  "x-invariantes": [
+    "`ids` únicos no documento",
+    "toda `dependencies[i]` precisa existir no próprio backlog",
+    "nenhum item pode ficar sem critério de aceite",
+    "revenda por automação só com `authorization` em AUTH_OK",
+    "ciclo de dependências é recusado"
+  ]
+}

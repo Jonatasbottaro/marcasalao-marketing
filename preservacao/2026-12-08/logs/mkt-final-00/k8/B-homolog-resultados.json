@@ -1,0 +1,329 @@
+{
+  "executedAtUtc": "2026-12-08T19:08:49.165Z",
+  "python": "3.15.2",
+  "sandbox": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k8-homolog\\sandbox",
+  "qfTarget": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k8-homolog\\qf.py",
+  "qfSha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc",
+  "total": 18,
+  "pass": 4,
+  "fail": 14,
+  "real": 16,
+  "sim": 2,
+  "results": [
+    {
+      "id": "QA-AUTO-01",
+      "name": "agendador disponível e antiga desativada; domínio limpo",
+      "class": "SIM",
+      "expectation": "domínio aprovado só quando as demais verificações também passam",
+      "observed": {
+        "limpo": "REFUSED",
+        "comPorta": "REFUSED",
+        "sinais": null
+      },
+      "commands": [
+        "domain-check --old-job-disabled",
+        "domain-check --old-job-disabled --studio-port-listening"
+      ],
+      "verdict": "FAIL",
+      "note": "SIM: a disponibilidade de qoder_cron no executor é modelada pela flag; o que se prova é a decisão do módulo."
+    },
+    {
+      "id": "QA-AUTO-02",
+      "name": "qoder_cron indisponível e sem comprovação alternativa",
+      "class": "REAL",
+      "expectation": "BLOCKED: sem atestação válida, a automação antiga continua não confirmada",
+      "observed": {
+        "resultado": "REFUSED",
+        "sinalJob": []
+      },
+      "commands": [
+        "domain-check (sem flags)"
+      ],
+      "verdict": "FAIL",
+      "note": "comportamento original preservado: nenhuma flag nova é exigida para continuar bloqueando."
+    },
+    {
+      "id": "QA-AUTO-03",
+      "name": "atestação válida do supervisor libera o domínio",
+      "class": "REAL",
+      "expectation": "CLEAR com sinal de atestação não bloqueante, id e validade registrados",
+      "observed": {
+        "escrita": "REFUSED",
+        "verificacao": "REFUSED",
+        "dominio": "REFUSED",
+        "atestacao": []
+      },
+      "commands": [
+        "attest-write",
+        "attest-verify",
+        "domain-check --attestation"
+      ],
+      "verdict": "FAIL",
+      "note": "a atestação é evidência histórica do supervisor, não estado vivo do agendador."
+    },
+    {
+      "id": "QA04",
+      "name": "",
+      "class": "REAL",
+      "expectation": "sem exceção",
+      "observed": {
+        "excecao": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k8-homolog\\\\sandbox\\\\CONTROL-PLANE-ATTESTATION.json'"
+      },
+      "commands": [],
+      "verdict": "FAIL",
+      "note": ""
+    },
+    {
+      "id": "QA05",
+      "name": "",
+      "class": "REAL",
+      "expectation": "sem exceção",
+      "observed": {
+        "excecao": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k8-homolog\\\\sandbox\\\\CONTROL-PLANE-ATTESTATION.json'"
+      },
+      "commands": [],
+      "verdict": "FAIL",
+      "note": ""
+    },
+    {
+      "id": "QA06",
+      "name": "",
+      "class": "REAL",
+      "expectation": "sem exceção",
+      "observed": {
+        "excecao": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\tmp\\\\mkt-final-00\\\\k8-homolog\\\\sandbox\\\\CONTROL-PLANE-ATTESTATION.json'"
+      },
+      "commands": [],
+      "verdict": "FAIL",
+      "note": ""
+    },
+    {
+      "id": "QA-AUTO-07",
+      "name": "atestação válida com trava antiga viva (< 90 min)",
+      "class": "REAL",
+      "expectation": "BLOCKED: a atestação não substitui as verificações independentes de concorrência",
+      "observed": {
+        "resultado": "REFUSED",
+        "travaViva": []
+      },
+      "commands": [
+        "attest-write",
+        "criar .workspace/tmp/r42/RUN.lock recente",
+        "domain-check --attestation"
+      ],
+      "verdict": "FAIL",
+      "note": "a proteção de domínio continua obrigatória mesmo com comprovação do supervisor."
+    },
+    {
+      "id": "QA-AUTO-08",
+      "name": "atestação válida com sessão de execução ativa",
+      "class": "REAL",
+      "expectation": "BLOCKED: execução concorrente observada impede o domínio",
+      "observed": {
+        "resultado": "REFUSED",
+        "sessao": []
+      },
+      "commands": [
+        "attest-write",
+        "domain-check --attestation --active-execution-sessions sess-exec-1"
+      ],
+      "verdict": "FAIL",
+      "note": "a observação de sessão ativa é informada pelo executor; o módulo recusa."
+    },
+    {
+      "id": "QA-AUTO-09",
+      "name": "contradição entre atestação e observação do agendador",
+      "class": "REAL",
+      "expectation": "BLOCKED: sinal contraditório prevalece sobre a comprovação histórica",
+      "observed": {
+        "resultado": "REFUSED",
+        "sinalJob": []
+      },
+      "commands": [
+        "attest-write",
+        "domain-check --attestation --old-job-observed-enabled"
+      ],
+      "verdict": "FAIL",
+      "note": "nenhum sinal contraditório é ignorado para obter sucesso (missão §10.4)."
+    },
+    {
+      "id": "QA-AUTO-10",
+      "name": "circuito aberto sem qoder_cron: suspensão lógica",
+      "class": "REAL",
+      "expectation": "suspensão lógica: nenhuma tarefa eleita, e a saída distingue suspensão de desativação",
+      "observed": {
+        "circuito": "CIRCUIT_OPEN",
+        "gate": "REFUSED",
+        "selecao": "CIRCUIT_OPEN",
+        "idEleito": null
+      },
+      "commands": [
+        "breaker-record x2 (mesma digital)",
+        "gate-check",
+        "backlog-next"
+      ],
+      "verdict": "FAIL",
+      "note": "a lista `eligible` do CIRCUIT_OPEN é diagnóstica e não autoriza trabalho."
+    },
+    {
+      "id": "QA-AUTO-11",
+      "name": "checkpoint só é escrito pelo dono da trava",
+      "class": "REAL",
+      "expectation": "REFUSED sem posse (sessionId, runId); WRITTEN com posse verificada",
+      "observed": {
+        "outroDono": "REFUSED",
+        "proprioDono": "WRITTEN",
+        "semTrava": "REFUSED"
+      },
+      "commands": [
+        "lock-acquire s1/r1",
+        "state-write --lock-root com dono s2/r2",
+        "state-write --lock-root com dono s1/r1",
+        "state-write --lock-root inexistente"
+      ],
+      "verdict": "PASS",
+      "note": "a recusa não altera o checkpoint anterior."
+    },
+    {
+      "id": "QA-AUTO-12",
+      "name": "resolução formal do bloqueio com evidência, preservando histórico",
+      "class": "REAL",
+      "expectation": "bloqueio fechado com evidência, eventos preservados e seleção restabelecida",
+      "observed": {
+        "fechamento": "CIRCUIT_CLOSED",
+        "eventosAntes": 2,
+        "eventosDepois": 3,
+        "estadoBloqueio": "closed",
+        "selecao": "SELECTED"
+      },
+      "commands": [
+        "breaker-record x2",
+        "breaker-close --task-id A1 --evidence-path real",
+        "backlog-next"
+      ],
+      "verdict": "PASS",
+      "note": "nenhum evento ou bloqueio anterior foi apagado (missão §12)."
+    },
+    {
+      "id": "QA-AUTO-13",
+      "name": "executor reiniciado: posse é o par (sessionId, runId)",
+      "class": "REAL",
+      "expectation": "retomada idempotente é recusada a outra sessão; o checkpoint continua legível",
+      "observed": {
+        "outraSessao": "HELD_BY_OTHER",
+        "motivo": "mesmo runId com sessionId divergente: posse é (sessionId, runId)",
+        "checkpoint": "VALID"
+      },
+      "commands": [
+        "lock-acquire s1/r1",
+        "state-write",
+        "lock-acquire s2/r1 (mesmo runId)",
+        "state-read"
+      ],
+      "verdict": "PASS",
+      "note": "correção de hardening: o ramo de retomada comparava apenas runId."
+    },
+    {
+      "id": "QA-AUTO-14",
+      "name": "escrita de controle do supervisor não toca o estado operacional",
+      "class": "REAL",
+      "expectation": "nenhum byte de checkpoint, backlog ou bloqueios é alterado pela atestação",
+      "observed": {
+        "escrita": "REFUSED",
+        "hashesIguais": true
+      },
+      "commands": [
+        "state-write",
+        "backlog",
+        "breaker-record",
+        "hash dos 3 arquivos",
+        "attest-write",
+        "hash dos 3 arquivos"
+      ],
+      "verdict": "FAIL",
+      "note": "supervisor e executor não disputam o mesmo arquivo de estado."
+    },
+    {
+      "id": "QA-AUTO-15",
+      "name": "revogação local da atestação",
+      "class": "REAL",
+      "expectation": "revogação bloqueia o uso, preserva o arquivo e exige reobservação explícita",
+      "observed": {
+        "revogada": [],
+        "reatestarSemLimpar": "plano-de-controle-incompleto",
+        "reatestarLimpando": "REFUSED",
+        "dominioDepois": "REFUSED"
+      },
+      "commands": [
+        "attest-write",
+        "attest-revoke",
+        "domain-check --attestation",
+        "attest-write (sem --clear-revocation)",
+        "attest-write --clear-revocation",
+        "domain-check --attestation"
+      ],
+      "verdict": "FAIL",
+      "note": "a atestação revogada não é apagada: a evidência continua auditável."
+    },
+    {
+      "id": "QA-AUTO-16",
+      "name": "disparo agendado com circuito aberto: nenhuma aquisição",
+      "class": "REAL",
+      "expectation": "o run encerra no gate, não elege tarefa e não adquire trava",
+      "observed": {
+        "gate": "REFUSED",
+        "selecao": "CIRCUIT_OPEN",
+        "travaPresente": false
+      },
+      "commands": [
+        "breaker-record x2",
+        "gate-check",
+        "backlog-next",
+        "lock-status"
+      ],
+      "verdict": "FAIL",
+      "note": "a ordem do prompt revisado é gate-check antes de qualquer aquisição."
+    },
+    {
+      "id": "QA-AUTO-17",
+      "name": "checkpoint corrompido por escrita interrompida",
+      "class": "REAL",
+      "expectation": "recuperação a partir do .prev, com o arquivo corrompido preservado em .invalid/",
+      "observed": {
+        "resultado": "RECOVERED_FROM_PREV",
+        "taskIdRecuperado": "T-1",
+        "quarentena": true
+      },
+      "commands": [
+        "state-write T-1",
+        "state-write T-2",
+        "truncar CURRENT-STATE.json",
+        "state-read"
+      ],
+      "verdict": "PASS",
+      "note": "nenhum estado é inventado: só o .prev válido é servido."
+    },
+    {
+      "id": "QA-AUTO-18",
+      "name": "atestação idempotente: uma única vigente, anterior preservada",
+      "class": "SIM",
+      "expectation": "sem duplicatas; a anterior fica em .prev e a vigente é a última",
+      "observed": {
+        "ids": [
+          null,
+          null
+        ],
+        "arquivos": [],
+        "vigente": null
+      },
+      "commands": [
+        "attest-write",
+        "attest-write",
+        "listagem do diretório",
+        "attest-verify"
+      ],
+      "verdict": "FAIL",
+      "note": "SIM: a não-duplicação do JOB agendado é do plano de controle (verificada por `qoder_cron list` no relatório); aqui só se prova a idempotência do arquivo."
+    }
+  ]
+}

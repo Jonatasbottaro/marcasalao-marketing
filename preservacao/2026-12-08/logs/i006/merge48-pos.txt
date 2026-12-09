@@ -1,0 +1,18 @@
+### post-merge 2026-12-02T23:01:36Z
+PR#48 state= closed merged= True merged_at= 2026-12-02T23:01:18Z merge_sha= 823d75198ee367ad5b0da4390677a54ff4daac1c merged_by= Jonatasbottaro
+commit msg 1a linha: Merge pull request #48 from Jonatasbottaro/codex/i005-queue-liveness
+parents = ['a89604c5b5a861e9a2e80a74135e1a876ec038e8', '07b9462d409e7c46c0d721c76261c38f2adcdd23']
+autor= Jonatasbottaro 2026-12-02T23:01:18Z committer= GitHub
+branch main sha = 823d75198ee367ad5b0da4390677a54ff4daac1c
+branch #48 preservada? HTTP 200 07b9462d409e7c46c0d721c76261c38f2adcdd23
+arquivos do merge ( 10 ):
+    modified docs/README.md +1/-0
+    added docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md +276/-0
+    modified docs/contexto/ESTADO-ATUAL.md +22/-0
+    modified docs/contexto/PROXIMOS-PASSOS.md +14/-0
+    modified docs/governanca/CI-E-PRS.md +1/-1
+    modified docs/governanca/MAPA-DOCUMENTAL.md +1/-0
+    modified docs/migracao-hyperframes/RUNBOOK-OPERACIONAL.md +7/-0
+    modified tools/run_tests.py +1/-0
+    modified tools/studio_queue.py +185/-92
+    added tools/tests/test_studio_queue_finalization.py +395/-0

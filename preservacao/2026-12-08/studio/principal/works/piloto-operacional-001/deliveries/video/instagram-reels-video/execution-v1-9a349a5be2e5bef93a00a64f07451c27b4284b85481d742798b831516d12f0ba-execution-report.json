@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "adapter": "local-pipeline-render",
+  "status": "completed",
+  "caseId": "piloto-operacional-001-video-instagram-reels-video",
+  "packageId": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba",
+  "projectId": "marca-salao",
+  "compositionId": "piloto-operacional-001-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "piloto-operacional-001-video-instagram-reels-video-beats",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "durationMs": 20000
+  },
+  "inspection": {
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "pixFmt": "yuv420p",
+    "duration": 20.0
+  },
+  "captions": {
+    "blocks": 4,
+    "valid": true
+  },
+  "assets": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-00-v-a058ddd231",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+      "bytes": 11114,
+      "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": null,
+      "framing": null
+    },
+    {
+      "beatId": "horarios",
+      "assetId": "asset-01-v-ae7cb2ca40",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+      "bytes": 11552,
+      "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": null,
+      "framing": null
+    },
+    {
+      "beatId": "status",
+      "assetId": "asset-02-v-622c453d88",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+      "bytes": 11684,
+      "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": null,
+      "framing": null
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-03-v-2fd2367e45",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+      "bytes": 11229,
+      "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": null,
+      "framing": null
+    }
+  ],
+  "sourceCuts": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-00-v-a058ddd231",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/00-v-a058ddd231.png",
+      "sha256": "0976fb1c85226f2089eb512cee3a657246b1bebff308d6d9c289fc56827c0084",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "horarios",
+      "assetId": "asset-01-v-ae7cb2ca40",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/01-v-ae7cb2ca40.png",
+      "sha256": "fad20006be4a485d1625eed082e0f4102662ba23745f9af9583f3f8571e6080d",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "status",
+      "assetId": "asset-02-v-622c453d88",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/02-v-622c453d88.png",
+      "sha256": "7a814e9e4f7e61510ab8b137aad380b2e7ba1b991e1e55b5a68e5ce8e12a35a7",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-03-v-2fd2367e45",
+      "path": ".workspace/tmp/queue-att-e2fd9a70f9b0/frozen/media/03-v-2fd2367e45.png",
+      "sha256": "c94bccbb5077889eef4a08cf7ba7e6a11e0602da04c8bd725f8424c1f14f9f21",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "package",
+      "kind": "execution-package",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba.execution-package.json",
+      "sha256": "bdb2abb5b73ea6439b029b3a4e6692f2775b7f7f995549c301d01014a2e7b146",
+      "bytes": 3644
+    },
+    {
+      "id": "video",
+      "kind": "primary-output",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-primary-output.mp4",
+      "sha256": "1259771358a5a813992e6a83fcb66f757c2f1d3c3b0098479d6ce8397d66b011",
+      "bytes": 161346
+    },
+    {
+      "id": "srt",
+      "kind": "captions",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-captions.srt",
+      "sha256": "91862b01a70b5fdaacb125cdde11a90df47b7d41416a8d32c2dac320ae5fad7f",
+      "bytes": 207
+    },
+    {
+      "id": "narration",
+      "kind": "narration-script",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-narration-script.txt",
+      "sha256": "74392ebb889d71a9d6c6cb8fb936b37c60708da95ec1fb1a2efa773a7d757b42",
+      "bytes": 488
+    },
+    {
+      "id": "textOverlayPlan",
+      "kind": "text-overlay-plan",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-text-overlay-plan.json",
+      "sha256": "d22a1a9e0783f425c3b89a3d7052bf3301f11c0b0c2b8676c3a1a6a326fa9b6b",
+      "bytes": 380
+    },
+    {
+      "id": "visualStyle",
+      "styleId": "piloto-operacional-001-estilo",
+      "kind": "visual-style",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-visual-style.json",
+      "sha256": "0ea27ec3be61c7520295a6d2b04a1ea8250c80ef926ad4070310bdf40a740fb4",
+      "bytes": 212
+    },
+    {
+      "id": "assetManifest",
+      "caseId": "piloto-operacional-001-video-instagram-reels-video",
+      "packageId": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba",
+      "assetCount": 4,
+      "kind": "asset-manifest",
+      "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-asset-manifest.json",
+      "sha256": "a957a1ae1266e8f15b571b2ae05af1afc034168a8a536bc6e7bb1c22543822f6",
+      "bytes": 1908
+    }
+  ],
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "command": "python tools/render_pipeline.py --case .workspace/tmp/produce-video-eg9wl4ve/instagram-reels-video/case.pipeline.json --asset-manifest .workspace/tmp/produce-video-eg9wl4ve/instagram-reels-video/asset-manifest.json --output-dir .workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video --text-overlays .workspace/tmp/produce-video-eg9wl4ve/instagram-reels-video/text-overlays.json --visual-style .workspace/tmp/produce-video-eg9wl4ve/instagram-reels-video/visual-style.json",
+  "visualStyleId": "piloto-operacional-001-estilo",
+  "textOverlays": [
+    {
+      "beatId": "abertura",
+      "text": "Agenda organizada",
+      "startMs": 0,
+      "endMs": 4000
+    },
+    {
+      "beatId": "horarios",
+      "text": "Horarios",
+      "startMs": 4000,
+      "endMs": 10000
+    },
+    {
+      "beatId": "status",
+      "text": "Status",
+      "startMs": 10000,
+      "endMs": 16000
+    },
+    {
+      "beatId": "fecho",
+      "text": "Marca Salao",
+      "startMs": 16000,
+      "endMs": 20000
+    }
+  ],
+  "assetManifest": {
+    "caseId": "piloto-operacional-001-video-instagram-reels-video",
+    "packageId": "execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba",
+    "assetCount": 4,
+    "bindingCount": 4,
+    "path": ".workspace/studio/works/piloto-operacional-001/deliveries/video/instagram-reels-video/execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba-asset-manifest.json",
+    "sha256": "a957a1ae1266e8f15b571b2ae05af1afc034168a8a536bc6e7bb1c22543822f6",
+    "bytes": 1908
+  }
+}

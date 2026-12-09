@@ -1,0 +1,248 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py",
+    "sha256": "6521341ccc774be51abc36e257fbb31aa70799de903df4f2efe5fd9ee19e0eb8"
+  },
+  "mode": "homologacao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+    "sha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e"
+  },
+  "startedUtc": "2026-12-08T19:29:28.934Z",
+  "finishedUtc": "2026-12-08T19:29:51.019Z",
+  "durationS": 22.085,
+  "total": 42,
+  "passed": 42,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requiredSkipped": 0,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 4,
+  "unproven": 1,
+  "cases": [
+    {
+      "test": "test_r01_recusa_estado_dentro_de_worktree",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_r02_root_legitimo_continua_aceito",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_r03_worktree_nao_desloca_a_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_r04_root_audit_reporta_o_diagnostico",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_r05_smuggling_por_ponto_ponto_nao_passa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx04_checkpoint_de_outra_estacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx05_atestacao_de_outra_estacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx06_evidencia_de_concluida",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx07_conclusao_sem_evidencia",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx08_handoff_com_head_obsoleto",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx09_troca_de_sessao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx11_prova_inventada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx15_snapshot_alterado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx16_atestacao_expirada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx18_migracao_repetida",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx10_outro_agente_mesmas_fontes",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx12_segredo_em_artefacto",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx19_equivalencia",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx20_nenhuma_publicacao",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h01_evento_valido_grava_hash_medido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h02_evento_sem_schema_version_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h03_campo_obrigatorio_ausente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h04_resultado_desconhecido_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h05_caixa_de_resultado_importa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h06_no_eligible_work_sem_task",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h07_progressed_exige_task",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h08_evidencia_inexistente_recusada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h09_hash_informado_divergente_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h10_repeticao_idempotente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h11_evento_duplicado_divergente_recusado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h12_leitura_normaliza_linhas_legadas",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h13_historico_parcialmente_corrompido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h14_evidencia_modificada_apos_registro",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h15_observador_independente_le_sem_posse",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h16_fechamento_parcial_detectado",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_h17_liberacao_da_trava_corrige_lockReleased",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx01_cwd_diferente",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx02_raiz_com_espacos",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx03_caminho_absoluto_historico",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx13_temp_fora_da_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx14_junction_fora_da_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_ctx17_sem_arquivos_locais",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 0,
+  "verdict": "APROVADO"
+}

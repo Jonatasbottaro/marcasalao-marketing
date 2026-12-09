@@ -1,0 +1,11 @@
+test_01_capture_revisions_immutability_and_instantiation (test_studio_templates.TestStudioTemplates.test_01_capture_revisions_immutability_and_instantiation) ... ok
+test_02_plan_no_files_overrides_idempotency_and_resume (test_studio_templates.TestStudioTemplates.test_02_plan_no_files_overrides_idempotency_and_resume) ... ok
+test_03_collisions_missing_media_allowlist_and_project_scope (test_studio_templates.TestStudioTemplates.test_03_collisions_missing_media_allowlist_and_project_scope) ... ok
+test_04_duplicate_and_restart_recovery (test_studio_templates.TestStudioTemplates.test_04_duplicate_and_restart_recovery) ... ok
+test_05_concurrent_edit_detection (test_studio_templates.TestStudioTemplates.test_05_concurrent_edit_detection) ... ok
+test_06_variation_queue_export_review_and_zip (test_studio_templates.TestStudioTemplates.test_06_variation_queue_export_review_and_zip) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 69.451s
+
+OK

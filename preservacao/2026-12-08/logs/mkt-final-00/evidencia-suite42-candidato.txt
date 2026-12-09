@@ -1,0 +1,340 @@
+F..FF.........F....FFFFF.FFFFFFFFFFF......
+======================================================================
+FAIL: test_r01_recusa_estado_dentro_de_worktree (__main__.TestArvoreOperacionalDuplicada.test_r01_recusa_estado_dentro_de_worktree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 980, in test_r01_recusa_estado_dentro_de_worktree
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'ACQUIRED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'ACQUIRED')
++ (2, 'REFUSED') : {'result': 'ACQUIRED', 'lock': {'present': True, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-h5a8u8v5\\checkout\\.workspace\\worktrees\\w1\\.workspace\\state\\RUN.lock', 'fields': {'sessionId': 's1', 'runId': 'r1', 'taskId': 'none', 'attemptId': 'none', 'startedUtc': '2026-12-08T16:46:43.671Z', 'heartbeatUtc': '2026-12-08T16:46:43.671Z', 'host': 'Escritorio | C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-h5a8u8v5\\checkout'}, 'contractProblems': [], 'heartbeatAgeMin': 0.0, 'sha256': '001d2c68c74c54763de7fa3cd02c29fdf0372c71d805380fac58b5f997c1fdbe'}}
+
+======================================================================
+FAIL: test_r04_root_audit_reporta_o_diagnostico (__main__.TestArvoreOperacionalDuplicada.test_r04_root_audit_reporta_o_diagnostico)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 1024, in test_r04_root_audit_reporta_o_diagnostico
+    self.assertEqual((rc, out.get("result")), (0, "OK"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'root-audit' (choose from 'lo"}
+
+======================================================================
+FAIL: test_r05_smuggling_por_ponto_ponto_nao_passa (__main__.TestArvoreOperacionalDuplicada.test_r05_smuggling_por_ponto_ponto_nao_passa)
+A checagem é no caminho resolvido: `..` não reescreve a assinatura aninhada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 1045, in test_r05_smuggling_por_ponto_ponto_nao_passa
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'ACQUIRED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'ACQUIRED')
++ (2, 'REFUSED') : {'result': 'ACQUIRED', 'lock': {'present': True, 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-hma0ywsd\\checkout\\.workspace\\worktrees\\w1\\x\\..\\.workspace\\state\\RUN.lock', 'fields': {'sessionId': 's1', 'runId': 'r1', 'taskId': 'none', 'attemptId': 'none', 'startedUtc': '2026-12-08T16:46:44.681Z', 'heartbeatUtc': '2026-12-08T16:46:44.681Z', 'host': 'Escritorio | C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-hma0ywsd\\checkout'}, 'contractProblems': [], 'heartbeatAgeMin': 0.0, 'sha256': '6bef66c5f629a98f8a5dfcd3794d189bee3096d85807e28a5ed427f4eccd9cde'}}
+
+======================================================================
+FAIL: test_ctx18_migracao_repetida (__main__.TestContinuidade.test_ctx18_migracao_repetida)
+CTX-18 REAL: repetir o protocolo não duplica backlog nem estado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 547, in test_ctx18_migracao_repetida
+    self.assertEqual((rcn, outn.get("result")), (2, "REFUSED"), outn)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 4, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-khd12mhw\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h01_evento_valido_grava_hash_medido (__main__.TestHistoricoContratoV2.test_h01_evento_valido_grava_hash_medido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 751, in test_h01_evento_valido_grava_hash_medido
+    self.assertEqual(row.get("contract"), "qoder-foundation/history@2", row)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'qoder-foundation/history@2' : {'schemaVersion': 2, 'eventId': 'ev-1', 'eventType': 'final', 'runId': 'r1', 'sessionId': 's1', 'taskId': 'A1', 'at': '2026-12-08T16:46:56.129Z', 'result': 'PROGRESSED', 'verdict': 'transicao ok', 'evidence': ['prova.txt']}
+
+======================================================================
+FAIL: test_h02_evento_sem_schema_version_recusado (__main__.TestHistoricoContratoV2.test_h02_evento_sem_schema_version_recusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 768, in test_h02_evento_sem_schema_version_recusado
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-53pwx5ht\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h03_campo_obrigatorio_ausente (__main__.TestHistoricoContratoV2.test_h03_campo_obrigatorio_ausente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 779, in test_h03_campo_obrigatorio_ausente
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-bppqr8by\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h04_resultado_desconhecido_recusado (__main__.TestHistoricoContratoV2.test_h04_resultado_desconhecido_recusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 789, in test_h04_resultado_desconhecido_recusado
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-h88yjz5n\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h05_caixa_de_resultado_importa (__main__.TestHistoricoContratoV2.test_h05_caixa_de_resultado_importa)
+A colisão real das linhas 1-2 (`completed` vs `COMPLETED`) tem de ser recusada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 799, in test_h05_caixa_de_resultado_importa
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-na_1g5oh\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h07_progressed_exige_task (__main__.TestHistoricoContratoV2.test_h07_progressed_exige_task)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 822, in test_h07_progressed_exige_task
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-n8a3pogz\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h08_evidencia_inexistente_recusada (__main__.TestHistoricoContratoV2.test_h08_evidencia_inexistente_recusada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 831, in test_h08_evidencia_inexistente_recusada
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-4tc65enj\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h09_hash_informado_divergente_recusado (__main__.TestHistoricoContratoV2.test_h09_hash_informado_divergente_recusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 841, in test_h09_hash_informado_divergente_recusado
+    self.assertEqual((rc, out.get("result")), (2, "REFUSED"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 1, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-txu48xyw\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h10_repeticao_idempotente (__main__.TestHistoricoContratoV2.test_h10_repeticao_idempotente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 851, in test_h10_repeticao_idempotente
+    self.assertEqual((rc2, out2.get("result")), (0, "DUPLICATE_IGNORED"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (0, 'DUPLICATE_IGNORED')
+
+First differing element 1:
+'APPENDED'
+'DUPLICATE_IGNORED'
+
+- (0, 'APPENDED')
++ (0, 'DUPLICATE_IGNORED') : {'result': 'APPENDED', 'records': 2, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-ichwup4t\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h11_evento_duplicado_divergente_recusado (__main__.TestHistoricoContratoV2.test_h11_evento_duplicado_divergente_recusado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 864, in test_h11_evento_duplicado_divergente_recusado
+    self.assertEqual((rc2, out2.get("result")), (2, "REFUSED"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 'APPENDED') != (2, 'REFUSED')
+
+First differing element 0:
+0
+2
+
+- (0, 'APPENDED')
++ (2, 'REFUSED') : {'result': 'APPENDED', 'records': 2, 'malformedLines': [], 'path': 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\qoder-continuity-tests\\ctx-3xgj8kwd\\state\\RUN-HISTORY.jsonl'}
+
+======================================================================
+FAIL: test_h12_leitura_normaliza_linhas_legadas (__main__.TestHistoricoContratoV2.test_h12_leitura_normaliza_linhas_legadas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 874, in test_h12_leitura_normaliza_linhas_legadas
+    self.assertEqual((rc, out.get("result")), (0, "OK"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': 'usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: unrecognized arguments: --contract'}
+
+======================================================================
+FAIL: test_h13_historico_parcialmente_corrompido (__main__.TestHistoricoContratoV2.test_h13_historico_parcialmente_corrompido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 895, in test_h13_historico_parcialmente_corrompido
+    self.assertEqual((rc, out.get("result")), (0, "OK"), out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': 'usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: unrecognized arguments: --contract'}
+
+======================================================================
+FAIL: test_h14_evidencia_modificada_apos_registro (__main__.TestHistoricoContratoV2.test_h14_evidencia_modificada_apos_registro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 909, in test_h14_evidencia_modificada_apos_registro
+    self.assertEqual((rc2, out2.get("result")), (2, "EVIDENCE_DIVERGENT"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (2, 'EVIDENCE_DIVERGENT')
+
+First differing element 1:
+None
+'EVIDENCE_DIVERGENT'
+
+- (2, None)
++ (2, 'EVIDENCE_DIVERGENT') : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'history-verify', maybe you m"}
+
+======================================================================
+FAIL: test_h15_observador_independente_le_sem_posse (__main__.TestHistoricoContratoV2.test_h15_observador_independente_le_sem_posse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 922, in test_h15_observador_independente_le_sem_posse
+    self.assertEqual((rc2, out2.get("result")), (0, "OK"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'OK')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'OK') : {'raw': '', 'stderr': 'usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: unrecognized arguments: --contract'}
+
+======================================================================
+FAIL: test_h16_fechamento_parcial_detectado (__main__.TestHistoricoContratoV2.test_h16_fechamento_parcial_detectado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 935, in test_h16_fechamento_parcial_detectado
+    self.assertEqual((rc2, out2.get("result")), (0, "PARTIAL_CLOSURE"), out2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, None) != (0, 'PARTIAL_CLOSURE')
+
+First differing element 0:
+2
+0
+
+- (2, None)
++ (0, 'PARTIAL_CLOSURE') : {'raw': '', 'stderr': "usage: qf.py [-h] --root ROOT\n             {lock-status,lock-acquire,lock-heartbeat,lock-release,domain-check,attest-write,attest-verify,attest-revoke,gate-check,state-write,state-read,backlog-validate,backlog-next,backlog-transition,breaker-record,breaker-status,breaker-close,history-append,history-read,evidence-record} ...\nqf.py: error: argument cmd: invalid choice: 'closure-status', maybe you m"}
+
+======================================================================
+FAIL: test_h17_liberacao_da_trava_corrige_lockReleased (__main__.TestHistoricoContratoV2.test_h17_liberacao_da_trava_corrige_lockReleased)
+Medido na estação: run4 e run5 gravaram CURRENT-STATE com lockReleased:false para sempre.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\logs\qoder-context\staging\tools\tests\test_qoder_continuity.py", line 960, in test_h17_liberacao_da_trava_corrige_lockReleased
+    self.assertEqual(data.get("lockReleased"), True,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"state": data, "release": out2})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : {'state': {'schema': 'qoder-foundation/state@1', 'updatedAtUtc': '2026-12-08T16:47:00.189Z', 'ownerSessionId': 's1', 'ownerRunId': 'r1', 'branch': 'feat/ctx', 'head': 'abc1234', 'worktree': '.workspace/worktrees/ctx', 'taskId': 'A1', 'attemptId': '1', 'outcome': 'blocked', 'changedFiles': ['a.md'], 'testsRun': ['test_qoder_continuity'], 'evidence': ['evidencias/contencao.md'], 'partialWork': {'exists': True}, 'nextEligible': {'taskId': 'A1', 'why': 'menor seq'}, 'lockReleased': False}, 'release': {'result': 'RELEASED', 'existsSyncAfter': False, 'verified': True}}
+
+----------------------------------------------------------------------
+Ran 42 tests in 20.163s
+
+FAILED (failures=20)
+[PASS] R-02 diretório autorizado do projeto não é bloqueado (REAL)
+[PASS] R-03 cwd em worktree não muda raiz nem destino do estado (REAL)
+[PASS] CTX-04 checkpoint de outra estação (SIMULACAO)
+[PASS] CTX-05 atestação de outra estação (SIMULACAO)
+[PASS] CTX-06 backlog com evidência de tarefa concluída (REAL)
+[PASS] CTX-07 documentação afirmando conclusão sem evidência (REAL)
+[PASS] CTX-08 handoff com HEAD obsoleto (NAO_COMPROVADO)
+[PASS] CTX-09 mudança de sessão (SIMULACAO)
+[PASS] CTX-11 subagente indisponível (REAL)
+[PASS] CTX-15 snapshot alterado durante auditoria (REAL)
+[PASS] CTX-16 atestação expirada (REAL)
+[PASS] CTX-10 agente diferente utilizando contrato portável (SIMULACAO)
+[PASS] CTX-12 documento contendo segredo sintético (REAL)
+[PASS] CTX-19 mecanismo antigo x candidato portável (REAL)
+[PASS] CTX-20 autorização de publicação ausente (REAL)
+[PASS] H-06 variante discriminada: NO_ELIGIBLE_WORK sem taskId (REAL)
+[PASS] CTX-01 inicialização a partir de diretório de trabalho diferente (REAL)
+[PASS] CTX-02 raiz com espaços (REAL)
+[PASS] CTX-03 caminho absoluto histórico em contexto (REAL)
+[PASS] CTX-13 caminho temporário fora da raiz (REAL)
+[PASS] CTX-14 junção escapando da raiz (REAL)
+[PASS] CTX-17 driver portável sem arquivos locais obrigatórios (REAL)
+{"total": 22, "classificacoes": {"REAL": 17, "SIMULACAO": 4, "ESTATICA": 0, "NAO_COMPROVADO": 1}, "falhas": 20, "erros": 0, "omitidos": 0, "report": "(não gravado)"}

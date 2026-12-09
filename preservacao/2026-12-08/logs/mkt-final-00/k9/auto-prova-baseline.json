@@ -1,0 +1,62 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_todos.py",
+    "sha256": "6e21e3a4b964b7bbf63b608d34c30f9e039073ab1aacaef72cbceac6812245dd"
+  },
+  "mode": "regressao",
+  "target": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "baseline": null,
+  "startedUtc": "2026-12-08T19:26:08.508Z",
+  "finishedUtc": "2026-12-08T19:26:08.541Z",
+  "durationS": 0.033,
+  "total": 4,
+  "passed": 1,
+  "failed": 1,
+  "errors": 1,
+  "skipped": 1,
+  "requiredSkipped": 1,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 0,
+  "cases": [
+    {
+      "test": "test_k9_01_passa",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_k9_02_falha_de_assercao",
+      "outcome": "fail",
+      "detalhe": "AssertionError: 4 != 5 : falha deliberada: o chamador precisa receber exit != 0"
+    },
+    {
+      "test": "test_k9_03_erro_nao_tratado",
+      "outcome": "error",
+      "detalhe": "RuntimeError: erro deliberado: o chamador precisa receber exit != 0"
+    },
+    {
+      "test": "test_k9_04_skip_obrigatorio",
+      "outcome": "skip",
+      "detalhe": "skip deliberado, obrigatório por ausência de OPTIONAL_TESTS"
+    }
+  ],
+  "skips": [
+    {
+      "test": "test_k9_04_skip_obrigatorio",
+      "reason": "skip deliberado, obrigatório por ausência de OPTIONAL_TESTS",
+      "obrigatorio": true,
+      "justificativa": null
+    }
+  ],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 1,
+  "verdict": "REPROVADO"
+}

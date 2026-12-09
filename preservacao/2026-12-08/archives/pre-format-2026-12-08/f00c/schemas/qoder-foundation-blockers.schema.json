@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-foundation-blockers",
+  "title": "Bloqueios e circuito do driver",
+  "description": "janela de bloqueios e estado do circuito. `fingerprint` é a dígida de (category, taskId, cause, blockingDep, relevantState, evidenceClass) sem timestamp: contagem de reincidência depende disso.",
+  "x-fonte-da-observacao": [
+    "`breaker-record` do candidato D",
+    "CIRCUIT_STATES"
+  ],
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "qoder-foundation/blockers@1"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "cause": {
+            "type": "string"
+          },
+          "blockingDep": {
+            "type": "string"
+          },
+          "relevantState": {
+            "type": "string"
+          },
+          "evidenceClass": {
+            "type": "string"
+          },
+          "evidenceRef": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "fingerprint",
+          "taskId",
+          "category",
+          "cause",
+          "blockingDep",
+          "relevantState",
+          "evidenceClass",
+          "evidenceRef",
+          "at"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "blockers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "cause": {
+            "type": "string"
+          },
+          "blockingDep": {
+            "type": "string"
+          },
+          "relevantState": {
+            "type": "string"
+          },
+          "evidenceClass": {
+            "type": "string"
+          },
+          "firstSeenUtc": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {},
+            "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+          },
+          "consecutive": {
+            "type": "integer"
+          },
+          "blockedSinceResolution": {
+            "type": "integer"
+          },
+          "lastSeenUtc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "taskId",
+          "category",
+          "cause",
+          "blockingDep",
+          "relevantState",
+          "evidenceClass",
+          "firstSeenUtc",
+          "state",
+          "evidenceRefs",
+          "consecutive",
+          "blockedSinceResolution",
+          "lastSeenUtc"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "circuit": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "CLOSED"
+          ]
+        },
+        "opens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "state",
+        "opens"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "events",
+    "blockers",
+    "circuit"
+  ],
+  "additionalProperties": true,
+  "x-nota": "o registro de bloqueio é estado de estação (contém taskId, sessionId e evidências locais) e não é versionável."
+}

@@ -1,0 +1,35 @@
+{
+  "jobId": "dc5da5a0fa29",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/demo-marca-salao/deliveries/video",
+  "workId": "demo-marca-salao",
+  "status": "failed",
+  "returncode": 1,
+  "error": "HF_CHECK_FAILED: adaptador HyperFrames falhou (codigo 4)",
+  "result": {
+    "ok": false,
+    "status": "error",
+    "failureCode": "HF_CHECK_FAILED",
+    "error": "HF_CHECK_FAILED: adaptador HyperFrames falhou (codigo 4)",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "status": "failed",
+        "failureCode": "HF_CHECK_FAILED",
+        "error": "HF_CHECK_FAILED: adaptador HyperFrames falhou (codigo 4)"
+      }
+    ],
+    "adapterExitCode": 4,
+    "adapterStderr": "",
+    "adapterVerdict": {
+      "ok": false,
+      "failureCode": "HF_CHECK_FAILED",
+      "exitCode": 1,
+      "detail": "[hyperframes] check: the report is saved to C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\.hyperframes\\artifacts\\checks\\2bfeea12-2a98-4bd6-ade8-f920dcde9e7e.json when the check ends, unless a warning says it could not be saved\n[hyperframes] check: starting Chrome\n[hf-network-guard] ativo em http://127.0.0.1:62436\n[hyperframes] browserGpuMode probe → software (probe failed (Protocol error (Target.setDiscoverTargets): Target closed))\n[hf-network-guard] ativo em http://127.0.0.1:61225\n[hf-network-guard] ativo em http://127.0.0.1:61226"
+    },
+    "diagCheckpoints": null
+  },
+  "startedAt": "2026-12-05T17:13:19Z",
+  "finishedAt": "2026-12-05T17:13:27Z"
+}

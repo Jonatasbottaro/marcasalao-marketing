@@ -1,0 +1,16 @@
+schemas/brand-kit.schema.json
+   FORA DO INTERPRETADOR Python: nenhum
+schemas/guardrails.schema.json
+   FORA DO INTERPRETADOR Python: nenhum
+platform/schemas/video-request.schema.json
+   $ref: 2x -> ['$.properties.media.items', '$.properties.scenes.items']
+   definitions: 1x -> ['$']
+platform/schemas/composition.schema.json
+   definitions: 1x -> ['$']
+   oneOf: 1x -> ['$.properties.scenes.items']
+platform/schemas/beat-plan.schema.json
+   $ref: 1x -> ['$.properties.beats.items']
+   definitions: 1x -> ['$']
+platform/schemas/asset-manifest.schema.json
+   $ref: 2x -> ['$.properties.assets.items', '$.properties.bindings.items']
+   definitions: 1x -> ['$']

@@ -1,0 +1,94 @@
+{
+  "schema": "qoder-continuity/runner-report@1",
+  "suite": {
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_worktree.py",
+    "sha256": "ca18eded5de05138a5114098e1e947cbd85872cfa6d9a37f42c2cbbf82da4d5a"
+  },
+  "mode": "regressao",
+  "target": null,
+  "baseline": null,
+  "startedUtc": "2026-12-08T18:08:22.836Z",
+  "finishedUtc": "2026-12-08T18:08:24.526Z",
+  "durationS": 1.69,
+  "total": 11,
+  "passed": 10,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "requiredSkipped": 1,
+  "optionalSkipped": 0,
+  "requiredMissing": [],
+  "simulated": 0,
+  "unproven": 1,
+  "cases": [
+    {
+      "test": "test_w01_checkout_principal",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w02_worktree",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w03_subdiretorio",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w04_caminho_com_espacos",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w05_raiz_operacional_explicita",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w06_diretorio_temporario_invalido",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w07_workspace_duplicada",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w08_junction",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w09_symlink",
+      "outcome": "skip",
+      "detalhe": "symlink indisponível na estação"
+    },
+    {
+      "test": "test_w10_caminho_fora_da_raiz",
+      "outcome": "pass",
+      "detalhe": null
+    },
+    {
+      "test": "test_w11_concordancia_com_git",
+      "outcome": "pass",
+      "detalhe": null
+    }
+  ],
+  "skips": [
+    {
+      "test": "test_w09_symlink",
+      "reason": "symlink indisponível na estação",
+      "obrigatorio": true,
+      "justificativa": null
+    }
+  ],
+  "ressalvas": [],
+  "reportError": null,
+  "configError": null,
+  "inconsistencia": null,
+  "exitCode": 2,
+  "verdict": "INCOMPLETO"
+}

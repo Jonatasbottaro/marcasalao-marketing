@@ -1,0 +1,749 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 143703908648,
+      "run_id": 46948707867,
+      "workflow_name": "Validar render local de prova",
+      "head_branch": "codex/hf006-hyperframes-production-consolidation",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46948707867",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhdWuhKA",
+      "head_sha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143703908648",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46948707867/job/143703908648",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T19:12:15Z",
+      "started_at": "2026-12-02T19:12:18Z",
+      "completed_at": "2026-12-02T20:25:31Z",
+      "name": "windows-latest · render real",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:12:19Z",
+          "completed_at": "2026-12-02T19:12:21Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:12:21Z",
+          "completed_at": "2026-12-02T19:12:29Z"
+        },
+        {
+          "name": "Setup Node (ponte TypeScript)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:12:29Z",
+          "completed_at": "2026-12-02T19:12:36Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:12:36Z",
+          "completed_at": "2026-12-02T19:12:36Z"
+        },
+        {
+          "name": "FFmpeg e FFprobe (builds verificaveis BtbN via acao oficial)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:12:36Z",
+          "completed_at": "2026-12-02T19:12:41Z"
+        },
+        {
+          "name": "Versoes registradas das ferramentas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T19:12:41Z",
+          "completed_at": "2026-12-02T19:12:41Z"
+        },
+        {
+          "name": "Ferramentas obrigatorias presentes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T19:12:41Z",
+          "completed_at": "2026-12-02T19:12:42Z"
+        },
+        {
+          "name": "Instalar runtime HyperFrames para os testes de integracao",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T19:12:42Z",
+          "completed_at": "2026-12-02T19:13:03Z"
+        },
+        {
+          "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-02T19:13:03Z",
+          "completed_at": "2026-12-02T19:13:03Z"
+        },
+        {
+          "name": "Instalar e compilar a ponte TypeScript",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T19:13:03Z",
+          "completed_at": "2026-12-02T19:13:36Z"
+        },
+        {
+          "name": "Verificacao unica de release (tools/release_check.py)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T19:13:36Z",
+          "completed_at": "2026-12-02T19:16:47Z"
+        },
+        {
+          "name": "Validar contratos multi-tenant e suites da fabrica (Etapas 2 a 6)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T19:16:47Z",
+          "completed_at": "2026-12-02T19:33:50Z"
+        },
+        {
+          "name": "Suíte E2E da fabrica (6 etapas, Windows + Ubuntu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T19:33:50Z",
+          "completed_at": "2026-12-02T19:34:03Z"
+        },
+        {
+          "name": "Suite Python com render obrigatorio (sem skips permitidos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T19:34:03Z",
+          "completed_at": "2026-12-02T20:15:33Z"
+        },
+        {
+          "name": "Prova dos dois pacotes versionados (fixtures dentro da raiz)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T20:15:33Z",
+          "completed_at": "2026-12-02T20:16:06Z"
+        },
+        {
+          "name": "Inspecao FFprobe dos videos promovidos",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T20:16:06Z",
+          "completed_at": "2026-12-02T20:16:06Z"
+        },
+        {
+          "name": "Previa do plano do pipeline (--plan-only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T20:16:06Z",
+          "completed_at": "2026-12-02T20:16:07Z"
+        },
+        {
+          "name": "Prova do pipeline local com os dois casos versionados",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T20:16:07Z",
+          "completed_at": "2026-12-02T20:16:40Z"
+        },
+        {
+          "name": "Inspecao FFprobe e manifestos do pipeline promovido",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T20:16:40Z",
+          "completed_at": "2026-12-02T20:16:41Z"
+        },
+        {
+          "name": "Prova do piloto de composicao com titulos editaveis (--text-overlays)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T20:16:41Z",
+          "completed_at": "2026-12-02T20:16:56Z"
+        },
+        {
+          "name": "Prova do piloto de composicao com estilos visuais (--visual-style)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T20:16:56Z",
+          "completed_at": "2026-12-02T20:17:11Z"
+        },
+        {
+          "name": "Prova do inventario de midia de ponta a ponta (--asset-manifest)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-02T20:17:11Z",
+          "completed_at": "2026-12-02T20:17:26Z"
+        },
+        {
+          "name": "Prova da producao por entrada unica (produce_video, tres destinos por pedido)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T20:17:26Z",
+          "completed_at": "2026-12-02T20:18:58Z"
+        },
+        {
+          "name": "Prova do painel local Video Studio (HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-02T20:18:58Z",
+          "completed_at": "2026-12-02T20:19:06Z"
+        },
+        {
+          "name": "Prova de exportacao de carrossel (R003, JPEG 1080x1080 + ZIP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-02T20:19:06Z",
+          "completed_at": "2026-12-02T20:19:10Z"
+        },
+        {
+          "name": "Prova do efeito Motion (contorno animado, MP4 sem audio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-02T20:19:10Z",
+          "completed_at": "2026-12-02T20:19:19Z"
+        },
+        {
+          "name": "Prova de Revisao editorial e pacote ZIP de entrega (Studio HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-02T20:19:19Z",
+          "completed_at": "2026-12-02T20:20:01Z"
+        },
+        {
+          "name": "Prova da biblioteca de midia por trabalho (Studio HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-02T20:20:01Z",
+          "completed_at": "2026-12-02T20:20:18Z"
+        },
+        {
+          "name": "Prova da exportacao multiformato (horizontal 16:9 e carrossel 4:5, Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-02T20:20:18Z",
+          "completed_at": "2026-12-02T20:20:38Z"
+        },
+        {
+          "name": "Prova de edicao de gravacoes e cortes por cena (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-02T20:20:38Z",
+          "completed_at": "2026-12-02T20:21:11Z"
+        },
+        {
+          "name": "Prova de enquadramento por cena/destino e previa da montagem (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-02T20:21:11Z",
+          "completed_at": "2026-12-02T20:22:11Z"
+        },
+        {
+          "name": "Prova de fila persistente e producao em lote (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-02T20:22:11Z",
+          "completed_at": "2026-12-02T20:23:06Z"
+        },
+        {
+          "name": "Prova de modelos reutilizaveis e variacoes em serie (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-02T20:23:06Z",
+          "completed_at": "2026-12-02T20:24:00Z"
+        },
+        {
+          "name": "Prova de conexoes de texto e imagem (Studio HTTP, cofre simulado)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-02T20:24:00Z",
+          "completed_at": "2026-12-02T20:24:15Z"
+        },
+        {
+          "name": "Prova de clipes por API texto para video (Studio HTTP, Interactions API simulada)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-02T20:24:15Z",
+          "completed_at": "2026-12-02T20:24:36Z"
+        },
+        {
+          "name": "Prova de entrada MCP de Planejamento (Studio HTTP, cliente MCP de teste sobre stdio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-02T20:24:36Z",
+          "completed_at": "2026-12-02T20:24:58Z"
+        },
+        {
+          "name": "Prova de campanha NS-001 e NS-002 (campaign_proof run no perfil primario)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-02T20:24:58Z",
+          "completed_at": "2026-12-02T20:25:25Z"
+        },
+        {
+          "name": "Publicar artefatos da prova de campanha NS-001 / NS-002",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-02T20:25:25Z",
+          "completed_at": "2026-12-02T20:25:26Z"
+        },
+        {
+          "name": "Nenhuma midia (.mp4/.wav) fora de .workspace/archives/",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-02T20:25:26Z",
+          "completed_at": "2026-12-02T20:25:26Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 76,
+          "started_at": "2026-12-02T20:25:26Z",
+          "completed_at": "2026-12-02T20:25:26Z"
+        },
+        {
+          "name": "Post Setup Node (ponte TypeScript)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-02T20:25:26Z",
+          "completed_at": "2026-12-02T20:25:26Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-02T20:25:26Z",
+          "completed_at": "2026-12-02T20:25:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-02T20:25:29Z",
+          "completed_at": "2026-12-02T20:25:29Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143703908648",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000002756,
+      "runner_name": "GitHub Actions 1000002756",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143703909074,
+      "run_id": 46948707867,
+      "workflow_name": "Validar render local de prova",
+      "head_branch": "codex/hf006-hyperframes-production-consolidation",
+      "run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/runs/46948707867",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOU4Bepc8AAAAhdWui0g",
+      "head_sha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/jobs/143703909074",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46948707867/job/143703909074",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T19:12:15Z",
+      "started_at": "2026-12-02T19:12:18Z",
+      "completed_at": "2026-12-02T19:52:45Z",
+      "name": "ubuntu-latest · render real",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T19:12:19Z",
+          "completed_at": "2026-12-02T19:12:21Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T19:12:21Z",
+          "completed_at": "2026-12-02T19:12:28Z"
+        },
+        {
+          "name": "Setup Node (ponte TypeScript)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T19:12:28Z",
+          "completed_at": "2026-12-02T19:12:34Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T19:12:34Z",
+          "completed_at": "2026-12-02T19:12:34Z"
+        },
+        {
+          "name": "FFmpeg e FFprobe (builds verificaveis BtbN via acao oficial)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T19:12:34Z",
+          "completed_at": "2026-12-02T19:12:37Z"
+        },
+        {
+          "name": "Versoes registradas das ferramentas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T19:12:37Z",
+          "completed_at": "2026-12-02T19:12:38Z"
+        },
+        {
+          "name": "Ferramentas obrigatorias presentes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T19:12:38Z",
+          "completed_at": "2026-12-02T19:12:38Z"
+        },
+        {
+          "name": "Instalar runtime HyperFrames para os testes de integracao",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T19:12:38Z",
+          "completed_at": "2026-12-02T19:12:45Z"
+        },
+        {
+          "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T19:12:45Z",
+          "completed_at": "2026-12-02T19:12:48Z"
+        },
+        {
+          "name": "Instalar e compilar a ponte TypeScript",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T19:12:48Z",
+          "completed_at": "2026-12-02T19:13:01Z"
+        },
+        {
+          "name": "Verificacao unica de release (tools/release_check.py)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T19:13:01Z",
+          "completed_at": "2026-12-02T19:14:12Z"
+        },
+        {
+          "name": "Validar contratos multi-tenant e suites da fabrica (Etapas 2 a 6)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T19:14:12Z",
+          "completed_at": "2026-12-02T19:23:47Z"
+        },
+        {
+          "name": "Suíte E2E da fabrica (6 etapas, Windows + Ubuntu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T19:23:47Z",
+          "completed_at": "2026-12-02T19:23:51Z"
+        },
+        {
+          "name": "Suite Python com render obrigatorio (sem skips permitidos)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T19:23:51Z",
+          "completed_at": "2026-12-02T19:47:05Z"
+        },
+        {
+          "name": "Prova dos dois pacotes versionados (fixtures dentro da raiz)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T19:47:05Z",
+          "completed_at": "2026-12-02T19:47:25Z"
+        },
+        {
+          "name": "Inspecao FFprobe dos videos promovidos",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T19:47:25Z",
+          "completed_at": "2026-12-02T19:47:25Z"
+        },
+        {
+          "name": "Previa do plano do pipeline (--plan-only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T19:47:25Z",
+          "completed_at": "2026-12-02T19:47:25Z"
+        },
+        {
+          "name": "Prova do pipeline local com os dois casos versionados",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T19:47:25Z",
+          "completed_at": "2026-12-02T19:47:45Z"
+        },
+        {
+          "name": "Inspecao FFprobe e manifestos do pipeline promovido",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T19:47:45Z",
+          "completed_at": "2026-12-02T19:47:45Z"
+        },
+        {
+          "name": "Prova do piloto de composicao com titulos editaveis (--text-overlays)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T19:47:45Z",
+          "completed_at": "2026-12-02T19:47:54Z"
+        },
+        {
+          "name": "Prova do piloto de composicao com estilos visuais (--visual-style)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T19:47:54Z",
+          "completed_at": "2026-12-02T19:48:03Z"
+        },
+        {
+          "name": "Prova do inventario de midia de ponta a ponta (--asset-manifest)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-02T19:48:03Z",
+          "completed_at": "2026-12-02T19:48:12Z"
+        },
+        {
+          "name": "Prova da producao por entrada unica (produce_video, tres destinos por pedido)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T19:48:12Z",
+          "completed_at": "2026-12-02T19:49:07Z"
+        },
+        {
+          "name": "Prova do painel local Video Studio (HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-02T19:49:07Z",
+          "completed_at": "2026-12-02T19:49:11Z"
+        },
+        {
+          "name": "Prova de exportacao de carrossel (R003, JPEG 1080x1080 + ZIP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-02T19:49:11Z",
+          "completed_at": "2026-12-02T19:49:14Z"
+        },
+        {
+          "name": "Prova do efeito Motion (contorno animado, MP4 sem audio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-02T19:49:14Z",
+          "completed_at": "2026-12-02T19:49:19Z"
+        },
+        {
+          "name": "Prova de Revisao editorial e pacote ZIP de entrega (Studio HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-02T19:49:19Z",
+          "completed_at": "2026-12-02T19:49:43Z"
+        },
+        {
+          "name": "Prova da biblioteca de midia por trabalho (Studio HTTP em 127.0.0.1)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-02T19:49:43Z",
+          "completed_at": "2026-12-02T19:49:52Z"
+        },
+        {
+          "name": "Prova da exportacao multiformato (horizontal 16:9 e carrossel 4:5, Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-02T19:49:52Z",
+          "completed_at": "2026-12-02T19:50:02Z"
+        },
+        {
+          "name": "Prova de edicao de gravacoes e cortes por cena (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-02T19:50:02Z",
+          "completed_at": "2026-12-02T19:50:21Z"
+        },
+        {
+          "name": "Prova de enquadramento por cena/destino e previa da montagem (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-02T19:50:21Z",
+          "completed_at": "2026-12-02T19:50:55Z"
+        },
+        {
+          "name": "Prova de fila persistente e producao em lote (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-02T19:50:55Z",
+          "completed_at": "2026-12-02T19:51:26Z"
+        },
+        {
+          "name": "Prova de modelos reutilizaveis e variacoes em serie (Studio HTTP)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-02T19:51:26Z",
+          "completed_at": "2026-12-02T19:51:56Z"
+        },
+        {
+          "name": "Prova de conexoes de texto e imagem (Studio HTTP, cofre simulado)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-02T19:51:56Z",
+          "completed_at": "2026-12-02T19:52:03Z"
+        },
+        {
+          "name": "Prova de clipes por API texto para video (Studio HTTP, Interactions API simulada)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-02T19:52:03Z",
+          "completed_at": "2026-12-02T19:52:16Z"
+        },
+        {
+          "name": "Prova de entrada MCP de Planejamento (Studio HTTP, cliente MCP de teste sobre stdio)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-02T19:52:16Z",
+          "completed_at": "2026-12-02T19:52:23Z"
+        },
+        {
+          "name": "Prova de campanha NS-001 e NS-002 (campaign_proof run no perfil primario)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-02T19:52:23Z",
+          "completed_at": "2026-12-02T19:52:41Z"
+        },
+        {
+          "name": "Publicar artefatos da prova de campanha NS-001 / NS-002",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-02T19:52:41Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        },
+        {
+          "name": "Nenhuma midia (.mp4/.wav) fora de .workspace/archives/",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-02T19:52:42Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        },
+        {
+          "name": "Post Setup Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 76,
+          "started_at": "2026-12-02T19:52:42Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        },
+        {
+          "name": "Post Setup Node (ponte TypeScript)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-02T19:52:42Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-02T19:52:42Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-02T19:52:42Z",
+          "completed_at": "2026-12-02T19:52:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/check-runs/143703909074",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002757,
+      "runner_name": "GitHub Actions 1000002757",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

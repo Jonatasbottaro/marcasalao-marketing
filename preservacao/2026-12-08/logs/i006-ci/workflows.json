@@ -1,0 +1,101 @@
+{
+  "total_count": 8,
+  "workflows": [
+    {
+      "id": 434712064,
+      "node_id": "W_kwDOU4Bepc4Z6S4A",
+      "name": "Validar motor HyperFrames",
+      "path": ".github/workflows/hyperframes-validation.yml",
+      "state": "active",
+      "created_at": "2026-11-29T12:06:00.000-03:00",
+      "updated_at": "2026-11-30T22:41:49.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/434712064",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/hyperframes-validation.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20motor%20HyperFrames/badge.svg"
+    },
+    {
+      "id": 416593903,
+      "node_id": "W_kwDOU4Bepc4Y1Lfv",
+      "name": "Validar render local de prova",
+      "path": ".github/workflows/local-render-validation.yml",
+      "state": "active",
+      "created_at": "2026-11-12T18:21:16.000-03:00",
+      "updated_at": "2026-11-12T18:37:31.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/416593903",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/local-render-validation.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20render%20local%20de%20prova/badge.svg"
+    },
+    {
+      "id": 403205873,
+      "node_id": "W_kwDOU4Bepc4YCG7x",
+      "name": "Validar estrutura de memória",
+      "path": ".github/workflows/memory-check.yml",
+      "state": "active",
+      "created_at": "2026-10-31T22:39:51.000-03:00",
+      "updated_at": "2026-10-31T22:39:51.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/403205873",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/memory-check.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20estrutura%20de%20mem%C3%B3ria/badge.svg"
+    },
+    {
+      "id": 409584082,
+      "node_id": "W_kwDOU4Bepc4YacHS",
+      "name": "Validar contratos da platform",
+      "path": ".github/workflows/platform-validation.yml",
+      "state": "active",
+      "created_at": "2026-11-06T14:10:06.000-03:00",
+      "updated_at": "2026-11-06T19:04:09.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/409584082",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/platform-validation.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20contratos%20da%20platform/badge.svg"
+    },
+    {
+      "id": 420122862,
+      "node_id": "W_kwDOU4Bepc4ZCpDu",
+      "name": "Validar interface Astryx do Video Studio",
+      "path": ".github/workflows/studio-frontend-ci.yml",
+      "state": "active",
+      "created_at": "2026-11-16T09:51:47.000-03:00",
+      "updated_at": "2026-11-16T11:35:03.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/420122862",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/studio-frontend-ci.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20interface%20Astryx%20do%20Video%20Studio/badge.svg"
+    },
+    {
+      "id": 411157090,
+      "node_id": "W_kwDOU4Bepc4YgcJi",
+      "name": "Validar piloto Temporal",
+      "path": ".github/workflows/temporal-pilot-ci.yml",
+      "state": "active",
+      "created_at": "2026-11-08T10:20:40.000-03:00",
+      "updated_at": "2026-11-08T11:05:08.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/411157090",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/temporal-pilot-ci.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Validar%20piloto%20Temporal/badge.svg"
+    },
+    {
+      "id": 372730140,
+      "node_id": "W_kwDOU4Bepc4WN2kc",
+      "name": "Gerar Preview dos Vídeos",
+      "path": ".github/workflows/video-preview.yml",
+      "state": "active",
+      "created_at": "2026-10-01T23:21:13.000-03:00",
+      "updated_at": "2026-10-01T23:21:13.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/372730140",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/blob/main/.github/workflows/video-preview.yml",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/workflows/Gerar%20Preview%20dos%20V%C3%ADdeos/badge.svg"
+    },
+    {
+      "id": 420227536,
+      "node_id": "W_kwDOU4Bepc4ZDCnQ",
+      "name": "Dependabot Updates",
+      "path": "dynamic/dependabot/dependabot-updates",
+      "state": "active",
+      "created_at": "2026-11-16T11:35:10.000-03:00",
+      "updated_at": "2026-11-16T11:35:10.000-03:00",
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/actions/workflows/420227536",
+      "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/workflows/dependabot/dependabot-updates",
+      "badge_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/workflows/dependabot/dependabot-updates/badge.svg"
+    }
+  ]
+}

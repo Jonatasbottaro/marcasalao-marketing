@@ -1,0 +1,74 @@
+[
+ {
+  "suite": 126547893169,
+  "name": "ubuntu-latest · render real",
+  "started": "2026-12-02T02:00:36Z",
+  "completed": "2026-12-02T03:00:15Z",
+  "dur": "59m39s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791726673/job/143155572390"
+ },
+ {
+  "suite": 126547893169,
+  "name": "windows-latest · render real",
+  "started": "2026-12-02T02:00:36Z",
+  "completed": "2026-12-02T03:10:26Z",
+  "dur": "69m50s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791726673/job/143155572004"
+ },
+ {
+  "suite": 126547913265,
+  "name": "ubuntu-latest · Astryx Studio Frontend",
+  "started": "2026-12-02T02:00:39Z",
+  "completed": "2026-12-02T02:03:28Z",
+  "dur": "2m49s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734452/job/143155594679"
+ },
+ {
+  "suite": 126547913265,
+  "name": "windows-latest · Astryx Studio Frontend",
+  "started": "2026-12-02T02:00:39Z",
+  "completed": "2026-12-02T02:04:56Z",
+  "dur": "4m17s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734452/job/143155594269"
+ },
+ {
+  "suite": 126547913330,
+  "name": "ubuntu-latest · render real",
+  "started": "2026-12-02T02:00:39Z",
+  "completed": "2026-12-02T02:37:34Z",
+  "dur": "36m55s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734440/job/143155594648"
+ },
+ {
+  "suite": 126547913330,
+  "name": "windows-latest · render real",
+  "started": "2026-12-02T02:00:40Z",
+  "completed": "2026-12-02T03:11:09Z",
+  "dur": "70m29s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734440/job/143155595271"
+ },
+ {
+  "suite": 126547914016,
+  "name": "ubuntu-latest · HyperFrames 0.9.103",
+  "started": "2026-12-02T02:00:40Z",
+  "completed": "2026-12-02T02:03:13Z",
+  "dur": "2m33s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734706/job/143155596103"
+ },
+ {
+  "suite": 126547914016,
+  "name": "windows-latest · HyperFrames 0.9.103",
+  "started": "2026-12-02T02:00:40Z",
+  "completed": "2026-12-02T02:09:33Z",
+  "dur": "8m53s",
+  "concl": "success",
+  "url": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46791734706/job/143155596628"
+ }
+]

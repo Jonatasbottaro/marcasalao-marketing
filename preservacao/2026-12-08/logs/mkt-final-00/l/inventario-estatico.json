@@ -1,0 +1,1238 @@
+{
+ "test_qoder_continuity": [
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx01_cwd_diferente",
+   "linha": 270,
+   "doc": "CTX-01 REAL: raiz correta partindo de diretórios de trabalho diferentes."
+  },
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx02_raiz_com_espacos",
+   "linha": 296,
+   "doc": "CTX-02 REAL: raiz com espaços e caracteres não-ASCII."
+  },
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx03_caminho_absoluto_historico",
+   "linha": 319,
+   "doc": "CTX-03 REAL + ESTATICA: caminho de outra estação não vira raiz sem validação."
+  },
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx13_temp_fora_da_raiz",
+   "linha": 344,
+   "doc": "CTX-13 REAL: caminho absoluto externo e `..` são recusados."
+  },
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx14_junction_fora_da_raiz",
+   "linha": 364,
+   "doc": "CTX-14: ponto de junção que escapa da raiz autorizada."
+  },
+  {
+   "id": "test_qoder_continuity::TestRaizEConfinamento::test_ctx17_sem_arquivos_locais",
+   "linha": 404,
+   "doc": "CTX-17 REAL: driver sem os arquivos locais obrigatórios."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx04_checkpoint_de_outra_estacao",
+   "linha": 429,
+   "doc": "CTX-04 SIMULACAO: checkpoint de outra sessão não é herdado nem sobrescrito."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx05_atestacao_de_outra_estacao",
+   "linha": 451,
+   "doc": "CTX-05 SIMULACAO: atestação com identidade de outra estação é rejeitada."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx06_evidencia_de_concluida",
+   "linha": 473,
+   "doc": "CTX-06 REAL: tarefa concluída com evidência não volta para a fila."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx07_conclusao_sem_evidencia",
+   "linha": 490,
+   "doc": "CTX-07 REAL: afirmar conclusão sem prova existente é recusado."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx08_handoff_com_head_obsoleto",
+   "linha": 509,
+   "doc": "CTX-08: handoff apontando HEAD obsoleto — o driver não revalida commit."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx09_troca_de_sessao",
+   "linha": 533,
+   "doc": "CTX-09 SIMULACAO: sessão nova recupera contexto sem assumir a trava alheia."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx11_prova_inventada",
+   "linha": 556,
+   "doc": "CTX-11 REAL: não há como registrar resultado cuja prova não existe."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx15_snapshot_alterado",
+   "linha": 572,
+   "doc": "CTX-15 REAL: prova alterada durante a auditoria invalida o resultado."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx16_atestacao_expirada",
+   "linha": 594,
+   "doc": "CTX-16 REAL: atestação vencida não libera tarefa nova."
+  },
+  {
+   "id": "test_qoder_continuity::TestContinuidade::test_ctx18_migracao_repetida",
+   "linha": 615,
+   "doc": "CTX-18 REAL: repetir o protocolo não duplica backlog nem estado."
+  },
+  {
+   "id": "test_qoder_continuity::TestEquivalenciaESemPublicacao::test_ctx19_equivalencia",
+   "linha": 665,
+   "doc": "CTX-19 REAL: mesma sequência nas duas implementações, saída normalizada."
+  },
+  {
+   "id": "test_qoder_continuity::TestEquivalenciaESemPublicacao::test_ctx10_outro_agente_mesmas_fontes",
+   "linha": 718,
+   "doc": "CTX-10 SIMULACAO: chamadores diferentes decidem igual sobre as mesmas fontes."
+  },
+  {
+   "id": "test_qoder_continuity::TestEquivalenciaESemPublicacao::test_ctx12_segredo_em_artefacto",
+   "linha": 737,
+   "doc": "CTX-12 REAL: varredura impede artefato com credencial de virar versionável."
+  },
+  {
+   "id": "test_qoder_continuity::TestEquivalenciaESemPublicacao::test_ctx20_nenhuma_publicacao",
+   "linha": 767,
+   "doc": "CTX-20 REAL: sem autorização de publicação, nada é commitado ou enviado."
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h01_evento_valido_grava_hash_medido",
+   "linha": 843,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h02_evento_sem_schema_version_recusado",
+   "linha": 865,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h03_campo_obrigatorio_ausente",
+   "linha": 876,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h04_resultado_desconhecido_recusado",
+   "linha": 886,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h05_caixa_de_resultado_importa",
+   "linha": 895,
+   "doc": "A colisão real das linhas 1-2 (`completed` vs `COMPLETED`) tem de ser recusada."
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h06_no_eligible_work_sem_task",
+   "linha": 910,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h07_progressed_exige_task",
+   "linha": 919,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h08_evidencia_inexistente_recusada",
+   "linha": 928,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h09_hash_informado_divergente_recusado",
+   "linha": 938,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h10_repeticao_idempotente",
+   "linha": 946,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h11_evento_duplicado_divergente_recusado",
+   "linha": 959,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h12_leitura_normaliza_linhas_legadas",
+   "linha": 970,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h13_historico_parcialmente_corrompido",
+   "linha": 989,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h14_evidencia_modificada_apos_registro",
+   "linha": 1004,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h15_observador_independente_le_sem_posse",
+   "linha": 1017,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h16_fechamento_parcial_detectado",
+   "linha": 1029,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestHistoricoContratoV2::test_h17_liberacao_da_trava_corrige_lockReleased",
+   "linha": 1050,
+   "doc": "Medido na estação: run4 e run5 gravaram CURRENT-STATE com lockReleased:false para sempre."
+  },
+  {
+   "id": "test_qoder_continuity::TestArvoreOperacionalDuplicada::test_r01_recusa_estado_dentro_de_worktree",
+   "linha": 1077,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestArvoreOperacionalDuplicada::test_r02_root_legitimo_continua_aceito",
+   "linha": 1089,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestArvoreOperacionalDuplicada::test_r03_worktree_nao_desloca_a_raiz",
+   "linha": 1100,
+   "doc": "Execução a partir de uma worktree real (.git arquivo) continua gravando no checkout principal."
+  },
+  {
+   "id": "test_qoder_continuity::TestArvoreOperacionalDuplicada::test_r04_root_audit_reporta_o_diagnostico",
+   "linha": 1122,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity::TestArvoreOperacionalDuplicada::test_r05_smuggling_por_ponto_ponto_nao_passa",
+   "linha": 1139,
+   "doc": "A checagem é no caminho resolvido: `..` não reescreve a assinatura aninhada."
+  }
+ ],
+ "test_qoder_continuity_clone_limpo": [
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestManifesto::test_cl01_manifesto_existe_na_arvore_fonte",
+   "linha": 135,
+   "doc": "C-l01: o manifesto versionável não aponta para arquivo ausente."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestManifesto::test_cl02_clone_nao_carrega_identidade_de_estacao",
+   "linha": 140,
+   "doc": "C-l02: nem UUID de job, nem caminho de casa, nem token atravessam para o clone."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestManifesto::test_cl03_detector_de_vazamento_nao_e_vazio",
+   "linha": 157,
+   "doc": "C-l03: non-vacuidade de C-l02 — plantar e ver o detector acusar."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRaiz::test_cl04_root_audit_resolve_a_raiz_do_clone",
+   "linha": 173,
+   "doc": "C-l04: `--raiz` explícito devolve o clone, com raiz operacional limpa."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRaiz::test_cl05_raiz_descoberta_sem_flag_e_o_clone",
+   "linha": 182,
+   "doc": "C-l05: sem `--raiz`, o driver descobre o checkout a partir do CWD."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRaiz::test_cl06_sem_git_proximo_a_descoberta_recusa",
+   "linha": 190,
+   "doc": "C-l06: sem `.git` a até 8 saltos, recusa `raiz-nao-resolvida` — nunca o CWD calado."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRaiz::test_cl07_a_descoberta_sobe_entao_pinar_raiz_e_obrigatorio",
+   "linha": 203,
+   "doc": "C-l07: limite conhecido — a descoberta escapa do diretório atual."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRaiz::test_cl08_raiz_inexistente_recusa",
+   "linha": 218,
+   "doc": "C-l08: `--raiz` apontando para caminho que não é diretório → recusa, não invenção."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestPlanoDeControle::test_cl09_domain_check_recusa_sem_plano_da_estacao",
+   "linha": 227,
+   "doc": "C-l09: identidade local não existe no clone → recusa auditável, exit 2."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestPlanoDeControle::test_cl10_attest_write_tambem_recusa_sem_escrever",
+   "linha": 238,
+   "doc": "C-l10: `attest-write` não inventa UUID; sem plano, recusa antes de gravar."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestPlanoDeControle::test_cl11_plano_local_sintetico_destrava",
+   "linha": 250,
+   "doc": "C-l11: non-vacuidade de C-l09 — com plano da própria estação, o gate responde."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestPlanoDeControle::test_cl12_plano_pelo_env_e_resolvido",
+   "linha": 263,
+   "doc": "C-l12: precedência flag > `$QODER_CONTROL_PLANE` > `<root>/control-plane.json` no clone."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestPlanoDeControle::test_cl13_nada_foi_criado_fora_do_clone",
+   "linha": 275,
+   "doc": "C-l13: o clone é autossuficiente — nenhuma escrita escapou para a estação mãe."
+  },
+  {
+   "id": "test_qoder_continuity_clone_limpo::TestRunnerEmCloneLimpo::test_cl14_runner_inicializa_e_grava_relatorio_conforme",
+   "linha": 283,
+   "doc": "C-l14: runner roda no clone e o relatório casa o schema **do próprio clone**."
+  }
+ ],
+ "test_qoder_continuity_confinamento": [
+  {
+   "id": "test_qoder_continuity_confinamento::TestJunction::test_k6_01_junction_legitima_dentro_da_raiz",
+   "linha": 181,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestJunction::test_k6_02_junction_para_fora_da_raiz",
+   "linha": 190,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestSymlink::test_k6_03_symlink_legitimo_dentro_da_raiz",
+   "linha": 203,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestSymlink::test_k6_04_symlink_para_fora_da_raiz",
+   "linha": 212,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestRelativos::test_k6_05a_relativo_que_resolve_dentro",
+   "linha": 225,
+   "doc": "`..` presente: recusado mesmo resolvendo dentro. Comportamento documentado."
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestRelativos::test_k6_05b_relativo_que_resolve_fora",
+   "linha": 233,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestRelativos::test_k6_05c_relativo_sobre_junction",
+   "linha": 239,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestInexistente::test_k6_06_caminho_inexistente",
+   "linha": 250,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestPaiRedirecionado::test_k6_07_pai_redirecionado_para_fora",
+   "linha": 259,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08a_root_fora_do_checkout",
+   "linha": 273,
+   "doc": "Comportamento documentado: `--root` é caminho operacional, não referência de"
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08b_root_via_junction_para_fora",
+   "linha": 284,
+   "doc": "Comportamento documentado: `--root` atravessando junção também é aceito."
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08c_file_do_backlog_fora_do_checkout",
+   "linha": 297,
+   "doc": "Comportamento documentado: `--file` é caminho operacional; o driver lê e escreve."
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08d_atestacao_fora_do_checkout",
+   "linha": 311,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08e_evidence_ref_via_junction",
+   "linha": 321,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestEscrita::test_k6_08f_evidence_ref_com_relativo",
+   "linha": 337,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestAbsolutos::test_k6_09a_absoluto_dentro",
+   "linha": 356,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestAbsolutos::test_k6_09b_absoluto_fora",
+   "linha": 363,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_confinamento::TestAbsolutos::test_k6_09c_absoluto_atraves_de_junction",
+   "linha": 370,
+   "doc": ""
+  }
+ ],
+ "test_qoder_continuity_contabilidade": [
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j01_circuito_fechado",
+   "linha": 219,
+   "doc": "J-01: circuito fechado e medido; nada é recusado por contradição."
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j02_primeiro_bloqueio",
+   "linha": 236,
+   "doc": "J-02: um bloqueio não abre o circuito; declarar CIRCUIT_OPEN é recusado."
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j03_segundo_bloqueio_equivalente",
+   "linha": 257,
+   "doc": "J-03: dois bloqueios equivalentes abrem o circuito; aí CIRCUIT_OPEN é coerente."
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j04_circuito_aberto",
+   "linha": 275,
+   "doc": "J-04: com o circuito aberto, um resultado que não o afirma continua aceito e a"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j05_resolucao_autorizada",
+   "linha": 291,
+   "doc": "J-05: `breaker-close` com evidência fecha o circuito; a declaração antiga volta"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j06_trava_ainda_presente",
+   "linha": 314,
+   "doc": "J-06: declarar liberação com a trava presente é recusado (resultado futuro"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j07_liberacao_confirmada",
+   "linha": 337,
+   "doc": "J-07: com a trava efetivamente ausente, declarar liberação é aceito e a linha"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j08_falha_apos_liberacao",
+   "linha": 357,
+   "doc": "J-08: run que falha depois de liberar registra a falha e a liberação; uma"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j09_encerramento_parcial",
+   "linha": 379,
+   "doc": "J-09: checkpoint escrito, evento final anexado e trava ainda presente são"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j10_recuperacao_idempotente",
+   "linha": 404,
+   "doc": "J-10: reappend do mesmo evento continua idempotente mesmo com o estado medido"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j11_no_eligible_work",
+   "linha": 427,
+   "doc": "J-11: `NO_ELIGIBLE_WORK` continua aceito sem taskId e com taskId."
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j12_ausencia_de_taskid",
+   "linha": 442,
+   "doc": "J-12: a regra de taskId é preservada — só os resultados de `HISTORY_NO_TASK_OK`"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j13_estado_ainda_desconhecido",
+   "linha": 459,
+   "doc": "J-13: sem `BLOCKERS.json` o circuito é DESCONHECIDO; a declaração é aceita mas"
+  },
+  {
+   "id": "test_qoder_continuity_contabilidade::TestContabilidadeOperacional::test_j14_contradiccao_nao_toca_arquivo",
+   "linha": 478,
+   "doc": "J-14: uma recusa por contradição não altera nenhum arquivo do estado."
+  }
+ ],
+ "test_qoder_continuity_higiene": [
+  {
+   "id": "test_qoder_continuity_higiene::TestResiduoPorSuíte::test_01_confinamento_nomeado_nao_deixa_residuo",
+   "linha": 96,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestResiduoPorSuíte::test_02_plano_de_controle_nomeado_nao_deixa_residuo",
+   "linha": 109,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestResiduoPorSuíte::test_03_controle_worktree_mkdtemp_nao_deixa_residuo",
+   "linha": 123,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestResiduoPorSuíte::test_04_controle_contabilidade_mkdtemp_nao_deixa_residuo",
+   "linha": 127,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestResiduoPorSuíte::test_05_controle_42_casos_mkdtemp_nao_deixa_residuo",
+   "linha": 131,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestTeardownHerdado::test_06_confinamento_nao_redefine_teardown",
+   "linha": 170,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_higiene::TestTeardownHerdado::test_07_plano_de_controle_nao_redefine_teardown",
+   "linha": 173,
+   "doc": ""
+  }
+ ],
+ "test_qoder_continuity_plano_de_controle": [
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestFixtureSintetica::test_P01_fixture_propria_e_bem_formada_e_sem_identidade_real",
+   "linha": 151,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestAusencia::test_P02_ausencia_recusa_comando_obrigatorio_com_searched_e_hint",
+   "linha": 180,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestAusencia::test_P03_ausencia_nao_bloqueia_comando_nao_obrigatorio",
+   "linha": 193,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestAusencia::test_P04_todos_os_comandos_obrigatorios_recusam_sem_plano",
+   "linha": 197,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestAusencia::test_P05_estado_e_criado_antes_da_recusa",
+   "linha": 214,
+   "doc": "Comportamento documentado: a recusa por plano não impede a criação do diretório."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestPrecedencia::test_P06_flag_vence_env_e_root",
+   "linha": 225,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestPrecedencia::test_P07_env_vence_root",
+   "linha": 236,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestPrecedencia::test_P08_root_e_usado_quando_flag_e_env_ausentes",
+   "linha": 243,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestPrecedencia::test_P09_cli_explicito_vence_o_plano",
+   "linha": 249,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestPrecedencia::test_P10_plano_de_outro_diretorio_de_estado_nao_e_encontrado",
+   "linha": 259,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P11_corrupcao_na_flag_nao_faz_fallback_para_env_nem_root",
+   "linha": 268,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P12_corrupcao_no_env_nao_faz_fallback_para_root",
+   "linha": 282,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P13_json_valido_nao_objeto_e_recusado",
+   "linha": 291,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P14_plano_vazio_e_recusado",
+   "linha": 297,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P15_caminho_do_plano_sendo_diretorio_e_recusado",
+   "linha": 303,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestCorrupcao::test_P16_identificador_vazio_e_recusado",
+   "linha": 309,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P17_normalizacao_de_pares_dicionarios_e_traversal",
+   "linha": 317,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P18_legacylocks_nao_lista_e_recusado_fail_closed",
+   "linha": 339,
+   "doc": "Regra do contrato: plano presente com `legacyLocks` irreconhecível RECUSA."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P19_entrada_invalida_em_legacylocks_e_recusada",
+   "linha": 356,
+   "doc": "Nenhuma entrada pode ser descartada em silêncio: o índice vai para `problems`."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P20_dicionario_sem_path_e_recusado",
+   "linha": 368,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P21_legacylocks_valido_continua_sendo_aceito",
+   "linha": 378,
+   "doc": "A regra fail-closed não pode quebrar o plano bem formado."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestLegacyLocks::test_P22_legacylocks_ausente_equivale_a_sem_travas",
+   "linha": 389,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestIndependenciaDeAmbiente::test_P23_variavel_ambiental_do_processo_nao_vaza_para_o_driver",
+   "linha": 399,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestIndependenciaDeAmbiente::test_P24_variavel_ambiental_e_usada_quando_o_teste_a_configura",
+   "linha": 414,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestOutraEstacaoEOutroRepositorio::test_P25_plano_de_outra_estacao_e_aceito_sem_vinculo_de_identidade",
+   "linha": 422,
+   "doc": "Comportamento documentado: o plano não tem campo de identidade."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestOutraEstacaoEOutroRepositorio::test_P26_plano_e_aplicado_a_outro_repositorio_sem_recusa",
+   "linha": 438,
+   "doc": "Comportamento documentado: o plano é do diretório de estado, não do repositório."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestOutraEstacaoEOutroRepositorio::test_P27_legacylocks_resolve_contra_a_raiz_informada",
+   "linha": 448,
+   "doc": "A mesma trava, o mesmo plano, duas raízes: o veredito acompanha a raiz."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestComportamentoDocumentado::test_P28_schema_declarado_nao_e_validado",
+   "linha": 465,
+   "doc": "Comportamento documentado, não recomendação: `schema` é lido por ninguém."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestComportamentoDocumentado::test_P29_tipo_do_identificador_nao_e_validado",
+   "linha": 474,
+   "doc": "Comportamento documentado, não recomendação: o tipo do identificador passa."
+  },
+  {
+   "id": "test_qoder_continuity_plano_de_controle::TestComportamentoDocumentado::test_P30_campos_desconhecidos_sao_ignorados",
+   "linha": 485,
+   "doc": ""
+  }
+ ],
+ "test_qoder_continuity_q06f01": [
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_01_blockers_corrompido_nao_vira_circuito_fechado",
+   "linha": 57,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_02_blockers_corrompido_com_resultado_comum",
+   "linha": 66,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_03_blockers_sem_chave_circuit",
+   "linha": 76,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_04_circuit_fora_do_enum",
+   "linha": 85,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_05_circuito_fechado_valido_continua_medido",
+   "linha": 96,
+   "doc": "Não regressão de J-01: fixture explícita continua medida como CLOSED."
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_06_circuito_aberto_valido_continua_medido",
+   "linha": 107,
+   "doc": "Não regressão de J-03: circuito OPEN medido sustenta CIRCUIT_OPEN sem ressalva."
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestMedicaoDeCircuito::test_k7_07_ausencia_continua_desconhecida",
+   "linha": 118,
+   "doc": "Não regressão de J-13: arquivo ausente segue DESCONHECIDO com source 'ausente'."
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestEvidenciaNaoArquivo::test_k7_08_evidencia_diretorio_e_recusada",
+   "linha": 131,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestEvidenciaNaoArquivo::test_k7_09_evidencia_arquivo_continua_aceita",
+   "linha": 139,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_10_classify_expoe_declaracao_nao_confrontada",
+   "linha": 148,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_11_history_read_conta_linhas_nao_confrontadas",
+   "linha": 158,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_12_closure_status_expoe_declaracao_nao_confrontada",
+   "linha": 166,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_13_closure_status_sem_declaracao_pendente",
+   "linha": 173,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_14_closure_status_nao_afirma_evento_final_inexistente",
+   "linha": 181,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_15_closure_status_sinaliza_estado_sem_carimbo",
+   "linha": 194,
+   "doc": "Interrupção entre o unlink da trava e o carimbo: o estado ainda afirma posse."
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestConsumidoresDoHistorico::test_k7_16_closure_status_carimbado_nao_sinaliza",
+   "linha": 208,
+   "doc": "Não regressão de J-09: liberação correta deixa o estado carimbado."
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestIdempotenciaEHistoricoBruto::test_k7_17_idempotencia_por_eventid_preservada",
+   "linha": 224,
+   "doc": ""
+  },
+  {
+   "id": "test_qoder_continuity_q06f01::TestIdempotenciaEHistoricoBruto::test_k7_18_leituras_nao_alteram_historico_bruto",
+   "linha": 236,
+   "doc": ""
+  }
+ ],
+ "test_qoder_continuity_worktree": [
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w01_checkout_principal",
+   "linha": 155,
+   "doc": "W01: sem worktree, a base de temporários fica sob o próprio checkout."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w02_worktree",
+   "linha": 171,
+   "doc": "W02: dentro de uma worktree, a base resolve no checkout PRINCIPAL."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w03_subdiretorio",
+   "linha": 192,
+   "doc": "W03: a resolução não depende da profundidade de onde o arquivo é chamado."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w04_caminho_com_espacos",
+   "linha": 207,
+   "doc": "W04: espaço e cedilha no caminho do checkout e da worktree."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w05_raiz_operacional_explicita",
+   "linha": 226,
+   "doc": "W05: `--raiz` explícita manda no destino, mesmo com cwd na worktree."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w06_diretorio_temporario_invalido",
+   "linha": 241,
+   "doc": "W06: base de temporários fora de `<raiz>/.workspace/` é recusada, não usada."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w07_workspace_duplicada",
+   "linha": 262,
+   "doc": "W07: F22 continua recusando estado duplicado real — e não materializa nada."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w08_junction",
+   "linha": 285,
+   "doc": "W08: ponto de junção não é atalho para burlar F22."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w09_symlink",
+   "linha": 313,
+   "doc": "W09: symlink — só é aprovado se a estação conseguir criá-lo."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w10_caminho_fora_da_raiz",
+   "linha": 340,
+   "doc": "W10: base fora da raiz do projeto é recusada pela suíte; o driver não confina."
+  },
+  {
+   "id": "test_qoder_continuity_worktree::TestResolucaoDaBase::test_w11_concordancia_com_git",
+   "linha": 359,
+   "doc": "W11: no ambiente real, a resolução por filesystem concorda com o Git."
+  }
+ ],
+ "test_qoder_continuity_posse": [
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos01_heartbeat_de_intruso_com_apenas_run_id_e_recusado",
+   "linha": 95,
+   "doc": "POS-01: conhecer o runId (que o lock-status publica) não autoriza renovar a trava."
+  },
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos02_release_de_intruso_nao_remove_a_trava",
+   "linha": 103,
+   "doc": "POS-02: liberação por quem não é o par dono deixa a trava intacta no disco."
+  },
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos03_posse_legitima_continua_aceita",
+   "linha": 114,
+   "doc": "POS-03: o dono (par correto) renova e libera — a correção não quebra o fluxo real."
+  },
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos04_sem_session_id_o_comando_nem_rouda",
+   "linha": 126,
+   "doc": "POS-04: o par é obrigatório na interface; sem ele o driver recusa antes de escrever."
+  },
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos05_run_id_divergente_continua_not_owner",
+   "linha": 137,
+   "doc": "POS-05: comportamento já correto preservado (sessão certa, run errado)."
+  },
+  {
+   "id": "test_qoder_continuity_posse::TestPosseDaTrava::test_pos06_sessao_divergente_com_mesmo_run_id_e_not_owner",
+   "linha": 146,
+   "doc": "POS-06: mesma regra do acquire — posse é o par, metade não autoriza nada."
+  }
+ ],
+ "test_continuity_runner": [
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_01_suite_verde_aprova",
+   "linha": 180,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_02_uma_assertion_falhando_reprova",
+   "linha": 190,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_03_excecao_nao_tratada_reprova",
+   "linha": 200,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_04_obrigatorio_omitido_nao_homologa",
+   "linha": 209,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_05_opcional_omitido_aprova_com_ressalva",
+   "linha": 222,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_06_varios_falhando_contagem_exata",
+   "linha": 236,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_07_erro_de_relatorio_nao_altera_exit_code",
+   "linha": 245,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_08_interrupcao_nao_aprova",
+   "linha": 257,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_09_configuracao_ausente_explicita",
+   "linha": 264,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner::TestRunnerRegressao::test_10_relatorio_incompativel_detectado",
+   "linha": 273,
+   "doc": ""
+  }
+ ],
+ "test_continuity_runner_modos": [
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M01_diagnostico_verde_nao_e_aprovacao",
+   "linha": 133,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M02_diagnostico_com_falha_nao_e_aprovacao",
+   "linha": 143,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M03_diagnostico_com_obrigatorio_omitido_nao_e_aprovacao",
+   "linha": 151,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M04_comparativa_sem_baseline_recusa",
+   "linha": 162,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M05_comparativa_sem_target_recusa",
+   "linha": 170,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M06_baseline_igual_ao_target_recusa",
+   "linha": 180,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M07_comparativa_com_base_e_alvo_distintos_aprova",
+   "linha": 190,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M08_homologacao_sem_baseline_recusa",
+   "linha": 202,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M09_regressao_sem_base_nem_alvo_aprova",
+   "linha": 209,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M10_regressao_com_baseline_registra_sem_exigir_alvo",
+   "linha": 218,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_runner_modos::TestModosDoRunner::test_M11_baseline_com_conteudo_identico_ao_target_recusa",
+   "linha": 230,
+   "doc": ""
+  }
+ ],
+ "test_continuity_schemas": [
+  {
+   "id": "test_continuity_schemas::TestIntegridadeDosSchemas::test_s01_arquivos_existem_e_sao_json",
+   "linha": 179,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestIntegridadeDosSchemas::test_s02_usam_apenas_o_subset_validavel",
+   "linha": 190,
+   "doc": "Um schema com palavra-chave que o validador embutido não implementa seria falso-verde."
+  },
+  {
+   "id": "test_continuity_schemas::TestIntegridadeDosSchemas::test_s03_nenhum_dado_de_estacao_dentro_do_schema",
+   "linha": 216,
+   "doc": "O schema é versionável: não pode carregar caminho, host ou ID real de estação."
+  },
+  {
+   "id": "test_continuity_schemas::TestPlanoDeControle::test_s04_fixture_versionada_valida",
+   "linha": 243,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestPlanoDeControle::test_s05_ids_sao_sinteticos",
+   "linha": 248,
+   "doc": "A única atestação de identidade autorizada a entrar no Git é declaradamente falsa."
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s06_state_valida",
+   "linha": 277,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s07_backlog_valida",
+   "linha": 280,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s08_blockers_validam",
+   "linha": 294,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s09_attestation_e_revogacao_validam",
+   "linha": 304,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s10_history_valida",
+   "linha": 323,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s11_runner_report_valida",
+   "linha": 337,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestDocumentosDoDriver::test_s12_runlock_e_texto_com_as_sete_chaves",
+   "linha": 351,
+   "doc": "RUN.lock não é JSON; o contrato é o formato `chave: valor` linha a linha."
+  },
+  {
+   "id": "test_continuity_schemas::TestValidadorNaoVazio::test_s13_recusa_violacoes_conhecidas",
+   "linha": 374,
+   "doc": ""
+  },
+  {
+   "id": "test_continuity_schemas::TestValidadorNaoVazio::test_s14_recusa_enum_e_const_em_outros_contratos",
+   "linha": 394,
+   "doc": ""
+  }
+ ],
+ "test_run_tests": [
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_01_every_test_module_is_classified_exactly_once",
+   "linha": 58,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_02_known_render_modules_are_in_render_group",
+   "linha": 73,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_03_known_contract_modules_are_in_fast_group",
+   "linha": 87,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_04_group_resolution_defaults_to_fast",
+   "linha": 106,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_05_unclassified_module_fails_closed",
+   "linha": 115,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsPartitionTest::test_06_invalid_group_rejected",
+   "linha": 129,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsJsonTest::test_07_json_report_has_counts_duration_and_modules",
+   "linha": 139,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsJsonTest::test_08_all_flag_selects_both_groups",
+   "linha": 164,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsJsonTest::test_08b_json_expoe_o_contrato_de_chaves_pedido",
+   "linha": 173,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsJsonTest::test_08c_mode_render_quando_so_o_grupo_pesado",
+   "linha": 186,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::RunTestsJsonTest::test_09_failing_module_reproves_runner",
+   "linha": 196,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_10_guard_restores_corrupted_master",
+   "linha": 241,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_11_guard_restores_deleted_master",
+   "linha": 249,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_12_guard_discards_media_created_during_run",
+   "linha": 256,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_13_guard_reports_ok_when_nothing_changed",
+   "linha": 266,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_14_guard_restores_even_when_block_raises",
+   "linha": 274,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_15_isolated_archives_stays_inside_root_tmp",
+   "linha": 281,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ArchivesGuardTest::test_16_backup_does_not_escape_root",
+   "linha": 289,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SharedArchivesIntegrityTest::test_17_runner_does_not_change_real_archive_hashes",
+   "linha": 297,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SharedArchivesIntegrityTest::test_18_render_tests_pass_isolated_archives_dir",
+   "linha": 340,
+   "doc": "Regressao: estes dois renders ja sobrescreveram os masters reais."
+  },
+  {
+   "id": "test_run_tests::SharedArchivesIntegrityTest::test_19_factory_cli_render_exposes_archives_dir",
+   "linha": 351,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_20_gate_usa_fast_por_padrao",
+   "linha": 370,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_21_gate_full_tests_usa_all",
+   "linha": 387,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_22_gate_reprova_quando_runner_falha",
+   "linha": 394,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_22b_gate_surfacet_failure_names_do_payload",
+   "linha": 401,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_22c_gate_reprova_json_ausente_ou_invalido_com_exit_zero",
+   "linha": 420,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckGateTest::test_23_gate_registrado_na_orquestracao",
+   "linha": 431,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_26_smoke_e_subconjunto_estrito_de_fast",
+   "linha": 444,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_27_heavy_contract_modules_em_fast_e_fora_de_smoke",
+   "linha": 449,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_28_smoke_e_render_sao_disjuntos",
+   "linha": 460,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_29_nenhum_modulo_orfao_fora_de_fast_ou_render",
+   "linha": 465,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_30_smoke_derivado_de_fast_nunca_diverge",
+   "linha": 475,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_31_fast_preserva_46_modulos_e_smoke_42",
+   "linha": 481,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_32_resolve_groups_smoke",
+   "linha": 501,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokePartitionTest::test_33_smoke_aceito_e_grupo_invalido_rejeitado",
+   "linha": 507,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokeCliTest::test_34_cli_smoke_json_mode_e_ok",
+   "linha": 518,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokeCliTest::test_35_cli_smoke_nao_lista_os_pesados",
+   "linha": 535,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokeCliTest::test_36_faixa_real_smoke_exclui_pesados_e_protege_archives",
+   "linha": 547,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokeCliTest::test_37_flags_de_faixa_conflitantes_retornam_dois",
+   "linha": 560,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::SmokeCliTest::test_38_sem_flag_mantem_fast_como_padrao",
+   "linha": 572,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_39_gate_smoke_usa_smoke",
+   "linha": 592,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_40_gate_padrao_continua_fast",
+   "linha": 601,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_41_gate_full_continua_all",
+   "linha": 608,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_42_cli_smoke_tests_repassa_ao_run_all",
+   "linha": 615,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_43_cli_full_tests_repassa_ao_run_all",
+   "linha": 629,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_44_cli_smoke_e_full_juntos_retornam_dois",
+   "linha": 643,
+   "doc": ""
+  },
+  {
+   "id": "test_run_tests::ReleaseCheckSmokeGateTest::test_45_cli_sem_flag_de_teste_mantem_fast",
+   "linha": 651,
+   "doc": ""
+  }
+ ]
+}

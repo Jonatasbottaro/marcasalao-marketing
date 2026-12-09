@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao",
+  "exportsSeq": 1,
+  "pieces": {
+    "hyperframes:instagram-reels-video": {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-2be76774",
+          "seq": 1,
+          "exportedAt": "2026-12-08T21:11:41Z",
+          "jobId": "994c0bde4ff0",
+          "modality": "hyperframes",
+          "profileId": "instagram-reels-video",
+          "caseId": "demo-marca-salao-video-instagram-reels-video",
+          "packageId": "execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a",
+          "manifestPath": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "5ff60b58ca14983668cba4fc39bf64877ffd4a9906a41f909767a7bb008b5c6c",
+          "artifactsFingerprint": "2be76774922df68aafaa7c1651dd3fe1bad4ba90a35f6a2605dc044158cd2621",
+          "draftFingerprint": "d584415eb8b5eaf0b17f4ebbbfb7a8141b8d449209bc0e8bc3f4dff2cbe90546",
+          "requestSha256": "25ad104481a61db055541e15e8e71a46696ef1bcd1064fe4f6587ee2630c7a8f",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "demo-marca-salao-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "Marca Salao - reel social de demonstracao",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-video-horizontal",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "demo-marca-salao-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "tela-abertura",
+                "path": ".workspace/studio/works/demo-marca-salao/media/tela-abertura.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "tela-demo",
+                "path": ".workspace/studio/works/demo-marca-salao/media/tela-demo.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/demo-marca-salao/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "abertura",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Conheca o Marca Salao",
+                "narration": "Abertura tecnica do reel de demonstracao.",
+                "title": "Marca Salao",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "demonstracao",
+                "durationMs": 6000,
+                "mediaId": "tela-demo",
+                "caption": "Sistema em funcionamento",
+                "narration": "Demonstracao tecnica do quadro central.",
+                "title": "Demonstracao",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "fecho",
+                "durationMs": 4000,
+                "mediaId": "tela-abertura",
+                "caption": "Acesse o link da descricao",
+                "narration": "Chamada tecnica final para conhecer o sistema.",
+                "title": "Conheca o sistema",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "tela-abertura",
+              "path": ".workspace/studio/works/demo-marca-salao/media/tela-abertura.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "e01e07bf394988951869ab5378980a0595092d7b4eb50be95f1ffa4926f16434",
+              "bytes": 10540,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "tela-demo",
+              "path": ".workspace/studio/works/demo-marca-salao/media/tela-demo.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "5a4515fe31495aa1ac59e25f0fe66ba375cc7c0eed763e3bc16522bcaba7f03c",
+              "bytes": 10447,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/demo-marca-salao/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "hyperframes"
+          },
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-primary-output.mp4",
+              "sha256": "52806609b3870375a577a16c37b18097a40a9b0fb697bd8599149469331a5090",
+              "bytes": 437908
+            },
+            "narration": {
+              "path": ".workspace/studio/works/demo-marca-salao/deliveries/hyperframes/instagram-reels-video/execution-v1-35152ea5a848c7e686c0b47ba080c8681fce9d53c84a47948c18f3c77a28ce7a-narration-script.txt",
+              "sha256": "ff7fc2d654427e37319281e095c9dc1da3c71f49784505d3ca84e6773a8e8f0d",
+              "bytes": 408
+            }
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-a1f796079a",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-2be76774",
+          "draftFingerprint": "d584415eb8b5eaf0b17f4ebbbfb7a8141b8d449209bc0e8bc3f4dff2cbe90546",
+          "artifactsFingerprint": "2be76774922df68aafaa7c1651dd3fe1bad4ba90a35f6a2605dc044158cd2621",
+          "decidedAt": "2026-12-08T21:15:49Z",
+          "note": "Revisao TECNICA de demonstracao sintetica (owned-synthetic): render HyperFrames 0.9.103 validado por manifesto, 1 stream de video, 0 audio, VIDEO CLEAN. NAO e aprovacao comercial nem autorizacao de publicacao."
+        }
+      ]
+    }
+  },
+  "channels": {}
+}

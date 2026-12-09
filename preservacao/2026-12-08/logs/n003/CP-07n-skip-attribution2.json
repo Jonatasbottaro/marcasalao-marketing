@@ -1,0 +1,145 @@
+Coletando arquivos do trabalho "ns-001-e2e"...
+  + .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  + .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  + .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  + .workspace/studio/works/ns-001-e2e/editorial.json
+  + .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  + .workspace/studio/works/ns-001-e2e/work.json
+
+Backup gerado: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\def918cc\ws1\.workspace\tmp\backup-ns001.zip
+  Arquivos: 12
+  Trabalho: ns-001-e2e
+  Exportado em: 2026-12-02T11:43:53.779591+00:00
+  ProjectManifest: platform/examples/projects/marca-salao-social.project.json
+=== Inspecao do backup ===
+Trabalho : ns-001-e2e
+Exportado: 2026-12-02T11:43:53.779591+00:00
+Schema   : v1
+Arquivos : 12
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/editorial.json
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  OK             : .workspace/studio/works/ns-001-e2e/work.json
+
+--- Dependencias ---
+  AUSENTE [Manifest]  : platform/examples/projects/marca-salao-social.project.json
+
+Resultado: ERRO — 1 problema(s) encontrado(s).
+=== Inspecao do backup ===
+Trabalho : ns-001-e2e
+Exportado: 2026-12-02T11:43:53.779591+00:00
+Schema   : v1
+Arquivos : 12
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/editorial.json
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  OK             : .workspace/studio/works/ns-001-e2e/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+
+Resultado: OK — backup integro e dependencias satisfeitas.
+Validando integridade e dependencias do backup...
+Extraindo para staging exclusivo: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\def918cc\ws2\.workspace\studio\works\.backup-staging-ns-001-e2e-tzjyiru2
+Validando conteudo montado no staging...
+Publicando trabalho em operacao atomica: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\def918cc\ws2\.workspace\studio\works\ns-001-e2e
+
+Restauracao concluida!
+  Trabalho: ns-001-e2e
+  Local   : C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\def918cc\ws2\.workspace\studio\works\ns-001-e2e
+  Arquivos: 12
+Validando integridade e dependencias do backup...
+Coletando arquivos do trabalho "shared-dep-test"...
+  + .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  + .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  + .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  + .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  + .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  + .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  + .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  + .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  + .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  + .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  + .workspace/studio/works/shared-dep-test/work.json
+
+Backup gerado: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\def918cc\ws1\.workspace\tmp\backup-shared.zip
+  Arquivos: 11
+  Trabalho: shared-dep-test
+  Exportado em: 2026-12-02T11:43:58.025275+00:00
+  ProjectManifest: platform/examples/projects/marca-salao-social.project.json
+  Midias compartilhadas: 1
+=== Inspecao do backup ===
+Trabalho : shared-dep-test
+Exportado: 2026-12-02T11:43:58.025275+00:00
+Schema   : v1
+Arquivos : 11
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  OK             : .workspace/studio/works/shared-dep-test/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+  AUSENTE [Midia]  : .workspace/shared/extra-frame.png
+
+Resultado: ERRO — 1 problema(s) encontrado(s).
+=== Inspecao do backup ===
+Trabalho : shared-dep-test
+Exportado: 2026-12-02T11:43:58.025275+00:00
+Schema   : v1
+Arquivos : 11
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  OK             : .workspace/studio/works/shared-dep-test/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+  OK [Midia]       : .workspace/shared/extra-frame.png
+
+Resultado: OK — backup integro e dependencias satisfeitas.
+{"total": 88, "failed": 0, "errors": 0, "skipped": 1, "expectedFailures": 0, "unexpectedSuccesses": 0, "durationSeconds": 833.873, "ok": true, "failureNames": []}

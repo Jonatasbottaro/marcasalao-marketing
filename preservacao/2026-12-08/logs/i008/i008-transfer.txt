@@ -1,0 +1,80 @@
+# I-008 §6 — o que a pilha muda sobre a árvore já bandada (T0 = 0899ac7)
+UTC 2026-12-03T00:51:37Z   C3=943476f795787967c14e2c8033c803980a35eac5
+
+## 1) arquivos de código/teste alterados por #46+#47+#49 sobre T0
+  renderers/hyperframes/README.md
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/agenda-semana.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/cartao-concluido.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/cartao-confirmado.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/endcard-v291.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/filtros-agenda.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/assets/provenance.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c1-agenda.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c1-agenda.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c2-status.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c2-status.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c3-filtro.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c3-filtro.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c4-cta.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/compositions/c4-cta.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/index.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/index.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/narration-pt-br.txt
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/ARIMO-LICENSE.txt
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/arimo-latin-400-normal.woff2
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/arimo-latin-700-normal.woff2
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/gsap.min.js
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/agenda-semana.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/cartao-concluido.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/cartao-confirmado.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/endcard-v291.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/filtro-detalhe.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/filtros-agenda.png
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/provenance.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c1-agenda.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c1-agenda.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c2-status.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c2-status.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c3-filtro.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c3-filtro.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c4-cta.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/compositions/c4-cta.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/index.html
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/index.motion.json
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/narration-pt-br.txt
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/ARIMO-LICENSE.txt
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/arimo-latin-400-normal.woff2
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/arimo-latin-700-normal.woff2
+  renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/gsap.min.js
+  renderers/hyperframes/tests/security.test.mjs
+  tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json
+  tools/produce/examples/marca-salao-ns-001-hf-v11.video-request.json
+  tools/produce_video.py
+  tools/render_hyperframes.py
+  tools/tests/test_produce_video.py
+  tools/tests/test_render_hyperframes.py
+  tools/tests/test_tenant_contracts.py
+
+## 2) suítes Python tocadas (nome do arquivo == módulo de teste)
+  test_produce_video
+  test_render_hyperframes
+  test_tenant_contracts
+
+## 3) suítes NÃO tocadas pela pilha (evidência de T0 transferível)
+  bandadas em T0: 25 suítes
+  tocadas pela pilha (1): ['test_produce_video']
+  intocadas (24): transferível
+  suporte alterado em tools/:
+    - tools/produce/examples/marca-salao-ns-001-hf-v1.video-request.json
+    - tools/produce/examples/marca-salao-ns-001-hf-v11.video-request.json
+    - tools/produce_video.py
+    - tools/render_hyperframes.py
+  suítes que importam módulos alterados (0): []
+
+## 4) identidade de blobs entre C3 e as cabeças com evidência de CI
+  renderers/hyperframes/tests/security.test.mjs              C3=b38c34ae6  vs #49head=b38c34ae6  IGUAL
+  tenants/marca-salao/guardrails.json                        C3=7b829d7ff  vs #49head=7b829d7ff  IGUAL
+  tools/tests/test_tenant_contracts.py                       C3=32d24db49  vs #49head=a8c5b47b3  DIFERE
+  tools/run_tests.py                                         C3=f2e251e16  vs #49head=70ee8a9ee  DIFERE
+  tools/produce_video.py                                     C3=ba6e1c8e4  vs #49head=ba6e1c8e4  IGUAL
+  tools/render_hyperframes.py                                C3=65df3c936  vs #49head=65df3c936  IGUAL

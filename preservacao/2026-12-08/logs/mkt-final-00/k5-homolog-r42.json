@@ -1,0 +1,19 @@
+{
+  "etapa": "K.5 (T-006)",
+  "plano": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k5-homolog/plano-sintetico-com-r42.json",
+  "identidadesReais": false,
+  "regressao": {
+    "rc": 0,
+    "linhaResumo": "18/18 PASS",
+    "total": 18,
+    "pass": 18,
+    "falhas": []
+  },
+  "sintetica": {
+    "rc": 0,
+    "linhaResumo": "18/18 PASS",
+    "total": 18,
+    "pass": 18,
+    "falhas": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "result": "BLOCKED",
+  "signals": [
+    {
+      "kind": "lock",
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\r42\\RUN.lock.orphan-2026-12-07T1111Z.txt",
+      "label": "trava órfã preservada da R4.2",
+      "ageMin": 753.1,
+      "blocking": false
+    },
+    {
+      "kind": "attestation",
+      "label": "comprovação do supervisor aceita (histórica, revalidável)",
+      "blocking": false,
+      "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+      "attestationId": "att-3c9179cc2dfb33e0ec22f62c",
+      "observedAtUtc": "2026-12-07T21:11:58.189Z",
+      "validUntilUtc": "2026-12-08T21:11:58Z"
+    },
+    {
+      "kind": "session",
+      "label": "sessões de execução ativas",
+      "ids": [
+        "30051992-5fc6-4e1f-918b-e375f352f681"
+      ],
+      "blocking": true
+    }
+  ],
+  "blockingCount": 1
+}

@@ -1,0 +1,12 @@
+test_01_fluxo_completo_seis_etapas (test_factory_e2e.FactoryEndToEndTests.test_01_fluxo_completo_seis_etapas) ... ok
+test_02_handoff_sem_aprovacao_nao_empacota (test_factory_e2e.FactoryEndToEndTests.test_02_handoff_sem_aprovacao_nao_empacota) ... ok
+test_03_guard_midia_fora_do_arquivo (test_factory_e2e.FactoryEndToEndTests.test_03_guard_midia_fora_do_arquivo) ... ok
+test_04_cadeia_deterministica (test_factory_e2e.FactoryEndToEndTests.test_04_cadeia_deterministica) ... ok
+test_05_fluxo_completo_novas_campanhas (test_factory_e2e.FactoryEndToEndTests.test_05_fluxo_completo_novas_campanhas) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 34.304s
+
+OK
+E2E tenant_validator:5/ok -> srt_formatter:48chars/manifesto/checklist/portal -> editorial_qa:7/7 -> approval_cli:1 aprovada -> handoff:4 slots/autoPublish=false -> release_audit:8/8 strict
+E2E-novas tenant:clinica-vital/ok -> srt:clinica-vital/48chars -> qa:clinica-vital/7 -> approve:clinica-vital -> stale:clinica-vital -> reapprove:clinica-vital -> tenant:estudio-flow/ok -> srt:estudio-flow/48chars -> qa:estudio-flow/7 -> approve:estudio-flow -> stale:estudio-flow -> reapprove:estudio-flow -> tenant:meu-salao/ok -> srt:meu-salao/48chars -> qa:meu-salao/7 -> approve:meu-salao -> stale:meu-salao -> reapprove:meu-salao -> tenant:multitrack-hub/ok -> srt:multitrack-hub/48chars -> qa:multitrack-hub/7 -> approve:multitrack-hub -> stale:multitrack-hub -> reapprove:multitrack-hub -> handoff:16slots -> release_audit:8/8

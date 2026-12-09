@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "head": "fa6413b0c2b4b38600d83a1097602082e8b9e6d9",
+  "proofs": [
+    {
+      "script": "ci_recording_cuts_proof.py",
+      "port": 8798,
+      "exitCode": 0,
+      "durationSeconds": 51.134,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_recording_cuts_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_recording_cuts_proof.stderr.log"
+    },
+    {
+      "script": "ci_scene_framing_preview_proof.py",
+      "port": 8795,
+      "exitCode": 0,
+      "durationSeconds": 97.926,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_scene_framing_preview_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_scene_framing_preview_proof.stderr.log"
+    },
+    {
+      "script": "ci_studio_queue_proof.py",
+      "port": 8794,
+      "exitCode": 0,
+      "durationSeconds": 91.003,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_studio_queue_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_studio_queue_proof.stderr.log"
+    },
+    {
+      "script": "ci_studio_templates_proof.py",
+      "port": 8793,
+      "exitCode": 0,
+      "durationSeconds": 92.987,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_studio_templates_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_studio_templates_proof.stderr.log"
+    },
+    {
+      "script": "ci_studio_video_api_proof.py",
+      "port": 8792,
+      "exitCode": 0,
+      "durationSeconds": 35.459,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_studio_video_api_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_studio_video_api_proof.stderr.log"
+    },
+    {
+      "script": "ci_media_library_proof.py",
+      "port": 8797,
+      "exitCode": 0,
+      "durationSeconds": 26.714,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_media_library_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_media_library_proof.stderr.log"
+    },
+    {
+      "script": "ci_multi_format_proof.py",
+      "port": 8796,
+      "exitCode": 0,
+      "durationSeconds": 26.919,
+      "log": ".workspace\\logs\\hf005\\pr38-final-ci_multi_format_proof.log",
+      "stderr": ".workspace\\logs\\hf005\\pr38-final-ci_multi_format_proof.stderr.log"
+    }
+  ]
+}

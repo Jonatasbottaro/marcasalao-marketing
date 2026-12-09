@@ -1,0 +1,83 @@
+{
+  "schema": "qoder-foundation/state@1",
+  "ownerSessionId": "30051992-5fc6-4e1f-918b-e375f352f681",
+  "ownerRunId": "qoder02-fundacao",
+  "branch": "main",
+  "head": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+  "worktree": "nenhuma — a missão não alterou a árvore versionada; artefatos em .workspace/logs/qoder-foundation/",
+  "taskId": "QODER-02",
+  "attemptId": "1",
+  "outcome": "completed",
+  "changedFiles": [
+    ".workspace/logs/qoder-foundation/01-RELATORIO-ESTADO-ATUAL.md",
+    ".workspace/logs/qoder-foundation/02-RECONCILIACAO-R42.md",
+    ".workspace/logs/qoder-foundation/03-BACKLOG-CONSOLIDADO.json",
+    ".workspace/logs/qoder-foundation/04-CONTRATO-CONTINUIDADE.md",
+    ".workspace/logs/qoder-foundation/05-CONTRATO-CONCORRENCIA.md",
+    ".workspace/logs/qoder-foundation/06-RELATORIO-TESTES-SINTETICOS.md",
+    ".workspace/logs/qoder-foundation/07-CONFIGURACAO-QODER03.md",
+    ".workspace/logs/qoder-foundation/08-PROPOSTA-PROMPT-QODER03.md",
+    ".workspace/logs/qoder-foundation/09-HANDOFF.md",
+    ".workspace/logs/qoder-foundation/foundation-state.json",
+    ".workspace/logs/qoder-foundation/state/BACKLOG.json",
+    ".workspace/logs/qoder-foundation/state/CURRENT-STATE.json",
+    ".workspace/logs/qoder-foundation/state/RUN-HISTORY.jsonl",
+    ".workspace/logs/qoder-foundation/state/HANDOFF.md",
+    ".workspace/logs/qoder-foundation/continuity/qf.py",
+    ".workspace/logs/qoder-foundation/continuity/build_backlog.py",
+    ".workspace/logs/qoder-foundation/continuity/synthetic_tests.py",
+    ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+    ".workspace/tmp/qoder02/run_tests_origin.py"
+  ],
+  "versionedFilesChanged": [],
+  "testsRun": [
+    "synthetic_tests.py -> 15/15 PASS (REAL=14, SIM=1), rc=0, medido de <RAIZ> e de <RAIZ>/tools",
+    "backlog-validate state/BACKLOG.json -> VALID, 43 itens, counts partial8/pending19/needs_human6/completed5/validated4/blocked1",
+    "backlog-next -> SELECTED 'Q03 — N.0 revalidar reuse do preset', eligibleCount=1",
+    "lock-acquire -> ACQUIRED (7 campos, contractProblems=[]); lock-heartbeat/lock-release no fechamento",
+    "domain-check --old-job-disabled -> CLEAR, blockingCount=0",
+    "medições de produto: git show origin/main:tools/tests/test_run_tests.py -> test_31 fast 34 / smoke 30; import de origin/main:tools/run_tests.py -> FAST34 SMOKE30 RENDER25 HEAVY4 uniao59"
+  ],
+  "evidence": [
+    ".workspace/logs/qoder-foundation/foundation-state.json",
+    ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+    ".workspace/logs/qoder-foundation/01-RELATORIO-ESTADO-ATUAL.md",
+    ".workspace/logs/qoder-foundation/02-RECONCILIACAO-R42.md",
+    ".workspace/logs/qoder-foundation/03-BACKLOG-CONSOLIDADO.json",
+    ".workspace/logs/qoder-foundation/04-CONTRATO-CONTINUIDADE.md",
+    ".workspace/logs/qoder-foundation/05-CONTRATO-CONCORRENCIA.md",
+    ".workspace/logs/qoder-foundation/06-RELATORIO-TESTES-SINTETICOS.md",
+    ".workspace/logs/qoder-foundation/07-CONFIGURACAO-QODER03.md",
+    ".workspace/logs/qoder-foundation/08-PROPOSTA-PROMPT-QODER03.md",
+    ".workspace/logs/qoder-foundation/09-HANDOFF.md"
+  ],
+  "partialWork": {
+    "exists": false,
+    "detail": "ETAPAS A–M concluídas. O que fica pendente é decisão do titular, não trabalho desta missão.",
+    "remaining": [],
+    "aguardandoTitular": [
+      "ativar a QODER-03 (job não criado por proibição da missão)",
+      "versionar qf.py + fila para portabilidade entre estações (commit proibido aqui)",
+      "corrigir CI-E-PRS.md:37 defasado na origin/main",
+      "gates P/Q/V e allowlist"
+    ]
+  },
+  "nextEligible": {
+    "taskId": "Q03 — N.0 revalidar reuse do preset",
+    "why": "único elegível: lane=r42-fila, P0, sequence 1, status partial (retomável), sem dependências, autorização vigente",
+    "selectorRunUtc": "2026-12-07T16:52Z",
+    "eligibleCount": 1
+  },
+  "lockReleased": true,
+  "q1_ondeParei": "Missão encerrada com o relatório final A–M ao titular.",
+  "q2_tarefaEmExecucao": "nenhuma; nenhum item da fila R4.2 está running.",
+  "q3_branch": "main (checkout principal), não atualizada por decisão do titular.",
+  "q4_head": "local 7f1c7ff; origin/main 6568f5f; origin/feat/r42-presets-comerciais 1b2cdbe (+50).",
+  "q5_alteracoes": "zero arquivos versionados; sujo pré-existente intocado.",
+  "q6_testes": "15/15 sintéticos + backlog VALID + 1 elegível + medições de produto na origem.",
+  "q7_evidencias": "evidence[] acima; tudo sob <RAIZ>/.workspace/; sem segredos.",
+  "q8_trabalhoParcial": "nenhum trabalho de fundação pendente; pendências são decisões do titular.",
+  "q9_proprietarioAtivo": "nenhum após a liberação; anterior: 30051992-5fc6-4e1f-918b-e375f352f681 / qoder02-fundacao.",
+  "q10_proximaElegivel": "Q03 — N.0 revalidar reuse do preset.",
+  "notaBreaker": "BLOCKERS.json sem eventos: bloqueios herdados vivem no BACKLOG como needs_human/blocked, não como tentativas de run."
+}

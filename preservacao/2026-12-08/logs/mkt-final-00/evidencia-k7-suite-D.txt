@@ -1,0 +1,28 @@
+test_k7_10_classify_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_10_classify_expoe_declaracao_nao_confrontada) ... ok
+test_k7_11_history_read_conta_linhas_nao_confrontadas (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_11_history_read_conta_linhas_nao_confrontadas) ... ok
+test_k7_12_closure_status_expoe_declaracao_nao_confrontada (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_12_closure_status_expoe_declaracao_nao_confrontada) ... ok
+test_k7_13_closure_status_sem_declaracao_pendente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_13_closure_status_sem_declaracao_pendente) ... ok
+test_k7_14_closure_status_nao_afirma_evento_final_inexistente (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_14_closure_status_nao_afirma_evento_final_inexistente) ... ok
+test_k7_15_closure_status_sinaliza_estado_sem_carimbo (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_15_closure_status_sinaliza_estado_sem_carimbo)
+Interrupção entre o unlink da trava e o carimbo: o estado ainda afirma posse. ... ok
+test_k7_16_closure_status_carimbado_nao_sinaliza (test_qoder_continuity_q06f01.TestConsumidoresDoHistorico.test_k7_16_closure_status_carimbado_nao_sinaliza)
+Não regressão de J-09: liberação correta deixa o estado carimbado. ... ok
+test_k7_08_evidencia_diretorio_e_recusada (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_08_evidencia_diretorio_e_recusada) ... ok
+test_k7_09_evidencia_arquivo_continua_aceita (test_qoder_continuity_q06f01.TestEvidenciaNaoArquivo.test_k7_09_evidencia_arquivo_continua_aceita) ... ok
+test_k7_17_idempotencia_por_eventid_preservada (test_qoder_continuity_q06f01.TestIdempotenciaEHistoricoBruto.test_k7_17_idempotencia_por_eventid_preservada) ... ok
+test_k7_18_leituras_nao_alteram_historico_bruto (test_qoder_continuity_q06f01.TestIdempotenciaEHistoricoBruto.test_k7_18_leituras_nao_alteram_historico_bruto) ... ok
+test_k7_01_blockers_corrompido_nao_vira_circuito_fechado (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_01_blockers_corrompido_nao_vira_circuito_fechado) ... ok
+test_k7_02_blockers_corrompido_com_resultado_comum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_02_blockers_corrompido_com_resultado_comum) ... ok
+test_k7_03_blockers_sem_chave_circuit (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_03_blockers_sem_chave_circuit) ... ok
+test_k7_04_circuit_fora_do_enum (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_04_circuit_fora_do_enum) ... ok
+test_k7_05_circuito_fechado_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_05_circuito_fechado_valido_continua_medido)
+Não regressão de J-01: fixture explícita continua medida como CLOSED. ... ok
+test_k7_06_circuito_aberto_valido_continua_medido (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_06_circuito_aberto_valido_continua_medido)
+Não regressão de J-03: circuito OPEN medido sustenta CIRCUIT_OPEN sem ressalva. ... ok
+test_k7_07_ausencia_continua_desconhecida (test_qoder_continuity_q06f01.TestMedicaoDeCircuito.test_k7_07_ausencia_continua_desconhecida)
+Não regressão de J-13: arquivo ausente segue DESCONHECIDO com source 'ausente'. ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.999s
+
+OK

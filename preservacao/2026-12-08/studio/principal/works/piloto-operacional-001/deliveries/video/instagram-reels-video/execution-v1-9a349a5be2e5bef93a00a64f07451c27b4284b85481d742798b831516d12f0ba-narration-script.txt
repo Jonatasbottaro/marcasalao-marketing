@@ -1,0 +1,14 @@
+Roteiro de narracao - execution-v1-9a349a5be2e5bef93a00a64f07451c27b4284b85481d742798b831516d12f0ba
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:04,000] abertura
+Uma agenda organizada faz diferenca no seu salao
+
+[00:00:04,000 --> 00:00:10,000] horarios
+Visualize seus atendimentos e horarios
+
+[00:00:10,000 --> 00:00:16,000] status
+Acompanhe os status dos agendamentos
+
+[00:00:16,000 --> 00:00:20,000] fecho
+Conheca o Marca Salao

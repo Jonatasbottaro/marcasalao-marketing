@@ -1,0 +1,847 @@
+test_prepare_generates_at_contract_paths_and_preserves_operator_media (test_campaign_proof.CampaignProofTest.test_prepare_generates_at_contract_paths_and_preserves_operator_media)
+Prepare gera PNG marcado em media[].path e preserva captura real mesmo com origin synthetic-demo. ... ok
+test_render_and_failure_preserves_last_valid_delivery_and_portable_review_html (test_campaign_proof.CampaignProofTest.test_render_and_failure_preserves_last_valid_delivery_and_portable_review_html)
+Render real gera MP4/SRT/TXT, tentativa falha preserva entrega anterior e HTML escapado funciona movido. ... ok
+test_render_missing_ffmpeg_mocked_returns_pending (test_campaign_proof.CampaignProofTest.test_render_missing_ffmpeg_mocked_returns_pending)
+Render com ffmpeg ausente (mockado em render_local) retorna pendente_ferramenta. ... ok
+test_verify_not_ready_when_project_or_media_missing_and_fractional_duration (test_campaign_proof.CampaignProofTest.test_verify_not_ready_when_project_or_media_missing_and_fractional_duration)
+Verify nunca retorna ready=True sem ProjectManifest ou sem arquivo fisico; duracao mantem decimais. ... ok
+test_verify_rejects_invalid_schema_version_with_exit_3 (test_campaign_proof.CampaignProofTest.test_verify_rejects_invalid_schema_version_with_exit_3)
+Pedido invalido retorna contractInvalid=True e CLI sai com codigo 3. ... ok
+test_01_readiness_check_cli_json_and_utm_localhost_preservation (test_campaign_studio_e2e.CampaignStudioEndToEndTest.test_01_readiness_check_cli_json_and_utm_localhost_preservation) ... ok
+test_02_studio_campaign_flow_zip_invalidation_and_two_workspace_backup_restore (test_campaign_studio_e2e.CampaignStudioEndToEndTest.test_02_studio_campaign_flow_zip_invalidation_and_two_workspace_backup_restore) ... [studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/queue/preflight HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/queue/preflight HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/queue/enqueue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/queue/enqueue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-17140bf23b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/verify?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/queue/enqueue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue/batch?id=batch-f18294544e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=ns-001-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+  - ProjectManifest ausente no destino: platform/examples/projects/marca-salao-social.project.json
+ERRO: O diretorio de destino ja existe: 'C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\e2e-cs\\4e93606d\\ws2\\.workspace\\studio\\works\\ns-001-e2e'.
+      A restauracao so e permitida em destinos onde o trabalho nao existe.
+  - Midia compartilhada ausente no destino: .workspace/shared/extra-frame.png
+ok
+test_01_kill_midrender_preserves_delivery_and_resumes_pending (test_queue_process_restart.TestQueueProcessRestart.test_01_kill_midrender_preserves_delivery_and_resumes_pending) ... ok
+test_02_orphan_promotion_reconciles_single_review_version (test_queue_process_restart.TestQueueProcessRestart.test_02_orphan_promotion_reconciles_single_review_version) ... ok
+test_03_native_project_snapshot_survives_process_restart (test_queue_process_restart.TestQueueProcessRestart.test_03_native_project_snapshot_survives_process_restart) ... ok
+test_01_ready_video_carousel_and_cli_modes (test_studio_preflight.TestStudioPreflight.test_01_ready_video_carousel_and_cli_modes) ... ok
+test_02_isolated_modalities_allowlist_and_motion_incompatibility (test_studio_preflight.TestStudioPreflight.test_02_isolated_modalities_allowlist_and_motion_incompatibility) ... ok
+test_03_missing_media_hash_mismatch_and_nonexistent_or_empty_work (test_studio_preflight.TestStudioPreflight.test_03_missing_media_hash_mismatch_and_nonexistent_or_empty_work) ... ok
+test_04_missing_prereqs_pending_checks_and_no_side_effects (test_studio_preflight.TestStudioPreflight.test_04_missing_prereqs_pending_checks_and_no_side_effects) ... ok
+test_05_infrastructure_errors_exit_2 (test_studio_preflight.TestStudioPreflight.test_05_infrastructure_errors_exit_2) ... ok
+test_01_schema_idempotency_and_unavailable_options (test_studio_queue.TestStudioQueue.test_01_schema_idempotency_and_unavailable_options) ... ok
+test_02_atomic_claim_and_destination_lock (test_studio_queue.TestStudioQueue.test_02_atomic_claim_and_destination_lock) ... ok
+test_03_mixed_batch_render_ffprobe_review_zip_and_divergence (test_studio_queue.TestStudioQueue.test_03_mixed_batch_render_ffprobe_review_zip_and_divergence) ... ok
+test_04_crash_recovery_fence_and_media_divergence_retry (test_studio_queue.TestStudioQueue.test_04_crash_recovery_fence_and_media_divergence_retry) ... ok
+test_05_project_divergence_and_frozen_bytes (test_studio_queue.TestStudioQueue.test_05_project_divergence_and_frozen_bytes) ... ok
+test_06_legacy_pending_snapshot_requires_current_version (test_studio_queue.TestStudioQueue.test_06_legacy_pending_snapshot_requires_current_version) ... ok
+test_07_plan_batch_marks_invalid_preview_unavailable_and_isolates_modalities (test_studio_queue.TestStudioQueue.test_07_plan_batch_marks_invalid_preview_unavailable_and_isolates_modalities)
+Contrato controlado: preview() retornando returncode != 0 sem excecao marca indisponivel. ... ok
+test_08_native_project_snapshot_staging_divergence_retry_and_restart (test_studio_queue.TestStudioQueue.test_08_native_project_snapshot_staging_divergence_retry_and_restart) ... ok
+test_08_plan_batch_real_producer_rejections (test_studio_queue.TestStudioQueue.test_08_plan_batch_real_producer_rejections)
+Produtor real: rascunho invalido em uma modalidade ou Motion nao bloqueia modalidades validas. ... ok
+test_09_captions_mode_frozen_snapshot (test_studio_queue.TestStudioQueue.test_09_captions_mode_frozen_snapshot)
+VIDEO CLEAN (MKT-VIDEO-002): o snapshot congela o modo de legenda; default e 'burned'. ... ok
+test_09_native_project_hash_changes_draft_fingerprint (test_studio_queue.TestStudioQueue.test_09_native_project_hash_changes_draft_fingerprint) ... ok
+test_10_generic_hyperframes_review_selects_current_draft (test_studio_queue.TestStudioQueue.test_10_generic_hyperframes_review_selects_current_draft) ... ok
+test_examples_include_carousel (test_video_studio.CarouselPanelTest.test_examples_include_carousel) ... [studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+ok
+test_export_carousel_and_serve_images_zip (test_video_studio.CarouselPanelTest.test_export_carousel_and_serve_images_zip) ... [studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=037fed2954f7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=037fed2954f7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=037fed2954f7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=037fed2954f7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/carousel-delivery?dir=.workspace/tmp/t_studio/test_export_carousel_and_serve_images_zip/entrega HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/t_studio/test_export_carousel_and_serve_images_zip/entrega&kind=card&index=0 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/t_studio/test_export_carousel_and_serve_images_zip/entrega&kind=zip HTTP/1.1" 200 -
+ok
+test_job_status_idempotent_two_queries (test_video_studio.CarouselPanelTest.test_job_status_idempotent_two_queries) ... [studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9cd108d0e2b3 HTTP/1.1" 200 -
+ok
+test_preview_carousel (test_video_studio.CarouselPanelTest.test_preview_carousel) ... [studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+ok
+test_export_motion_and_concurrent_status (test_video_studio.MotionPanelTest.test_export_motion_and_concurrent_status) ... [studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=6e739c2026f3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/t_studio/test_export_motion_and_concurrent_status/entrega&profile=instagram-reels-video&kind=video HTTP/1.1" 200 -
+ok
+test_preview_motion_resolved (test_video_studio.MotionPanelTest.test_preview_motion_resolved) ... [studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+ok
+test_source_media_served (test_video_studio.MotionPanelTest.test_source_media_served) ... [studio] 127.0.0.1 - "GET /source-media?path=.workspace/tmp/motion-demo/assets/marca-salao/agenda.png HTTP/1.1" 200 -
+ok
+test_export_and_serve_verified_media (test_video_studio.StudioExportTest.test_export_and_serve_verified_media) ... [studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bfc20be269ca HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/delivery?dir=.workspace/tmp/t_studio/test_export_and_serve_verified_media/entrega HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/t_studio/test_export_and_serve_verified_media/entrega&profile=youtube-shorts&kind=video HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/t_studio/test_export_and_serve_verified_media/entrega&profile=youtube-shorts&kind=srt HTTP/1.1" 200 -
+ok
+test_draft_save_load_roundtrip (test_video_studio.StudioHttpTest.test_draft_save_load_roundtrip) ... [studio] 127.0.0.1 - "POST /api/draft/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/draft/load?path=.workspace/tmp/t_studio/test_draft_save_load_roundtrip/draft.json HTTP/1.1" 200 -
+ok
+test_examples_listed (test_video_studio.StudioHttpTest.test_examples_listed) ... [studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+ok
+test_index_html (test_video_studio.StudioHttpTest.test_index_html) ... [studio] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+ok
+test_preview_sem_ffmpeg (test_video_studio.StudioHttpTest.test_preview_sem_ffmpeg) ... [studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+ok
+test_profiles_local_export (test_video_studio.StudioHttpTest.test_profiles_local_export) ... [studio] 127.0.0.1 - "GET /api/profiles?project=platform/examples/projects/marca-salao-social.project.json HTTP/1.1" 200 -
+ok
+test_projects (test_video_studio.StudioHttpTest.test_projects) ... [studio] 127.0.0.1 - "GET /api/projects HTTP/1.1" 200 -
+ok
+test_direct_export_lineage_tracks_hyperframes_and_explicit_motion (test_video_studio.StudioNativeProjectTest.test_direct_export_lineage_tracks_hyperframes_and_explicit_motion) ... ok
+test_hyperframes_export_never_falls_back_when_tenant_is_not_ready (test_video_studio.StudioNativeProjectTest.test_hyperframes_export_never_falls_back_when_tenant_is_not_ready) ... ok
+test_hyperframes_preview_accepts_pretty_json (test_video_studio.StudioNativeProjectTest.test_hyperframes_preview_accepts_pretty_json) ... ok
+test_inventory_is_deterministic_and_ignores_hyperframes (test_video_studio.StudioNativeProjectTest.test_inventory_is_deterministic_and_ignores_hyperframes) ... ok
+test_inventory_rejects_escape_absolute_and_symlink (test_video_studio.StudioNativeProjectTest.test_inventory_rejects_escape_absolute_and_symlink) ... skipped "symlink indisponivel nesta estacao: [WinError 1314] O cliente não tem o privilégio necessário: 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\worktrees\\\\n003\\\\.workspace\\\\tmp\\\\t_studio\\\\native-test_inventory_rejects_escape_absolute_and_symlink-18248\\\\outside.txt' -> 'C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\marcasalao-marketing\\\\.workspace\\\\worktrees\\\\n003\\\\.workspace\\\\tmp\\\\t_studio\\\\native-test_inventory_rejects_escape_absolute_and_symlink-18248\\\\native\\\\escape.txt'"
+test_renderer_persists_and_survives_adapter_string (test_video_studio.StudioNativeProjectTest.test_renderer_persists_and_survives_adapter_string) ... ok
+test_renderer_save_rejects_missing_hyperframes_runtime (test_video_studio.StudioNativeProjectTest.test_renderer_save_rejects_missing_hyperframes_runtime) ... ok
+test_copy_import_prompts_validation_diff_and_error_diagnostics (test_video_studio.StudioPlanningAndLLMAdapterTest.test_copy_import_prompts_validation_diff_and_error_diagnostics) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-import HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/prompt HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/import HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/accept-suggestion HTTP/1.1" 200 -
+ok
+test_end_to_end_planning_motion_export_localized_copy_and_zip (test_video_studio.StudioPlanningAndLLMAdapterTest.test_end_to_end_planning_motion_export_localized_copy_and_zip) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/llm/config HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/accept-suggestion HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/accept-suggestion HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/apply HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=210971d56fe1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=efe68795e3cf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=a4b45e939faa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-plan-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/planning?id=t-plan-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/apply HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-plan-e2e HTTP/1.1" 200 -
+ok
+test_legacy_work_opens_cleanly_and_flags_unlinked (test_video_studio.StudioPlanningAndLLMAdapterTest.test_legacy_work_opens_cleanly_and_flags_unlinked) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-rev-legacy HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+ok
+test_local_llm_adapter_success_errors_and_preserving_valid_deliveries (test_video_studio.StudioPlanningAndLLMAdapterTest.test_local_llm_adapter_success_errors_and_preserving_valid_deliveries) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-llm HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=62c9d52fc772 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/llm/config HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 504 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 400 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55765)
+Traceback (most recent call last):
+  File "C:\Python315\Lib\socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python315\Lib\socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python315\Lib\http\server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python315\Lib\http\server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\worktrees\n003\tools\tests\test_video_studio.py", line 1602, in do_POST
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python315\Lib\socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] Uma conexão estabelecida foi anulada pelo software no computador host
+----------------------------------------
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/planning/generate HTTP/1.1" 503 -
+[studio] 127.0.0.1 - "GET /api/works/planning?id=t-plan-llm HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package?id=t-plan-llm HTTP/1.1" 200 -
+ok
+test_manual_planning_multi_brand_isolation_and_legacy_work (test_video_studio.StudioPlanningAndLLMAdapterTest.test_manual_planning_multi_brand_isolation_and_legacy_work) ... [studio] 127.0.0.1 - "GET /api/llm/config HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-legacy HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-ms HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-mth HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-rest HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+ok
+test_pending_media_preserve_recheck_and_409_conflicts (test_video_studio.StudioPlanningAndLLMAdapterTest.test_pending_media_preserve_recheck_and_409_conflicts) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/media/generate HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-plan-state HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/planning?id=t-plan-state HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/apply HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/apply HTTP/1.1" 409 -
+ok
+test_review_workflow_localized_changes_history_failures_and_zip (test_video_studio.StudioPlanningAndLLMAdapterTest.test_review_workflow_localized_changes_history_failures_and_zip) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=699315e84fbf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9784a1a30b6c HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=c5a59e4547c7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=bcdf315a00c7 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 403 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=video&profile=youtube-shorts&kind=srt HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=video&profile=youtube-shorts&kind=narration HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=motion&profile=instagram-reels-video&kind=narration HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=f70700b7401b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=7313aa950170 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=7313aa950170 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+ok
+test_second_project_multitrack_hub_review_and_package (test_video_studio.StudioPlanningAndLLMAdapterTest.test_second_project_multitrack_hub_review_and_package) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=295cbf4d37aa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=295cbf4d37aa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=295cbf4d37aa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=295cbf4d37aa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=295cbf4d37aa HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+ok
+test_legacy_work_opens_cleanly_and_flags_unlinked (test_video_studio.StudioReviewAndDeliveryPackageTest.test_legacy_work_opens_cleanly_and_flags_unlinked) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-rev-legacy HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+ok
+test_review_workflow_localized_changes_history_failures_and_zip (test_video_studio.StudioReviewAndDeliveryPackageTest.test_review_workflow_localized_changes_history_failures_and_zip) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=4f0deeb6a886 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=36448c5a30f9 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=147173cb1ab1 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=199331f77240 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 403 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=video&profile=youtube-shorts&kind=srt HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=video&profile=youtube-shorts&kind=narration HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/artifact-text?id=t-rev-full&modality=motion&profile=instagram-reels-video&kind=narration HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=702bed43459b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=baa35fd5c283 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=baa35fd5c283 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=baa35fd5c283 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/review?id=t-rev-full HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/package/download?id=t-rev-full HTTP/1.1" 200 -
+ok
+test_second_project_multitrack_hub_review_and_package (test_video_studio.StudioReviewAndDeliveryPackageTest.test_second_project_multitrack_hub_review_and_package) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=28b2de9f12f0 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=28b2de9f12f0 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=28b2de9f12f0 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=28b2de9f12f0 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/editorial/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/review/decide HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 200 -
+ok
+test_bad_host_rejected (test_video_studio.StudioSecurityTest.test_bad_host_rejected) ... [studio] 127.0.0.1 - "GET /api/projects HTTP/1.1" 403 -
+ok
+test_draft_load_traversal_rejected (test_video_studio.StudioSecurityTest.test_draft_load_traversal_rejected) ... [studio] 127.0.0.1 - "GET /api/draft/load?path=../../etc/passwd HTTP/1.1" 400 -
+ok
+test_draft_save_outside_workspace_rejected (test_video_studio.StudioSecurityTest.test_draft_save_outside_workspace_rejected) ... [studio] 127.0.0.1 - "POST /api/draft/save HTTP/1.1" 400 -
+ok
+test_media_traversal_rejected (test_video_studio.StudioSecurityTest.test_media_traversal_rejected) ... [studio] 127.0.0.1 - "GET /media?dir=.workspace/tmp/x&profile=..&kind=video HTTP/1.1" 404 -
+ok
+test_post_bad_origin_rejected (test_video_studio.StudioSecurityTest.test_post_bad_origin_rejected) ... [studio] 127.0.0.1 - "POST /api/draft/save HTTP/1.1" 403 -
+ok
+test_post_missing_origin_rejected (test_video_studio.StudioSecurityTest.test_post_missing_origin_rejected) ... [studio] 127.0.0.1 - "POST /api/draft/save HTTP/1.1" 403 -
+ok
+test_01_tenants_listing_brand_payload_and_selection (test_video_studio.StudioTenantEditorialIntegrationTest.test_01_tenants_listing_brand_payload_and_selection) ... [studio] 127.0.0.1 - "GET /api/tenants HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/tenants/get?id=clinica-vital HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/tenants/select HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/tenants HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/tenants/select HTTP/1.1" 200 -
+ok
+test_02_create_project_accepts_tenant_id (test_video_studio.StudioTenantEditorialIntegrationTest.test_02_create_project_accepts_tenant_id) ... [studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/mcp/projects/create HTTP/1.1" 200 -
+ok
+test_03_create_work_applies_brand_visual_style (test_video_studio.StudioTenantEditorialIntegrationTest.test_03_create_work_applies_brand_visual_style) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/planning/prompt HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/mcp/works/create HTTP/1.1" 200 -
+ok
+test_04_preflight_blocks_guardrails_routes_and_overlay (test_video_studio.StudioTenantEditorialIntegrationTest.test_04_preflight_blocks_guardrails_routes_and_overlay) ... [studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+ok
+test_05_preview_endpoint_enforces_preflight (test_video_studio.StudioTenantEditorialIntegrationTest.test_05_preview_endpoint_enforces_preflight) ... [studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 422 -
+ok
+test_06_srt_formatter_keeps_48_columns (test_video_studio.StudioTenantEditorialIntegrationTest.test_06_srt_formatter_keeps_48_columns) ... [studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+ok
+test_07_ui_tenant_selector_and_alert_banner_injected (test_video_studio.StudioTenantEditorialIntegrationTest.test_07_ui_tenant_selector_and_alert_banner_injected) ... [studio] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+ok
+test_08_package_preflight_blocks_before_review (test_video_studio.StudioTenantEditorialIntegrationTest.test_08_package_preflight_blocks_before_review) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 422 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 422 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/package HTTP/1.1" 400 -
+ok
+test_09_preflight_is_read_only (test_video_studio.StudioTenantEditorialIntegrationTest.test_09_preflight_is_read_only) ... [studio] 127.0.0.1 - "POST /api/works/preflight HTTP/1.1" 200 -
+ok
+test_10_mcp_alias_projects_requires_known_tenant (test_video_studio.StudioTenantEditorialIntegrationTest.test_10_mcp_alias_projects_requires_known_tenant) ... [studio] 127.0.0.1 - "POST /api/mcp/projects/create HTTP/1.1" 400 -
+ok
+test_full_export_restart_reuse_and_failed_reexport (test_video_studio.StudioWorkspaceLifecycleTest.test_full_export_restart_reuse_and_failed_reexport) ... [studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=9ba3dcf41cf3 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=35b0e348b780 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=d5a5bf5d78cf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=d5a5bf5d78cf HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-work-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/video&profile=youtube-shorts&kind=video HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/video&profile=youtube-shorts&kind=srt HTTP/1.1" 404 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/video&profile=youtube-shorts&kind=narration HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/carousel&kind=zip HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=2305c459653a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=8526cd900924 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=31280123e019 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=31280123e019 HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=7dac3dd0622b HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-work-e2e HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/video&profile=youtube-shorts&kind=video HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /media?dir=.workspace/studio/works/t-work-e2e/deliveries/carousel&kind=zip HTTP/1.1" 200 -
+ok
+test_guided_demo_creation_and_preview (test_video_studio.StudioWorkspaceLifecycleTest.test_guided_demo_creation_and_preview) ... [studio] 127.0.0.1 - "POST /api/works/demo HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/preview HTTP/1.1" 200 -
+ok
+test_interrupted_job_detected_after_restart (test_video_studio.StudioWorkspaceLifecycleTest.test_interrupted_job_detected_after_restart) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-work-int HTTP/1.1" 200 -
+ok
+test_readiness_endpoint_and_cli_check (test_video_studio.StudioWorkspaceLifecycleTest.test_readiness_endpoint_and_cli_check) ... [studio] 127.0.0.1 - "GET /api/readiness HTTP/1.1" 200 -
+ok
+test_register_project_validation_and_module_filtering (test_video_studio.StudioWorkspaceLifecycleTest.test_register_project_validation_and_module_filtering) ... [studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/projects HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/profiles?project=.workspace/studio/projects/t-proj-val.project.json&module=video HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/profiles?project=.workspace/studio/projects/t-proj-val.project.json&module=motion HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/profiles?project=.workspace/studio/projects/t-proj-val.project.json&module=carousel HTTP/1.1" 200 -
+ok
+test_work_lifecycle_conflict_resumption_and_multi_scene_motion (test_video_studio.StudioWorkspaceLifecycleTest.test_work_lifecycle_conflict_resumption_and_multi_scene_motion) ... [studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/works/create HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "POST /api/works/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=t-work-resume HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/open?id=../etc HTTP/1.1" 400 -
+ok
+test_export_clean_omits_srt_and_marks_captions_mode (test_video_studio.VideoCleanExportTest.test_export_clean_omits_srt_and_marks_captions_mode) ... [studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=e2674e07d92d HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/export HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/export/status?job=cee4a8e4fa7a HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 82 tests in 762.622s
+
+OK (skipped=1)
+Coletando arquivos do trabalho "ns-001-e2e"...
+  + .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  + .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  + .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  + .workspace/studio/works/ns-001-e2e/editorial.json
+  + .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  + .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  + .workspace/studio/works/ns-001-e2e/work.json
+
+Backup gerado: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\4e93606d\ws1\.workspace\tmp\backup-ns001.zip
+  Arquivos: 12
+  Trabalho: ns-001-e2e
+  Exportado em: 2026-12-02T05:21:02.494102+00:00
+  ProjectManifest: platform/examples/projects/marca-salao-social.project.json
+=== Inspecao do backup ===
+Trabalho : ns-001-e2e
+Exportado: 2026-12-02T05:21:02.494102+00:00
+Schema   : v1
+Arquivos : 12
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/editorial.json
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  OK             : .workspace/studio/works/ns-001-e2e/work.json
+
+--- Dependencias ---
+  AUSENTE [Manifest]  : platform/examples/projects/marca-salao-social.project.json
+
+Resultado: ERRO — 1 problema(s) encontrado(s).
+=== Inspecao do backup ===
+Trabalho : ns-001-e2e
+Exportado: 2026-12-02T05:21:02.494102+00:00
+Schema   : v1
+Arquivos : 12
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/carousel.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/motion.plan.json
+  OK             : .workspace/studio/works/ns-001-e2e/drafts/video.request.json
+  OK             : .workspace/studio/works/ns-001-e2e/editorial.json
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-01-hook.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-06-acao.png
+  OK             : .workspace/studio/works/ns-001-e2e/media/cena-07-cta.png
+  OK             : .workspace/studio/works/ns-001-e2e/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+
+Resultado: OK — backup integro e dependencias satisfeitas.
+Validando integridade e dependencias do backup...
+Extraindo para staging exclusivo: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\4e93606d\ws2\.workspace\studio\works\.backup-staging-ns-001-e2e-9ycezebr
+Validando conteudo montado no staging...
+Publicando trabalho em operacao atomica: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\4e93606d\ws2\.workspace\studio\works\ns-001-e2e
+
+Restauracao concluida!
+  Trabalho: ns-001-e2e
+  Local   : C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\4e93606d\ws2\.workspace\studio\works\ns-001-e2e
+  Arquivos: 12
+Validando integridade e dependencias do backup...
+Coletando arquivos do trabalho "shared-dep-test"...
+  + .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  + .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  + .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  + .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  + .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  + .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  + .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  + .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  + .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  + .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  + .workspace/studio/works/shared-dep-test/work.json
+
+Backup gerado: C:\Users\Usuario\Documents\GitHub\marcasalao-marketing\.workspace\tmp\e2e-cs\4e93606d\ws1\.workspace\tmp\backup-shared.zip
+  Arquivos: 11
+  Trabalho: shared-dep-test
+  Exportado em: 2026-12-02T05:21:06.886326+00:00
+  ProjectManifest: platform/examples/projects/marca-salao-social.project.json
+  Midias compartilhadas: 1
+=== Inspecao do backup ===
+Trabalho : shared-dep-test
+Exportado: 2026-12-02T05:21:06.886326+00:00
+Schema   : v1
+Arquivos : 11
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  OK             : .workspace/studio/works/shared-dep-test/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+  AUSENTE [Midia]  : .workspace/shared/extra-frame.png
+
+Resultado: ERRO — 1 problema(s) encontrado(s).
+=== Inspecao do backup ===
+Trabalho : shared-dep-test
+Exportado: 2026-12-02T05:21:06.886326+00:00
+Schema   : v1
+Arquivos : 11
+
+--- Arquivos no pacote ---
+  OK             : .workspace/studio/works/shared-dep-test/drafts/carousel.request.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/motion.plan.json
+  OK             : .workspace/studio/works/shared-dep-test/drafts/video.request.json
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-01-hook.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-02-situacao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-03-visoes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-04-filtros.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-05-detalhes.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-06-acao.png
+  OK             : .workspace/studio/works/shared-dep-test/media/cena-07-cta.png
+  OK             : .workspace/studio/works/shared-dep-test/work.json
+
+--- Dependencias ---
+  OK [Manifest]       : platform/examples/projects/marca-salao-social.project.json
+  OK [Midia]       : .workspace/shared/extra-frame.png
+
+Resultado: OK — backup integro e dependencias satisfeitas.

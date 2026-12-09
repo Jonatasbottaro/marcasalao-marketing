@@ -1,0 +1,95 @@
+particoes: {'smoke': 29, 'fast': 33, 'render': 25, 'unclassified': 0, 'absent': 0}
+uniao: 58  unclassified: 0  absent: 0
+
+### banda smoke: 29 modulos, 444 casos
+  test_approval_cli                      14
+  test_bootstrap_ffmpeg                   8
+  test_build_video                       13
+  test_bundle_attribution                 6
+  test_campaign_calendar                 20
+  test_ci_workflows                       4
+  test_delivery_verify                   16
+  test_devlog_sync                        7
+  test_editorial_compose                 22
+  test_executive_summary                 30
+  test_handoff_bundler                   12
+  test_hook_promotion_cli                 6
+  test_ns002_pilot                        5
+  test_publish_bundler                   14
+  test_publish_pack                      10
+  test_render_hyperframes                 6
+  test_review_dashboard                  26
+  test_run_tests                         47
+  test_srt_formatter                     11
+  test_srt_validate                      10
+  test_static_cards                      16
+  test_studio_astryx_frontend             4
+  test_studio_readiness                  12
+  test_tenant_contracts                  11
+  test_tenant_scaffolder                 15
+  test_utm_report_importer               36
+  test_utm_simulator                     12
+  test_workspace_doctor                  26
+  test_workspace_doctor_repair           25
+
+### banda fast: 33 modulos, 513 casos
+  test_approval_cli                      14
+  test_bootstrap_ffmpeg                   8
+  test_build_video                       13
+  test_bundle_attribution                 6
+  test_campaign_calendar                 20
+  test_ci_workflows                       4
+  test_delivery_verify                   16
+  test_devlog_sync                        7
+  test_editorial_compose                 22
+  test_editorial_qa                      19
+  test_executive_summary                 30
+  test_handoff_bundler                   12
+  test_hook_promotion_cli                 6
+  test_ns002_pilot                        5
+  test_publish_bundler                   14
+  test_publish_pack                      10
+  test_release_audit                     27
+  test_render_hyperframes                 6
+  test_review_dashboard                  26
+  test_run_tests                         47
+  test_srt_formatter                     11
+  test_srt_validate                      10
+  test_static_cards                      16
+  test_studio_astryx_frontend             4
+  test_studio_connections                 7
+  test_studio_mcp                        16
+  test_studio_readiness                  12
+  test_tenant_contracts                  11
+  test_tenant_scaffolder                 15
+  test_utm_report_importer               36
+  test_utm_simulator                     12
+  test_workspace_doctor                  26
+  test_workspace_doctor_repair           25
+
+### banda render: 25 modulos, 381 casos
+  test_audio_tts                          9
+  test_campaign_proof                     5
+  test_campaign_studio_e2e                2
+  test_derivative_formats                13
+  test_editorial_compose_render           4
+  test_factory_cli                        8
+  test_multi_format                      12
+  test_preset_runner                     19
+  test_produce_carousel                   7
+  test_produce_v3                         3
+  test_produce_video                     25
+  test_queue_process_restart              3
+  test_r002_pilot                         5
+  test_recording_cuts                    15
+  test_render_local                      33
+  test_render_pipeline                   39
+  test_scene_framing_preview              4
+  test_studio_media                      44
+  test_studio_preflight                   5
+  test_studio_queue                      12
+  test_studio_queue_finalization          9
+  test_studio_templates                   6
+  test_studio_video_api                   8
+  test_studio_work_backup                36
+  test_video_studio                      55

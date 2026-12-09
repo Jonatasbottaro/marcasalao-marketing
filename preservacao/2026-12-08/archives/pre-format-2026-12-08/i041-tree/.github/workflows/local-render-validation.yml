@@ -1,0 +1,796 @@
+name: Validar render local de prova
+
+# Gate dedicado do adaptador de render local: render REAL com FFmpeg/FFprobe
+# nos dois sistemas, usando a suite Python e os dois pacotes versionados.
+# A matriz Node 22/24 da platform continua no workflow platform-validation.yml.
+# O job falha se faltar ferramenta, se a ponte estiver indisponivel ou se os
+# testes obrigatorios de render forem pulados (REQUIRE_RENDER=1).
+
+on:
+  push:
+    paths:
+      - 'tools/**'
+      - 'platform/**'
+      - 'schemas/**'
+      - 'tenants/**'
+      - '02-reels-shorts/deliveries/**'
+      - '01-insta-stories/deliveries/**'
+      - '04-legendas/pacotes-publicacao/**'
+      - '04-legendas/calendario-editorial.*'
+      - '04-legendas/matriz-utm-consolidada.csv'
+      - '05-review-portal/**'
+      - 'docs/**'
+      - 'tests/e2e/**'
+      - '.github/workflows/local-render-validation.yml'
+  pull_request:
+    paths:
+      - 'tools/**'
+      - 'platform/**'
+      - 'schemas/**'
+      - 'tenants/**'
+      - '02-reels-shorts/deliveries/**'
+      - '01-insta-stories/deliveries/**'
+      - '04-legendas/pacotes-publicacao/**'
+      - '04-legendas/calendario-editorial.*'
+      - '04-legendas/matriz-utm-consolidada.csv'
+      - '05-review-portal/**'
+      - 'docs/**'
+      - 'tests/e2e/**'
+      - '.github/workflows/local-render-validation.yml'
+  workflow_dispatch:
+
+# So le o repositorio: o gate nao publica, nao faz deploy e nao usa segredos.
+permissions:
+  contents: read
+
+jobs:
+  render-real:
+    name: ${{ matrix.os }} · render real
+    runs-on: ${{ matrix.os }}
+    # Teto acima da duracao medida do proprio job, que e' o maior do repositorio:
+    # sem teto, `windows-latest · render real` levou ~70 min em 577f63ab. O teto de
+    # 45 min cancelou o mesmo job em ebc07da ("The job has exceeded the maximum
+    # execution time of 45m0s"). Teto abaixo da duracao real e' vermelho programado.
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      # Um ambiente quebrado nao deve esconder o veredito do outro.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (ponte TypeScript)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: FFmpeg e FFprobe (builds verificaveis BtbN via acao oficial)
+        uses: FedericoCarboni/setup-ffmpeg@v2
+
+      - name: Versoes registradas das ferramentas
+        run: |
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+          node --version
+          python --version
+
+      - name: Ferramentas obrigatorias presentes
+        run: |
+          command -v ffmpeg
+          command -v ffprobe
+          command -v node
+          command -v python
+
+      # A suite da platform exercita o adaptador HyperFrames (multiformato e
+      # Video Studio). Sem o runtime e o navegador headless, esses testes
+      # falham no primeiro render; instalar aqui mantem a prova real e sem
+      # skips, no mesmo contrato do gate dedicado do motor.
+      - name: Instalar runtime HyperFrames para os testes de integracao
+        working-directory: renderers/hyperframes
+        run: npm ci
+
+      - name: Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)
+        if: runner.os == 'Linux'
+        working-directory: renderers/hyperframes
+        run: |
+          ./node_modules/.bin/browsers install chrome-headless-shell@158.0.8127.88 --path "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser"
+          BROWSER="$(find "$GITHUB_WORKSPACE/.workspace/tmp/hf001/browser" -type f -name chrome-headless-shell | head -1)"
+          test -n "$BROWSER"
+          test -x "$BROWSER"
+          echo "HYPERFRAMES_BROWSER_PATH=$BROWSER" >> "$GITHUB_ENV"
+
+      - name: Instalar e compilar a ponte TypeScript
+        working-directory: platform
+        run: |
+          npm ci
+          npm run build
+          npm test
+          test -f dist/src/validate-local-render-input.js
+
+      - name: Verificacao unica de release (tools/release_check.py)
+        # Orquestra os gates oficiais com as flags reais de cada ferramenta:
+        # higiene Git + autoPublish:false, contratos (5 tenants), editorial
+        # (14 campanhas/7 lentes), workspace_doctor, release_audit --strict
+        # (7/7 dominios) e a suite E2E. O build/teste TypeScript ja rodou no
+        # passo anterior, portanto --skip-ts evita recompilar em dobro.
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python tools/release_check.py --skip-ts --json
+
+      - name: Validar contratos multi-tenant e suites da fabrica (Etapas 2 a 6)
+        run: |
+          python tools/tenant_validator.py --all --json
+          python tools/factory_cli.py list --json
+          python tools/factory_cli.py pipeline --all --skip-render --json
+          python tools/utm_simulator.py --json
+          python -m unittest \
+            tools/tests/test_render_local.py tools/tests/test_render_pipeline.py \
+            tools/tests/test_build_video.py tools/tests/test_multi_format.py \
+            tools/tests/test_srt_validate.py tools/tests/test_delivery_verify.py \
+            tools/tests/test_tenant_contracts.py tools/tests/test_preset_runner.py \
+            tools/tests/test_factory_cli.py tools/tests/test_audio_tts.py \
+            tools/tests/test_publish_pack.py tools/tests/test_devlog_sync.py \
+            tools/tests/test_derivative_formats.py tools/tests/test_review_dashboard.py \
+            tools/tests/test_campaign_calendar.py tools/tests/test_release_audit.py \
+            tools/tests/test_bootstrap_ffmpeg.py tools/tests/test_static_cards.py \
+            tools/tests/test_handoff_bundler.py tools/tests/test_utm_simulator.py \
+            tools/tests/test_editorial_qa.py tools/tests/test_utm_report_importer.py \
+            tools/tests/test_srt_formatter.py tools/tests/test_approval_cli.py \
+            tools/tests/test_workspace_doctor.py -v
+          python tools/release_audit.py --strict --json
+
+      # E2E da fabrica: cadeia completa sobre fixtures em sandbox deterministica.
+      # Roda nos dois sistemas do matrix sem FFmpeg/rede e sem publicar nada.
+      - name: Suíte E2E da fabrica (6 etapas, Windows + Ubuntu)
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python -m unittest discover -s tests/e2e -v
+
+      - name: Suite Python com render obrigatorio (sem skips permitidos)
+        env:
+          REQUIRE_RENDER: '1'
+        run: |
+          # O aceite de backup roda em um processo novo depois das suites do Studio.
+          batch=()
+          for test_file in tools/tests/test*.py; do
+            if [[ "$test_file" == tools/tests/test_studio_work_backup.py ]]; then
+              python -m unittest -v "${batch[@]}"
+              batch=()
+            fi
+            batch+=("$test_file")
+          done
+          python -m unittest -v "${batch[@]}"
+
+      - name: Prova dos dois pacotes versionados (fixtures dentro da raiz)
+        run: |
+          python tools/make_proof_assets.py \
+            --package platform/examples/execution-packages/execution-marca-salao-social-reel-example-instagram-reels-video-social-reel-beat-plan.execution-package.json \
+            --output-dir .workspace/tmp/local-render-adapter-v1/assets/marca-salao
+          python tools/make_proof_assets.py \
+            --package platform/examples/execution-packages/execution-multitrack-hub-multitrack-social-reel-example-instagram-reels-video-multitrack-social-reel-beat-plan.execution-package.json \
+            --output-dir .workspace/tmp/local-render-adapter-v1/assets/multitrack-hub
+          python tools/render_local.py \
+            --package platform/examples/execution-packages/execution-marca-salao-social-reel-example-instagram-reels-video-social-reel-beat-plan.execution-package.json \
+            --assets tools/render/marca-salao.assets.json \
+            --output-dir .workspace/archives/ci-render/marca-salao --json
+          python tools/render_local.py \
+            --package platform/examples/execution-packages/execution-multitrack-hub-multitrack-social-reel-example-instagram-reels-video-multitrack-social-reel-beat-plan.execution-package.json \
+            --assets tools/render/multitrack-hub.assets.json \
+            --output-dir .workspace/archives/ci-render/multitrack-hub --json
+
+      - name: Inspecao FFprobe dos videos promovidos
+        run: |
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-render/marca-salao/*-primary-output.mp4
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-render/multitrack-hub/*-primary-output.mp4
+
+      - name: Previa do plano do pipeline (--plan-only)
+        run: |
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --plan-only --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/multitrack-hub-pipeline-pilot.pipeline.json \
+            --plan-only --json
+
+      - name: Prova do pipeline local com os dois casos versionados
+        run: |
+          python tools/make_proof_assets.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --output-dir .workspace/tmp/pipeline-assets/marca-salao
+          python tools/make_proof_assets.py \
+            --case platform/examples/pipelines/multitrack-hub-pipeline-pilot.pipeline.json \
+            --output-dir .workspace/tmp/pipeline-assets/multitrack-hub
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --assets tools/render/marca-salao.assets.json \
+            --output-dir .workspace/archives/ci-pipeline/marca-salao --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/multitrack-hub-pipeline-pilot.pipeline.json \
+            --assets tools/render/multitrack-hub.assets.json \
+            --output-dir .workspace/archives/ci-pipeline/multitrack-hub --json
+
+      - name: Inspecao FFprobe e manifestos do pipeline promovido
+        run: |
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-pipeline/marca-salao/*-primary-output.mp4
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-pipeline/multitrack-hub/*-primary-output.mp4
+          python -c "import json; m=json.load(open('.workspace/archives/ci-pipeline/marca-salao/delivery-manifest.json')); assert m['schemaVersion']==1 and m['caseId']=='marca-salao-pipeline-pilot'"
+          python -c "import json; m=json.load(open('.workspace/archives/ci-pipeline/multitrack-hub/delivery-manifest.json')); assert m['schemaVersion']==1 and m['caseId']=='multitrack-hub-pipeline-pilot'"
+
+      - name: Prova do piloto de composicao com titulos editaveis (--text-overlays)
+        run: |
+          python -c "import json; json.dump({'schemaVersion': 1, 'caseId': 'marca-salao-pipeline-pilot', 'overlays': [{'beatId': 'demonstration-body', 'text': 'Titulo CI Editavel'}]}, open('.workspace/tmp/ci-title-overlays.json', 'w'))"
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --text-overlays .workspace/tmp/ci-title-overlays.json \
+            --plan-only --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --assets tools/render/marca-salao.assets.json \
+            --text-overlays .workspace/tmp/ci-title-overlays.json \
+            --output-dir .workspace/archives/ci-pipeline/marca-salao-title --json
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-pipeline/marca-salao-title/*-primary-output.mp4
+          python -c "import json; m=json.load(open('.workspace/archives/ci-pipeline/marca-salao-title/delivery-manifest.json')); assert 'textOverlayPlan' in m['artifacts']"
+
+      - name: Prova do piloto de composicao com estilos visuais (--visual-style)
+        run: |
+          python -c "import json; json.dump({'schemaVersion': 1, 'id': 'ci-gold-style', 'title': {'textColor': '#FFD700', 'outlineColor': '#000000', 'fontSize': 46, 'marginTop': 180, 'marginHorizontal': 80}}, open('.workspace/tmp/ci-visual-style.json', 'w'))"
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --text-overlays .workspace/tmp/ci-title-overlays.json \
+            --visual-style .workspace/tmp/ci-visual-style.json \
+            --plan-only --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --assets tools/render/marca-salao.assets.json \
+            --text-overlays .workspace/tmp/ci-title-overlays.json \
+            --visual-style .workspace/tmp/ci-visual-style.json \
+            --output-dir .workspace/archives/ci-pipeline/marca-salao-style --json
+          ffprobe -v error -show_streams -show_format -of json \
+            .workspace/archives/ci-pipeline/marca-salao-style/*-primary-output.mp4
+          python -c "import json; m=json.load(open('.workspace/archives/ci-pipeline/marca-salao-style/delivery-manifest.json')); assert 'visualStyle' in m['artifacts'] and m['visualStyleId']=='ci-gold-style'"
+
+      - name: Prova do inventario de midia de ponta a ponta (--asset-manifest)
+        run: |
+          python -c "import json, os, sys; sys.path.insert(0, 'tools'); import make_proof_assets; d='.workspace/tmp/ci-asset-manifest'; os.makedirs(d, exist_ok=True); make_proof_assets.write_scene_png(f'{d}/shared.png', 'marca-salao', 'opening-hook', 1); make_proof_assets.write_scene_mp4(f'{d}/demo.mp4', 'marca-salao', 'demonstration-body', 2, duration_s=6.0); pkg=json.load(open('tools/render/marca-salao.assets.json'))['packageId']; json.dump({'schemaVersion': 1, 'packageId': pkg, 'assets': [{'beatId': 'opening-hook', 'path': f'{d}/shared.png'}, {'beatId': 'demonstration-body', 'path': f'{d}/demo.mp4'}, {'beatId': 'closing-cta', 'path': f'{d}/shared.png'}]}, open(f'{d}/ms.assets.json', 'w'), indent=2)"
+          python tools/prepare_asset_manifest.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --assets .workspace/tmp/ci-asset-manifest/ms.assets.json \
+            --origin ci-synthetic-proof \
+            --license owned-synthetic \
+            --output .workspace/tmp/ci-asset-manifest/ms.asset-manifest.json \
+            --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --asset-manifest .workspace/tmp/ci-asset-manifest/ms.asset-manifest.json \
+            --plan-only --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --asset-manifest .workspace/tmp/ci-asset-manifest/ms.asset-manifest.json \
+            --check-assets --json
+          python tools/render_pipeline.py \
+            --case platform/examples/pipelines/marca-salao-pipeline-pilot.pipeline.json \
+            --asset-manifest .workspace/tmp/ci-asset-manifest/ms.asset-manifest.json \
+            --text-overlays .workspace/tmp/ci-title-overlays.json \
+            --visual-style .workspace/tmp/ci-visual-style.json \
+            --output-dir .workspace/archives/ci-pipeline/marca-salao-asset-manifest --json
+          python -c "import glob, json, subprocess; m=json.load(open('.workspace/archives/ci-pipeline/marca-salao-asset-manifest/delivery-manifest.json')); assert 'assetManifest' in m['artifacts'] and m['assetManifestSummary']['assetCount']==2 and m['visualStyleId']=='ci-gold-style'; mp4=glob.glob('.workspace/archives/ci-pipeline/marca-salao-asset-manifest/*-primary-output.mp4')[0]; info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',mp4], text=True)); streams=info['streams']; assert sum(1 for s in streams if s.get('codec_type')=='video')==1 and sum(1 for s in streams if s.get('codec_type')=='audio')==0"
+
+      - name: Prova da producao por entrada unica (produce_video, tres destinos por pedido)
+        run: |
+          python tools/make_request_media.py --input tools/produce/examples/marca-salao-social-reel.video-request.json
+          python tools/make_request_media.py --input tools/produce/examples/multitrack-hub-social-reel.video-request.json
+          python tools/produce_video.py --input tools/produce/examples/marca-salao-social-reel.video-request.json --plan-only --json
+          python tools/produce_video.py --input tools/produce/examples/marca-salao-social-reel.video-request.json --output-dir .workspace/archives/ci-produce/marca-salao --json
+          python tools/produce_video.py --input tools/produce/examples/multitrack-hub-social-reel.video-request.json --output-dir .workspace/archives/ci-produce/multitrack-hub --json
+          python - <<'PY'
+          import glob, json, subprocess
+          for brand in ('marca-salao', 'multitrack-hub'):
+              index = json.load(open(f'.workspace/archives/ci-produce/{brand}/index.json'))
+              assert index['completedCount'] == 3, index
+              for profile in ('instagram-reels-video', 'facebook-reels-video', 'youtube-shorts'):
+                  mp4 = glob.glob(f'.workspace/archives/ci-produce/{brand}/{profile}/*-primary-output.mp4')[0]
+                  info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', mp4], text=True))
+                  streams = info['streams']
+                  video = [s for s in streams if s.get('codec_type') == 'video']
+                  assert len(video) == 1 and int(video[0]['width']) == 1080 and int(video[0]['height']) == 1920
+                  assert sum(1 for s in streams if s.get('codec_type') == 'audio') == 0
+          print('produce_video CI proof ok: 6 videos, 0 audio, 1080x1920')
+          PY
+
+      - name: Prova do painel local Video Studio (HTTP em 127.0.0.1)
+        run: |
+          python tools/video_studio.py --check --json
+          python - <<'PY'
+          import json, os, shutil, subprocess, time, urllib.parse, urllib.request
+          p = subprocess.Popen(['python', 'tools/video_studio.py', '--port', '8799'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          base = 'http://127.0.0.1:8799'
+          hdrs = {'Content-Type': 'application/json', 'Origin': base}
+          def call(path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(base + path, data=data, headers=hdrs if data is not None else {})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode('utf-8'))
+          demo_id = None
+          try:
+              for _ in range(40):
+                  try:
+                      rd = call('/api/readiness')
+                      if rd['ok'] and rd['readiness']['ready']:
+                          break
+                  except Exception:
+                      time.sleep(0.25)
+              else:
+                  raise RuntimeError('Studio nao ficou pronto na porta 8799')
+              with urllib.request.urlopen(base + '/', timeout=15) as r:
+                  html = r.read().decode('utf-8')
+                  assert 'Trabalhos &amp; Projetos' in html or 'Trabalhos' in html
+              projs = call('/api/projects')
+              assert projs['ok'] and any(x['id'] == 'marca-salao' for x in projs['projects'])
+              created = call('/api/projects/create', {
+                  'schemaVersion': 1, 'id': 'ci-studio-proj', 'name': 'CI Studio',
+                  'locale': 'pt-BR', 'timezone': 'America/Sao_Paulo',
+                  'brandTheme': 'ci-studio', 'assetRoot': '.workspace/studio/projects/ci-studio-proj/assets',
+                  'contentPolicies': {'requireApprovedBriefing': True, 'requireApprovedScript': True, 'prohibitPersonalData': True, 'requireFunctionalEvidence': True},
+                  'outputProfiles': ['instagram-reels-video', 'facebook-reels-video', 'youtube-shorts', 'instagram-feed-image-square'],
+              })
+              proj_path = created['path']
+              v_prof = call('/api/profiles?' + urllib.parse.urlencode({'project': proj_path, 'module': 'video'}))['listing']['compatibleProfiles']
+              c_prof = call('/api/profiles?' + urllib.parse.urlencode({'project': proj_path, 'module': 'carousel'}))['listing']['compatibleProfiles']
+              m_prof = call('/api/profiles?' + urllib.parse.urlencode({'project': proj_path, 'module': 'motion'}))['listing']['compatibleProfiles']
+              assert {x['id'] for x in v_prof} == {'instagram-reels-video', 'facebook-reels-video', 'youtube-shorts'}
+              assert [x['id'] for x in c_prof] == ['instagram-feed-image-square']
+              assert {x['id'] for x in m_prof} == {'instagram-reels-video', 'facebook-reels-video', 'youtube-shorts'}
+              wk = call('/api/works/create', {'id': 'ci-studio-work', 'name': 'CI Work', 'project': proj_path, 'template': 'marca-salao'})
+              assert wk['ok'] and wk['work']['id'] == 'ci-studio-work'
+              wk['videoRequest']['title'] = 'CI Work Editado'
+              saved = call('/api/works/save', {'workId': 'ci-studio-work', 'videoRequest': wk['videoRequest'], 'carouselRequest': wk['carouselRequest'], 'motionPlan': wk['motionPlan']})
+              assert saved['ok']
+              reopened = call('/api/works/open?id=ci-studio-work')
+              assert reopened['ok'] and reopened['videoRequest']['title'] == 'CI Work Editado' and len(reopened['motionPlan']['effects']) == 1
+              prev = call('/api/preview', {'request': reopened['videoRequest'], 'motionPlan': reopened['motionPlan']})
+              assert prev['ok'] and prev['result']['status'] == 'preview' and len(prev['result']['profiles']) == 3
+              demo = call('/api/works/demo', {'brand': 'multitrack-hub'})
+              assert demo['ok'] and demo['work']['projectId'] == 'multitrack-hub'
+              demo_id = demo['work']['id']
+              print('studio v1 CI HTTP proof ok: readiness, projects, modules, work save/open, preview & demo')
+          finally:
+              p.terminate()
+              try:
+                  p.wait(timeout=5)
+              except Exception:
+                  p.kill()
+              for rel in ['.workspace/studio/projects/ci-studio-proj.project.json']:
+                  if os.path.isfile(rel):
+                      os.remove(rel)
+              for wid in [x for x in ('ci-studio-work', demo_id) if x]:
+                  d = f'.workspace/studio/works/{wid}'
+                  if os.path.isdir(d):
+                      shutil.rmtree(d, ignore_errors=True)
+          PY
+
+      - name: Prova de exportacao de carrossel (R003, JPEG 1080x1080 + ZIP)
+        run: |
+          python tools/make_request_media.py --input tools/produce/examples/marca-salao-carousel.carousel-request.json
+          python tools/make_request_media.py --input tools/produce/examples/multitrack-hub-carousel.carousel-request.json
+          python tools/produce_carousel.py --input tools/produce/examples/marca-salao-carousel.carousel-request.json --plan-only --json
+          python tools/produce_carousel.py --input tools/produce/examples/marca-salao-carousel.carousel-request.json --output-dir .workspace/archives/ci-carousel/marca-salao --json
+          python tools/produce_carousel.py --input tools/produce/examples/multitrack-hub-carousel.carousel-request.json --output-dir .workspace/archives/ci-carousel/multitrack-hub --json
+          python - <<'PY'
+          import glob, json, zipfile
+          for brand in ('marca-salao', 'multitrack-hub'):
+              base = f'.workspace/archives/ci-carousel/{brand}'
+              m = json.load(open(f'{base}/carousel-manifest.json'))
+              assert m['geometry']['width'] == 1080 and m['geometry']['height'] == 1080
+              files = [c['file'] for c in m['cards']]
+              assert files == sorted(files), files
+              with zipfile.ZipFile(f'{base}/carousel.zip') as z:
+                  assert z.namelist() == files
+              for c in m['cards']:
+                  data = open(c['path'], 'rb').read()
+                  assert data[:3] == b'\xff\xd8\xff', c['file']
+              print(brand, 'carousel ok:', files)
+          print('carousel CI proof ok: JPEG 1080x1080 + ZIP na ordem, duas marcas')
+          PY
+
+      - name: Prova do efeito Motion (contorno animado, MP4 sem audio)
+        run: |
+          python tools/make_agenda_media.py --output .workspace/tmp/motion-demo/assets/marca-salao/agenda.png
+          python tools/make_agenda_media.py --output .workspace/tmp/motion-demo/assets/multitrack-hub/agenda.png
+          python tools/produce_video.py --input tools/produce/examples/marca-salao-motion.video-request.json --motion-plan tools/produce/examples/marca-salao-motion.motion-plan.json --plan-only --json
+          python tools/produce_video.py --input tools/produce/examples/marca-salao-motion.video-request.json --motion-plan tools/produce/examples/marca-salao-motion.motion-plan.json --output-dir .workspace/archives/ci-motion/marca-salao --json
+          python tools/produce_video.py --input tools/produce/examples/multitrack-hub-motion.video-request.json --motion-plan tools/produce/examples/multitrack-hub-motion.motion-plan.json --output-dir .workspace/archives/ci-motion/multitrack-hub --json
+          python - <<'PY'
+          import glob, json, subprocess
+          for brand in ('marca-salao', 'multitrack-hub'):
+              base = f'.workspace/archives/ci-motion/{brand}/instagram-reels-video'
+              m = json.load(open(f'{base}/delivery-manifest.json'))
+              assert 'motionPlan' in m['artifacts'], m['artifacts'].keys()
+              mp4 = glob.glob(f'{base}/*-primary-output.mp4')[0]
+              info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', mp4], text=True))
+              streams = info['streams']
+              v = [s for s in streams if s.get('codec_type') == 'video'][0]
+              assert int(v['width']) == 1080 and int(v['height']) == 1920
+              assert sum(1 for s in streams if s.get('codec_type') == 'audio') == 0
+              print(brand, 'motion ok: 1080x1920, 0 audio, motionPlan no manifesto')
+          print('motion CI proof ok: contorno animado, duas marcas, sem audio')
+          PY
+
+      - name: Prova de Revisao editorial e pacote ZIP de entrega (Studio HTTP em 127.0.0.1)
+        run: |
+          python - <<'PY'
+          import glob, hashlib, json, os, shutil, subprocess, threading, time, urllib.parse, urllib.request, zipfile
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          os.makedirs('.workspace/tmp/ci-zip-chk', exist_ok=True)
+          p = subprocess.Popen(['python', 'tools/video_studio.py', '--port', '8798'], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+          base = 'http://127.0.0.1:8798'
+          hdrs = {'Content-Type': 'application/json', 'Origin': base}
+          def call(path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(base + path, data=data, headers=hdrs if data is not None else {})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode('utf-8'))
+          def wait_export(payload):
+              res = call('/api/export', payload)
+              jid = res['jobId']
+              for _ in range(180):
+                  st = call('/api/export/status?' + urllib.parse.urlencode({'job': jid}))
+                  if st['status'] == 'completed':
+                      return st
+                  if st['status'] in ('failed', 'interrupted'):
+                      raise RuntimeError(f'Export falhou no CI: {st}')
+                  time.sleep(0.5)
+              raise RuntimeError('Timeout esperando exportacao no CI')
+          work_id = 'ci-rev-pkg-work'
+          try:
+              for _ in range(40):
+                  try:
+                      if call('/api/readiness')['readiness']['ready']:
+                          break
+                  except Exception:
+                      time.sleep(0.25)
+              else:
+                  raise RuntimeError('Studio 8798 nao ficou pronto')
+              wk = call('/api/works/create', {
+                  'id': work_id,
+                  'name': 'CI Revisao Entrega ZIP',
+                  'project': 'platform/examples/projects/marca-salao-social.project.json',
+                  'template': 'marca-salao',
+                  'renderer': {'adapter': 'ffmpeg'},
+              })
+              paths = wk['work']['paths']
+              wait_export({'workId': work_id, 'kind': 'video', 'profile': 'instagram-reels-video', 'request': wk['videoRequest'], 'outputDir': paths['videoDeliveryDir']})
+              wait_export({'workId': work_id, 'kind': 'carousel', 'request': wk['carouselRequest'], 'outputDir': paths['carouselDeliveryDir']})
+              wait_export({'workId': work_id, 'kind': 'video', 'profile': 'instagram-reels-video', 'request': wk['videoRequest'], 'motionPlan': wk['motionPlan'], 'outputDir': paths['motionDeliveryDir']})
+
+              rev = call('/api/works/review?' + urllib.parse.urlencode({'id': work_id}))
+              assert len(rev['pieces']) >= 3, rev['pieces']
+              v_piece = next(x for x in rev['pieces'] if x['modality'] == 'video' and x['profileId'] == 'instagram-reels-video')
+              m_piece = next(x for x in rev['pieces'] if x['modality'] == 'motion' and x['profileId'] == 'instagram-reels-video')
+              c_piece = next(x for x in rev['pieces'] if x['modality'] == 'carousel')
+              v_sha_before = v_piece['metrics']['videoSha256']
+
+              ed = call('/api/works/editorial/save', {
+                  'workId': work_id,
+                  'briefing': {
+                      'objective': 'Prova CI de Revisao e ZIP',
+                      'audience': 'Gestores de salao',
+                      'coreMessage': 'Revisao vinculada por versao e pacote ZIP atomico',
+                      'supportEvidence': 'Hashes SHA-256 e FFprobe sem audio',
+                      'hook': 'Pacote final validado',
+                      'scriptSummary': 'Abertura -> Demonstracao -> CTA',
+                      'cta': 'Conheca o Marca Salao',
+                  },
+                  'channels': {
+                      'instagram-reels-video': {
+                          'profileId': 'instagram-reels-video',
+                          'title': 'Titulo IG CI',
+                          'postText': 'Legenda IG CI fora do SRT',
+                          'cta': 'Link na bio',
+                          'destinationUrl': 'https://marcasalao.com.br',
+                          'hashtags': '#marcasalao',
+                      },
+                      'instagram-feed-image-square': {
+                          'profileId': 'instagram-feed-image-square',
+                          'title': 'Carrossel CI',
+                          'postText': 'Legenda Carrossel CI',
+                          'cta': 'Link na bio',
+                          'destinationUrl': 'https://marcasalao.com.br',
+                          'hashtags': '#marcasalao',
+                      },
+                  },
+              })
+              for pid in ('instagram-reels-video', 'instagram-feed-image-square'):
+                  ch = next(x for x in ed['channels'] if x['profileId'] == pid)
+                  call('/api/works/review/decide', {'workId': work_id, 'targetType': 'channel', 'profileId': pid, 'expectedCopySha256': ch['copySha256'], 'decision': 'approved_for_local_delivery'})
+              for pc in (v_piece, c_piece, m_piece):
+                  call('/api/works/review/decide', {'workId': work_id, 'targetType': 'piece', 'modality': pc['modality'], 'profileId': pc['profileId'], 'expectedVersionId': pc['deliveryVersionId'], 'expectedDraftFingerprint': pc['currentDraftFingerprint'], 'decision': 'approved_for_local_delivery'})
+
+              # Edicao localizada de texto de canal nao invalida o MP4 nem a aprovacao da peca
+              ed2 = call('/api/works/editorial/save', {'workId': work_id, 'channels': {'instagram-reels-video': {'profileId': 'instagram-reels-video', 'postText': 'Legenda IG CI revisada'}}})
+              ch_ig = next(x for x in ed2['channels'] if x['profileId'] == 'instagram-reels-video')
+              v_after = next(x for x in ed2['pieces'] if x['modality'] == 'video' and x['profileId'] == 'instagram-reels-video')
+              assert ch_ig['status'] == 'copy_outdated', ch_ig
+              assert v_after['status'] == 'approved' and v_after['metrics']['videoSha256'] == v_sha_before, v_after
+              call('/api/works/review/decide', {'workId': work_id, 'targetType': 'channel', 'profileId': 'instagram-reels-video', 'expectedCopySha256': ch_ig['copySha256'], 'decision': 'approved_for_local_delivery'})
+
+              rev_ok = call('/api/works/review?' + urllib.parse.urlencode({'id': work_id}))
+              pkg = call('/api/works/package', {
+                  'workId': work_id,
+                  'pieces': [{'modality': x['modality'], 'profileId': x['profileId'], 'expectedVersionId': x['deliveryVersionId'], 'expectedDraftFingerprint': x['currentDraftFingerprint']} for x in (v_piece, c_piece, m_piece)],
+                  'channels': [{'profileId': pid, 'expectedCopySha256': next(c for c in rev_ok['channels'] if c['profileId'] == pid)['copySha256']} for pid in ('instagram-reels-video', 'instagram-feed-image-square')],
+              })
+              dl_url = base + pkg['packageDelivery']['downloadUrl']
+              zip_path = '.workspace/tmp/ci-zip-chk/entrega.zip'
+              with urllib.request.urlopen(dl_url, timeout=60) as r, open(zip_path, 'wb') as out:
+                  out.write(r.read())
+
+              with zipfile.ZipFile(zip_path, 'r') as z:
+                  names = z.namelist()
+                  assert 'package-manifest.json' in names, names
+                  assert 'briefing/ficha-editorial.json' in names and 'briefing/ficha-editorial.txt' in names, names
+                  assert 'video/instagram-reels-video/primary-output.mp4' in names, names
+                  assert 'motion/instagram-reels-video/primary-output.mp4' in names, names
+                  assert 'motion/instagram-reels-video/motion-plan.json' in names, names
+                  manifest = json.loads(z.read('package-manifest.json').decode('utf-8'))
+                  for item in manifest['files']:
+                      assert hashlib.sha256(z.read(item['archivePath'])).hexdigest() == item['sha256'], item
+                  for idx, mp4_name in enumerate(('video/instagram-reels-video/primary-output.mp4', 'motion/instagram-reels-video/primary-output.mp4')):
+                      tmp_mp4 = f'.workspace/tmp/ci-zip-chk/p_{idx}.mp4'
+                      with open(tmp_mp4, 'wb') as f:
+                          f.write(z.read(mp4_name))
+                      info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', tmp_mp4], text=True))
+                      v = [s for s in info['streams'] if s.get('codec_type') == 'video']
+                      assert len(v) == 1 and int(v[0]['width']) == 1080 and int(v[0]['height']) == 1920
+                      assert sum(1 for s in info['streams'] if s.get('codec_type') == 'audio') == 0
+              print('review & delivery zip CI proof ok: 3 modalidades separadas, SHA-256 e FFprobe sem audio')
+
+              # Prova da aba Planejamento (prompt, import estrito, modelo local mock /v1/chat/completions, diff e apply sem alterar MP4)
+              cfg_res = call('/api/llm/config')
+              assert cfg_res['llmConfig']['enabled'] is False and cfg_res['llmConfig']['model'] == 'qwen3:8b', cfg_res
+              ov0 = call('/api/works/planning?' + urllib.parse.urlencode({'id': work_id}))
+              ov1 = call('/api/works/planning/save', {
+                  'workId': work_id,
+                  'expectedContextFingerprint': ov0['fingerprints']['contextFingerprint'],
+                  'ideaText': 'Ideia CI para planejamento da agenda Marca Salao.',
+                  'briefing': {
+                      'objective': 'Prova CI de Planejamento',
+                      'audience': 'Gestores de salao',
+                      'coreMessage': 'Agenda diaria organizada em uma tela',
+                      'supportEvidence': 'Captura real da agenda',
+                      'hook': 'Hook CI inicial',
+                      'scriptSummary': 'Abertura -> Demonstracao',
+                      'cta': 'Conheca o Marca Salao',
+                  },
+                  'briefingExtended': {
+                      'product': 'Marca Salao',
+                      'tone': 'Direto',
+                      'recommendedProfiles': ['instagram-reels-video', 'instagram-feed-image-square'],
+                  },
+                  'questions': ov0['planning']['questions'],
+                  'claims': [],
+                  'creative': ov0['planning']['creative'],
+              })
+              pr1 = call('/api/works/planning/prompt', {'workId': work_id, 'stage': 'briefing'})
+              assert 'PlanningSuggestion v1' in pr1['promptText'], pr1
+              stage1_json = {
+                  'schemaVersion': 1,
+                  'stage': 'briefing',
+                  'product': 'Marca Salao',
+                  'audience': 'Donas e recepcionistas de salao',
+                  'objective': 'Mostrar agenda diaria organizada em uma tela',
+                  'coreMessage': 'Evite conflitos de horario com visao clara do dia',
+                  'supportEvidence': 'Tela real da agenda',
+                  'cta': 'Conheca o Marca Salao',
+                  'tone': 'Pratico e direto',
+                  'recommendedProfiles': ['instagram-reels-video', 'instagram-feed-image-square'],
+                  'gaps': [],
+                  'questions': [{'id': 'q-1', 'dimension': 'audience', 'question': 'Quem atende na recepcao?', 'suggestedAnswer': 'Equipe do salao'}],
+                  'claims': [{'id': 'c-1', 'statement': 'Horarios organizados em uma tela', 'status': 'confirmed', 'requiresConfirmation': False}],
+              }
+              imp1 = call('/api/works/planning/import', {
+                  'workId': work_id,
+                  'stage': 'briefing',
+                  'expectedContextFingerprint': ov1['fingerprints']['contextFingerprint'],
+                  'rawText': json.dumps(stage1_json, ensure_ascii=False),
+              })
+              assert imp1['suggestionRecord']['stage'] == 'briefing', imp1
+
+              stage2_json = {
+                  'schemaVersion': 1,
+                  'stage': 'creative',
+                  'hookOptions': [
+                      {'id': 'hook-1', 'text': 'Hook CI 1', 'angle': 'dor'},
+                      {'id': 'hook-2', 'text': 'Hook CI 2', 'angle': 'clareza'},
+                  ],
+                  'selectedHookId': 'hook-2',
+                  'scriptSummary': 'Cena 1 abertura e Cena 2 demonstracao.',
+                  'videoScenes': [
+                      {'id': 'cena-1', 'objective': 'Abertura', 'narrativeFunction': 'hook', 'durationMs': 2000, 'titleOverlay': 'Agenda clara', 'caption': 'Horarios do dia', 'narration': 'Veja os horarios do dia.', 'requiredMediaDescriptor': 'Capa', 'motionIntent': 'none'},
+                      {'id': 'cena-2', 'objective': 'Prova', 'narrativeFunction': 'demonstration', 'durationMs': 2000, 'titleOverlay': 'Sem papel', 'caption': 'Consulta rapida', 'narration': 'Confira atendimentos sem confusao.', 'requiredMediaDescriptor': 'Tela', 'motionIntent': 'none'},
+                  ],
+                  'carouselCards': [
+                      {'id': 'card-1', 'role': 'cover', 'title': 'Agenda clara no salao', 'body': 'Visao em uma tela', 'requiredMediaDescriptor': ''},
+                      {'id': 'card-2', 'role': 'cta', 'title': 'Conheca o Marca Salao', 'body': 'marcasalao.com.br', 'requiredMediaDescriptor': ''},
+                  ],
+                  'channelCopies': [
+                      {'profileId': 'instagram-reels-video', 'title': 'Titulo IG Planejado CI', 'postText': 'Legenda IG via Planejamento CI', 'cta': 'Acesse o link na bio', 'destinationUrl': 'https://marcasalao.com.br', 'hashtags': '#MarcaSalao'},
+                  ],
+                  'motionSuggestions': [
+                      {'sceneId': 'cena-2', 'targetElement': 'Horario em destaque', 'suggestedColor': '#FFD700', 'suggestedStartMs': 300, 'suggestedEndMs': 1700, 'note': 'Marcar no canvas Motion'},
+                  ],
+              }
+              llm_calls = []
+              class MockLlmHandler(BaseHTTPRequestHandler):
+                  def log_message(self, fmt, *args):
+                      pass
+                  def do_POST(self):
+                      n = int(self.headers.get('Content-Length', 0))
+                      body = json.loads((self.rfile.read(n) if n else b'{}').decode('utf-8'))
+                      llm_calls.append(body)
+                      out = json.dumps({'model': 'qwen3:8b', 'choices': [{'message': {'content': json.dumps(stage2_json, ensure_ascii=False)}}]}).encode('utf-8')
+                      self.send_response(200)
+                      self.send_header('Content-Type', 'application/json')
+                      self.send_header('Content-Length', str(len(out)))
+                      self.end_headers()
+                      self.wfile.write(out)
+
+              llm_srv = ThreadingHTTPServer(('127.0.0.1', 0), MockLlmHandler)
+              threading.Thread(target=llm_srv.serve_forever, daemon=True).start()
+              try:
+                  llm_port = llm_srv.server_address[1]
+                  gen2 = call('/api/works/planning/generate', {
+                      'workId': work_id,
+                      'stage': 'creative',
+                      'expectedContextFingerprint': imp1['overview']['fingerprints']['contextFingerprint'],
+                      'llmConfig': {'enabled': True, 'endpoint': f'http://127.0.0.1:{llm_port}/v1/chat/completions', 'model': 'qwen3:8b', 'timeoutSec': 10.0},
+                  })
+                  assert gen2['suggestionRecord']['stage'] == 'creative' and len(llm_calls) == 1, gen2
+                  ov2 = call('/api/works/planning/accept-suggestion', {
+                      'workId': work_id,
+                      'suggestionId': gen2['suggestionRecord']['suggestionId'],
+                      'expectedContextFingerprint': gen2['overview']['fingerprints']['contextFingerprint'],
+                  })
+                  diff_res = call('/api/works/planning/diff', {
+                      'workId': work_id,
+                      'applyBriefing': True,
+                      'applyVideo': False,
+                      'applyCarousel': False,
+                      'applyMotionSync': False,
+                      'channelsToApply': ['instagram-reels-video'],
+                  })
+                  assert 'editorsDiff' in diff_res, diff_res
+                  app_res = call('/api/works/planning/apply', {
+                      'workId': work_id,
+                      'expectedContextFingerprint': ov2['fingerprints']['contextFingerprint'],
+                      'expectedEditorialBriefingSha256': ov2['fingerprints']['editorialBriefingSha256'],
+                      'expectedDraftsSha256': ov2['fingerprints']['draftsSha256'],
+                      'applyBriefing': True,
+                      'applyVideo': False,
+                      'applyCarousel': False,
+                      'applyMotionSync': False,
+                      'channelsToApply': ['instagram-reels-video'],
+                  })
+                  assert app_res['applied']['channels']['instagram-reels-video']['status'] == 'applied', app_res
+                  rev_plan = call('/api/works/review?' + urllib.parse.urlencode({'id': work_id}))
+                  ch_ig2 = next(x for x in rev_plan['channels'] if x['profileId'] == 'instagram-reels-video')
+                  v_after2 = next(x for x in rev_plan['pieces'] if x['modality'] == 'video' and x['profileId'] == 'instagram-reels-video')
+                  assert ch_ig2['status'] == 'copy_outdated', ch_ig2
+                  assert v_after2['status'] == 'approved' and v_after2['metrics']['videoSha256'] == v_sha_before, v_after2
+                  print('planning CI proof ok: prompt, import, mock /v1/chat/completions, accept, diff, apply localizado')
+              finally:
+                  llm_srv.shutdown()
+                  llm_srv.server_close()
+          finally:
+              p.terminate()
+              try:
+                  p.wait(timeout=5)
+              except Exception:
+                  p.kill()
+              shutil.rmtree(f'.workspace/studio/works/{work_id}', ignore_errors=True)
+              shutil.rmtree('.workspace/tmp/ci-zip-chk', ignore_errors=True)
+          PY
+
+      - name: Prova da biblioteca de midia por trabalho (Studio HTTP em 127.0.0.1)
+        run: |
+          python tools/ci_media_library_proof.py --port 8797
+
+      - name: Prova da exportacao multiformato (horizontal 16:9 e carrossel 4:5, Studio HTTP)
+        run: |
+          python tools/ci_multi_format_proof.py --port 8796
+
+      - name: Prova de edicao de gravacoes e cortes por cena (Studio HTTP)
+        run: |
+          python tools/ci_recording_cuts_proof.py --port 8798
+
+      - name: Prova de enquadramento por cena/destino e previa da montagem (Studio HTTP)
+        run: |
+          python tools/ci_scene_framing_preview_proof.py --port 8799
+
+      - name: Prova de fila persistente e producao em lote (Studio HTTP)
+        run: |
+          python tools/ci_studio_queue_proof.py --port 8803
+
+      - name: Prova de modelos reutilizaveis e variacoes em serie (Studio HTTP)
+        run: |
+          python tools/ci_studio_templates_proof.py --port 8804
+
+      - name: Prova de conexoes de texto e imagem (Studio HTTP, cofre simulado)
+        run: |
+          python tools/ci_studio_connections_proof.py --port 8807
+
+      - name: Prova de clipes por API texto para video (Studio HTTP, Interactions API simulada)
+        run: |
+          python tools/ci_studio_video_api_proof.py --port 8808
+
+      - name: Prova de entrada MCP de Planejamento (Studio HTTP, cliente MCP de teste sobre stdio)
+        run: |
+          python tools/ci_studio_mcp_proof.py --port 8810
+
+      - name: Prova de campanha NS-001 e NS-002 (campaign_proof run no perfil primario)
+        run: |
+          mkdir -p .workspace/tmp
+          python tools/campaign_proof.py run tools/produce/examples/marca-salao-ns-001-p001.video-request.json --profile instagram-reels-video --output-dir .workspace/archives/prova-campanha-ns001-ns002/ns-001-p001 --json > .workspace/tmp/ns001-ci.json
+          python tools/campaign_proof.py run tools/produce/examples/marca-salao-ns-002-p001.video-request.json --profile instagram-reels-video --output-dir .workspace/archives/prova-campanha-ns001-ns002/ns-002-p001 --json > .workspace/tmp/ns002-ci.json
+
+      - name: Publicar artefatos da prova de campanha NS-001 / NS-002
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prova-campanha-ns001-ns002-${{ matrix.os }}
+          path: .workspace/archives/prova-campanha-ns001-ns002/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Invariante de midia: o destino final de todo render/derivado e
+      # .workspace/archives/; .workspace/tmp/ e apenas staging transitorio dos
+      # proofs. Nenhum .mp4/.wav pode existir na arvore versionada (o
+      # release_audit domain 7 exige `git ls-files "*.mp4" "*.wav"` vazio).
+      # Nada e publicado, deployado ou enviado a worker remoto.
+      - name: Nenhuma midia (.mp4/.wav) fora de .workspace/archives/
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          violations = []
+          for dirpath, dirnames, filenames in os.walk('.'):
+              dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules')]
+              for name in filenames:
+                  if not name.lower().endswith(('.mp4', '.wav')):
+                      continue
+                  rel = os.path.relpath(os.path.join(dirpath, name), '.').replace(os.sep, '/')
+                  if rel.startswith('.workspace/'):
+                      continue  # archives/ (final) ou tmp/ (staging do proof)
+                  violations.append(rel)
+          if violations:
+              print('Midia gerada fora de .workspace/ (arvore versionada):')
+              for rel in sorted(violations):
+                  print(' -', rel)
+              sys.exit(1)
+          print('OK: nenhum .mp4/.wav fora de .workspace/; destino final = .workspace/archives/')
+          PY

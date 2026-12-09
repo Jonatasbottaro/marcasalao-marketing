@@ -1,0 +1,484 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 10 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"media-abertura\"> is a timeline element that contains nested <div id=\"media-abertura-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#media-abertura",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"media-abertura\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"media-demonstracao\"> is a timeline element that contains nested <div id=\"media-demonstracao-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#media-demonstracao",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"media-demonstracao\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"media-fecho\"> is a timeline element that contains nested <div id=\"media-fecho-inner\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#media-fecho",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"media-fecho\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"text-abertura\"> is a timeline element that contains nested <div id=\"text-abertura-bar\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#text-abertura",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"text-abertura\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"text-demonstracao\"> is a timeline element that contains nested <div id=\"text-demonstracao-bar\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#text-demonstracao",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"text-demonstracao\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"text-fecho\"> is a timeline element that contains nested <div id=\"text-fecho-bar\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#text-fecho",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i015\\.workspace\\tmp\\hf001\\demo-marca-salao-video\\instagram-reels-video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"text-fecho\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#header-label",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 48,
+          "y": 60,
+          "width": 347.72,
+          "height": 49
+        },
+        "time": 0.778,
+        "rect": {
+          "left": 48,
+          "top": 60,
+          "right": 395.72,
+          "bottom": 109,
+          "width": 347.72,
+          "height": 49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MARCA SALAO",
+        "message": "<span> \"MARCA SALAO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.778,
+        "lastSeen": 13.222,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          0.778,
+          2.333,
+          3.889,
+          5.444,
+          7,
+          8.556,
+          10.111,
+          11.667,
+          13.222
+        ]
+      },
+      {
+        "selector": "#header-badge",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 618.14,
+          "y": 68,
+          "width": 391.86,
+          "height": 33
+        },
+        "time": 0.778,
+        "rect": {
+          "left": 618.14,
+          "top": 68,
+          "right": 1010,
+          "bottom": 101,
+          "width": 391.86,
+          "height": 33
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AGENDAMENTO ONLINE",
+        "message": "<span> \"AGENDAMENTO ONLINE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.778,
+        "lastSeen": 13.222,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          0.778,
+          2.333,
+          3.889,
+          5.444,
+          7,
+          8.556,
+          10.111,
+          11.667,
+          13.222
+        ]
+      },
+      {
+        "selector": "#text-demonstracao-headline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 64,
+          "y": 1514.02,
+          "width": 444.59,
+          "height": 72
+        },
+        "time": 5.444,
+        "rect": {
+          "left": 64,
+          "top": 1514.02,
+          "right": 508.59,
+          "bottom": 1586.02,
+          "width": 444.59,
+          "height": 72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Demonstracao",
+        "message": "<h2> \"Demonstracao\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.444,
+        "lastSeen": 8.556,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          5.444,
+          7,
+          8.556
+        ]
+      },
+      {
+        "selector": "#text-demonstracao-subline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 64,
+          "y": 1604.61,
+          "width": 494.13,
+          "height": 42
+        },
+        "time": 5.444,
+        "rect": {
+          "left": 64,
+          "top": 1604.61,
+          "right": 558.13,
+          "bottom": 1646.61,
+          "width": 494.13,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sistema em funcionamento",
+        "message": "<p> \"Sistema em funcionamento\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.444,
+        "lastSeen": 8.556,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          5.444,
+          7,
+          8.556
+        ]
+      },
+      {
+        "selector": "#text-fecho-headline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 230.11,
+          "y": 922.79,
+          "width": 619.78,
+          "height": 76
+        },
+        "time": 10.111,
+        "rect": {
+          "left": 230.11,
+          "top": 922.79,
+          "right": 849.89,
+          "bottom": 998.79,
+          "width": 619.78,
+          "height": 76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Conheca o sistema",
+        "message": "<h2> \"Conheca o sistema\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.111,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          10.111,
+          11.667,
+          13.222
+        ]
+      },
+      {
+        "selector": "#text-fecho-subline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.53,
+          "y": 997.8,
+          "width": 536.94,
+          "height": 47
+        },
+        "time": 11.667,
+        "rect": {
+          "left": 271.53,
+          "top": 997.8,
+          "right": 808.47,
+          "bottom": 1044.8,
+          "width": 536.94,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Acesse o link da descricao",
+        "message": "<p> \"Acesse o link da descricao\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.667,
+        "lastSeen": 13.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          13.222
+        ]
+      }
+    ],
+    "duration": 14,
+    "samples": [
+      0.778,
+      2.333,
+      3.889,
+      5.444,
+      7,
+      8.556,
+      10.111,
+      11.667,
+      13.222
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.778,
+      3.889,
+      7,
+      10.111,
+      13.222
+    ],
+    "checked": 19,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.25 s (0.63–3.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.625,
+        "seconds": 3.25,
+        "floorSeconds": 3,
+        "until": 3.875
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.25 s (4.63–9.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 4.625,
+        "seconds": 5.25,
+        "floorSeconds": 3,
+        "until": 9.875
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 112
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

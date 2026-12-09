@@ -1,0 +1,24 @@
+{
+  "result": "CLEAR",
+  "circuit": {
+    "state": "CLOSED",
+    "opens": 0,
+    "closedAtUtc": "2026-12-07T20:14:27.827Z",
+    "closeEvidence": [
+      ".workspace/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json",
+      ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+      ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+      ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+      ".workspace/logs/qoder-quality/00-CONTENCAO-QODER03.md"
+    ]
+  },
+  "realDeactivation": false,
+  "attestation": {
+    "valid": true,
+    "problems": [],
+    "path": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\state\\CONTROL-PLANE-ATTESTATION.json",
+    "attestationId": "att-3c9179cc2dfb33e0ec22f62c",
+    "validUntilUtc": "2026-12-08T21:11:58Z",
+    "observedAtUtc": "2026-12-07T21:11:58.189Z"
+  }
+}

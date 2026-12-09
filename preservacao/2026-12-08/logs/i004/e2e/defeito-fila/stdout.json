@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "requestId": "i004-e2e-hf-falha-video",
+  "outputDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes",
+  "index": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/index.json",
+  "overallStatus": "completed",
+  "profiles": [
+    {
+      "profileId": "instagram-reels-video",
+      "caseId": "i004-e2e-hf-falha-video-instagram-reels-video",
+      "packageId": "execution-v1-6258f06b311ca7af8e8b2dd62b3a9bf6e870205cb92aea1cde366a082b074a87",
+      "status": "completed",
+      "outputDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/instagram-reels-video",
+      "deliveryManifest": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+      "artifacts": {
+        "video": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/instagram-reels-video/execution-v1-6258f06b311ca7af8e8b2dd62b3a9bf6e870205cb92aea1cde366a082b074a87-primary-output.mp4",
+        "narration": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/instagram-reels-video/execution-v1-6258f06b311ca7af8e8b2dd62b3a9bf6e870205cb92aea1cde366a082b074a87-narration-script.txt",
+        "manifest": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+      },
+      "inspection": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 22.0
+      },
+      "captionsMode": "clean",
+      "renderer": {
+        "adapter": "hyperframes",
+        "version": "0.9.103"
+      },
+      "attemptId": "att-bfd6a7726c38"
+    }
+  ]
+}

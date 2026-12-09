@@ -1,0 +1,586 @@
+# PROMPT MASTER — IDE 1
+# PROJETO MARCA SALÃO MARKETING
+## OPERAÇÃO I-011 — VALIDAÇÃO PÓS-MERGE DA PR #46 E PREPARAÇÃO CONTROLADA DA PR #47
+### Integridade da main, reconciliação de PR empilhada, testes HyperFrames e autorização de integração
+
+**Repositório:** https://github.com/Jonatasbottaro/marcasalao-marketing
+
+**Responsável:** IDE 1 — Engenharia, Arquitetura, Git, DevOps, CI/CD e QA.
+
+**Modo:** Investigação, auditoria, validação, simulação e preparação de integração.
+
+**Prioridade:** Alta.
+
+**Restrição absoluta:** não executar o merge da PR #47 sem autorização específica posterior do titular.
+
+---
+
+# 1. OBJETIVO PRINCIPAL
+
+A PR #46 foi integrada à branch `main`.
+
+Ela contém a Trilha A da operação HF-006, responsável pelo roteamento e por ajustes de integração do motor HyperFrames na fábrica Marca Salão Marketing.
+
+A próxima candidata à integração é a PR #47, correspondente à Trilha B, que contém a produção nativa da campanha NS-001 HF v1.
+
+Entretanto, a PR #47 foi criada originalmente com base na branch de trabalho da PR #46.
+
+Agora que a #46 foi integrada à `main`, precisamos garantir que:
+
+1. A `main` esteja íntegra após esse merge.
+2. A PR #47 continue baseada na composição correta.
+3. Os commits da #46 não sejam contabilizados novamente como mudanças pendentes.
+4. O diff incremental da #47 esteja correto.
+5. Os contratos e guardrails permaneçam válidos.
+6. Os testes continuem aprovados.
+7. A PR #49 continue preservada e dependente da #47.
+8. A integração possa ser executada sem interferir no trabalho da IDE 2.
+
+A missão é preparar a PR #47 para integração.
+
+**Não implementar funcionalidades novas.**
+
+---
+
+# 2. ESTADO CONHECIDO
+
+## PR #46 — Integrada
+
+Pull Request:
+
+https://github.com/Jonatasbottaro/marcasalao-marketing/pull/46
+
+HEAD integrado:
+
+`fa015939d1801b77bd0e1f08804ef79d08ef61a4`
+
+Merge commit:
+
+`ffb397add251feca7b08769727aaa9851b11d4ce`
+
+Confirmar o estado real na API do GitHub.
+
+## PR #47 — Próxima candidata
+
+https://github.com/Jonatasbottaro/marcasalao-marketing/pull/47
+
+Branch:
+
+`codex/hf006-hyperframes-production-consolidation`
+
+HEAD de referência:
+
+`68761d8b41784f0e4968ccb561c97d82f280cfc7`
+
+Base anterior:
+
+`codex/hf006-trilha-a`
+
+Estado de referência:
+
+Draft, aberta, sem merge.
+
+## PR #49 — Dependente da #47
+
+https://github.com/Jonatasbottaro/marcasalao-marketing/pull/49
+
+Branch:
+
+`codex/ns001-hf-v11-visual-refinement`
+
+Base:
+
+`codex/hf006-hyperframes-production-consolidation`
+
+Trata da versão NS-001 HF v1.1.
+
+Ela não pode perder ancestralidade, evidências ou compatibilidade durante a preparação da #47.
+
+## PR #41 — N-003
+
+Permanece com pendência de reconciliação documental contra a `main`.
+
+Não modificar nesta operação.
+
+## PR #48 — I-005
+
+Já integrada.
+
+Contém a correção do defeito I-22 na finalização da fila do Video Studio.
+
+Preservar integralmente essa correção.
+
+## PR #50 — Documentação
+
+Continua independente da preparação técnica da #47.
+
+Não executar merge nem alterar sua branch.
+
+---
+
+# 3. REGRAS OBRIGATÓRIAS DE PRESERVAÇÃO
+
+Antes de executar qualquer operação:
+
+```bash
+git status --short --branch
+git remote -v
+git worktree list --porcelain
+git fetch origin
+```
+
+Identificar:
+
+- Branch atual.
+- SHA local e remoto.
+- Worktrees em uso.
+- Alterações não commitadas.
+- Arquivos não rastreados.
+- Processos ativos.
+- Sessões concorrentes.
+- Operações Git incompletas.
+
+O checkout principal possui histórico de modificações de outras sessões.
+
+Não executar reset destrutivo, stash de terceiros, force-push, rebase de branches publicadas ou limpeza indiscriminada.
+
+## Segurança Windows
+
+A operação I-004 revelou que `robocopy /MIR` pode atravessar junctions e apagar conteúdo compartilhado.
+
+Não utilizar esse comando para remoção de worktrees.
+
+Inspecionar reparse points antes de qualquer limpeza.
+
+Não remover caches, executáveis ou dados de outras sessões.
+
+## Processos vivos
+
+A I-010 encontrou um watcher órfão com `tail -F`.
+
+Portanto, não considerar uma operação encerrada apenas porque o Git está limpo.
+
+O inventário deve incluir processos vivos relacionados ao trabalho.
+
+Não encerrar processos de terceiros sem identificar claramente proprietário, comando, dependências e estado da tarefa.
+
+---
+
+# 4. LEITURA OBRIGATÓRIA
+
+Ler os documentos relevantes:
+
+- `AGENTS.md`
+- `docs/contexto/ESTADO-ATUAL.md`
+- `docs/contexto/PROXIMOS-PASSOS.md`
+- `docs/contexto/HANDOFF.md`
+- `docs/decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md`
+- `docs/migracao-hyperframes/ARQUITETURA-ALVO.md`
+- `docs/migracao-hyperframes/CONTRATOS-E-ADAPTADORES.md`
+- `docs/migracao-hyperframes/CRITERIOS-DE-ACEITE.md`
+- `renderers/hyperframes/README.md`
+- Relatório I-008.
+- Relatório I-009.
+- Relatório I-010.
+- Relatório HF-006.
+- Handoff da HF-007.
+
+Se algum arquivo existir apenas em `.workspace/logs/`, utilizá-lo como evidência local, sem presumir que esteja versionado.
+
+---
+
+# 5. FASE I-011-A — VERIFICAÇÃO DA MAIN PÓS-#46
+
+Consultar `origin/main` diretamente.
+
+Confirmar:
+
+1. SHA atual.
+2. Presença do merge commit da #46.
+3. Integridade do histórico.
+4. Ausência de regressão identificada nos checks.
+5. Resultado dos workflows pós-merge.
+6. Compatibilidade do roteamento HyperFrames.
+7. Preservação da correção I-22.
+8. Estado dos testes da plataforma.
+
+## Validação
+
+Executar testes aplicáveis à alteração da #46, priorizando:
+
+- Contratos.
+- Roteamento de renderizador.
+- Manifestos.
+- Segurança.
+- Fila.
+- Adaptador HyperFrames.
+- VIDEO CLEAN.
+
+Não repetir indiscriminadamente renders de longa duração que já possuem evidência válida no mesmo código.
+
+Se o SHA da `main` tiver avançado, identificar os commits adicionais.
+
+## Entregável
+
+Um parecer:
+
+**MAIN PÓS-#46: ESTÁVEL / COM RESSALVAS / BLOQUEADA.**
+
+Incluir evidências e SHA.
+
+---
+
+# 6. FASE I-011-B — RECONCILIAÇÃO DA BASE DA PR #47
+
+A PR #47 é uma Pull Request empilhada.
+
+Sua base histórica é a branch da #46.
+
+Agora a #46 já está integrada.
+
+Verificar:
+
+- Merge-base da #47.
+- Ancestralidade da #46.
+- Diferenças entre o HEAD da #47 e a `main`.
+- Arquivos exclusivamente pertencentes à #47.
+- Commits históricos da #46 presentes no ramo.
+- Efeito da estratégia merge commit usada na #46.
+
+## Pergunta central
+
+**Podemos apontar a PR #47 diretamente para `main` sem reescrever sua branch e sem incluir alterações indevidas da #46 no diff?**
+
+Realizar comparação local e consulta à API.
+
+Verificar se o GitHub reconhece corretamente os commits da #46 já integrados.
+
+A mudança de base pode atualizar automaticamente o conjunto apresentado no diff.
+
+Não presumir que todos os commits desaparecerão do histórico da PR apenas porque foram integrados à `main`.
+
+O que importa é a integridade do diff e a ausência de duplicação semântica.
+
+## Restrições
+
+Não rebasear o HEAD.
+
+Não fazer squash.
+
+Não reescrever o histórico.
+
+Não alterar arquivos da IDE 2.
+
+Não mudar a base remota da PR nesta operação sem autorização específica.
+
+Produzir uma recomendação de re-target.
+
+---
+
+# 7. FASE I-011-C — SIMULAÇÃO DE MERGE DA PR #47
+
+Criar worktree de teste isolada a partir da `origin/main`.
+
+Sugestão de nome:
+
+`.workspace/worktrees/i011-pr47-sim`
+
+Simular a integração do HEAD atual da #47.
+
+Usar a estratégia compatível com o merge commit planejado.
+
+Verificar:
+
+- Conflitos.
+- Arquivos duplicados.
+- Alterações reaplicadas.
+- Contratos.
+- Documentação.
+- Testes.
+- Segurança.
+- Integridade do vendor.
+- Allowlist do projeto nativo.
+
+Registrar:
+
+- SHA da base.
+- SHA do HEAD.
+- Merge-base.
+- SHA da árvore resultante.
+- Lista de arquivos alterados.
+- Resultado da simulação.
+
+Se houver conflitos, apresentar o conflito real e a resolução proposta.
+
+Não alterar a PR remotamente.
+
+Não publicar a árvore simulada.
+
+---
+
+# 8. FASE I-011-D — TESTES DA COMPOSIÇÃO NATIVA HF v1
+
+A PR #47 contém a composição nativa da campanha NS-001 HF v1.
+
+Verificar:
+
+- Projeto HyperFrames.
+- Manifesto.
+- Vendor.
+- Allowlist.
+- Assets.
+- Sidecars.
+- Proveniência.
+- Identidade Marca Salão.
+- Segurança de rede.
+- Multi-tenant.
+- VIDEO CLEAN.
+
+## Checks específicos
+
+Confirmar:
+
+1. O adaptador oficial é utilizado.
+2. O renderizador é identificado corretamente.
+3. Não existe fallback silencioso.
+4. O projeto é permitido pela allowlist.
+5. O vendor mantém bytes canônicos.
+6. Os testes G7 passam.
+7. Os assets são locais e autorizados.
+8. A composição possui evidência.
+9. O master não contém áudio.
+10. Os guardrails permanecem íntegros.
+
+## Referência audiovisual
+
+Master HF v1:
+
+SHA-256:
+
+`ba79633b9f5dd558116d65e85c7da8140cb58b8706f5a14cebc6d28a7950dee6`
+
+Esse hash é referência histórica.
+
+Não exigir que o pipeline re-renderize o vídeo se os testes de integração puderem ser concluídos por evidências existentes suficientes.
+
+Se houver render novo, registrar hash e explicar diferenças.
+
+---
+
+# 9. FASE I-011-E — VALIDAÇÃO DE CI
+
+Consultar os checks da PR #47 no HEAD exato.
+
+Referência inicial:
+
+`68761d8b41784f0e4968ccb561c97d82f280cfc7`
+
+A I-009 havia registrado 10/10 checks aprovados.
+
+Confirmar os resultados atuais.
+
+Distinguir:
+
+- Workflows.
+- Jobs.
+- Check-runs.
+- Execuções duplicadas por `push` e `pull_request`.
+
+Verificar especialmente:
+
+- Ubuntu.
+- Windows.
+- HyperFrames validation.
+- Render real.
+- Segurança.
+- Allowlist.
+- G7.
+
+Não considerar `in_progress` como sucesso.
+
+Não considerar um SHA antigo como evidência do HEAD atual.
+
+---
+
+# 10. FASE I-011-F — IMPACTO NA PR #49
+
+A PR #49 depende do HEAD da #47.
+
+Antes de recomendar qualquer alteração de base:
+
+1. Confirmar a ancestralidade atual.
+2. Confirmar o HEAD da #49.
+3. Confirmar os checks atuais.
+4. Identificar se há alterações documentais recentes.
+5. Confirmar que a composição HF v1.1 continua intacta.
+6. Confirmar que a allowlist não perde hashes anteriores.
+7. Confirmar compatibilidade dos projetos nativos.
+
+## Pergunta obrigatória
+
+**Depois da integração da #47, qual é o procedimento mais seguro para preparar a #49 sem reescrever sua branch?**
+
+Apresente o procedimento.
+
+Não o execute.
+
+---
+
+# 11. FASE I-011-G — GOVERNANÇA DA INTEGRAÇÃO
+
+A PR #47 permanece em Draft.
+
+A integração exige duas autorizações distintas:
+
+**A. Alterar estado de Draft para Ready for Review.**
+
+**B. Executar o merge.**
+
+Verificar regras reais de proteção, aprovações e checks.
+
+Não interpretar um teste verde como autorização para contornar a governança.
+
+## Estratégia recomendada
+
+- Merge commit.
+- Pin do SHA do HEAD.
+- Sem squash.
+- Sem rebase.
+- Sem exclusão da branch.
+- Sem alteração do trabalho da IDE 2.
+- Validação pós-merge.
+
+A branch da #47 deve ser preservada porque a PR #49 depende dela.
+
+---
+
+# 12. FASE I-011-H — PLANO PÓS-MERGE
+
+Preparar o checklist para execução futura.
+
+Após integração autorizada da #47:
+
+1. Confirmar merge commit.
+2. Consultar novo SHA da `main`.
+3. Validar workflows pós-merge.
+4. Executar testes críticos.
+5. Confirmar a composição no repositório principal.
+6. Verificar guardrails.
+7. Verificar allowlist.
+8. Verificar segurança.
+9. Confirmar integridade de `renderer.adapter`.
+10. Confirmar VIDEO CLEAN.
+11. Reavaliar a PR #49.
+12. Preparar a próxima autorização.
+
+Não executar esse plano durante a auditoria.
+
+---
+
+# 13. FASE I-011-I — VERIFICAÇÃO DE PROCESSOS E LIMPEZA
+
+Antes de encerrar:
+
+- Identificar processos iniciados pela operação.
+- Confirmar se testes terminaram.
+- Confirmar se logs estão completos.
+- Verificar watchers.
+- Verificar subprocessos do renderizador.
+- Verificar Chrome ou Chromium aberto pela operação.
+- Verificar portas utilizadas.
+- Conferir junções e symlinks.
+- Preservar worktrees de terceiros.
+- Preservar ferramentas portáteis.
+
+Não matar processos por nome genérico.
+
+Não apagar diretórios que possam conter evidências.
+
+Se a worktree de simulação não for mais necessária, removê-la somente após verificar que é exclusivamente da operação, está limpa e não contém links perigosos.
+
+---
+
+# 14. RELATÓRIO FINAL
+
+Criar:
+
+`RELATORIO-I-011-PR47-PREPARACAO.md`
+
+Estrutura:
+
+A. Estado Git.
+
+B. Estado da main pós-#46.
+
+C. Verificação do merge da #46.
+
+D. Estado atual da PR #47.
+
+E. Base e ancestralidade.
+
+F. Simulação de merge.
+
+G. Testes da composição HF v1.
+
+H. CI Windows/Linux.
+
+I. Segurança e allowlist.
+
+J. Impacto na PR #49.
+
+K. Governança.
+
+L. Procedimento de integração.
+
+M. Riscos e bloqueios.
+
+N. Próxima autorização necessária.
+
+O. Handoff.
+
+O relatório deve separar claramente:
+
+- Fatos verificados.
+- Resultados anteriores reaproveitados.
+- Novos testes executados.
+- Pendências.
+- Recomendações.
+
+Não apresentar resultados presumidos como fatos.
+
+---
+
+# 15. RESULTADO ESPERADO
+
+Ao concluir a I-011, quero receber:
+
+1. Confirmação de estabilidade da main após #46.
+2. Confirmação de integridade do diff da #47.
+3. Parecer sobre mudança de base para `main`.
+4. Merge simulado sem regressões.
+5. Testes relevantes aprovados.
+6. Checks da #47 confirmados.
+7. Compatibilidade preservada com a #49.
+8. Plano de integração seguro.
+9. Identificação de riscos.
+10. Autorização exata necessária.
+
+## CRITÉRIO DE ENCERRAMENTO
+
+Classificar a PR #47 como:
+
+- **GO:** pronta para autorização.
+- **GO COM RESSALVAS:** pronta após condições específicas.
+- **NO-GO:** bloqueada.
+
+Não executar o merge.
+
+Não retirar o Draft.
+
+Não alterar a base remota sem autorização.
+
+Não publicar campanhas.
+
+Não criar funcionalidades novas.
+
+**INICIAR OPERAÇÃO I-011 — VALIDAÇÃO PÓS-MERGE DA PR #46 E PREPARAÇÃO DA PR #47.**

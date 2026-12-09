@@ -1,0 +1,50 @@
+{
+  "ready": true,
+  "summary": "Ambiente pronto para cadastrar projetos e produzir videos, carrosseis e motion.",
+  "items": [
+    {
+      "id": "python",
+      "label": "Python",
+      "ok": true,
+      "detail": "Python 3.15.2 ativo.",
+      "instruction": null
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "ok": true,
+      "detail": "v26.13.1 (C:\\Program Files\\nodejs\\node.EXE)",
+      "instruction": null
+    },
+    {
+      "id": "platformBuild",
+      "label": "Build da platform (TypeScript)",
+      "ok": true,
+      "detail": "Modulos compilados disponiveis em platform/dist/src/.",
+      "instruction": null
+    },
+    {
+      "id": "ffmpeg",
+      "label": "FFmpeg",
+      "ok": true,
+      "detail": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers (C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg\\ffmpeg.EXE)",
+      "instruction": null
+    },
+    {
+      "id": "ffprobe",
+      "label": "FFprobe",
+      "ok": true,
+      "detail": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers (C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg\\ffprobe.EXE)",
+      "instruction": null
+    }
+  ],
+  "frontendBuild": {
+    "ok": false,
+    "manifestPath": "tools/studio/frontend/dist/.vite/manifest.json"
+  },
+  "recommendedCommands": {
+    "check": "python tools/video_studio.py --check --json",
+    "prepare": "python tools/video_studio.py --prepare --check",
+    "start": "python tools/video_studio.py --prepare --port 8765"
+  }
+}

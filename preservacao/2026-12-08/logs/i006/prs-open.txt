@@ -1,0 +1,27 @@
+ABERTAS: 13
+#1 | draft=True | mergeable=None/None | base=main@62a54a5 | head=codex/ai-memory-integration@ed43716 | CNone FNone +None/-None | up=2026-11-03T01:05:58Z
+    Configurar ai-memory e memória de regras, decisões, procedimentos e campanhas
+#30 | draft=False | mergeable=None/None | base=main@3235d83 | head=dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e@7d3dc73 | CNone FNone +None/-None | up=2026-11-30T23:27:43Z
+    chore(deps): bump the astryx group across 1 directory with 2 updates
+#31 | draft=True | mergeable=None/None | base=main@bcabc00 | head=docs/handoff-pos-merge-pr29@675e2c4 | CNone FNone +None/-None | up=2026-11-24T15:28:53Z
+    docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-001)
+#34 | draft=True | mergeable=None/None | base=feat/ns001-studio-bella-v2@1efecbb | head=codex/operacao-resultado-24@2bb1414 | CNone FNone +None/-None | up=2026-11-27T13:47:31Z
+    Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional (Op 24/25)
+#35 | draft=True | mergeable=None/None | base=codex/operacao-resultado-24@2bb1414 | head=codex/operacao-resultado-26@3cf2fdc | CNone FNone +None/-None | up=2026-11-27T17:00:24Z
+    Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)
+#39 | draft=False | mergeable=None/None | base=main@3235d83 | head=dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0@fa82362 | CNone FNone +None/-None | up=2026-11-30T23:27:27Z
+    chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in /tools/studio/frontend
+#41 | draft=True | mergeable=None/None | base=main@a89604c | head=codex/n003-operational-readiness@108a114 | CNone FNone +None/-None | up=2026-12-02T18:26:16Z
+    N-003: estabilização operacional, validações e preparação da v1
+#43 | draft=True | mergeable=None/None | base=main@f07c1c9 | head=codex/n004-campaign-readiness@a24ec84 | CNone FNone +None/-None | up=2026-12-02T14:04:17Z
+    docs(homologacao): pacote N-004 de prontidão de campanhas
+#44 | draft=True | mergeable=None/None | base=codex/n004-campaign-readiness@a24ec84 | head=codex/ns001-v29-controlled-production@4482124 | CNone FNone +None/-None | up=2026-12-02T14:22:28Z
+    feat(campaign): NS-001 v2.9 — produção controlada e QA visual
+#45 | draft=True | mergeable=None/None | base=codex/ns001-v29-controlled-production@4482124 | head=codex/ns001-v291-visual-refinement@ea9e226 | CNone FNone +None/-None | up=2026-12-02T15:19:27Z
+    feat(campaign): NS-001 v2.9.1 — refinamento visual
+#46 | draft=True | mergeable=None/None | base=main@f07c1c9 | head=codex/hf006-trilha-a@fa01593 | CNone FNone +None/-None | up=2026-12-02T20:27:54Z
+    HF-006 Trilha A — auditoria do pipeline e roteamento explícito de motor
+#47 | draft=True | mergeable=None/None | base=codex/hf006-trilha-a@fa01593 | head=codex/hf006-hyperframes-production-consolidation@68761d8 | CNone FNone +None/-None | up=2026-12-02T20:27:44Z
+    HF-006 Trilha B — composição nativa NS-001 HF v1 + gates G7
+#48 | draft=True | mergeable=None/None | base=main@a89604c | head=codex/i005-queue-liveness@07b9462 | CNone FNone +None/-None | up=2026-12-02T20:51:50Z
+    fix(fila): I-005 - liquida item preso em running quando a finalizacao aborta

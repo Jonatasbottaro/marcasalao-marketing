@@ -1,0 +1,6 @@
+A) mp4 mudo, declaracao 0 -> sem problemas
+B) mp4 com trilha AAC silenciosa, manifesto com hash correto e declaracao 0 ->
+    error AUDIO_DECLARADO_DIVERGE_DO_ARQUIVO | cp07-demo: manifesto declara audioStreams 0, ffprobe mede 1 em cp07-demo.mp4
+C) sondagem indisponivel ->
+    warning AUDIO_NAO_MEDIDO | cp07-demo: ffprobe nao mediu (binario ausente)
+D) arquivo ausente (como no CI, sem midia versionada) -> sem problemas

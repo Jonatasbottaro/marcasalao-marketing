@@ -1,0 +1,42 @@
+{
+ "itemId": "item-427a1319f6",
+ "batchId": "batch-7f2e03052c",
+ "position": 1,
+ "workId": "i004-e2e-hf-native",
+ "workTitle": "i004-e2e-hf-native",
+ "project": "platform/examples/projects/marca-salao-social.project.json",
+ "modality": "hyperframes",
+ "modalityLabel": "HyperFrames",
+ "profileId": "instagram-reels-video",
+ "outputDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes",
+ "status": "completed",
+ "snapshotSha256": "ff35df908cd3a1713ca3adfb6965f1ff8700a3664250739eaac2cfdc895d4327",
+ "draftFingerprint": "7f45a35101e79b2f9e24c6c9b2a2ebdb160dfee27ef3633c06faffd259bba454",
+ "createdAt": "2026-12-02T18:34:23Z",
+ "startedAt": "2026-12-02T18:34:24Z",
+ "finishedAt": "2026-12-02T18:36:41Z",
+ "updatedAt": "2026-12-02T18:36:41Z",
+ "errorCode": null,
+ "errorMessage": null,
+ "canUseCurrent": false,
+ "lastAttemptId": "att-3aa7281489c2",
+ "deliveryVersionId": "hyperframes-instagram-reels-video-v1-d1b66e03",
+ "deliveryManifestPath": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+ "deliveryManifestSha256": "bdaef87d98946293763a76cce22bc6a0e35b63f516952c3172226b2747fb4eb1",
+ "attempts": [
+  {
+   "attemptId": "att-3aa7281489c2",
+   "attemptNumber": 1,
+   "snapshotSha256": "ff35df908cd3a1713ca3adfb6965f1ff8700a3664250739eaac2cfdc895d4327",
+   "snapshotSource": "frozen",
+   "status": "completed",
+   "pid": 17548,
+   "startedAt": "2026-12-02T18:34:24Z",
+   "finishedAt": "2026-12-02T18:36:41Z",
+   "errorCode": null,
+   "errorMessage": null,
+   "promotedManifestPath": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+   "deliveryVersionId": "hyperframes-instagram-reels-video-v1-d1b66e03"
+  }
+ ]
+}

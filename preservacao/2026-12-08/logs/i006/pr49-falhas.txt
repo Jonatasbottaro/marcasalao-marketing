@@ -1,0 +1,12 @@
+### consulta= 2026-12-02T23:03:23Z
+== windows-latest · HyperFrames 0.9.103 | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46983034928/job/143829107940
+== ubuntu-latest · HyperFrames 0.9.103 | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46983034928/job/143829107543
+== windows-latest · render real | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46983034924/job/143829107140
+== ubuntu-latest · render real | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46983034924/job/143829106875
+== ubuntu-latest · render real | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46982574898/job/143827442235
+== windows-latest · render real | failure | None | runs= https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/46982574898/job/143827441785
+#49 mergeable_state= unstable commits= 7 files= 27 + 1310/- 1
+#49 criada em 2026-12-02T22:15:09Z por Jonatasbottaro base codex/hf006-hyperframes-production-consolidation
+### MAIN 823d751 check-runs total= 2
+  ubuntu-latest · render real                in_progress None
+  windows-latest · render real               in_progress None

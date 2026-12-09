@@ -1,0 +1,91 @@
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+[seed] trabalho ui-preset-reopen · instancia .workspace/studio/works/ui-preset-reopen/preset-instance.json
+[studio] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/style.css HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/ui-sync.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/planning.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/app.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/media.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/presets.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/tenants HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/tenants/select HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/presets HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/readiness HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/projects HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/profiles HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[passo 1] area "Modelos comerciais" aberta com o cartao do modelo e a lista de trabalhos
+[captura] .workspace/logs/r42/runs/shots/l-01-catalogo.png
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ui-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/media-library?id=ui-preset-reopen HTTP/1.1" 200 -
+[passo 2] cartao de identidade: estado "instanciado", revisao 1, arquivo conforme o registro
+[captura] .workspace/logs/r42/runs/shots/l-02-identidade.png <- #preset-work-panel .review-card:has-text("revisão")
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 200 -
+[passo 3a] POST /api/presets/save respondeu HTTP 200
+[passo 3] estado regravado.*revis[ãa]o 2
+[passo 3b] historico do cartao traz as duas acoes: criado e editado
+[captura] .workspace/logs/r42/runs/shots/l-03-salvo.png <- #preset-work-panel .review-card:has-text("revisão")
+[passo 4a] input com maxlength devolve 20 caracteres dos 40 digitados: valor fora do limite nao e submetido pelo formulario
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 400 -
+[passo 4c] POST /api/presets/save recusou com HTTP 400
+[passo 4-texto] A edicao nao foi gravada: Chamada final: campo obrigatorio. A chamada final do encerramento cabe em ate 24 caracteres no botao grafico. Detalhe técnico  A instância gravada continua a mesma e nada foi retirado do formulá
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ui-preset-reopen HTTP/1.1" 200 -
+[passo 4b] recusa exibida na caixa de erro, formulario preservado, revisao segue 2 e o arquivo no disco mantem o CTA anterior
+[captura] .workspace/logs/r42/runs/shots/l-04-recusa.png <- .preset-save-error
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ui-preset-reopen HTTP/1.1" 200 -
+[passo 5] descartar recarrega a instancia gravada: titulo e CTA voltam ao valor do disco
+[captura] .workspace/logs/r42/runs/shots/l-05-descartado.png <- #preset-work-panel .review-card:has(#preset-field-hook-titulo)
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 200 -
+[passo 6a] botao revalidar chamou POST /api/presets/validate: HTTP 200
+[passo 6b] contract is valid|Instância|válida
+[passo 7] servidor reiniciado de verdade na mesma porta (nada de memoria de tela)
+[studio] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/style.css HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/ui-sync.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/app.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/planning.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/media.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /static/presets.js HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/tenants HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/tenants/select HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/presets HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/readiness HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/projects HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/profiles HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/examples HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/queue HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ui-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/media-library?id=ui-preset-reopen HTTP/1.1" 200 -
+[passo 8] reaberto apos o reinicio: titulo, narracao e midia voltam gravados no formulario
+[captura] .workspace/logs/r42/runs/shots/l-06-reaberto.png <- #preset-work-panel .review-card:has(#preset-field-hook-titulo)
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 200 -
+[passo 9a] POST /api/presets/save respondeu HTTP 200
+[passo 9] revis[ãa]o 3
+[passo 9b] a edicao continuou sobre a instancia reaberta, sem duplicar o trabalho
+[captura] .workspace/logs/r42/runs/shots/l-07-revisao3.png <- #preset-work-panel .review-card:has-text("revisão")
+[passo 10] bloqueio da allowlist continua declarado; nenhum botao de render na area de modelos
+[captura] .workspace/logs/r42/runs/shots/l-08-exportacao.png <- #preset-work-panel .review-card:has-text("allowlist")
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ui-preset-reopen HTTP/1.1" 200 -
+[passo 11] estado no disco apos o ciclo: revisao 3, tres entradas de historico, digest eb3fa8a3b51b… batendo com o arquivo
+[passo 12] nenhum arquivo de conferencia ficou no trabalho
+[chamadas] [["presets/save", 200], ["presets/save", 400], ["presets/validate", 200], ["presets/save", 200]]
+console-errors: ["error: Failed to load resource: the server responded with a status of 400 (Bad Request)"]
+browser-l ok

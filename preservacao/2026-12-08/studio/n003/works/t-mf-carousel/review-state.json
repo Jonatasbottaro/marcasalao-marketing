@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-carousel",
+  "exportsSeq": 2,
+  "pieces": {
+    "carousel:instagram-feed-image-portrait": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-portrait",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-portrait-v1-4422e70a",
+          "seq": 1,
+          "exportedAt": "2026-12-02T11:01:13Z",
+          "jobId": "a6610b0c7414",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-portrait",
+          "requestId": "t-mf-carousel-carrossel",
+          "manifestPath": ".workspace/studio/works/t-mf-carousel/deliveries/carousel/carousel-manifest.json",
+          "manifestSha256": "ea215464c97bfd90f2c11ef05b918866eeb19d485124cea351106df95e407dc1",
+          "artifactsFingerprint": "4422e70a9acc1cd8e10774c6227d9d8b5698486548b936f4b113c6614bc3fa44",
+          "draftFingerprint": "dd30c278d5dae2e5f516e3f6e8bc27baca55c50c6f28a41b5e510d6d1ab001a9",
+          "requestSha256": "f115abc0dbde6629aa10e4858fc0a36b35edc8323225815a3457d6a8b4d898a1",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-carousel-carrossel",
+            "project": ".workspace/studio/projects/t-mf-proj.project.json",
+            "profile": "instagram-feed-image-portrait",
+            "title": "Trabalho multiformato — Carrossel",
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-carousel/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-carousel/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Capa multiformato",
+                "body": "Subtitulo direto",
+                "mediaId": "abertura"
+              },
+              {
+                "id": "conteudo",
+                "title": "Conteudo",
+                "body": "Texto de apoio do card",
+                "mediaId": "agenda"
+              },
+              {
+                "id": "fechamento",
+                "title": "Saiba mais",
+                "body": "Confira na descricao"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-carousel/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "51ecf2770dc59726fe256524e7e777288d3e18e1cb8ea2da6e12e2cf9f8db7ff",
+              "bytes": 9263,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-carousel/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/studio/works/t-mf-carousel/deliveries/carousel/01-capa.jpg",
+              "sha256": "2ebd144f24db95068c4c203678b7c73d4387ce7308dc984d6a2ac47861dafe40",
+              "bytes": 92098
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/studio/works/t-mf-carousel/deliveries/carousel/02-conteudo.jpg",
+              "sha256": "066c034acba3a3aa3fbad07a1225ef908356ba2a3b5e8b64c2373c5a3d50f926",
+              "bytes": 76052
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/studio/works/t-mf-carousel/deliveries/carousel/03-fechamento.jpg",
+              "sha256": "78ae02b81143bcfe075aa542521d933b7750c62d7dcd4975347e99ddcf640dd2",
+              "bytes": 40268
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/studio/works/t-mf-carousel/deliveries/carousel/carousel.zip",
+            "bytes": 111558,
+            "sha256": "4feedfeaa084703b1db4670fd7f43c7e5f46811effff7cf2ecd3006578bc0940"
+          }
+        }
+      ],
+      "decisions": []
+    },
+    "carousel:instagram-feed-image-square": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-square",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-square-v2-d0f8af50",
+          "seq": 2,
+          "exportedAt": "2026-12-02T11:01:16Z",
+          "jobId": "101311fc22ce",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-square",
+          "requestId": "t-mf-carousel-carrossel",
+          "manifestPath": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/carousel-manifest.json",
+          "manifestSha256": "5140ae90678750f04b4ac0f8c1d37523e504726b7319d1933c3d171470c66468",
+          "artifactsFingerprint": "d0f8af502a0ea3e5980cc2d901febcd65f24b9db2af8fe1c8e221e23e7e700eb",
+          "draftFingerprint": "3b6b301b4b7f12b19ef2e7cd95e9c245839bd468f163d9361926c46815dfbd3c",
+          "requestSha256": "c5ff576fef62a5f579cabb0b49ddde51303f9ab4774efbda7f555fa670735ce5",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-carousel-carrossel",
+            "project": ".workspace/studio/projects/t-mf-proj.project.json",
+            "profile": "instagram-feed-image-square",
+            "title": "Trabalho multiformato — Carrossel",
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-carousel/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-carousel/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Capa multiformato",
+                "body": "Subtitulo direto",
+                "mediaId": "abertura"
+              },
+              {
+                "id": "conteudo",
+                "title": "Conteudo",
+                "body": "Texto de apoio do card",
+                "mediaId": "agenda"
+              },
+              {
+                "id": "fechamento",
+                "title": "Saiba mais",
+                "body": "Confira na descricao"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-carousel/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "51ecf2770dc59726fe256524e7e777288d3e18e1cb8ea2da6e12e2cf9f8db7ff",
+              "bytes": 9263,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-carousel/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/01-capa.jpg",
+              "sha256": "ce4d6460a61e110b16d60e76dfd2cbbd9de4bca36948f1bc5e145fa2884bd575",
+              "bytes": 80688
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/02-conteudo.jpg",
+              "sha256": "571d9e1b9fb5908984265248a16a610e6eda0f1432ce3d28742b2fa815ebc87b",
+              "bytes": 64217
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/03-fechamento.jpg",
+              "sha256": "4d3d59911d75cdb65f6171fe204524a739c726814278b07a6e8f3c62a3603d22",
+              "bytes": 37114
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/tmp/t_studio/test_quadrado_e_retrato_destinos_separados/square/carousel.zip",
+            "bytes": 95647,
+            "sha256": "5b66dd6db5b555abeec3f2232d465ccc6db3f3d8724ef2a2ee615ef08c3b583d"
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

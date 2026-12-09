@@ -1,0 +1,493 @@
+{
+  "executedAtUtc": "2026-12-08T19:07:59Z",
+  "python": "3.15.2",
+  "sandbox": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k8-homolog\\sandbox",
+  "total": 18,
+  "pass": 17,
+  "fail": 1,
+  "real": 17,
+  "sim": 1,
+  "results": [
+    {
+      "id": "T01",
+      "name": "aquisição em ambiente limpo",
+      "class": "REAL",
+      "expectation": "sem trava -> ACQUIRED com os 7 campos e posse verificada por releitura",
+      "observed": {
+        "primeiro": false,
+        "resultado": "ACQUIRED",
+        "campos": [
+          "attemptId",
+          "heartbeatUtc",
+          "host",
+          "runId",
+          "sessionId",
+          "startedUtc",
+          "taskId"
+        ],
+        "rc": 0
+      },
+      "commands": [
+        "lock-status",
+        "lock-acquire",
+        "lock-status"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T02",
+      "name": "retomada idempotente do mesmo run",
+      "class": "REAL",
+      "expectation": "reexecução não gera segunda posse nem trava nova",
+      "observed": {
+        "resultado": "REACQUIRED",
+        "rc": 0,
+        "runIdAinda": "run-1"
+      },
+      "commands": [
+        "lock-acquire (repetido, mesmo sessionId+runId)"
+      ],
+      "verdict": "PASS",
+      "note": "idempotência exige o par (sessionId, runId); runId novo seria colisão (T04)."
+    },
+    {
+      "id": "T03",
+      "name": "mudança de identidade de sessão (D03)",
+      "class": "REAL",
+      "expectation": "sessão nova recupera branch/HEAD/tarefa/próxima pela leitura dos arquivos, sem ledger",
+      "observed": {
+        "escrita": "WRITTEN",
+        "leitura": "VALID",
+        "ownerLido": "sess-NOVA",
+        "selecao": "A1",
+        "rc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": [
+        "lock-release",
+        "state-write",
+        "state-read",
+        "backlog-next"
+      ],
+      "verdict": "PASS",
+      "note": "o sessionId é DADO gravado, não chave de acesso: nada aqui o exige igual ao anterior."
+    },
+    {
+      "id": "T04",
+      "name": "concorrência: dois runs + corrida de 8 processos",
+      "class": "REAL",
+      "expectation": "exatamente um vencedor em cada corrida; perdedores recusados com rc!=0",
+      "observed": {
+        "sequencial": [
+          "ACQUIRED",
+          "HELD_BY_OTHER"
+        ],
+        "concorrentes": {
+          "vencedores": 1,
+          "recusados": 7,
+          "rcs": [
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "commands": [
+        "lock-acquire A",
+        "lock-acquire B",
+        "8x lock-acquire simultâneos (Popen)"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T05",
+      "name": "heartbeat indevido",
+      "class": "REAL",
+      "expectation": "recusa e heartbeatUtc do dono não é renovado nem sobrescrito",
+      "observed": {
+        "resultado": "NOT_OWNER",
+        "rc": 2,
+        "donoPreservado": "run-A"
+      },
+      "commands": [
+        "lock-heartbeat --run-id de outro run"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T06",
+      "name": "liberação indevida e liberação legítima",
+      "class": "REAL",
+      "expectation": "trava de outro dono nunca removida; remoção legítima confirmada por existsSync",
+      "observed": {
+        "intruso": "NOT_OWNER",
+        "aindaPresente": true,
+        "dono": "RELEASED",
+        "existsSyncAfter": false
+      },
+      "commands": [
+        "lock-release de outro runId",
+        "lock-release do dono"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T07",
+      "name": "interrupção/anomalia: reivindicação de trava órfã",
+      "class": "REAL",
+      "expectation": "idade sozinha não reivindica; falta de qualquer corroboração recusa; reivindicada com sucesso preserva a trava anterior e grava o novo runId",
+      "observed": {
+        "semCorroboracao": "HELD_BY_OTHER",
+        "parcial": "HELD_BY_OTHER",
+        "faltavam": [
+          "c3_nenhuma_sessao_ativa_do_dono"
+        ],
+        "hostDivergente": "HELD_BY_OTHER",
+        "faltavamHost": [
+          "c4_host_coincide"
+        ],
+        "completa": "CLAIMED",
+        "preservadaComo": [
+          "RUN.lock.orphan-20261208T190750Z.old-run"
+        ],
+        "novoDono": "r4"
+      },
+      "commands": [
+        "age_lock(240min)",
+        "acquire sem corroborações",
+        "acquire com 1 de 4",
+        "acquire host errado",
+        "acquire com todas as corroborações"
+      ],
+      "verdict": "PASS",
+      "note": "as corroborações 2 e 3 (item running / sessão ativa) são informadas pelo agente porque só o harness as conhece; o módulo RECUSA sem elas — é o guard-rail verificável."
+    },
+    {
+      "id": "T08",
+      "name": "checkpoint inválido ou incompleto",
+      "class": "REAL",
+      "expectation": "detectar, colocar em quarentena, preservar/restituir a última versão válida; sem prev -> estado bloqueado",
+      "observed": {
+        "recuperacao": "RECOVERED_FROM_PREV",
+        "versaoRecuperada": "v1",
+        "semPrev": "UNRECOVERABLE",
+        "quarentena": [
+          "CURRENT-STATE.json.20261208T190750.quarantined",
+          "CURRENT-STATE.json.20261208T190751.quarantined"
+        ]
+      },
+      "commands": [
+        "state-write x2",
+        "corromper CURRENT-STATE.json (JSON truncado)",
+        "state-read",
+        "corromper de novo + remover .prev",
+        "state-read"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T09",
+      "name": "TaskFlow indisponível",
+      "class": "SIM",
+      "expectation": "backlog/checkpoint próprios continuam operando; TaskFlow deixa de ser gate",
+      "observed": {
+        "dependenciasExternas": [],
+        "rc": 0,
+        "selecao": "A1",
+        "resultado": "SELECTED"
+      },
+      "commands": [
+        "varredura estática de importações/refs de harness em qf.py",
+        "backlog-next com ambiente sem variáveis QODER/TASKFLOW"
+      ],
+      "verdict": "PASS",
+      "note": "SIM: modela a indisponibilidade suprimindo variáveis de ambiente e provando que nenhuma chamada de harness existe no módulo. Não prova o comportamento interno do plugin TaskFlow."
+    },
+    {
+      "id": "T10",
+      "name": "dependência circular, ID duplicado, critério ausente",
+      "class": "REAL",
+      "expectation": "validação recusa e seleção não escolhe item de backlog inválido",
+      "observed": {
+        "ciclo": [
+          "dependencia-circular: A1 -> C3 -> B2 -> A1"
+        ],
+        "selecao": "BLOCKED",
+        "duplicado": [
+          "ids-duplicados: A1"
+        ],
+        "semCriterio": [
+          "B2: sem-criterio-de-aceite"
+        ]
+      },
+      "commands": [
+        "backlog-validate CYCLE/DUP/NOCRIT",
+        "backlog-next CYCLE"
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T11",
+      "name": "estagnação: duas execuções bloqueadas com a mesma causa (D06)",
+      "class": "REAL",
+      "expectation": "CIRCUIT_OPEN no 2º bloqueio igual; digital estável sem timestamp/mensagem; item travado sai da seleção sem afetar os demais; alternar causa não evita o circuito",
+      "observed": {
+        "linhaDeBase": [
+          "B2",
+          "D4"
+        ],
+        "primeiro": "BLOCK_RECORDED",
+        "segundo": "CIRCUIT_OPEN",
+        "consecutivo": 2,
+        "digitaisIguais": true,
+        "circuito": "OPEN",
+        "apos": [
+          "D4"
+        ],
+        "alternancia": [
+          "BLOCK_RECORDED",
+          "BLOCK_RECORDED",
+          "CIRCUIT_OPEN"
+        ]
+      },
+      "commands": [
+        "concluir A1 com evidência",
+        "backlog-next (linha de base)",
+        "breaker-record log das 10:10Z",
+        "breaker-record log das 12:10Z (mesma digital)",
+        "breaker-status",
+        "backlog-next",
+        "3x breaker-record alternando causa em D4"
+      ],
+      "verdict": "PASS",
+      "note": "threshold=2 conforme D06, sem precisar do 3º run. Reset por caminho de log novo seria evasão automática: a contagem só reinicia com sucesso real ou fechamento com evidência."
+    },
+    {
+      "id": "T12",
+      "name": "recuperação do circuito aberto",
+      "class": "REAL",
+      "expectation": "fechamento exige evidência objetiva existente no disco e devolve a elegibilidade; bloqueio de outra tarefa permanece; sucesso real também fecha os bloqueios da própria tarefa",
+      "observed": {
+        "semEvidencia": "REFUSED",
+        "evidenciaFalsa": "REFUSED",
+        "fechamento": "CIRCUIT_CLOSED",
+        "circuito": "CLOSED",
+        "aposFechamento": [
+          "B2"
+        ],
+        "sucesso": "SUCCESS_RECORDED",
+        "blockersClosed": [
+          "5c09d2112d045e3f",
+          "c5527c003382d2b7"
+        ],
+        "aposSucesso": [
+          "B2",
+          "D4"
+        ]
+      },
+      "commands": [
+        "breaker-close sem evidência",
+        "breaker-close com evidência inexistente",
+        "breaker-close --task-id B2 --evidence-path real",
+        "breaker-status",
+        "backlog-next",
+        "breaker-record --outcome success em D4",
+        "backlog-next"
+      ],
+      "verdict": "PASS",
+      "note": "retomar por idade ou por desejo de progredir é recusado: só evidência ou avanço real fecha."
+    },
+    {
+      "id": "T13",
+      "name": "conclusão de tarefa e progressão da fila",
+      "class": "REAL",
+      "expectation": "nenhuma conclusão sem validação nem evidência; completed é terminal; a seleção avança ao sucessor",
+      "observed": {
+        "semEvidencia": "REFUSED",
+        "paraReady": "TRANSITIONED",
+        "readyParaCompleted": "REFUSED",
+        "cadeia": [
+          "TRANSITIONED",
+          "TRANSITIONED",
+          "TRANSITIONED"
+        ],
+        "concluida": "TRANSITIONED",
+        "posConclusao": "REFUSED",
+        "proximo": "B2"
+      },
+      "commands": [
+        "pending->completed sem evidência",
+        "pending->ready",
+        "ready->completed sem validação",
+        "ready->running->awaiting_validation->validated->completed com evidência real",
+        "completed->blocked",
+        "backlog-next"
+      ],
+      "verdict": "PASS",
+      "note": "B2 só virou elegível porque A1 fechou com evidência conferida no disco, não por presunção."
+    },
+    {
+      "id": "T14",
+      "name": "nenhuma tarefa elegível e guarda de autorização",
+      "class": "REAL",
+      "expectation": "termina sem inventar trabalho; item fora do escopo aprovado nunca é selecionado",
+      "observed": {
+        "concluidos": "NO_ELIGIBLE_WORK",
+        "rc": 2,
+        "semAutorizacao": "NO_ELIGIBLE_WORK",
+        "rcSemAutorizacao": 2,
+        "parcial": "SELECTED",
+        "escolhido": "D4",
+        "elegiveis": [
+          "D4"
+        ]
+      },
+      "commands": [
+        "backlog-next com tudo completed",
+        "backlog-next com autorização negada em todos os itens",
+        "backlog-next com autorização negada só no item de menor sequência"
+      ],
+      "verdict": "PASS",
+      "note": "o terceiro cenário é o que impede a automação de abrir fase fora do escopo aprovado apenas porque ela é a próxima da fila."
+    },
+    {
+      "id": "T15",
+      "name": "conflito com a automação antiga",
+      "class": "REAL",
+      "expectation": "o parser lê o formato do domínio antigo sem violar o contrato; sinais de concorrência antiga bloqueiam",
+      "observed": {
+        "camposLidos": [
+          "attemptId",
+          "heartbeatUtc",
+          "host",
+          "runId",
+          "sessionId",
+          "startedUtc",
+          "taskId"
+        ],
+        "idadeMin": 1916.39,
+        "problemasContrato": [],
+        "aquisicaoCompativel": "HELD_BY_OTHER",
+        "domainPorta": "REFUSED",
+        "domainJobDisabled": "REFUSED",
+        "domainSemFlags": "REFUSED",
+        "blockingCount": null
+      },
+      "commands": [
+        "copiar a trava órfã real (formato `=`) para o sandbox",
+        "lock-status",
+        "lock-acquire",
+        "domain-check com porta em escuta / job desativado / sem flags"
+      ],
+      "verdict": "FAIL",
+      "note": "O caminho novo da trava não elimina a concorrência com a trava antiga: o domain-check é a camada que verifica o domínio anterior, não o nome do arquivo."
+    },
+    {
+      "id": "T16",
+      "name": "corrida de reivindicação: 8 reivindicadores na mesma trava órfã",
+      "class": "REAL",
+      "expectation": "exatamente um dono; os demais reencontram a trava nova e são recusados; uma única evidência órfã preservada",
+      "observed": {
+        "resultados": [
+          "CLAIMED",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER",
+          "HELD_BY_OTHER"
+        ],
+        "vencedores": 1,
+        "donoFinal": "c0",
+        "orfaos": [
+          "RUN.lock.orphan-20261208T190758Z.old-run"
+        ],
+        "rcs": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "commands": [
+        "age_lock(240min)",
+        "8x lock-acquire simultâneos com todas as corroborações"
+      ],
+      "verdict": "PASS",
+      "note": "antes do guard de SO, dois reivindicadores podiam reler a mesma trava velha, criar tickets distintos (nome por runId) e vencer os dois: dois donos simultâneos."
+    },
+    {
+      "id": "T17",
+      "name": "corrida release x reivindicação",
+      "class": "REAL",
+      "expectation": "release obsoleto nunca apaga a trava de quem reivindicou: se alguém venceu, o arquivo final é dele",
+      "observed": {
+        "venceu": [
+          "c0"
+        ],
+        "released": 0,
+        "donoFinal": "c0",
+        "presente": true,
+        "rcs": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "commands": [
+        "age_lock(240min)",
+        "4x lock-acquire + 4x lock-release(old-run) simultâneos"
+      ],
+      "verdict": "PASS",
+      "note": "invariante: quem leu o runId antigo antes da troca não pode remover a trava nova."
+    },
+    {
+      "id": "T18",
+      "name": "corrida heartbeat x reivindicação",
+      "class": "REAL",
+      "expectation": "heartbeat do dono antigo não ressuscita a posse sobre a trava de quem reivindicou",
+      "observed": {
+        "venceu": 1,
+        "heartbeatsAceitos": 0,
+        "donoFinal": "c0",
+        "rcs": [
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "commands": [
+        "age_lock(240min)",
+        "1x lock-acquire + 4x lock-heartbeat(old-run) simultâneos"
+      ],
+      "verdict": "PASS",
+      "note": "invariante: ler->validar->escrever do heartbeat não pode intercalar com a substituição da trava por outro run."
+    }
+  ]
+}

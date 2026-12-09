@@ -1,0 +1,1544 @@
+{
+  "schema": "qoder-foundation/backlog@1",
+  "generatedAtUtc": "2026-12-07T16:48:54Z",
+  "raiz": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing",
+  "policy": {
+    "mapeamentoEstado": {
+      "pending": "pendente",
+      "ready": "pronto",
+      "partial": "parcialmente implementado",
+      "validated": "corrigido, aguardando integração",
+      "blocked": "bloqueado",
+      "needs_human": "depende do titular",
+      "completed": "concluído"
+    },
+    "regraIntegracao": "corrigido só em branch = validated, nunca completed; completed exige evidência alcançável em origin/main",
+    "autorizacao": "itens com authorization != autonomous/mission:qoder03/reopened-by-holder não são selecionáveis pela automação",
+    "faixas": "lane=r42-fila carrega autorização do titular (06/12) e é a única faixa selecionável agora; lane=backlog-tecnico é candidato investigado pela auditoria com authorization=proposed — o inventário NÃO autoriza implementar (MISSÃO QODER-02 §ETAPA E)",
+    "fontes": [
+      "sessão reconcilia-r42 (ETAPA D)",
+      "sessão auditoria-backlog (ETAPA E)",
+      "R42-DRIVER.md",
+      "docs/planejamento/R42-FASE-*.md",
+      "código 1b2cdbe/6568f5f"
+    ]
+  },
+  "sequence": {
+    "Q03 — N.0 revalidar reuse do preset": 1,
+    "Q03 — N.4 fluxo operacional pelo Studio": 2,
+    "Q03 — N.5 testes negativos de campo": 3,
+    "Q03 — O testes automatizados": 4,
+    "Q03 — P renderizações reais": 5,
+    "Q03 — Q QA visual e criativo": 6,
+    "Q03 — R experiência do operador": 7,
+    "Q03 — S entregas físicas": 8,
+    "Q03 — T documentação": 9,
+    "Q03 — U Git, commits e PR Draft": 10,
+    "Q03 — V relatório final, aceite e parecer": 11,
+    "BK-01 D5: exportação pode duplicar o mesmo perfil na fila": 12,
+    "BK-02 Persistência do planejamento não é transacional": 13,
+    "BK-03 Fila sem watchdog de ausência de progresso": 14,
+    "BK-04 Testes de CI compartilham loja e portas fixas": 15,
+    "BK-05 I-22: fila presa em running sem watchdog": 16,
+    "BK-06 Fila pode rodar motor diferente do escolhido": 17,
+    "BK-07 Paridade Python × Ajv nos presets": 18,
+    "BK-08 A-09: sem teste de paridade do tenant_validator Python × Ajv": 19,
+    "BK-09 Validação de caminhos de mídia (path escape)": 20,
+    "BK-10 Validação de URLs (SSRF)": 21,
+    "BK-11 Isolamento multi-tenant na camada preset": 22,
+    "BK-12 Junction/symlink em diagnostic_path sem teste": 23,
+    "BK-13 Códigos estáveis de falha incompletos no render": 24,
+    "BK-14 A-04: JPEG nomeado .png passa na validação de mídia": 25,
+    "BK-15 REQUIRE_RENDER não é encaminhado pelo run_tests": 26,
+    "BK-16 Runner não reporta motivo dos skips": 27,
+    "BK-17 Testes com estado global da estação": 28,
+    "BK-18 Regressões da pilha de preset só na branch": 29,
+    "BK-19 Allowlist de hashes diverge entre refs": 30,
+    "BK-20 Proteção da main sem nenhum required check": 31,
+    "BK-21 HyperFrames virou motor default, não opt-in": 32,
+    "BK-22 Resolução de FFmpeg em worktree": 33,
+    "BK-23 VIDEO CLEAN (--clean) com -an": 34,
+    "BK-24 Narração fora de 04-legendas no fluxo de preset": 35,
+    "BK-25 Manifestos de entrega": 36,
+    "BK-26 Render não interativo não homologado": 37,
+    "BK-27 Exportação multiformato fora do contrato de preset": 38,
+    "BK-28 Docs de governança divergem das faixas de teste": 39,
+    "BK-29 Caminhos literais de máquina em docs versionados": 40,
+    "BK-30 19 arquivos versionados dentro de .workspace/": 41,
+    "BK-31 Evidências locais não sincronizadas": 42,
+    "BK-32 NS-001: pendências comerciais do resultado-03": 43
+  },
+  "items": [
+    {
+      "id": "Q03 — N.0 revalidar reuse do preset",
+      "sourceId": "T-063 (§18 N.1–N.3)",
+      "title": "Q03 — N.0 revalidar reuse do preset",
+      "description": "Provar que o MESMO preset (pc-saas-product-showcase 1.0.0) gera duas campanhas diferentes sem tocar código: instância R (reprodução de referência do candidato C) e instância C2 (funcionalidade real diferente).",
+      "goal": "Tabela N.1 com onze dimensões medidas + prova HTTP versionada que afirme, por sha256 e git diff, que nenhum arquivo de template, registro, catálogo ou allowlist mudou.",
+      "priority": "P0",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Reexecutar NESTA estação: 2 instâncias com presetId/version corretos",
+        "git diff --name-only vazio nos arquivos de template/registro/catálogo",
+        "sha256 idênticos antes/depois",
+        "11 dimensões preenchidas sem declarar aprovação visual."
+      ],
+      "evidence": [
+        "VERSIONADA: commit 999a594 + docs/planejamento/R42-FASE-N.md; branch 1b2cdbe == origin. NÃO-VERSIONADA: os gates do run vivem só em .workspace/logs/r42/runs/2026-12-07T0611Z-* (estado de harness = prova zero pelo DRIVER l.100)."
+      ],
+      "requiredTests": [
+        "python tools/ci_studio_preset_reuse_proof.py --port 8808",
+        "python tools/ci_studio_presets_proof.py",
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "continuidade já registrada no DRIVER l.121; sem render, sem API paga, sem PR.",
+      "attempts": [
+        {
+          "at": "2026-12-07T17:18:24.311Z",
+          "to": "running",
+          "by": "30051992-5fc6-4e1f-918b-e375f352f681"
+        },
+        {
+          "at": "2026-12-07T17:33:09.251Z",
+          "to": "awaiting_validation",
+          "by": "30051992-5fc6-4e1f-918b-e375f352f681"
+        },
+        {
+          "at": "2026-12-07T17:33:09.473Z",
+          "to": "validated",
+          "by": "30051992-5fc6-4e1f-918b-e375f352f681"
+        },
+        {
+          "at": "2026-12-07T17:33:22.091Z",
+          "to": "completed",
+          "by": "30051992-5fc6-4e1f-918b-e375f352f681"
+        }
+      ],
+      "blocker": null,
+      "risks": "A-04 (JPEG com extensão .png passa), A-05 (guardrails.json diverge entre refs — medir git ls-files -s).",
+      "files": [
+        "tools/ci_studio_preset_reuse_proof.py",
+        "docs/planejamento/R42-FASE-N.md",
+        "platform/registry/preset-templates.json",
+        "presets/pc-saas-product-showcase",
+        "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase",
+        "tenants/marca-salao/guardrails.json"
+      ],
+      "missionSection": "§18",
+      "nextAction": "Rodar a prova de reuse na worktree .workspace/worktrees/r42 e gravar o log em .workspace/logs/r42/runs/<UTC>-N.0-revalidacao.md.",
+      "lastUpdatedUtc": "2026-12-07T17:33:22.091Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — N.4 fluxo operacional pelo Studio",
+      "sourceId": "T-064 (§18 N.4)",
+      "title": "Q03 — N.4 fluxo operacional pelo Studio",
+      "description": "Literal da missão: 'Executar o fluxo normal pelo Video Studio: Abrir Studio → Selecionar preset → Criar trabalho → Preencher campos → Selecionar mídias → Validar → Visualizar → Salvar → Reabrir → Exportar → Conferir arquivos. Registrar todas as intervenções técnicas.'",
+      "goal": "Comprovar autonomia operacional ponta a ponta em navegador real, sem HTTP manual, script personalizado nem edição de arquivos internos.",
+      "priority": "P1",
+      "status": "awaiting_validation",
+      "dependencies": [
+        "Q03 — N.0 revalidar reuse do preset"
+      ],
+      "acceptanceCriteria": [
+        "Fluxo completo em navegador a partir da instância criada pela interface, captura por etapa, registro de console, ausência de pageerror, exportação projetada pela fila, e lista explícita de toda intervenção técnica."
+      ],
+      "evidence": [
+        "Nenhuma versionada. Quatro logs locais de COLISÃO/bloqueio de continuidade (runs 06:20Z, 07:14Z, 08:12Z, 09:10Z de 07/12) — entrada de bloqueio, não de execução. Nenhum commit de N.4."
+      ],
+      "requiredTests": [
+        "adaptar tools/ci_studio_preset_reopen_ui_proof.py para o fluxo N.4",
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "navegador real + Studio cobertos pela continuidade; zero render nesta fase.",
+      "attempts": [
+        {
+          "at": "2026-12-07T21:42:35.030Z",
+          "to": "ready",
+          "by": "aa931d3f-d919-4055-a855-520e3f8d11ad"
+        },
+        {
+          "at": "2026-12-07T21:42:35.233Z",
+          "to": "running",
+          "by": "aa931d3f-d919-4055-a855-520e3f8d11ad"
+        },
+        {
+          "at": "2026-12-07T22:15:06.487Z",
+          "to": "awaiting_validation",
+          "by": "aa931d3f-d919-4055-a855-520e3f8d11ad"
+        }
+      ],
+      "blocker": null,
+      "risks": "Bloqueio histórico do Chrome nesta estação: preservar evidência, marcar blocked, não repetir tentativa equivalente, não desativar sandbox, não trocar de motor.",
+      "files": [
+        "tools/ci_studio_preset_reopen_ui_proof.py",
+        "tools/studio/frontend",
+        "tools/video_studio.py"
+      ],
+      "missionSection": "§18",
+      "nextAction": "Subir o Studio em porta dedicada e executar o roteiro UI derivado do provedor existente; em bloqueio de Chrome, registrar e encerrar sem segunda tentativa.",
+      "lastUpdatedUtc": "2026-12-07T22:15:06.487Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — N.5 testes negativos de campo",
+      "sourceId": "T-065 (§18 N.5)",
+      "title": "Q03 — N.5 testes negativos de campo",
+      "description": "Matriz negativa com os dez cenários literais da missão: campo obrigatório vazio; texto longo demais; mídia ausente; formato incorreto; arquivo inválido; ID de preset inexistente; versão incompatível; projeto modificado indevidamente; tenant incompatível; caminho de mídia não autorizado.",
+      "goal": "Cada cenário recusado com código e mensagem próprios, sem efeito colateral no disco; gap registrado como defeito, não como aprovação.",
+      "priority": "P0",
+      "status": "awaiting_validation",
+      "dependencies": [
+        "Q03 — N.0 revalidar reuse do preset"
+      ],
+      "acceptanceCriteria": [
+        "Dez recusas executadas pelas rotas oficiais e pela CLI, cada uma com código+mensagem",
+        "diff apenas adiciona recusa/registro",
+        "nenhuma asserção removida ou enfraquecida."
+      ],
+      "evidence": [
+        "VERSIONADA parcial: 7 dos 10 códigos de recusa já existem e têm teste (PRESET_MEDIA_EXTENSION_MISMATCH, TYPE_MISMATCH, PATH_ESCAPE, PRESET_INSTANCE_MEDIA_ORIGIN_NOT_ALLOWED, TENANT_ALLOWLIST, NATIVE_PROJECT_HASH_NOT_ALLOWED). Nenhum script de matriz N.5. R42-FASE-N.md:24 admite 'os três hoje sem prova'."
+      ],
+      "requiredTests": [
+        "novo tools/ci_studio_preset_negative_proof.py",
+        "npm test (platform)",
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "mudança em platform/src é permitida na branch da missão; sem PR, sem merge.",
+      "attempts": [
+        {
+          "at": "2026-12-07T20:20:34.942Z",
+          "to": "running",
+          "by": "04af0b22-a1ad-4038-b980-680979eca2c8"
+        },
+        {
+          "at": "2026-12-07T20:44:00.111Z",
+          "to": "awaiting_validation",
+          "by": "04af0b22-a1ad-4038-b980-680979eca2c8"
+        }
+      ],
+      "blocker": null,
+      "risks": "A-04 CONFIRMADO VIVO: preset-media-verify.ts:264 compara a extensão só contra o conjunto aceito e :274-283 calcula realType sem jamais compará-lo à extensão — JPEG nomeado .png passa. Corrigir exige FORTALECER o validador.",
+      "files": [
+        "platform/src/preset-media-verify.ts:263-296",
+        "platform/src/preset-contract.ts:101-104",
+        "platform/src/preset-integrity.ts",
+        "platform/src/validate-preset.ts",
+        "platform/tests/preset-media-verify.test.ts",
+        "novo tools/ci_studio_preset_negative_proof.py"
+      ],
+      "missionSection": "§18",
+      "nextAction": "Escrever a asserção realType↔extensão e o caso JPEG-com-.png; depois a matriz dos dez cenários.",
+      "lastUpdatedUtc": "2026-12-07T20:44:00.111Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — O testes automatizados",
+      "sourceId": "T-055 (§19)",
+      "title": "Q03 — O testes automatizados",
+      "description": "Literal: 'Criar testes proporcionais ao escopo. Não utilizar apenas testes superficiais de existência de arquivos', cobrindo unitários, integração, interface, segurança, regressão e suítes gerais.",
+      "goal": "Fechar lacunas de cobertura das camadas de preset com testes reais e executar as suítes documentadas sem mexer em thresholds.",
+      "priority": "P1",
+      "status": "partial",
+      "dependencies": [
+        "Q03 — N.5 testes negativos de campo"
+      ],
+      "acceptanceCriteria": [
+        "Matriz O.1–O.4 coberta item a item com mapa teste→requisito",
+        "--smoke, --fast e a suíte render com rc 0",
+        "regressão R4/R4.1/NS-001/fila preservada",
+        "zero asserção removida."
+      ],
+      "evidence": [
+        "VERSIONADA: 9 arquivos platform/tests/preset-*.test.ts e run_tests.py com test_studio_preset_identity e test_preset_runner. NÃO versionado: nenhum docs/planejamento/R42-FASE-O.md e nenhum commit de fase O."
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --smoke --json",
+        "python tools/run_tests.py --fast --json",
+        "python tools/run_tests.py --render --json",
+        "npm test && npm run typecheck"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "executar suítes sem alterar thresholds já está autorizado; --render consome ~60–75 min.",
+      "attempts": [],
+      "blocker": null,
+      "risks": "Fechar O sem corrigir A-04 repete a lacuna de segurança. R-1 não tem teste de propagação às sub-composições.",
+      "files": [
+        "platform/tests/preset-validation.test.ts",
+        "platform/tests/preset-variables.test.ts",
+        "platform/tests/preset-integrity.test.ts",
+        "platform/tests/preset-media-verify.test.ts",
+        "platform/tests/preset-composition-verify.test.ts",
+        "platform/tests/preset-catalog.test.ts",
+        "tools/run_tests.py"
+      ],
+      "missionSection": "§19",
+      "nextAction": "Rodar --fast e npm test, escrever docs/planejamento/R42-FASE-O.md com o mapa teste→requisito e a primeira lacuna (JPEG→.png) herdada de N.5.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — P renderizações reais",
+      "sourceId": "T-056 (§20)",
+      "title": "Q03 — P renderizações reais",
+      "description": "Literal: 'Após concluir a implementação e os previews, executar renderizações reais controladas' — uma da instância de referência e uma da nova, com HyperFrames integrado, FFmpeg/FFprobe e runtime fixado.",
+      "goal": "Dois MP4 reais com resolução, FPS, duração, codec, frames, ausência de áudio, integridade, narração, manifesto e hashes validados.",
+      "priority": "P0",
+      "status": "needs_human",
+      "dependencies": [
+        "Q03 — O testes automatizados"
+      ],
+      "acceptanceCriteria": [
+        "Dois MP4 com os onze atributos medidos por ffprobe, zero faixas de áudio (VIDEO CLEAN), manifesto e hashes conferidos."
+      ],
+      "evidence": [
+        "Nenhuma. R42-FASE-N.md:148 registra 'Nenhum render' e .workspace/entregas/r42/ está vazio [medido 07/12]. Nenhum MP4 versionado (a missão proíbe versionar automaticamente)."
+      ],
+      "requiredTests": [
+        "ffprobe por MP4",
+        "python tools/run_tests.py --render --json",
+        "conferência de hashes da árvore derivada"
+      ],
+      "ownership": "automation",
+      "authorization": "needs-holder-approval",
+      "authorizationNote": "DECISÃO DO TITULAR obrigatória antes de render: composição derivada + registrar hash, OU revisar o template declarando variáveis no host. Adicionar hash à allowlist é proibição permanente.",
+      "attempts": [],
+      "blocker": "R-1: o host index.html declara zero data-composition-variables; as 28 vivem nas cinco subcomposições (R42-FASE-J.md:200-233). Passar variáveis pelo âmbito raiz pode renderizar sem as substituições silenciosamente; materializar no host cai em NATIVE_PROJECT_HASH_NOT_ALLOWED. A allowlist do tenant não contém o hash canônico c1efc9a4… de propósito → exportação bloqueia em TENANT_ALLOWLIST.",
+      "risks": "R-1: o host index.html declara zero data-composition-variables; as 28 vivem nas cinco subcomposições (R42-FASE-J.md:200-233). Passar variáveis pelo âmbito raiz pode renderizar sem as substituições silenciosamente; materializar no host cai em NATIVE_PROJECT_HASH_NOT_ALLOWED. A allowlist do tenant não contém o hash canônico c1efc9a4… de propósito → exportação bloqueia em TENANT_ALLOWLIST.",
+      "files": [
+        "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase",
+        "renderers/hyperframes/hf_adapter.mjs:359",
+        "platform/src/preset-variables.ts",
+        "tenants/marca-salao/guardrails.json"
+      ],
+      "missionSection": "§20",
+      "nextAction": "Abrir a decisão R-1 ao titular com as duas opções e a constatação do bloqueio de allowlist; registrar a resposta em docs/planejamento/R42-FASE-P.md.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — Q QA visual e criativo",
+      "sourceId": "T-057 (§21)",
+      "title": "Q03 — Q QA visual e criativo",
+      "description": "Literal: 'Avaliar se a transformação da campanha em preset preservou a qualidade criativa do candidato C' — catorze critérios visuais, títulos de comprimentos diferentes e mídias de dimensões distintas.",
+      "goal": "Comparativo Candidato C × instância R × instância C2 e registro das limitações sem tentar resolvê-las.",
+      "priority": "P2",
+      "status": "blocked",
+      "dependencies": [
+        "Q03 — P renderizações reais"
+      ],
+      "acceptanceCriteria": [
+        "Comparativo de três objetos nas catorze dimensões, com diferença visual relevante registrada",
+        "aprovação final é do titular."
+      ],
+      "evidence": [
+        "Nenhuma na branch. O candidato C versionado existe (assets + provenance.json); o lado preset não existe porque P não rodou."
+      ],
+      "requiredTests": [
+        "capturas/fotogramas por cena pela suíte --render",
+        "conferência de áreas seguras por perfil de saída"
+      ],
+      "ownership": "automation",
+      "authorization": "needs-holder-approval",
+      "authorizationNote": "aprovação criativa é humana por definição da missão.",
+      "attempts": [],
+      "blocker": "A-01 (CTA redundante) é defeito editorial herdado que a N.3 vetou corrigir; A-03 (contagem de movimento) diverge do número citado pela missão.",
+      "risks": "A-01 (CTA redundante) é defeito editorial herdado que a N.3 vetou corrigir; A-03 (contagem de movimento) diverge do número citado pela missão.",
+      "files": [
+        ".workspace/entregas/r41/02-candidato-c",
+        ".workspace/entregas/r42/04-comparativos"
+      ],
+      "missionSection": "§21",
+      "nextAction": "Adiar; pré-registrar A-01 e A-03 na documentação da fase.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — R experiência do operador",
+      "sourceId": "T-058 (§22)",
+      "title": "Q03 — R experiência do operador",
+      "description": "Preencher a tabela de doze operações (escolher composição … localizar arquivos) com antes/depois da R4.2 e evidência, classificando cada uma em seis níveis de autonomia; 'não atribuir porcentagens arbitrárias de prontidão'.",
+      "goal": "Medir a autonomia real conquistada pela interface, declarando denominador e metodologia.",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [
+        "Q03 — Q QA visual e criativo"
+      ],
+      "acceptanceCriteria": [
+        "Doze linhas com evidência apontando arquivo/commit",
+        "métrica com denominador declarado",
+        "frase de que a execução do agente não substitui homologação humana."
+      ],
+      "evidence": [
+        "Indícios versionados: R42-FASE-K.md e R42-FASE-L.md + commits b675fd4/52a0912/04cd3ed (prova de reabertura em navegador real). A tabela das doze operações não existe."
+      ],
+      "requiredTests": [
+        "reaproveitar capturas de N.4; nenhuma suíte nova"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "fase marcada independent:true no DRIVER l.45; só é honesta depois de N.4.",
+      "attempts": [],
+      "blocker": null,
+      "risks": "Sem N.4 executado, a tabela vira presunção — o que o DRIVER l.113 veda.",
+      "files": [
+        "tools/studio/frontend",
+        "docs/planejamento/R42-FASE-R.md (a criar)"
+      ],
+      "missionSection": "§22",
+      "nextAction": "Extrair da evidência de N.4 as linhas 'Criar trabalho/Validar/Salvar/Reabrir/Exportar' e escrever R42-FASE-R.md.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — S entregas físicas",
+      "sourceId": "T-059 (§23)",
+      "title": "Q03 — S entregas físicas",
+      "description": "Criar <RAIZ>/.workspace/entregas/r42/ com a árvore da missão (LEIA-ME, 01-preset, 02-instancia-referencia, 03-instancia-nova, 04-comparativos, 05-interface, 06-validacoes, HASHES-SHA256.txt), conferindo existência, tamanho, integridade, hash e decodificação antes de informar caminhos.",
+      "goal": "Entrega física verificável do preset e das duas instâncias.",
+      "priority": "P3",
+      "status": "pending",
+      "dependencies": [
+        "Q03 — R experiência do operador"
+      ],
+      "acceptanceCriteria": [
+        "Cada caminho absoluto informado com existence+size+sha256+decode conferidos",
+        "manifesto íntegro."
+      ],
+      "evidence": [
+        "Nenhuma. Por construção esta fase produz evidência SÓ LOCAL: .workspace/ não sincroniza (DRIVER l.99)."
+      ],
+      "requiredTests": [
+        "sha256sum contra HASHES-SHA256.txt",
+        "ffprobe de cada MP4",
+        "conferência do manifesto"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "escrita dentro de <RAIZ>/.workspace/ é autorizada.",
+      "attempts": [],
+      "blocker": null,
+      "risks": "Se o resumo não for promovido para docs/planejamento/, a próxima estação reabre tudo.",
+      "files": [
+        ".workspace/entregas/r42/ (existe, vazio [medido])",
+        "platform/examples/presets"
+      ],
+      "missionSection": "§23",
+      "nextAction": "Adiar até P/Q; ao executar, gerar também R42-FASE-S.md declarando o que é local.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — T documentação",
+      "sourceId": "T-060 (§24)",
+      "title": "Q03 — T documentação",
+      "description": "Criar/atualizar guia do operador (dez passos), guia técnico (dez temas), guia para novos presets (dez etapas) e atualização de contexto, distinguindo implementado / validado / limitação / proposta futura / aprovação pendente.",
+      "goal": "Documentação canônica da nova capacidade, sem duplicação.",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [
+        "Q03 — S entregas físicas"
+      ],
+      "acceptanceCriteria": [
+        "T.1–T.4 presentes com os itens listados",
+        "zero afirmação de 'validado' sem evidência",
+        "limitações A-01…A-05 e R-1 nomeadas."
+      ],
+      "evidence": [
+        "Versionados: cinco docs técnicos das fases F–J servem de matéria-prima. Não existe guia de operador nem guia de criação de presets."
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast (portabilidade de doc)",
+        "conferência de links relativos"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "escrita na branch autorizada; melhor custo-benefício entre as pendentes.",
+      "attempts": [],
+      "blocker": null,
+      "risks": "Documentar parametrização como concluída violaria R42-FASE-J.md:224.",
+      "files": [
+        "docs/planejamento/R42-CONTRATO-PRESET.md",
+        "docs/planejamento/R42-ARQUITETURA-PRESETS.md",
+        "docs/contexto/ESTADO-ATUAL.md",
+        "docs/README.md",
+        "docs/governanca/MAPA-DOCUMENTAL.md"
+      ],
+      "missionSection": "§24",
+      "nextAction": "Escrever docs/planejamento/R42-FASE-T.md ancorado nos docs F–J, com R-1 e A-04 como limitação.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — U Git, commits e PR Draft",
+      "sourceId": "T-061 (§25)",
+      "title": "Q03 — U Git, commits e PR Draft",
+      "description": "Manter commits temáticos, revisar diff e git diff --check antes do push, excluir caches, conferir segredos, 'Criar PR Draft própria' e registrar a cadeia main → #58 → #59 → nova PR. 'Não executar merge. Não retirar o Draft sem autorização.'",
+      "goal": "Abrir a PR Draft da R4.2 sobre a base correta e monitorar os workflows.",
+      "priority": "P1",
+      "status": "partial",
+      "dependencies": [
+        "Q03 — T documentação"
+      ],
+      "acceptanceCriteria": [
+        "PR Draft criada com base na branch da #59 enquanto ela estiver aberta",
+        "git diff --check limpo",
+        "nenhum segredo staged",
+        "workflows consultados sem rerun indiscriminado."
+      ],
+      "evidence": [
+        "VERSIONADA: 50 commits na branch, HEAD 1b2cdbe == origin [medido 07/12], descendente da branch da #59 e de origin/main. NÃO feito: nenhuma PR da r42 (gh pr list → #58, #59 e #51 seguem Draft)."
+      ],
+      "requiredTests": [
+        "git diff --check origin/main...HEAD",
+        "python tools/run_tests.py --fast antes do push"
+      ],
+      "ownership": "automation",
+      "authorization": "autonomous",
+      "authorizationNote": "PR Draft está prevista para a fase U; retirar de Draft e merge exigem o titular.",
+      "attempts": [],
+      "blocker": null,
+      "risks": "Abrir PR antes de P/Q apresenta parametrização como pronta. Força-push e merge permanecem proibidos.",
+      "files": [
+        "feat/r42-presets-comerciais",
+        "docs/governanca/CI-E-PRS.md",
+        ".github/workflows"
+      ],
+      "missionSection": "§25",
+      "nextAction": "Ao fechar T: rodar git diff --check e criar a PR Draft com base em feat/r41-refinamento-motion-comercial.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "Q03 — V relatório final, aceite e parecer",
+      "sourceId": "T-062 (§26–§29)",
+      "title": "Q03 — V relatório final, aceite e parecer",
+      "description": "Criar o relatório V.1–V.15, cruzar com os critérios de aceite (§27), as condições de no-go (§28) e o formato obrigatório da resposta final (§29).",
+      "goal": "Parecer honesto de estado, pendências e handoff.",
+      "priority": "P3",
+      "status": "needs_human",
+      "dependencies": [
+        "Q03 — U Git, commits e PR Draft"
+      ],
+      "acceptanceCriteria": [
+        "V.1–V.15 completos",
+        "§27 julgado item a item com evidência versionada",
+        "no-go declarado quando aplicável",
+        "nenhuma fase 'aprovada' sem aprovação humana."
+      ],
+      "evidence": [
+        "Nenhuma. Existe só o rascunho de consolidação A–M em .workspace/logs/r42/runs/2026-12-07T0545Z-*.md — local, sem valor de prova (DRIVER l.99-112)."
+      ],
+      "requiredTests": [
+        "nenhum novo; consolidar saídas de O/P"
+      ],
+      "ownership": "automation",
+      "authorization": "needs-holder-approval",
+      "authorizationNote": "o aceite final é do titular.",
+      "attempts": [],
+      "blocker": "§28 provavelmente dispara no-go hoje: sem render real nem prova de R-1, 'reutilização comprovada' e 'qualidade preservada' não se sustentam.",
+      "risks": "§28 provavelmente dispara no-go hoje: sem render real nem prova de R-1, 'reutilização comprovada' e 'qualidade preservada' não se sustentam.",
+      "files": [
+        ".workspace/logs/r42/RELATORIO-R42-PRESETS-COMERCIAIS.md (a criar, só local)"
+      ],
+      "missionSection": "§26–§29",
+      "nextAction": "Adiar; ao chegar, declarar R-1 e A-04 como pendências e P/Q como não concluídas.",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z",
+      "lane": "r42-fila"
+    },
+    {
+      "id": "BK-01 D5: exportação pode duplicar o mesmo perfil na fila",
+      "sourceId": "E.1",
+      "title": "D5: exportação pode duplicar o mesmo perfil na fila",
+      "description": "Inventário técnico 1: D5: exportação pode duplicar o mesmo perfil na fila",
+      "goal": "duplicar render do mesmo perfil",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "tools/studio/app.js:3835 + tools/studio_queue.py:651,702,828 (selectedByDefault); chave de dedupe (wid,mod,pid) em studio_queue.py:872; mitigação só no gate de opt-in :793"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "duplicar render do mesmo perfil"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-02 Persistência do planejamento não é transacional",
+      "sourceId": "E.2",
+      "title": "Persistência do planejamento não é transacional",
+      "description": "Inventário técnico 2: Persistência do planejamento não é transacional",
+      "goal": "queda no meio deixa planning.json/videoDraft/motionPlan/work.json divergentes",
+      "priority": "P2",
+      "status": "partial",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "atômico por arquivo em tools/video_studio.py:277-300; quatro escritas separadas em tools/studio_planning.py:537,1840,1860,1899"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "queda no meio deixa planning.json/videoDraft/motionPlan/work.json divergentes"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-03 Fila sem watchdog de ausência de progresso",
+      "sourceId": "E.3",
+      "title": "Fila sem watchdog de ausência de progresso",
+      "description": "Inventário técnico 3: Fila sem watchdog de ausência de progresso",
+      "goal": "hang sem exceção continua travando a fila",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "lease em tools/studio_queue.py:42, recover_on_startup :1499 e _reconcile_running_item :1513; testes tools/tests/test_queue_process_restart.py:253,290,369; zero ocorrências de 'watchdog' em tools/ na origin/main e na r42 [medido]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "hang sem exceção continua travando a fila"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-04 Testes de CI compartilham loja e portas fixas",
+      "sourceId": "E.4",
+      "title": "Testes de CI compartilham loja e portas fixas",
+      "description": "Inventário técnico 4: Testes de CI compartilham loja e portas fixas",
+      "goal": "duas automações paralelas colidem em loja/porta",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "loja global da estação em tools/tests/test_studio_templates.py:94; portas fixas 8803/8804/8807/8808/8810/8813/8815/8816 nos ci_*_proof.py; ArchivesGuard em tools/run_tests.py:257"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "duas automações paralelas colidem em loja/porta"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-05 I-22: fila presa em running sem watchdog",
+      "sourceId": "E.5",
+      "title": "I-22: fila presa em running sem watchdog",
+      "description": "Inventário técnico 5: I-22: fila presa em running sem watchdog",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P0",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "evidence": [
+        "merge 823d751 (PR #48) na origin/main + tools/tests/test_studio_queue_finalization.py:1; a main LOCAL (7f1c7ff [medido]) não tem a correção"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-06 Fila pode rodar motor diferente do escolhido",
+      "sourceId": "E.6",
+      "title": "Fila pode rodar motor diferente do escolhido",
+      "description": "Inventário técnico 6: Fila pode rodar motor diferente do escolhido",
+      "goal": "correção existe mas não integrada na main",
+      "priority": "P0",
+      "status": "validated",
+      "dependencies": [
+        "Q03 — U Git, commits e PR Draft"
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "RENDERER_MISMATCH só em origin/feat/r42-presets-comerciais:tools/studio_queue.py:1602,1866 + tools/tests/test_studio_engine_consistency.py:319; na origin/main o snapshot congela motor só para hyperframes (studio_queue.py:492)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "correção existe mas não integrada na main"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-07 Paridade Python × Ajv nos presets",
+      "sourceId": "E.7",
+      "title": "Paridade Python × Ajv nos presets",
+      "description": "Inventário técnico 7: Paridade Python × Ajv nos presets",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P3",
+      "status": "validated",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "tools/studio_presets.py:1-8,31,165 consome o contrato TS, não reimplementa; paridade TS×Ajv em platform/tests/contracts/* [medido: sem dois validadores em conflito para presets]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-08 A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "sourceId": "E.8",
+      "title": "A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "description": "Inventário técnico 8: A-09: sem teste de paridade do tenant_validator Python × Ajv",
+      "goal": "paridade entre camadas não comprovada",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "docs/contexto/PROXIMOS-PASSOS.md:103; zero ocorrências de 'ajv' em tools/tests/test_* que citem tenant_validator [medido]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "paridade entre camadas não comprovada"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-09 Validação de caminhos de mídia (path escape)",
+      "sourceId": "E.9",
+      "title": "Validação de caminhos de mídia (path escape)",
+      "description": "Inventário técnico 9: Validação de caminhos de mídia (path escape)",
+      "goal": "contrato ausente na main",
+      "priority": "P1",
+      "status": "validated",
+      "dependencies": [
+        "Q03 — U Git, commits e PR Draft"
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "platform/src/preset-media-verify.ts:240-256 (lstatSync por componente), PRESET_MEDIA_FILE_MISSING/NOT_REGULAR_FILE — só na r42"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "contrato ausente na main"
+      ],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-10 Validação de URLs (SSRF)",
+      "sourceId": "E.10",
+      "title": "Validação de URLs (SSRF)",
+      "description": "Inventário técnico 10: Validação de URLs (SSRF)",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "evidence": [
+        "platform/src/relative-path.ts:25,96-100 + platform/tests/path-url-validation.test.ts:103-128; três desvios Ajv×TS declarados em :1-9"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-11 Isolamento multi-tenant na camada preset",
+      "sourceId": "E.11",
+      "title": "Isolamento multi-tenant na camada preset",
+      "description": "Inventário técnico 11: Isolamento multi-tenant na camada preset",
+      "goal": "não integrado na main",
+      "priority": "P1",
+      "status": "validated",
+      "dependencies": [
+        "Q03 — U Git, commits e PR Draft"
+      ],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "platform/src/validate-preset.ts:876,997,1000 + tools/studio_presets.py:837 + tools/tests/test_studio_preset_identity.py:92 — só na r42"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "não integrado na main"
+      ],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-12 Junction/symlink em diagnostic_path sem teste",
+      "sourceId": "E.12",
+      "title": "Junction/symlink em diagnostic_path sem teste",
+      "description": "Inventário técnico 12: Junction/symlink em diagnostic_path sem teste",
+      "goal": "recomendação 5 da I-015 não executada",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "cobertura de junction só na camada preset (platform/tests/preset-media-verify.test.ts:209, preset-integrity.test.ts:390); sem teste de junction para diagnostic_path (tools/tests/test_render_hyperframes.py:51-61 cobre só symlink)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "recomendação 5 da I-015 não executada"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-13 Códigos estáveis de falha incompletos no render",
+      "sourceId": "E.13",
+      "title": "Códigos estáveis de falha incompletos no render",
+      "description": "Inventário técnico 13: Códigos estáveis de falha incompletos no render",
+      "goal": "máquina não distingue causa de falha no caminho de render",
+      "priority": "P1",
+      "status": "partial",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "40+ códigos PRESET_* em platform/src/validate-preset.ts; mas tools/produce_video.py:689-698 emite failureCode: null"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "máquina não distingue causa de falha no caminho de render"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-14 A-04: JPEG nomeado .png passa na validação de mídia",
+      "sourceId": "E.14",
+      "title": "A-04: JPEG nomeado .png passa na validação de mídia",
+      "description": "Inventário técnico 14: A-04: JPEG nomeado .png passa na validação de mídia",
+      "goal": "validador mais permissivo que o contrato",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "platform/src/preset-media-verify.ts:275-283 calcula realType e nunca o compara à extensão; platform/src/preset-contract.ts:101-104 aceita ['.png','.jpg','.jpeg','.webp']"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "validador mais permissivo que o contrato"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-15 REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "sourceId": "E.15",
+      "title": "REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "description": "Inventário técnico 15: REQUIRE_RENDER não é encaminhado pelo run_tests",
+      "goal": "gate local pode reportar ok com exportação pulada",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "lido por tools/tests/test_multi_format.py:31, test_produce_video.py:56, test_campaign_proof.py:218; fixado em .github/workflows/local-render-validation.yml:174; tools/run_tests.py não define nem encaminha (só :27,:334) [medido]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "gate local pode reportar ok com exportação pulada"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-16 Runner não reporta motivo dos skips",
+      "sourceId": "E.16",
+      "title": "Runner não reporta motivo dos skips",
+      "description": "Inventário técnico 16: Runner não reporta motivo dos skips",
+      "goal": "gate não prova quais casos não rodaram",
+      "priority": "P2",
+      "status": "partial",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "tools/run_tests.py:190,282 sem skipReasons; docs/governanca/CI-E-PRS.md:106 alega '0 skips'"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "gate não prova quais casos não rodaram"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-17 Testes com estado global da estação",
+      "sourceId": "E.17",
+      "title": "Testes com estado global da estação",
+      "description": "Inventário técnico 17: Testes com estado global da estação",
+      "goal": "viola a regra de armazenamento do AGENTS.md e impede paralelismo",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "tools/tests/test_studio_templates.py:94 opera na loja real; 8 portas fixas; 13 arquivos platform/tests/*.test.ts usam os.tmpdir() fora de <RAIZ>"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "viola a regra de armazenamento do AGENTS.md e impede paralelismo"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-18 Regressões da pilha de preset só na branch",
+      "sourceId": "E.18",
+      "title": "Regressões da pilha de preset só na branch",
+      "description": "Inventário técnico 18: Regressões da pilha de preset só na branch",
+      "goal": "main não protege o contrato de identidade de trabalho",
+      "priority": "P1",
+      "status": "partial",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "test_studio_queue_finalization.py:1 (main), test_tenant_contracts.py:174-199 (allowlist), test_studio_preset_identity.py:41-169 (só r42)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "main não protege o contrato de identidade de trabalho"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-19 Allowlist de hashes diverge entre refs",
+      "sourceId": "E.19",
+      "title": "Allowlist de hashes diverge entre refs",
+      "description": "Inventário técnico 19: Allowlist de hashes diverge entre refs",
+      "goal": "integrar a r42 sem o guardrails.json correspondente quebra o gate",
+      "priority": "P0",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "4 hashes em tools/tests/test_tenant_contracts.py:174-181 e tenants/marca-salao/guardrails.json na origin/main; 5 na r42 (adicionou 5496f905ff6f…) [medido]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "integrar a r42 sem o guardrails.json correspondente quebra o gate"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-20 Proteção da main sem nenhum required check",
+      "sourceId": "E.20",
+      "title": "Proteção da main sem nenhum required check",
+      "description": "Inventário técnico 20: Proteção da main sem nenhum required check",
+      "goal": "nada impede merge sem CI verde",
+      "priority": "P1",
+      "status": "needs_human",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "gh api .../branches/main/protection → enforce_admins=true e sem required_status_checks [medido 07/12]"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "nada impede merge sem CI verde"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-21 HyperFrames virou motor default, não opt-in",
+      "sourceId": "E.21",
+      "title": "HyperFrames virou motor default, não opt-in",
+      "description": "Inventário técnico 21: HyperFrames virou motor default, não opt-in",
+      "goal": "trabalho novo cai em hyperframes sem pedido explícito",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "tools/video_studio.py:798-800 (DEFAULT='ffmpeg', PREFERRED='hyperframes'), :2061-2064 (tenant_hyperframes_ready → default), :824-837; decisão docs/decisoes/MKT-VIDEO-003"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "trabalho novo cai em hyperframes sem pedido explícito"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-22 Resolução de FFmpeg em worktree",
+      "sourceId": "E.22",
+      "title": "Resolução de FFmpeg em worktree",
+      "description": "Inventário técnico 22: Resolução de FFmpeg em worktree",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P2",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "evidence": [
+        "tools/render_local.py:212-234 consulta <root>/.workspace/tools/ffmpeg e a raiz principal via bootstrap_ffmpeg._resolve_main_root (:224)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-23 VIDEO CLEAN (--clean) com -an",
+      "sourceId": "E.23",
+      "title": "VIDEO CLEAN (--clean) com -an",
+      "description": "Inventário técnico 23: VIDEO CLEAN (--clean) com -an",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P0",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "evidence": [
+        "tools/produce_video.py:610, render_pipeline.py:982, render_local.py:919/680, studio_queue.py:1749; testes test_render_pipeline.py:1170-1196 e test_build_video.py:176-205"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-24 Narração fora de 04-legendas no fluxo de preset",
+      "sourceId": "E.24",
+      "title": "Narração fora de 04-legendas no fluxo de preset",
+      "description": "Inventário técnico 24: Narração fora de 04-legendas no fluxo de preset",
+      "goal": "diverge da redação da regra no AGENTS.md",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "obrigatória no HF (tools/render_hyperframes.py:298-304); no fluxo preset vai para o diretório do trabalho (tools/studio_presets.py:654,675)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "diverge da redação da regra no AGENTS.md"
+      ],
+      "auditEstado": "partial",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-25 Manifestos de entrega",
+      "sourceId": "E.25",
+      "title": "Manifestos de entrega",
+      "description": "Inventário técnico 25: Manifestos de entrega",
+      "goal": "sem impacto pendente identificado",
+      "priority": "P1",
+      "status": "completed",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "já integrado em origin/main com teste"
+      ],
+      "evidence": [
+        "tools/render_pipeline.py:124,575; render_hyperframes.py:288; consumo em studio_queue.py:1432 e studio_work_backup.py:453-457; vínculo motor↔manifesto testado na r42 (29ff4ce)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [],
+      "auditEstado": "ja-corrigido",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-26 Render não interativo não homologado",
+      "sourceId": "E.26",
+      "title": "Render não interativo não homologado",
+      "description": "Inventário técnico 26: Render não interativo não homologado",
+      "goal": "sem garantia de headless em CI/serviço",
+      "priority": "P1",
+      "status": "needs_human",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "só comprovado em sessão desktop interativa: docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md §R1; docs/contexto/PROXIMOS-PASSOS.md:38; runbook docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "sem garantia de headless em CI/serviço"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-27 Exportação multiformato fora do contrato de preset",
+      "sourceId": "E.27",
+      "title": "Exportação multiformato fora do contrato de preset",
+      "description": "Inventário técnico 27: Exportação multiformato fora do contrato de preset",
+      "goal": "carrossel/feed quadrado fora do contrato",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "máx. 3 perfis (platform/src/preset-contract.ts:164), só 3 verticais de vídeo homologados (:60-64), mídia de entrada .mp4/.mov (:103)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "carrossel/feed quadrado fora do contrato"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-28 Docs de governança divergem das faixas de teste",
+      "sourceId": "E.28",
+      "title": "Docs de governança divergem das faixas de teste",
+      "description": "Inventário técnico 28: Docs de governança divergem das faixas de teste",
+      "goal": "docs não servem como lista de trabalho confiável",
+      "priority": "P1",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "docs/governanca/CI-E-PRS.md:23 (main local) declara smoke 25/fast 29/render 22/all 51; origin/main:37 declara smoke 29/fast 33; teste real na origin/main é test_31_fast_preserva_34_modulos_e_smoke_30 (tools/tests/test_run_tests.py:481-492); docs/contexto/ESTADO-ATUAL.md:3 fixa base 8cfaea8 com origin/main em 6568f5f"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "docs não servem como lista de trabalho confiável"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-29 Caminhos literais de máquina em docs versionados",
+      "sourceId": "E.29",
+      "title": "Caminhos literais de máquina em docs versionados",
+      "description": "Inventário técnico 29: Caminhos literais de máquina em docs versionados",
+      "goal": "viola 'documento versionado não fixa caminho de máquina'",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        ".workspace/devlogs/etapa5-agente3.md:7,136,140; etapa5-agente9.md:7; contexto_projeto.md:940,1213,1416; 02-reels-shorts/ns-001-.../resultado-03/RELATORIO.md:70 (C:/Users/Loja/...)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "autonomous",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "viola 'documento versionado não fixa caminho de máquina'"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-30 19 arquivos versionados dentro de .workspace/",
+      "sourceId": "E.30",
+      "title": "19 arquivos versionados dentro de .workspace/",
+      "description": "Inventário técnico 30: 19 arquivos versionados dentro de .workspace/",
+      "goal": "tensão com a regra de que .workspace/ não sincroniza",
+      "priority": "P3",
+      "status": "needs_human",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "[medido] .workspace/devlogs/etapa5-agente*.md e etapa6-agente*.md rastreados em ambas as refs — exceção documentada em docs/governanca/CI-E-PRS.md:140 (tools/devlog_sync.py)"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "tensão com a regra de que .workspace/ não sincroniza"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-31 Evidências locais não sincronizadas",
+      "sourceId": "E.31",
+      "title": "Evidências locais não sincronizadas",
+      "description": "Inventário técnico 31: Evidências locais não sincronizadas",
+      "goal": "entrega existe só nesta máquina",
+      "priority": "P2",
+      "status": "pending",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "[medido] 04-legendas/ns001_roteiro_001_v2*_studio_bella{.srt,_narracao.txt} e 02-reels-shorts/.../editorial-v2/ estão untracked nesta estação; skills-lock.json idem"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "entrega existe só nesta máquina"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    },
+    {
+      "id": "BK-32 NS-001: pendências comerciais do resultado-03",
+      "sourceId": "E.32",
+      "title": "NS-001: pendências comerciais do resultado-03",
+      "description": "Inventário técnico 32: NS-001: pendências comerciais do resultado-03",
+      "goal": "nada automatizável sem decisão do titular",
+      "priority": "P1",
+      "status": "needs_human",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "evidência de correção versionada e executável em origin/main"
+      ],
+      "evidence": [
+        "02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md:11,15-17,50-53,80,91-92 — revisão humana pendente, CTA reprovado no teste renderizado, UTMs aguardando aprovação, publicação não feita"
+      ],
+      "requiredTests": [
+        "python tools/run_tests.py --fast"
+      ],
+      "ownership": "automation",
+      "authorization": "proposed",
+      "suggestedAuthorization": "needs-holder-approval",
+      "authorizationNote": "importado da auditoria como CANDIDATO; só vira trabalho de automação quando o titular mover authorization para mission:qoder03 (não inferir aprovação do inventário)",
+      "attempts": [],
+      "blocker": null,
+      "impact": [
+        "nada automatizável sem decisão do titular"
+      ],
+      "auditEstado": "aberto",
+      "lane": "backlog-tecnico",
+      "lastUpdatedUtc": "2026-12-07T16:48:54Z"
+    }
+  ]
+}

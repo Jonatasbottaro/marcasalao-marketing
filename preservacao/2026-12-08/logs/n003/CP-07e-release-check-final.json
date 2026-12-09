@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "root": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/n003",
+  "skipTs": true,
+  "fullTests": false,
+  "smokeTests": false,
+  "gates": [
+    {
+      "id": "higiene_git",
+      "name": "Higiene Git e autoPublish",
+      "status": "ok",
+      "detail": {
+        "ok": true,
+        "trackedMedia": [],
+        "unignoredMedia": [],
+        "trackedSnapshots": [],
+        "autoPublishTrue": [],
+        "problems": []
+      }
+    },
+    {
+      "id": "typescript",
+      "name": "Build e testes TypeScript (platform)",
+      "status": "skipped"
+    },
+    {
+      "id": "tenant_validator",
+      "name": "Contratos multi-tenant (5 tenants)",
+      "status": "ok",
+      "detail": {
+        "ok": true,
+        "returncode": 0,
+        "report": {
+          "tenants": 5
+        }
+      }
+    },
+    {
+      "id": "editorial_qa",
+      "name": "Qualidade editorial (14 campanhas, 7 lentes)",
+      "status": "ok",
+      "detail": {
+        "ok": true,
+        "returncode": 0,
+        "report": {
+          "checks": {
+            "ok": 7,
+            "warn": 0,
+            "fail": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "workspace_doctor",
+      "name": "Saude do workspace",
+      "status": "fail",
+      "code": "WORKSPACE_DOCTOR",
+      "message": "workspace_doctor reprovou",
+      "details": [
+        "        \"tools\",",
+        "        \"devlogs\",",
+        "        \"aprovacoes-titular.json\"",
+        "      ]",
+        "    }",
+        "  },",
+        "  \"cleaned\": []",
+        "}"
+      ]
+    }
+  ],
+  "totalGates": 9,
+  "passedGates": 4
+}

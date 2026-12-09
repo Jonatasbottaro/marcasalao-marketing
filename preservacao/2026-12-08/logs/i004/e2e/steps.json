@@ -1,0 +1,390 @@
+[
+ {
+  "step": "01-servidor",
+  "ok": true,
+  "detail": {
+   "http": 200,
+   "keys": [
+    "ok",
+    "readiness"
+   ]
+  },
+  "ts": "2026-12-02T18:33:24Z"
+ },
+ {
+  "step": "02-tenants",
+  "ok": true,
+  "detail": {
+   "ids": [
+    "clinica-vital",
+    "estudio-flow",
+    "marca-salao",
+    "meu-salao",
+    "multitrack-hub"
+   ],
+   "marcaSalaoHfReady": true,
+   "reason": null
+  },
+  "ts": "2026-12-02T18:33:24Z"
+ },
+ {
+  "step": "02-tenant-ativo",
+  "ok": true,
+  "detail": "marca-salao",
+  "ts": "2026-12-02T18:33:25Z"
+ },
+ {
+  "step": "03-work-criado",
+  "ok": true,
+  "detail": {
+   "workId": "i004-e2e-hf-native",
+   "project": "platform/examples/projects/marca-salao-social.project.json"
+  },
+  "ts": "2026-12-02T18:33:27Z"
+ },
+ {
+  "step": "03-paths",
+  "ok": true,
+  "detail": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes",
+  "ts": "2026-12-02T18:33:27Z"
+ },
+ {
+  "step": "04-runtime-pronto",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "version": "0.9.103",
+   "reason": null
+  },
+  "ts": "2026-12-02T18:33:27Z"
+ },
+ {
+  "step": "04-renderer-hf",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "work": {
+    "schemaVersion": 1,
+    "id": "i004-e2e-hf-native",
+    "name": "I-004 E2E HF nativo",
+    "project": "platform/examples/projects/marca-salao-social.project.json",
+    "projectId": "marca-salao",
+    "tenantId": "marca-salao",
+    "autoPublish": false,
+    "captionsMode": "burned",
+    "renderer": {
+     "adapter": "hyperframes",
+     "mode": "native",
+     "nativeProject": "renderers/hyperframes/compositions/marca-salao/ns001-hf-v1"
+    },
+    "brand": {
+     "brandName": "Marca Salão",
+     "monogram": "MS",
+     "palette": {
+      "primary": "#F5C107",
+      "secondary": "#4F8CFF",
+      "accent": "#28B463",
+      "background": "#121620",
+      "surface": "#222C40",
+      "textPrimary": "#F5F7FA",
+      "textMuted": "#B4C0D2"
+     },
+     "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "bold"
+     },
+     "uiLabels": {
+      "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+      "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+      "publicRouteFallback": "/booking/[salonId]",
+      "managerRouteFallback": "/gestor/agenda",
+      "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+      "itemUnitLabel": "atendimento",
+      "customerLabel": "Cliente"
+     },
+     "visualStyle": {
+      "schemaVersion": 1,
+      "id": "marca-salao-brand",
+      "title": {
+       "textColor": "#F5F7FA",
+       "outlineColor": "#121620",
+       "fontSize": 44,
+       "marginTop": 170,
+       "marginHorizontal": 70
+      }
+     }
+    },
+    "createdAt": "2026-12-02T18:33:25Z",
+    "updatedAt": "2026-12-02T18:33:30Z",
+    "paths": {
+     "workDir": ".workspace/studio/works/i004-e2e-hf-native",
+     "workFile": ".workspace/studio/works/i004-e2e-hf-native/work.json",
+     "mediaDir": ".workspace/studio/works/i004-e2e-hf-native/media",
+     "videoDraft": ".workspace/studio/works/i004-e2e-hf-native/drafts/video.request.json",
+     "carouselDraft": ".workspace/studio/works/i004-e2e-hf-native/drafts/carousel.request.json",
+     "motionPlan": ".workspace/studio/works/i004-e2e-hf-native/drafts/motion.plan.json",
+     "editorialFile": ".workspace/studio/works/i004-e2e-hf-native/editorial.json",
+     "reviewStateFile": ".workspace/studio/works/i004-e2e-hf-native/review-state.json",
+     "planningFile": ".workspace/studio/works/i004-e2e-hf-native/planning.json",
+     "mediaLibraryFile": ".workspace/studio/works/i004-e2e-hf-native/media-library.json",
+     "videoRequestsFile": ".workspace/studio/works/i004-e2e-hf-native/video-requests.json",
+     "videoDeliveryDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/video",
+     "carouselDeliveryDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/carousel",
+     "motionDeliveryDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/motion",
+     "hyperframesDeliveryDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes",
+     "packageDeliveryDir": ".workspace/studio/works/i004-e2e-hf-native/deliveries/package"
+    }
+   }
+  },
+  "ts": "2026-12-02T18:33:30Z"
+ },
+ {
+  "step": "05-preflight",
+  "ok": true,
+  "detail": "{\"ok\": true, \"schemaVersion\": 1, \"ready\": true, \"items\": [{\"workId\": \"i004-e2e-hf-native\", \"workTitle\": \"I-004 E2E HF nativo\", \"project\": \"platform/examples/projects/marca-salao-social.project.json\", \"modality\": \"hyperframes\", \"profileId\": \"instagram",
+  "ts": "2026-12-02T18:33:39Z"
+ },
+ {
+  "step": "05-preview-check",
+  "ok": true,
+  "detail": "{\"ok\": true, \"returncode\": 0, \"verdict\": {\"ok\": true, \"adapter\": \"hyperframes\", \"caseId\": \"i004-e2e-hf-native-video-instagram-reels-video\", \"profileId\": \"instagram-reels-video\", \"rendered\": false, \"workdir\": \"C:\\\\Users\\\\Usuario\\\\Documents\\\\GitHub\\\\ma",
+  "ts": "2026-12-02T18:34:22Z"
+ },
+ {
+  "step": "06-enfileirado",
+  "ok": true,
+  "detail": {
+   "batchId": "batch-7f2e03052c",
+   "itemId": "item-427a1319f6"
+  },
+  "ts": "2026-12-02T18:34:24Z"
+ },
+ {
+  "step": "07-fila-concluida",
+  "ok": true,
+  "detail": {
+   "status": "completed",
+   "errorCode": null,
+   "errorMessage": ""
+  },
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "08-logs",
+  "ok": true,
+  "detail": {
+   "logKeys": [
+    "outputDir",
+    "errorCode",
+    "errorMessage"
+   ],
+   "attemptId": null
+  },
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "09-manifesto-presente",
+  "ok": true,
+  "detail": [
+   "instagram-reels-video"
+  ],
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "10-renderer-manifesto",
+  "ok": true,
+  "detail": {
+   "adapter": "hyperframes",
+   "engine": "hyperframes",
+   "version": "0.9.103"
+  },
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "10-captions-clean",
+  "ok": true,
+  "detail": "clean",
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "10-mp4-existe",
+  "ok": true,
+  "detail": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\i004-e2e\\.workspace/studio/works/i004-e2e-hf-native/deliveries/hyperframes\\instagram-reels-video\\execution-v1-69d6d017092f1e90c509f61e15b75943f03185bece95bb27a87f7b8156530a75-primary-output.mp4",
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "11-video-clean",
+  "ok": true,
+  "detail": {
+   "audio": 0,
+   "video": 1,
+   "geometry": [
+    1080,
+    1920
+   ],
+   "duration": "22.000000"
+  },
+  "ts": "2026-12-02T18:36:46Z"
+ },
+ {
+  "step": "12-work2-renderer",
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "work": {
+    "schemaVersion": 1,
+    "id": "i004-e2e-hf-falha",
+    "name": "I-004 E2E falha controlada",
+    "project": "platform/examples/projects/marca-salao-social.project.json",
+    "projectId": "marca-salao",
+    "tenantId": "marca-salao",
+    "autoPublish": false,
+    "captionsMode": "burned",
+    "renderer": {
+     "adapter": "hyperframes",
+     "mode": "native",
+     "nativeProject": ".workspace/tmp/i004-e2e/native-copy"
+    },
+    "brand": {
+     "brandName": "Marca Salão",
+     "monogram": "MS",
+     "palette": {
+      "primary": "#F5C107",
+      "secondary": "#4F8CFF",
+      "accent": "#28B463",
+      "background": "#121620",
+      "surface": "#222C40",
+      "textPrimary": "#F5F7FA",
+      "textMuted": "#B4C0D2"
+     },
+     "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "bold"
+     },
+     "uiLabels": {
+      "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+      "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+      "publicRouteFallback": "/booking/[salonId]",
+      "managerRouteFallback": "/gestor/agenda",
+      "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+      "itemUnitLabel": "atendimento",
+      "customerLabel": "Cliente"
+     },
+     "visualStyle": {
+      "schemaVersion": 1,
+      "id": "marca-salao-brand",
+      "title": {
+       "textColor": "#F5F7FA",
+       "outlineColor": "#121620",
+       "fontSize": 44,
+       "marginTop": 170,
+       "marginHorizontal": 70
+      }
+     }
+    },
+    "createdAt": "2026-12-02T18:36:47Z",
+    "updatedAt": "2026-12-02T18:36:50Z",
+    "paths": {
+     "workDir": ".workspace/studio/works/i004-e2e-hf-falha",
+     "workFile": ".workspace/studio/works/i004-e2e-hf-falha/work.json",
+     "mediaDir": ".workspace/studio/works/i004-e2e-hf-falha/media",
+     "videoDraft": ".workspace/studio/works/i004-e2e-hf-falha/drafts/video.request.json",
+     "carouselDraft": ".workspace/studio/works/i004-e2e-hf-falha/drafts/carousel.request.json",
+     "motionPlan": ".workspace/studio/works/i004-e2e-hf-falha/drafts/motion.plan.json",
+     "editorialFile": ".workspace/studio/works/i004-e2e-hf-falha/editorial.json",
+     "reviewStateFile": ".workspace/studio/works/i004-e2e-hf-falha/review-state.json",
+     "planningFile": ".workspace/studio/works/i004-e2e-hf-falha/planning.json",
+     "mediaLibraryFile": ".workspace/studio/works/i004-e2e-hf-falha/media-library.json",
+     "videoRequestsFile": ".workspace/studio/works/i004-e2e-hf-falha/video-requests.json",
+     "videoDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/video",
+     "carouselDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/carousel",
+     "motionDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/motion",
+     "hyperframesDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/hyperframes",
+     "packageDeliveryDir": ".workspace/studio/works/i004-e2e-hf-falha/deliveries/package"
+    }
+   }
+  },
+  "ts": "2026-12-02T18:36:50Z"
+ },
+ {
+  "step": "12-falha-estruturada",
+  "ok": true,
+  "detail": {
+   "status": "failed",
+   "errorCode": "EXPORT_FAILED",
+   "canUseCurrent": false,
+   "errorMessage": "NATIVE_PROJECT_HASH_NOT_ALLOWED: adaptador HyperFrames falhou (codigo 3)"
+  },
+  "ts": "2026-12-02T18:36:58Z"
+ },
+ {
+  "step": "14-sem-fallback",
+  "ok": true,
+  "detail": {
+   "hfDelivery": false,
+   "ffmpegDelivery": false
+  },
+  "ts": "2026-12-02T18:36:58Z"
+ },
+ {
+  "step": "13-retry-conflito",
+  "ok": true,
+  "detail": {
+   "http": 409,
+   "code": "NATIVE_PROJECT_DIVERGENCE",
+   "canUseCurrent": true
+  },
+  "ts": "2026-12-02T18:36:59Z"
+ },
+ {
+  "step": "13-retry-aceito",
+  "ok": true,
+  "detail": "queued",
+  "ts": "2026-12-02T18:37:01Z"
+ },
+ {
+  "step": "13-recuperado-via-restart",
+  "ok": true,
+  "detail": {
+   "status": "completed",
+   "deliveryVersionId": "hyperframes-instagram-reels-video-v1-f7074e7b",
+   "finishedAt": "2026-12-02T18:55:53Z",
+   "metodo": "recover_on_startup apos reinicio do servidor isolado; o item ficou preso em running sem reconciliacao em processo (defeito registrado em defeito-fila/README.md)"
+  },
+  "ts": "2026-12-02T18:56:20Z"
+ },
+ {
+  "step": "13-manifesto2",
+  "ok": true,
+  "detail": {
+   "renderer": "hyperframes 0.9.103",
+   "profileId": "instagram-reels-video"
+  },
+  "ts": "2026-12-02T18:56:20Z"
+ },
+ {
+  "step": "13-video-clean2",
+  "ok": true,
+  "detail": {
+   "video": 1,
+   "audio": 0,
+   "geometry": "1080x1920",
+   "duration": "22.0",
+   "codec": "h264"
+  },
+  "ts": "2026-12-02T18:56:20Z"
+ },
+ {
+  "step": "15-revisao",
+  "ok": true,
+  "detail": {
+   "pieceKey": "hyperframes:instagram-reels-video",
+   "status": "pending_review",
+   "selectedInDraft": true,
+   "deliveryVersionId": "hyperframes-instagram-reels-video-v1-d1b66e03"
+  },
+  "ts": "2026-12-02T18:56:20Z"
+ }
+]

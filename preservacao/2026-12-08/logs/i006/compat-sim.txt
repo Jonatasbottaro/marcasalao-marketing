@@ -1,0 +1,31 @@
+base sim=0899ac7
+===== + #46 fa015939d =====
+  resultado: LIMPO | HEAD=85f457a | arquivos_vs_anterior=6
+===== + #47 68761d8b4 =====
+Auto-merging tools/tests/test_tenant_contracts.py
+  resultado: LIMPO | HEAD=af27f65 | arquivos_vs_anterior=30
+===== + #49 c583763f5 =====
+  resultado: LIMPO | HEAD=7c07539 | arquivos_vs_anterior=27
+=== doc conflicts? ===
+7c07539 sim I-006: 0899ac7 + PR #49
+af27f65 sim I-006: 0899ac7 + PR #47
+85f457a sim I-006: 0899ac7 + PR #46
+c583763 docs(ns001): registra aprovacao do titular e adiamento da cena 3 para a v1.2
+920e6ee fix(ns001): bytes canonicos do vendor JS da HF v1.1 e hash estavel entre estacoes
+a03d7ed docs(ns001): relatorio de revisao visual da HF v1.1 e corpo da Draft PR
+5d5338e test(ns001): pedido de producao da HF v1.1 e hash na allowlist nativa
+380abef feat(ns001): sidecars de motion da HF v1.1
+85a1626 feat(ns001): assets de evidencia e proveniencia da HF v1.1
+942251c feat(ns001): composicao HF v1.1 com superficies de evidencia e hierarquia vertical
+68761d8 docs(hf006): registra causa raiz EOL do gate ubuntu, fix b92c6e1 e evidencia RED/GREEN
+b92c6e1 fix(hf006): bytes canonicos do vendor JS do NS-001 para hash nativo estavel entre estacoes
+58b3baf docs(hf006): registra reprovacao do gate CI unit_tests, fix do pin e reexecucao fast 495/495
+270f902 fix(hf006): atualiza pin reviewed da allowlist nativa no test_05b (terceiro hash NS-001 HF v1)
+6c31866 docs(hf006): registra PRs Draft #46 (Trilha A) e #47 (Trilha B) e evidencia dos gates
+bf8184e docs(hf006): secoes H-R do relatorio, handoff versionado e indices da migracao
+acd6da1 test(hf006): pin G7 do projeto nativo NS-001 HF v1 na allowlist do tenant
+a058e76 feat(hf006): composicao nativa NS-001 HF v1 (HyperFrames) com pedido e allowlist
+fa01593 docs(hf006): secoes F/G do relatorio — implementacoes da Trilha A e estado do Studio/fila
+a856e27 HF-006-B: testes do roteamento de motor e da versao do renderer
+134b822 HF-006-B: roteamento explicito de motor no CLI e versao do renderer no manifesto
+96cc4dd docs(hf006): auditoria do pipeline, explicacao da divergencia NS-001 e matriz reconciliada

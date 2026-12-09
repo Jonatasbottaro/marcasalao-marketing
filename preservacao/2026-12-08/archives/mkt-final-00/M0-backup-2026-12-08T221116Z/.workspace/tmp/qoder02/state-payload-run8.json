@@ -1,0 +1,28 @@
+{
+  "ownerSessionId": "d8804254-af6a-45af-bc14-6303345c1a74",
+  "ownerRunId": "42f9e215-3c8b-439c-b7b7-42623756ab35",
+  "branch": "feat/r42-presets-comerciais",
+  "head": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+  "worktree": ".workspace/worktrees/r42",
+  "taskId": "none",
+  "attemptId": "1",
+  "outcome": "blocked",
+  "changedFiles": [
+    ".workspace/logs/qoder-foundation/runs/2026-12-08T0748Z-nada-a-fazer.md",
+    ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md",
+    ".workspace/tmp/qoder02/domain-check-run8.json",
+    ".workspace/tmp/qoder02/lock-acquire-run8.json",
+    ".workspace/tmp/qoder02/backlog-next-run8.json"
+  ],
+  "testsRun": [],
+  "evidence": [
+    ".workspace/logs/qoder-foundation/runs/2026-12-08T0748Z-nada-a-fazer.md",
+    ".workspace/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md",
+    ".workspace/tmp/qoder02/domain-check-run8.json",
+    ".workspace/tmp/qoder02/lock-acquire-run8.json",
+    ".workspace/tmp/qoder02/backlog-next-run8.json"
+  ],
+  "partialWork": "Exec8: nenhum trabalho de fila eleito. backlog-next devolveu NO_ELIGIBLE_WORK com counts identicos aos runs 3, 5 e 7 (6 completed / 2 awaiting_validation / 6 partial / 6 needs_human / 1 blocked / 18 pending / 4 validated), e breaker-status seguiu CLOSED opens 0. Zero novidade medida desde o run 7: git log --since=2026-12-08T05:49Z vazio, HEAD r42 1b2cdbe, BACKLOG.json intacto desde 22:15:06Z, origin/main 6568f5f, main local 252 atras. As 4 alteracoes locais preexistentes da worktree foram conferidas e preservadas sem commit (+31/-0 em platform/src/preset-media-verify.ts e platform/tests/preset-media-verify.test.ts; tools/ci_studio_preset_flow_ui_proof.py e tools/ci_studio_preset_negative_proof.py nao rastreados): continua validacao de estacao, nao integracao. Nenhum teste executado, nenhum render, nenhum navegador, nenhuma transicao de backlog. gate-check CLEAR com atestacao att-3c9179cc valida ate 08/12 21:11:58Z; domain-check CLEAR blockingCount 0; qoder_cron ausente (sondagem unica, nenhuma flag --old-job passada); nenhuma porta em escuta; nenhuma sessao running. O documento unico BLOQUEIO-SISTEMICO.md do run 5 foi apenas acrescido de confirmacoes (exec7, exec8), sem duplicar arquivo nem alterar as opcoes A/B/C. Rótulos: o resultado do relatorio e CIRCUIT_OPEN pelo gatilho da secao 11 (2a confirmacao consecutiva da mesma causa, medido); o circuit.state da ferramenta permanece CLOSED opens 0 (medido) porque fingerprint() digere relevantState e torna threshold 2 inalcancavel, lacuna reportada pelo run 7. lockReleased=false neste payload porque o checkpoint e gravado sob posse viva da trava; a liberacao ocorre logo depois e o resultado consta do history-append.",
+  "nextEligible": null,
+  "lockReleased": false
+}

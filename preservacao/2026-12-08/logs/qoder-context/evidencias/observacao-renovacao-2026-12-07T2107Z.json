@@ -1,0 +1,67 @@
+{
+  "schema": "qoder-context/renewal-observation@1",
+  "observedAtUtc": "2026-12-07T21:07:40Z",
+  "observer": {
+    "sessionId": "30051992-5fc6-4e1f-918b-e375f352f681",
+    "host": "Escritorio",
+    "role": "supervisor-interativo",
+    "mission": "QODER-05"
+  },
+  "tool": "qoder_cron list",
+  "toolAvailableInThisEnvironment": true,
+  "measured": {
+    "oldAutomation": {
+      "id": "5d018f81-f900-4e98-92f3-77791a119f64",
+      "name": "R4.2 — driver de presets comerciais (a cada 1h)",
+      "enabled": false,
+      "pauseReason": "manual",
+      "runningAt": null,
+      "nextRunAt": null,
+      "revision": 3,
+      "expiresAt": null,
+      "lastRunAt": 1796656200018,
+      "lastRunStatus": "succeeded"
+    },
+    "developmentAgent": {
+      "id": "83157160-3b31-4121-8ed6-71270fcf8f30",
+      "name": "Marca Salão Marketing — QODER-03 Development",
+      "enabled": true,
+      "runningAt": null,
+      "nextRunAt": 1796679603000,
+      "nextRunAtUtc": "2026-12-07T21:40:03Z",
+      "lastRunAt": 1796674713081,
+      "lastRunAtUtc": "2026-12-07T20:18:33Z",
+      "lastRunStatus": "succeeded",
+      "lastDurationMs": 1703418,
+      "revision": 2,
+      "expiresAt": 1797270003000,
+      "expiresAtUtc": "2026-12-14T17:40:03Z",
+      "permissionMode": "auto",
+      "outputMode": "independent",
+      "model": "efficient",
+      "workspaceId": "0df45163-cebc-45cc-909b-660e4196bc94",
+      "cwd": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing"
+    }
+  },
+  "environmentSimultaneity": {
+    "lockRoot": ".workspace/tmp/qoder02",
+    "lockFiles": ["RUN.lock.guard"],
+    "runLockPresent": false,
+    "studioPortsListening": [],
+    "pythonProcesses": 0,
+    "conclusion": "Nenhum executor ativo no momento da observacao; renovacao sem concorrencia."
+  },
+  "previousAttestation": {
+    "attestationId": "att-00bee9b9571f10bfe86a0f5c",
+    "observedAtUtc": "2026-12-07T20:11:41.787Z",
+    "validUntilUtc": "2026-12-08T20:11:41Z",
+    "integrityHash": "ae38099a55b09aa8d2d9b6f8eee365b5e1e661399b55cdf7f7bc8d6c22ff3560",
+    "statusBeforeRenewal": "AINDA VALIDA (renovacao anticípada, nao por vencimento)"
+  },
+  "limits": {
+    "validityHoursRequested": 24,
+    "attestationMaxHoursInCode": 24,
+    "neverBeyondJobExpiry": true,
+    "integrityHashMeaning": "detecta corrupcao; nao e assinatura digital"
+  }
+}

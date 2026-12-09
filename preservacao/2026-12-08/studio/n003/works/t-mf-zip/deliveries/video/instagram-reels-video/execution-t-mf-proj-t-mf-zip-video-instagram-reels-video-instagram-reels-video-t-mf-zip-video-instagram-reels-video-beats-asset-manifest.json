@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "t-mf-zip-video-instagram-reels-video",
+  "packageId": "execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats",
+  "assets": [
+    {
+      "id": "asset-abertura",
+      "type": "image",
+      "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+      "bytes": 10185,
+      "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "asset-agenda",
+      "type": "image",
+      "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+      "bytes": 5549,
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "cena-abertura",
+      "assetId": "asset-abertura"
+    },
+    {
+      "beatId": "cena-prova",
+      "assetId": "asset-agenda"
+    }
+  ]
+}

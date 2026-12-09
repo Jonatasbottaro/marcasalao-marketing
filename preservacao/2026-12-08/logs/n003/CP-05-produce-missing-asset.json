@@ -1,0 +1,17 @@
+{
+  "status": "partial",
+  "requestId": "multitrack-hub-motion-demo",
+  "outputDir": ".workspace/tmp/pvtmp/out2",
+  "index": ".workspace/tmp/pvtmp/out2/index.json",
+  "overallStatus": "partial",
+  "profiles": [
+    {
+      "profileId": "instagram-reels-video",
+      "caseId": "multitrack-hub-motion-demo-instagram-reels-video",
+      "status": "failed",
+      "failureCode": null,
+      "errors": [],
+      "error": "asset nao encontrado: .workspace/tmp/motion-demo/assets/multitrack-hub/agenda.png"
+    }
+  ]
+}

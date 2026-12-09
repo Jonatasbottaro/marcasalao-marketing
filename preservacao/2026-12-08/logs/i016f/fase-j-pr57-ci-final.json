@@ -1,0 +1,216 @@
+{
+  "generated_utc": "2026-12-05T23:27:24+00:00",
+  "pr": 57,
+  "head": "895da82686afe9bf740172c23996195ebb5abc24",
+  "runs": [
+    {
+      "id": 47576626530,
+      "name": "Validar motor HyperFrames",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "run_attempt": 1,
+      "display_title": "docs(contexto): integracao da PR #56, CI pos-merge e encerramento das worktrees",
+      "created_at": "2026-12-05T22:23:31Z",
+      "updated_at": "2026-12-05T22:30:59Z",
+      "total_duration_estimate_s": 448.0,
+      "jobs": [
+        {
+          "name": "ubuntu-latest · HyperFrames 0.9.103",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002966",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:34Z",
+          "completed_at": "2026-12-05T22:25:55Z",
+          "duration_s": 141.0,
+          "steps": []
+        },
+        {
+          "name": "windows-latest · HyperFrames 0.9.103",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002969",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:34Z",
+          "completed_at": "2026-12-05T22:30:58Z",
+          "duration_s": 444.0,
+          "steps": [
+            {
+              "n": 8,
+              "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47576626520,
+      "name": "Validar render local de prova",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "run_attempt": 1,
+      "display_title": "docs(contexto): integracao da PR #56, CI pos-merge e encerramento das worktrees",
+      "created_at": "2026-12-05T22:23:31Z",
+      "updated_at": "2026-12-05T23:23:20Z",
+      "total_duration_estimate_s": 3589.0,
+      "jobs": [
+        {
+          "name": "ubuntu-latest · render real",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002967",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:34Z",
+          "completed_at": "2026-12-05T23:05:26Z",
+          "duration_s": 2512.0,
+          "steps": []
+        },
+        {
+          "name": "windows-latest · render real",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002968",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:34Z",
+          "completed_at": "2026-12-05T23:23:19Z",
+          "duration_s": 3585.0,
+          "steps": [
+            {
+              "n": 9,
+              "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47576593527,
+      "name": "Validar render local de prova",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "895da82686afe9bf740172c23996195ebb5abc24",
+      "run_attempt": 1,
+      "display_title": "docs(contexto): integração da PR #56, CI pós-merge e encerramento das…",
+      "created_at": "2026-12-05T22:23:11Z",
+      "updated_at": "2026-12-05T23:25:10Z",
+      "total_duration_estimate_s": 3719.0,
+      "jobs": [
+        {
+          "name": "windows-latest · render real",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002964",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:14Z",
+          "completed_at": "2026-12-05T23:22:50Z",
+          "duration_s": 3576.0,
+          "steps": [
+            {
+              "n": 9,
+              "name": "Navegador headless do Ubuntu (chrome-headless-shell 158.0.8127.88)",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "name": "ubuntu-latest · render real",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000002965",
+          "run_attempt": 1,
+          "started_at": "2026-12-05T22:23:14Z",
+          "completed_at": "2026-12-05T23:25:09Z",
+          "duration_s": 3715.0,
+          "steps": []
+        }
+      ]
+    }
+  ],
+  "check_runs": [
+    {
+      "id": 145851296466,
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:34Z",
+      "completed_at": "2026-12-05T23:23:19Z",
+      "duration_s": 3585.0,
+      "app": "github-actions"
+    },
+    {
+      "id": 145851296449,
+      "name": "windows-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:34Z",
+      "completed_at": "2026-12-05T22:30:58Z",
+      "duration_s": 444.0,
+      "app": "github-actions"
+    },
+    {
+      "id": 145851296066,
+      "name": "ubuntu-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:34Z",
+      "completed_at": "2026-12-05T22:25:55Z",
+      "duration_s": 141.0,
+      "app": "github-actions"
+    },
+    {
+      "id": 145851295856,
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:34Z",
+      "completed_at": "2026-12-05T23:05:26Z",
+      "duration_s": 2512.0,
+      "app": "github-actions"
+    },
+    {
+      "id": 145851188882,
+      "name": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:14Z",
+      "completed_at": "2026-12-05T23:25:09Z",
+      "duration_s": 3715.0,
+      "app": "github-actions"
+    },
+    {
+      "id": 145851188593,
+      "name": "windows-latest · render real",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-05T22:23:14Z",
+      "completed_at": "2026-12-05T23:22:50Z",
+      "duration_s": 3576.0,
+      "app": "github-actions"
+    }
+  ],
+  "pull": {
+    "number": 57,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "head_sha": "895da82686afe9bf740172c23996195ebb5abc24",
+    "head_ref": "docs/i016f-fechamento-pos-merge",
+    "base_sha": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466",
+    "base_ref": "main",
+    "commits": 1,
+    "changed_files": 3,
+    "additions": 79,
+    "deletions": 5,
+    "updated_at": "2026-12-05T22:23:36Z"
+  },
+  "main_head": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466"
+}

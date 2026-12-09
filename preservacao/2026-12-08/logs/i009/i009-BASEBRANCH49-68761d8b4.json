@@ -1,0 +1,103 @@
+{
+  "name": "codex/hf006-hyperframes-production-consolidation",
+  "commit": {
+    "sha": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+    "node_id": "C_kwDOU4BepdoAKDY4NzYxZDhiNDE3ODRmMGU0OTY4Y2NiNTYxYzk3ZDgyZjI4MGNmYzc",
+    "commit": {
+      "author": {
+        "name": "Jonatasbottaro",
+        "email": "jonatas.bottaro@gmail.com",
+        "date": "2026-12-02T18:49:28Z"
+      },
+      "committer": {
+        "name": "Jonatasbottaro",
+        "email": "jonatas.bottaro@gmail.com",
+        "date": "2026-12-02T18:49:28Z"
+      },
+      "message": "docs(hf006): registra causa raiz EOL do gate ubuntu, fix b92c6e1 e evidencia RED/GREEN",
+      "tree": {
+        "sha": "30870b680cd5f74c87b66caec4319a002bf470b8",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/trees/30870b680cd5f74c87b66caec4319a002bf470b8"
+      },
+      "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/git/commits/68761d8b41784f0e4968ccb561c97d82f280cfc7",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/68761d8b41784f0e4968ccb561c97d82f280cfc7",
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/68761d8b41784f0e4968ccb561c97d82f280cfc7",
+    "comments_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/68761d8b41784f0e4968ccb561c97d82f280cfc7/comments",
+    "author": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "node_id": "U_kgDOCtymnQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jonatasbottaro",
+      "html_url": "https://github.com/Jonatasbottaro",
+      "followers_url": "https://api.github.com/users/Jonatasbottaro/followers",
+      "following_url": "https://api.github.com/users/Jonatasbottaro/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jonatasbottaro/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jonatasbottaro/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jonatasbottaro/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jonatasbottaro/orgs",
+      "repos_url": "https://api.github.com/users/Jonatasbottaro/repos",
+      "events_url": "https://api.github.com/users/Jonatasbottaro/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jonatasbottaro/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "b92c6e16f3e9bc4dcc53181290e02e4866bb3343",
+        "url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/commits/b92c6e16f3e9bc4dcc53181290e02e4866bb3343",
+        "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/commit/b92c6e16f3e9bc4dcc53181290e02e4866bb3343"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/hf006-hyperframes-production-consolidation",
+    "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/tree/codex/hf006-hyperframes-production-consolidation"
+  },
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/Jonatasbottaro/marcasalao-marketing/branches/codex/hf006-hyperframes-production-consolidation/protection"
+}

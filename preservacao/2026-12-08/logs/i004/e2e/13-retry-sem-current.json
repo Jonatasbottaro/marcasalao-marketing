@@ -1,0 +1,9 @@
+{
+ "httpStatus": 409,
+ "response": {
+  "ok": false,
+  "error": "Projeto HyperFrames nativo modificado desde o enfileiramento. Enfileire a versao atual.",
+  "code": "NATIVE_PROJECT_DIVERGENCE",
+  "canUseCurrent": true
+ }
+}

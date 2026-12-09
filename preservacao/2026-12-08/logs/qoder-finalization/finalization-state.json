@@ -1,0 +1,280 @@
+{
+ "schemaVersion": 1,
+ "missao": "QODER-06",
+ "etapa": "Z",
+ "geradoUtc": "2026-12-08T04:32:56Z",
+ "raizOficial": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+ "raizResolvidaPor": "git rev-parse --show-toplevel",
+ "base": {
+  "branch": "main",
+  "head": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+  "originMain": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+  "originMainData": "2026-12-05T20:52:14-03:00",
+  "estacaoAtrasOriginMain": 252,
+  "estacaoAFrenteOriginMain": 0,
+  "candidata": "feat/r42-presets-comerciais",
+  "candidataHead": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+  "deltaOriginMainParaCandidata": 50,
+  "deltaCandidataResumo": "159 files changed, 25016 insertions(+), 20 deletions(-)"
+ },
+ "arvoreSuja": {
+  "mainLocal": [
+   "M 05-review-portal/index.html",
+   " M 05-review-portal/portal-data.json",
+   " M tools/render_local.py",
+   "?? .qoder/skills/web-design-guidelines/SKILL.md",
+   "?? .qoder/skills/web-design-guidelines/references/command.md",
+   "?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md",
+   "?? 02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/pedido-editorial-v2.video-request.json",
+   "?? 04-legendas/ns001_roteiro_001_v21_studio_bella.srt",
+   "?? 04-legendas/ns001_roteiro_001_v21_studio_bella_narracao.txt",
+   "?? 04-legendas/ns001_roteiro_001_v2_studio_bella.srt",
+   "?? 04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt",
+   "?? skills-lock.json"
+  ],
+  "worktreeR42": [
+   "M platform/src/preset-media-verify.ts",
+   " M platform/tests/preset-media-verify.test.ts",
+   "?? tools/ci_studio_preset_flow_ui_proof.py",
+   "?? tools/ci_studio_preset_negative_proof.py"
+  ],
+  "worktreeOm": "removida na limpeza; medido antes da remocao: arvore limpa (0 entradas, apenas '## HEAD (no branch)') - nenhum trabalho unico perdido"
+ },
+ "etapas": {
+  "A": "concluida - auditoria de contexto (3 refs, worktrees, estado vivo)",
+  "B": "concluida - inventario de dominios por subagente + 7 correcoes por re-medicao",
+  "C": "concluida - reconciliacao de RUN-HISTORY, BLOCKERS e CURRENT-STATE",
+  "D": "concluida",
+  "E": "concluida",
+  "F": "concluida - hardening F22/F24 no candidato (42/42); driver vivo nao substituido",
+  "G": "concluida - homologacao tecnica de N.4 e N.5",
+  "H": "concluida",
+  "I": "concluida",
+  "J": "concluida",
+  "K": "concluida - 05-FINDINGS-CONSOLIDADOS.json com 56 achados, validador sem problemas",
+  "L": "concluida",
+  "M": "concluida - 07 matriz (22 fases + 10 dominios), re-medida contra origin/main",
+  "N": "concluida - 04 backlog destravado",
+  "O": "concluida",
+  "P": "concluida",
+  "Q": "concluida como preparacao; aprovacao humana e do titular (10-ROTEIRO)",
+  "R": "concluida - 07 parte 2",
+  "S": "concluida - 06-QUALITY-AGENT-HOMOLOGACAO.md",
+  "T": "concluida - 12-ESTRATEGIA-TESTES.md + 4 comandos oficiais executados",
+  "U": "concluida como pacote de autorizacao; nenhum commit feito (08)",
+  "V": "concluida - 01-RELATORIO-EXECUTIVO.md",
+  "W": "concluida",
+  "X": "concluida - 07 parte 3",
+  "Y": "concluida - 09-PLANO-FINALIZACAO-ONDAS.md",
+  "Z": "concluida neste fechamento; handoff e limpeza registrados"
+ },
+ "findings": {
+  "total": 56,
+  "porOrigem": {
+   "QODER-04": 14,
+   "QODER-05": 24,
+   "QODER-06": 18
+  },
+  "porSeveridade": {
+   "P2": 28,
+   "P3": 14,
+   "P1": 14
+  },
+  "porCesta": {
+   "A": 4,
+   "B": 14,
+   "C": 20,
+   "D": 9,
+   "E": 3,
+   "F": 2,
+   "G": 3,
+   "H": 1
+  },
+  "p1": [
+   "Q04-F09",
+   "Q05-F01",
+   "Q05-F02",
+   "Q05-F05",
+   "Q05-F06",
+   "Q05-F11",
+   "Q05-F20",
+   "Q06-F01",
+   "Q06-F03",
+   "Q06-F05",
+   "Q06-F18",
+   "Q06-F07",
+   "Q06-F12",
+   "Q06-F13"
+  ],
+  "reclassificados": [
+   "Q05-F04",
+   "Q05-F08",
+   "Q05-F21"
+  ],
+  "exigemDecisaoDoTitular": [
+   "Q05-F05",
+   "Q05-F06",
+   "Q05-F09",
+   "Q05-F11",
+   "Q05-F19",
+   "Q05-F20",
+   "Q06-F03",
+   "Q06-F05",
+   "Q06-F18",
+   "Q06-F08",
+   "Q06-F13"
+  ],
+  "validador": ".workspace/tmp/qoder06/validate_findings.py -> 0 problemas, 1 aviso declarado"
+ },
+ "autorizacaoUsada": {
+  "fez": [
+   "auditorias tecnicas",
+   "testes locais nao destrutivos",
+   "correcoes no mecanismo auxiliar (candidato)",
+   "testes de regressao (candidato)",
+   "atualizacao de backlog e checkpoints",
+   "consolidacao de documentacao",
+   "preparacao de pacote de autorizacao git",
+   "criacao de worktree de re-medicao"
+  ],
+  "naoFez": [
+   "commit",
+   "push",
+   "merge",
+   "abertura de PR",
+   "alteracao da main",
+   "exclusao de branches",
+   "deploy",
+   "publicacao de conteudo",
+   "agendamento de campanhas",
+   "consumo de API paga",
+   "render real",
+   "aprovacao visual ou comercial em nome do titular",
+   "alteracao de credenciais, allowlist ou arquivos internos do Qoder"
+  ],
+  "ressalvas": [
+   "A unica worktree removida foi .workspace/worktrees/om, criada por esta missao; a limpeza obrigatoria de worktrees temporarias concluidas vem do proprio AGENTS.md. Nenhuma worktree ou branch preexistente foi removida, realocada ou trocou de HEAD.",
+   "O driver ativo de continuidade nao foi substituido: F22/F24 corrigidos no candidato, implantacao exige decisao do titular (Q06-F18, cesta B)."
+  ]
+ },
+ "limpeza": {
+  "worktreesCriadasNestaMissao": [
+   ".workspace/worktrees/om"
+  ],
+  "worktreeRemovida": ".workspace/worktrees/om",
+  "comandoExecutado": "git worktree remove .workspace/worktrees/om --force; git worktree prune",
+  "estadoPosRemocao": "git worktree list registra 30 areas (checkout principal + 29 aninhadas); nenhuma area externa a <RAIZ>; nenhuma operacao Git pendente",
+  "naoRemovidas": "29 worktrees preexistentes a esta missao permanecem intocadas; as pastas .workspace/worktrees/salao02-identidades e .workspace/worktrees/tmp existem sem registro de worktree (observado, nao criado por esta missao; marca de outra fila - nao tocada)",
+  "excecoesDeclaradas": [
+   "Saidas de tarefas em segundo plano e anexos do harness gravam em %TEMP% (fora de <RAIZ>): controle da ferramenta, nao do projeto. Nenhum arquivo de trabalho do projeto foi criado la.",
+   "C:/Users/Usuario/AppData/Local/Temp/audit_all_16b.json: heranca da missao anterior (Q04-F13). Preservado; nao movido nem excluido porque a secao 4 nao autoriza."
+  ]
+ },
+ "artefatos": {
+  "01-RELATORIO-EXECUTIVO.md": {
+   "bytes": 35307,
+   "mtimeUtc": "2026-12-08T04:32:50Z",
+   "sha256": "41a7b58fd6f6bc92"
+  },
+  "02-HOMOLOGACAO-N4-N5.md": {
+   "bytes": 9879,
+   "mtimeUtc": "2026-12-08T03:32:26Z",
+   "sha256": "12e2d606a4e47ac9"
+  },
+  "03-HARDENING-F22-F24.md": {
+   "bytes": 10582,
+   "mtimeUtc": "2026-12-08T03:21:00Z",
+   "sha256": "9742471b971e6909"
+  },
+  "04-BACKLOG-DESTRAVAMENTO.json": {
+   "bytes": 10481,
+   "mtimeUtc": "2026-12-08T03:27:25Z",
+   "sha256": "12538577b7432d20"
+  },
+  "05-FINDINGS-CONSOLIDADOS.json": {
+   "bytes": 155902,
+   "mtimeUtc": "2026-12-08T04:16:32Z",
+   "sha256": "4fbf3fb352ffbb95"
+  },
+  "06-QUALITY-AGENT-HOMOLOGACAO.md": {
+   "bytes": 6119,
+   "mtimeUtc": "2026-12-08T03:34:05Z",
+   "sha256": "722015b0f00dc45f"
+  },
+  "07-MATRIZ-PRONTIDAO-PRODUTO.md": {
+   "bytes": 24452,
+   "mtimeUtc": "2026-12-08T04:31:54Z",
+   "sha256": "9c6210ada41f8461"
+  },
+  "08-PACOTE-AUTORIZACAO-GIT.md": {
+   "bytes": 10937,
+   "mtimeUtc": "2026-12-08T04:30:58Z",
+   "sha256": "d03ce6f48b871dc3"
+  },
+  "09-PLANO-FINALIZACAO-ONDAS.md": {
+   "bytes": 8682,
+   "mtimeUtc": "2026-12-08T04:31:35Z",
+   "sha256": "fef1941630f0dc41"
+  },
+  "10-ROTEIRO-HOMOLOGACAO-TITULAR.md": {
+   "bytes": 6627,
+   "mtimeUtc": "2026-12-08T04:20:30Z",
+   "sha256": "0fb0322932adf79b"
+  },
+  "11-HANDOFF.md": {
+   "bytes": 6034,
+   "mtimeUtc": "2026-12-08T04:31:28Z",
+   "sha256": "1ba69f6e99d8a556"
+  },
+  "12-ESTRATEGIA-TESTES.md": {
+   "bytes": 6442,
+   "mtimeUtc": "2026-12-08T03:46:31Z",
+   "sha256": "a890857cecc99fd7"
+  },
+  "finalization-state.json": {
+   "bytes": 9275,
+   "mtimeUtc": "2026-12-08T04:32:55Z",
+   "sha256": "152f3ffde534a7c5"
+  },
+  "evidencias/om-video-studio-check.json": {
+   "bytes": 4429,
+   "mtimeUtc": "2026-12-08T03:59:10Z",
+   "sha256": "1a17315421eb7028"
+  },
+  "evidencias/om-release-audit.json": {
+   "bytes": 33176,
+   "mtimeUtc": "2026-12-08T03:59:23Z",
+   "sha256": "29632c4785d9f143"
+  },
+  "evidencias/t-fast-main.json": {
+   "bytes": 6423,
+   "mtimeUtc": "2026-12-08T03:38:00Z",
+   "sha256": "78865887163c2f4d"
+  },
+  "evidencias/t-smoke-main.json": {
+   "bytes": 6188,
+   "mtimeUtc": "2026-12-08T03:31:31Z",
+   "sha256": "5e2573f67722354a"
+  },
+  "evidencias/t-release-check.json": {
+   "bytes": 1791,
+   "mtimeUtc": "2026-12-08T03:43:42Z",
+   "sha256": "5bb839c86a18ebff"
+  },
+  "evidencias/t-video-studio-check.json": {
+   "bytes": 1681,
+   "mtimeUtc": "2026-12-08T03:42:55Z",
+   "sha256": "0b63833180e3ee2e"
+  },
+  "evidencias/t-workspace-doctor.json": {
+   "bytes": 37699,
+   "mtimeUtc": "2026-12-08T03:44:20Z",
+   "sha256": "e4ee633ee99b1991"
+  },
+  "evidencias/inventario-dominios-produto-subagente.md": {
+   "bytes": 21300,
+   "mtimeUtc": "2026-12-08T03:51:38Z",
+   "sha256": "3485798ff05fac47"
+  }
+ }
+}

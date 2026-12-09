@@ -1,0 +1,26 @@
+{
+  "jobId": "e78cdd361cbe",
+  "kind": "carousel",
+  "profile": null,
+  "outputDir": ".workspace/tmp/t_studio/test_job_status_idempotent_two_queries/entrega",
+  "workId": null,
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "marca-salao-carrossel-demo",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/tmp/t_studio/test_job_status_idempotent_two_queries/entrega",
+    "manifest": ".workspace/tmp/t_studio/test_job_status_idempotent_two_queries/entrega/carousel-manifest.json",
+    "index": ".workspace/tmp/t_studio/test_job_status_idempotent_two_queries/entrega/index.json",
+    "cards": [
+      "01-capa.jpg",
+      "02-conteudo.jpg",
+      "03-fechamento.jpg"
+    ],
+    "zip": ".workspace/tmp/t_studio/test_job_status_idempotent_two_queries/entrega/carousel.zip"
+  },
+  "startedAt": "2026-12-02T11:50:53Z",
+  "finishedAt": "2026-12-02T11:50:55Z"
+}

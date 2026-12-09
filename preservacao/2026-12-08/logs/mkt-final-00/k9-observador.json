@@ -1,0 +1,1046 @@
+{
+  "schema": "mkt-final-00b/k9-observador@1",
+  "geradoEmUtc": "2026-12-08T19:31:14.903Z",
+  "raiz": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+  "runner": {
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py",
+    "sha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93"
+  },
+  "candidato": {
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+    "sha256": "503b102bf3644606c4ef5c35ad0b64036f48b6e620e34ee366f8d011330ffcbc"
+  },
+  "driverAtivo": {
+    "path": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+    "sha256": "6f06639afd5e83a0922b8cb3700d4e459702c1c8d4422715d37637e05db15d6e"
+  },
+  "fixtures": {
+    "suite_so_passa.py": "efdc8f8f8972b2e34a0d8fc45c348ab0564f59864a456fab725d10fb65d0ee90",
+    "suite_so_skip.py": "97a13942a47d0955e7454512b58da132280892791fa0477d30e14abb9f6b278f",
+    "suite_todos.py": "6e21e3a4b964b7bbf63b608d34c30f9e039073ab1aacaef72cbceac6812245dd"
+  },
+  "totalExecucoes": 14,
+  "totalDivergencias": 0,
+  "execucoes": [
+    {
+      "id": "F1-fixture-todos",
+      "papel": "fixture falha",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_todos.py",
+      "suiteSha256": "6e21e3a4b964b7bbf63b608d34c30f9e039073ab1aacaef72cbceac6812245dd",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_todos.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\F1-fixture-todos.json",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": null,
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:45.137Z",
+      "fimUtc": "2026-12-08T19:27:45.392Z",
+      "duracaoS": 0.255,
+      "mecanismoA": {
+        "returncodeSubprocesso": 1,
+        "exitCodeStdout": 1,
+        "verdictStdout": "REPROVADO",
+        "exitCodeDisco": 1,
+        "verdictDisco": "REPROVADO",
+        "total": 4,
+        "passed": 1,
+        "failed": 1,
+        "errors": 1,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 1,
+        "total": 4,
+        "passed": 1,
+        "failed": 1,
+        "errors": 1,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "REPROVADO",
+        "exitRecalculado": 1,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 4,
+        "casosColetadosPeloChamador": 4,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k9_01_passa",
+          "test_k9_02_falha_de_assercao",
+          "test_k9_03_erro_nao_tratado"
+        ]
+      },
+      "exitEsperado": 1,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "F2-fixture-so-skip",
+      "papel": "fixture skip obrigatório",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_skip.py",
+      "suiteSha256": "97a13942a47d0955e7454512b58da132280892791fa0477d30e14abb9f6b278f",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_skip.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\F2-fixture-so-skip.json",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": null,
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:45.584Z",
+      "fimUtc": "2026-12-08T19:27:45.838Z",
+      "duracaoS": 0.254,
+      "mecanismoA": {
+        "returncodeSubprocesso": 2,
+        "exitCodeStdout": 2,
+        "verdictStdout": "INCOMPLETO",
+        "exitCodeDisco": 2,
+        "verdictDisco": "INCOMPLETO",
+        "total": 2,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 2,
+        "total": 2,
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "INCOMPLETO",
+        "exitRecalculado": 2,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 2,
+        "casosColetadosPeloChamador": 2,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k9_01_passa",
+          "test_k9_02_skip_obrigatorio"
+        ]
+      },
+      "exitEsperado": 2,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "F3-fixture-so-passa",
+      "papel": "fixture controle verde",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_passa.py",
+      "suiteSha256": "efdc8f8f8972b2e34a0d8fc45c348ab0564f59864a456fab725d10fb65d0ee90",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\tmp\\mkt-final-00\\k9-fixture\\suite_so_passa.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\F3-fixture-so-passa.json",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": null,
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:45.848Z",
+      "fimUtc": "2026-12-08T19:27:46.092Z",
+      "duracaoS": 0.244,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 2,
+        "casosColetadosPeloChamador": 2,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k9_01_passa",
+          "test_k9_02_passa"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R1-runner",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner.py",
+      "suiteSha256": "b9f744827aa58d80c7e76e5f344b409cc56671cc061abf10e93724a51d00d3a4",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R1-runner.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:46.099Z",
+      "fimUtc": "2026-12-08T19:27:48.913Z",
+      "duracaoS": 2.813,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 10,
+        "casosColetadosPeloChamador": 10,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_01_suite_verde_aprova",
+          "test_02_uma_assertion_falhando_reprova",
+          "test_03_excecao_nao_tratada_reprova"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R2-runner-modos",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner_modos.py",
+      "suiteSha256": "9af0d694696f0e8f427786a517acadf6754d3095f6dbf8176de37d106895f445",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_continuity_runner_modos.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R2-runner-modos.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:51.466Z",
+      "fimUtc": "2026-12-08T19:27:54.453Z",
+      "duracaoS": 2.987,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 11,
+        "casosColetadosPeloChamador": 11,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_M01_diagnostico_verde_nao_e_aprovacao",
+          "test_M02_diagnostico_com_falha_nao_e_aprovacao",
+          "test_M03_diagnostico_com_obrigatorio_omitido_nao_e_aprovacao"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R3-q06f01",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_q06f01.py",
+      "suiteSha256": "354d8bdd335cc5857c9e1563a4e0e018aeb848227daa6941adae275c13252833",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_q06f01.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R3-q06f01.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:27:57.128Z",
+      "fimUtc": "2026-12-08T19:28:04.641Z",
+      "duracaoS": 7.513,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 18,
+        "casosColetadosPeloChamador": 18,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k7_01_blockers_corrompido_nao_vira_circuito_fechado",
+          "test_k7_02_blockers_corrompido_com_resultado_comum",
+          "test_k7_03_blockers_sem_chave_circuit"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R4-contabilidade",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_contabilidade.py",
+      "suiteSha256": "ed51fcd2ecb5d359b7bb696def10d07ff21e7e3bd1b708b573e60618e4c28fa0",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_contabilidade.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R4-contabilidade.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:28:11.916Z",
+      "fimUtc": "2026-12-08T19:28:20.567Z",
+      "duracaoS": 8.651,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 14,
+        "casosColetadosPeloChamador": 14,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_j01_circuito_fechado",
+          "test_j02_primeiro_bloqueio",
+          "test_j03_segundo_bloqueio_equivalente"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R5-worktree",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_worktree.py",
+      "suiteSha256": "ca18eded5de05138a5114098e1e947cbd85872cfa6d9a37f42c2cbbf82da4d5a",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_worktree.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R5-worktree.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:28:28.875Z",
+      "fimUtc": "2026-12-08T19:28:30.739Z",
+      "duracaoS": 1.864,
+      "mecanismoA": {
+        "returncodeSubprocesso": 2,
+        "exitCodeStdout": 2,
+        "verdictStdout": "INCOMPLETO",
+        "exitCodeDisco": 2,
+        "verdictDisco": "INCOMPLETO",
+        "total": 11,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 2,
+        "total": 11,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "INCOMPLETO",
+        "exitRecalculado": 2,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 11,
+        "casosColetadosPeloChamador": 11,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_w01_checkout_principal",
+          "test_w02_worktree",
+          "test_w03_subdiretorio"
+        ]
+      },
+      "exitEsperado": 2,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R6-confinamento",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_confinamento.py",
+      "suiteSha256": "5d95573cf541103524ac29cbc5232a73dee14c1a6ec00de3ec8bb5e1099ac9e9",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_confinamento.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R6-confinamento.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:28:32.360Z",
+      "fimUtc": "2026-12-08T19:28:35.631Z",
+      "duracaoS": 3.271,
+      "mecanismoA": {
+        "returncodeSubprocesso": 2,
+        "exitCodeStdout": 2,
+        "verdictStdout": "INCOMPLETO",
+        "exitCodeDisco": 2,
+        "verdictDisco": "INCOMPLETO",
+        "total": 18,
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2,
+        "requiredSkipped": 2,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 2,
+        "total": 18,
+        "passed": 16,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2,
+        "requiredSkipped": 2,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "INCOMPLETO",
+        "exitRecalculado": 2,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 18,
+        "casosColetadosPeloChamador": 18,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k6_01_junction_legitima_dentro_da_raiz",
+          "test_k6_02_junction_para_fora_da_raiz",
+          "test_k6_03_symlink_legitimo_dentro_da_raiz"
+        ]
+      },
+      "exitEsperado": 2,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R7-plano-de-controle",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_plano_de_controle.py",
+      "suiteSha256": "deb23ae36b4d4d0e72f4b0095e948b922e8ae2a2060def909533579d5326422a",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_plano_de_controle.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R7-plano-de-controle.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:28:38.734Z",
+      "fimUtc": "2026-12-08T19:28:45.415Z",
+      "duracaoS": 6.681,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 30,
+        "casosColetadosPeloChamador": 30,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_P01_fixture_propria_e_bem_formada_e_sem_identidade_real",
+          "test_P02_ausencia_recusa_comando_obrigatorio_com_searched_e_hint",
+          "test_P03_ausencia_nao_bloqueia_comando_nao_obrigatorio"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R8-42casos-regressao",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py",
+      "suiteSha256": "6521341ccc774be51abc36e257fbb31aa70799de903df4f2efe5fd9ee19e0eb8",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R8-42casos-regressao.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:28:51.757Z",
+      "fimUtc": "2026-12-08T19:29:10.324Z",
+      "duracaoS": 18.567,
+      "mecanismoA": {
+        "returncodeSubprocesso": 2,
+        "exitCodeStdout": 2,
+        "verdictStdout": "INCOMPLETO",
+        "exitCodeDisco": 2,
+        "verdictDisco": "INCOMPLETO",
+        "total": 42,
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 2,
+        "total": 42,
+        "passed": 41,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "requiredSkipped": 1,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "INCOMPLETO",
+        "exitRecalculado": 2,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 42,
+        "casosColetadosPeloChamador": 42,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_ctx01_cwd_diferente",
+          "test_ctx02_raiz_com_espacos",
+          "test_ctx03_caminho_absoluto_historico"
+        ]
+      },
+      "exitEsperado": 2,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R9-42casos-homologacao",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py",
+      "suiteSha256": "6521341ccc774be51abc36e257fbb31aa70799de903df4f2efe5fd9ee19e0eb8",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py --mode homologacao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R9-42casos-homologacao.json --baseline C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing",
+      "modo": "homologacao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+        "QODER_CTX_MODO": "homologacao",
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:29:28.724Z",
+      "fimUtc": "2026-12-08T19:29:51.059Z",
+      "duracaoS": 22.335,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 42,
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 42,
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 42,
+        "casosColetadosPeloChamador": 42,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_ctx01_cwd_diferente",
+          "test_ctx02_raiz_com_espacos",
+          "test_ctx03_caminho_absoluto_historico"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R10-q06f01-worktree",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_q06f01.py",
+      "suiteSha256": "354d8bdd335cc5857c9e1563a4e0e018aeb848227daa6941adae275c13252833",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity_q06f01.py --mode regressao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R10-q06f01-worktree.json --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c",
+      "modo": "regressao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": null,
+        "QODER_CTX_MODO": null,
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:30:13.675Z",
+      "fimUtc": "2026-12-08T19:30:21.592Z",
+      "duracaoS": 7.917,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 18,
+        "casosColetadosPeloChamador": 18,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_k7_01_blockers_corrompido_nao_vira_circuito_fechado",
+          "test_k7_02_blockers_corrompido_com_resultado_comum",
+          "test_k7_03_blockers_sem_chave_circuit"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    },
+    {
+      "id": "R11-42casos-homologacao-worktree",
+      "papel": "suíte real",
+      "suite": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py",
+      "suiteSha256": "6521341ccc774be51abc36e257fbb31aa70799de903df4f2efe5fd9ee19e0eb8",
+      "runnerSha256": "96050355ba721631b9e60ea8f14273148abfcb7d41157f420ce4cf1568083d93",
+      "comando": "C:\\Python315\\python.exe C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\continuity_runner.py --suite C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\tests\\test_qoder_continuity.py --mode homologacao --report C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\mkt-final-00\\k9\\R11-42casos-homologacao-worktree.json --baseline C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py --target C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+      "diretorio": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c",
+      "modo": "homologacao",
+      "env": {
+        "QODER_CONTROL_PLANE": null,
+        "QODER_CTX_ALVO": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\worktrees\\f00c\\tools\\qoder_continuity.py",
+        "QODER_CTX_BASE": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+        "QODER_CTX_MODO": "homologacao",
+        "QODER_CTX_REPORT": null,
+        "QF_ALVO": null,
+        "QF_KEEP": null
+      },
+      "ambiente": {
+        "python": "3.15.2",
+        "os": "nt",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "host": "ESCRITORIO"
+      },
+      "inicioUtc": "2026-12-08T19:30:29.232Z",
+      "fimUtc": "2026-12-08T19:30:52.379Z",
+      "duracaoS": 23.147,
+      "mecanismoA": {
+        "returncodeSubprocesso": 0,
+        "exitCodeStdout": 0,
+        "verdictStdout": "APROVADO",
+        "exitCodeDisco": 0,
+        "verdictDisco": "APROVADO",
+        "total": 42,
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "configError": null,
+        "inconsistencia": null,
+        "reportError": null
+      },
+      "mecanismoB": {
+        "returncodeObservado": 0,
+        "total": 42,
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSkipped": 0,
+        "optionalSkipped": 0,
+        "vereditoRecalculado": "APROVADO",
+        "exitRecalculado": 0,
+        "erroDeCarga": null
+      },
+      "divergencias": [],
+      "naoVacuidade": {
+        "pontosComparados": 15,
+        "casosNoRelatorioDoRunner": 42,
+        "casosColetadosPeloChamador": 42,
+        "idsEDesfechosIdenticos": true,
+        "amostraDeIds": [
+          "test_ctx01_cwd_diferente",
+          "test_ctx02_raiz_com_espacos",
+          "test_ctx03_caminho_absoluto_historico"
+        ]
+      },
+      "exitEsperado": 0,
+      "exitEsperadoAtendido": true,
+      "stderrCauda": ""
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "profileId": "instagram-reels-video",
+  "previewFingerprint": "5627c3e5c37fadcc35bb4aa5ab829f5cd06b7d8620dd0163fc047526ee9bd6a1",
+  "modality": "motion",
+  "file": "instagram-reels-video-5627c3e5c37f.mp4",
+  "url": "/preview-media?work=demo-marca-salao&file=instagram-reels-video-5627c3e5c37f.mp4",
+  "width": 540,
+  "height": 960,
+  "sourceOutputWidth": 1080,
+  "sourceOutputHeight": 1920,
+  "fps": 30,
+  "durationMs": 14000,
+  "bytes": 233781,
+  "sha256": "a7f850c9505b52932bcd7b48593a3cdb22e7b2bce2cde71242f6420f73fbc491",
+  "framings": {
+    "abertura": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    },
+    "demonstracao": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    },
+    "fecho": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    }
+  },
+  "updatedAt": "2026-12-08T20:53:42Z",
+  "jobId": "prev-a5b99ca3cd2e"
+}

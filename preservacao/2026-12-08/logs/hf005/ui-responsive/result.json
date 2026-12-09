@@ -1,0 +1,503 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "width": 320,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "works-table",
+          "cls": "astryx-table xh8yej3 x1mwwwfo x1gukg7c x140o2bo xjb2p0i x1tgivj0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "astryx-table-header",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 198,
+          "right": 367
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 367,
+          "right": 484
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 484,
+          "right": 601
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 601,
+          "right": 718
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 835,
+          "right": 965
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 965,
+          "right": 1275
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "astryx-table-body",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xoevpu5 xc01ov8 x15406qy xuedmi6 xlr8y92 xjsxhw0",
+          "left": 24,
+          "right": 1275
+        }
+      ],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-320.png"
+    },
+    {
+      "width": 360,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "works-table",
+          "cls": "astryx-table xh8yej3 x1mwwwfo x1gukg7c x140o2bo xjb2p0i x1tgivj0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "astryx-table-header",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 198,
+          "right": 367
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 367,
+          "right": 484
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 484,
+          "right": 601
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 601,
+          "right": 718
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 835,
+          "right": 965
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 965,
+          "right": 1275
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "astryx-table-body",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xoevpu5 xc01ov8 x15406qy xuedmi6 xlr8y92 xjsxhw0",
+          "left": 24,
+          "right": 1275
+        }
+      ],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-360.png"
+    },
+    {
+      "width": 390,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "works-table",
+          "cls": "astryx-table xh8yej3 x1mwwwfo x1gukg7c x140o2bo xjb2p0i x1tgivj0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "astryx-table-header",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 367,
+          "right": 484
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 484,
+          "right": 601
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 601,
+          "right": 718
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 835,
+          "right": 965
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 965,
+          "right": 1275
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "astryx-table-body",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xoevpu5 xc01ov8 x15406qy xuedmi6 xlr8y92 xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "astryx-table-cell xu0wf1k xf314gf xjm74w1 x9f619 xb3r6kr x1mzt3pk x13faqbe x1m189uc x5uh4xs xbg7gas xxymvpz x6ivs5n x1gx",
+          "left": 367,
+          "right": 484
+        }
+      ],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-390.png"
+    },
+    {
+      "width": 414,
+      "innerWidth": 414,
+      "scrollWidth": 414,
+      "bodyScrollWidth": 414,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "works-table",
+          "cls": "astryx-table xh8yej3 x1mwwwfo x1gukg7c x140o2bo xjb2p0i x1tgivj0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "astryx-table-header",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 367,
+          "right": 484
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 484,
+          "right": 601
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 601,
+          "right": 718
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 835,
+          "right": 965
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 965,
+          "right": 1275
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "astryx-table-body",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xoevpu5 xc01ov8 x15406qy xuedmi6 xlr8y92 xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "astryx-table-cell xu0wf1k xf314gf xjm74w1 x9f619 xb3r6kr x1mzt3pk x13faqbe x1m189uc x5uh4xs xbg7gas xxymvpz x6ivs5n x1gx",
+          "left": 367,
+          "right": 484
+        }
+      ],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-414.png"
+    },
+    {
+      "width": 768,
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [
+        {
+          "tag": "TABLE",
+          "id": "works-table",
+          "cls": "astryx-table xh8yej3 x1mwwwfo x1gukg7c x140o2bo xjb2p0i x1tgivj0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "astryx-table-header",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 835,
+          "right": 965
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "astryx-table-header-cell x2mo6ok xv1l7n4 x1yc453h xu0wf1k xf314gf xcr08ib x9f619 x6ivs5n x92x3c3 x1q0q8m5 xw8gpjh xb3r6k",
+          "left": 965,
+          "right": 1275
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "astryx-table-body",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "astryx-table-row x139im0d xoevpu5 xc01ov8 x15406qy xuedmi6 xlr8y92 xjsxhw0",
+          "left": 24,
+          "right": 1275
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "astryx-table-cell xu0wf1k xf314gf xjm74w1 x9f619 xb3r6kr x1mzt3pk x13faqbe x1m189uc x5uh4xs xbg7gas xxymvpz x6ivs5n x1gx",
+          "left": 718,
+          "right": 835
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "astryx-badge x3nfvp2 x6s0dn4 xl56j7k xzye2dw x1grt7ep xt970qd xf314gf xjspbzw xjb2p0i x141an7d x1ltkj2j x1e4wzip xuxw1ft",
+          "left": 727,
+          "right": 810
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "cls": "xb3r6kr xlyipyv xeuugli x4ej8vm",
+          "left": 735,
+          "right": 802
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "astryx-table-cell xu0wf1k xf314gf xjm74w1 x9f619 xb3r6kr x1mzt3pk x13faqbe x1m189uc x5uh4xs xbg7gas xxymvpz x6ivs5n x1gx",
+          "left": 835,
+          "right": 965
+        }
+      ],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-768.png"
+    },
+    {
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "navDisplay": "flex",
+      "navVisible": true,
+      "mainVisible": true,
+      "overflow": [],
+      "screenshot": ".workspace\\logs\\hf005\\ui-responsive\\studio-1440.png"
+    }
+  ],
+  "errors": []
+}

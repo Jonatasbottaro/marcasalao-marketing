@@ -1,0 +1,337 @@
+{
+  "etapa": "K.5 (T-006)",
+  "driver": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/worktrees/f00c/tools/qoder_continuity.py",
+  "driverSha256Antes": "ef944e4b11eb061e38ccfd28e906ab2fcc9db87028d8ec47fa6d0462506cc495",
+  "driverSha256Depois": "ef944e4b11eb061e38ccfd28e906ab2fcc9db87028d8ec47fa6d0462506cc495",
+  "driverInalterado": true,
+  "baseDeMedicao": "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing/.workspace/tmp/mkt-final-00/k5-probe",
+  "resultados": {
+    "S01_ausencia_domain_check": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "identificador-nao-resolvido: old_automation_id"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s01\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S01b_estado_criado_antes_da_recusa": {
+      "estadoExiste": true,
+      "conteudo": []
+    },
+    "S02_ausencia_lock_status": {
+      "rc": 0,
+      "result": null,
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null
+    },
+    "S03_ausencia_gate_check": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "identificador-nao-resolvido: old_automation_id"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s03\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S04_ausencia_attest_verify": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "identificador-nao-resolvido: old_automation_id"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s04\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S05_flag_valida_domain_check": {
+      "rc": 2,
+      "result": "BLOCKED",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": 1
+    },
+    "S06_precedencia_flag_env_root": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO-FLAG",
+      "newAutomationIdGravado": "SINTETICO-NOVO-FLAG"
+    },
+    "S07_precedencia_env_root": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO-ENV"
+    },
+    "S08_somente_root": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO-ROOT"
+    },
+    "S09_corrupcao_flag_sem_fallback": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "plano-ilegivel: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s09-flag-corrompido.json"
+      ],
+      "searched": [
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s09-flag-corrompido.json",
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s09-env.json",
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s09\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S10_corrupcao_env_sem_fallback": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "plano-ilegivel: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s10-env-corrompido.json"
+      ],
+      "searched": [
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s10-env-corrompido.json",
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s10\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S11_nao_objeto_root": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "plano-ilegivel: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s11\\control-plane.json"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s11\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S12_schema_desconhecido": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO"
+    },
+    "S13_legacylocks_normalizacao": {
+      "rc": 2,
+      "result": "BLOCKED",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": 2,
+      "sinais": [
+        {
+          "kind": "lock",
+          "label": "trava do domínio anterior",
+          "blocking": true,
+          "note": null
+        },
+        {
+          "kind": "lock",
+          "label": "rotulo do dicionario",
+          "blocking": false,
+          "note": null
+        },
+        {
+          "kind": "lock",
+          "label": "trava legada",
+          "blocking": false,
+          "note": null
+        },
+        {
+          "kind": "lock",
+          "label": "referencia com traversal",
+          "blocking": true,
+          "note": "referencia de trava legada com traversal"
+        }
+      ]
+    },
+    "S14_cli_vence_plano": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO-CLI",
+      "newAutomationIdGravado": "SINTETICO-NOVO-CLI"
+    },
+    "S15_plano_de_outra_estacao": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": "SINTETICO-ANTIGO-DA-OUTRA-ESTACAO",
+      "stationIdentityGravada": "Escritorio",
+      "repositoryIdentityGravada": "github.com/sintetico/repo-a"
+    },
+    "S16_plano_em_outro_repositorio": {
+      "attestWrite": {
+        "rc": 0,
+        "result": "WRITTEN",
+        "reason": null,
+        "problems": null,
+        "searched": null,
+        "blockingCount": null
+      },
+      "repositoryIdentityGravada": "github.com/sintetico/repo-b",
+      "domainCheck": {
+        "rc": 0,
+        "result": "CLEAR",
+        "reason": null,
+        "problems": null,
+        "searched": null,
+        "blockingCount": 0
+      },
+      "sinaisDomainCheck": []
+    },
+    "S17_plano_de_outro_estado": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "identificador-nao-resolvido: old_automation_id"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s17\\control-plane.json"
+      ],
+      "blockingCount": null,
+      "planoNoEstadoDoComando": false
+    },
+    "S18_legacylocks_malformado": {
+      "comPlanoCorreto": {
+        "rc": 2,
+        "result": "BLOCKED",
+        "reason": null,
+        "problems": null,
+        "searched": null,
+        "blockingCount": 1
+      },
+      "comPlanoMalformado": {
+        "rc": 0,
+        "result": "CLEAR",
+        "reason": null,
+        "problems": null,
+        "searched": null,
+        "blockingCount": 0
+      },
+      "travaPresenteNoDisco": true
+    },
+    "S18b_entrada_invalida_descartada": {
+      "rc": 2,
+      "result": "BLOCKED",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": 1,
+      "sinais": [
+        {
+          "kind": "lock",
+          "label": "trava válida",
+          "blocking": true
+        }
+      ]
+    },
+    "S19_plano_e_diretorio": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "plano-ilegivel: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s19\\control-plane.json"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s19\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S20_plano_vazio": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "plano-ilegivel: C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s20\\control-plane.json"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s20\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S21_identificador_vazio": {
+      "rc": 2,
+      "result": "REFUSED",
+      "reason": "plano-de-controle-incompleto",
+      "problems": [
+        "identificador-nao-resolvido: old_automation_id"
+      ],
+      "searched": [
+        null,
+        null,
+        "C:/Users/Usuario/Documents/GitHub/marcasalao-marketing\\.workspace/tmp/mkt-final-00/k5-probe\\s21\\control-plane.json"
+      ],
+      "blockingCount": null
+    },
+    "S22_identificador_tipo_invalido": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null,
+      "oldAutomationIdGravado": 12345,
+      "newAutomationIdGravado": [
+        "lista"
+      ]
+    },
+    "S23_campos_desconhecidos": {
+      "rc": 0,
+      "result": "WRITTEN",
+      "reason": null,
+      "problems": null,
+      "searched": null,
+      "blockingCount": null
+    }
+  }
+}

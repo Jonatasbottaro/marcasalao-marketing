@@ -1,0 +1,986 @@
+[
+  {
+    "number": 40,
+    "title": "chore: consolidar contexto, onboarding e preparação operacional pós-HyperFrames",
+    "body": "## N-002 — Auditoria final de aceite (01–02/12/2026)\n\n**Head final:** `577f63ab7cf7249ae35c531dec872d4c03aed101` · **Base:** `f07c1c9aceb3f9f453147dd854c47973b088ba50` · **Estado:** Draft preservado, sem merge.\n\n### A. Escopo e método\n\nAuditoria dos commits, diff, documentação, onboarding, portabilidade, CI/CD, licenças, mídias, pipeline e testes. Nenhuma publicação, API paga, alteração de credenciais/proteção ou modificação da main. Validação local em Windows build 26200; Linux somente pelos runners; macOS não executado.\n\n### B. Estado Git/GitHub\n\nHead original `78f04ce` com 8/8 checks verdes. Correções N-002 em `72c870c` e `577f63a`, ambas por push normal, sem force-push. Dif final: 18 commits, 28 arquivos, +2062/−74. PR #40 permanece Draft, open e mergeável. Nenhuma revisão humana; CodeRabbit informa que Drafts não são revisados. A main segue na proteção “opção C”, sem required checks.\n\n### C. Código e arquitetura\n\nO contrato `items`/`advisories` é aditivo; os cinco pré-requisitos continuam determinando `ready`. FFmpeg em worktree resolve pela raiz principal. A fábrica FFmpeg permanece legada e não deve ser apresentada como entrega VIDEO CLEAN. Nenhuma dependência ou funcionalidade nova.\n\n### D. Documentação/onboarding\n\nDocumentação alinhada ao VIDEO CLEAN e ao diagnóstico real. Identidade distinguida: Marca Salão (plataforma/apresentação), Meu Salão (experiência/PWA), Studio Bella (demonstração). Pendências menores: anchors, contagem de pacote, ponteiro CP-08, portal com POST, fallback de adapter e linha em branco preexistente no EOF de `docs/guia-painel-video-studio.md`.\n\n### E. Portabilidade\n\nPython 3.15.2, Node 26.13.1 e FFmpeg 9.1 medidos. `ready: true`, cinco itens aprovados, cinco advisories, dois falsos (`nodeEngines`, `hyperframesRuntime`). `release_audit --strict` resolve archives pela raiz principal: clone limpo não comprova os MP4s.\n\n### F. CI/CD e governança\n\nSeis workflows, 21 referências `uses:` por tags mutáveis, nenhuma por SHA; nenhum `pull_request_target` ou secrets. Path filters deixam lacunas e `docs/**` pode disparar render caro. **Head `577f63a`: 8/8 checks `success`, todos concluídos**, incluindo quatro renders reais em Windows/Ubuntu.\n\n### G. Testes e builds\n\n- Head original: fast com 506 testes, 505 aprovados, 1 ignorado, 0 falhas/erros.\n- Head `72c870c`: smoke 438 testes (437 aprovados, 1 ignorado) e fast 506 (505 aprovados, 1 ignorado), ambos `ok: true`.\n- Focados: 17 aprovados; `node --check` passou.\n- Regressão completa Astryx/Chromium após `577f63a`: exit 0, 390px sem overflow, zero exceções JavaScript.\n- `workspace_doctor --check --json`: exit 1 pelo estado local (8 erros, 85 avisos, 84 archives ausentes, 8 órfãos); nada foi apagado.\n\n### H. Pipeline e mídias\n\nOito mídias preservadas: dois MP4 zero áudio → `REINTEGRATE_INTO_MANIFEST`; seis PNG de revisão → `PRESERVE` e `ARCHIVE_AFTER_APPROVAL`. Nenhuma remoção autorizada. Exportação valida em staging, mas promove arquivo a arquivo; o conjunto não é transacional.\n\n### I. Licenças\n\nGSAP Standard License; Arimo OFL 1.1; FFmpeg GPLv3-or-later; `@hyperframes/producer 0.9.103` Apache-2.0 confirmada no tarball exato. Upstream `vtake-skills` ainda sem licença comprovada. Não há parecer jurídico nem declaração de direitos comerciais.\n\n### J. Segurança\n\nNenhum padrão comum de segredo, binário, modo ou path suspeito no diff. Riscos residuais: tags mutáveis e ausência de required checks.\n\n### K. Multimarca/prontidão\n\nNS-001 v28 reprovada pelo termo “no-show”; v1/v2/v25 passam, todas com revisão humana pendente. Há dois objetos NS-001 distintos. Multitrack Hub mantém AAC/`anullsrc`/`allowAudioTrack: true` em quatro manifestos e não está VIDEO CLEAN. **P0 comercial:** `/conheca-a-agenda` 404, PR #74 do Salao02 Draft, UTM/`registration_completed` fora de produção.\n\n### L. Correções N-002\n\n- `72c870c`: advisories no resumo/backend; banner e detalhes no Studio; estilo de aviso; teste determinístico; onboarding/arquitetura VIDEO CLEAN; licença do producer confirmada. 7 arquivos, +85/−45.\n- `577f63a`: `#readiness-details` limitado com `overflow-wrap: anywhere`, corrigindo o overflow de 390px encontrado pela CI. 1 arquivo, +1/−1. O teste não foi enfraquecido.\n\n### M. Plano de homologação\n\n**Marca Salão:** escolher objeto NS-001/master/hash; corrigir ou selecionar versão aprovada; executar gates de marca/motion/editorial/mídia; gerar no Video Studio/HyperFrames sem áudio; validar `ffprobe`; revisão visual humana; para conversão, integrar PR #74 em operação separada e validar landing/UTM/evento. Publicação continua fora desta missão.\n\n**Multitrack Hub:** escolher peça não crítica; criar `frame.md`/VideoRequest; retirar áudio do fluxo; gerar prévia e aplicar gates; verificar zero áudio; comparar identidade/CTA/manifest com Marca Salão; não publicar nem alterar campanhas existentes.\n\n### N. Recomendação\n\n**APROVAR COM RESSALVAS**. CI final 8/8 aprovado e regressão local de navegador sem falhas. Não há P0 técnico de merge. A PR **não** autoriza declarar a primeira campanha real pronta: permanecem o P0 comercial, escolha da NS-001 e revisão humana. P1 residuais: release audit sem prova de mídia em clone limpo, Multitrack Hub não limpo, licenças/direitos comerciais pendentes e riscos de governança/supply chain.\n\nRelatório integral A–N: `.workspace/logs/n002/RELATORIO-FINAL-N002.md` (evidência local, não versionada).\n",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/40",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/nightly-consolidation-20261130",
+      "sha": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "f07c1c9aceb3f9f453147dd854c47973b088ba50",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-12-01T04:09:57Z",
+    "updated_at": "2026-12-02T03:12:14Z"
+  },
+  {
+    "number": 39,
+    "title": "chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in /tools/studio/frontend",
+    "body": "Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) from 8.3.8 to 8.4.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/vitejs/vite/releases\">vite's releases</a>.</em></p>\n<blockquote>\n<h2>v8.4.0</h2>\n<h3>Features</h3>\n<ul>\n<li>add plugin name to hook errors (<a href=\"https://redirect.github.com/vitejs/vite/issues/24107\">#24107</a>) (<a href=\"https://github.com/vitejs/vite/commit/40475e51e785e470b09a67b23d66487649b32226\">40475e5</a>)</li>\n<li>add plugin name to module hook errors (<a href=\"https://redirect.github.com/vitejs/vite/issues/24151\">#24151</a>) (<a href=\"https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312\">e1e1ac8</a>)</li>\n<li>add <code>environment.addSafeModule</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23974\">#23974</a>) (<a href=\"https://github.com/vitejs/vite/commit/e0fe98a050db0fcfa04c24a09b7d8f72dbbf68e1\">e0fe98a</a>)</li>\n<li>add <code>server.fs.strict: 'extended'</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23972\">#23972</a>) (<a href=\"https://github.com/vitejs/vite/commit/e4babd7262256a3c5c383109eb7f7d489760faf5\">e4babd7</a>)</li>\n<li><strong>build:</strong> include worker chunks in manifest (<a href=\"https://redirect.github.com/vitejs/vite/issues/23699\">#23699</a>) (<a href=\"https://github.com/vitejs/vite/commit/bc6e03c1d7eb5c2a7e202cd25d9ca1512cd06f6f\">bc6e03c</a>)</li>\n<li><strong>build:</strong> support retrying failed CSS preloads (<a href=\"https://redirect.github.com/vitejs/vite/issues/23710\">#23710</a>) (<a href=\"https://github.com/vitejs/vite/commit/2155e125cac5792785a485759ecc0e8af18f0438\">2155e12</a>)</li>\n<li><strong>cli:</strong> omit <code>-0</code> suffix from the first profile file name (<a href=\"https://redirect.github.com/vitejs/vite/issues/23490\">#23490</a>) (<a href=\"https://github.com/vitejs/vite/commit/c64ba40bc5951eebc266aea4609277e566db3c3c\">c64ba40</a>)</li>\n<li><strong>css:</strong> skip emitting empty CSS files (<a href=\"https://redirect.github.com/vitejs/vite/issues/24059\">#24059</a>) (<a href=\"https://github.com/vitejs/vite/commit/c5be55f571e418992fd39f34267ec4929e79d014\">c5be55f</a>)</li>\n<li><strong>css:</strong> support subpath imports in CSS <code>url()</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23869\">#23869</a>) (<a href=\"https://github.com/vitejs/vite/commit/c110663facf21a8cee199d1c668908e919d6218e\">c110663</a>)</li>\n<li><strong>environment:</strong> expose build manifest on build environment (<a href=\"https://redirect.github.com/vitejs/vite/issues/23292\">#23292</a>) (<a href=\"https://github.com/vitejs/vite/commit/4db98449a802abd67a6975fb4fdf260fa8f82979\">4db9844</a>)</li>\n<li>migrate to <code>dev.sourcemap.css</code> from <code>css.devSourcemap</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23765\">#23765</a>) (<a href=\"https://github.com/vitejs/vite/commit/76cb51bba1a8988b00a5becae5829c3e7a49d9ab\">76cb51b</a>)</li>\n<li><strong>module-runner:</strong> align stacktrace with v8 (<a href=\"https://redirect.github.com/vitejs/vite/issues/23690\">#23690</a>) (<a href=\"https://github.com/vitejs/vite/commit/bd32fea2cb171cf993c70b4dd12097d5166b3b28\">bd32fea</a>)</li>\n<li><strong>preview:</strong> serve wasm compressed (<a href=\"https://redirect.github.com/vitejs/vite/issues/24051\">#24051</a>) (<a href=\"https://github.com/vitejs/vite/commit/39d63b8479c6314caab9b78a05d3aaaf36a86b2c\">39d63b8</a>)</li>\n<li>register more references to safe modules (<a href=\"https://redirect.github.com/vitejs/vite/issues/23168\">#23168</a>) (<a href=\"https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274\">e258ce1</a>)</li>\n<li>register references in HTML to safe modules (<a href=\"https://redirect.github.com/vitejs/vite/issues/23169\">#23169</a>) (<a href=\"https://github.com/vitejs/vite/commit/ef30399e751740b8ad28f0a7523b3fb42c7cc539\">ef30399</a>)</li>\n<li>separate <code>safeModulePaths</code> per environment (<a href=\"https://redirect.github.com/vitejs/vite/issues/23973\">#23973</a>) (<a href=\"https://github.com/vitejs/vite/commit/7480c547947d0b1dc519815d8f6f670964b15026\">7480c54</a>)</li>\n<li>show running process for the same project (<a href=\"https://redirect.github.com/vitejs/vite/issues/23624\">#23624</a>) (<a href=\"https://github.com/vitejs/vite/commit/3e1a86e6c87a3c18356252c5d69bf9604cb85950\">3e1a86e</a>)</li>\n<li>stabilize <code>--configLoader</code> and deprecate <code>--configLoader=runner</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23714\">#23714</a>) (<a href=\"https://github.com/vitejs/vite/commit/e719122cf6758086c1c228c14ad016358337cf09\">e719122</a>)</li>\n<li>support bundled dev mode in ssr (<a href=\"https://redirect.github.com/vitejs/vite/issues/21626\">#21626</a>) (<a href=\"https://github.com/vitejs/vite/commit/5ff255e5b9f1460dd844ccf7a82d6f59f8899033\">5ff255e</a>)</li>\n<li><strong>wasm:</strong> support source phase imports (<a href=\"https://redirect.github.com/vitejs/vite/issues/22675\">#22675</a>) (<a href=\"https://github.com/vitejs/vite/commit/97bb00f8f55e18caa5621c1a23dd057f1ca836e8\">97bb00f</a>)</li>\n</ul>\n<h3>Bug Fixes</h3>\n<ul>\n<li>close server on failed start (fix <a href=\"https://redirect.github.com/vitejs/vite/issues/23965\">#23965</a>) (<a href=\"https://redirect.github.com/vitejs/vite/issues/24020\">#24020</a>) (<a href=\"https://github.com/vitejs/vite/commit/c7326770e1121733435e0527af972f387d64d344\">c732677</a>)</li>\n<li><strong>css:</strong> dedupe CSS of inlined common chunks when <code>cssCodeSplit: false</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24168\">#24168</a>) (<a href=\"https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c\">1b34d86</a>)</li>\n<li><strong>deps:</strong> update all non-major dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24190\">#24190</a>) (<a href=\"https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107\">87d8a5a</a>)</li>\n<li><strong>dev:</strong> register references to safe modules only for <code>server.fs.strict: 'extended'</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24206\">#24206</a>) (<a href=\"https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa\">a78fb8a</a>)</li>\n<li><strong>html:</strong> keep entry script side effects when another importer loads it first (<a href=\"https://redirect.github.com/vitejs/vite/issues/24135\">#24135</a>) (<a href=\"https://github.com/vitejs/vite/commit/ef295d54d56478437112acd7deeb9821d755b90f\">ef295d5</a>)</li>\n<li>keep plugin error messages as thrown (<a href=\"https://redirect.github.com/vitejs/vite/issues/24148\">#24148</a>) (<a href=\"https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7\">24eb35a</a>)</li>\n<li><strong>optimizer:</strong> detect in-place patch file edits in lockfile hash (<a href=\"https://redirect.github.com/vitejs/vite/issues/24126\">#24126</a>) (<a href=\"https://github.com/vitejs/vite/commit/d7dfe9b7beedb756f56e509ed425e18af2aa065c\">d7dfe9b</a>)</li>\n<li><strong>optimizer:</strong> respect top-level tsconfig option when scanning and bundling deps (<a href=\"https://redirect.github.com/vitejs/vite/issues/24119\">#24119</a>) (<a href=\"https://github.com/vitejs/vite/commit/760a953fd4b4d1dd58b2652d5962af50a7510d5c\">760a953</a>)</li>\n<li>preserve drive letter case in <code>safeRealpathSync</code> on Windows (<a href=\"https://redirect.github.com/vitejs/vite/issues/24146\">#24146</a>) (<a href=\"https://github.com/vitejs/vite/commit/3567471998e3da315675086f44368e266c9c0e33\">3567471</a>)</li>\n<li><strong>server:</strong> allow closing uninitialized <code>DevEnvironment</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24184\">#24184</a>) (<a href=\"https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29\">826dcb8</a>)</li>\n<li><strong>server:</strong> keep <code>this.addWatchFile</code> in <code>load</code> hook on a module's first request (<a href=\"https://redirect.github.com/vitejs/vite/issues/23861\">#23861</a>) (<a href=\"https://github.com/vitejs/vite/commit/b516bc2f0a0b040a4c4a2fb636bf5bb61d9ad5a2\">b516bc2</a>)</li>\n<li><strong>build:</strong> keep <code>magicString</code> and <code>ast</code> in transform hook meta (<a href=\"https://redirect.github.com/vitejs/vite/issues/24067\">#24067</a>) (<a href=\"https://github.com/vitejs/vite/commit/c0d590d697bb21530f687ea094a36c943620232c\">c0d590d</a>)</li>\n<li><strong>bundled-dev:</strong> load lazy chunks under <code>base</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23798\">#23798</a>) (<a href=\"https://github.com/vitejs/vite/commit/d5c79c7a7c7a3794491f67fbb344d08d7ff814ab\">d5c79c7</a>)</li>\n<li><strong>client:</strong> fallback to waiting on main thread for server start when trusted types are enforced (<a href=\"https://redirect.github.com/vitejs/vite/issues/21483\">#21483</a>) (<a href=\"https://github.com/vitejs/vite/commit/2dcd391edfa858d8acf99d5585ec98c024e41ba8\">2dcd391</a>)</li>\n<li><strong>css:</strong> match pure css chunk imports by relative path (<a href=\"https://redirect.github.com/vitejs/vite/issues/24105\">#24105</a>) (<a href=\"https://github.com/vitejs/vite/commit/76f9618ef0d8df285229c96f0968b5689be11571\">76f9618</a>)</li>\n<li><strong>css:</strong> no-externalize by default even for SSR (<a href=\"https://redirect.github.com/vitejs/vite/issues/24075\">#24075</a>) (<a href=\"https://github.com/vitejs/vite/commit/f898888222297aa56d6fc281c585d4d4e4d51f58\">f898888</a>)</li>\n<li><strong>deps:</strong> update all non-major dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24103\">#24103</a>) (<a href=\"https://github.com/vitejs/vite/commit/c11a671c2af3a0fa8db8345e684798a91fa105d7\">c11a671</a>)</li>\n<li><strong>deps:</strong> update rolldown-related dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24028\">#24028</a>) (<a href=\"https://github.com/vitejs/vite/commit/a1b813be91d48b0a978aaacab875b274770d7bf4\">a1b813b</a>)</li>\n<li><strong>deps:</strong> update rolldown-related dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24104\">#24104</a>) (<a href=\"https://github.com/vitejs/vite/commit/140416668690c1f21cdf85394376f4764b51b2de\">1404166</a>)</li>\n<li>escape import specifiers (<a href=\"https://redirect.github.com/vitejs/vite/issues/24074\">#24074</a>) (<a href=\"https://github.com/vitejs/vite/commit/9bf5965864a31f9a324ad676caae19e0dc3cbbb7\">9bf5965</a>)</li>\n<li>escape imported name in <code>transformCjsImport</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24080\">#24080</a>) (<a href=\"https://github.com/vitejs/vite/commit/0512d780a3d1046419666e814dd6d28b63bf3bff\">0512d78</a>)</li>\n</ul>\n<h3>Performance Improvements</h3>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md\">vite's changelog</a>.</em></p>\n<blockquote>\n<h2><a href=\"https://github.com/vitejs/vite/compare/v8.3.8...v8.4.0\">8.4.0</a> (2026-11-26)</h2>\n<h3>Features</h3>\n<ul>\n<li>add plugin name to hook errors (<a href=\"https://redirect.github.com/vitejs/vite/issues/24107\">#24107</a>) (<a href=\"https://github.com/vitejs/vite/commit/40475e51e785e470b09a67b23d66487649b32226\">40475e5</a>)</li>\n<li>add plugin name to module hook errors (<a href=\"https://redirect.github.com/vitejs/vite/issues/24151\">#24151</a>) (<a href=\"https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312\">e1e1ac8</a>)</li>\n<li>add <code>environment.addSafeModule</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23974\">#23974</a>) (<a href=\"https://github.com/vitejs/vite/commit/e0fe98a050db0fcfa04c24a09b7d8f72dbbf68e1\">e0fe98a</a>)</li>\n<li>add <code>server.fs.strict: 'extended'</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23972\">#23972</a>) (<a href=\"https://github.com/vitejs/vite/commit/e4babd7262256a3c5c383109eb7f7d489760faf5\">e4babd7</a>)</li>\n<li><strong>build:</strong> include worker chunks in manifest (<a href=\"https://redirect.github.com/vitejs/vite/issues/23699\">#23699</a>) (<a href=\"https://github.com/vitejs/vite/commit/bc6e03c1d7eb5c2a7e202cd25d9ca1512cd06f6f\">bc6e03c</a>)</li>\n<li><strong>build:</strong> support retrying failed CSS preloads (<a href=\"https://redirect.github.com/vitejs/vite/issues/23710\">#23710</a>) (<a href=\"https://github.com/vitejs/vite/commit/2155e125cac5792785a485759ecc0e8af18f0438\">2155e12</a>)</li>\n<li><strong>cli:</strong> omit <code>-0</code> suffix from the first profile file name (<a href=\"https://redirect.github.com/vitejs/vite/issues/23490\">#23490</a>) (<a href=\"https://github.com/vitejs/vite/commit/c64ba40bc5951eebc266aea4609277e566db3c3c\">c64ba40</a>)</li>\n<li><strong>css:</strong> skip emitting empty CSS files (<a href=\"https://redirect.github.com/vitejs/vite/issues/24059\">#24059</a>) (<a href=\"https://github.com/vitejs/vite/commit/c5be55f571e418992fd39f34267ec4929e79d014\">c5be55f</a>)</li>\n<li><strong>css:</strong> support subpath imports in CSS <code>url()</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23869\">#23869</a>) (<a href=\"https://github.com/vitejs/vite/commit/c110663facf21a8cee199d1c668908e919d6218e\">c110663</a>)</li>\n<li><strong>environment:</strong> expose build manifest on build environment (<a href=\"https://redirect.github.com/vitejs/vite/issues/23292\">#23292</a>) (<a href=\"https://github.com/vitejs/vite/commit/4db98449a802abd67a6975fb4fdf260fa8f82979\">4db9844</a>)</li>\n<li>migrate to <code>dev.sourcemap.css</code> from <code>css.devSourcemap</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23765\">#23765</a>) (<a href=\"https://github.com/vitejs/vite/commit/76cb51bba1a8988b00a5becae5829c3e7a49d9ab\">76cb51b</a>)</li>\n<li><strong>module-runner:</strong> align stacktrace with v8 (<a href=\"https://redirect.github.com/vitejs/vite/issues/23690\">#23690</a>) (<a href=\"https://github.com/vitejs/vite/commit/bd32fea2cb171cf993c70b4dd12097d5166b3b28\">bd32fea</a>)</li>\n<li><strong>preview:</strong> serve wasm compressed (<a href=\"https://redirect.github.com/vitejs/vite/issues/24051\">#24051</a>) (<a href=\"https://github.com/vitejs/vite/commit/39d63b8479c6314caab9b78a05d3aaaf36a86b2c\">39d63b8</a>)</li>\n<li>register more references to safe modules (<a href=\"https://redirect.github.com/vitejs/vite/issues/23168\">#23168</a>) (<a href=\"https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274\">e258ce1</a>)</li>\n<li>register references in HTML to safe modules (<a href=\"https://redirect.github.com/vitejs/vite/issues/23169\">#23169</a>) (<a href=\"https://github.com/vitejs/vite/commit/ef30399e751740b8ad28f0a7523b3fb42c7cc539\">ef30399</a>)</li>\n<li>separate <code>safeModulePaths</code> per environment (<a href=\"https://redirect.github.com/vitejs/vite/issues/23973\">#23973</a>) (<a href=\"https://github.com/vitejs/vite/commit/7480c547947d0b1dc519815d8f6f670964b15026\">7480c54</a>)</li>\n<li>show running process for the same project (<a href=\"https://redirect.github.com/vitejs/vite/issues/23624\">#23624</a>) (<a href=\"https://github.com/vitejs/vite/commit/3e1a86e6c87a3c18356252c5d69bf9604cb85950\">3e1a86e</a>)</li>\n<li>stabilize <code>--configLoader</code> and deprecate <code>--configLoader=runner</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23714\">#23714</a>) (<a href=\"https://github.com/vitejs/vite/commit/e719122cf6758086c1c228c14ad016358337cf09\">e719122</a>)</li>\n<li>support bundled dev mode in ssr (<a href=\"https://redirect.github.com/vitejs/vite/issues/21626\">#21626</a>) (<a href=\"https://github.com/vitejs/vite/commit/5ff255e5b9f1460dd844ccf7a82d6f59f8899033\">5ff255e</a>)</li>\n<li><strong>wasm:</strong> support source phase imports (<a href=\"https://redirect.github.com/vitejs/vite/issues/22675\">#22675</a>) (<a href=\"https://github.com/vitejs/vite/commit/97bb00f8f55e18caa5621c1a23dd057f1ca836e8\">97bb00f</a>)</li>\n</ul>\n<h3>Bug Fixes</h3>\n<ul>\n<li>close server on failed start (fix <a href=\"https://redirect.github.com/vitejs/vite/issues/23965\">#23965</a>) (<a href=\"https://redirect.github.com/vitejs/vite/issues/24020\">#24020</a>) (<a href=\"https://github.com/vitejs/vite/commit/c7326770e1121733435e0527af972f387d64d344\">c732677</a>)</li>\n<li><strong>css:</strong> dedupe CSS of inlined common chunks when <code>cssCodeSplit: false</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24168\">#24168</a>) (<a href=\"https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c\">1b34d86</a>)</li>\n<li><strong>deps:</strong> update all non-major dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24190\">#24190</a>) (<a href=\"https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107\">87d8a5a</a>)</li>\n<li><strong>dev:</strong> register references to safe modules only for <code>server.fs.strict: 'extended'</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24206\">#24206</a>) (<a href=\"https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa\">a78fb8a</a>)</li>\n<li><strong>html:</strong> keep entry script side effects when another importer loads it first (<a href=\"https://redirect.github.com/vitejs/vite/issues/24135\">#24135</a>) (<a href=\"https://github.com/vitejs/vite/commit/ef295d54d56478437112acd7deeb9821d755b90f\">ef295d5</a>)</li>\n<li>keep plugin error messages as thrown (<a href=\"https://redirect.github.com/vitejs/vite/issues/24148\">#24148</a>) (<a href=\"https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7\">24eb35a</a>)</li>\n<li><strong>optimizer:</strong> detect in-place patch file edits in lockfile hash (<a href=\"https://redirect.github.com/vitejs/vite/issues/24126\">#24126</a>) (<a href=\"https://github.com/vitejs/vite/commit/d7dfe9b7beedb756f56e509ed425e18af2aa065c\">d7dfe9b</a>)</li>\n<li><strong>optimizer:</strong> respect top-level tsconfig option when scanning and bundling deps (<a href=\"https://redirect.github.com/vitejs/vite/issues/24119\">#24119</a>) (<a href=\"https://github.com/vitejs/vite/commit/760a953fd4b4d1dd58b2652d5962af50a7510d5c\">760a953</a>)</li>\n<li>preserve drive letter case in <code>safeRealpathSync</code> on Windows (<a href=\"https://redirect.github.com/vitejs/vite/issues/24146\">#24146</a>) (<a href=\"https://github.com/vitejs/vite/commit/3567471998e3da315675086f44368e266c9c0e33\">3567471</a>)</li>\n<li><strong>server:</strong> allow closing uninitialized <code>DevEnvironment</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24184\">#24184</a>) (<a href=\"https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29\">826dcb8</a>)</li>\n<li><strong>server:</strong> keep <code>this.addWatchFile</code> in <code>load</code> hook on a module's first request (<a href=\"https://redirect.github.com/vitejs/vite/issues/23861\">#23861</a>) (<a href=\"https://github.com/vitejs/vite/commit/b516bc2f0a0b040a4c4a2fb636bf5bb61d9ad5a2\">b516bc2</a>)</li>\n<li><strong>build:</strong> keep <code>magicString</code> and <code>ast</code> in transform hook meta (<a href=\"https://redirect.github.com/vitejs/vite/issues/24067\">#24067</a>) (<a href=\"https://github.com/vitejs/vite/commit/c0d590d697bb21530f687ea094a36c943620232c\">c0d590d</a>)</li>\n<li><strong>bundled-dev:</strong> load lazy chunks under <code>base</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/23798\">#23798</a>) (<a href=\"https://github.com/vitejs/vite/commit/d5c79c7a7c7a3794491f67fbb344d08d7ff814ab\">d5c79c7</a>)</li>\n<li><strong>client:</strong> fallback to waiting on main thread for server start when trusted types are enforced (<a href=\"https://redirect.github.com/vitejs/vite/issues/21483\">#21483</a>) (<a href=\"https://github.com/vitejs/vite/commit/2dcd391edfa858d8acf99d5585ec98c024e41ba8\">2dcd391</a>)</li>\n<li><strong>css:</strong> match pure css chunk imports by relative path (<a href=\"https://redirect.github.com/vitejs/vite/issues/24105\">#24105</a>) (<a href=\"https://github.com/vitejs/vite/commit/76f9618ef0d8df285229c96f0968b5689be11571\">76f9618</a>)</li>\n<li><strong>css:</strong> no-externalize by default even for SSR (<a href=\"https://redirect.github.com/vitejs/vite/issues/24075\">#24075</a>) (<a href=\"https://github.com/vitejs/vite/commit/f898888222297aa56d6fc281c585d4d4e4d51f58\">f898888</a>)</li>\n<li><strong>deps:</strong> update all non-major dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24103\">#24103</a>) (<a href=\"https://github.com/vitejs/vite/commit/c11a671c2af3a0fa8db8345e684798a91fa105d7\">c11a671</a>)</li>\n<li><strong>deps:</strong> update rolldown-related dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24028\">#24028</a>) (<a href=\"https://github.com/vitejs/vite/commit/a1b813be91d48b0a978aaacab875b274770d7bf4\">a1b813b</a>)</li>\n<li><strong>deps:</strong> update rolldown-related dependencies (<a href=\"https://redirect.github.com/vitejs/vite/issues/24104\">#24104</a>) (<a href=\"https://github.com/vitejs/vite/commit/140416668690c1f21cdf85394376f4764b51b2de\">1404166</a>)</li>\n<li>escape import specifiers (<a href=\"https://redirect.github.com/vitejs/vite/issues/24074\">#24074</a>) (<a href=\"https://github.com/vitejs/vite/commit/9bf5965864a31f9a324ad676caae19e0dc3cbbb7\">9bf5965</a>)</li>\n<li>escape imported name in <code>transformCjsImport</code> (<a href=\"https://redirect.github.com/vitejs/vite/issues/24080\">#24080</a>) (<a href=\"https://github.com/vitejs/vite/commit/0512d780a3d1046419666e814dd6d28b63bf3bff\">0512d78</a>)</li>\n</ul>\n<h3>Performance Improvements</h3>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/vitejs/vite/commit/841132ea38d02036bf436375357779af51a68ce5\"><code>841132e</code></a> release: v8.4.0 (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24221\">#24221</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/86bf3067e8fcaea2ad6226bb77adc72fbb2ab95a\"><code>86bf306</code></a> release: v8.4.0-beta.2 (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24208\">#24208</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c\"><code>1b34d86</code></a> fix(css): dedupe CSS of inlined common chunks when <code>cssCodeSplit: false</code> (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24\">#24</a>...</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa\"><code>a78fb8a</code></a> fix(dev): register references to safe modules only for `server.fs.strict: 'ex...</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107\"><code>87d8a5a</code></a> fix(deps): update all non-major dependencies (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24190\">#24190</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312\"><code>e1e1ac8</code></a> feat: add plugin name to module hook errors (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24151\">#24151</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7\"><code>24eb35a</code></a> fix: keep plugin error messages as thrown (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24148\">#24148</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29\"><code>826dcb8</code></a> fix(server): allow closing uninitialized <code>DevEnvironment</code> (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24184\">#24184</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/3eabee5c97e0ea802ebbaed71276d23f73e5b158\"><code>3eabee5</code></a> chore(css): fix typo in <code>preliminaryNameToChunkMap</code> (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24195\">#24195</a>)</li>\n<li><a href=\"https://github.com/vitejs/vite/commit/0a1996890a4f84da995e3d37113a8df5c8e9900b\"><code>0a19968</code></a> docs: replace stale esbuild references in option JSDoc (<a href=\"https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24196\">#24196</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/vitejs/vite/commits/v8.4.0/packages/vite\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=vite&package-manager=npm_and_yarn&previous-version=8.3.8&new-version=8.4.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/39",
+    "user": {
+      "login": "dependabot[bot]",
+      "id": 49699333,
+      "profile_url": "https://github.com/apps/dependabot",
+      "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4"
+    },
+    "labels": [
+      "dependencies",
+      "javascript"
+    ],
+    "head": {
+      "ref": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0",
+      "sha": "fa82362e2b7bac93e3b2cf451b8e557d497c5d61",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "3235d8386fec386c9f1cdb0699173e56929b873e",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-30T23:27:16Z",
+    "updated_at": "2026-11-30T23:27:27Z"
+  },
+  {
+    "number": 38,
+    "title": "HF-005 — hardening de rede, Chrome e prontidão de integração",
+    "body": "## Resumo\n\nFecha o hardening HF-005.9 sobre a PR #37, com diagnóstico estrito, confinamento, regressões portáteis e correção responsiva do Video Studio.\n\nMerge de fechamento: `fa6413b0c2b4b38600d83a1097602082e8b9e6d9` (incorpora `4255504` da #37 por merge normal; sem rebase ou force), seguido de commits documentais. Push normal concluído: `5929b27..950da95`.\n\n- Gate exige exit 0 e JSON válido com `ok is True`; `failureNames` é consumido pelo gate.\n- `HF005_DIAG` aceita somente arquivo absoluto sob `<raiz>/.workspace`, com validação antes do spawn.\n- C1/C2/C3 corrigidos: veredito/checkpoints, revisão/fingerprints e enquadramento por pixels.\n- Fixtures FFmpeg/VIDEO CLEAN explícitas quando não exercitam HyperFrames.\n- Studio: labels/controles limitados à largura disponível e cinco tabelas com scroller horizontal.\n- Sete provas HTTP legadas fixam renderer FFmpeg explícito e `cwd=ROOT` na criação e no reinício do Studio.\n\n## Verificação local\n\n- Regressão render completa: 365 testes, 364 aprovados, 1 skip, zero falhas/erros, exit 0 em 2948,205 s (2ª tentativa; a 1ª foi interrompida por timeout do runner, sem veredito).\n- Regressão fast no HEAD mesclado: 494 testes, 493 aprovados, 1 skip, zero falhas/erros, exit 0 em 385,355 s.\n- Sete provas HTTP legadas no HEAD mesclado `fa6413b`: 7/7, exit 0 (cortes por cena, enquadramento, fila, templates, API de vídeo, biblioteca de mídia e multiformato), incluindo ZIP, FFprobe sem áudio e recuperação após reinício.\n- Diagnóstico/runner: 51 testes, 50 aprovados, 1 skip.\n- Responsividade: 9 páginas × 6 larguras (320/360/390/414/768/1440), zero overflow documental e zero erros de console/página.\n- `git diff origin/main...HEAD --check`: limpo.\n\n## CI do SHA publicado `950da956810cd723bea730d2fcae99331f6303da` — verde (30/11/2026)\n\n8/8 check-runs completed/success, zero falhas:\n\n- HyperFrames 0.9.103 (run `46421858322`): Ubuntu e Windows success.\n- Frontend Astryx (run `46421858190`): Ubuntu e Windows success.\n- Render real (runs `46421858098` e `46421848193`): Ubuntu e Windows success em ambos, incluindo a prova de cortes por cena no Windows. A asserção de cor não foi removida nem enfraquecida.\n\nHistórico: no SHA anterior `5929b27`, o render Windows falhou na prova de cortes (`AssertionError: instagram-reels-video`; CI FFmpeg 6.1 × estação 9.1). O merge de fechamento incorporou a seleção explícita de FFmpeg e `cwd=ROOT`; o SHA final passou.\n\nO commit documental final que registra este resultado tem CI próprio, observado após o push normal; nenhum run duplicado para o mesmo SHA.\n\n## Bloqueios e limites\n\n- H.264 sintético pelo adaptador real bloqueado após duas tentativas com `Target.setDiscoverTargets: Target closed`; MP4 final, FFprobe, duração e detector de frames não executados. Não declara incompatibilidade H.264.\n- Auditoria estrita de mídia reprovada por 8 `MIDIA_ORFA` preexistentes; nada foi removido.\n- Supply chain auditado: permissões padrão de workflow em leitura; `main` sem branch protection/rulesets; tags mutáveis, Playwright sem pin, locks Python/notices ausentes permanecem pendentes de decisão.\n\nPR mantida em Draft. Nenhum merge na `main`, auto-merge, rebase, force push, deploy ou publicação. Aprovações visual, editorial, comercial e de licença continuam humanas.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/38",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/hyperframes-hardening-hf005",
+      "sha": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "a9b49a43ffc535b29c9aca8ead65f72b201d0637",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-29T15:00:42Z",
+    "updated_at": "2026-12-01T01:42:41Z",
+    "closed_at": "2026-12-01T01:41:47Z",
+    "merged_at": "2026-12-01T01:41:47Z"
+  },
+  {
+    "number": 37,
+    "title": "HF-004 — Creative Engine, campanha v4, skills e templates",
+    "body": "## Resumo\n\nConsolida a camada criativa HyperFrames sobre a PR #36 e corrige causas locais de render/contrato, sem mudar a identidade visual aprovada.\n\n- `uniqueItems` passa a ser efetivamente validado no validador Python de schema.\n- Sete provas HTTP fixam FFmpeg quando verificam artefatos desse renderer e usam `cwd=ROOT` na criação e no reinício do Studio.\n- O teste de persistência de renderer isola somente a disponibilidade do runtime e mantém o teste negativo do bloque real.\n- A PR #36 foi incorporada por merge normal; alterações editoriais preexistentes foram preservadas.\n\n## Verificação local\n\n- Dez testes do módulo de contratos aprovados após a correção de `uniqueItems`.\n- Regressão local da #37 mesclada: 9 testes, 8 aprovados, 1 skip de symlink Windows.\n- As sete provas HTTP passaram no HEAD final `42555049cd21e732e6817d465eddb35576370981`.\n- `git diff origin/main...HEAD --check`: limpo.\n\n## CI do SHA final — todos os checks obrigatórios verdes (30/11/2026)\n\nSHA `42555049cd21e732e6817d465eddb35576370981` — 6/6 check-runs completed, zero falhas:\n\n- Frontend Astryx (run `46414625190`): Ubuntu e Windows success.\n- Render real (runs `46414625195` e `46414611375`): Ubuntu e Windows success em ambos, incluindo a prova de cortes por cena no Windows.\n\n## Limites\n\nPR mantida em Draft. Nenhum merge na `main`, rebase, force push, deploy ou publicação. Aprovações visual, editorial, comercial e de licença continuam humanas.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/37",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/hyperframes-creative-hf004",
+      "sha": "42555049cd21e732e6817d465eddb35576370981",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "3235d8386fec386c9f1cdb0699173e56929b873e",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-29T15:00:40Z",
+    "updated_at": "2026-12-01T00:31:53Z",
+    "closed_at": "2026-12-01T00:30:40Z",
+    "merged_at": "2026-12-01T00:30:40Z"
+  },
+  {
+    "number": 36,
+    "title": "HF-001 — migração e infraestrutura HyperFrames",
+    "body": "## Resumo\n\nCorrige a portabilidade das provas HTTP de render local da migração HyperFrames, sem alterar o produto nem remover testes.\n\n- Sete provas HTTP fixam `renderer: {'adapter': 'ffmpeg'}` quando verificam artefatos FFmpeg e iniciam o Studio com `cwd=ROOT`, inclusive após reinício.\n- O FFprobe usa `build_video.probe_media()`, com fallback do caminho estendido Windows para o caminho simples.\n- O diff completo da branch foi limpo com a remoção de dois whitespaces preexistentes.\n\n## Verificação local\n\n- As sete provas HTTP passaram no HEAD final `fc6e7078ef2fac6329cf57b6ba6203a9c204785a`.\n- Cortes por cena: importação, cortes entre keyframes, Reels/horizontal, reexportação, falha controlada, ZIP e reinício; ZIP de 79.989 bytes, SHA-256 `70b1799fab52cd831559e276021abf82e062962d3b99c62eed7b75f2925480c6`.\n- Biblioteca de mídia e multiformato continuam verdes, incluindo ZIP, FFprobe sem áudio, revisão localizada e reinício.\n- `git diff origin/main...HEAD --check`: limpo.\n\n## CI do SHA final — todos os checks obrigatórios verdes (30/11/2026)\n\nSHA `fc6e7078ef2fac6329cf57b6ba6203a9c204785a` — 10/10 check-runs completed, zero falhas:\n\n- Frontend Astryx (run `46414600241`): Ubuntu e Windows success.\n- Platform (run `46414600188`): Node 22/24 em Ubuntu e Windows, 4/4 success.\n- Render real (runs `46414600157` e `46414588352`): Ubuntu e Windows success em ambos, incluindo a prova de cortes por cena no Windows.\n\n## Limites\n\nPR mantida em Draft. Nenhum merge na `main`, rebase, force push, deploy ou publicação. Aprovações visual, editorial, comercial e de licença continuam humanas.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/36",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/hyperframes-core-migration",
+      "sha": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-29T15:00:37Z",
+    "updated_at": "2026-11-30T23:19:47Z",
+    "closed_at": "2026-11-30T23:18:36Z",
+    "merged_at": "2026-11-30T23:18:36Z"
+  },
+  {
+    "number": 35,
+    "title": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)",
+    "body": "## Resumo\n\nEntrega **v3** do PILOTO-OPERACIONAL-001-V3 (Qualidade Criativa). Nao cria editor novo,\nnao substitui o Video Studio e nao reconstroi a arquitetura: reaproveita o FFmpeg portatil,\no brand-kit e as capturas reais autorizadas.\n\n- **Tipografia profissional** (`tools/commercial_text.py`): ASS/libass resolvendo Arial, com\n  acentos e quebra por largura; substitui a fonte bitmap legado sem altera-lo.\n- **Criativos v3**: post 4:5 1080x1350, carrossel 4x 1080x1080, reel 1080x1920 VIDEO CLEAN\n  (`-an`, 20 s, sem faixa de audio).\n- **Narracao corrigida**: direcao de cenas e narracao falada em arquivos separados; sem verbos\n  de direcao (\"mostre/apresente/destaque\").\n- **Auditoria de claims** contra `tenants/marca-salao/guardrails.json`: 0 ocorrencias.\n- **Entrega revisavel**: manifesto com SHA-256, prancha de contato e `review.html`.\n\n## Testes\n\n- `test_produce_v3` 3/3 OK (novo, grupo render).\n- `test_run_tests` 45/45, `test_render_local` 33/33, `test_produce_carousel` 7/7,\n  `test_ns002_pilot` 5/5, `test_build_video` OK (com `platform` compilada).\n\n## Limites\n\n- Nada publicado, agendado, mesclado ou implantado; `main` intacta; sem force push.\n- Aprovacao estetica humana **pendente** (o agente nao le imagens). Materiais permanecem\n  AGUARDANDO APROVACAO DO TITULAR.\n- Base do PR: `codex/operacao-resultado-24` (a cadeia Op 24/25 ainda nao esta na `main`).\n",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/35",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/operacao-resultado-26",
+      "sha": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "codex/operacao-resultado-24",
+      "sha": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-27T14:41:22Z",
+    "updated_at": "2026-11-27T17:00:24Z"
+  },
+  {
+    "number": 34,
+    "title": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional (Op 24/25)",
+    "body": "# Pull Request — Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional\n\n## 1. Resumo e objetivo\n\nConsolida a **Operação Resultado 24** (estabilização do Video Studio) e publica-a para revisão. O objetivo é\ndeixar o titular produzir imagens, carrosséis e Reels pelo painel **sem FFmpeg manual** e **sem um agente por\ncriativo**.\n\nTrês correções P1 + documentação operacional:\n\n- **VIDEO CLEAN utilizável pelo painel (MKT-VIDEO-002).** A opção `--clean` existia apenas no PR #33\n  (`feat/ns001-studio-bella-v2`). Agora o **modo de legenda vive no documento do trabalho** (`captionsMode`),\n  é congelado no snapshot da fila e repassado como `--clean` ao `produce_video.py`; o painel ganhou a caixa\n  **\"Vídeo limpo (sem legendas/SRT)\"**, que lê e grava o estado.\n- **VIDEO CLEAN honrado no botão \"Exportar vídeo\" (correção desta operação).** A validação no navegador\n  (§4) mostrou que a exportação direta do painel **não** repassava `--clean`: `start_export` montava o\n  comando sem o flag e o `app.js` não enviava o `captionsMode`. Resultado: mesmo com a caixa marcada, o MP4\n  saía com legenda queimada **e** um `captions.srt`. Corrigido em `video_studio.start_export` (lê o\n  `captionsMode` do trabalho e acrescenta `--clean`) e em `app.js` (envia `captionsMode` no `/api/export`).\n  Além disso, um `captions.srt` **estale** de uma exportação legada anterior permanecia no destino ao\n  reexportar em modo limpo; `render_pipeline.run_render_pipeline` agora remove esse resíduo.\n- **Imagem estática 4:5 nativa (1080×1350).** O manifesto de projeto de exemplo não listava os perfis retrato;\n  foram adicionados `instagram-feed-image-portrait` e `facebook-feed-image-portrait` ao allowlist. Sem novo\n  renderizador — reaproveita o pipeline de imagem existente.\n- **Guia de uso diário** do painel (`docs/guia-painel-video-studio.md`).\n\nSem novos módulos, sem nova plataforma de campanhas.\n\n## 2. Relação com o PR #33\n\n- Base deste PR: **`feat/ns001-studio-bella-v2`** (head do PR #33). A branch da Op 24 contém os commits do\n  PR #33 **abaixo** de `f01ed60`, então o diff deste PR mostra **somente** as mudanças da Op 24.\n- **PR #33 não foi alterado.** Este PR não o substitui nem o integra: a `main` **não** é base aqui e **não**\n  será tocada. Como o `--clean` só produz efeito onde o código do VIDEO CLEAN existe, o modo \"clean\" fica\n  totalmente funcional quando o PR #33 (ou esta branch, que o contém) estiver disponível.\n\n## 3. Arquivos alterados\n\n```\ndocs/guia-painel-video-studio.md                              guia de uso diário do painel\ntools/studio_queue.py                                         CAPTIONS_MODES + captionsMode no snapshot + --clean\ntools/video_studio.py                                         normalização de captionsMode (create_work/save_work)\ntools/studio/index.html                                       caixa \"Vídeo limpo (sem legendas/SRT)\"\ntools/studio/app.js                                           leitura/gravação do captionsMode + envio no /api/export\ntools/render_pipeline.py                                      remove SRT estale ao reexportar em modo limpo\ntools/tests/test_studio_queue.py                              test_09_captions_mode_frozen_snapshot\ntools/tests/test_video_studio.py                              test_profiles_local_export (4:5) + VideoCleanExportTest (clean no export direto)\nplatform/examples/projects/marca-salao-social.project.json    perfis retrato 4:5 no allowlist\ndocs/historico/2026-11-27-operacao-resultado-24.md            relatório de prontidão (Op 24)\ndocs/historico/2026-11-27-operacao-resultado-25.md            relatório da consolidação (Op 25)\ndocs/historico/README.md                                      índice atualizado\n```\n\n## 4. Verificações executadas (evidência literal)\n\n- **Testes da fila** (`test_studio_queue`): 9/9 OK — inclui `test_09_captions_mode_frozen_snapshot`\n  (default `burned`; `save` de `clean`/`burned` congela no snapshot).\n- **Painel + API** (`test_video_studio` + `test_studio_video_api`): 56/56 OK — inclui `test_profiles_local_export` (4:5 passa de *blocked* para *allowed*) e o novo `VideoCleanExportTest` (export legado gera SRT; export limpo no mesmo destino o remove).\n- **Multiformato** (`test_multi_format`): 12/12 OK.\n- Total local nesta branch: **77 testes verdes** (21 da fila/multiformato + 56 do painel/API).\n- **VIDEO CLEAN pelo painel (jornada real no navegador):** criar trabalho → 4:5 → carrossel → Reel → salvar\n  e reabrir → exportar → revisar → reexportar → baixar ZIP, sem FFmpeg manual. Render resultante: MP4\n  1080×1920, 1 stream de vídeo, **0 de áudio**, sem SRT, roteiro de narração TXT separado.\n- **4:5 nativo:** post 1080×1350 gerado pelo pipeline (ffprobe).\n\n## 5. Riscos e limitações\n\n- Não autoriza publicação, agendamento, merge ou deploy.\n- **Não declara qualidade estética aprovada** — a revisão visual das peças cabe ao titular (o agente não lê imagens).\n- Gemini **indisponível** nesta estação (`GEMINI_API_KEY` ausente); importação manual é o caminho garantido.\n  Nenhuma chamada paga foi feita.\n- Entrega de criativos v2 (post 4:5, carrossel, reel) permanece **local** em `.workspace/archives/` (não versionada).\n\n## 6. Handoff\n\n- Base do PR: `feat/ns001-studio-bella-v2`.\n- Branch de origem: `codex/operacao-resultado-24`. Worktree isolada `<RAIZ>/.workspace/worktrees/op24`.\n- `main` intacta; alterações locais do checkout principal preservadas. Sem merge, sem force push.\n",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/34",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/operacao-resultado-24",
+      "sha": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "feat/ns001-studio-bella-v2",
+      "sha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-27T13:06:22Z",
+    "updated_at": "2026-11-27T13:47:31Z"
+  },
+  {
+    "number": 33,
+    "title": "feat(producao): revisão NS-001-P001 v2 Studio Bella (branch isolada)",
+    "body": "# Pull Request — marcasalao-marketing\n\n## 1. Resumo e objetivo\n\n- O que muda e por quê: preserva em branch isolada a revisão editorial NS-001-P001 **v2 (Studio Bella)** já produzida — pedido VideoRequest v2 (10 capturas reais do ambiente demonstrativo, 14 beats / 47,0 s com o texto aprovado da v1), índice de entrega, SRT sincronizado e narração PT-BR separada — mais a correção de range de pixel após a legenda queimada em `tools/render_local.py` (`scale=out_range=limited,format=yuv420p`), necessária porque o libass remarca o quadro como full-range e o FFmpeg 9 não converte o range apenas com `format`.\n- Frente afetada: [x] Editorial (00–06) · [x] Fábrica/Tools · [x] Video Studio · [ ] Platform (núcleo TS) · [ ] Temporal · [ ] Documentação/Governança · [ ] Integrações de marca\n- Autorização: Operação Resultado 09 — Preservação Controlada da NS-001 V2 (titular, 25/11/2026). **Material de revisão humana; não substitui a aprovação de produção da v1** (`00-briefings/campanhas/NS-001/REGISTRO-APROVACAO-2026-11-24.md`, intacta).\n\n## 2. Conformidade com regras permanentes\n\n- [x] Nenhum arquivo criado ou mantido fora de `<RAIZ>`; auxiliares somente em `<RAIZ>/.workspace/<categoria>/<tarefa>` (worktree `.workspace/worktrees/ns001v2`, logs `.workspace/logs/ns001-studio-bella-v2`, tmp `.workspace/tmp/ns001v2-prova`).\n- [x] Vídeo sem áudio preservado: MP4 com 0 faixas de áudio (FFprobe nos três perfis), `.srt` sincronizado (14 cues, 47,0 s, validado) e `ns001_roteiro_001_v2_studio_bella_narracao.txt` separado; nenhuma narração/música/efeito gerado no editor.\n- [x] `autoPublish: false` em toda a cadeia; nada publica, agenda ou cria rascunho remoto.\n- [x] Isolamento multi-tenant: escopo único Marca Salão / NS-001; nenhuma comparação entre nichos.\n- [x] Nenhum caminho absoluto de estação introduzido em arquivo versionado (índice usa `<RAIZ>` e caminhos relativos).\n- [x] Nenhuma credencial, token, cookie ou dado pessoal adicionado (varredura nos 5 arquivos: senha/password/secret/token/api-key/demo.gestor/@example.com/Bearer — zero ocorrências; a senha demonstrativa nunca foi registrada).\n- [x] Conteúdo editorial e registros de aprovação não alterados; v1 e seus registros preservados sem edição.\n\n## 3. Sincronização documental obrigatória\n\n- [ ] `docs/contexto/ESTADO-ATUAL.md` — **pendente por escopo**: a Operação 09 autoriza commit apenas dos 5 arquivos da v2; a sincronização documental será feita na integração autorizada pelo titular.\n- [ ] `docs/contexto/PROXIMOS-PASSOS.md` — idem.\n- [ ] `docs/governanca/MAPA-DOCUMENTAL.md` — idem (novos arquivos já indexados no `INDICE-ENTREGA.md` da v2).\n- [x] READMEs e guias afetados: nenhum comando/contagem de ferramenta mudou além do filtro interno de render; `INDICE-ENTREGA.md` documenta a correção.\n- [x] Schemas/exemplos/fixtures: nenhum contrato alterado; o pedido v2 segue o schema VideoRequest v1 existente.\n- [x] Links relativos conferidos no índice de entrega.\n\n## 4. Verificações executadas (evidência literal)\n\nBase: `main` @ `7f1c7ffd9d197e380c6a77a239a1a234d18bda57` · Commit do PR: `8edc311` · Ambiente: Windows 10.0.26200, Node v24.22.1, FFmpeg/ffprobe 9.1 portátil (`.workspace/tools/ffmpeg`), bridge TS compilado · Data: 25/11/2026 · Worktree isolada `.workspace/worktrees/ns001v2`.\n\n- [x] `python tools/release_check.py` (completo, platform compilado): 5 gates OK (higiene Git, build/testes TS, contratos 5 tenants, qualidade editorial 14 campanhas/7 lentes, saúde do workspace). `release_audit --strict` reprova **apenas** por 84 avisos `MIDIA_AUSENTE` pré-existentes (archives/ local parcial desta estação; nenhum aviso cita a v2). Auditoria não-strict: APROVADO, 0 erros. Em sandbox limpo (CI) a checagem é pulada por design (`_check_manifest_integrity`: \"Só cruza quando ha binarios locais\").\n- [ ] `python tools/verify_egm_install.py` — não executado (fora do escopo da operação).\n- [x] `python tools/tenant_validator.py --all --json` — via gate de contratos: 5/5 tenants válidos.\n- [x] `python tools/workspace_doctor.py --check` — via gate saúde do workspace: OK.\n- [x] Testes específicos da mudança: `REQUIRE_RENDER=1 python tools/tests/test_render_local.py` → **OK, 33/33** (259 s), incluindo renders reais que assertam `yuv420p` (range limited) após a legenda queimada.\n- [x] `python tools/run_tests.py --fast` → 455/456; a única falha (`test_publish_pack.test_08_resolve_workspace_root`) é limitação ambiental de worktree **pré-existente**: reproduzida identicamente com o `render_local.py` de HEAD (prova registrada), sem relação com o diff.\n- [x] `python -m unittest discover -s tests/e2e` → **OK** (inclui `release_audit:8/8 strict` em sandbox limpo).\n- [x] `python tools/publish_bundler.py verify --all --json` → OK, 0 problemas.\n- [x] Consistência: 14 cenas / 47000 ms; SRT == legendas do pedido (14 cues); narração cobre os 14 beats; `srt_validate` 0 erros; `index.json` da entrega `completed` (3/3 perfis); 10/10 mídias de origem presentes.\n- [x] Gates de render/CI acompanharão no SHA do PR (workflow `local-render-validation.yml`).\n\n## 5. Riscos e limitações\n\n- O que esta mudança **não** verifica ou não autoriza: não autoriza publicação, agendamento, merge ou deploy; não declara qualidade visual aprovada (a verificação visual das capturas/frames cabe ao titular); não substitui a aprovação editorial da v1.\n- Pendências deixadas para o titular: (1) revisão humana da v2; (2) decisão 7 herdada da v1 — CTA/destino/bio/UTM por canal; (3) autorização de merge + sincronização documental; (4) mídias (MP4/JPG/ZIP) não versionadas por política — existem apenas nesta estação, nos caminhos do `INDICE-ENTREGA.md`.\n- Limitação ambiental registrada: `release_audit --strict` local com avisos de mídia ausente (archives parcial) e 1 teste de resolução de workspace específico de worktree — ambos pré-existentes, documentados acima.\n\n## 6. Handoff\n\n- Base: `main` @ `7f1c7ffd9d197e380c6a77a239a1a234d18bda57`.\n- Worktree/isolamento: `<RAIZ>/.workspace/worktrees/ns001v2` (branch `feat/ns001-studio-bella-v2`); checkout principal permanece em `main` com as alterações locais originais preservadas.\n- Arquivos alterados (5): `tools/render_local.py` (M); `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/pedido-editorial-v2.video-request.json` (A); `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md` (A); `04-legendas/ns001_roteiro_001_v2_studio_bella.srt` (A); `04-legendas/ns001_roteiro_001_v2_studio_bella_narracao.txt` (A).\n- Próxima ação segura após o merge: sincronizar `docs/contexto` e mapa documental, manter status **aguardando revisão humana** até decisão do titular; nenhuma publicação.\n- Pacote audiovisual de revisão (local, não versionado): `<RAIZ>/.workspace/tmp/ns001-studio-bella-v2/entrega-v2/review.html` + 3 MP4 (SHA-256 `63bef7c1d8c5760949e52bfd25e2e9e7e20ba0dc4ef3a4796de54e32e360b11b`) + ZIP `pacote-revisao-v2.zip`.\n\n\n---\n\n## Atualização v2.7 — 2026-11-26 (commit 8849437)\n\n**NS-001-P001-Studio-Bella-v2.7** — revisão comercial com componentes reutilizáveis.\n\n- Cenas 1/2 reconstruídas: evidência do produto (recorte proporcional da captura real) + destaque editorial com valores verificados (hash/região/valor), hierarquia tipográfica e progressão visual (contexto → destaque; Confirmado → Concluído → No-show).\n- Cenas 3/4 aprovadas (v2.4) preservadas byte a byte.\n- Motor reutilizável `tools/editorial_compose.py` + manifesto versionado `editorial-v27/campanha-v27.editorial.json` + fontes versionadas; guia operacional de 9 itens em `editorial-v27/GUIA-REUTILIZACAO.md`.\n- Correção consolidada: faixa de marca sob as legendas (contraste em 360×640).\n- Testes A–J: `test_editorial_compose` (19 fast) + `test_editorial_compose_render` (3 render), todos verdes; prova de reutilização com marca fictícia \"Marca Exemplo\" (`tools/tests/fixtures/editorial/`).\n- Exportação verificada: 3 perfis 1080×1920, 30fps, 22s, h264/yuv420p, **0 áudio**; correlação frames×cenas ≥ 0.9976; 0 violações de área segura.\n- Pacote portátil (MP4s + player + SRT + narração + QC + ZIP) em `.workspace/tmp/ns001-studio-bella-v27/entrega/` — fora do Git, conforme política.\n- Relatório: `editorial-v27/RELATORIO-FINAL.md`. Limitação: aprovação editorial humana pendente; publicação **não** autorizada. Sem merge.\n\n\n---\n\n## Atualização 26/11/2026 — VIDEO CLEAN (MKT-VIDEO-002) + NS-001 v2.8 (commit `a581b52`)\n\nDecisão do titular de 26/11/2026 registrada em `docs/decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md`:\n**VIDEO CLEAN / narração separada** — sem legendas narrativas queimadas, sem SRT por padrão\n(somente por pedido expresso), narração TXT separada obrigatória, textos editoriais preservados,\nespaço da antiga banda de legendas reaproveitado; campanhas antigas intactas.\n\n### Implementação retrocompatível\n- Opção `--clean` (default `False`) em `tools/render_local.py`, `tools/render_pipeline.py`,\n  `tools/produce_video.py`; sem a flag, comportamento legado byte-idêntico (legenda + SRT).\n- Contrato TS VideoRequest v1 inalterado; fábrica legada (`preset_runner`/`factory_cli`) inalterada.\n- Manifesto/relatório com `captionsMode: \"clean\"`; `-an` preservado (0 faixas de áudio).\n\n### NS-001 v2.8 (primeira aplicação)\n- `editorial-v28/`: manifesto sem `captionBand`, tipografia ampliada (hora 200 px, status 144 px),\n  conteúdo até y ≈ 1204 dentro das áreas seguras; fontes reutilizadas da v2.7, sem recaptura;\n  cenas 3/4 byte-idênticas às artes aprovadas v2.4.\n- Narração versionada em `04-legendas/ns001_roteiro_001_v28_studio_bella_narracao.txt`; nenhum SRT v2.8.\n- Verificações: 22 s, 1080×1920@30, yuv420p, 0 áudio; antiga banda y 1500–1700 com 100% cor única\n  de fundo nas 4 cenas; correlação conteúdo×fonte ≥ 0,9977; OCR pt-BR dos destaques OK;\n  0 violações de áreas seguras; 3 MP4 byte-idênticos (sha256 `8e2406f7…`).\n- Entrega local (não versionada): `<RAIZ>/.workspace/tmp/ns001-studio-bella-v28/entrega/`\n  (3 MP4, narração TXT, review.html, QC, ZIP).\n\n### Testes\n- CleanModeContractTest 6/6; E2E clean `test_20` OK (legado do mesmo caso segue com SRT válido);\n  TestVideoCleanV28 3/3; **suíte render completa 93/93 OK, 0 falhas, 0 skips** (960 s).\n- Smoke 415/416 — única falha ambiental pré-existente\n  (`test_publish_pack.test_08_resolve_workspace_root`, documentada desde a v2.7).\n\n### Documentação\n- `AGENTS.md` / `WORKFLOW.md` com a nova regra; linha vigente no `MAPA-DOCUMENTAL.md`;\n  seções aditivas em `ESTADO-ATUAL.md`, `HANDOFF.md`, `PROXIMOS-PASSOS.md`;\n  `editorial-v28/RELATORIO-FINAL.md`.\n\n**PR segue em rascunho; merge e publicação dependem de autorização explícita do titular.**\n",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/33",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "feat/ns001-studio-bella-v2",
+      "sha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-25T11:26:44Z",
+    "updated_at": "2026-11-30T23:18:38Z",
+    "closed_at": "2026-11-30T23:18:38Z",
+    "merged_at": "2026-11-30T23:18:38Z"
+  },
+  {
+    "number": 32,
+    "title": "docs(editorial): prepara homologação da campanha NS-001",
+    "body": "## Objetivo\nPreparar a campanha **NS-001** para aprovação editorial do titular, aproveitando a infraestrutura existente (Video Studio, contratos, QA, empacotamento). **Rodada editorial: nada gravado, renderizado como peça final, publicado ou aprovado.**\n\n## Base e SHA\n- Base: `main` @ `bcabc0096e563a3bf28626962e8e783d23cd5338` (pós-merge do PR #29).\n- HEAD deste PR: `103b67e` · branch `feat/ns-001-homologacao-editorial` · worktree isolada em `.workspace/worktrees/ns-001-etapa2`.\n- PR #31 (documental pós-merge) permanece em rascunho, não usado como substituto desta etapa.\n\n## Documentos produzidos (12, +800 linhas, só texto)\n- `00-briefings/campanhas/NS-001/`: AUDITORIA-EDITORIAL-2026-11-24.md (12 pontos classificados), MATRIZ-VERACIDADE-COMERCIAL.md (22 afirmações + rastreabilidade frase a frase do roteiro), AUDITORIA-IDENTIDADE-VISUAL.md, INVENTARIO-CAPTURAS-E-PLANO-GRAVACAO.md, ADAPTACAO-CANAIS-E-UTM.md, PLANO-PRODUCAO-VIDEO-STUDIO.md, PLANO-CONTINUIDADE-PRODUCAO.md, **NS-001-PACOTE-DE-APROVACAO-EDITORIAL.md** (seções A–L, 9 decisões objetivas).\n- `02-hooks/campanhas/NS-001/RECOMENDACAO-HOOK-2026-11-24.md` (H15 principal + H03/H10 alternativas, riscos, sem teste A/B).\n- `03-roteiros/campanhas/NS-001/storyboard-001.md` (7 cenas × 15 campos; durações cronometradas, total 47,0 s).\n- `04-legendas/ns001_roteiro_001_narracao.txt` + `ns001_roteiro_001.srt` (**preliminares**, sem áudio gerado).\n\n## Evidências consultadas\nBriefing v0.3, VALIDACAO-FUNCIONAL-AGENDA (commit Salao02 6342a33), VALIDACAO-EXECUCAO-2026-11-05 (E2E + Chromium), hooks v0.3, roteiro-001 v0.3, 12 capturas (dimensões conferidas), arte PUBLICADA de 01/11/2026 inspecionada visualmente, brand-kit.json, guias de mensuração/destinos. Checkout local do Salao02 sem Git: revalidação autenticada registrada como pré-requisito da gravação. Postiz sem acesso nesta estação (limitação declarada).\n\n## Verificações executadas\n- `editorial_qa.py --strict --json`: ok, 14 campanhas, 0 problemas (regras inalteradas).\n- `video_studio.py --check --json`: ready true (frontendBuild ausente registrado, não bloqueante).\n- `produce_video.py --plan-only --json` sobre o template p001: preview, 3 perfis, 7 cenas, 30 s (template intacto; proposta editorial 47 s separada).\n- 26 links relativos verificados, 0 quebrados; SRT 9 cues válidos sem sobreposição; `git diff --check` limpo.\n- GET público somente-leitura dos 3 destinos candidatos: 200, 0 redirects, UTMs preservados (observação, não aprovação).\n\n## Bloqueios editoriais / pendências de aprovação\nBriefing/hook/roteiro/textos seguem em validação/rascunho; identidade pública e nome (\"Meu Salão\" × \"Marca Salão\") pendentes; fixture editorial e gravação nova pendentes; CTA/destino/bio/UTM `pendente_de_decisao`; responsável pendente. **Publicação é decisão separada e posterior.**\n\n## Próxima etapa após autorização\nPLANO-CONTINUIDADE-PRODUCAO.md (11 passos condicionados): aprovações → fixture → gravação → revisão quadro a quadro → VideoRequest → vídeo sem áudio → exportação → FFprobe/delivery_verify → revisão humana → pacote final → publicação manual autorizada.\n\nSem merge automático; PR em rascunho para revisão do titular.\n",
+    "state": "closed",
+    "draft": true,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/32",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "feat/ns-001-homologacao-editorial",
+      "sha": "103b67ee3435147bea771cb72fe58ec49666f99d",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "bcabc0096e563a3bf28626962e8e783d23cd5338",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-24T16:44:07Z",
+    "updated_at": "2026-11-24T21:53:36Z",
+    "closed_at": "2026-11-24T21:53:36Z",
+    "merged_at": "2026-11-24T21:53:35Z"
+  },
+  {
+    "number": 31,
+    "title": "docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-001)",
+    "body": "## Escopo exclusivamente documental — handoff pós-merge do PR #29\n\n**Não integra automaticamente.** Registra a integração já concluída do PR #29 e prepara a Etapa 2.\n\n### Fatos registrados\n- PR #29 integrado à `main` pelo mecanismo oficial do GitHub: **merge commit `bcabc0096e563a3bf28626962e8e783d23cd5338`**, 2026-11-24T14:30:49Z (11:30:48 -0300). `main`: `423f720` → `bcabc00`. Branch técnica preservada; sem squash/rebase.\n- Autorização expressa do titular (brief \"Etapa 1 — Integração Definitiva do PR #29 na main\", 24/11/2026).\n\n### Verificação pós-merge (evidências reais)\n- **CI da main (SHA `bcabc00`):** run [45414927506](https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/45414927506) — Ubuntu e Windows `success`, render obrigatório + provas E2E.\n- **Local (Windows, main @ `bcabc00`):** `workspace_doctor --check` ok exit 0; `run_tests --fast` **456/456, 0 skips**; `release_check --json` completo **com TypeScript** → **9/9 gates ok, exit 0**.\n- Integridade: `.workspace/` preservado; `autoPublish:false`; política sem áudio e guardrails multi-tenant intactos.\n\n### Arquivos (3, só docs)\n- `docs/contexto/ESTADO-ATUAL.md` — seção \"Etapa 1 — PR #29 INTEGRADO à main\".\n- `docs/contexto/HANDOFF.md` — handoff pós-merge + registro histórico preservado.\n- `docs/contexto/PROXIMOS-PASSOS.md` — Etapa 1 concluída/integrada; **proposta de execução da Etapa 2 (NS-001) em 6 categorias** (aprovado / técnico-fictício / a produzir / decisões do titular / critérios / sequência). Nada produzido nem publicado.\n\n### Conformidade\n- Sem código, sem testes, sem mídia, sem credenciais, sem caminhos de máquina; `<RAIZ>` estrutural.\n- PR em rascunho; merge depende de revisão/autorização do titular.\n\nSHA deste commit: `675e2c4` · base `main` @ `bcabc00` · 24/11/2026.\n",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/31",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "docs/handoff-pos-merge-pr29",
+      "sha": "675e2c49d47fe2f77af65dcc25d403232b283947",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "bcabc0096e563a3bf28626962e8e783d23cd5338",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-24T15:28:36Z",
+    "updated_at": "2026-11-24T15:28:53Z"
+  },
+  {
+    "number": 30,
+    "title": "chore(deps): bump the astryx group across 1 directory with 2 updates",
+    "body": "Bumps the astryx group with 2 updates in the /tools/studio/frontend directory: [@astryxdesign/core](https://github.com/meta/astryx/tree/HEAD/packages/core) and [@astryxdesign/theme-neutral](https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral).\n\nUpdates `@astryxdesign/core` from 0.7.16 to 0.7.17\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/meta/astryx/releases\">@astryxdesign/core's releases</a>.</em></p>\n<blockquote>\n<h1>Astryx v0.7.17</h1>\n<p>Upgrade every Astryx package your app uses to <code>0.7.17</code>, then run:</p>\n<pre lang=\"bash\"><code>astryx upgrade --from 0.7.16 --apply\n</code></pre>\n<h2>Highlights</h2>\n<ul>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/8690\"><code>Item</code> and <code>ListItem</code> swipe actions</a> now track a finger through the full UIKit-like open, confirm, fire, and cancel motion.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/9777\"><code>TextInput</code>, <code>TextArea</code>, and <code>NumberInput</code></a> stay visible above a phone or tablet keyboard and restore the page or scroll area after it closes.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/12140\"><code>TopNavMenu</code> and <code>TopNavMegaMenu</code></a> close once after a touch or keyboard selection and return focus to the trigger.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/11851\"><code>Selector</code> and <code>MultiSelector</code></a> return focus after a selection, while growing option lists keep the selected row aligned with the trigger.</li>\n<li>Core adds touch motion for AlertDialog, safer clipboard fallback in restricted frames, more reliable focus and layer behavior, stronger accessibility states, and smaller initial bundles for optional menus and tooltips.</li>\n<li>The CLI gains one-base routing, MCP tools for every command, faster kept catalogs and upgrade scans, clearer theme and integration diagnostics, safer rendering, and page templates whose demo controls work.</li>\n<li>RichTextEditor can re-mark a list item with a Markdown block marker, fixes direction detection across more scripts, and no longer restores a trailing hard break as a backslash.</li>\n<li>The Build package and all seven official themes improve host color-scheme handling and role-text contrast.</li>\n</ul>\n<p>The release updates 11 packages and credits 24 contributors. See the <a href=\"https://github.com/meta/astryx/compare/v0.7.16...v0.7.17\">full commit comparison</a> and the per-package changelogs below for every shipped change.</p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/meta/astryx/commit/0b48882df9c0bf8e49c8f7306737b6972c8dcd15\"><code>0b48882</code></a> chore: version packages for v0.7.17 (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/13108\">#13108</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/66b2932af1b0847b16d5b9ef8c44db4a63885876\"><code>66b2932</code></a> fix(Markdown): a heading copy link shows and announces a failed copy (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/10424\">#10424</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/7fcbf026eaf75f6467839e7209e1b5615cac09d5\"><code>7fcbf02</code></a> chore: land batch 98 (1 pull requests) (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/13059\">#13059</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/4fd75f4ba9ccac625a1c6dda3020d1dd96a9bbde\"><code>4fd75f4</code></a> fix(Dialog): a DialogHeader that mounts after the dialog opens names it (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/11828\">#11828</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/fc40575d989d5a5c589a4c5f2940268a8e0a06ee\"><code>fc40575</code></a> fix(Table): a column-windowed scroll that keeps its columns renders the table...</li>\n<li><a href=\"https://github.com/meta/astryx/commit/ddc5dd15dae45cc6555b11755f5dfec41ec73269\"><code>ddc5dd1</code></a> fix(ContextMenu): a node-label sub-menu level names the bottom sheet (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/11936\">#11936</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/fbbcd2cea9af996e74f27ddc63a47d619298ae28\"><code>fbbcd2c</code></a> test(Switch): detach the touch controllers each test attaches (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/13017\">#13017</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/6df984a768c2345fb1ec0663ca17a03a632a640a\"><code>6df984a</code></a> docs(BottomSheet): where focus lands on open in WebKit, and data-autofocus fo...</li>\n<li><a href=\"https://github.com/meta/astryx/commit/ecfdfc3543896736b42ff664b41970dd98503cac\"><code>ecfdfc3</code></a> fix(Popover): a closed trigger names no popup in aria-controls (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/core/issues/13035\">#13035</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/1f04ed3e37217372e7fa2e2757abab8421d164e2\"><code>1f04ed3</code></a> fix(Tokenizer): a collapsed unfocusedLayer field keeps a tab stop on its plac...</li>\n<li>Additional commits viewable in <a href=\"https://github.com/meta/astryx/commits/v0.7.17/packages/core\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `@astryxdesign/theme-neutral` from 0.7.16 to 0.7.17\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/meta/astryx/releases\">@astryxdesign/theme-neutral's releases</a>.</em></p>\n<blockquote>\n<h1>Astryx v0.7.17</h1>\n<p>Upgrade every Astryx package your app uses to <code>0.7.17</code>, then run:</p>\n<pre lang=\"bash\"><code>astryx upgrade --from 0.7.16 --apply\n</code></pre>\n<h2>Highlights</h2>\n<ul>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/8690\"><code>Item</code> and <code>ListItem</code> swipe actions</a> now track a finger through the full UIKit-like open, confirm, fire, and cancel motion.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/9777\"><code>TextInput</code>, <code>TextArea</code>, and <code>NumberInput</code></a> stay visible above a phone or tablet keyboard and restore the page or scroll area after it closes.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/12140\"><code>TopNavMenu</code> and <code>TopNavMegaMenu</code></a> close once after a touch or keyboard selection and return focus to the trigger.</li>\n<li><a href=\"https://redirect.github.com/meta/astryx/pull/11851\"><code>Selector</code> and <code>MultiSelector</code></a> return focus after a selection, while growing option lists keep the selected row aligned with the trigger.</li>\n<li>Core adds touch motion for AlertDialog, safer clipboard fallback in restricted frames, more reliable focus and layer behavior, stronger accessibility states, and smaller initial bundles for optional menus and tooltips.</li>\n<li>The CLI gains one-base routing, MCP tools for every command, faster kept catalogs and upgrade scans, clearer theme and integration diagnostics, safer rendering, and page templates whose demo controls work.</li>\n<li>RichTextEditor can re-mark a list item with a Markdown block marker, fixes direction detection across more scripts, and no longer restores a trailing hard break as a backslash.</li>\n<li>The Build package and all seven official themes improve host color-scheme handling and role-text contrast.</li>\n</ul>\n<p>The release updates 11 packages and credits 24 contributors. See the <a href=\"https://github.com/meta/astryx/compare/v0.7.16...v0.7.17\">full commit comparison</a> and the per-package changelogs below for every shipped change.</p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/meta/astryx/blob/main/packages/themes/neutral/CHANGELOG.md\">@astryxdesign/theme-neutral's changelog</a>.</em></p>\n<blockquote>\n<h1>0.7.17</h1>\n<h4>New Features</h4>\n<ul>\n<li>Chat surfaces now default to the container radius: <code>--radius-chat</code> defaults to <code>var(--radius-container)</code> instead of <code>28px</code>, a theme that sets <code>--radius-container</code> but not <code>--radius-chat</code> declares the alias at its root, and a radius scale no longer sets <code>--radius-chat</code> (it set the page step), so chat follows the theme's container, also where the theme sets its container over the scale. This changes the corners of ChatComposer, its drawer and status bar, and ChatMessageBubble, and the buttons inside the composer take their normal corners. The send button stays circular inside a composer, as it is outside one: a theme whose composer corner made the send button a rounded square (controls taller than 32px, or a chat corner under 28px) now draws a circle, unless it sets the <code>chat-send-button</code> radius. Butter, Chocolate, Gothic, Matcha, Neutral and Stone set <code>--radius-chat: 28px</code>, and Butter keeps its 16px send-button corner, so they look the same; Y2K sets <code>--radius-chat: 0px</code> and stays square. A theme that extends one of them keeps that chat radius. To keep the 28px chat corners in another theme, add <code>--radius-chat: 28px</code> to its tokens. Set the token in the theme rather than on an ancestor such as <code>:root</code>: a theme scope that declares it now replaces an inherited value.</li>\n<li>The neutral theme exports <code>colorModes</code>: <code>['light', 'dark']</code>.</li>\n</ul>\n<h4>Fixes</h4>\n<ul>\n<li>ProgressBar and CircularProgress fills reach 3:1 against their track (WCAG 2.2 SC 1.4.11, non-text contrast). ProgressBar's status fills take the status text colors, and its neutral fill, like CircularProgress's, takes the secondary text color instead of the disabled one, which is the bar's track color in dark mode in Theme Neutral and Theme Stone and under 3:1 on the bar's track in every bundled theme in light mode. A disabled bar takes the same fill and dims its track and fill to half opacity, as a disabled Slider or Switch track does, and a disabled ring dims as a whole, center content included, so each reads quieter than a neutral one. A mark on any fill but accent takes the surface color; in Theme Butter and Theme Stone, a mark on a status fill takes that status's on-color. CircularProgress draws every variant on the muted background track, ProgressBar's base track, because some themes' status muted colors are the status color itself. In Theme Neutral, Theme Butter and Theme Stone a dark neutral or disabled fill takes a lighter neutral stop, Butter's and Stone's status fills take the theme's status colors, Stone's accent fill takes a blue stop that reaches 3:1, and the CLI's bundled theme templates match.</li>\n<li>Each built-in theme ships its open-licensed fonts. <code>fonts.css</code> loads every face from a woff2 file in the package (licenses in <code>fonts/</code>), with <code>font-display: fallback</code> (served from the same machine or a fast connection, a face arrives before the text first draws, so there is no fallback flash; a face that takes more than about 3 s leaves that page in the fallback font), instead of a Google Fonts <code>@import</code> that held the page until the request answered (chocolate's Fraunces as its variable face, keeping its optical size), so an app or screenshot offline (a sandbox, CI) draws at once and shows the theme's real fonts.</li>\n<li>Secondary text on coloured cards reads in dark mode: those cards step it to the nearest neutral stop that meets WCAG AA (4.5:1) on their fill, and under a hover.</li>\n<li>Skeleton placeholders show on the light page: <code>--color-skeleton</code> takes a darker neutral stop, so the placeholder reads at its pulse peak against the page and every surface.</li>\n</ul>\n<h4>Contributors</h4>\n<p>Thanks to everyone who contributed to this release:</p>\n<ul>\n<li><a href=\"https://github.com/josephfarina\"><code>@josephfarina</code></a></li>\n<li><a href=\"https://github.com/kentonquatman\"><code>@kentonquatman</code></a></li>\n<li><a href=\"https://github.com/nynexman4464\"><code>@nynexman4464</code></a></li>\n</ul>\n<hr />\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/meta/astryx/commit/0b48882df9c0bf8e49c8f7306737b6972c8dcd15\"><code>0b48882</code></a> chore: version packages for v0.7.17 (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/13108\">#13108</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/1f48950f98782e0ea38e2dfa37a4974e7ec0ce95\"><code>1f48950</code></a> chore: land batch 67 (7 pull requests) (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/12957\">#12957</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/82af9164d0fe16c536436e63d116f1b09b0ba319\"><code>82af916</code></a> fix(ProgressBar, CircularProgress, themes): every enabled progress fill reach...</li>\n<li><a href=\"https://github.com/meta/astryx/commit/910b80d5f9138351d48cfb8c791da4038092d627\"><code>910b80d</code></a> chore: land batch 9 (4 pull requests) (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/12825\">#12825</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/3b21ca666fb21d5c56ecfd67124eefed5d06b96e\"><code>3b21ca6</code></a> feat(theme): chat surfaces default to the container radius (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/12794\">#12794</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/c9fdaecf569f994cead755f545122068b3324978\"><code>c9fdaec</code></a> fix(themes): text meets WCAG AA by role on every official theme (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/12093\">#12093</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/ad1fb5089f6b287f0199e7cb4796a9ec86a6166b\"><code>ad1fb50</code></a> fix(themes): neutral and y2k skeletons show on their light page (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/12014\">#12014</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/a22158ef4ac350393e5e2d8288cc849fd785999a\"><code>a22158e</code></a> chore(release): plan v0.7.17 (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/11706\">#11706</a>)</li>\n<li><a href=\"https://github.com/meta/astryx/commit/3fcee8b8a559c41735064b2560fc9d358c99919b\"><code>3fcee8b</code></a> chore: merge v0.7.16 release outputs to main (<a href=\"https://github.com/meta/astryx/tree/HEAD/packages/themes/neutral/issues/11638\">#11638</a>)</li>\n<li>See full diff in <a href=\"https://github.com/meta/astryx/commits/v0.7.17/packages/themes/neutral\">compare view</a></li>\n</ul>\n</details>\n<br />\n",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/30",
+    "user": {
+      "login": "dependabot[bot]",
+      "id": 49699333,
+      "profile_url": "https://github.com/apps/dependabot",
+      "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4"
+    },
+    "labels": [
+      "dependencies",
+      "javascript"
+    ],
+    "head": {
+      "ref": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+      "sha": "7d3dc73d27ca6c836326a07af9aeaaa70b57f304",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "3235d8386fec386c9f1cdb0699173e56929b873e",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-23T23:27:59Z",
+    "updated_at": "2026-11-30T23:27:43Z"
+  },
+  {
+    "number": 29,
+    "title": "fix(release): portabilidade FFmpeg/FFprobe e estabilização dos gates",
+    "body": "## Objetivo\nCorrigir a descoberta de FFmpeg/FFprobe pelo `workspace_doctor`: resolução pelo PATH do processo, com fallback para os binários portáteis de `.workspace/tools/ffmpeg/`; aplicar também à leitura de metadados por `_ffprobe_metadata`.\n\n## Escopo incluído\n- Correção em `tools/workspace_doctor.py`, com indicação `origin` no diagnóstico.\n- Testes unitários e teste de metadados; ajustes adicionais em testes afetados pela ausência de acervo local.\n- Atualização de `docs/contexto/ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md`.\n\n## Evidência relatada pelo agente local (23/11/2026)\n- HEAD: `1149a03f43c8a05bc7202861dbf8ef835387bee0`; base: `423f720`.\n- `python tools/release_check.py --json` sem `--skip-ts`: **9/9 gates; exit 0**.\n- Gate 8: **453 passed, 0 failed, 0 errors, 3 skipped**; Gate 9 E2E OK.\n- FFmpeg portátil 9.1 presente na estação de desenvolvimento.\n- **Ainda não há aprovação de CI Ubuntu + Windows para este HEAD.**\n\n## Revisão obrigatória antes do merge\n- [ ] Confirmar CI `local-render-validation.yml` em **Ubuntu e Windows**, com render obrigatório e SHA atualizado.\n- [ ] Corrigir ou justificar `test_25_ffprobe_metadata_ffprobe_somente_no_path`: ele ainda só seleciona executáveis em `<RAIZ>/.workspace/tools/ffmpeg/` e chama `skipTest` caso essa cópia não exista, mesmo que haja FFmpeg válido no PATH do CI. Deve testar o PATH de verdade em checkout limpo.\n- [ ] Revisar os skips condicionais de `test_release_audit` e `test_run_tests`: em checkout limpo, testes de integridade podem deixar de executar. Preferir fixtures isoladas/geradas sem acervo real, mantendo cobertura efetiva.\n- [ ] Revisar `test_executive_summary.py`: o novo teste escreve em `.workspace/reports/` compartilhado e remove diretórios de tenants no `finally`; garantir que nenhum relatório pré-existente possa ser apagado.\n- [ ] Checar a diferença entre sucesso dos gates no ambiente local e validação do pipeline remoto; registrar eventuais novos erros como follow-up.\n- [ ] Revisão do titular; **não fazer merge antes dela**.\n\n## Restrições\nSomente PR em rascunho. Não autoriza merge, deploy, publicação de conteúdo nem limpeza de branches.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/29",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "fix/release-check-portabilidade",
+      "sha": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "423f720ed171fc096ace3763d2188e6704c77d2c",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-23T18:47:20Z",
+    "updated_at": "2026-11-24T14:31:55Z",
+    "closed_at": "2026-11-24T14:30:49Z",
+    "merged_at": "2026-11-24T14:30:49Z"
+  },
+  {
+    "number": 28,
+    "title": "feat(campanhas): ferramenta de prova e pilotos NS-001 e NS-002",
+    "body": "Adiciona `tools/campaign_proof.py` com comandos prepare, verify, render e review, pedidos técnicos para NS-001 e NS-002 e o material do piloto NS-001 já incluído na branch.\n\n## Estado da entrega\n\nA implementação precisa das correções abaixo antes do aceite. O MP4 ainda está pendente. O relato de oito testes locais passando cobre o ambiente sem FFmpeg, sem comprovar a integração completa de render.\n\n## Pendências reproduzidas ou identificadas no código\n\n- [ ] `prepare` deve gerar mídias nos caminhos consumidos pelo pedido ou produzir um pedido preparado com essas referências atualizadas.\n- [ ] `verify` deve conferir mídia e ProjectManifest existentes e usar o contrato real. Reproduzido `ready=true` com ambos ausentes.\n- [ ] `render` referencia `request` sem defini-lo na inspeção do MP4. Reproduzido `NameError` com a chamada de render e a inspeção simuladas.\n- [ ] A página HTML deve consumir os resultados reais, escapar os textos e apresentar vídeo, miniaturas e SRT quando disponíveis. O texto de render pendente está fixo no HTML atual.\n- [ ] Os testes devem rodar pelo comando de CI existente, `python -m unittest discover -s tools/tests -v`, e simular a ausência de ferramentas explicitamente. As funções soltas atuais não são coletadas por esse comando.\n- [ ] Executar uma prova completa de render e preservar os arquivos de revisão fora da worktree temporária ou em artifact do CI.\n\n## Revisão\n\nEsta PR reúne a ferramenta e o piloto NS-001, evitando uma segunda PR sobre os mesmos arquivos. As campanhas continuam com aprovação editorial pendente.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/28",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "docs/prova-campanha-ns001-ns002",
+      "sha": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "8d2583dbcd09b3497809ccad3d5c033114d3db1a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T17:39:02Z",
+    "updated_at": "2026-11-18T07:04:26Z",
+    "closed_at": "2026-11-18T07:04:26Z",
+    "merged_at": "2026-11-18T07:04:26Z"
+  },
+  {
+    "number": 27,
+    "title": "docs(campanhas): validação de destinos da NS-001 e NS-002",
+    "body": "Prepara a conferência dos destinos e CTAs das campanhas NS-001 e NS-002, com matriz de destinos, modelo de aceite e ensaio de redirecionamento em localhost.\n\nO registro do ensaio apresenta duas rotas com a mesma entrada de quatro UTMs. Uma preserva os parâmetros e a outra os descarta. A verificação da bio real e da medição no site segue pendente.\n\nO diff contém quatro arquivos em `06-validacao-destinos/`. Os destinos candidatos e as decisões editoriais aguardam revisão do titular.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/27",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "docs/validacao-destinos-ns001-ns002",
+      "sha": "a85d17c27a916222630400760e8622854ec7646c",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "22a0d4a87f81f4c0f972705ab545a3d8e12adf94",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T17:38:42Z",
+    "updated_at": "2026-11-18T05:28:22Z",
+    "closed_at": "2026-11-18T05:27:23Z",
+    "merged_at": "2026-11-18T05:27:23Z"
+  },
+  {
+    "number": 26,
+    "title": "feat(studio): verificação técnica do pacote ZIP de entrega",
+    "body": "## Resumo\n- Verificador compartilhado `tools/delivery_verify.py` (somente leitura) + CLI com `--json` e `--expected-sha256`.\n- Endpoint `GET /api/works/package/verify` e botão **Verificar pacote ZIP** no painel Astryx de Revisão & Entrega.\n- Usa o `package-manifest.json` existente; não cria um segundo manifesto.\n\n## Verificador\n- `schemaVersion` ausente → tratado como legado, com limitação explícita.\n- `schemaVersion` desconhecido (ex.: `999`) → resultado **inválido** com diagnóstico em `errors[].field = \"schemaVersion\"`.\n- Valida tipos de `pieces`, `files`, `channels` e suas listas internas; manifesto malformado → a CLI `--json` continua devolvendo JSON válido e código diferente de zero.\n- Hashes em streaming; resumo de peças/perfis/versões; `--expected-sha256` opcional.\n\n## Painel\n- Botão **Verificar pacote ZIP** perto do download; progresso, resumo e primeiro problema acionável.\n- Resultado vinculado a `workId` + `packageId`; novo pacote por atualização externa no mesmo trabalho invalida a verificação e uma resposta atrasada é descartada.\n- Geração, download, HTTP 409 e fallback legado preservados.\n\n## Testes\n- `test_delivery_verify.py`: 16 casos (válido, ausente, divergente, SHA externo, legado, schema 999/ausente, tipos inválidos, CLI JSON).\n- `test_studio_astryx_frontend.py`: 3 casos (fallback, bundle e guarda estática de invalidação por `packageId`).\n- `ci_studio_astryx_browser.py`: Etapas 1–9 (pré-voo, fila, painel, CLI, 409, troca de trabalho, legado) — `0 exceções JS`.\n\n## Validação\n- Local: 16/16 + 3/3; Chromium completo OK.\n- CI: Astryx + render, Ubuntu + Windows.\n\n## Guia\n- `tools/produce/studio-delivery-verification.md`.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/26",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-delivery-package-verification",
+      "sha": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "22a0d4a87f81f4c0f972705ab545a3d8e12adf94",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T16:24:45Z",
+    "updated_at": "2026-11-18T05:27:16Z",
+    "closed_at": "2026-11-18T05:27:16Z",
+    "merged_at": "2026-11-18T05:27:16Z"
+  },
+  {
+    "number": 25,
+    "title": "feat(studio): backup e restauracao de um trabalho salvo do Video Studio",
+    "body": "## Backup e Restauracao de Trabalho do Video Studio (v1)\n\n### Escopo implementado\n- CLI portatil `tools/studio_work_backup.py` com subcomandos `backup`, `inspect` e `restore`.\n- Validacao estrita compartilhada de integridade e dependencias antes de qualquer gravacao (`validate_backup`).\n- Validacao previa de schema e formato de `MANIFEST.json` antes de acessar campos.\n- Exigencia estrita de `work.json` e correspondencia 1:1 entre arquivos declarados no manifesto e entradas do ZIP.\n- Rejeicao de entradas duplicadas no arquivo comprimido e nas declaracoes do manifesto (`files` e `dependencies.sharedMedia`).\n- Confinamento rigoroso contra path traversal: validacao de caminhos de dependencias e workspace contra a raiz resolvida antes de ler ou gravar.\n- Dependencia obrigatoria ausente na origem impede a geracao de um backup anunciado como integro.\n- Exclusao de `review-state.json` (aprovacoes mantidas fora da v1).\n- Tratamento de campos opcionais no contrato do Studio (`dependencies.projectManifest`, `dependencies.sharedMedia`).\n- Diagnostico detalhado com codigo de saida 1 em caso de arquivo invalido ou divergente em `inspect` e `restore`.\n\n### Garantias de atomicidade e recusa de destino\n- **Backup:** Preservacao do arquivo ZIP anterior via substituicao atomica (`os.replace`) apos staging temporario e validacao.\n- **Restauracao:** Staging temporario exclusivo em diretorio oculto no mesmo sistema de arquivos do destino (`.backup-staging-<work-id>-...`).\n- **Recusa estrita de destino existente:** Operacao atomica de publicacao (`_publish_work_directory`) que recusa o destino se ja existir no momento da promocao, inclusive se for um diretorio vazio.\n  - No Windows: garantido nativamente no sistema de arquivos por `os.rename()` (`FileExistsError`).\n  - No Linux (Ubuntu): garantido no kernel via `renameat2(..., RENAME_NOREPLACE)` (`EEXIST` -> `FileExistsError`).\n  - **Ambiente sem `renameat2`:** Caso o ambiente nao suporte `renameat2(RENAME_NOREPLACE)`, a restauracao e abortada com diagnostico claro de recurso indisponivel (`RuntimeError`) e codigo diferente de zero, sem recorrer a `os.rename` comum (o qual permitiria substituicao de diretorios vazios).\n  - Em qualquer caso de erro ou recusa, o destino pre-existente permanece intacto e o staging e totalmente limpo pelo `finally`.\n\n### Validacao e testes locais\n- `tools/tests/test_studio_work_backup.py`: 36 testes passando (codigo 0).\n- `tools/tests/test_studio_preflight.py`: 5 testes passando (codigo 0).\n- `tools/tests/test_studio_queue.py`: 8 testes passando (codigo 0).\n- Aceite completo comprovado em dois workspaces isolados (`TestTwoWorkspaceAcceptanceAndPreflight`):\n  - Origem e destino reabertos via `Studio.open_work()`.\n  - Pre-voo real com `ready == True` e zero bloqueios nos dois workspaces.\n  - Codigos de avisos identicos.\n  - Hashes SHA-256 de todas as midias internas identicos.\n  - Fila de producao intacta (0 itens) nos dois lados.\n\nDocumentacao de uso e garantias em `tools/produce/studio-work-backup.md`.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/25",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-work-backup-v1",
+      "sha": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "b17f9e0f911995abe3e55eece265ea754d029b28",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T14:37:20Z",
+    "updated_at": "2026-11-17T17:48:28Z",
+    "closed_at": "2026-11-17T17:48:28Z",
+    "merged_at": "2026-11-17T17:48:28Z"
+  },
+  {
+    "number": 24,
+    "title": "docs(mensuracao): kit operacional para NS-001 e NS-002",
+    "body": "## Entrega\n\n- Guia operacional e dois modelos CSV em `05-mensuracao/`.\n- Ensaio com duas publicações fictícias e quatro coletas nas janelas de 24h e 7 dias.\n- Regras para registrar URLs, UTMs e métricas conforme a fonte.\n\n## Validação\n\n- Conferidos os cabeçalhos, a referência das coletas às publicações e os horários das quatro coletas.\n- O ensaio mantém zero medido no exemplo de link direto e valores vazios para cliques por peça no exemplo de bio compartilhada.\n\n## Correções aplicadas\n\n- [x] Na seção 4.2, harmonizar a instrução de preencher `url_parametrizada` com a regra de usar o URL e os UTMs efetivamente cadastrados na bio compartilhada.\n- [x] Uniformizar o valor de status `indisponivel` entre o guia e os CSVs.\n\nA revisão no HEAD `6dededea0697131aa8e1efb536b784571075bbc8` também alinha a tabela de UTMs e o dicionário de colunas ao uso do link compartilhado na bio. A aprovação editorial e a integração seguem para revisão.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/24",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "docs/mensuracao-campanhas-ns001-ns002",
+      "sha": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "b17f9e0f911995abe3e55eece265ea754d029b28",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T14:19:29Z",
+    "updated_at": "2026-11-18T05:28:29Z",
+    "closed_at": "2026-11-18T05:27:20Z",
+    "merged_at": "2026-11-18T05:27:20Z"
+  },
+  {
+    "number": 23,
+    "title": "feat(studio-ui): pré-voo no diálogo Exportar em lote",
+    "body": "Depende da PR #22 (\\codex/studio-production-preflight-v1\\), que fornece \\POST /api/queue/preflight\\. Quando a PR #22 for integrada na \\main\\, a base desta PR pode ser atualizada para \\main\\.\n\nEntregas:\n- Fase A/B (\\7b729f6\\): botão **Verificar seleção** (\\#btn-batch-verify\\), resumo e diagnóstico por tupla \\(workId, modality, profileId)\\ no diálogo compartilhado (\\#batch-export-dialog\\), pré-voo fresco obrigatório em **Confirmar e enfileirar lote** (\\#btn-batch-confirm\\), guarda contra duplo clique, descarte de resposta atrasada ao fechar/substituir janela, preservação de seleção/idempotência e quebra de linha responsiva em 390 px.\n- Fase C (\\c047fde\\): regressão Chromium (\\\tools/tests/ci_studio_astryx_browser.py\\) cobrindo backend real (pronto, bloqueio \\MEDIA_HASH_MISMATCH\\ e recuperação), simulações controladas (duplo clique, atraso + fechamento, erro de transporte, resposta incompleta), alterações não salvas, 390 px/teclado e fallback sem bundle em instância isolada, além de atualização de \\\tools/produce/studio-preflight.md\\.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/23",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-batch-preflight-ui-v1",
+      "sha": "e891932dedff9024b1f6915a21aade8a737c9a23",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "b0a06ae7ad84cd86791a9ab7fe3e0ba2dd403c59",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T02:52:51Z",
+    "updated_at": "2026-11-17T11:19:19Z",
+    "closed_at": "2026-11-17T11:17:55Z",
+    "merged_at": "2026-11-17T11:17:55Z"
+  },
+  {
+    "number": 22,
+    "title": "feat(studio): pré-voo de produção e correção da disponibilidade na Fila",
+    "body": "Implementação noturna do pré-voo de produção do Video Studio:\n- Fase A: correção em \\StudioQueue.plan_batch()\\ para respeitar retorno \\\returncode != 0\\ / \\status: 'error'\\ / falha por perfil e \\MotionPlan\\ na prévia, marcando opções rejeitadas com \\\u0007vailable: false\\, \\selectedByDefault: false\\ e \\unavailableReason\\ acionável, isolado por modalidade (\\3b1abec\\).\n- Fase B/C: endpoint \\POST /api/queue/preflight\\, CLI \\\tools/studio_preflight.py\\ (exit \\",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/22",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-production-preflight-v1",
+      "sha": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "7e31cb7300f291fbcc85821900dfbaf837123ee7",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-17T02:00:50Z",
+    "updated_at": "2026-11-17T11:18:13Z",
+    "closed_at": "2026-11-17T11:17:22Z",
+    "merged_at": "2026-11-17T11:17:22Z"
+  },
+  {
+    "number": 21,
+    "title": "feat(studio): painel ZIP da Revisão em React/Astryx + correção na troca de trabalho",
+    "body": "## Resumo\n- Migra o painel de pacote ZIP de **Revisão & Entrega** para React + Astryx (`f2ac779`).\n- Corrige a troca de trabalho que derrubava a árvore React (`5186b49`).\n- Completa o aceite do painel ZIP na regressão Chromium (`3f7a5e5`).\n\n## Correção\n- `applyOpenedWork` limpava `#r-package-status` com `innerHTML`; como o painel Astryx renderiza esse elemento, gerar o ZIP e trocar de trabalho produzia `NotFoundError: removeChild` e deixava o painel vazio.\n- A limpeza legada de `#r-package-status` agora só ocorre quando o bundle Astryx não está ativo (`isAstryxReviewPackageActive()`).\n\n## Validação\n- Regressão de navegador estendida (`tools/tests/ci_studio_astryx_browser.py`), executada localmente com peça renderizada real pela Fila (FFmpeg, sem áudio):\n  - **pré-voo em Exportar em lote**: seleção bloqueada não gera enqueue; correção do insumo envia o lote exatamente uma vez; duplo clique dispara um único preflight; resposta atrasada é descartada;\n  - abre Revisão & Entrega a partir da Fila e aprova a peça renderizada;\n  - gera o ZIP no painel Astryx e confirma exatamente 1 `POST /api/works/package`;\n  - baixa o ZIP, confere o SHA-256 informado pelo Studio e valida todos os arquivos do manifesto;\n  - confirma no ZIP a presença do MP4, do SRT e da versão aprovada no manifesto;\n  - provoca HTTP 409 na rede com `expectedVersionId` obsoleto e confirma o aviso de conflito no painel;\n  - verifica que o último ZIP válido permanece com o mesmo `packageId` e SHA-256 após o 409;\n  - dispara a geração e troca de trabalho (A→B→A) antes da resposta, sem exceções JS;\n  - bloqueia o bundle React e valida o download pelo painel legado, comparando o SHA-256 com o ZIP corrente.\n- Resultado local: `Regressao de navegador Astryx concluida com sucesso (0 excecoes JS)`.\n- CI no HEAD final `73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b`:\n  - Astryx Studio Frontend (Ubuntu + Windows): https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/44093906007\n  - Render local de prova (Ubuntu + Windows): https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/44093905936\n\n## Escopo\n- Não altera o fluxo legado (bundle desativado) nem o painel de fila.\n",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/21",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-astryx-package-zip-v1",
+      "sha": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "b17f9e0f911995abe3e55eece265ea754d029b28",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-16T20:21:13Z",
+    "updated_at": "2026-11-17T14:38:34Z",
+    "closed_at": "2026-11-17T14:38:34Z",
+    "merged_at": "2026-11-17T14:38:34Z"
+  },
+  {
+    "number": 20,
+    "title": "test(studio): remove cancel da regressao Astryx e loga erros HTTP",
+    "body": "## Resumo\n- Remove a chamada `POST /api/queue/cancel` da regressao de navegador Astryx (`tools/tests/ci_studio_astryx_browser.py`).\n- `cancel_item` so aceita itens `queued` (tools/studio_queue.py) e o handler converte `ValueError` em HTTP 400 (tools/video_studio.py). O teste chamava o cancelamento durante a preparacao da peca (`running`), gerando um 400 silencioso (fetch com `.catch(() => null)`).\n- O teste agora espera a peca alcancar um estado terminal antes de simular `SNAPSHOT_LEGACY`.\n\n## Alteracoes\n- Registra metodo, rota e status de toda resposta HTTP de erro (>= 400), ignorando `favicon.ico` e o 409 esperado do retry com snapshot legado.\n- Falha ao final se houver respostas HTTP de erro inesperadas, com a lista de (metodo, rota, status).\n- Preserva as verificacoes do 409 esperado, do botao unico **Enfileirar versao atual** e de exatamente um `POST /api/queue/retry` com `useCurrent: true`.\n\n## Validacao\n- CI `Validar interface Astryx do Video Studio` em Ubuntu e Windows (links nos comentarios).",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/20",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-astryx-browser-cancel-fix",
+      "sha": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "edea1b6e0205d10b3a84a3daaa6ef03cfed8d17d",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-16T17:09:51Z",
+    "updated_at": "2026-11-16T17:44:12Z",
+    "closed_at": "2026-11-16T17:44:12Z",
+    "merged_at": "2026-11-16T17:44:12Z"
+  },
+  {
+    "number": 19,
+    "title": "Codex/studio astryx queue v1",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/19",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-astryx-queue-v1",
+      "sha": "860da4bb3b8bdab04433cdfd48ee5883a9ff424d",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "4976c2365900237c12ba013cb0ccb93eac4aeb95",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-16T16:45:04Z",
+    "updated_at": "2026-11-16T16:46:21Z",
+    "closed_at": "2026-11-16T16:45:18Z",
+    "merged_at": "2026-11-16T16:45:18Z"
+  },
+  {
+    "number": 18,
+    "title": "Codex/studio astryx pilot v1",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/18",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-astryx-pilot-v1",
+      "sha": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "516a59d98a8d326c41f1cbff166947338ab56d44",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-16T14:34:40Z",
+    "updated_at": "2026-11-16T14:35:52Z",
+    "closed_at": "2026-11-16T14:35:01Z",
+    "merged_at": "2026-11-16T14:35:01Z"
+  },
+  {
+    "number": 17,
+    "title": "feat(studio): entrada MCP de Planejamento com reconferencia sob lock",
+    "body": "## Escopo\n\nEntrada local por agentes (MCP) no Planejamento do Video Studio: servidor MCP **stdio** (`tools/studio_mcp_server.py`, stdlib, sem SDK) com duas ferramentas — `consultar_planejamento` (briefing, perfis permitidos, `contextFingerprint`, instruções canônicas da etapa `creative` via `build_stage_prompt`) e `enviar_proposta` (reusa o importador validado `PlanningSuggestion v1`, devolve `suggestionId`, diferenças e avisos). O servidor conversa por HTTP de loopback com o Studio **já em execução** (porta configurável), preservando Host/Origin; o Studio segue responsável por leitura, validação e gravação. A interface MCP termina no registro da proposta; incorporar/aplicar aos editores continuam ações do operador no Planejamento (histórico → Visualizar / Incorporar → Aplicar). **Nenhuma mudança de UI** foi necessária. `platform/` inalterada.\n\n## Correção de causa (concorrência)\n\n`studio_planning.validate_and_stage_suggestion` passa a **reconferir o `contextFingerprint` sob o `_STATE_LOCK` existente** antes de gravar, fechando a janela entre a validação (fora do lock) e o registro. Conflito (`CONTEXT_CONFLICT`) preserva o estado anterior e orienta recarregar o contexto; dois envios válidos concorrentes sobre o mesmo contexto geram dois registros no histórico.\n\n## Transporte e contrato MCP\n\n- stdio newline-delimited JSON-RPC 2.0; stdout transporta apenas mensagens MCP, diagnósticos no stderr.\n- Negociação de versão: ecoa a `protocolVersion` suportada do cliente (`2025-06-18`, `2025-03-26`, `2024-11-05`), senão usa `2025-06-18`; `initialize`/`tools/list`/`tools/call`/`ping`.\n- Duas ferramentas declaradas com `inputSchema`/`outputSchema`; respostas limitadas a dados do Planejamento (sem conexões, chaves ou caminhos internos); Studio indisponível devolve instrução de como iniciar a instância.\n\n## Provas (evidência)\n\n- **Regressão MCP** `tools/tests/test_studio_mcp.py`: **10/10 OK** — handshake; dois clientes (papéis Codex e Claude Code) no mesmo trabalho fictício com duas propostas `creative` válidas (roteiro e carrossel) e dois IDs persistidos no histórico; editores inalterados até incorporar+aplicar (operador controla); trabalho inexistente; payload inválido; fingerprint vencido; edição concorrente no momento da gravação (reconferência sob lock); dois envios válidos concorrentes; Studio indisponível; varredura de segredos/caminhos.\n- **Prova de uso** `tools/ci_studio_mcp_proof.py --port 8810`: **exit 0** — `{\"clients\":2,\"proposals\":2,\"rejections\":{...todos true},\"leaks\":0,\"editorChangedOnlyAfterApply\":true,\"concurrentValidSubmits\":2}`. Passo novo no workflow `local-render-validation.yml` (porta 8810), que **compila a platform (`npm ci` + `npm run build`, Node 22) antes das provas**.\n- **Gates afetados** (MCP + Planejamento): **18/18 OK**; `git diff --check` limpo.\n- **Suíte completa** `REQUIRE_RENDER=1 python -m unittest discover -s tools/tests`: **268/268 OK, 0 falhas, 0 skips** (2ª execução, ~2361 s). A 1ª execução falhou por **build antigo da platform** copiado da main (`VIDEO_REQUEST_SCENES_INVALID`/`KeyError: framing` em testes alheios a esta entrega); corrigido gerando `platform/dist` no próprio checkout com Node 22. Evidência vinculada ao HEAD verificado (`52ee9c0`), com regressão e prova reexecutadas nesse HEAD.\n- **Navegador (Chromium real)**: trabalho fictício com duas propostas via MCP; histórico mostra os dois IDs após recarregar, com Visualizar / Incorporar; incorporação atualiza o rascunho (toast + editores só mudam após Aplicar). 4 capturas registradas no aceite (`docs/historico/2026-11-15-entrada-mcp-planejamento-aceite.md`, seção 3.4; arquivos locais em `.workspace/logs/studio-mcp-planning-v1/browser/`).\n\n## Clientes executados\n\n- **Cliente MCP de teste sobre stdio** (`McpStdioClient`): executado, nos dois papéis (Codex e Claude Code), contra o servidor MCP subprocesso e o Studio real em loopback.\n- **Codex / Claude Code (CLI oficiais)**: **não instalados/configurados nesta estação**; não executados. A configuração por projeto para ambos está documentada em `tools/produce/README.md` (`.codex/config.toml` e `.mcp.json` / `claude mcp add -s project`, exemplos Windows/Linux) e é reproduzível quando os CLIs estiverem disponíveis.\n\n## Pendências / limites\n\n- V1: só consulta + registro de propostas `creative`; sem geração de mídia, pesquisa de referências ou publicação.\n- Teste com cliente oficial (Codex/Claude Code) pendente de disponibilidade dos CLIs.\n- Integração na `main` é etapa posterior, fora desta PR.\n\n## Registro\n\nAceite: `docs/historico/2026-11-15-entrada-mcp-planejamento-aceite.md`. Contexto: `docs/contexto/ESTADO-ATUAL.md` e `PROXIMOS-PASSOS.md`. Commits: `a7409e4` (implementação), `52ee9c0` (aceite/contexto).",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/17",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-mcp-planning-v1",
+      "sha": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "516a59d98a8d326c41f1cbff166947338ab56d44",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-16T04:00:55Z",
+    "updated_at": "2026-11-16T16:20:48Z",
+    "closed_at": "2026-11-16T16:20:48Z",
+    "merged_at": "2026-11-16T16:20:48Z"
+  },
+  {
+    "number": 16,
+    "title": "Prova de clipes por API: geometria real 720x1280 4s com tolerancia pelo FPS da fixture",
+    "body": "## Summary\n\nReforço da prova de aceite `tools/ci_studio_video_api_proof.py` (pós-PR #15), restrito à prova e ao aceite:\n\n- O caso que pede **4 s, 9:16 e 720p** recebe do simulador um **MP4 H.264 720×1280 de 4 s com áudio sintético** (lavfi + AAC), em vez do clipe genérico 320×240/2 s.\n- Conferência dos parâmetros no corpo enviado (`response_format` exato, modelo `gemini-omni-1.2-flash`, fixture usada).\n- **FFprobe no arquivo da Biblioteca antes de qualquer recorte/montagem**: 720×1280, duração 4 s com **tolerância de 1 quadro do FPS da fixture lido por FFprobe** (1/30 ≈ 0,033333 s), H.264 e **0 faixas de áudio**; confirma que o insumo tinha áudio (1 faixa AAC).\n- `geometryCase.input` com medidas **observadas** no insumo por FFprobe (dimensões, duração, FPS, faixas/codec de áudio) + sanity check da fixture; medidas no output JSON e registradas no aceite.\n- Preservadas e verdes: retomada pós-reinício, importação idempotente, falhas/reenvio explícito, fila concluída com entrega final 0 áudio + SRT + TXT, varredura de segredos.\n\n## Medidas observadas (Windows, FFmpeg/FFprobe reais)\n\n| | Insumo | Biblioteca |\n| --- | --- | --- |\n| Dimensões | 720×1280 | 720×1280 |\n| Duração | 4,0 s | 4,0 s (tol. 0,033333 s) |\n| FPS | 30,0 | 30,0 |\n| Áudio | 1 (AAC) | 0 |\n| Codec vídeo | H.264 | H.264 |\n\nSHA-256 final: `bd2f784bf478a9fb87320e1887da6599da76e204fa2e8a11ed57b7d78e0ca92d`. Nenhum defeito revelado (remux `-c:v copy -an` preserva geometria/duração).\n\n## Test plan\n\n- [x] `python tools/ci_studio_video_api_proof.py --port 8808` → exit 0 (duas execuções: caso de geometria e tolerância pelo FPS da fixture)\n- [x] `REQUIRE_RENDER=1 python -m unittest tools.tests.test_studio_video_api tools.tests.test_studio_connections -v` → 15/15 OK\n- [x] Diff restrito a `tools/ci_studio_video_api_proof.py` + `docs/historico/2026-11-15-clipes-api-aceite.md`\n- [ ] CI verde em Ubuntu + Windows (condição de merge autorizada pelo titular)",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/16",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-video-proof-geometry-v1",
+      "sha": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "49379180e3e4705e68eb847986f268cae960476b",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T23:54:28Z",
+    "updated_at": "2026-11-16T00:28:02Z",
+    "closed_at": "2026-11-16T00:28:02Z",
+    "merged_at": "2026-11-16T00:28:02Z"
+  },
+  {
+    "number": 15,
+    "title": "Video Studio: clipes por API texto para video (Gemini Omni Flash)",
+    "body": "## Summary\n\nPrimeiro fluxo de **texto para vídeo** do Video Studio: o operador descreve um clipe, confirma o envio ao Google Gemini Omni Flash (`gemini-omni-1.2-flash`) pela **Interactions API** oficial, acompanha o processamento e importa o resultado na Biblioteca de Mídia, com saída pela Fila de Produção.\n\n- `tools/studio_video_api.py` (novo): pedido com ID local registrado **antes** da chamada; confirmação explícita com conexão, modelo, texto, parâmetros e avisos de **retenção** (`store=true`: 55 dias pago / 1 dia gratuito) e cobrança; estados `awaiting/processing/ready/imported/failed/uncertain` persistidos por trabalho (`video-requests.json`, atômico); clique duplicado/recarregamento recuperam o mesmo pedido; reenvio só com ação explícita; envio incerto preserva evidência; **retomada pós-reinício** por `GET /v1beta/interactions/{id}` quando há ID remoto confirmado (senão `uncertain/INTERRUPTED`); entrega `delivery:\"uri\"` com polling de arquivo até `ACTIVE` e download.\n- Conexões: capacidade `video` no provedor `google-gemini` — a **mesma conexão** atende imagem e vídeo, com modelo por capacidade (padrão Omni Flash); `Testar` continua sendo diagnóstico de metadados e reporta se o modelo de vídeo aparece na lista oficial; histórico com uso/custo apenas quando o fornecedor informa.\n- Importação na Biblioteca reutiliza `studio_media.py`: FFprobe (duração/dimensões/contêiner/codec), normalização **MP4 H.264** quando necessário e **exportação silenciosa** (`-an`, 0 faixas de áudio verificadas); proveniência com fornecedor/modelo/conexão/parâmetros/`remoteInteractionId`/hashes; importação repetida devolve a **mesma versão**; clipe selecionável na cena.\n- UI: **Gerar clipe / Acompanhar / Importar na Biblioteca / Reenviar** na aba Mídias; seleção de vídeo por projeto na aba Conexões. Rotas `/api/works/video-requests/*` com Host/Origin e erros com código; credencial resolvida no backend no momento da chamada, nunca em estado/respostas/logs/ZIPs.\n- `background=true` **não** é usado: não é documentado para o Omni Flash (apenas modelos padrão/agentes); a execução assíncrona é do Studio. Veo 3.1 Preview foi encerrado pelo Google em 22/10/2026 (docs oficiais conferidas).\n- `fix(produce)`: retry curto no `os.replace` do índice atômico (WinError 5 transiente no Windows sob carga), mesmo padrão já aceito em `studio_templates`.\n\n## Test plan\n\n- [x] `python -m unittest tools.tests.test_studio_video_api tools.tests.test_studio_connections -v` → 15/15 (8 novos: dois projetos, chave compartilhada imagem+vídeo, falhas, incerteza, clique duplicado, reinício/retomada, entrega uri, env, varredura de segredos)\n- [x] `python tools/ci_studio_video_api_proof.py --port 8808` → exit 0 (fila concluída; entrega final FFprobe **0 áudio** + SRT + TXT; retomada pós-reinício; importação idempotente; sem vazamento de chave) — passo novo no workflow de render local\n- [x] Aceite em Chromium real (Playwright): Conexões → Gerar clipe → confirmação com avisos → recarregamento recupera o pedido → envio → acompanhar → importar → histórico com uso; 5 capturas em `.workspace/logs/studio-video-api-v1/browser/`\n- [x] Suíte completa `REQUIRE_RENDER=1 python -m unittest discover -s tools/tests -v` → **258/258 OK, 0 skips** (3ª execução; transientes Windows das corridas 1–2 revalidados isolados e corrigidos no escopo)\n- [x] Platform: typecheck OK + contratos **324/324** (núcleo inalterado)\n- [ ] CI do PR verde em Ubuntu + Windows\n- [ ] CI pós-merge verde\n\nAceite detalhado: `docs/historico/2026-11-15-clipes-api-aceite.md`. Teste com conta real Google fica como validação operacional posterior.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/15",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-video-api-v1",
+      "sha": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "3f33ea7ab64e94b8c2d1220a07debafec213bd44",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T22:06:28Z",
+    "updated_at": "2026-11-15T22:39:01Z",
+    "closed_at": "2026-11-15T22:39:01Z",
+    "merged_at": "2026-11-15T22:39:01Z"
+  },
+  {
+    "number": 14,
+    "title": "Conexões de texto e imagem no Video Studio (cofre, seleção por projeto, histórico)",
+    "body": "## Summary\n- Aba **Conexões**: cadastro de conexões de texto local (OpenAI-compatível) e imagem Gemini com ID estável, capacidades implementadas e modelo/endpoint; seleção de conexão+modelo por projeto usada pelo Planejamento e pela Biblioteca de Mídia; legado `STUDIO_LLM_*`/`GEMINI_API_KEY` preservado sem migração.\n- Credenciais resolvidas no backend no momento da chamada: cofre Windows (CredWriteW/CredReadW/CredDeleteW), backend simulado nos testes ou variável de ambiente; conexão sem chave para servidor local aberto. Metadados/seleções/histórico em `.workspace/studio/connections.json` (versionado, atômico, sem segredos); `ProjectManifest` inalterado.\n- **Testar** é diagnóstico (models local / metadados oficiais Gemini) com estados distintos (credencial recusada/ausente, modelo incompatível, limite, rede, timeout); falhas de geração identificam a conexão; histórico com uso/custo/cota/saldo apenas quando o fornecedor informa.\n- Provas: 7 testes focados com cofre/servidores simulados, prova HTTP `ci_studio_connections_proof.py` (etapa nova no workflow de render local) e aceite em Chromium real (dois projetos, três tipos de credencial, troca de chave + reinício, varredura de segredos).\n\n## Test plan\n- [x] Suíte Python completa REQUIRE_RENDER=1: 250/250 OK (3ª corrida; falhas transientes de Windows diagnosticadas e corrigidas)\n- [x] Platform 994/994 + contratos 324/324 + typecheck/build (núcleo sem mudanças)\n- [x] Prova HTTP exit 0 e aceite Chromium com capturas\n- [ ] CI Ubuntu/Windows verde no SHA da PR (etapa nova de Conexões)\n- [ ] Merge após aceite + CI pós-merge",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/14",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-connections-v1",
+      "sha": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "0f77c49a497206160689143bf8a6ec3e8221df83",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T17:43:06Z",
+    "updated_at": "2026-11-15T18:20:11Z",
+    "closed_at": "2026-11-15T18:20:11Z",
+    "merged_at": "2026-11-15T18:20:10Z"
+  },
+  {
+    "number": 13,
+    "title": "Modelos reutilizáveis e variações em série no Video Studio",
+    "body": "## Summary\n- Fecha o contrato de snapshot da Fila de Produção: snapshot v2 congela o SHA-256 do `ProjectManifest`; cada tentativa isola projeto e mídias no staging e reconfere os hashes antes do render (mudança na origem usa os bytes isolados ou falha antes de promover com `MEDIA_DIVERGENCE`/`PROJECT_DIVERGENCE`); itens pendentes legados exigem enfileirar a versão atual (`SNAPSHOT_LEGACY`).\n- Modelos reutilizáveis por projeto (`tools/studio_templates.py`): revisões imutáveis com mídias copiadas/conferidas por SHA-256, captura de vídeo/carrossel/Motion + ficha editorial, detecção de edição concorrente, restrição ao projeto de origem na V1.\n- Duplicar como rascunho e Criar a partir de modelo: plano por linha sem criar arquivos, confirmação transacional idempotente com retomada, IDs próprios, revalidação de catálogo/allowlist, colisão/mídia ausente preservam o existente.\n- UI em Trabalhos & Projetos com envio das variações à Fila de Produção existente; exportação segue sem áudio, com SRT e narração TXT.\n- Provas: `test_studio_templates.py` (6), `test_queue_process_restart.py` (2, reinício real do Studio), `ci_studio_templates_proof.py` integrada ao workflow de render local (Ubuntu/Windows).\n\n## Test plan\n- [x] platform build/typecheck/test 994/994 + contracts 324/324 (Node 22)\n- [x] Suíte Python completa com REQUIRE_RENDER=1 (em execução local; CI no PR)\n- [x] Prova HTTP `ci_studio_templates_proof.py --port 8804` (lote Reels+horizontal+Motion+carrossel 4:5, FFprobe 0 áudio, ZIP conferido, reinício)\n- [x] Aceite em Chromium real via Playwright: modelo + 3 revisões, 3 variações da rev-1, duplicação MTH, independência, fila 8/8, aprovação + ZIP, recuperação pós-reinício\n- [ ] CI Ubuntu/Windows verde no SHA do PR\n- [ ] Merge após aceite + CI pós-merge",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/13",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-work-templates-v1",
+      "sha": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "801025aceeb444dadb75c688f4a4498f2af3019a",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T13:07:16Z",
+    "updated_at": "2026-11-15T13:59:50Z",
+    "closed_at": "2026-11-15T13:59:50Z",
+    "merged_at": "2026-11-15T13:59:50Z"
+  },
+  {
+    "number": 12,
+    "title": "feat(studio): producao em lote com fila local persistente e largura do player na Revisao",
+    "body": "Implementa producao em lote com fila local persistente em SQLite (.workspace/studio/production-queue.sqlite) no Video Studio e corrige a largura do player horizontal na Revisao (.review-card video).\n\nResumo:\n- Fila persistente em tools/studio_queue.py com planejamento por catalogo/allowlist/capacidade, idempotencyKey, snapshots e hashes congelados, executor unico em serie com cerca por tentativa (--attempt-id/--fence-file sob acquire_promotion_lock), retomada apos reinicio, cancelamento, repeticao com tratamento de MEDIA_DIVERGENCE e resumo JSON.\n- Protecao de destino compartilhada com start_export (por perfil em exportacoes avulsas; por diretorio contra a fila) e idempotencia em record_export_lineage.\n- UI em Trabalhos & Projetos (selecao multipla + modal Exportar em lote), aba Fila de Producao e correcao de overflow horizontal em .review-card video (desktop 1280x800 e mobile 390x844).\n- Testes unitarios/integracao (test_studio_queue.py, 233/233 Python com REQUIRE_RENDER=1), platform (build/typecheck/test/test:contracts 324/324), prova HTTP ci_studio_queue_proof.py no CI e prova E2E em Chrome headless via CDP.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/12",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/studio-production-queue-v1",
+      "sha": "c73e0b358d17064ab3a6561dad94644959110e01",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "c2758f1f5a498c0dff6021fc5588ac2c29cbafa0",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T05:54:56Z",
+    "updated_at": "2026-11-15T06:23:23Z",
+    "closed_at": "2026-11-15T06:23:22Z",
+    "merged_at": "2026-11-15T06:23:22Z"
+  },
+  {
+    "number": 11,
+    "title": "feat(studio): enquadramento por cena e destino com previa da montagem",
+    "body": "## Resumo\nImplementa enquadramento por cena e por destino (\framingByProfile), com previa da montagem no Video Studio, preservando o mesmo pedido, fontes, cortes e textos entre os perfis.\n\n## Principais mudancas\n- **Platform (VideoRequest v1)**: \framingByProfile opcional por cena (centerX, centerY em [0, 1], zoomPercent inteiro em [100, 300], origem superior esquerda), validacao contra catalogo e allowlist, restauracao de perfis removidos e --plan-only --json puro sem FFmpeg/leitura de midia.\n- **Adaptador local e pipeline (\tools/)**: calculo centralizado de recorte par em \tools/render_local.py (com diagnostico FRAMING_MEDIA_METADATA_UNSUPPORTED para rotacao/SAR), aplicacao antes de textos/legendas/slow-zoom e compatibilidade do Motion 9:16.\n- **Video Studio (\tools/video_studio.py + \tools/studio/)**: controles Ajustar/Preencher por arraste/teclado/desfazer por destino, timeline navegavel (#v-assembly-timeline) e player mudo (#v-preview-player) com previa em resolucao menor via HTTP Range 206 e cache limitado em .workspace/.\n- **Revisao, ZIP e CI**: draft_outdated localizada por destino (e Motion 9:16 quando afetado), preservacao de hashes de midia/SRT/TXT e do outro perfil na reexportacao isolada, \framings e sourceCuts no manifesto do ZIP, e prova HTTP integrada ao local-render-validation.yml.\n\n## Evidencias locais\n- platform: \build, \typecheck, \test (994/994) e \test:contracts (324/324) verdes.\n- Python (REQUIRE_RENDER=1): python -m unittest discover -s tools/tests -v (229/229) e python tools/ci_scene_framing_preview_proof.py verdes.\n- Chromium E2E: fluxo completo com Reels (1080x1920, 30 fps, 0 audio), YouTube (1920x1080, 30 fps, 0 audio), troca de destinos, busca na timeline, reexportacao isolada e ZIP.",
+    "state": "closed",
+    "draft": false,
+    "merged": true,
+    "html_url": "https://github.com/Jonatasbottaro/marcasalao-marketing/pull/11",
+    "user": {
+      "login": "Jonatasbottaro",
+      "id": 182232733,
+      "profile_url": "https://github.com/Jonatasbottaro",
+      "avatar_url": "https://avatars.githubusercontent.com/u/182232733?v=4"
+    },
+    "head": {
+      "ref": "codex/scene-framing-preview-v1",
+      "sha": "097a4609a13828a4e7af1455543736d68972a923",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "7036d64444dd23e0f2a54567125c8918a95b5e15",
+      "repo": {
+        "full_name": "Jonatasbottaro/marcasalao-marketing"
+      }
+    },
+    "created_at": "2026-11-15T02:50:53Z",
+    "updated_at": "2026-11-15T03:17:19Z",
+    "closed_at": "2026-11-15T03:17:18Z",
+    "merged_at": "2026-11-15T03:17:18Z"
+  }
+]

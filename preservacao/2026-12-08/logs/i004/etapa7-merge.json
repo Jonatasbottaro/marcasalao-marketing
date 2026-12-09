@@ -1,0 +1,8 @@
+{
+ "pre": {
+  "head": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+  "mergeable_state": "clean"
+ },
+ "result": "{\"message\":\"Merging stacked PRs via this endpoint is not supported. Use the asynchronous merge endpoint instead.\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously\",\"status\":\"403\"}",
+ "http": 403
+}

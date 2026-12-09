@@ -1,0 +1,49 @@
+{
+  "jobId": "att-7aa986be72cb",
+  "kind": "video",
+  "profile": "facebook-reels-video",
+  "outputDir": ".workspace/studio/works/probe-responsive-01/deliveries/video",
+  "workId": "probe-responsive-01",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "probe-responsive-01-video",
+    "outputDir": ".workspace/studio/works/probe-responsive-01/deliveries/video",
+    "index": ".workspace/studio/works/probe-responsive-01/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "facebook-reels-video",
+        "caseId": "probe-responsive-01-video-facebook-reels-video",
+        "packageId": "execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video",
+        "deliveryManifest": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a.execution-package.json",
+          "video": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-primary-output.mp4",
+          "srt": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-captions.srt",
+          "narration": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-narration-script.txt",
+          "report": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-execution-report.json",
+          "manifest": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-text-overlay-plan.json",
+          "visualStyle": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-visual-style.json",
+          "assetManifest": ".workspace/studio/works/probe-responsive-01/deliveries/video/facebook-reels-video/execution-v1-ae25017d6a8a32898a047f11af5e83b4cc12b748c79727af394fff027c7f6c7a-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "attemptId": "att-7aa986be72cb"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-02T03:51:12Z"
+}

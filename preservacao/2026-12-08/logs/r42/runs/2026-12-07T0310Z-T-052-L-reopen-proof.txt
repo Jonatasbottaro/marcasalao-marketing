@@ -1,0 +1,21 @@
+[studio] 127.0.0.1 - "POST /api/projects/create HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/use HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 400 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "POST /api/presets/validate HTTP/1.1" 409 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "GET /api/works/preset?workId=ci-preset-reopen HTTP/1.1" 200 -
+[studio] 127.0.0.1 - "POST /api/presets/save HTTP/1.1" 200 -
+studio-preset-reopen CI HTTP proof ok
+{"presetId": "pc-saas-product-showcase", "workId": "ci-preset-reopen", "revisions": 4, "historyActions": ["criado", "editado", "editado", "editado"], "refusals": ["PRESET_INSTANCE_INVALID", "PRESET_INSTANCE_STALE", "PRESET_INSTANCE_REJECTED", "PRESET_WORK_TENANT_CONFLICT"], "manifestSha256": "92dc5b47e897", "exportBlock": "TENANT_ALLOWLIST", "guardrailsUnchanged": true}

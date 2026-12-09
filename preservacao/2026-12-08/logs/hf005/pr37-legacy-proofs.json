@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "proof": "ci_recording_cuts_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 80.461,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_recording_cuts_proof.log",
+      "logBytes": 759
+    },
+    {
+      "proof": "ci_scene_framing_preview_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 124.651,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_scene_framing_preview_proof.log",
+      "logBytes": 1137
+    },
+    {
+      "proof": "ci_studio_queue_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 108.185,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_studio_queue_proof.log",
+      "logBytes": 14714
+    },
+    {
+      "proof": "ci_studio_templates_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 101.242,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_studio_templates_proof.log",
+      "logBytes": 15297
+    },
+    {
+      "proof": "ci_studio_video_api_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 41.605,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_studio_video_api_proof.log",
+      "logBytes": 6166
+    },
+    {
+      "proof": "ci_media_library_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 41.463,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_media_library_proof.log",
+      "logBytes": 352
+    },
+    {
+      "proof": "ci_multi_format_proof.py",
+      "exitCode": 0,
+      "durationSeconds": 40.294,
+      "log": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\hf005\\pr37-ci_multi_format_proof.log",
+      "logBytes": 761
+    }
+  ]
+}

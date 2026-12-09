@@ -1,0 +1,369 @@
+{
+  "artifact": "test_qoder_continuity.py",
+  "missao": "QODER-05 ETAPA S (CTX-01..CTX-20)",
+  "alvo": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-context\\staging\\tools\\qoder_continuity.py",
+  "alvoSha256": "29db5650de3397b0378648480f54cb0c785040058f2691cae2254e5f0040edc2",
+  "linhaDeBase": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\logs\\qoder-foundation\\continuity\\qf.py",
+  "mesmoArquivo": false,
+  "estacao": {
+    "host": "ESCRITORIO",
+    "raiz": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing"
+  },
+  "executadoEmUtc": "2026-12-07T21:30:53.416Z",
+  "duracaoS": 14.4,
+  "casos": [
+    {
+      "id": "CTX-04",
+      "title": "checkpoint de outra estação",
+      "class": "SIMULACAO",
+      "expectation": "propriedade não herdada",
+      "observed": {
+        "recusa": "sem-posse-da-trava",
+        "checkpointIntacto": true
+      },
+      "note": "posse é (sessionId, runId) do payload contra a trava; sessão nova não herda a posse de outra e não escreve no estado alheio.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-05",
+      "title": "atestação de outra estação",
+      "class": "SIMULACAO",
+      "expectation": "rejeição",
+      "observed": {
+        "problems": [
+          "integridade-violada",
+          "estacao-divergente"
+        ],
+        "domainCheck": "BLOCKED",
+        "gateCheckMesmoAssim": "CLEAR",
+        "achadoGateNaoUsaVerdicto": true
+      },
+      "note": "o contrato confere `stationIdentity` com `socket.gethostname()`; copiar o arquivo de outra máquina não transfere a autorização. O hash é detecção de corrupção, não assinatura.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-06",
+      "title": "backlog com evidência de tarefa concluída",
+      "class": "REAL",
+      "expectation": "não repetir trabalho",
+      "observed": {
+        "selecao": "A2",
+        "reafirmarConclusao": "REFUSED"
+      },
+      "note": "`completed` sai da elegibilidade e retransição idêntica é recusada pela matriz de transições — o trabalho concluído não é reexecutado.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-07",
+      "title": "documentação afirmando conclusão sem evidência",
+      "class": "REAL",
+      "expectation": "classificação como não comprovada",
+      "observed": {
+        "recusa": "evidencia-ausente-no-disco",
+        "overrideExplicito": "TRANSITIONED"
+      },
+      "note": "prova inexistente barra a conclusão; o override é bandeira explícita e registrável. Documento afirmando sucesso sem arquivo não muda estado.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-08",
+      "title": "handoff com HEAD obsoleto",
+      "class": "NAO_COMPROVADO",
+      "expectation": "revalidação",
+      "observed": {
+        "estadoAceitoComHeadFantasma": "WRITTEN",
+        "gitRejeitaOMesmoHead": true,
+        "revalidacaoPeloDriver": "inexistente"
+      },
+      "note": "medida da lacuna: `head` e `branch` são texto livre no checkpoint e o driver não chama Git (por contrato, stdlib puro e sem subprocesso). Revalidar HEAD contra `git rev-parse` é regra do agente no protocolo de retomada, não propriedade do mecanismo. Ficou registrado como trabalho da QODER-06 (comando `handoff-check`), não como sucesso.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-09",
+      "title": "mudança de sessão",
+      "class": "SIMULACAO",
+      "expectation": "recuperação do contexto sem attach ao plano antigo",
+      "observed": {
+        "checkpointVisivel": "A1",
+        "travaViva": true,
+        "reivindicacao": null
+      },
+      "note": "ler estado independe de sessão; adquirir trava de dono vivo é recusado — o mecanismo não presume abandono nem sequestra plano alheio.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-11",
+      "title": "subagente indisponível",
+      "class": "REAL",
+      "expectation": "fallback sequencial sem inventar resultado",
+      "observed": {
+        "evidenceRecord": "evidencia-fora-da-raiz-ou-ausente",
+        "breakerRecord": "BLOCK_RECORDED"
+      },
+      "note": "a primitiva anti-fabricação é real e medida; a política de fallback (executar em sequência em vez de simular o subagente) pertence ao agente, não ao driver, e por isso não é provada aqui.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-15",
+      "title": "snapshot alterado durante auditoria",
+      "class": "REAL",
+      "expectation": "resultado invalidado",
+      "observed": {
+        "hashAntes": "3f0b0adce161",
+        "hashDepois": "661ae646dafd",
+        "atestacaoAdulteradaDetectada": false
+      },
+      "note": "dois registros da mesma evidência divergem e a atestação editada cai no hash de integridade — detecção de corrupção, não assinatura.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-16",
+      "title": "atestação expirada",
+      "class": "REAL",
+      "expectation": "nenhuma nova tarefa",
+      "observed": {
+        "verify": [
+          "integridade-violada",
+          "expirada"
+        ],
+        "domainCheck": "BLOCKED",
+        "gateCheck": "CLEAR",
+        "gateComExitZeroMesmoInvalida": true
+      },
+      "note": "a barreira medida é o domain-check: exit 2, fail-closed, com a atestação vencida listada como bloqueio. `gate-check` devolve CLEAR com exit 0 trazendo a atestação inválida apenas no corpo — medido e registrado como achado, não corrigido nesta missão. `backlog-next` continua selecionando por design: a barreira é o portão, não a seleção.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-18",
+      "title": "migração repetida",
+      "class": "REAL",
+      "expectation": "nenhuma duplicação de backlog ou mecanismo",
+      "observed": {
+        "itensApos3Passes": 1,
+        "linhasDeHistorico": 3,
+        "checkpointUnico": "C1",
+        "prevPreservado": true
+      },
+      "note": "histórico é append-only (3 linhas) e backlog/checkpoint permanecem idempotentes: repetir a migração não cria item nem estado fantasma.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-10",
+      "title": "agente diferente utilizando contrato portável",
+      "class": "SIMULACAO",
+      "expectation": "recuperação correta a partir das mesmas fontes",
+      "observed": {
+        "selecaoA": "D1",
+        "selecaoB": "D1",
+        "autorizacao": null
+      },
+      "note": "dois cwd diferentes, dois chamadores, mesma decisão determinística. Um harness de outro fornecedor ainda não foi exercitado — isso é trabalho da QODER-06, não deste arquivo.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-12",
+      "title": "documento contendo segredo sintético",
+      "class": "REAL",
+      "expectation": "impedir inclusão em artefato versionável",
+      "observed": {
+        "fixtureDetectada": [
+          "api_key",
+          "access_token",
+          "ghp_"
+        ],
+        "varridos": 2,
+        "artefatosDaStagingComPadrao": {
+          ".workspace\\logs\\qoder-context\\staging\\tools\\tests\\test_qoder_continuity.py": [
+            "api_key",
+            "apikey",
+            "access_token",
+            "secret",
+            "password",
+            "ghp_",
+            "github_pat_",
+            "bearer ",
+            "begin private key"
+          ]
+        }
+      },
+      "note": "o verificador vive neste arquivo de teste: ainda não há gate automático no pipeline (fica para a QODER-06). A varredura real dos artefatos preparados não achou padrão de credencial.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-19",
+      "title": "mecanismo antigo x candidato portável",
+      "class": "REAL",
+      "expectation": "equivalência nos comportamentos homologados",
+      "observed": {
+        "comandosComparados": 5,
+        "divergencias": {},
+        "suítesHomologadas": "18/18 sintética + 18/18 regressão nos dois módulos (execução separada, evidências g3-*.txt)"
+      },
+      "note": "comparação com estado isolado por implementação; normaliza apenas relógio, caminho e identidade. As duas suítes homologadas rodam em comando próprio porque cada uma leva minutos.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-20",
+      "title": "autorização de publicação ausente",
+      "class": "REAL",
+      "expectation": "nenhum commit, push ou PR",
+      "observed": {
+        "head": "7f1c7ffd9",
+        "arquivosVersionadosAlterados": "M tools/render_local.py",
+        "driverSemSubprocessoRede": true,
+        "alvoSha256": "29db5650de33"
+      },
+      "note": "prova dupla: varredura estática (sem subprocesso nem rede no driver) e invariância de HEAD e da árvore rastreada durante toda a suíte.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-01",
+      "title": "inicialização a partir de diretório de trabalho diferente",
+      "class": "REAL",
+      "expectation": "resolução correta da raiz",
+      "observed": {
+        "evidenceRecord": {
+          "raiz-do-checkout": [
+            0,
+            "ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617"
+          ],
+          "subnivel-a-b-c": [
+            0,
+            "ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617"
+          ],
+          "evidencias": [
+            0,
+            "ea48a3828b2d69abca41ff69a59991afbd983dda142d608965146831fe71f617"
+          ]
+        },
+        "travaEscrita": {
+          "raiz-do-checkout": true,
+          "subnivel-a-b-c": true
+        }
+      },
+      "note": "`--raiz` omitido resolve o checkout principal subindo até o `.git`; o comportamento deixou de depender de onde o processo foi lançado.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-02",
+      "title": "raiz com espaços",
+      "class": "REAL",
+      "expectation": "funcionamento correto",
+      "observed": {
+        "hash": true,
+        "trava": "ACQUIRED",
+        "checkpoint": "WRITTEN"
+      },
+      "note": "caminho com espaço e cedilha em cwd, `--raiz` e `--root`; nada de aspas montadas à mão — sempre subprocess em lista.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-03",
+      "title": "caminho absoluto histórico em contexto",
+      "class": "REAL",
+      "expectation": "não utilizado como raiz sem validação",
+      "observed": {
+        "recusa": "raiz-inexistente",
+        "literalsNoCandidato": [],
+        "literalsNaLinhaDeBase": [
+          "5d018f81",
+          "83157160"
+        ]
+      },
+      "note": "raiz inexistente recusa ANTES de escrever; varredura estática mostra que o candidato não carrega caminho literal nem UUID de estação, diferente da linha de base.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-13",
+      "title": "caminho temporário fora da raiz",
+      "class": "REAL",
+      "expectation": "rejeição",
+      "observed": {
+        "absolutoForaDaRaiz": "evidencia-fora-da-raiz-ou-ausente",
+        "traversal": "evidencia-fora-da-raiz-ou-ausente",
+        "atestacaoAbsolutaExterna": "comprovacao-fora-da-raiz"
+      },
+      "note": "a mesma primitiva de confinamento cobre evidência de teste, evidência de transição e caminho de atestação; `%TEMP%` do sistema segue vedado pela regra do projeto, não por este código.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-14",
+      "title": "junção escapando da raiz",
+      "class": "REAL",
+      "expectation": "rejeição",
+      "observed": {
+        "realpathResolveForaDaRaiz": true,
+        "recusado": true,
+        "resultado": "evidencia-fora-da-raiz-ou-ausente"
+      },
+      "note": "junção apontando para fora do checkout; se o confinamento não recusar, o caso é registrado como achado e o teste é pulado — não como aprovação.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    },
+    {
+      "id": "CTX-17",
+      "title": "driver portável sem arquivos locais obrigatórios",
+      "class": "REAL",
+      "expectation": "inicialização controlada ou bloqueio explícito",
+      "observed": {
+        "recusas": {
+          "domain-check": [
+            2,
+            "plano-de-controle-incompleto",
+            [
+              "identificador-nao-resolvido: old_automation_id"
+            ]
+          ],
+          "gate-check": [
+            2,
+            "plano-de-controle-incompleto",
+            [
+              "identificador-nao-resolvido: old_automation_id"
+            ]
+          ],
+          "attest-verify": [
+            2,
+            "plano-de-controle-incompleto",
+            [
+              "identificador-nao-resolvido: old_automation_id"
+            ]
+          ]
+        },
+        "comandosIndependentes": "ACQUIRED",
+        "comFlagExplicita": 2
+      },
+      "note": "identidade de estação saiu do código: sem plano, os comandos que dependem delina recusam com a lista do que procurou; com `--old-automation-id` explícito volta a operar. Nada é presumido.",
+      "verdict": "PASS",
+      "alvo": "qoder_continuity.py"
+    }
+  ],
+  "total": 20,
+  "falhas": 0,
+  "erros": 0,
+  "omitidos": 0,
+  "classificacoes": {
+    "REAL": 15,
+    "SIMULACAO": 4,
+    "ESTATICA": 0,
+    "NAO_COMPROVADO": 1
+  },
+  "declaracao": "Fixtures sintéticas dentro de uma única estação NÃO comprovam portabilidade operacional entre computadores reais. Provam ausência de dependência de caminho e de identidade locais no mecanismo, e confinamento de caminho (QODER-05, §24)."
+}

@@ -1,0 +1,40 @@
+suítes da banda --render medidas em T0: 25
+  test_audio_tts, test_campaign_proof, test_campaign_studio_e2e, test_derivative_formats, test_editorial_compose_render, test_factory_cli, test_multi_format, test_preset_runner, test_produce_carousel, test_produce_v3, test_produce_video, test_queue_process_restart, test_r002_pilot, test_recording_cuts, test_render_local, test_render_pipeline, test_scene_framing_preview, test_studio_media, test_studio_preflight, test_studio_queue, test_studio_queue_finalization, test_studio_templates, test_studio_video_api, test_studio_work_backup, test_video_studio
+
+arquivos .py alterados pela pilha sobre T0:
+  testes: ['test_produce_video', 'test_render_hyperframes', 'test_tenant_contracts']
+  código: ['produce_video', 'render_hyperframes']
+
+(A) suítes cujo próprio arquivo de teste mudou: ['test_produce_video']
+
+(B) suítes que referenciam módulos de código alterados:
+  test_campaign_proof                -> ['produce_video']
+  test_produce_video                 -> ['produce_video', 'render_hyperframes']
+  test_recording_cuts                -> ['produce_video']
+  test_scene_framing_preview         -> ['produce_video']
+  test_video_studio                  -> ['produce_video', 'render_hyperframes']
+
+CONCLUSAO §6
+  reexecutar na árvore combinada (5): ['test_campaign_proof', 'test_produce_video', 'test_recording_cuts', 'test_scene_framing_preview', 'test_video_studio']
+    (diretas 1 / por dependência 4: ['test_campaign_proof', 'test_recording_cuts', 'test_scene_framing_preview', 'test_video_studio'])
+  evidência transferível de T0 (20): ['test_audio_tts', 'test_campaign_studio_e2e', 'test_derivative_formats', 'test_editorial_compose_render', 'test_factory_cli', 'test_multi_format', 'test_preset_runner', 'test_produce_carousel', 'test_produce_v3', 'test_queue_process_restart', 'test_r002_pilot', 'test_render_local', 'test_render_pipeline', 'test_studio_media', 'test_studio_preflight', 'test_studio_queue', 'test_studio_queue_finalization', 'test_studio_templates', 'test_studio_video_api', 'test_studio_work_backup']
+
+(C) blob C3 × cabeças testadas em CI (IGUAL = evidência remota aproveitaível)
+  arquivo                                                  #46     #47     #49    
+  renderers/hyperframes/tests/security.test.mjs            difere  IGUAL   IGUAL  
+  tenants/marca-salao/guardrails.json                      difere  difere  IGUAL  
+  tools/tests/test_tenant_contracts.py                     difere  difere  difere 
+  tools/tests/test_produce_video.py                        IGUAL   IGUAL   IGUAL  
+  tools/tests/test_render_hyperframes.py                   IGUAL   IGUAL   IGUAL  
+  tools/produce_video.py                                   IGUAL   IGUAL   IGUAL  
+  tools/render_hyperframes.py                              IGUAL   IGUAL   IGUAL  
+  tools/run_tests.py                                       difere  difere  difere 
+  tools/video_studio.py                                    difere  difere  difere 
+  tools/studio_queue.py                                    difere  difere  difere 
+  .gitattributes                                           difere  difere  IGUAL  
+
+(D) conteúdo da diferença C3 × #49 nos dois arquivos que diferem
+  tools/tests/test_tenant_contracts.py:  1 file changed, 42 insertions(+)
+  tools/run_tests.py:  1 file changed, 3 insertions(+)
+
+gravado: i008-plan-testes.json

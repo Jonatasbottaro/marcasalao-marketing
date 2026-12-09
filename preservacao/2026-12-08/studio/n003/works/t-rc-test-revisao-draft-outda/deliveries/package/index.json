@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-rc-test-revisao-draft-outda",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "t-rc-test-revisao-draft-outda-pkg-c3ea187edf",
+    "attemptedAt": "2026-12-02T11:12:08Z",
+    "finishedAt": "2026-12-02T11:12:08Z",
+    "zipSha256": "81941a11d2a6571d13c99acb95dc2163d7a5e1f7b3c3930c615fafe43f9da3d3",
+    "zipBytes": 13265
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "t-rc-test-revisao-draft-outda-pkg-c3ea187edf",
+    "createdAt": "2026-12-02T11:12:08Z",
+    "modalities": [
+      "video"
+    ],
+    "profiles": [
+      "instagram-reels-video"
+    ],
+    "pieceCount": 1,
+    "channelCount": 0,
+    "zipPath": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/package/delivery-package.zip",
+    "zipSha256": "81941a11d2a6571d13c99acb95dc2163d7a5e1f7b3c3930c615fafe43f9da3d3",
+    "zipBytes": 13265,
+    "manifestPath": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/package/package-manifest.json",
+    "manifestSha256": "52a68d234c59127a6a419bbf7422de2acdcb3047eb0a0377c42ad43acbfd080d",
+    "manifestBytes": 9404
+  }
+}

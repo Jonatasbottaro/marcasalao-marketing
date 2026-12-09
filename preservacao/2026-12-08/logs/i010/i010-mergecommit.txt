@@ -1,0 +1,7 @@
+sha=ffb397add251feca7b08769727aaa9851b11d4ce
+parents=823d75198ee367ad5b0da4390677a54ff4daac1c fa015939d1801b77bd0e1f08804ef79d08ef61a4
+tree=0b85d0c1a3a8ce1e8b8c2bb6860c28385f8bc0c6
+author=Jonatasbottaro jonatas.bottaro@gmail.com 2026-12-03T00:18:04-03:00
+committer=GitHub noreply@github.com 2026-12-03T00:18:04-03:00
+subject=Merge pull request #46 from Jonatasbottaro/codex/hf006-trilha-a
+body=Integracao da PR #46 (Trilha A: roteamento explicito de motor no CLI + versao do renderer no manifesto). Merge commit, sem squash, sem rebase, ramo codex/hf006-trilha-a preservado.

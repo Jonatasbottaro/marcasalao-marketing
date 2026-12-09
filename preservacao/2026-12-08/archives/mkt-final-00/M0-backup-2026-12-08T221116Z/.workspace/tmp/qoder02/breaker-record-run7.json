@@ -1,0 +1,19 @@
+{
+  "result": "BLOCK_RECORDED",
+  "fingerprint": "97fb3217b5a32877",
+  "threshold": 2,
+  "consecutive": 1,
+  "blockedSinceResolution": 3,
+  "circuit": {
+    "state": "CLOSED",
+    "opens": 0,
+    "closedAtUtc": "2026-12-07T20:14:27.827Z",
+    "closeEvidence": [
+      ".workspace/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json",
+      ".workspace/logs/qoder-foundation/state/CONTROL-PLANE-ATTESTATION.json",
+      ".workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json",
+      ".workspace/logs/qoder-foundation/continuity/synthetic-results.json",
+      ".workspace/logs/qoder-quality/00-CONTENCAO-QODER03.md"
+    ]
+  }
+}

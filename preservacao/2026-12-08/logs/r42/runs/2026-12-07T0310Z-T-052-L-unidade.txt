@@ -1,0 +1,20 @@
+test_fora_da_cobertura_valor_e_midia_continuam_valendo (test_studio_preset_identity.MergeSubmissionTest.test_fora_da_cobertura_valor_e_midia_continuam_valendo) ... ok
+test_instancia_vazia_nao_quebra_a_fusao (test_studio_preset_identity.MergeSubmissionTest.test_instancia_vazia_nao_quebra_a_fusao) ... ok
+test_midia_de_fora_substitui_a_antiga_sem_repetir_o_espaco (test_studio_preset_identity.MergeSubmissionTest.test_midia_de_fora_substitui_a_antiga_sem_repetir_o_espaco) ... ok
+test_sem_cobertura_a_edicao_reescreve_a_instancia (test_studio_preset_identity.MergeSubmissionTest.test_sem_cobertura_a_edicao_reescreve_a_instancia) ... ok
+test_arquivo_ausente_nao_apaga_o_que_a_edicao_traz (test_studio_preset_identity.NarrationTextsTest.test_arquivo_ausente_nao_apaga_o_que_a_edicao_traz) ... ok
+test_edicao_parcial_preserva_a_cena_fora_da_cobertura (test_studio_preset_identity.NarrationTextsTest.test_edicao_parcial_preserva_a_cena_fora_da_cobertura) ... ok
+test_sem_cobertura_o_texto_ausente_vira_vazio_de_proposito (test_studio_preset_identity.NarrationTextsTest.test_sem_cobertura_o_texto_ausente_vira_vazio_de_proposito) ... ok
+test_cobertura_malformada_recusa_antes_de_ler_disco (test_studio_preset_identity.PathsTest.test_cobertura_malformada_recusa_antes_de_ler_disco) ... ok
+test_o_rascunho_de_conferencia_fica_ao_lado_da_instancia (test_studio_preset_identity.PathsTest.test_o_rascunho_de_conferencia_fica_ao_lado_da_instancia) ... ok
+test_criacao_e_regravacao_marcam_estado_e_revisao (test_studio_preset_identity.StampIdentityTest.test_criacao_e_regravacao_marcam_estado_e_revisao) ... ok
+test_historico_para_no_teto_e_descarta_o_mais_antigo (test_studio_preset_identity.StampIdentityTest.test_historico_para_no_teto_e_descarta_o_mais_antigo) ... ok
+test_codigo_de_posse_e_versao_vira_conflito (test_studio_preset_identity.StatusTest.test_codigo_de_posse_e_versao_vira_conflito) ... ok
+test_codigos_anteriores_nao_mudam_de_classe (test_studio_preset_identity.StatusTest.test_codigos_anteriores_nao_mudam_de_classe) ... ok
+test_mesmo_tenant_ou_registro_sem_tenant_passam (test_studio_preset_identity.TenantGuardTest.test_mesmo_tenant_ou_registro_sem_tenant_passam) ... ok
+test_tenant_diferente_recusa_e_nada_realoa (test_studio_preset_identity.TenantGuardTest.test_tenant_diferente_recusa_e_nada_realoa) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+OK

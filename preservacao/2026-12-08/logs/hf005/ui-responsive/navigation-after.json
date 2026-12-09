@@ -1,0 +1,648 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "width": 320,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 234,
+            "scrollWidth": 640
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 234,
+            "scrollWidth": 640
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 234,
+            "scrollWidth": 640
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 274,
+            "scrollWidth": 640
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 274,
+            "scrollWidth": 640
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 360,
+          "innerWidth": 360,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 274,
+            "scrollWidth": 640
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 304,
+            "scrollWidth": 640
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 304,
+            "scrollWidth": 640
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 304,
+            "scrollWidth": 640
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    },
+    {
+      "width": 414,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 328,
+            "scrollWidth": 640
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 328,
+            "scrollWidth": 640
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 414,
+          "innerWidth": 414,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 328,
+            "scrollWidth": 640
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 682,
+            "scrollWidth": 682
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 682,
+            "scrollWidth": 682
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 768,
+          "innerWidth": 768,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 682,
+            "scrollWidth": 682
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "pages": [
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Primeira execução e demonstração guiada",
+          "tableScroller": null,
+          "name": "Trabalhos & Projetos",
+          "button": "mode-home-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Planejamento por etapas",
+          "tableScroller": null,
+          "name": "Planejamento",
+          "button": "mode-planning-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Biblioteca de mídias do trabalho",
+          "tableScroller": null,
+          "name": "Mídias",
+          "button": "mode-media-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destinos compatíveis com Vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 1034,
+            "scrollWidth": 1034
+          },
+          "name": "Vídeos",
+          "button": "mode-video-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "1. Projeto e destino compatível com Carrossel",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 1034,
+            "scrollWidth": 1034
+          },
+          "name": "Carrosséis",
+          "button": "mode-carousel-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "1. Pedido de vídeo do trabalho e cenas",
+          "tableScroller": null,
+          "name": "Motion",
+          "button": "mode-motion-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "1. Ficha editorial do trabalho",
+          "tableScroller": null,
+          "name": "Revisão & Entrega",
+          "button": "mode-review-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Fila de Produção em Lote",
+          "tableScroller": null,
+          "name": "Fila de Produção",
+          "button": "mode-queue-btn"
+        },
+        {
+          "visible": true,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "horizontalOverflow": false,
+          "heading": "Conexões de texto, imagem e vídeo",
+          "tableScroller": {
+            "overflowX": "auto",
+            "clientWidth": 1034,
+            "scrollWidth": 1034
+          },
+          "name": "Conexões",
+          "button": "mode-connections-btn"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
