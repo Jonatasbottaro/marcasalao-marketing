@@ -355,6 +355,9 @@ Nenhum documento foi movido ou apagado; as correções de contagem entram como n
 | `docs/operacao/MKT-BACKUP-01/10-VERIFICACAO-RECUPERACAO.md` | Recuperação medida em clone limpo independente | propria | novo/vigente | inclui a reverificação após o merge da PR #61 |
 | `docs/operacao/MKT-BACKUP-01/11-PENDENCIAS-FORMATACAO.md` | Bloqueios, decisões do titular e auditoria de perda | propria | novo/vigente | veredito **GO PARCIAL — BACKUP INCOMPLETO** |
 | `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md` | Seções BK-002 no topo | propria | vigente | cabeçalhos de base re-pinados para `b8156c7b`; seções BK-001 e anteriores preservadas |
+| `docs/INICIO-AQUI.md` | Porta de entrada de continuidade | propria | vigente | base re-pinada para `b8156c7b`; comparações de branch reconferidas por ancestralidade; ponteiro para o dossiê e para a fila BK-002 |
+| `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` | Plano da próxima missão de produto | propria | vigente | base re-pinada; nova seção "Estado da integração em 09/12/2026" |
+| `docs/README.md` | Índice central | propria | vigente | base do índice re-pinada; *bullet* e linha de tabela do dossiê MKT-BACKUP-01 |
 | `docs/operacao/RESTAURACAO-POS-FORMATACAO.md` | Guia de reconstrução da estação | propria | vigente | contagem corrigida para **14** refs `backup/*`; ponta da `main` e da R4.2 atualizadas |
 | `backup/*-2026-12-08` (14 refs remotas) | Snapshots de estados sujos, índices, heads órfãos, evidências e dados do Studio | n/a (refs) | publicado | lidas por `git ls-remote`; não são branches de trabalho e não devem ser mescladas |
 | `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/` | Pacote externo da missão | transitório | **local** | definido por `PACOTE.sha256` e `inventario-pacote.json`; **não** versionado e **não** copiado para destino externo |
@@ -362,5 +365,5 @@ Nenhum documento foi movido ou apagado; as correções de contagem entram como n
 Correções de registro desta rodada: a contagem de refs `backup/*` passa de 13 (medida em 08/12,
 correta para aquela data) para **14**, porque `backup/studio-restante-2026-12-08` foi publicada em
 09/12; a ponta de `feat/r42-presets-comerciais` citada no guia de restauração era `364f499` e é
-`1b2cdbe`. Nenhum valor histórico foi reescrito: as seções BK-001 permanecem como registro da
+`1b2cdbe`; a comparação dessa branch com a `main`, registrada como "0 atrás" em 08/12, passa a **2 atrás** contra a base `b8156c7b` (por `git rev-list --left-right --count`, 09/12). Nenhum valor histórico foi reescrito: as seções BK-001 permanecem como registro da
 rodada em que foram escritas.
