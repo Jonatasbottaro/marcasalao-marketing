@@ -39,6 +39,17 @@ formatar ou retomar automações.**
    Documentação já integrada na `main`; a branch `feat/hf-first-01-studio-functional` continua
    preservada e **não** homologada.
 
+### Fechamento (09/12/2026, após a PR #62)
+
+- [ ] Copiar `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/` para destino fora deste
+      disco e conferir o SHA-256 do `PACOTE.sha256` **no destino** (bloqueio real de formatação).
+- [ ] Gerar e conferir o bundle 3 (delta das refs que avançaram desde a captura de B1/B2) e
+      testar a cadeia B1 → B2 → B3 num repositório novo.
+- [ ] Fechar a PR #63 quando os gates M01–M17 estiverem verdes na head dela; se não estiverem,
+      a branch fica como `PRESERVADO_BRANCH_REMOTA`.
+- [ ] Decidir as quatro pendências de segurança/privacidade: e-mails e nome de conta publicados,
+      deploy key com escrita, ausência de required checks/reviews em `main`.
+- [ ] Só depois: retomar HF-FIRST-01 e, com autorização explícita, reativar automações.
 ## BK-001 — Fila após a preservação pré-formatação (08/12/2026)
 
 Ordenada por risco de perda, não por conveniência de implementação. **Nenhum item abaixo

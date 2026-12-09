@@ -574,6 +574,14 @@ Duas armadilhas reais desse procedimento:
   primeiras são estado local de `.git/worktrees/`, e os checkpoints do Taskflow não são branches de
   código. O conteúdo versionado que ambos referenciam está nas refs de branch restauradas.
 
+#### Estado de fechamento (09/12/2026, após a PR #62)
+
+A `main` de referência desta estação passou a `0823ce354c931b76d0d71d12efedb78da9d27562` (merge da PR #62, 2 pais, somente `docs/`).
+Os bundles 1 e 2 continuam os únicos arquivos offline existentes e **só existem neste disco** até
+a cópia externa ser conferida. Um bundle 3 (delta das refs que avançaram desde a captura) é o
+próximo passo obrigatório antes de formatar; ele não pode ser citado aqui com hash próprio porque
+a ponta que ele cobre é a desta própria publicação — o recibo fica em `57-BUNDLE-3.json`, no
+pacote externo e na branch `backup/mkt-backup-01b-2026-12-09`.
 #### Cobertura medida e o bundle que ainda falta
 
 Testada ponta a ponta com `git merge-base --is-ancestor` contra cada uma das 86 `refs/heads/*` do

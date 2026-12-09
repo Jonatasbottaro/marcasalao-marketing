@@ -81,6 +81,22 @@ medido, e a decisão de formatação foi reavaliada com evidência.
     Studio), conforme [../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md).
     Não reativar automações como prioridade.
 
+### Fechamento da rodada (09/12/2026, após o merge da PR #62)
+
+- **Integração:** a PR #62 foi mesclada com merge de 2 pais (sem squash, sem force) e a ponta
+  vigente da `main` passou a ser `0823ce354c931b76d0d71d12efedb78da9d27562` — lida por `git ls-remote origin refs/heads/main`,
+  com pais `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99, cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7` e árvore idêntica à da head `cc8dc7ae…`. Diff confinado a `docs/`.
+- **Relatório final:** [../operacao/MKT-BACKUP-01/12-RELATORIO-FINAL-MKT-BACKUP-01B.md](../operacao/MKT-BACKUP-01/12-RELATORIO-FINAL-MKT-BACKUP-01B.md)
+  e o estado legível por máquina `backup-state.json`, ambos na branch
+  `docs/mkt-backup-01b-fechamento` (PR #63).
+- **Medição nova:** as 9 pontas locais divergentes do remoto são **todas** alcançáveis por pelo
+  menos uma `refs/heads/*` remota (`56-ALCANCALEBILIDADE-REMOTA.json`), e o pacote externo foi
+  reconferido entrada a entrada: **4,947/4,947 entradas recomputadas, 439,211,398 bytes, 0 divergentes, 0 ausentes** (`59-VERIFICACAO-PACOTE-EXTERNO.json`; manifesto
+  `f0187961d896`). A cadeia offline B1 → B2 cobre **83 de 86 pontas vivas do remoto cobertas por B1 e B2, 3 fora** dos `refs/heads/*` publicados —
+  o bundle 3 é o que fecha essa lacuna (`64-CADEIA-BUNDLES.json`).
+- **Veredito inalterado:** **GO PARCIAL — BACKUP INCOMPLETO**. Falta a cópia externa do pacote
+  (decisão do titular) e o bundle 3, que só pode ser gerado depois desta publicação porque é
+  esta ponta que ele cobre.
 ## BK-001 — MKT-BACKUP-01: preservação pré-formatação e prova de recuperação (08/12/2026)
 
 Missão de preservação, integração e preparação da estação para formatação. **Nenhuma

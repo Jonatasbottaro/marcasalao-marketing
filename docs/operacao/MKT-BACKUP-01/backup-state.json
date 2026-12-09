@@ -1,0 +1,419 @@
+{
+  "missao": "MKT-BACKUP-01B",
+  "geradoEm": "2026-12-09T06:40:31+00:00",
+  "raiz": "<RAIZ>",
+  "repositorio": "Jonatasbottaro/marcasalao-marketing",
+  "principais": {
+    "main_antes": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+    "main_agora": "0823ce354c931b76d0d71d12efedb78da9d27562",
+    "head_pr62": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+    "ponta_backup_01b": "3df3b7e2838a15c2dec8e841ecef809d6f5c327a",
+    "ponta_fechamento": null,
+    "studio_restante": "4061ba6f66aee505de50ebc40fd778f75b941c09"
+  },
+  "contagem": {
+    "refs_heads_remotas": 86,
+    "backup_heads_remotas": 15,
+    "refs_heads_locais": 49,
+    "pr_abertas": 13,
+    "pr_sem_rascunho": [
+      62,
+      60,
+      30
+    ],
+    "pr_rascunho": [
+      59,
+      58,
+      51,
+      45,
+      44,
+      43,
+      35,
+      34,
+      31,
+      1
+    ],
+    "pr_totais": 61,
+    "prs_ao_vivo": {
+      "medidoEm": "2026-12-09T06:36:28+00:00",
+      "abertas_totais": 12,
+      "sem_rascunho": [
+        60,
+        30
+      ],
+      "rascunho": [
+        59,
+        58,
+        51,
+        45,
+        44,
+        43,
+        35,
+        34,
+        31,
+        1
+      ],
+      "metodo": "GET /pulls?state=open, paginado; nenhuma escrita"
+    }
+  },
+  "merge_pr62": {
+    "pr": 62,
+    "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+    "base": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+    "checks": [
+      {
+        "nome": "CodeRabbit",
+        "status": "completed",
+        "conclusao": "skipped"
+      },
+      {
+        "nome": "ubuntu-latest · HyperFrames 0.9.103",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "nome": "ubuntu-latest · render real",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "nome": "windows-latest · HyperFrames 0.9.103",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "nome": "windows-latest · render real",
+        "status": "completed",
+        "conclusao": "success"
+      }
+    ],
+    "mergeHttp": 200,
+    "merged": true,
+    "mergedAt": "2026-12-09T06:24:58Z",
+    "mergeCommitSha": "0823ce354c931b76d0d71d12efedb78da9d27562",
+    "lsRemoteMain": "0823ce354c931b76d0d71d12efedb78da9d27562\trefs/heads/main",
+    "lsRemoteIgualAoMergeCommit": true,
+    "parents": [
+      "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+      "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7"
+    ],
+    "treeMerge": "80e6fcc88c23bbc851e580fc67d9e9f11d758178",
+    "treeHead": "80e6fcc88c23bbc851e580fc67d9e9f11d758178",
+    "arvoresIdenticas": true,
+    "diffShortstat": "15 files changed, 987 insertions(+), 20 deletions(-)",
+    "arquivosForaDocs": [],
+    "mergeMethod": "merge (2 pais, sem squash, sem force)"
+  },
+  "pr62_checks": {
+    "por_nome": {
+      "CodeRabbit": [
+        "completed/skipped"
+      ],
+      "ubuntu-latest · HyperFrames 0.9.103": [
+        "completed/success"
+      ],
+      "ubuntu-latest · render real": [
+        "in_progress/-"
+      ],
+      "windows-latest · HyperFrames 0.9.103": [
+        "completed/success"
+      ],
+      "windows-latest · render real": [
+        "in_progress/-"
+      ]
+    },
+    "cru": {
+      "completed/skipped": 1,
+      "completed/success": 2,
+      "in_progress/None": 4
+    },
+    "mergeable_state": "unstable"
+  },
+  "ci_head_pr62_com_id": {
+    "medidoEm": "2026-12-09T06:23:00+00:00",
+    "emAndamento": [
+      "windows-latest · render real"
+    ],
+    "concluidosNaoOk": [],
+    "m09": "BLOQUEADO",
+    "agregadoMaiorId": {
+      "CodeRabbit": {
+        "status": "completed",
+        "conclusao": "skipped",
+        "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+        "id": 148051987659
+      },
+      "ubuntu-latest · HyperFrames 0.9.103": {
+        "status": "completed",
+        "conclusao": "success",
+        "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+        "id": 148051756624
+      },
+      "ubuntu-latest · render real": {
+        "status": "completed",
+        "conclusao": "success",
+        "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+        "id": 148051746115
+      },
+      "windows-latest · HyperFrames 0.9.103": {
+        "status": "completed",
+        "conclusao": "success",
+        "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+        "id": 148051756316
+      },
+      "windows-latest · render real": {
+        "status": "in_progress",
+        "conclusao": null,
+        "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+        "id": 148051745853
+      }
+    }
+  },
+  "ci_pos_merge": {
+    "medidoEm": "2026-12-09T06:40:29+00:00",
+    "porNome": [
+      {
+        "nome": "ubuntu-latest · render real",
+        "status": "in_progress",
+        "conclusao": null
+      },
+      {
+        "nome": "windows-latest · render real",
+        "status": "in_progress",
+        "conclusao": null
+      }
+    ]
+  },
+  "perdas": {
+    "ramais_locais": 48,
+    "pontas_locais_divergentes": 9,
+    "divergentes_nao_cobertas_por_bundle": [],
+    "worktrees": 38,
+    "stashes_nao_vazios": {},
+    "arquivos_sujos_nao_preservados": 0,
+    "alcancaveis_por_ref_remota": 9,
+    "total_pontas": 9
+  },
+  "pacote_externo": {
+    "caminho": "<RAIZ>/.workspace/archives/pacote-externo-2026-12-09",
+    "arquivos": 4947,
+    "bytes": 439211398,
+    "sha256_do_manifesto": "f0187961d8963962c4cca22a3dec5fc2f1029d9b4866cce5ff27c66c2eaebc89",
+    "integridade": {
+      "identicas": 4947,
+      "divergentes": 0,
+      "ausentes": 0,
+      "conclusao": "PACOTE INTEGRAL"
+    },
+    "token_vivo_no_pacote": [],
+    "varridos_como_texto": 3499,
+    "copiado_para_fora_do_disco": false
+  },
+  "bundles": [
+    {
+      "arquivo": "bundles/backup-pre-format-2026-12-08.bundle",
+      "bytes": 117120269,
+      "sha256": "982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96",
+      "refs": 175,
+      "verify": "rc 0",
+      "prereqs": []
+    },
+    {
+      "arquivo": "bundles/backup-complementar-2026-12-09.bundle",
+      "bytes": 26431427,
+      "sha256": "c87e0229a2d1e7cb46714308212650bfffad981f54a43a4e11b9df33c0138903",
+      "refs": 2,
+      "verify": "rc 0",
+      "prereqs": [
+        "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+        "09f1038a1fbe01d1270f44085353453505d7f1b0"
+      ]
+    }
+  ],
+  "cobertura_offline_das_pontas_vivas": {
+    "pontas_vivas_do_remoto": 86,
+    "cobertas_por_B1_B2": 83,
+    "ausentes_da_cadeia": [
+      "refs/heads/backup/mkt-backup-01b-2026-12-09",
+      "refs/heads/docs/consolidacao-final-2026-12-09",
+      "refs/heads/main"
+    ],
+    "conclusao": "CADEIA OK"
+  },
+  "verificacoes_de_recuperacao": {
+    "refs_restauradas_de_bundle": 132,
+    "refs_anunciadas_conferidas": [
+      177,
+      177
+    ],
+    "fsck_da_cadeia": 0,
+    "cadeia_offline_conclusao": "CADEIA OK",
+    "blobs_de_evidencia_conferidos_em_clone": {
+      "lote1": [
+        54,
+        54
+      ],
+      "lote2": [
+        80,
+        80
+      ],
+      "lote3": [
+        74,
+        105
+      ],
+      "ponta_conferida_no_clone": "3df3b7e2838a15c2dec8e841ecef809d6f5c327a",
+      "ls_remote_igual": true
+    },
+    "comandos_de_verificacao_do_pacote": {
+      "medidoEm": "2026-12-09T06:01:53+00:00",
+      "entradasNoManifesto": 4929,
+      "awk_antigo": [
+        {
+          "comando": "awk '{print $1\"  \"$2}' PACOTE.sha256 | sha256sum -c -",
+          "escopo": "manifesto integral",
+          "ok": 4833,
+          "falhas": 192,
+          "linhasMalFormatadas": 0,
+          "rc": 1,
+          "segundos": 4.7,
+          "caudaStderr": "al/hf007/chromium-probe/profile2/Default/Web: No such file or directory\nsha256sum: tmp-essencial/hf007/chromium-probe/profile2/Last: No such file or directory\nsha256sum: tmp-essencial/hf007/chromium-probe/profile2/Local: No such file or directory\nsha256sum: WARNING: 96 listed files could not be read",
+          "bate": false
+        }
+      ],
+      "conclusao": "COMANDO DOCUMENTADO NAO BATE"
+    },
+    "comandos_vigentes_conferidos_por_inteiro": {
+      "medidoEm": "2026-12-09T06:38:34+00:00",
+      "entradas": 4947,
+      "sed": {
+        "rc": 0,
+        "ok": 4947,
+        "falhas": 0,
+        "ilegiveis": 0
+      },
+      "powershell": {
+        "rc": 0,
+        "ok": 4947,
+        "ruim": 0
+      },
+      "conclusao": "AMBAS AS FORMAS CONFEREM ENTRADA A ENTRADA"
+    },
+    "perfis_navegador_no_pacote": {
+      "medidoEm": "2026-12-09T06:22:42+00:00",
+      "arquivos_de_perfil": 189,
+      "arquivos_com_linha_fora_do_esquema": [],
+      "tabelas_de_esquema_ignoradas": [
+        "component_updates",
+        "facilitqons",
+        "keywords",
+        "meta",
+        "segment_id",
+        "top_sites"
+      ],
+      "semente_de_fabrica_lida": [
+        {
+          "url": "https://chrome.google.com/webstore?hl=pt-BR",
+          "titulo": "Web Store"
+        },
+        {
+          "url": "https://chrome.google.com/webstore?hl=pt-BR",
+          "titulo": "Web Store"
+        }
+      ],
+      "varredura_de_padroes": {
+        "arquivos_com_hit": 0,
+        "totais": {},
+        "detalhe": []
+      },
+      "vazios_todos_os_sqlite": true,
+      "sem_padrao_de_segredo": true,
+      "conclusao": "PERFIL DESCARTAVEL SEM MATERIAL DE SESSAO",
+      "obs": "total_linhas do recibo 70 conta tb as tabelas de esquema (meta/keywords) e a semente de fabrica; o que interessa e 'arquivos_com_linha_fora_do_esquema', vazio."
+    },
+    "studio": {
+      "entradas": 6227,
+      "conferidas": 6227,
+      "divergentes": 0,
+      "ausentes": 0,
+      "manifesto_sha256": "8e3bedec87cd1ebf0e844e55823addd116bd0bdd9a0f907adbca647c68896982"
+    },
+    "testes_de_estacao": {
+      "suite": "smoke",
+      "testes": 461,
+      "aprovados": 458,
+      "falhas": 0,
+      "erros": 0,
+      "skips": 3,
+      "exit": 0
+    }
+  },
+  "seguranca": {
+    "token_vivo_em_arvore_publicada": 0,
+    "arvores_auditadas": [
+      "refs/heads/main",
+      "cc8dc7ae (head PR #62)",
+      "73f34f8e (backup 01B)",
+      "abbdaa7b (substituido)",
+      "09f1038a (pre-format)",
+      "6568f5fe (qoder-continuity)"
+    ],
+    "exposicao_de_privacidade_confirmada": {
+      "backup_pre_format_2026_12_08": {
+        "nome_de_conta": 2095,
+        "arquivos": 398
+      },
+      "abbdaa7b": {
+        "nome_de_conta": 702,
+        "arquivos": 2
+      },
+      "main_docs": {
+        "nome_de_conta": 6,
+        "arquivos": 3
+      }
+    },
+    "deploy_key_com_escrita": "Hermes vps 02 (2026-10-02) — decisao do titular",
+    "branch_protection": {
+      "main": "enforce_admins",
+      "required_status_checks": false,
+      "required_reviews": false
+    }
+  },
+  "gates": {
+    "G01": "ATENDIDO",
+    "G02": "ATENDIDO",
+    "G03": "ATENDIDO",
+    "G04": "ATENDIDO",
+    "G05": "ATENDIDO",
+    "G06": "ATENDIDO",
+    "G07": "ATENDIDO",
+    "G08": "ATENDIDO",
+    "G09": "PARCIAL",
+    "G10": "ATENDIDO",
+    "G11": "ATENDIDO",
+    "G12": "ATENDIDO",
+    "G13": "ATENDIDO",
+    "G14": "ATENDIDO",
+    "G15": "ATENDIDO",
+    "G16": "ATENDIDO",
+    "G17": "PARCIAL",
+    "G18": "ATENDIDO",
+    "G19": "ATENDIDO",
+    "G20": "ATENDIDO",
+    "G21": "ATENDIDO",
+    "G22": "NAO_APLICAVEL",
+    "G23": "ATENDIDO",
+    "G24": "ATENDIDO",
+    "G25": "ATENDIDO",
+    "G26": "ATENDIDO",
+    "G27": "ATENDIDO",
+    "G28": "BLOQUEADO",
+    "G29": "PARCIAL",
+    "G30": "ATENDIDO"
+  },
+  "parecer": "GO PARCIAL - BACKUP INCOMPLETO",
+  "bloqueios": [
+    "pacote externo ainda nao copiado para destino fora deste disco (G28)",
+    "bundle 3 (refs ainda sem copia offline) pendente de geracao e conferencia",
+    "merges de #62 e #63 condicionados ao CI"
+  ]
+}

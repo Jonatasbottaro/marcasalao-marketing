@@ -34,6 +34,15 @@
   exclusão de branches/worktrees, reativação de automações e formatação continuam dependendo de
   autorização específica.
 
+- **Fechamento (09/12, após a PR #62):** a `main` passou a `0823ce354c931b76d0d71d12efedb78da9d27562` (merge de 2 pais, só `docs/`).
+  O relatório final da rodada está em `docs/operacao/MKT-BACKUP-01/12-RELATORIO-FINAL-MKT-BACKUP-01B.md`
+  (branch `docs/mkt-backup-01b-fechamento`, PR #63) com o estado consolidado em `backup-state.json`.
+  Provas novas desta sequência: 9/9 pontas locais alcançáveis por refs remotas
+  (`56-ALCANCALEBILIDADE-REMOTA.json`), pacote externo reconferido **4,947/4,947 entradas recomputadas, 439,211,398 bytes, 0 divergentes, 0 ausentes** integral
+  (`59-VERIFICACAO-PACOTE-EXTERNO.json`) e cadeia offline cobrindo **83 de 86 pontas vivas do remoto cobertas por B1 e B2, 3 fora** das pontas
+  vivas (`64-CADEIA-BUNDLES.json`; manifesto `f0187961d896`). **Persiste o bloqueio:** nenhuma
+  cópia do pacote fora
+  deste computador, e o bundle 3 ainda não existe. Veredito **GO PARCIAL — BACKUP INCOMPLETO**.
 ## BK-001 — MKT-BACKUP-01: o que está protegido e o que depende do titular (08/12/2026)
 
 - **Base:** `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57,
