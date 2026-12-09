@@ -1,15 +1,46 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da
-PR #56, 2026-12-05T20:58:58Z; reconferida por `git fetch --prune` + API em 05/12/2026,
-fechamento da I-016F). Base anterior: `f8f12093` (merge da PR #55). A fila vigente é a
-**I-016F** abaixo, com os itens 1, 2 e 7 **concluídos** na rodada de integração.
-A seção I-016 (04/12) foi escrita sobre a branch `codex/i015-homologacao-operacional`
-quando a PR própria ainda não existia; a **PR #53 foi criada e mesclada em
-2026-12-04T19:20:22Z** (merge `b30e766`) — a frase "PR própria ainda não aberta" do
-cabeçalho anterior era histórico apresentado como vigente e fica corrigida por esta
-nota. As seções datadas anteriores permanecem como registro da rodada em que foram
-escritas; onde contradisserem esta, prevalece esta.
+Base deste índice: `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da
+PR #57, 2026-12-05T23:52:14Z; reconferida por `git ls-remote origin` em 08/12/2026, missão
+MKT-BACKUP-01). Base anterior: `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
+A fila vigente é a **BK-001** abaixo. A seção **I-016F** permanece válida como fila técnica da
+frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
+permanecem como registro da rodada em que foram escritas.
+
+## BK-001 — Fila após a preservação pré-formatação (08/12/2026)
+
+Ordenada por risco de perda, não por conveniência de implementação. **Nenhum item abaixo
+autoriza publicar, agendar, implantar ou formatar.**
+
+1. **Decisão do titular: destino independente para o bundle (bloqueia "PRONTO PARA
+   FORMATAÇÃO").** `git bundle` de 117.120.269 B, sha256
+   `982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96`, 175 refs,
+   `bundle verify` = ok, mora só em `<RAIZ>/.workspace/archives/pre-format-2026-12-08/bundle/`.
+   Copiar para um meio fora deste computador e conferir o sha256 no destino. Enquanto isso não
+   existir, o estado oficial é `PENDENTE DE BACKUP EXTERNO`. **A missão não formata o
+   computador.**
+2. **Missão de produto seguinte: continuar a HF-FIRST-01** (direção
+   [../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md),
+   fases em [../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md)).
+   Fase 1 = primeiro fluxo utilizável no Studio (criar/reabrir trabalho, composição nativa,
+   preview, validação, exportação autorizada, MP4 sem áudio, narração TXT, manifesto,
+   reabertura). **Trabalho apenas planejado não é conclusão.** Não reativar nem expandir a
+   automação como prioridade.
+3. **Render real de vídeo segue pendente** na estação (janela de 1 clique do titular). Antes de
+   culpar o ambiente, aplicar o runbook Windows validado; session desktop interativa é
+   pré-requisito, não sugestão.
+4. **PRs Draft abertas aguardando revisão humana** (nada foi mesclado por esta missão):
+   **#58** R4 primeira campanha (`eb9c826`) e **#59** R4.1 candidato C (`de12835`, empilhada na
+   #58); **#51**, **#43**, **#44**, **#45**, **#34**, **#35**, **#31**, **#1** seguem como estão;
+   **#30** e **#60** são Dependabot e exigem decisão de supply chain, não merge automático.
+5. **R4.2 (`feat/r42-presets-comerciais`, `1b2cdbe`, +50/0 atrás)** continua preservada e não
+   integrada: integração só com homologação documental e CI, no ordem da Etapa R (documentação →
+   correções comprovadas → continuidade → R4.2 → Video Studio → documental final).
+6. **Reconstrução da estação nova** segue os 24 itens de
+   [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md)
+   (deps, builds, FFmpeg portátil, pin do motor `0.9.103`, variáveis `STUDIO_*` por nome, backup
+   de trabalhos do Studio, prova de recuperação). **Não declarar restauração integral sem
+   instalar as dependências da nova máquina.**
 
 ## I-016F — Fila após o fechamento técnico (05/12/2026)
 

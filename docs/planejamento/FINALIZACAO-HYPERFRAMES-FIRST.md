@@ -1,0 +1,34 @@
+# Plano de finalização — HyperFrames First
+
+08/12/2026. Base consultada: main 6568f5fea6ce06ee35d98abaf50d990f2cf5ce27, comparação da R4.2: +50 commits, 0 atrás. Fonte normativa: [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Estado abaixo é diagnóstico documental/remoto, não nova execução local.
+
+## Inventário preliminar
+| Área | Decisão | Evidência / condição |
+|---|---|---|
+| Contratos, brand kits, guardrails, formatos | KEEP | platform/, tenants/, fábrica e regras de marketing |
+| Studio, trabalhos, fila, mídia, revisão, exportação | KEEP/SIMPLIFY | tools/video_studio.py, tools/studio/, tools/studio_queue.py; preservar persistência e contratos |
+| HF-001 e HF-004 | KEEP/DELEGATE | renderers/hyperframes/, docs/hyperframes-criativo/; reutilizar adaptador e projetos nativos |
+| Presets comerciais R4.2 | KEEP | branch publicada; platform/src/preset-*, presets/, tools/studio/presets.js; verificar integração e autorização |
+| Variação de textos e mídia | DELEGATE | R42-ARQUITETURA-PRESETS: data-var-text, data-var-src, --variables-file e validação nativa; confirmar no pin |
+| Motion, animações, preview, timeline, edição | DELEGATE/SIMPLIFY | inventário HF-004; verificar compatibilidade real do editor e da CLI 0.9.103 |
+| Wrappers GSAP próprios e receitas duplicadas | UNVERIFIED/SIMPLIFY | HF-004 registra câmeras próprias e componentes parcialmente adaptados; comparar antes de substituir |
+| Seis entry points ad hoc de render e PoCs | LEGACY/DEPRECATE candidato | auditoria N-001; verificar chamadores, contratos, campanhas e autorização antes de retirar |
+| FFmpeg/ffprobe, caminho legado | KEEP/LEGACY | fallback explícito, compatibilidade e verificação de entrega |
+| Validação comercial, segurança e integridade | KEEP | não confundir com validação técnica nativa |
+| Automação Qoder | FREEZE expansão | último relato: QODER-03 pausada, consolidação 00B pendente de relatório; não bloquear desenvolvimento manual isolado por automação não homologada |
+| Documentação | SIMPLIFY | entrada única docs/INICIO-AQUI.md, mapa e fontes canônicas; não duplicar nem mover arquivos dependentes |
+
+## Fase 1 — primeiro fluxo utilizável (prioridade)
+Base limpa isolada, reconciliar trabalho local R4.2 quando disponível; não refazer o catálogo. Corrigir somente impedimentos ao fluxo. Abrir Studio, selecionar marca e criar/reabrir trabalho, usar composição nativa já autorizada para demo ou preset permitido, apresentar preview, validar, exportar quando autorizado, conferir MP4 sem áudio, narração TXT, manifesto e reabertura. Testar navegador real e dois trabalhos independentes; sem aprovação comercial implícita. Se preset estiver bloqueado por allowlist, usar demo já autorizada ou registrar gate; nunca contornar. Prova real de render sintético exige autorização aplicável. Entregar jornada parcial com limitação explícita se ambiente não permitir render. Não criar segundo editor.
+
+## Fase 2 — criação livre
+Reusar HF-004, skills e ponte nativa. Briefing livre com referências -> contexto de marca -> agente autorizado ou handoff manual exportável -> composição nativa -> importação/validação -> mesmo fluxo de revisão/entrega. Não simular integração IA; não exigir provider pago. Manter versão editável.
+
+## Fase 3 — avançado e redução de redundância
+Qualificar integração do editor/preview nativo, importação, registry, variáveis e recursos suportados. Classificar componentes com evidência e propor substituições pequenas. Descontinuar somente após equivalência, consumidores verificados, testes, rollback e autorização. Não confundir documentação upstream atual com versão instalada.
+
+## Fase 4 — homologação e release
+Reconciliar N.4/N.5 e dependências R4.2, build/readiness, isolamento entre marcas, exportação, segurança, CI, documentação e revisão humana. Separar release técnico, audiovisual, editorial e comercial. Pendências NS-001 (destino/UTM e aprovação) devem ser reconferidas, não tratadas como liberadas. Publicação manual após autorização.
+
+## Protocolo de entrega
+Cada IDE inicia pelo índice, confere base e trabalho alheio, usa worktree isolada; um agente proprietário por tarefa. Handoff com SHA, diff, comandos, testes e skips, evidências e próxima ação. Não usar número de relatórios como avanço. Priorizar demonstração funcional sobre novas auditorias amplas. Não modificar main, publicar, ampliar escopo ou reativar automação sem autorização correspondente.

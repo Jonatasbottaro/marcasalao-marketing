@@ -5,11 +5,25 @@ IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 
 - **Base verificada deste índice:** branch `main`, commit
-  `402670164d54a7fdf81e485aa26862ce9080d04f` (2026-12-03, merge da PR #49). Consolidação
-  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (seções
-  N-001 e Integrações 02–03/12/2026). Bases anteriores deste índice: `f07c1c9a`
+  `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (2026-12-05 23:52Z, merge da PR #57). Consolidação
+  documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md). Bases
+  anteriores deste índice: `402670164d54` (2026-12-03, merge da PR #49), `f07c1c9a`
   (2026-12-01, merge da PR #38) e `05ca7fa` (2026-11-22, registrada em
   [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md)).
+- **Integrações de 03–05/12/2026 (#41, #50, #52–#57):** sete PRs entraram na `main` depois da
+  base anterior, todas como *merge commit* (sem squash), lidas no Git: **#41** `3538cf8`
+  (03/12 18:51Z, estabilização operacional N-003), **#50** `279c23a4` (03/12 22:35Z, consolidação
+  I-006), **#52** `1e8ef73a` (04/12 10:43Z, correção Astryx `msg.location`), **#53** `b30e766`
+  (04/12 19:20Z, homologação operacional I-015), **#54** `4351d20` (04/12 22:43Z, registro
+  documental), **#55** `f8f1209` (05/12 02:05Z, bash portátil I-016 D1) e **#56** `8cfaea8a`
+  (05/12 20:58Z) com **#57** `6568f5fe` (05/12 23:52Z, fechamento I-016F). O relatório canônico
+  dessa rodada é [auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md).
+- **Preparação para formatação da estação (MKT-BACKUP-01, 08/12/2026):** porta de entrada única
+  para retomar trabalho em qualquer máquina em [INICIO-AQUI.md](INICIO-AQUI.md); procedimento
+  restaurável passo a passo (deps, build, FFmpeg, pin do motor, segredos por nome, backup de
+  trabalhos e prova de recuperação) em
+  [operacao/RESTAURACAO-POS-FORMATACAO.md](operacao/RESTAURACAO-POS-FORMATACAO.md). Nenhuma
+  dessas páginas autoriza publicar, agendar, implantar ou formatar.
 - **Integração da pilha HyperFrames (01/12/2026):** as PRs #36, #37 e #38 foram **mescladas**
   na `main` nos merge commits `3235d838`, `a9b49a43` e `f07c1c9a`. Os adendos abaixo, escritos
   antes da integração, descrevem o estado de suas branches e **não** o estado da `main`: onde
@@ -116,6 +130,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 
 | Assunto | Fonte canônica | Observação |
 | --- | --- | --- |
+| **Onde começar** (sessão nova, IDE nova, máquina nova) | [INICIO-AQUI.md](INICIO-AQUI.md) | Porta de entrada curta; remitir para este índice |
 | Regras de operação e autorização | [AGENTS.md](../AGENTS.md) | Prevalece sobre qualquer guia; IDEs carregam automaticamente |
 | Fluxo de marketing e política VIDEO CLEAN | [WORKFLOW.md](../WORKFLOW.md) | Regra essencial; detalhes de produção nos guias abaixo |
 | Estado técnico / integração / pendências | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) | Único lugar para "o que está na main" |
@@ -125,6 +140,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens reconferidas na base deste índice |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
 | Operação do Studio (CLI + painel + ZIP) | [../tools/produce/README.md](../tools/produce/README.md) | Inclui multiformato, cortes, Motion, biblioteca |
+| Restauração da estação após formatação | [operacao/RESTAURACAO-POS-FORMATACAO.md](operacao/RESTAURACAO-POS-FORMATACAO.md) | Caminhos portáveis por `<RAIZ>`; prova de recuperação feita em clone limpo; não autoriza formatar |
 | Execução Windows do HyperFrames/Studio (procedimento validado) | [operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md) | Sessão desktop interativa obrigatória para render; diagnóstico Chrome/bash; contextos não interativos não homologados |
 | Fechamento das homologações I-015/I-016 (I-016F) | [auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md) | Render real comprovado, patch env.sh redundante, riscos R1–R7; evidências brutas locais em `.workspace/` |
 | Render local / adaptador / determinismo | [../tools/render/README.md](../tools/render/README.md) | Limites de determinismo documentados lá |
@@ -136,6 +152,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Decisões de arquitetura | [decisoes/](decisoes/) | **Registros históricos de intenção**; estado real no ESTADO-ATUAL |
 | Identidades de marca (vigente) | [decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md](decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md) | Marca Salão comercial / Meu Salão experiência+PWA / Studio Bella demonstração; não renomear o PWA |
 | Motor audiovisual principal (vigente) | [decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md](decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md) | HyperFrames como motor principal; fábrica preservada como orquestração; FFmpeg fallback; sem fallback silencioso |
+| Direção HyperFrames First no Video Studio (vigente) | [decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md](decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) | Não reconstruir o que o motor já oferece; marketing em camada sobre o HyperFrames; a decisão não homologa código |
 | Migração HyperFrames (HF-001) | [migracao-hyperframes/README.md](migracao-hyperframes/README.md) | Inventários, matriz, arquitetura-alvo, contratos, runbook, rollback e evidências da migração |
 | Creative Engine e campanha v4 (HF-004.1) | [hyperframes-criativo/README.md](hyperframes-criativo/README.md) | Direção criativa, projeto nativo, Studio, skills, registry, testes, backlog e handoff |
 | Cronologia das operações HyperFrames (HF-001 → HF-004.2) | [migracao-hyperframes/CRONOLOGIA-OPERACOES.md](migracao-hyperframes/CRONOLOGIA-OPERACOES.md) | Objetivo, entregas, evidências, commits, bloqueios e encadeamento por rodada |
@@ -146,6 +163,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Achados da revisão independente (HF-004.2) | [hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md](hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md) | Análise original RIP-01/02/03 + estado após a HF-005 (RIP-01/03 corrigidos; RIP-02 parcial) |
 | Retomada da HF-004 em outra IDE (HF-004.2) | [contexto/CONTINUIDADE-HF004-OUTRA-IDE.md](contexto/CONTINUIDADE-HF004-OUTRA-IDE.md) e [contexto/PROMPT-RETOMADA-HF004.md](contexto/PROMPT-RETOMADA-HF004.md) | Handoff mestre (arquitetura, testes, pendências, artefatos locais) e prompt pronto de retomada |
 | Planejamento R001/TEMPORAL | [planejamento/](planejamento/) | Especificações; partes implementadas, partes em revisão |
+| Plano de finalização HyperFrames First | [planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md](planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md) | Diagnóstico documental e fases 1–4; **plano, não execução**; não conta auditoria nova como avanço |
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e por estação; guards fail-closed |
 | Auditorias e consolidações | [auditorias/](auditorias/) | Referência de problemas, não prova automática do estado |

@@ -315,3 +315,27 @@ Nenhum documento existente foi movido; contradições receberam nota datada sem 
 registro original. Dumps Crashpad, patch temporário do env.sh (worktree i015), logs e a
 entrega demo permanecem em `.workspace/` — **não sincronizam por Git**; preservação e
 descarte exigem autorização do titular.
+
+## 16. Adendo — BK-001: preservação pré-formatação e restauração (08/12/2026)
+
+Rodada da missão **MKT-BACKUP-01** na branch `docs/restauracao-pos-formatacao-2026-12-08`
+(worktree `<RAIZ>/.workspace/worktrees/restore-doc`, base `origin/main` `6568f5fe`, merge da
+PR #57). A missão preserva, integra documentação e comprova recuperação; **não formata o
+computador** e **não abre funcionalidade nova**.
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/operacao/RESTAURACAO-POS-FORMATACAO.md` | Restauração da estação: 24 itens com caminhos portáveis (`<RAIZ>`), camadas de preservação, refs `backup/*` com SHAs, hashes do bundle, ambiente (deps, builds, FFmpeg, pin do motor), segredos por nome, backup de trabalhos do Studio e prova de recuperação | propria | **novo/vigente** | prova feita em clone limpo com números medidos; **não** autoriza formatar nem reinstalar sem decisão |
+| `docs/INICIO-AQUI.md` | Porta de entrada única para qualquer sessão/IDE/estação | propria | novo/vigente (integrado da branch `feat/hf-first-01-studio-functional` `f60a960`) | curta por desenho; remete ao índice e ao ESTADO-ATUAL |
+| `docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md` | Direção HyperFrames First do Video Studio | propria | novo/vigente (integrado da mesma branch) | registro de intenção; **não** homologa código |
+| `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` | Inventário KEEP/DELEGATE/UNVERIFIED e fases 1–4 | proposta | novo/vigente (integrado da mesma branch) | **plano, não execução**; base pinada `6568f5fe` |
+| `docs/contexto/{ESTADO-ATUAL,PROXIMOS-PASSOS,HANDOFF}.md` | Estado, fila e retomada da BK-001 | propria | vigente | seções aditivas BK-001 no topo; cabeçalhos de base atualizados para `6568f5fe`; seções I-016F e anteriores preservadas como registro de rodada |
+| `docs/README.md` | Índice central | propria | vigente | base do índice re-pinada; 4 linhas de fonte canônica + adendo das integrações #41/#50/#52–#57 |
+| `<RAIZ>/.workspace/logs/pre-format-backup/05-MANIFESTO-PRESERVACAO.json` | Manifesto legível por máquina da preservação (refs, SHAs, fsck, bundle, auditoria de 47 branches) | transitório | local | gerado por comando, não à mão; **não versionado** — a versão versionada desta informação é a seção BK-001 do ESTADO-ATUAL |
+| `backup/*-2026-12-08` (13 refs remotas) | Snapshots de estados sujos, índices, heads órfãos e evidências | n/a (refs) | publicado | lidas por `git ls-remote`; não são branches de trabalho e não devem ser mescladas |
+| `preservacao/2026-12-08/` no branch `backup/pre-format-2026-12-08` | 2.572 arquivos de logs/Studio/arquivos de missão + `MANIFESTO.sha256` + `EXCLUIDOS.md` | propria | publicado (preservação) | o número do cabeçalho de `EXCLUIDOS.md` (2.551) é anterior às últimas inclusões; canônico = 2.572 |
+
+Nesta rodada nenhum documento foi movido ou apagado; as correções de registro (scripts `hf.sh`
+existentes, ferramentas de estação inexistentes, artefato de smoke de procedência desconhecida
+desclassificado) entraram como nota datada no ESTADO-ATUAL. O bundle de 117 MB e os volumes
+excluídos permanecem **somente neste computador** e seguem `PENDENTE DE BACKUP EXTERNO`.

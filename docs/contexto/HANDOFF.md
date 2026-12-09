@@ -1,5 +1,32 @@
 # Handoff: retomar o projeto
 
+## BK-001 — MKT-BACKUP-01: o que está protegido e o que depende do titular (08/12/2026)
+
+- **Base:** `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57,
+  2026-12-05T23:52:14Z), lida por `git ls-remote origin` em 08/12/2026. Esta rodada **não**
+  mesclou código: a integração foi documental (3 páginas de direção da HF-FIRST-01 + o
+  procedimento de restauração), nesta branch `docs/restauracao-pos-formatacao-2026-12-08`.
+- **Preservado no remoto (prova, não presunção):** 13 refs `backup/*-2026-12-08` e as branches
+  experimentais `feat/hf-first-01-studio-functional` (`f60a960`, sem PR),
+  `feat/r42-presets-comerciais` (`1b2cdbe`, sem PR), `feat/r4-primeira-campanha-piloto` (#58
+  Draft) e `feat/r41-refinamento-motion-comercial` (#59 Draft). Auditoria completa das 47
+  branches locais está em
+  `<RAIZ>/.workspace/logs/pre-format-backup/05-MANIFESTO-PRESERVACAO.json`.
+- **Recuperação comprovada em clone limpo:** `git clone` da `main` → `npm ci && npm run build`
+  em `platform/` e `tools/studio/frontend/` → FFmpeg portátil em
+  `<RAIZ>/.workspace/tools/ffmpeg` → `python tools/video_studio.py --check --json` **`ready:
+  true`** e `python tools/run_tests.py --smoke --json` **exit 0** (461 testes, 458 aprovados,
+  0 falhas, 0 erros, 3 pulados, 107,149 s). Sem FFmpeg, o mesmo clone devolve exit 1 com 3 erros
+  nomeados em `test_build_video` — o contrato de código não mudou.
+- **Bloqueio de formatação (ação humana):** nenhum destino independente foi nomeado para o
+  bundle de 117 MB. Estado oficial `PENDENTE DE BACKUP EXTERNO`. A formatação em si **não** é
+  parte desta missão.
+- **O que ler primeiro numa máquina nova:**
+  [../INICIO-AQUI.md](../INICIO-AQUI.md) → [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md)
+  → este arquivo → [ESTADO-ATUAL.md](ESTADO-ATUAL.md) seção BK-001.
+- **Handoff não é autorização:** publicação, agendamento, deploy, merge de código não homologado,
+  exclusão de branches/worktrees e formatação continuam dependendo de autorização específica.
+
 ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
 
 - **Base:** `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da própria
