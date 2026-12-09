@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "requestId": "tq-rec-7656-carrossel",
+  "lastAttempt": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/tq-rec-7656/deliveries/carousel/carousel-manifest.json",
+    "attemptId": "att-b79066a0845c"
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/tq-rec-7656/deliveries/carousel/carousel-manifest.json",
+    "cardCount": 3,
+    "attemptId": "att-b79066a0845c"
+  }
+}

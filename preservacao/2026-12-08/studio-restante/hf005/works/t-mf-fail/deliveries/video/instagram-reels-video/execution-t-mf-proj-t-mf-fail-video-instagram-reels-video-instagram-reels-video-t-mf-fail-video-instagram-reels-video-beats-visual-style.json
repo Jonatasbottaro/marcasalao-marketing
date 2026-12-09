@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "t-mf-fail-estilo",
+  "title": {
+    "textColor": "#F5F7FA",
+    "outlineColor": "#121620",
+    "fontSize": 44,
+    "marginTop": 170,
+    "marginHorizontal": 70
+  }
+}

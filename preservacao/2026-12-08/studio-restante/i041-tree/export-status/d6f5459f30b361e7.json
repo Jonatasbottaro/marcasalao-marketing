@@ -1,0 +1,19 @@
+{
+  "jobId": "att-4fe6a519d6f4",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tqr-13064-c3c44c/deliveries/video",
+  "workId": "tqr-13064-c3c44c",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "status": "completed"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-03T15:34:44Z"
+}

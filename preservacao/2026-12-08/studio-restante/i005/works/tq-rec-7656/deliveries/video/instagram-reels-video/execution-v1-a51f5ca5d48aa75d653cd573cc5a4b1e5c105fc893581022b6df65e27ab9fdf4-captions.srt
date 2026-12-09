@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:01,200
+Conheca o Marca Salao
+
+2
+00:00:01,200 --> 00:00:07,200
+Sistema em funcionamento
+
+3
+00:00:07,200 --> 00:00:11,200
+Acesse o link da descricao

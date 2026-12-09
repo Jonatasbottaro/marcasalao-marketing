@@ -1,0 +1,10 @@
+{
+  "jobId": "att-d9a14fa09733",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i005-unproven-3896/deliveries/video",
+  "workId": "i005-unproven-3896",
+  "status": "interrupted",
+  "error": "A execucao abortou antes de registrar o resultado; nenhuma entrega foi promovida para esta tentativa. Re-encaminhe o item para nova tentativa.",
+  "finishedAt": "2026-12-02T23:29:43Z"
+}

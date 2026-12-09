@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "requestId": "hf002-studio-proof-video",
+  "profileCount": 1,
+  "completedCount": 1,
+  "overallStatus": "completed",
+  "profiles": [
+    {
+      "profileId": "instagram-reels-video",
+      "caseId": "hf002-studio-proof-video-instagram-reels-video",
+      "status": "completed",
+      "lastAttempt": {
+        "profileId": "instagram-reels-video",
+        "caseId": "hf002-studio-proof-video-instagram-reels-video",
+        "packageId": "execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": {
+            "id": "video",
+            "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-primary-output.mp4",
+            "sha256": "fd9a73742055467b196ced2e14bae86ddee8eff59a7e9fb5f75db2782f196e24",
+            "bytes": 220846,
+            "ffprobe": {
+              "videoStreams": 1,
+              "audioStreams": 0,
+              "codec": "h264",
+              "width": 1080,
+              "height": 1920,
+              "fps": 30.0,
+              "pixFmt": "yuv420p",
+              "duration": 8.0
+            }
+          },
+          "narration": {
+            "id": "narration",
+            "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-narration-script.txt",
+            "sha256": "5e348bc789b83a09edc28c5a074628c1e5a7ab9c963a4bf3f59c18c225477bef",
+            "bytes": 324
+          }
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        },
+        "attemptId": "att-daa51115030f"
+      },
+      "lastValidDelivery": {
+        "profileId": "instagram-reels-video",
+        "caseId": "hf002-studio-proof-video-instagram-reels-video",
+        "packageId": "execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": {
+            "id": "video",
+            "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-primary-output.mp4",
+            "sha256": "fd9a73742055467b196ced2e14bae86ddee8eff59a7e9fb5f75db2782f196e24",
+            "bytes": 220846,
+            "ffprobe": {
+              "videoStreams": 1,
+              "audioStreams": 0,
+              "codec": "h264",
+              "width": 1080,
+              "height": 1920,
+              "fps": 30.0,
+              "pixFmt": "yuv420p",
+              "duration": 8.0
+            }
+          },
+          "narration": {
+            "id": "narration",
+            "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-narration-script.txt",
+            "sha256": "5e348bc789b83a09edc28c5a074628c1e5a7ab9c963a4bf3f59c18c225477bef",
+            "bytes": 324
+          }
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        },
+        "attemptId": "att-daa51115030f"
+      },
+      "packageId": "execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64",
+      "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video",
+      "deliveryManifest": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+      "artifacts": {
+        "video": {
+          "id": "video",
+          "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-primary-output.mp4",
+          "sha256": "fd9a73742055467b196ced2e14bae86ddee8eff59a7e9fb5f75db2782f196e24",
+          "bytes": 220846,
+          "ffprobe": {
+            "videoStreams": 1,
+            "audioStreams": 0,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "pixFmt": "yuv420p",
+            "duration": 8.0
+          }
+        },
+        "narration": {
+          "id": "narration",
+          "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-narration-script.txt",
+          "sha256": "5e348bc789b83a09edc28c5a074628c1e5a7ab9c963a4bf3f59c18c225477bef",
+          "bytes": 324
+        }
+      },
+      "inspection": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 8.0
+      }
+    }
+  ]
+}

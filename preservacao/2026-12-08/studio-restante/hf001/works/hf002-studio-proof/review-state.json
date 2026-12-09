@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "workId": "hf002-studio-proof",
+  "exportsSeq": 1,
+  "pieces": {
+    "hyperframes:instagram-reels-video": {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-c95f0f4a",
+          "seq": 1,
+          "exportedAt": "2026-11-27T20:50:10Z",
+          "jobId": "att-daa51115030f",
+          "modality": "hyperframes",
+          "profileId": "instagram-reels-video",
+          "caseId": "hf002-studio-proof-video-instagram-reels-video",
+          "packageId": "execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64",
+          "manifestPath": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "2aa377b0cef2ba2d807725831e8e260e54904e749cca8d0be00dbc78776b8baf",
+          "artifactsFingerprint": "c95f0f4a937acf11a3d3fc71417883f99332ee520a9034b6a545542392b175ff",
+          "draftFingerprint": "1a448b84e1be10db60a5b14eac0b246d168011c9f604386c9436c02514b47d7d",
+          "requestSha256": "e264a3456e01fd447d3b25cdfb475114cc92329401f0d557bd996657a0627e78",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "hf002-studio-proof-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "HF-002 Studio Proof",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-video-horizontal",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "hf002-studio-proof-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/hf002-studio-proof/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/hf002-studio-proof/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-1",
+                "durationMs": 4000,
+                "mediaId": "abertura",
+                "caption": "Conheca HF-002 Studio Proof",
+                "narration": "Abertura do trabalho HF-002 Studio Proof.",
+                "title": "HF-002 Studio Proof",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "cena-2",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Confira os detalhes",
+                "narration": "Segunda cena com destaque visual.",
+                "title": "Detalhes",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/hf002-studio-proof/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "7086add5250bd66d9aebfbb3130e682962338383041d326733252217f0c6dc58",
+              "bytes": 10158,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/hf002-studio-proof/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-primary-output.mp4",
+              "sha256": "fd9a73742055467b196ced2e14bae86ddee8eff59a7e9fb5f75db2782f196e24",
+              "bytes": 220846
+            },
+            "narration": {
+              "path": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-narration-script.txt",
+              "sha256": "5e348bc789b83a09edc28c5a074628c1e5a7ab9c963a4bf3f59c18c225477bef",
+              "bytes": 324
+            }
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

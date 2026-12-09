@@ -1,0 +1,10 @@
+{
+  "jobId": "att-4c9e893ff959",
+  "kind": "video",
+  "profile": "youtube-video-horizontal",
+  "outputDir": ".workspace/studio/works/tq-mix-ms-25528/deliveries/video",
+  "workId": "tq-mix-ms-25528",
+  "status": "failed",
+  "error": "ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg",
+  "finishedAt": "2026-11-28T21:23:33Z"
+}

@@ -1,0 +1,49 @@
+{
+  "jobId": "79ad6ced9904",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video",
+  "workId": "t-rc-test-revisao-draft-outda",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "rc",
+    "outputDir": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video",
+    "index": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "rc-instagram-reels-video",
+        "packageId": "execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats.execution-package.json",
+          "video": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-primary-output.mp4",
+          "srt": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-captions.srt",
+          "narration": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-narration-script.txt",
+          "report": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json",
+          "manifest": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "visualStyle": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-visual-style.json",
+          "assetManifest": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 3.9
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T05:33:31Z",
+  "finishedAt": "2026-11-30T05:33:34Z"
+}

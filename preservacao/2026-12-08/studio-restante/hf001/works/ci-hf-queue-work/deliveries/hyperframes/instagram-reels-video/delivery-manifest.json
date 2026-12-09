@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "adapter": "hyperframes",
+  "renderer": {
+    "adapter": "hyperframes",
+    "engine": "hyperframes"
+  },
+  "caseId": "ci-hf-queue-work-video-instagram-reels-video",
+  "packageId": "execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb",
+  "projectId": "ci-ci-hf-queue-work",
+  "compositionId": "ci-hf-queue-work-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "ci-hf-queue-work-video-instagram-reels-video-beats",
+  "profileId": "instagram-reels-video",
+  "command": "python tools/render_hyperframes.py --input .workspace/tmp/queue-att-ce38de9f8abf/request.json --profile instagram-reels-video --output-dir .workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes",
+  "outputDir": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video",
+  "captionsMode": "clean",
+  "artifacts": {
+    "video": {
+      "id": "video",
+      "path": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb-primary-output.mp4",
+      "sha256": "768b8b706ee394582e02c5017741655dd618110afa1414a6706e2084095a1d02",
+      "bytes": 435825,
+      "ffprobe": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 14.0
+      }
+    },
+    "narration": {
+      "id": "narration",
+      "path": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb-narration-script.txt",
+      "sha256": "013d3ed58e5102871f71918689611919f5e73d0c2f5f3aa1036879708ef61878",
+      "bytes": 408
+    }
+  },
+  "attemptId": "att-ce38de9f8abf"
+}

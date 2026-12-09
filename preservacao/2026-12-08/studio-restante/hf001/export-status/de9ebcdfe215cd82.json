@@ -1,0 +1,47 @@
+{
+  "jobId": "att-28226e6525fb",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes",
+  "workId": "ci-conc2-alpha-233815",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "ci-conc2-alpha-233815-video",
+    "outputDir": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes",
+    "index": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "ci-conc2-alpha-233815-video-instagram-reels-video",
+        "packageId": "execution-v1-721b590ede05e77f9cd808079d7df885ea9fe174d046e95446f48b64ffbde95c",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/instagram-reels-video/execution-v1-721b590ede05e77f9cd808079d7df885ea9fe174d046e95446f48b64ffbde95c-primary-output.mp4",
+          "narration": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/instagram-reels-video/execution-v1-721b590ede05e77f9cd808079d7df885ea9fe174d046e95446f48b64ffbde95c-narration-script.txt",
+          "manifest": ".workspace/studio/works/ci-conc2-alpha-233815/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        },
+        "attemptId": "att-28226e6525fb"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-28T02:39:53Z"
+}

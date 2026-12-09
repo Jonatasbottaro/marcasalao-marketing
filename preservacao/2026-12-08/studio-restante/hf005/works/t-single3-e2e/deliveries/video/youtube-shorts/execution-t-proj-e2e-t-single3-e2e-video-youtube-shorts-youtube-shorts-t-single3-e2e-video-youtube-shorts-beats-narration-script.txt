@@ -1,0 +1,9 @@
+# Roteiro de narracao — t-single3-e2e-video-youtube-shorts
+# Video: 1080x1920 — duracao total 8s
+# Modo VIDEO CLEAN: este texto NAO esta no video; gravar a narracao em ferramenta externa.
+
+[0.0s - 4.0s] cena-1
+Abertura do trabalho Single.
+
+[4.0s - 8.0s] cena-2
+Segunda cena com destaque visual.

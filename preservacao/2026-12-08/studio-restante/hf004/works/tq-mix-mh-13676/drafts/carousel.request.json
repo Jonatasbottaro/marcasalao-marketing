@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-mix-mh-13676-carrossel",
+  "project": ".workspace/studio/projects/tq-tq-mix-mh-13676.project.json",
+  "profile": "instagram-feed-image-portrait",
+  "title": "Carrossel Multitrack Hub",
+  "media": [
+    {
+      "id": "fundo-01",
+      "path": ".workspace/studio/works/tq-mix-mh-13676/media/fundo-01.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/tq-mix-mh-13676/media/agenda.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Conheca o Multitrack Hub",
+      "body": "Rateios e multas em um so lugar",
+      "mediaId": "fundo-01"
+    },
+    {
+      "id": "conteudo",
+      "title": "Divida com clareza",
+      "body": "Cada um sabe o que pagar"
+    },
+    {
+      "id": "fechamento",
+      "title": "Acesse o link na bio",
+      "body": "Conheca o sistema"
+    }
+  ]
+}

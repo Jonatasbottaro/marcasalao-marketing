@@ -1,0 +1,24 @@
+{
+  "jobId": "att-ad1d4e73dcd3",
+  "kind": "carousel",
+  "profile": "instagram-feed-image-portrait",
+  "outputDir": ".workspace/studio/works/tqr-17636-228b9e/deliveries/carousel",
+  "workId": "tqr-17636-228b9e",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "tqr-17636-228b9e-carrossel",
+    "profileId": "instagram-feed-image-portrait",
+    "outputDir": ".workspace/studio/works/tqr-17636-228b9e/deliveries/carousel",
+    "manifest": ".workspace/studio/works/tqr-17636-228b9e/deliveries/carousel/carousel-manifest.json",
+    "index": ".workspace/studio/works/tqr-17636-228b9e/deliveries/carousel/index.json",
+    "cards": [
+      "01-capa.jpg",
+      "02-conteudo.jpg",
+      "03-fechamento.jpg"
+    ],
+    "zip": ".workspace/studio/works/tqr-17636-228b9e/deliveries/carousel/carousel.zip"
+  },
+  "finishedAt": "2026-11-28T21:40:24Z"
+}

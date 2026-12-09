@@ -1,0 +1,9 @@
+# Roteiro de narracao — hf002-studio-proof-video-instagram-reels-video
+# Video: 1080x1920 — duracao total 8s
+# Modo VIDEO CLEAN: este texto NAO esta no video; gravar a narracao em ferramenta externa.
+
+[0.0s - 4.0s] cena-1
+Abertura do trabalho HF-002 Studio Proof.
+
+[4.0s - 8.0s] cena-2
+Segunda cena com destaque visual.

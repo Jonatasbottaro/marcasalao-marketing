@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "caseId": "demo-marca-salao-2-video-youtube-video-horizontal",
+  "overlays": [
+    {
+      "beatId": "abertura",
+      "text": "Marca Salao"
+    },
+    {
+      "beatId": "demonstracao",
+      "text": "Demonstracao"
+    },
+    {
+      "beatId": "fecho",
+      "text": "Conheca o sistema"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-27",
+  "exportsSeq": 2,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-e1077d50",
+          "seq": 1,
+          "exportedAt": "2026-12-03T14:57:28Z",
+          "jobId": "b977e7d93a74",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "demo-marca-salao-27-video-instagram-reels-video",
+          "packageId": "execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b",
+          "manifestPath": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "86cd407fb2a5e557d245c2cd82c31091686d6664a4185eaf04dcc5e499237fdd",
+          "artifactsFingerprint": "e1077d50f90b61b2070452e4c0a55fa3950d9a16db374d4511d8eddf1b16c984",
+          "draftFingerprint": "154637837d4e2c1bd66b30946e700da78f7328ff9cdd3e977865b2bf5a064e1a",
+          "requestSha256": "0b882c0a4b24b87159365078879317ca95c061c8db3b1801e3b25b3f54f139b0",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "demo-marca-salao-27-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "Marca Salao - reel social de demonstracao",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "demo-marca-salao-27-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "cena-abertura-imagem",
+                "path": ".workspace/studio/works/demo-marca-salao-27/media/library/cena-abertura-imagem/v-d51f3ecf8b.png",
+                "type": "image",
+                "origin": "generated-simulator",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-abertura",
+                "durationMs": 4000,
+                "mediaId": "cena-abertura-imagem",
+                "caption": "Legenda 1",
+                "narration": "Narracao 1",
+                "title": "Abertura",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "cena-prova",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Legenda 2",
+                "narration": "Narracao 2",
+                "title": "Prova",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "cena-abertura-imagem",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/library/cena-abertura-imagem/v-d51f3ecf8b.png",
+              "type": "image",
+              "origin": "generated-simulator",
+              "license": "owned-synthetic",
+              "sha256": "31643138fd81565e1d2fa228b74e16faa3280539f4081be71a991bdaa6747e7c",
+              "bytes": 11896,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "ffmpeg"
+          },
+          "sourceCuts": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-v-d51f3ecf8b",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/library/cena-abertura-imagem/v-d51f3ecf8b.png",
+              "sha256": "31643138fd81565e1d2fa228b74e16faa3280539f4081be71a991bdaa6747e7c",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-v-d51f3ecf8b",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/library/cena-abertura-imagem/v-d51f3ecf8b.png",
+              "sha256": "31643138fd81565e1d2fa228b74e16faa3280539f4081be71a991bdaa6747e7c",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b-primary-output.mp4",
+              "sha256": "fa5a172198ed55ea387721eda5f39059d77107299bfcb3c28f658a61f800110e",
+              "bytes": 102430
+            },
+            "srt": {
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b-captions.srt",
+              "sha256": "13c9587930ebe667a2a47ff6edd5ada44a2d1e12a0696e915a418ab9385a6ee4",
+              "bytes": 85
+            },
+            "narration": {
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b-narration-script.txt",
+              "sha256": "53445a10d68ea0d9d23eeaf8a977a1939bd5c4c91276ce3ef5a382353b46fea6",
+              "bytes": 291
+            },
+            "report": {
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b-execution-report.json",
+              "sha256": "d07b25c69209c1bbbba7fdab1579ff13854c956a3b8e4fbede7e66f68a54d340",
+              "bytes": 7617
+            },
+            "package": {
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/video/instagram-reels-video/execution-v1-1b9bcb98f70fb9914f92ed055466abf3034b7ab8ca1a3b81c0d65e9aaaaa2b7b.execution-package.json",
+              "sha256": "064be989922013347606a51dc00a2d8e5b1b62ec9baf309b0bfea5f3bf8f970d",
+              "bytes": 2759
+            }
+          }
+        }
+      ],
+      "decisions": []
+    },
+    "carousel:instagram-feed-image-square": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-square",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-square-v2-8f616cf5",
+          "seq": 2,
+          "exportedAt": "2026-12-03T14:57:30Z",
+          "jobId": "fdb5172424dc",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-square",
+          "requestId": "demo-marca-salao-27-carrossel",
+          "manifestPath": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/carousel-manifest.json",
+          "manifestSha256": "a8241f73e819ef9e45a527c4b86a4621d92414c185ac8a465c8888c4c0975f26",
+          "artifactsFingerprint": "8f616cf561e46661eec8802dcc885c6e6d48abcc83dda8648c6206970b28273d",
+          "draftFingerprint": "18abec382df83bc47730c931e5d238295793d149f2367ad7ac8a40f0857f0852",
+          "requestSha256": "968da60daad614d4b003b7ebe49245b5316ae25dd65565cfd7407587b65e4726",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "demo-marca-salao-27-carrossel",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "profile": "instagram-feed-image-square",
+            "title": "Carrossel Marca Salao",
+            "media": [
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Capa",
+                "body": "Subtitulo"
+              },
+              {
+                "id": "conteudo",
+                "title": "Conteudo",
+                "body": "Texto",
+                "mediaId": "agenda"
+              },
+              {
+                "id": "fechamento",
+                "title": "Saiba mais",
+                "body": "Confira"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/demo-marca-salao-27/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/01-capa.jpg",
+              "sha256": "9c2b54f2f21f9106bf6d25b3407d902dda25051be61616e6e43eadf0932b6ce4",
+              "bytes": 28825
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/02-conteudo.jpg",
+              "sha256": "6639f53d9ee926b162d23bf3a877747f79239b0b9b1c7d1d09be484f3e521c45",
+              "bytes": 57813
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/03-fechamento.jpg",
+              "sha256": "592de46cc86ceec8a11e962927547a504992f302001edb8c02d167a82baff27e",
+              "bytes": 30337
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/carousel.zip",
+            "bytes": 45239,
+            "sha256": "01b19392a31a54950b42abc41b89d7a92d482b1ce40bc749fa529cee335fe92d"
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

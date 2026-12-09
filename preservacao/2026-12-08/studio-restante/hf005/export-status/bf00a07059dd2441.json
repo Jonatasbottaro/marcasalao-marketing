@@ -1,0 +1,10 @@
+{
+  "jobId": "att-f58cabe05364",
+  "kind": "video",
+  "profile": "youtube-video-horizontal",
+  "outputDir": ".workspace/studio/works/tq-mix-ms-12060/deliveries/video",
+  "workId": "tq-mix-ms-12060",
+  "status": "failed",
+  "error": "ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg",
+  "finishedAt": "2026-11-29T18:56:14Z"
+}

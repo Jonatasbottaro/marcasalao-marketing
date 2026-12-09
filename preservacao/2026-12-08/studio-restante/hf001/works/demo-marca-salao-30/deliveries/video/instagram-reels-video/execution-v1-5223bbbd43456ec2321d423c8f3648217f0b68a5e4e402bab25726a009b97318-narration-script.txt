@@ -1,0 +1,9 @@
+# Roteiro de narracao — demo-marca-salao-30-video-instagram-reels-video
+# Video: 1080x1920 — duracao total 8s
+# Modo VIDEO CLEAN: este texto NAO esta no video; gravar a narracao em ferramenta externa.
+
+[0.0s - 4.0s] cena-abertura
+Narracao 1
+
+[4.0s - 8.0s] cena-prova
+Narracao 2

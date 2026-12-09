@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "demo-marca-salao-2-video-youtube-video-horizontal",
+  "packageId": "execution-v1-95fb57df9751d27cc2b51de41b20c0d6871dfed19e15f99673d7dcb759fb6bbd",
+  "assets": [
+    {
+      "id": "asset-agenda",
+      "type": "image",
+      "path": ".workspace/studio/works/demo-marca-salao-2/media/agenda.png",
+      "bytes": 5549,
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "asset-tela-demo",
+      "type": "image",
+      "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-demo.png",
+      "bytes": 9751,
+      "sha256": "39607d0b4463a692fa7f38d8bf17b9c69b09a7bd68dce1533ad1b410a46ece8a",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "asset-tela-abertura",
+      "type": "image",
+      "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-abertura.png",
+      "bytes": 10231,
+      "sha256": "024fbdc443856e600d4b324e65ecf80b8f1bf3f4f60616ceac005a819199d47b",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-agenda"
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-tela-demo"
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-tela-abertura"
+    }
+  ]
+}

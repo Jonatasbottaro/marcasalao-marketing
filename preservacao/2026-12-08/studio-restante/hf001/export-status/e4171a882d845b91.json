@@ -1,0 +1,10 @@
+{
+  "jobId": "att-b0523a886fa2",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-conc-alpha-213900/deliveries/hyperframes",
+  "workId": "ci-conc-alpha-213900",
+  "status": "failed",
+  "error": "Trabalho ci-conc-alpha-213900 indisponivel: trabalho nao encontrado: ci-conc-alpha-213900",
+  "finishedAt": "2026-11-28T00:39:17Z"
+}

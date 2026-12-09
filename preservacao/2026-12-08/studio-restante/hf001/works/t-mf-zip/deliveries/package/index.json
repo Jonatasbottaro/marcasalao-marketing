@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-zip",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "t-mf-zip-pkg-ce8675e03e",
+    "attemptedAt": "2026-11-30T04:37:33Z",
+    "finishedAt": "2026-11-30T04:37:33Z",
+    "zipSha256": "1a35b62f7fd9a5c8563e8dd56b165d602dfaef53f8c74e4c00457df072fd3aa3",
+    "zipBytes": 335571
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "t-mf-zip-pkg-ce8675e03e",
+    "createdAt": "2026-11-30T04:37:33Z",
+    "modalities": [
+      "video",
+      "carousel"
+    ],
+    "profiles": [
+      "instagram-reels-video",
+      "youtube-video-horizontal",
+      "instagram-feed-image-portrait"
+    ],
+    "pieceCount": 3,
+    "channelCount": 3,
+    "zipPath": ".workspace/studio/works/t-mf-zip/deliveries/package/delivery-package.zip",
+    "zipSha256": "1a35b62f7fd9a5c8563e8dd56b165d602dfaef53f8c74e4c00457df072fd3aa3",
+    "zipBytes": 335571,
+    "manifestPath": ".workspace/studio/works/t-mf-zip/deliveries/package/package-manifest.json",
+    "manifestSha256": "2bcfdd913127e803852532ef3f7fb84179f5f64298407010c94b6f97e0457512",
+    "manifestBytes": 26222
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-2",
+  "exportsSeq": 1,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-d0ec6d38",
+          "seq": 1,
+          "exportedAt": "2026-11-28T00:25:32Z",
+          "jobId": "e5c35648709f",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "demo-marca-salao-2-video-instagram-reels-video",
+          "packageId": "execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374",
+          "manifestPath": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "c4b862b0c8d6d13159481efb73d93f135bb76bcd19b510b29316df87a08c3cb7",
+          "artifactsFingerprint": "d0ec6d3836b0c4b52b17f562011153487b66157af9a1ab208f92c300157c027f",
+          "draftFingerprint": "e8741b099aad22f0206e7d3542888ee9883739b9c907d892d4c7f7a8c458183a",
+          "requestSha256": "0200459999d9bd87a482c3c19f425156ea5ee95ad0083c042eff5bbbf8f281a9",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "demo-marca-salao-2-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "Marca Salao - reel social de demonstracao",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-video-horizontal",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "demo-marca-salao-2-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "tela-abertura",
+                "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-abertura.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "tela-demo",
+                "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-demo.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/demo-marca-salao-2/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "abertura",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Conheca o Marca Salao",
+                "narration": "Abertura tecnica do reel de demonstracao.",
+                "title": "Marca Salao",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "demonstracao",
+                "durationMs": 6000,
+                "mediaId": "tela-demo",
+                "caption": "Sistema em funcionamento",
+                "narration": "Demonstracao tecnica do quadro central.",
+                "title": "Demonstracao",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "fecho",
+                "durationMs": 4000,
+                "mediaId": "tela-abertura",
+                "caption": "Acesse o link da descricao",
+                "narration": "Chamada tecnica final para conhecer o sistema.",
+                "title": "Conheca o sistema",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "tela-abertura",
+              "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-abertura.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "024fbdc443856e600d4b324e65ecf80b8f1bf3f4f60616ceac005a819199d47b",
+              "bytes": 10231,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "tela-demo",
+              "path": ".workspace/studio/works/demo-marca-salao-2/media/tela-demo.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "39607d0b4463a692fa7f38d8bf17b9c69b09a7bd68dce1533ad1b410a46ece8a",
+              "bytes": 9751,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/demo-marca-salao-2/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-primary-output.mp4",
+              "sha256": "c610a546f87ddaf341aa660a993f277b8558b553976f3ecd36c7c4c6279648ad",
+              "bytes": 420088
+            },
+            "narration": {
+              "path": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-narration-script.txt",
+              "sha256": "337e5b281ce3a2026c9374cf61a2b49aaaab0e3d3a28b62734cca0add3231f4c",
+              "bytes": 410
+            }
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

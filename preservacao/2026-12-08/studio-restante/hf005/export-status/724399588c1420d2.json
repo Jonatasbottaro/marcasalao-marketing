@@ -1,0 +1,10 @@
+{
+  "jobId": "att-98ef2a726615",
+  "kind": "carousel",
+  "profile": "instagram-feed-image-portrait",
+  "outputDir": ".workspace/studio/works/tq-mix-ms-6884/deliveries/carousel",
+  "workId": "tq-mix-ms-6884",
+  "status": "failed",
+  "error": "Erro: ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg",
+  "finishedAt": "2026-11-29T19:00:08Z"
+}

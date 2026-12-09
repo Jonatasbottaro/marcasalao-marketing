@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "requestId": "demo-marca-salao-82-video",
+  "effects": [
+    {
+      "sceneId": "abertura",
+      "region": {
+        "x": 0.06,
+        "y": 0.375,
+        "w": 0.88,
+        "h": 0.14583333333333334
+      },
+      "color": "#FFD700",
+      "thickness": 6,
+      "startMs": 400,
+      "endMs": 3000,
+      "fadeInMs": 200,
+      "fadeOutMs": 200
+    }
+  ]
+}

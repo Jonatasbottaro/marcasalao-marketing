@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "requestId": "t-mf-overflow-carrossel",
+  "lastAttempt": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/t-mf-overflow/deliveries/carousel/carousel-manifest.json"
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/t-mf-overflow/deliveries/carousel/carousel-manifest.json",
+    "cardCount": 3
+  }
+}

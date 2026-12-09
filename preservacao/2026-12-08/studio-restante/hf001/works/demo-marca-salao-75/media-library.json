@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-75",
+  "updatedAt": "2026-11-28T02:53:30Z",
+  "assets": [
+    {
+      "id": "tela-abertura",
+      "name": "tela-abertura.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:25Z",
+      "versions": [
+        {
+          "versionId": "v-fc44293153",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/tela-abertura.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:25Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "f79c80b5b8494716abfa9a260e13152ff21669da100e380e9d2f89468cc1c71d",
+          "bytes": 10107,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-fc44293153"
+    },
+    {
+      "id": "tela-demo",
+      "name": "tela-demo.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:26Z",
+      "versions": [
+        {
+          "versionId": "v-103e813785",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/tela-demo.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:26Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "83a8132d65d938229d86d8ab8458c04804f78dc42cfe79e34522e5e65af32e10",
+          "bytes": 10753,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-103e813785"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:24Z",
+      "versions": [
+        {
+          "versionId": "v-508733834c",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/agenda.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:24Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-508733834c"
+    },
+    {
+      "id": "fundo-01",
+      "name": "fundo-01.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:27Z",
+      "versions": [
+        {
+          "versionId": "v-23a56ea42c",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/fundo-01.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:27Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "a8260b2adc87d8b0edf3a1e570298cc194014a1f6f653e1bac771fa51e0986bd",
+          "bytes": 8792,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-23a56ea42c"
+    },
+    {
+      "id": "fundo-02",
+      "name": "fundo-02.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:28Z",
+      "versions": [
+        {
+          "versionId": "v-4b580e30b1",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/fundo-02.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:28Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "d010835c6ebc79d7b14755f13c9b9af1d85356afc6fe563d2db49c5aec60a48a",
+          "bytes": 10747,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-4b580e30b1"
+    },
+    {
+      "id": "teste",
+      "name": "teste.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:53:30Z",
+      "versions": [
+        {
+          "versionId": "v-381141da9d",
+          "path": ".workspace/studio/works/demo-marca-salao-75/media/library/teste/v-381141da9d.png",
+          "sha256": "e4bfd375eeef97115e0fd32709c8a8dfaaf613b58bc161b0d656597df8305cd4",
+          "bytes": 652,
+          "width": 64,
+          "height": 64,
+          "format": "png",
+          "kind": "image",
+          "origin": "imported-manual",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:53:30Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": {
+            "provider": "manual",
+            "model": null,
+            "prompt": null,
+            "params": {
+              "fileName": "teste.png",
+              "originDetail": null
+            },
+            "anchor": null,
+            "resultSha256": "e4bfd375eeef97115e0fd32709c8a8dfaaf613b58bc161b0d656597df8305cd4"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-381141da9d"
+    }
+  ],
+  "anchors": [],
+  "requests": [],
+  "selections": []
+}

@@ -1,0 +1,29 @@
+{
+  "jobId": "7a62abe9a24c",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-scene-framing-preview-work/deliveries/video",
+  "workId": "ci-scene-framing-preview-work",
+  "status": "failed",
+  "returncode": 1,
+  "error": "SOURCE_CUT_OUT_OF_RANGE: cena-1 pede fonte [3800ms -> 12800ms], asset 'asset-v-5af923a13d' tem 10.000s disponiveis",
+  "result": {
+    "status": "partial",
+    "requestId": "ci-framing-preview",
+    "outputDir": ".workspace/studio/works/ci-scene-framing-preview-work/deliveries/video",
+    "index": ".workspace/studio/works/ci-scene-framing-preview-work/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "ci-framing-preview-instagram-reels-video",
+        "status": "failed",
+        "failureCode": null,
+        "errors": [],
+        "error": "SOURCE_CUT_OUT_OF_RANGE: cena-1 pede fonte [3800ms -> 12800ms], asset 'asset-v-5af923a13d' tem 10.000s disponiveis"
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T12:37:29Z",
+  "finishedAt": "2026-11-30T12:37:30Z"
+}

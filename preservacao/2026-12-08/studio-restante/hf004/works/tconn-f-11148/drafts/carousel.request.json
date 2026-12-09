@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "tconn-f-11148-carrossel",
+  "project": ".workspace/studio/projects/tconn-proj-f-11148.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "Trabalho f — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/tconn-f-11148/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/tconn-f-11148/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Trabalho f",
+      "body": "Apresentacao inicial",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Destaques",
+      "body": "Organizacao e clareza",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

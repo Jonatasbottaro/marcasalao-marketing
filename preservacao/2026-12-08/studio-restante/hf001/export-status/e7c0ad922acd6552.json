@@ -1,0 +1,48 @@
+{
+  "jobId": "e5c35648709f",
+  "kind": "video",
+  "profile": null,
+  "outputDir": ".workspace/studio/works/demo-marca-salao-2/deliveries/video",
+  "workId": "demo-marca-salao-2",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "demo-marca-salao-2-video",
+    "outputDir": ".workspace/studio/works/demo-marca-salao-2/deliveries/video",
+    "index": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "demo-marca-salao-2-video-instagram-reels-video",
+        "packageId": "execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-primary-output.mp4",
+          "narration": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/execution-v1-2555295741aea07bc4c7b86d0598b881fa3320de8d19a5d67c8fb09f2f82f374-narration-script.txt",
+          "manifest": ".workspace/studio/works/demo-marca-salao-2/deliveries/video/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-11-28T00:24:52Z",
+  "finishedAt": "2026-11-28T00:25:32Z"
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "t-single-e2e-carrossel",
+  "project": ".workspace/studio/projects/t-proj-e2e.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "Single — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-single-e2e/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-single-e2e/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Single",
+      "body": "Apresentacao inicial",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Destaques",
+      "body": "Organizacao e clareza",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

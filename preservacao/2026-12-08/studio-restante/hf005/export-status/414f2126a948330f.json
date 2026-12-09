@@ -1,0 +1,10 @@
+{
+  "jobId": "att-6191ddc25919",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tq-rec-6884/deliveries/video",
+  "workId": "tq-rec-6884",
+  "status": "interrupted",
+  "error": "Execucao interrompida antes da promocao comprovada; entrega anterior preservada.",
+  "interruptedAt": "2026-11-29T19:00:22Z"
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-tq-frz-16296",
+  "name": "Projeto tq-frz-16296",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "marca-salao",
+  "assetRoot": ".workspace/studio/works/tq-frz-16296/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal",
+    "instagram-feed-image-square",
+    "instagram-feed-image-portrait",
+    "facebook-reels-video"
+  ]
+}

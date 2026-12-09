@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "requestId": "t-single4-e2e-video",
+  "profileCount": 1,
+  "completedCount": 1,
+  "overallStatus": "completed",
+  "profiles": [
+    {
+      "profileId": "youtube-shorts",
+      "caseId": "t-single4-e2e-video-youtube-shorts",
+      "status": "completed",
+      "lastAttempt": {
+        "profileId": "youtube-shorts",
+        "caseId": "t-single4-e2e-video-youtube-shorts",
+        "packageId": "execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts",
+        "deliveryManifest": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/delivery-manifest.json",
+        "artifacts": {
+          "video": {
+            "id": "video",
+            "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-primary-output.mp4",
+            "sha256": "a23ffd304993f4ece3ae4f43799c50a39a51184715df7025a977c1c386c6ed71",
+            "bytes": 190634,
+            "ffprobe": {
+              "videoStreams": 1,
+              "audioStreams": 0,
+              "codec": "h264",
+              "width": 1080,
+              "height": 1920,
+              "fps": 30.0,
+              "pixFmt": "yuv420p",
+              "duration": 8.0
+            }
+          },
+          "narration": {
+            "id": "narration",
+            "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-narration-script.txt",
+            "sha256": "39d35cae89d1996defcd5980e223b9429815b97551acb7263374319bcd3a162c",
+            "bytes": 299
+          }
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        }
+      },
+      "lastValidDelivery": {
+        "profileId": "youtube-shorts",
+        "caseId": "t-single4-e2e-video-youtube-shorts",
+        "packageId": "execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts",
+        "deliveryManifest": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/delivery-manifest.json",
+        "artifacts": {
+          "video": {
+            "id": "video",
+            "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-primary-output.mp4",
+            "sha256": "a23ffd304993f4ece3ae4f43799c50a39a51184715df7025a977c1c386c6ed71",
+            "bytes": 190634,
+            "ffprobe": {
+              "videoStreams": 1,
+              "audioStreams": 0,
+              "codec": "h264",
+              "width": 1080,
+              "height": 1920,
+              "fps": 30.0,
+              "pixFmt": "yuv420p",
+              "duration": 8.0
+            }
+          },
+          "narration": {
+            "id": "narration",
+            "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-narration-script.txt",
+            "sha256": "39d35cae89d1996defcd5980e223b9429815b97551acb7263374319bcd3a162c",
+            "bytes": 299
+          }
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        }
+      },
+      "packageId": "execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats",
+      "outputDir": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts",
+      "deliveryManifest": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/delivery-manifest.json",
+      "artifacts": {
+        "video": {
+          "id": "video",
+          "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-primary-output.mp4",
+          "sha256": "a23ffd304993f4ece3ae4f43799c50a39a51184715df7025a977c1c386c6ed71",
+          "bytes": 190634,
+          "ffprobe": {
+            "videoStreams": 1,
+            "audioStreams": 0,
+            "codec": "h264",
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "pixFmt": "yuv420p",
+            "duration": 8.0
+          }
+        },
+        "narration": {
+          "id": "narration",
+          "path": ".workspace/studio/works/t-single4-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single4-e2e-video-youtube-shorts-youtube-shorts-t-single4-e2e-video-youtube-shorts-beats-narration-script.txt",
+          "sha256": "39d35cae89d1996defcd5980e223b9429815b97551acb7263374319bcd3a162c",
+          "bytes": 299
+        }
+      },
+      "inspection": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 8.0
+      }
+    }
+  ]
+}

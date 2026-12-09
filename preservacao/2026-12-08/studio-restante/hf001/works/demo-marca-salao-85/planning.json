@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-85",
+  "updatedAt": "2026-11-28T02:54:39Z",
+  "currentStage": "briefing",
+  "ideaText": "",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "briefingExtended": {
+    "product": "",
+    "tone": "",
+    "recommendedProfiles": [
+      "instagram-reels-video",
+      "instagram-feed-image-square"
+    ]
+  },
+  "carouselProfileId": "",
+  "gaps": [],
+  "questions": [
+    {
+      "id": "q-product",
+      "dimension": "product",
+      "question": "Qual produto, funcionalidade ou servico especifico esta em foco nesta peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-audience",
+      "dimension": "audience",
+      "question": "Quem e o publico principal que deve assistir ou ler este conteudo?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-objective",
+      "dimension": "objective",
+      "question": "Qual resultado pratico esta campanha busca gerar (ex.: clareza, visitas, pedidos)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-coremessage",
+      "dimension": "coreMessage",
+      "question": "Em uma frase direta, qual ideia central precisa ficar clara?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-supportevidence",
+      "dimension": "supportEvidence",
+      "question": "Qual evidencia real ou tela do trabalho comprova essa mensagem?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-cta",
+      "dimension": "cta",
+      "question": "Qual chamada para acao e destino final devem orientar quem viu a peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-tone",
+      "dimension": "tone",
+      "question": "Qual tom de voz combina com esta entrega (ex.: pratico, objetivo, didatico)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-channels",
+      "dimension": "channels",
+      "question": "Quais perfis permitidos pelo projeto receberao o video, o carrossel ou os textos?",
+      "suggestedAnswer": "",
+      "answer": ""
+    }
+  ],
+  "claims": [],
+  "creative": {
+    "basedOnBriefingSha256": "f30272946d7d6269aa8d6294be74d279e065bbb7c1661bf57472cdbe4ac443bc",
+    "hookOptions": [
+      {
+        "id": "hook-1",
+        "text": "Agenda organizada",
+        "angle": "clareza"
+      }
+    ],
+    "selectedHookId": "hook-1",
+    "scriptSummary": "Demonstracao ficticia para testes.",
+    "videoScenes": [
+      {
+        "id": "cena-abertura",
+        "objective": "Abertura",
+        "narrativeFunction": "hook",
+        "durationMs": 4000,
+        "titleOverlay": "Abertura",
+        "caption": "Legenda 1",
+        "narration": "Narracao 1",
+        "requiredMediaDescriptor": "Ilustracao de abertura com agenda",
+        "mediaId": "",
+        "motionIntent": "none"
+      },
+      {
+        "id": "cena-prova",
+        "objective": "Prova",
+        "narrativeFunction": "demonstration",
+        "durationMs": 4000,
+        "titleOverlay": "Prova",
+        "caption": "Legenda 2",
+        "narration": "Narracao 2",
+        "requiredMediaDescriptor": "Captura da agenda",
+        "mediaId": "agenda",
+        "motionIntent": "none"
+      }
+    ],
+    "carouselCards": [
+      {
+        "id": "capa",
+        "role": "cover",
+        "title": "Capa",
+        "body": "Subtitulo",
+        "requiredMediaDescriptor": "Imagem de capa",
+        "mediaId": ""
+      },
+      {
+        "id": "conteudo",
+        "role": "content",
+        "title": "Conteudo",
+        "body": "Texto",
+        "requiredMediaDescriptor": "",
+        "mediaId": "agenda"
+      },
+      {
+        "id": "fechamento",
+        "role": "cta",
+        "title": "Saiba mais",
+        "body": "Confira",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      }
+    ],
+    "channelCopies": {},
+    "motionSuggestions": []
+  },
+  "suggestionHistory": [],
+  "lastApplied": null,
+  "lastSyncedEditorialBriefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f"
+}

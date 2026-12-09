@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+  "overlays": [
+    {
+      "beatId": "r4-c1-hook",
+      "text": "Cada profissional, sua semana"
+    },
+    {
+      "beatId": "r4-c2-filtro-profissional",
+      "text": "Filtre por profissional"
+    },
+    {
+      "beatId": "r4-c3-recortes",
+      "text": "Busca, profissional e status"
+    },
+    {
+      "beatId": "r4-c4-cartoes",
+      "text": "O dia a dia em um cartão"
+    },
+    {
+      "beatId": "r4-c5-cta",
+      "text": "Conheça o Marca Salão"
+    }
+  ]
+}

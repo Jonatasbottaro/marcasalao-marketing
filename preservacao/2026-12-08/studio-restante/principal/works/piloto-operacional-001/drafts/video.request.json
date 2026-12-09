@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "piloto-operacional-001-video",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "PILOTO-OPERACIONAL-001 - Organizacao da agenda",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "piloto-operacional-001-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "m-abertura",
+      "path": ".workspace/studio/works/piloto-operacional-001/media/library/abertura-imagem/v-a058ddd231.png",
+      "type": "image",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "m-horarios",
+      "path": ".workspace/studio/works/piloto-operacional-001/media/library/horarios-imagem/v-ae7cb2ca40.png",
+      "type": "image",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "m-status",
+      "path": ".workspace/studio/works/piloto-operacional-001/media/library/status-imagem/v-622c453d88.png",
+      "type": "image",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    },
+    {
+      "id": "m-fecho",
+      "path": ".workspace/studio/works/piloto-operacional-001/media/library/fecho-imagem/v-2fd2367e45.png",
+      "type": "image",
+      "origin": "generated-simulator",
+      "license": "simulated-demo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "abertura",
+      "durationMs": 4000,
+      "mediaId": "m-abertura",
+      "caption": "Agenda organizada",
+      "narration": "Uma agenda organizada faz diferenca no seu salao",
+      "title": "Agenda organizada",
+      "narrativeFunction": "hook"
+    },
+    {
+      "id": "horarios",
+      "durationMs": 6000,
+      "mediaId": "m-horarios",
+      "caption": "Visualize horarios",
+      "narration": "Visualize seus atendimentos e horarios",
+      "title": "Horarios",
+      "narrativeFunction": "demonstration"
+    },
+    {
+      "id": "status",
+      "durationMs": 6000,
+      "mediaId": "m-status",
+      "caption": "Acompanhe status",
+      "narration": "Acompanhe os status dos agendamentos",
+      "title": "Status",
+      "narrativeFunction": "demonstration"
+    },
+    {
+      "id": "fecho",
+      "durationMs": 4000,
+      "mediaId": "m-fecho",
+      "caption": "Conheca o Marca Salao",
+      "narration": "Conheca o Marca Salao",
+      "title": "Marca Salao",
+      "narrativeFunction": "cta"
+    }
+  ]
+}

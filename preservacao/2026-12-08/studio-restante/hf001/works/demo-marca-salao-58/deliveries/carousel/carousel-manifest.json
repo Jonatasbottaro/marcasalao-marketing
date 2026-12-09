@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "requestId": "demo-marca-salao-58-carrossel",
+  "profileId": "instagram-feed-image-square",
+  "geometry": {
+    "width": 1080,
+    "height": 1080
+  },
+  "cards": [
+    {
+      "order": 1,
+      "id": "capa",
+      "file": "01-capa.jpg",
+      "path": ".workspace/studio/works/demo-marca-salao-58/deliveries/carousel/01-capa.jpg",
+      "bytes": 29349,
+      "sha256": "8f79f2ece08bf7cfbb9ef31ce016db9b5c1f4c6a8e0df39bcc31161beac013e1"
+    },
+    {
+      "order": 2,
+      "id": "conteudo",
+      "file": "02-conteudo.jpg",
+      "path": ".workspace/studio/works/demo-marca-salao-58/deliveries/carousel/02-conteudo.jpg",
+      "bytes": 57709,
+      "sha256": "3a29fd56b787c12042cda39cb5d725a1ee721116017d6de66b1abc99f76e74d0"
+    },
+    {
+      "order": 3,
+      "id": "fechamento",
+      "file": "03-fechamento.jpg",
+      "path": ".workspace/studio/works/demo-marca-salao-58/deliveries/carousel/03-fechamento.jpg",
+      "bytes": 30975,
+      "sha256": "c78d9a14b36f882134d72d0b87a9a9bb6c65008f9ef80c29f7aedf032a33bc75"
+    }
+  ],
+  "zip": {
+    "file": "carousel.zip",
+    "path": ".workspace/studio/works/demo-marca-salao-58/deliveries/carousel/carousel.zip",
+    "bytes": 44975,
+    "sha256": "fa469d032ae6a509d42a8727624fe09c10bd20ad8710096f2b173a478f4ff4f0"
+  }
+}

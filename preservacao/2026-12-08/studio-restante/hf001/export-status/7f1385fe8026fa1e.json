@@ -1,0 +1,47 @@
+{
+  "jobId": "att-daa51115030f",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes",
+  "workId": "hf002-studio-proof",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "hf002-studio-proof-video",
+    "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes",
+    "index": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "hf002-studio-proof-video-instagram-reels-video",
+        "packageId": "execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-primary-output.mp4",
+          "narration": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/execution-v1-1b0f7a71a919bdd7d6e6e093f64ec959c10fc33ac2ec22357e3d174804ba8a64-narration-script.txt",
+          "manifest": ".workspace/studio/works/hf002-studio-proof/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        },
+        "attemptId": "att-daa51115030f"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-27T20:50:10Z"
+}

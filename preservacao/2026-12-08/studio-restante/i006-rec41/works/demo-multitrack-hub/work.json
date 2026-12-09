@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-multitrack-hub",
+  "name": "Demonstracao guiada (multitrack-hub)",
+  "project": "platform/examples/projects/multitrack-hub-social.project.json",
+  "projectId": "multitrack-hub",
+  "tenantId": "multitrack-hub",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "ffmpeg"
+  },
+  "brand": {
+    "brandName": "Multitrack Hub",
+    "monogram": "MH",
+    "palette": {
+      "primary": "#06B6D4",
+      "secondary": "#8B5CF6",
+      "accent": "#22C55E",
+      "background": "#090D16",
+      "surface": "#161F30",
+      "textPrimary": "#F1F5F9",
+      "textMuted": "#94A3B8"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "regular"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "CATALOGO DE PROJETOS",
+      "catalogSectionTitle": "FAIXAS E RATEIOS",
+      "publicRouteFallback": "/",
+      "managerRouteFallback": "/rateios",
+      "journeyBridgeCaption": "DA ORGANIZACAO DOS STEMS AOS RATEIOS",
+      "itemUnitLabel": "projeto",
+      "customerLabel": "Musico"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "multitrack-hub-brand",
+      "title": {
+        "textColor": "#F1F5F9",
+        "outlineColor": "#090D16",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-12-03T00:22:25Z",
+  "updatedAt": "2026-12-03T00:22:25Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/demo-multitrack-hub",
+    "workFile": ".workspace/studio/works/demo-multitrack-hub/work.json",
+    "mediaDir": ".workspace/studio/works/demo-multitrack-hub/media",
+    "videoDraft": ".workspace/studio/works/demo-multitrack-hub/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/demo-multitrack-hub/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/demo-multitrack-hub/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/demo-multitrack-hub/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/demo-multitrack-hub/review-state.json",
+    "planningFile": ".workspace/studio/works/demo-multitrack-hub/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/demo-multitrack-hub/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/demo-multitrack-hub/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/demo-multitrack-hub/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/demo-multitrack-hub/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/demo-multitrack-hub/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/demo-multitrack-hub/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/demo-multitrack-hub/deliveries/package"
+  }
+}

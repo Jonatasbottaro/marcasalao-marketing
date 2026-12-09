@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-marca-salao-30-video",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "Marca Salao - reel social de demonstracao",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "demo-marca-salao-30-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "cena-abertura-imagem",
+      "path": ".workspace/studio/works/demo-marca-salao-30/media/library/cena-abertura-imagem/v-52b0a444b6.png",
+      "type": "image",
+      "origin": "generated-simulator",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/demo-marca-salao-30/media/agenda.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena-abertura",
+      "durationMs": 4000,
+      "mediaId": "cena-abertura-imagem",
+      "caption": "Legenda 1",
+      "narration": "Narracao 1",
+      "title": "Abertura",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "cena-prova",
+      "durationMs": 4000,
+      "mediaId": "agenda",
+      "caption": "Legenda 2",
+      "narration": "Narracao 2",
+      "title": "Prova",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    }
+  ]
+}

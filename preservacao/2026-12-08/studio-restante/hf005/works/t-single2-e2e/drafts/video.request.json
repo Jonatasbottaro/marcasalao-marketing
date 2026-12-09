@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "t-single2-e2e-video",
+  "project": ".workspace/studio/projects/t-proj-e2e.project.json",
+  "title": "Single",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "t-single2-e2e-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-single2-e2e/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-single2-e2e/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena-1",
+      "durationMs": 4000,
+      "mediaId": "abertura",
+      "caption": "Conheca Single",
+      "narration": "Abertura do trabalho Single.",
+      "title": "Single",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "cena-2",
+      "durationMs": 4000,
+      "mediaId": "agenda",
+      "caption": "Confira os detalhes",
+      "narration": "Segunda cena com destaque visual.",
+      "title": "Detalhes",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    }
+  ]
+}

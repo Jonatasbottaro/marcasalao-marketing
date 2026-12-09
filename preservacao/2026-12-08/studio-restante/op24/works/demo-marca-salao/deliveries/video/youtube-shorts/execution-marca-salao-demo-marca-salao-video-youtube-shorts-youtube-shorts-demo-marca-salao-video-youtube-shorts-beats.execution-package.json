@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "packageId": "execution-marca-salao-demo-marca-salao-video-youtube-shorts-youtube-shorts-demo-marca-salao-video-youtube-shorts-beats",
+  "projectId": "marca-salao",
+  "compositionId": "demo-marca-salao-video-youtube-shorts",
+  "outputPlanId": "youtube-shorts",
+  "beatPlanId": "demo-marca-salao-video-youtube-shorts-beats",
+  "output": {
+    "profileId": "youtube-shorts",
+    "mediaKind": "video",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "rendererAdapter": "undecided",
+    "durationMs": 14000
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "beatId": "abertura",
+      "sceneIds": [
+        "abertura"
+      ],
+      "startMs": 0,
+      "durationMs": 4000,
+      "endMs": 4000,
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "transitionIn": "none",
+      "transitionOut": "cut",
+      "onScreenText": "Conheca o Marca Salao",
+      "narrationText": "Abertura tecnica do reel de demonstracao."
+    },
+    {
+      "order": 2,
+      "beatId": "demonstracao",
+      "sceneIds": [
+        "demonstracao"
+      ],
+      "startMs": 4000,
+      "durationMs": 6000,
+      "endMs": 10000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "slow-zoom",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Sistema em funcionamento",
+      "narrationText": "Demonstracao tecnica do quadro central."
+    },
+    {
+      "order": 3,
+      "beatId": "fecho",
+      "sceneIds": [
+        "fecho"
+      ],
+      "startMs": 10000,
+      "durationMs": 4000,
+      "endMs": 14000,
+      "narrativeFunction": "cta",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "fade",
+      "onScreenText": "Acesse o link da descricao",
+      "narrationText": "Chamada tecnica final para conhecer o sistema."
+    }
+  ],
+  "expectedArtifacts": [
+    {
+      "id": "primary-output",
+      "kind": "primary-output",
+      "required": true,
+      "logicalName": "execution-marca-salao-demo-marca-salao-video-youtube-shorts-youtube-shorts-demo-marca-salao-video-youtube-shorts-beats-primary-output",
+      "contentType": "video"
+    },
+    {
+      "id": "captions",
+      "kind": "captions",
+      "required": true,
+      "logicalName": "execution-marca-salao-demo-marca-salao-video-youtube-shorts-youtube-shorts-demo-marca-salao-video-youtube-shorts-beats-captions.srt",
+      "contentType": "text/srt"
+    },
+    {
+      "id": "narration-script",
+      "kind": "narration-script",
+      "required": true,
+      "logicalName": "execution-marca-salao-demo-marca-salao-video-youtube-shorts-youtube-shorts-demo-marca-salao-video-youtube-shorts-beats-narration-script.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "execution-report",
+      "kind": "execution-report",
+      "required": true,
+      "logicalName": "execution-marca-salao-demo-marca-salao-video-youtube-shorts-youtube-shorts-demo-marca-salao-video-youtube-shorts-beats-execution-report.json",
+      "contentType": "application/json"
+    }
+  ],
+  "source": {
+    "projectId": "marca-salao",
+    "compositionId": "demo-marca-salao-video-youtube-shorts",
+    "outputPlanId": "youtube-shorts",
+    "beatPlanId": "demo-marca-salao-video-youtube-shorts-beats",
+    "projectSchemaVersion": 1,
+    "compositionSchemaVersion": 1,
+    "outputPlanSchemaVersion": 1,
+    "beatPlanSchemaVersion": 1
+  }
+}

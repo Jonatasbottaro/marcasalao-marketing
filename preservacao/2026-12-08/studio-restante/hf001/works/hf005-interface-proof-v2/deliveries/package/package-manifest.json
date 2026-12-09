@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hf005-interface-proof-v2-pkg-e031f6f45d",
+  "workId": "hf005-interface-proof-v2",
+  "workName": "HF-003.5 Interface Proof v2",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "createdAt": "2026-11-28T01:07:10Z",
+  "modalities": [
+    "hyperframes"
+  ],
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "briefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "pieces": [
+    {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "deliveryVersionId": "hyperframes-instagram-reels-video-v1-af2dd898",
+      "draftFingerprint": "714301462ee2184567d4cc3f392026790ef1714c4f7ff3ab8b28945804fd9e96",
+      "artifactsFingerprint": "af2dd8987d08ffb5ff6a67d0dd95c72b3d187aaa05a123e5c993231acb412866",
+      "reviewedDecision": {
+        "decisionId": "dec-597ef00159",
+        "decision": "approved_for_local_delivery",
+        "decisionLabel": "Aprovado para entrega local",
+        "deliveryVersionId": "hyperframes-instagram-reels-video-v1-af2dd898",
+        "draftFingerprint": "714301462ee2184567d4cc3f392026790ef1714c4f7ff3ab8b28945804fd9e96",
+        "artifactsFingerprint": "af2dd8987d08ffb5ff6a67d0dd95c72b3d187aaa05a123e5c993231acb412866",
+        "decidedAt": "2026-11-28T01:07:00Z",
+        "note": ""
+      },
+      "folderInZip": "hyperframes/instagram-reels-video",
+      "cardOrder": [],
+      "mediaOrigins": [
+        {
+          "mediaId": "tela-abertura",
+          "path": ".workspace/studio/works/hf005-interface-proof-v2/media/tela-abertura.png",
+          "type": "image",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "sha256": "a05e004741ad29c3c4ca35c5320a35ba041c9dfa80395edaf1f768c66616f733"
+        },
+        {
+          "mediaId": "tela-demo",
+          "path": ".workspace/studio/works/hf005-interface-proof-v2/media/tela-demo.png",
+          "type": "image",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "sha256": "89bd5fddc01909074f6728ed1fc99da5359f76be781b355030a33c0e2993000f"
+        },
+        {
+          "mediaId": "agenda",
+          "path": ".workspace/studio/works/hf005-interface-proof-v2/media/agenda.png",
+          "type": "image",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67"
+        }
+      ],
+      "sourceCuts": [],
+      "framings": [],
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 14.0,
+        "durationMs": 14000,
+        "audioStreams": 0,
+        "videoSha256": "c562d4668098ab0f0134f55a1d76dc144d07c19163173448806af78cb9573fd3",
+        "videoBytes": 416693
+      },
+      "files": [
+        {
+          "archivePath": "hyperframes/instagram-reels-video/primary-output.mp4",
+          "kind": "video",
+          "sourcePath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/hyperframes/instagram-reels-video/execution-v1-70dd8416e4af0136cd44be9b2faa068c21d21fb78b53c2478e9fdf49ddf6c0b3-primary-output.mp4",
+          "bytes": 416693,
+          "sha256": "c562d4668098ab0f0134f55a1d76dc144d07c19163173448806af78cb9573fd3"
+        },
+        {
+          "archivePath": "hyperframes/instagram-reels-video/narration.txt",
+          "kind": "narration",
+          "sourcePath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/hyperframes/instagram-reels-video/execution-v1-70dd8416e4af0136cd44be9b2faa068c21d21fb78b53c2478e9fdf49ddf6c0b3-narration-script.txt",
+          "bytes": 416,
+          "sha256": "ef8f878fa6f5292c97dd9fb315d5c51744d7214518e32467f076b52a1f80181d"
+        }
+      ]
+    }
+  ],
+  "channels": [],
+  "files": [
+    {
+      "archivePath": "briefing/ficha-editorial.json",
+      "kind": "editorial-json",
+      "sourcePath": null,
+      "bytes": 549,
+      "sha256": "17e8203f51b3d86a1ecd030196612491fbaee11df417797214a24fe4c3e0433a"
+    },
+    {
+      "archivePath": "briefing/ficha-editorial.txt",
+      "kind": "editorial-txt",
+      "sourcePath": null,
+      "bytes": 248,
+      "sha256": "c2d22542f78a27ff84befa8a888241881e4a7767fbad021e101a62e0ae8eb564"
+    },
+    {
+      "archivePath": "hyperframes/instagram-reels-video/primary-output.mp4",
+      "kind": "video",
+      "sourcePath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/hyperframes/instagram-reels-video/execution-v1-70dd8416e4af0136cd44be9b2faa068c21d21fb78b53c2478e9fdf49ddf6c0b3-primary-output.mp4",
+      "bytes": 416693,
+      "sha256": "c562d4668098ab0f0134f55a1d76dc144d07c19163173448806af78cb9573fd3"
+    },
+    {
+      "archivePath": "hyperframes/instagram-reels-video/narration.txt",
+      "kind": "narration",
+      "sourcePath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/hyperframes/instagram-reels-video/execution-v1-70dd8416e4af0136cd44be9b2faa068c21d21fb78b53c2478e9fdf49ddf6c0b3-narration-script.txt",
+      "bytes": 416,
+      "sha256": "ef8f878fa6f5292c97dd9fb315d5c51744d7214518e32467f076b52a1f80181d"
+    }
+  ]
+}

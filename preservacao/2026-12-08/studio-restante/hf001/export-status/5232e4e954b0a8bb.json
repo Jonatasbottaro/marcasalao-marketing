@@ -1,0 +1,10 @@
+{
+  "jobId": "att-48fc8ab9b958",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-conc2-beta-002235/deliveries/hyperframes",
+  "workId": "ci-conc2-beta-002235",
+  "status": "failed",
+  "error": "ADAPTER_FAILED: adaptador HyperFrames falhou (codigo 1)",
+  "finishedAt": "2026-11-28T03:22:52Z"
+}

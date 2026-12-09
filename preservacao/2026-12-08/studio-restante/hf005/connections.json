@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "connections": [],
+  "selections": {},
+  "calls": [
+    {
+      "at": "2026-11-30T12:41:25Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-11-30T12:41:26Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "gemini-3.1-flash-image",
+      "status": "failed",
+      "code": "IMAGE_PROVIDER_NO_CREDENTIAL"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "connections": [],
+  "selections": {},
+  "calls": [
+    {
+      "at": "2026-12-02T23:18:30Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-02T23:18:33Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-02T23:19:06Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_DISABLED"
+    },
+    {
+      "at": "2026-12-02T23:19:07Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-02T23:19:09Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_TIMEOUT"
+    },
+    {
+      "at": "2026-12-02T23:19:09Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_EMPTY_RESPONSE"
+    },
+    {
+      "at": "2026-12-02T23:19:10Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_INVALID_JSON"
+    },
+    {
+      "at": "2026-12-02T23:19:10Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-02T23:19:13Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_UNAVAILABLE"
+    }
+  ]
+}

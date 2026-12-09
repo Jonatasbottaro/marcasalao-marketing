@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "t-rc-test-importacao-rejeita-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "Trabalho de cortes — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-rc-test-importacao-rejeita/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-rc-test-importacao-rejeita/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Trabalho de cortes",
+      "body": "Apresentacao inicial",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Destaques",
+      "body": "Organizacao e clareza",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

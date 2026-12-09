@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "workId": "hf004-native-e2e-20261128-170342-19160",
+  "exportsSeq": 1,
+  "pieces": {
+    "hyperframes:instagram-reels-video": {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-fbe34df4",
+          "seq": 1,
+          "exportedAt": "2026-11-28T20:07:30Z",
+          "jobId": "att-f3682b26780a",
+          "modality": "hyperframes",
+          "profileId": "instagram-reels-video",
+          "caseId": "hf004-native-e2e-20261128-170342-19160-video-instagram-reels-video",
+          "packageId": "execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5",
+          "manifestPath": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "688618dabef85f3c41aa1522a58eede0f2d3fa31167c7056415b9dfb5a488d40",
+          "artifactsFingerprint": "fbe34df4ac5322788b3da85839f1a385a5992a66b8f137d87b5350cf4e876ae9",
+          "draftFingerprint": "74426d2f75db58ac608df01c63f71fb770c2ae189ea13e7379d9cb73074bd6e8",
+          "requestSha256": "5b9368800bc0fd5082029a69caa72ef5ed68320532439231710abd05527827d5",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "hf004-native-e2e-20261128-170342-19160-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "HF-PILOTO-001 — Reel: organização da agenda e dos atendimentos",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "hf004-native-e2e-20261128-170342-19160-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "cap-painel",
+                "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-01-painel-1080x1920.jpg",
+                "type": "image",
+                "origin": "captura-studio-bella-real",
+                "license": "owned"
+              },
+              {
+                "id": "cap-semana",
+                "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-02-semana-1080x1920.jpg",
+                "type": "image",
+                "origin": "captura-studio-bella-real",
+                "license": "owned"
+              },
+              {
+                "id": "cap-dia",
+                "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-03-dia-1080x1920.jpg",
+                "type": "image",
+                "origin": "captura-studio-bella-real",
+                "license": "owned"
+              },
+              {
+                "id": "cap-detalhes",
+                "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-08-detalhes-1080x1920.jpg",
+                "type": "image",
+                "origin": "captura-studio-bella-real",
+                "license": "owned"
+              },
+              {
+                "id": "cap-confirmado",
+                "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-10-confirmado-1080x1920.jpg",
+                "type": "image",
+                "origin": "captura-studio-bella-real",
+                "license": "owned"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "hook-agenda",
+                "durationMs": 4000,
+                "mediaId": "cap-painel",
+                "caption": "Veja o dia do seu salão com clareza.",
+                "narration": "Sua agenda, mais organizada.",
+                "title": "Sua agenda, mais organizada.",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "agenda-semana",
+                "durationMs": 4000,
+                "mediaId": "cap-semana",
+                "caption": "A semana inteira em uma só tela.",
+                "narration": "A semana inteira do seu salão em uma só tela.",
+                "title": "Agenda da semana",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "horarios-dia",
+                "durationMs": 4000,
+                "mediaId": "cap-dia",
+                "caption": "Cada horário no lugar certo.",
+                "narration": "Cada horário do dia no lugar certo.",
+                "title": "Horários do dia",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "agendamentos",
+                "durationMs": 4000,
+                "mediaId": "cap-detalhes",
+                "caption": "Serviço, profissional e horário em um só lugar.",
+                "narration": "Cada agendamento com serviço, profissional e horário.",
+                "title": "Agendamentos completos",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "status-atendimentos",
+                "durationMs": 4000,
+                "mediaId": "cap-confirmado",
+                "caption": "O status de cada atendimento, sempre à vista.",
+                "narration": "E o status de cada atendimento sempre à vista.",
+                "title": "Status dos atendimentos",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "cta-marcasalao",
+                "durationMs": 4000,
+                "mediaId": "cap-painel",
+                "caption": "marcasalao.com.br",
+                "narration": "Conheça o Marca Salão.",
+                "title": "Conheça o Marca Salão",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "cap-painel",
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-01-painel-1080x1920.jpg",
+              "type": "image",
+              "origin": "captura-studio-bella-real",
+              "license": "owned",
+              "sha256": "765e856379217ff8cceaf18c348bfda5aa4c67d47d2355d43926cf9125cef16a",
+              "bytes": 52688,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "cap-semana",
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-02-semana-1080x1920.jpg",
+              "type": "image",
+              "origin": "captura-studio-bella-real",
+              "license": "owned",
+              "sha256": "c531c10d2aaf001ab0170079aa12370003e33171883e8fecc166bae93ba02f2e",
+              "bytes": 50845,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "cap-dia",
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-03-dia-1080x1920.jpg",
+              "type": "image",
+              "origin": "captura-studio-bella-real",
+              "license": "owned",
+              "sha256": "4b95500a09e764362da7f955459ed5937a6097fcc0235703b26cc72f27691c7f",
+              "bytes": 47317,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "cap-detalhes",
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-08-detalhes-1080x1920.jpg",
+              "type": "image",
+              "origin": "captura-studio-bella-real",
+              "license": "owned",
+              "sha256": "75d0bdad7f5a4c535f4c93adaf5a2489eaa97bf9efc44109757fafb78f24f66c",
+              "bytes": 45432,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "cap-confirmado",
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/media/CAP-10-confirmado-1080x1920.jpg",
+              "type": "image",
+              "origin": "captura-studio-bella-real",
+              "license": "owned",
+              "sha256": "aa9c8af05b4e0855b547a22be439b45f91bebb75d5308544b3fd8b56a865607e",
+              "bytes": 48871,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": {
+            "path": ".workspace/tmp/hf004/studio-native-e2e-20261128-170342-19160/native/reel-v4",
+            "sha256": "3025cfdbba43835ab48617850c9bb71c019419c25ace5198dcf3015d08c7a46b",
+            "files": [
+              {
+                "path": "assets/agenda-week-safe.jpg",
+                "sha256": "4643fdf660b30db2a0c1c2494dac30104ad62662832af1f81ac27bc4deb40258",
+                "bytes": 32564
+              },
+              {
+                "path": "assets/appointment-service-safe.jpg",
+                "sha256": "8f0a5e7e2ee72ee62c8e96978d269a3d06c9b8890dd9c3600848b491a63db631",
+                "bytes": 15974
+              },
+              {
+                "path": "assets/appointment-status-final.jpg",
+                "sha256": "ce57e3871f8c36a92b7e46fd008d14f3b34cab21357a3352a1355045c3acc14a",
+                "bytes": 14462
+              },
+              {
+                "path": "assets/hook-hero-safe.jpg",
+                "sha256": "67ac0126ca3d089451e8f1e777caa601411b8ea852c97e54a031af355a10f2ad",
+                "bytes": 37149
+              },
+              {
+                "path": "assets/provenance.json",
+                "sha256": "c025752ccae7d746bf8ca8064151680a86d436cc65a5212a8b07297a7d6ff9f4",
+                "bytes": 3235
+              },
+              {
+                "path": "assets/time-slot-final.jpg",
+                "sha256": "af9530e626492142bc9a70353f1d429a1f070ef539938a8fc71034b48dd1c32c",
+                "bytes": 3385
+              },
+              {
+                "path": "compositions/agenda-v4.html",
+                "sha256": "3b280ea7acf9ac4678fa80417c03c1d0866fdc0bba1404ca6c0a73908c4bb08a",
+                "bytes": 7233
+              },
+              {
+                "path": "compositions/agenda-v4.motion.json",
+                "sha256": "ce5edf795e1c0f330af52c882a947d59ccb0208fed8688c0c9e46592448c0dec",
+                "bytes": 364
+              },
+              {
+                "path": "compositions/agendamentos-v4.html",
+                "sha256": "96cba17cef911c0bc32fa2be2ae5ccacd62c09093d3e524b29a92e6e172890df",
+                "bytes": 10603
+              },
+              {
+                "path": "compositions/agendamentos-v4.motion.json",
+                "sha256": "9bc1c38c80bb803282195ff2acc2f62d85b2bc2e0bf76d18440441a3cb6c77c5",
+                "bytes": 515
+              },
+              {
+                "path": "compositions/cta-v4.html",
+                "sha256": "66b8d9400638475be38ec4f617e0ab6230de691a8adca7ef7168f59841292237",
+                "bytes": 5843
+              },
+              {
+                "path": "compositions/cta-v4.motion.json",
+                "sha256": "a26043ab3ebe84d9965d45b9f3ee0a65f7a8beb93091368be0029b99b480cdcc",
+                "bytes": 429
+              },
+              {
+                "path": "compositions/hook-v4.html",
+                "sha256": "2bae4390ebf9b27838aa46115b60b1ddd6ee127d9364e6a62e8baea269c4e931",
+                "bytes": 10608
+              },
+              {
+                "path": "compositions/hook-v4.motion.json",
+                "sha256": "364fd6a5b14f5ee1a42a2e1d89926913963339840f82472b28d2c876c1f4d97e",
+                "bytes": 422
+              },
+              {
+                "path": "compositions/horarios-v4.html",
+                "sha256": "1953a05f9a7f4359c4fa1141279e30a2b8c52a135221fd011477d2603d074f13",
+                "bytes": 8903
+              },
+              {
+                "path": "compositions/horarios-v4.motion.json",
+                "sha256": "6684b26ff3a90d19f7f473e6eabc41b40b968b396ac13b5a717ec2e1322f6a5a",
+                "bytes": 369
+              },
+              {
+                "path": "index.html",
+                "sha256": "695f45ad5b7dbe7bb6d1fd7a0e7a02267970091c5af8c5d7730219f8b4bbc1ea",
+                "bytes": 3346
+              },
+              {
+                "path": "index.motion.json",
+                "sha256": "3a0c95ed4dfb65ddef6f9f3c017fa193cec3740e31e396394a0f7298c191594a",
+                "bytes": 863
+              },
+              {
+                "path": "narration-pt-br.txt",
+                "sha256": "c77d0487957c19b0a18b523292e8e393842ed8dac53094c1c5cfc33a87791359",
+                "bytes": 694
+              },
+              {
+                "path": "vendor/ARIMO-LICENSE.txt",
+                "sha256": "ee316340ba281306a746941edde09288dda2438879b2f30ed8ef914ec0b9079e",
+                "bytes": 4486
+              },
+              {
+                "path": "vendor/arimo-latin-400-normal.woff2",
+                "sha256": "c1f056f51c99a65aca53a0a80e71e67916dd7a8ed2423cd11f52193241440b20",
+                "bytes": 11456
+              },
+              {
+                "path": "vendor/arimo-latin-700-normal.woff2",
+                "sha256": "181215e08de9ce411e8c9e628eea6ea8bfa45de2a955ee57fc970dd8a080a3f6",
+                "bytes": 11484
+              },
+              {
+                "path": "vendor/gsap.min.js",
+                "sha256": "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc",
+                "bytes": 72935
+              }
+            ]
+          },
+          "renderer": {
+            "adapter": "hyperframes",
+            "mode": "native",
+            "nativeProject": ".workspace/tmp/hf004/studio-native-e2e-20261128-170342-19160/native/reel-v4"
+          },
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video/execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5-primary-output.mp4",
+              "sha256": "d1dfaa59a6a584e658601b26c3e2fc223724f8c6f26ae6fb81f55b61e1b887b5",
+              "bytes": 3513353
+            },
+            "narration": {
+              "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video/execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5-narration-script.txt",
+              "sha256": "c77d0487957c19b0a18b523292e8e393842ed8dac53094c1c5cfc33a87791359",
+              "bytes": 694
+            }
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-085831b091",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-fbe34df4",
+          "draftFingerprint": "74426d2f75db58ac608df01c63f71fb770c2ae189ea13e7379d9cb73074bd6e8",
+          "artifactsFingerprint": "fbe34df4ac5322788b3da85839f1a385a5992a66b8f137d87b5350cf4e876ae9",
+          "decidedAt": "2026-11-28T20:07:32Z",
+          "note": "Aprovacao tecnica local do teste E2E; nao equivale a aprovacao comercial."
+        }
+      ]
+    }
+  },
+  "channels": {}
+}

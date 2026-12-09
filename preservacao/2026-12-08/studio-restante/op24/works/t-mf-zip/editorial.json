@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-zip",
+  "updatedAt": "2026-11-27T13:40:38Z",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "channels": {
+    "instagram-feed-image-portrait": {
+      "profileId": "instagram-feed-image-portrait",
+      "title": "Titulo instagram-feed-image-portrait",
+      "postText": "Texto de publicacao instagram-feed-image-portrait",
+      "cta": "Link na bio",
+      "destinationUrl": "https://marcasalao.com.br",
+      "hashtags": "#teste",
+      "updatedAt": "2026-11-27T13:40:33Z",
+      "copySha256": "1b28b52aa6b2b0ccf64d37e0ce657768ab2908fa18f05f89041c743af1d6b8d8"
+    },
+    "instagram-reels-video": {
+      "profileId": "instagram-reels-video",
+      "title": "Titulo instagram-reels-video",
+      "postText": "Texto de publicacao instagram-reels-video",
+      "cta": "Link na bio",
+      "destinationUrl": "https://marcasalao.com.br",
+      "hashtags": "#teste",
+      "updatedAt": "2026-11-27T13:40:33Z",
+      "copySha256": "93e5f0a04cf1bc095c54d2929ef692b46897131f7eb669e936c6abdac7f7c25c"
+    },
+    "youtube-video-horizontal": {
+      "profileId": "youtube-video-horizontal",
+      "title": "Titulo youtube-video-horizontal",
+      "postText": "Texto revisado apenas do YouTube horizontal",
+      "cta": "Link na bio",
+      "destinationUrl": "https://marcasalao.com.br",
+      "hashtags": "#teste",
+      "updatedAt": "2026-11-27T13:40:38Z",
+      "copySha256": "de30574d1c96f97c711a4147f81ca2b3253d4f4e3d5beb84e0de264a7743f2e3"
+    }
+  }
+}

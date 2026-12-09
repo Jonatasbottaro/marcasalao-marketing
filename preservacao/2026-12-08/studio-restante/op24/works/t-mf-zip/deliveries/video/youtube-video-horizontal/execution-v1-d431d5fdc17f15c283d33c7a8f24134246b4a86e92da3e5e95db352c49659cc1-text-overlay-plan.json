@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "t-mf-zip-video-youtube-video-horizontal",
+  "overlays": [
+    {
+      "beatId": "cena-abertura",
+      "text": "TITULO HORIZONTAL DE PROVA"
+    },
+    {
+      "beatId": "cena-prova",
+      "text": "Agenda do dia"
+    }
+  ]
+}

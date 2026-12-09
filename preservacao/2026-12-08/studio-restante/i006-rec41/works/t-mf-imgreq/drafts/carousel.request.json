@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "t-mf-imgreq-carrossel",
+  "project": ".workspace/studio/projects/t-mf-proj.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "Trabalho multiformato — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-mf-imgreq/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-mf-imgreq/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Trabalho multiformato",
+      "body": "Apresentacao inicial",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Destaques",
+      "body": "Organizacao e clareza",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

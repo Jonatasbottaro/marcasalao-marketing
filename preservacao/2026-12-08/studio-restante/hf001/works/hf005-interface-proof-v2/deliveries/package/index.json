@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "workId": "hf005-interface-proof-v2",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "hf005-interface-proof-v2-pkg-e031f6f45d",
+    "attemptedAt": "2026-11-28T01:07:10Z",
+    "finishedAt": "2026-11-28T01:07:10Z",
+    "zipSha256": "dce4c123f754ec00b522812c67d0d151b40a6a9fc31a7c9d7d9055724bd748f5",
+    "zipBytes": 264904
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "hf005-interface-proof-v2-pkg-e031f6f45d",
+    "createdAt": "2026-11-28T01:07:10Z",
+    "modalities": [
+      "hyperframes"
+    ],
+    "profiles": [
+      "instagram-reels-video"
+    ],
+    "pieceCount": 1,
+    "channelCount": 0,
+    "zipPath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/package/delivery-package.zip",
+    "zipSha256": "dce4c123f754ec00b522812c67d0d151b40a6a9fc31a7c9d7d9055724bd748f5",
+    "zipBytes": 264904,
+    "manifestPath": ".workspace/studio/works/hf005-interface-proof-v2/deliveries/package/package-manifest.json",
+    "manifestSha256": "a0291a73397defe6c9ed20af2dc91879edc48be9190828b3be8d3276e4aa7e63",
+    "manifestBytes": 5325
+  }
+}

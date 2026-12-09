@@ -1,0 +1,10 @@
+{
+  "jobId": "att-e42f255e0ba6",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tq-native-5832/deliveries/hyperframes",
+  "workId": "tq-native-5832",
+  "status": "failed",
+  "error": "Projeto HyperFrames nativo modificado desde o enfileiramento. Enfileire a versao atual.",
+  "finishedAt": "2026-11-28T20:21:21Z"
+}

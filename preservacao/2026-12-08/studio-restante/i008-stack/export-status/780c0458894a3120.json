@@ -1,0 +1,24 @@
+{
+  "jobId": "ab31340a6112",
+  "kind": "carousel",
+  "profile": null,
+  "outputDir": ".workspace/studio/works/sfp-test-fluxo/deliveries/carousel",
+  "workId": "sfp-test-fluxo",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "car-framing",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/studio/works/sfp-test-fluxo/deliveries/carousel",
+    "manifest": ".workspace/studio/works/sfp-test-fluxo/deliveries/carousel/carousel-manifest.json",
+    "index": ".workspace/studio/works/sfp-test-fluxo/deliveries/carousel/index.json",
+    "cards": [
+      "01-card1.jpg"
+    ],
+    "zip": ".workspace/studio/works/sfp-test-fluxo/deliveries/carousel/carousel.zip"
+  },
+  "startedAt": "2026-12-03T01:50:09Z",
+  "finishedAt": "2026-12-03T01:50:10Z"
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-mth-work",
+  "exportsSeq": 1,
+  "pieces": {
+    "carousel:instagram-feed-image-portrait": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-portrait",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-portrait-v1-bb94672a",
+          "seq": 1,
+          "exportedAt": "2026-11-27T13:40:02Z",
+          "jobId": "181ac4ba5842",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-portrait",
+          "requestId": "t-mf-mth-work-carrossel",
+          "manifestPath": ".workspace/tmp/t_studio/test_allowlist_ausente_bloqueia_e_projeto_ficticio_habilita/mth-carousel/carousel-manifest.json",
+          "manifestSha256": "d25186ab5b6500b994f9e90f95edec56af9e99e6c64bd0afa4e676965550d15f",
+          "artifactsFingerprint": "bb94672ae76d5f7a3fab0c0dbc4d581e1398c0eded5d55a25daf1bca8bad98bc",
+          "draftFingerprint": "6b1bfc5a08769a0f5e323aa58b73843335d7ce42d38e1293542d1897c02a2ace",
+          "requestSha256": "5c782262d34fc08f630fbce65d2ad7dbc0655ac83f77c5a86cade80901f46187",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-mth-work-carrossel",
+            "project": ".workspace/studio/projects/t-mf-mth.project.json",
+            "profile": "instagram-feed-image-portrait",
+            "title": "Trabalho multiformato — Carrossel",
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-mth-work/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-mth-work/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Capa multiformato",
+                "body": "Subtitulo direto",
+                "mediaId": "abertura"
+              },
+              {
+                "id": "conteudo",
+                "title": "Conteudo",
+                "body": "Texto de apoio do card",
+                "mediaId": "agenda"
+              },
+              {
+                "id": "fechamento",
+                "title": "Saiba mais",
+                "body": "Confira na descricao"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-mth-work/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "9c3a28410cdbc2f3ee4cc97b4b3149e19fc04f919ba708ada780daf690d94782",
+              "bytes": 9761,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-mth-work/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/tmp/t_studio/test_allowlist_ausente_bloqueia_e_projeto_ficticio_habilita/mth-carousel/01-capa.jpg",
+              "sha256": "f418bce2526ab4d8a300654bf05b9c3e191793c89333480b1192db7068c47e7b",
+              "bytes": 94598
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/tmp/t_studio/test_allowlist_ausente_bloqueia_e_projeto_ficticio_habilita/mth-carousel/02-conteudo.jpg",
+              "sha256": "066c034acba3a3aa3fbad07a1225ef908356ba2a3b5e8b64c2373c5a3d50f926",
+              "bytes": 76052
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/tmp/t_studio/test_allowlist_ausente_bloqueia_e_projeto_ficticio_habilita/mth-carousel/03-fechamento.jpg",
+              "sha256": "78ae02b81143bcfe075aa542521d933b7750c62d7dcd4975347e99ddcf640dd2",
+              "bytes": 40268
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/tmp/t_studio/test_allowlist_ausente_bloqueia_e_projeto_ficticio_habilita/mth-carousel/carousel.zip",
+            "bytes": 114076,
+            "sha256": "177b8f8bccf7d0869e50df7c5f8634d72b3ffafa1ee1a4ca42bd1ca72b0c0bc0"
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

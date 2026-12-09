@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "workId": "hf004-native-e2e-20261128-170342-19160",
+  "updatedAt": "2026-11-28T20:07:32Z",
+  "briefing": {
+    "objective": "Apresentar a organizacao da agenda e dos horarios do Marca Salao",
+    "audience": "Donos de saloes de beleza",
+    "coreMessage": "Agenda e horarios organizados em um so lugar",
+    "supportEvidence": "Demonstracao visual de agenda, horarios e agendamentos",
+    "hook": "Sua agenda, mais organizada",
+    "scriptSummary": "Abertura, agenda semanal, horarios, agendamentos e chamada para conhecer o Marca Salao.",
+    "cta": "Conheca o Marca Salao"
+  },
+  "channels": {}
+}

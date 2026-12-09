@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "requestId": "tq-mix-ms-17976-carrossel",
+  "profileId": "instagram-feed-image-portrait",
+  "geometry": {
+    "width": 1080,
+    "height": 1350
+  },
+  "cards": [
+    {
+      "order": 1,
+      "id": "capa",
+      "file": "01-capa.jpg",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/01-capa.jpg",
+      "bytes": 99485,
+      "sha256": "0520a8dd1bbc13081e939200a938df84726428ca5bfee1a0ce35f7016598bab9"
+    },
+    {
+      "order": 2,
+      "id": "conteudo",
+      "file": "02-conteudo.jpg",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/02-conteudo.jpg",
+      "bytes": 110955,
+      "sha256": "8e6d9cba59ed2d9cf19d3e92c8f321b26b48ba50219521a4c899893a99647e2e"
+    },
+    {
+      "order": 3,
+      "id": "fechamento",
+      "file": "03-fechamento.jpg",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/03-fechamento.jpg",
+      "bytes": 37039,
+      "sha256": "75bc40c093e8ba97a1398da2f3e510e5a0a6c5b5a953a5f85721597d64126d06"
+    }
+  ],
+  "zip": {
+    "file": "carousel.zip",
+    "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/carousel.zip",
+    "bytes": 147405,
+    "sha256": "2c51a2402d06c85e7e4f05782e8bd5180de87a67e376f950e229f26a43ede9fb"
+  },
+  "attemptId": "att-44d555ccdce5"
+}

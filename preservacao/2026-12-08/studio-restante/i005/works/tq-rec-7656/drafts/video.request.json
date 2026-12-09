@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-rec-7656-video",
+  "project": ".workspace/studio/projects/tq-tq-rec-7656.project.json",
+  "title": "Marca Salao - reel social de demonstracao",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "tq-rec-7656-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "tela-abertura",
+      "path": ".workspace/studio/works/tq-rec-7656/media/tela-abertura.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "tela-demo",
+      "path": ".workspace/studio/works/tq-rec-7656/media/tela-demo.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/tq-rec-7656/media/agenda.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "clip-1",
+      "type": "video",
+      "path": ".workspace/studio/works/tq-rec-7656/media/clip-v1.mp4",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "abertura",
+      "durationMs": 1200,
+      "mediaId": "clip-1",
+      "caption": "Conheca o Marca Salao",
+      "narration": "Abertura tecnica do reel de demonstracao.",
+      "title": "Marca Salao",
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "sourceStartMs": 300,
+      "framingByProfile": {
+        "instagram-reels-video": {
+          "centerX": 0.75,
+          "centerY": 0.5,
+          "zoomPercent": 140
+        },
+        "youtube-video-horizontal": {
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "zoomPercent": 100
+        }
+      }
+    },
+    {
+      "id": "demonstracao",
+      "durationMs": 6000,
+      "mediaId": "tela-demo",
+      "caption": "Sistema em funcionamento",
+      "narration": "Demonstracao tecnica do quadro central.",
+      "title": "Demonstracao",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "slow-zoom"
+    },
+    {
+      "id": "fecho",
+      "durationMs": 4000,
+      "mediaId": "tela-abertura",
+      "caption": "Acesse o link da descricao",
+      "narration": "Chamada tecnica final para conhecer o sistema.",
+      "title": "Conheca o sistema",
+      "narrativeFunction": "cta",
+      "motionIntent": "none"
+    }
+  ]
+}

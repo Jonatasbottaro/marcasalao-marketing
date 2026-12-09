@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "workId": "hf004-native-e2e-20261128-170058-24420",
+  "lastAttempt": {
+    "status": "completed",
+    "packageId": "hf004-native-e2e-20261128-170058-24420-pkg-8ba63be850",
+    "attemptedAt": "2026-11-28T20:03:16Z",
+    "finishedAt": "2026-11-28T20:03:16Z",
+    "zipSha256": "8e8351d897ee321f2654e08f5c5272202c6f536fc6a7675972e91d6849b92b11",
+    "zipBytes": 3308199
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "packageId": "hf004-native-e2e-20261128-170058-24420-pkg-8ba63be850",
+    "createdAt": "2026-11-28T20:03:16Z",
+    "modalities": [
+      "hyperframes"
+    ],
+    "profiles": [
+      "instagram-reels-video"
+    ],
+    "pieceCount": 1,
+    "channelCount": 0,
+    "zipPath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/package/delivery-package.zip",
+    "zipSha256": "8e8351d897ee321f2654e08f5c5272202c6f536fc6a7675972e91d6849b92b11",
+    "zipBytes": 3308199,
+    "manifestPath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/package/package-manifest.json",
+    "manifestSha256": "e4c5ad714bcc627290016883604c603c1c76f70b041ea83e7e2fdf3622081a79",
+    "manifestBytes": 6637
+  }
+}

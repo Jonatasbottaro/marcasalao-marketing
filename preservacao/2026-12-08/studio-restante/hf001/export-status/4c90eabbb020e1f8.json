@@ -1,0 +1,47 @@
+{
+  "jobId": "att-2e456224e0eb",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes",
+  "workId": "ci-conc-alpha",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "ci-conc-alpha-video",
+    "outputDir": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes",
+    "index": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "ci-conc-alpha-video-instagram-reels-video",
+        "packageId": "execution-v1-1359e2f81a173be00d7f8a1d17f9830c1ced8643580e350d582b684f4ecabf47",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/instagram-reels-video/execution-v1-1359e2f81a173be00d7f8a1d17f9830c1ced8643580e350d582b684f4ecabf47-primary-output.mp4",
+          "narration": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/instagram-reels-video/execution-v1-1359e2f81a173be00d7f8a1d17f9830c1ced8643580e350d582b684f4ecabf47-narration-script.txt",
+          "manifest": ".workspace/studio/works/ci-conc-alpha/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        },
+        "attemptId": "att-2e456224e0eb"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-28T00:31:35Z"
+}

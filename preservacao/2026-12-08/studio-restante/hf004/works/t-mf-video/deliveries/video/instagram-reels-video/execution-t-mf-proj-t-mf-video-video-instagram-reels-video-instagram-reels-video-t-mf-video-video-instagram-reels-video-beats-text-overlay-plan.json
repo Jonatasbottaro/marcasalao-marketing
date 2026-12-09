@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "t-mf-video-video-instagram-reels-video",
+  "overlays": [
+    {
+      "beatId": "cena-abertura",
+      "text": "TITULO HORIZONTAL DE PROVA"
+    },
+    {
+      "beatId": "cena-prova",
+      "text": "Agenda do dia"
+    }
+  ]
+}

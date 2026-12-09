@@ -1,0 +1,10 @@
+{
+  "jobId": "att-55ba4134cd75",
+  "kind": "video",
+  "profile": "youtube-video-horizontal",
+  "outputDir": ".workspace/studio/works/tq-rec-7656/deliveries/video",
+  "workId": "tq-rec-7656",
+  "status": "failed",
+  "error": "Midia modificada desde o enfileiramento (.workspace/studio/works/tq-rec-7656/media/clip-v1.mp4). Enfileire a versao atual para usar os novos bytes.",
+  "finishedAt": "2026-12-02T20:02:25Z"
+}

@@ -1,0 +1,10 @@
+{
+  "jobId": "att-b0b73dc78688",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tq-frz-16296/deliveries/video",
+  "workId": "tq-frz-16296",
+  "status": "failed",
+  "error": "ProjectManifest modificado desde o enfileiramento (.workspace/studio/projects/tq-tq-frz-16296.project.json). Enfileire a versao atual para usar o projeto vigente.",
+  "finishedAt": "2026-11-27T13:37:40Z"
+}

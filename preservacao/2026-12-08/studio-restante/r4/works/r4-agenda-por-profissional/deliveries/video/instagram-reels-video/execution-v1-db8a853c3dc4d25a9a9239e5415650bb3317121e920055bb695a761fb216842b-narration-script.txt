@@ -1,0 +1,17 @@
+Roteiro de narracao - execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:05,000] r4-c1-hook
+Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?
+
+[00:00:05,000 --> 00:00:11,000] r4-c2-filtro-profissional
+No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado.
+
+[00:00:11,000 --> 00:00:16,000] r4-c3-recortes
+Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte.
+
+[00:00:16,000 --> 00:00:20,000] r4-c4-cartoes
+Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído.
+
+[00:00:20,000 --> 00:00:25,000] r4-c5-cta
+Conheça o Marca Salão em marcasalao.com.br.

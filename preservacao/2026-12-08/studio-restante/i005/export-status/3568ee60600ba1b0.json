@@ -1,0 +1,47 @@
+{
+  "jobId": "att-5276c514bc9f",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes",
+  "workId": "ci-hf-queue-work",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "ci-hf-queue-work-video",
+    "outputDir": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes",
+    "index": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "ci-hf-queue-work-video-instagram-reels-video",
+        "packageId": "execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb-primary-output.mp4",
+          "narration": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/execution-v1-c29a593af3498d469516c6988abbdad40fb38db126076007f8e95eef7074b0cb-narration-script.txt",
+          "manifest": ".workspace/studio/works/ci-hf-queue-work/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        },
+        "attemptId": "att-5276c514bc9f"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-02T20:49:35Z"
+}

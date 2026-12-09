@@ -1,0 +1,8 @@
+Roteiro de narracao - execution-t-mf-proj-t-mf-video-video-instagram-reels-video-instagram-reels-video-t-mf-video-video-instagram-reels-video-beats
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:04,000] cena-abertura
+Narracao 1
+
+[00:00:04,000 --> 00:00:08,000] cena-prova
+Narracao 2

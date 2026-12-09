@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "caseId": "demo-marca-salao-video-facebook-reels-video",
+  "overlays": [
+    {
+      "beatId": "abertura",
+      "text": "Marca Salao"
+    },
+    {
+      "beatId": "demonstracao",
+      "text": "Demonstracao"
+    },
+    {
+      "beatId": "fecho",
+      "text": "Conheca o sistema"
+    }
+  ]
+}

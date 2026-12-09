@@ -1,0 +1,10 @@
+{
+  "jobId": "att-5af0a3f07af4",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/ci-conc2-gamma-002406/deliveries/hyperframes",
+  "workId": "ci-conc2-gamma-002406",
+  "status": "failed",
+  "error": "TENANT_FILES_MISSING: adaptador HyperFrames falhou (codigo 3)",
+  "finishedAt": "2026-11-28T03:25:44Z"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "t-mf-video-video-youtube-video-horizontal",
+  "packageId": "execution-v1-a1724afd7167e374885ed093613446cd12da3047db92cae04400418ea8268f87",
+  "assets": [
+    {
+      "id": "asset-abertura",
+      "type": "image",
+      "path": ".workspace/studio/works/t-mf-video/media/abertura.png",
+      "bytes": 10156,
+      "sha256": "09917b8596c5dfd4ee44ba82a7f284e429054faa914d41215f9a0a5f56b20d78",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "asset-agenda",
+      "type": "image",
+      "path": ".workspace/studio/works/t-mf-video/media/agenda.png",
+      "bytes": 5549,
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "cena-abertura",
+      "assetId": "asset-abertura"
+    },
+    {
+      "beatId": "cena-prova",
+      "assetId": "asset-agenda"
+    }
+  ]
+}

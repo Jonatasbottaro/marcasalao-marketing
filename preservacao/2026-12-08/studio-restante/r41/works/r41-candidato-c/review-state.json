@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "workId": "r41-candidato-c",
+  "exportsSeq": 1,
+  "pieces": {
+    "hyperframes:instagram-reels-video": {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v1-4dba2705",
+          "seq": 1,
+          "exportedAt": "2026-12-06T11:44:59Z",
+          "jobId": "e4b4ed69f44b",
+          "modality": "hyperframes",
+          "profileId": "instagram-reels-video",
+          "caseId": "r41-candidato-c-video-instagram-reels-video",
+          "packageId": "execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73",
+          "manifestPath": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "44bb1cc5f888b9acd6808f081aa0819547d9da1d9d40bc8e7fc08e5a0604a0ca",
+          "artifactsFingerprint": "4dba27054a1dc50a32f43cc58f8cf808f9feb607b3ca3f1fd23bbd2b51a2a261",
+          "draftFingerprint": "9780d322f52e3b49868fd84a83988581ff3818dfd01ac61110f5435c55502837",
+          "requestSha256": "bc15cb065f067a144c35f4bb74a70c31cdcbc5885ea9f01defa70181fe00c1eb",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "r41-candidato-c-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "R4.1 — Candidato C — Motion Comercial (refinamento do candidato B, agenda por profissional) — VIDEO CLEAN",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "r41-candidato-c-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "r41-m1-filtros",
+                "path": ".workspace/studio/works/r41-candidato-c/media/filtros-agenda.png",
+                "type": "image",
+                "origin": "recorte CAP-03 filtros-agenda — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              },
+              {
+                "id": "r41-m2-agenda",
+                "path": ".workspace/studio/works/r41-candidato-c/media/agenda-filtro-sem-header.png",
+                "type": "image",
+                "origin": "recorte CAP-03 agenda-filtro-sem-header (sem cabeçalho do app) — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              },
+              {
+                "id": "r41-m3-busca",
+                "path": ".workspace/studio/works/r41-candidato-c/media/busca-detalhe.png",
+                "type": "image",
+                "origin": "ampliação LANCZOS 2.2x do campo Buscar cliente (CAP-03) — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              },
+              {
+                "id": "r41-m3b-filtro",
+                "path": ".workspace/studio/works/r41-candidato-c/media/filtro-detalhe.png",
+                "type": "image",
+                "origin": "ampliação LANCZOS 2.2x do campo de seleção de profissional (CAP-03 via filtros-agenda) — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              },
+              {
+                "id": "r41-m4-confirmado",
+                "path": ".workspace/studio/works/r41-candidato-c/media/cartao-confirmado-topo.png",
+                "type": "image",
+                "origin": "recorte CAP-02 cartao-confirmado-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              },
+              {
+                "id": "r41-m4b-concluido",
+                "path": ".workspace/studio/works/r41-candidato-c/media/cartao-concluido-topo.png",
+                "type": "image",
+                "origin": "recorte CAP-02 cartao-concluido-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+                "license": "owned"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "r41-c1-hook",
+                "durationMs": 4000,
+                "mediaId": "r41-m1-filtros",
+                "title": "Cada profissional, sua semana organizada",
+                "caption": "A agenda do salão por quem atende",
+                "narration": "Quantos atendimentos por profissional nesta semana? A agenda responde.",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r41-c2-agenda",
+                "durationMs": 6000,
+                "mediaId": "r41-m2-agenda",
+                "title": "A semana de cada profissional",
+                "caption": "Filtre por período e acompanhe os atendimentos. Ambiente de demonstração — Studio Bella",
+                "narration": "A semana inteira filtrada por período. Cada profissional com seus atendimentos em ordem.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r41-c3-filtros",
+                "durationMs": 5000,
+                "mediaId": "r41-m3-busca",
+                "title": "Busque e filtre em segundos",
+                "caption": "Campos amplos e legíveis. Ambiente de demonstração — Studio Bella",
+                "narration": "Busque pelo cliente e selecione o profissional em campos amplos e legíveis.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r41-c4-status",
+                "durationMs": 6000,
+                "mediaId": "r41-m4-confirmado",
+                "title": "Status que você reconhece",
+                "caption": "Horário e serviço em cada atendimento. Ambiente de demonstração — Studio Bella",
+                "narration": "Confirmações e concluídos ficam evidentes na agenda — você reconhece o status de longe.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r41-c5-cta",
+                "durationMs": 4000,
+                "mediaId": "r41-m2-agenda",
+                "title": "Conheça o Marca Salão",
+                "caption": "marcasalao.com.br",
+                "narration": "Conheça o Marca Salão em marcasalao.com.br.",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "r41-m1-filtros",
+              "path": ".workspace/studio/works/r41-candidato-c/media/filtros-agenda.png",
+              "type": "image",
+              "origin": "recorte CAP-03 filtros-agenda — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "d5bb996e8a85151f92d8d9f2cf4549b31018e961e64f04c302f86604cab14be8",
+              "bytes": 77753,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r41-m2-agenda",
+              "path": ".workspace/studio/works/r41-candidato-c/media/agenda-filtro-sem-header.png",
+              "type": "image",
+              "origin": "recorte CAP-03 agenda-filtro-sem-header (sem cabeçalho do app) — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "b2bb5b6d61ec3e8b76640ea75d9ab6e4e5e620318a9a36951b339fd2da08b096",
+              "bytes": 161251,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r41-m3-busca",
+              "path": ".workspace/studio/works/r41-candidato-c/media/busca-detalhe.png",
+              "type": "image",
+              "origin": "ampliação LANCZOS 2.2x do campo Buscar cliente (CAP-03) — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "8a48f9b68b4b8d46e95785db063411e645ea75afe54fd9587ae74a400d338613",
+              "bytes": 40956,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r41-m3b-filtro",
+              "path": ".workspace/studio/works/r41-candidato-c/media/filtro-detalhe.png",
+              "type": "image",
+              "origin": "ampliação LANCZOS 2.2x do campo de seleção de profissional (CAP-03 via filtros-agenda) — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "17b44628b6f86b5ef1b475c3d4ddee6e7f97f22f212532e417f8c360360c7244",
+              "bytes": 43006,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r41-m4-confirmado",
+              "path": ".workspace/studio/works/r41-candidato-c/media/cartao-confirmado-topo.png",
+              "type": "image",
+              "origin": "recorte CAP-02 cartao-confirmado-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "cf7dbd138f71ec7389a758ceb2379af2d2a6a96320b0b72dc38e1b2459b30fbd",
+              "bytes": 39263,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r41-m4b-concluido",
+              "path": ".workspace/studio/works/r41-candidato-c/media/cartao-concluido-topo.png",
+              "type": "image",
+              "origin": "recorte CAP-02 cartao-concluido-topo (linha de cliente fora do recorte) — ambiente de demonstração (assets/provenance.json)",
+              "license": "owned",
+              "sha256": "beb3642ec5f585063b56a738c704121c497e2d06f4dd8a502f89d966cbce7f20",
+              "bytes": 40837,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": {
+            "path": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c",
+            "sha256": "5496f905ff6f03ff070732164fbc1bfe3aa3ce06a9733554990ef204fee924d9",
+            "files": [
+              {
+                "path": "assets/agenda-filtro-sem-header.png",
+                "sha256": "b2bb5b6d61ec3e8b76640ea75d9ab6e4e5e620318a9a36951b339fd2da08b096",
+                "bytes": 161251
+              },
+              {
+                "path": "assets/busca-detalhe.png",
+                "sha256": "8a48f9b68b4b8d46e95785db063411e645ea75afe54fd9587ae74a400d338613",
+                "bytes": 40956
+              },
+              {
+                "path": "assets/cartao-concluido-topo.png",
+                "sha256": "beb3642ec5f585063b56a738c704121c497e2d06f4dd8a502f89d966cbce7f20",
+                "bytes": 40837
+              },
+              {
+                "path": "assets/cartao-confirmado-topo.png",
+                "sha256": "cf7dbd138f71ec7389a758ceb2379af2d2a6a96320b0b72dc38e1b2459b30fbd",
+                "bytes": 39263
+              },
+              {
+                "path": "assets/filtro-detalhe.png",
+                "sha256": "17b44628b6f86b5ef1b475c3d4ddee6e7f97f22f212532e417f8c360360c7244",
+                "bytes": 43006
+              },
+              {
+                "path": "assets/filtros-agenda.png",
+                "sha256": "d5bb996e8a85151f92d8d9f2cf4549b31018e961e64f04c302f86604cab14be8",
+                "bytes": 77753
+              },
+              {
+                "path": "assets/provenance.json",
+                "sha256": "e827dd07a871f53e03167fdba850775bb1444446b05c233175ea916d316ea7bb",
+                "bytes": 5054
+              },
+              {
+                "path": "compositions/c1-hook.html",
+                "sha256": "4d0da5d2d2da4c4ad81993dd906c52ade406176af781ac0097d0a3f3e7687ab5",
+                "bytes": 6298
+              },
+              {
+                "path": "compositions/c1-hook.motion.json",
+                "sha256": "07bf2009730ec1526a0eb21c77072b4bd016858cfbfbbf0ad0be89d122c9b867",
+                "bytes": 447
+              },
+              {
+                "path": "compositions/c2-agenda.html",
+                "sha256": "3d14f1db3df691252687b196b1664c3fcf766562983d108ed8e3d6345d425195",
+                "bytes": 5540
+              },
+              {
+                "path": "compositions/c2-agenda.motion.json",
+                "sha256": "4cc4a807f5941217fefc609fac898218918559698e8a0c05a12b4abfb48005dd",
+                "bytes": 385
+              },
+              {
+                "path": "compositions/c3-filtros.html",
+                "sha256": "84170cc15533cb01da0a43ab6b6ef2fb9e5e61721c8448046c3c47637b79faf2",
+                "bytes": 5614
+              },
+              {
+                "path": "compositions/c3-filtros.motion.json",
+                "sha256": "b47f656c03ee591b0e04cca32c970df6b6fb54343080554c5209f10edbb5d68c",
+                "bytes": 401
+              },
+              {
+                "path": "compositions/c4-status.html",
+                "sha256": "03732e94cb27c7b80c321fb756b9d8840d37ed7dde8c986f4860a51608107501",
+                "bytes": 6058
+              },
+              {
+                "path": "compositions/c4-status.motion.json",
+                "sha256": "f929372798ab0ef9885cd8f792bc4960d8b74c14d7c50a926bc9fa7fa7438083",
+                "bytes": 375
+              },
+              {
+                "path": "compositions/c5-cta.html",
+                "sha256": "b720dbff1158ff02b56fd1ef0ef47b1756f74caf70d0c4e0477f438c9df54620",
+                "bytes": 5115
+              },
+              {
+                "path": "compositions/c5-cta.motion.json",
+                "sha256": "af044007fe55fba853b6100c0e7ab2eb1d2fca043033c2681535079b3e3dca7f",
+                "bytes": 305
+              },
+              {
+                "path": "index.html",
+                "sha256": "25c7d7cceeccdcefb2ff89f9835c42314d5b588ee411934604644825f48c0cb0",
+                "bytes": 3057
+              },
+              {
+                "path": "index.motion.json",
+                "sha256": "89127ebfc959a8966952b8e978e92602fd3eee3948dfeb0fa6843fbed0180bfe",
+                "bytes": 805
+              },
+              {
+                "path": "narracao.txt",
+                "sha256": "d506c6f604eb6a554830001b01da1b13c39bc8dd081e7c325c55f5499da85740",
+                "bytes": 833
+              },
+              {
+                "path": "vendor/arimo-latin-400-normal.woff2",
+                "sha256": "c1f056f51c99a65aca53a0a80e71e67916dd7a8ed2423cd11f52193241440b20",
+                "bytes": 11456
+              },
+              {
+                "path": "vendor/arimo-latin-700-normal.woff2",
+                "sha256": "181215e08de9ce411e8c9e628eea6ea8bfa45de2a955ee57fc970dd8a080a3f6",
+                "bytes": 11484
+              },
+              {
+                "path": "vendor/gsap.min.js",
+                "sha256": "4408f4ab8934650f768d140eff159cc29df34a710d731e7e34baa64d506504fc",
+                "bytes": 72935
+              }
+            ]
+          },
+          "renderer": {
+            "adapter": "hyperframes",
+            "mode": "native",
+            "nativeProject": "renderers/hyperframes/compositions/marca-salao/r41-candidato-c"
+          },
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-primary-output.mp4",
+              "sha256": "ae7919b1b6db41c4c87c1e1eaac77fdc49dba8eca93b7c6d28c1c3c9098484e5",
+              "bytes": 2118133
+            },
+            "narration": {
+              "path": ".workspace/studio/works/r41-candidato-c/deliveries/hyperframes/instagram-reels-video/execution-v1-f64fb9fd05ea8a0d1bfe02e6839b85775eff1a30bf481f364ffec7ddc9af3d73-narration-script.txt",
+              "sha256": "d506c6f604eb6a554830001b01da1b13c39bc8dd081e7c325c55f5499da85740",
+              "bytes": 833
+            }
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

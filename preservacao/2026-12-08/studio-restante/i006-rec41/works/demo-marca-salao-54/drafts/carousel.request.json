@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-marca-salao-54-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "Carrossel Marca Salao",
+  "media": [
+    {
+      "id": "teste",
+      "path": ".workspace/studio/works/demo-marca-salao-54/media/library/teste/v-f280bcb236.png",
+      "type": "image",
+      "origin": "imported-manual",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/demo-marca-salao-54/media/agenda.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Capa",
+      "body": "Subtitulo",
+      "mediaId": "teste"
+    },
+    {
+      "id": "conteudo",
+      "title": "Conteudo",
+      "body": "Texto",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira"
+    }
+  ]
+}

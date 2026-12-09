@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+  "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+  "assets": [
+    {
+      "id": "asset-00-r4-m1-hook",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/00-r4-m1-hook.mp4",
+      "bytes": 33321,
+      "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+      "license": "owned"
+    },
+    {
+      "id": "asset-01-r4-m2-agenda-filtro",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/01-r4-m2-agenda-filtro.mp4",
+      "bytes": 140997,
+      "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+      "license": "owned"
+    },
+    {
+      "id": "asset-02-r4-m3-recortes",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/02-r4-m3-recortes.mp4",
+      "bytes": 56431,
+      "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+      "license": "owned"
+    },
+    {
+      "id": "asset-03-r4-m4-cartoes",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/03-r4-m4-cartoes.mp4",
+      "bytes": 91973,
+      "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+      "license": "owned"
+    },
+    {
+      "id": "asset-04-r4-m5-cta",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/04-r4-m5-cta.mp4",
+      "bytes": 135002,
+      "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+      "license": "owned"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "r4-c1-hook",
+      "assetId": "asset-00-r4-m1-hook"
+    },
+    {
+      "beatId": "r4-c2-filtro-profissional",
+      "assetId": "asset-01-r4-m2-agenda-filtro"
+    },
+    {
+      "beatId": "r4-c3-recortes",
+      "assetId": "asset-02-r4-m3-recortes"
+    },
+    {
+      "beatId": "r4-c4-cartoes",
+      "assetId": "asset-03-r4-m4-cartoes"
+    },
+    {
+      "beatId": "r4-c5-cta",
+      "assetId": "asset-04-r4-m5-cta"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tq-rec-7656-video-instagram-reels-video",
+  "overlays": [
+    {
+      "beatId": "abertura",
+      "text": "Marca Salao"
+    },
+    {
+      "beatId": "demonstracao",
+      "text": "Demonstracao"
+    },
+    {
+      "beatId": "fecho",
+      "text": "Conheca o sistema"
+    }
+  ]
+}

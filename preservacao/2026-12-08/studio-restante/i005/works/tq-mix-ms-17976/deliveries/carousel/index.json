@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "requestId": "tq-mix-ms-17976-carrossel",
+  "lastAttempt": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/carousel-manifest.json",
+    "attemptId": "att-44d555ccdce5"
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/carousel-manifest.json",
+    "cardCount": 3,
+    "attemptId": "att-44d555ccdce5"
+  }
+}

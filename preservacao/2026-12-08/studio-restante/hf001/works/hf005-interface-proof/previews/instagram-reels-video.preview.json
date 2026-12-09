@@ -1,0 +1,61 @@
+{
+  "profileId": "instagram-reels-video",
+  "previewFingerprint": "7eafa55b15407e7a3b8bfd78758c63f7be209e981708208fc58946098ffe5959",
+  "modality": "motion",
+  "file": "instagram-reels-video-7eafa55b1540.mp4",
+  "url": "/preview-media?work=hf005-interface-proof&file=instagram-reels-video-7eafa55b1540.mp4",
+  "width": 540,
+  "height": 960,
+  "sourceOutputWidth": 1080,
+  "sourceOutputHeight": 1920,
+  "fps": 30,
+  "durationMs": 14000,
+  "bytes": 228282,
+  "sha256": "c1098e2e4e3b32d0a40dc9189ca0c0cc606e9a9bbb29feb5e496bd4d29bfa6f1",
+  "framings": {
+    "abertura": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    },
+    "demonstracao": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    },
+    "fecho": {
+      "mode": "fit",
+      "centerX": 0.5,
+      "centerY": 0.5,
+      "zoomPercent": 100,
+      "sourceWidth": 540,
+      "sourceHeight": 960,
+      "outputWidth": 540,
+      "outputHeight": 960,
+      "cropX": 0,
+      "cropY": 0,
+      "cropWidth": 540,
+      "cropHeight": 960
+    }
+  },
+  "updatedAt": "2026-11-28T00:59:16Z",
+  "jobId": "prev-9684e69e2d9a"
+}

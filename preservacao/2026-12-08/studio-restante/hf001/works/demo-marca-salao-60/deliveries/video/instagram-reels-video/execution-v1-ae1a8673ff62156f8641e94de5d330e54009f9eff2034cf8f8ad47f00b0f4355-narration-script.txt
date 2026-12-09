@@ -1,0 +1,8 @@
+Roteiro de narracao - execution-v1-ae1a8673ff62156f8641e94de5d330e54009f9eff2034cf8f8ad47f00b0f4355
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:04,000] cena-abertura
+Narracao 1
+
+[00:00:04,000 --> 00:00:08,000] cena-prova
+Narracao 2

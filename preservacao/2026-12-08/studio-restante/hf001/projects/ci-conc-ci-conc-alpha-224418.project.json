@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ci-conc-ci-conc-alpha-224418",
+  "name": "CI Concurrency ci-conc-alpha-224418",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "marca-salao",
+  "assetRoot": ".workspace/studio/works/ci-conc-alpha-224418/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video"
+  ]
+}

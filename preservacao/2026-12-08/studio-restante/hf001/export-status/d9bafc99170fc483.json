@@ -1,0 +1,48 @@
+{
+  "jobId": "606375a2d7b4",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/demo-marca-salao-30/deliveries/video",
+  "workId": "demo-marca-salao-30",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "demo-marca-salao-30-video",
+    "outputDir": ".workspace/studio/works/demo-marca-salao-30/deliveries/video",
+    "index": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "demo-marca-salao-30-video-instagram-reels-video",
+        "packageId": "execution-v1-5223bbbd43456ec2321d423c8f3648217f0b68a5e4e402bab25726a009b97318",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/instagram-reels-video/execution-v1-5223bbbd43456ec2321d423c8f3648217f0b68a5e4e402bab25726a009b97318-primary-output.mp4",
+          "narration": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/instagram-reels-video/execution-v1-5223bbbd43456ec2321d423c8f3648217f0b68a5e4e402bab25726a009b97318-narration-script.txt",
+          "manifest": ".workspace/studio/works/demo-marca-salao-30/deliveries/video/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-11-28T02:44:12Z",
+  "finishedAt": "2026-11-28T02:44:53Z"
+}

@@ -1,0 +1,25 @@
+{
+  "jobId": "1660e98c4b57",
+  "kind": "carousel",
+  "profile": "instagram-feed-image-square",
+  "outputDir": ".workspace/studio/works/t-plan-e2e/deliveries/carousel",
+  "workId": "t-plan-e2e",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "t-plan-e2e-carrossel",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/studio/works/t-plan-e2e/deliveries/carousel",
+    "manifest": ".workspace/studio/works/t-plan-e2e/deliveries/carousel/carousel-manifest.json",
+    "index": ".workspace/studio/works/t-plan-e2e/deliveries/carousel/index.json",
+    "cards": [
+      "01-c-passo.jpg",
+      "02-c-capa.jpg"
+    ],
+    "zip": ".workspace/studio/works/t-plan-e2e/deliveries/carousel/carousel.zip"
+  },
+  "startedAt": "2026-11-28T21:50:41Z",
+  "finishedAt": "2026-11-28T21:50:42Z"
+}

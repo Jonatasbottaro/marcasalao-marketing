@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-multitrack-hub-2-video",
+  "project": "platform/examples/projects/multitrack-hub-social.project.json",
+  "title": "Multitrack Hub - reel social de demonstracao",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "demo-multitrack-hub-2-estilo",
+    "title": {
+      "textColor": "#F1F5F9",
+      "outlineColor": "#090D16",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "tela-abertura",
+      "path": ".workspace/studio/works/demo-multitrack-hub-2/media/tela-abertura.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "tela-demo",
+      "path": ".workspace/studio/works/demo-multitrack-hub-2/media/tela-demo.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/demo-multitrack-hub-2/media/agenda.png",
+      "type": "image",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "abertura",
+      "durationMs": 4000,
+      "mediaId": "agenda",
+      "caption": "Conheca o Multitrack Hub",
+      "narration": "Abertura tecnica do reel de demonstracao.",
+      "title": "Multitrack Hub",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "demonstracao",
+      "durationMs": 6000,
+      "mediaId": "tela-demo",
+      "caption": "Rateios em funcionamento",
+      "narration": "Demonstracao tecnica do quadro central.",
+      "title": "Demonstracao",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "slow-zoom"
+    },
+    {
+      "id": "fecho",
+      "durationMs": 4000,
+      "mediaId": "tela-abertura",
+      "caption": "Acesse o link na bio",
+      "narration": "Chamada tecnica final para conhecer o sistema.",
+      "title": "Conheca o sistema",
+      "narrativeFunction": "cta",
+      "motionIntent": "none"
+    }
+  ]
+}

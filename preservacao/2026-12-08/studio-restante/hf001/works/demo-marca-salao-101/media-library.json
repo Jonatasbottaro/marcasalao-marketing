@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-101",
+  "updatedAt": "2026-11-28T04:14:12Z",
+  "assets": [
+    {
+      "id": "tela-abertura",
+      "name": "tela-abertura.png",
+      "category": "other",
+      "createdAt": "2026-11-28T04:14:06Z",
+      "versions": [
+        {
+          "versionId": "v-099069bd47",
+          "path": ".workspace/studio/works/demo-marca-salao-101/media/tela-abertura.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T04:14:06Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "5e200d3ce144e27e25dd4032ecd9252d770584c6572c15054c6a76aae34532c2",
+          "bytes": 9725,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-099069bd47"
+    },
+    {
+      "id": "tela-demo",
+      "name": "tela-demo.png",
+      "category": "other",
+      "createdAt": "2026-11-28T04:14:07Z",
+      "versions": [
+        {
+          "versionId": "v-4883a0f3a3",
+          "path": ".workspace/studio/works/demo-marca-salao-101/media/tela-demo.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T04:14:07Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "f06f1ffef110a8643685552bf9c5cad3752e1e49550ab71fd5ccdb91e02f0926",
+          "bytes": 10217,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-4883a0f3a3"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-11-28T04:14:06Z",
+      "versions": [
+        {
+          "versionId": "v-bbb289712b",
+          "path": ".workspace/studio/works/demo-marca-salao-101/media/agenda.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T04:14:06Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        },
+        {
+          "versionId": "v-64b96d94c2",
+          "path": ".workspace/studio/works/demo-marca-salao-101/media/library/agenda/v-64b96d94c2.png",
+          "sha256": "add7b64cdf9e86061915ed2bb1bcf5934c32b1269c1b842c6c4d6a4eeb5834fb",
+          "bytes": 4225,
+          "width": 540,
+          "height": 960,
+          "format": "png",
+          "kind": "image",
+          "origin": "imported-manual",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-11-28T04:14:12Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": {
+            "provider": "manual",
+            "model": null,
+            "prompt": null,
+            "params": {
+              "fileName": "teste.png",
+              "originDetail": null
+            },
+            "anchor": null,
+            "resultSha256": "add7b64cdf9e86061915ed2bb1bcf5934c32b1269c1b842c6c4d6a4eeb5834fb"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-64b96d94c2"
+    }
+  ],
+  "anchors": [],
+  "requests": [],
+  "selections": [
+    {
+      "targetKind": "video_scene",
+      "targetId": "abertura",
+      "assetId": "agenda",
+      "versionId": "v-64b96d94c2",
+      "requestId": null,
+      "candidateId": null,
+      "selectedAt": "2026-11-28T04:14:12Z"
+    },
+    {
+      "targetKind": "carousel_card",
+      "targetId": "conteudo",
+      "assetId": "agenda",
+      "versionId": "v-64b96d94c2",
+      "requestId": null,
+      "candidateId": null,
+      "selectedAt": "2026-11-28T04:14:12Z"
+    }
+  ]
+}

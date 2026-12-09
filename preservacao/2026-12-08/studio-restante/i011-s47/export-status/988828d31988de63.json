@@ -1,0 +1,19 @@
+{
+  "jobId": "att-51dec5772937",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i005-stranded-7688/deliveries/video",
+  "workId": "i005-stranded-7688",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "status": "completed"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-03T10:59:43Z"
+}

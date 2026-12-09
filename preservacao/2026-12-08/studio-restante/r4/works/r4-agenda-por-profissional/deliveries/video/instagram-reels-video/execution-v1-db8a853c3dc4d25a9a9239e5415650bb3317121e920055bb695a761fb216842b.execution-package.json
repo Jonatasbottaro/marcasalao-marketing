@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+  "projectId": "marca-salao",
+  "compositionId": "r4-agenda-por-profissional-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "r4-agenda-por-profissional-video-instagram-reels-video-beats",
+  "output": {
+    "profileId": "instagram-reels-video",
+    "mediaKind": "video",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "rendererAdapter": "undecided",
+    "durationMs": 25000
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "beatId": "r4-c1-hook",
+      "sceneIds": [
+        "r4-c1-hook"
+      ],
+      "startMs": 0,
+      "durationMs": 5000,
+      "endMs": 5000,
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "transitionIn": "none",
+      "transitionOut": "cut",
+      "onScreenText": "A agenda do salão organizada por quem atende",
+      "narrationText": "Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?"
+    },
+    {
+      "order": 2,
+      "beatId": "r4-c2-filtro-profissional",
+      "sceneIds": [
+        "r4-c2-filtro-profissional"
+      ],
+      "startMs": 5000,
+      "durationMs": 6000,
+      "endMs": 11000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Ambiente de demonstração — Studio Bella",
+      "narrationText": "No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado."
+    },
+    {
+      "order": 3,
+      "beatId": "r4-c3-recortes",
+      "sceneIds": [
+        "r4-c3-recortes"
+      ],
+      "startMs": 11000,
+      "durationMs": 5000,
+      "endMs": 16000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Três recortes para achar o atendimento",
+      "narrationText": "Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte."
+    },
+    {
+      "order": 4,
+      "beatId": "r4-c4-cartoes",
+      "sceneIds": [
+        "r4-c4-cartoes"
+      ],
+      "startMs": 16000,
+      "durationMs": 4000,
+      "endMs": 20000,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Horário, serviço e status do atendimento",
+      "narrationText": "Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído."
+    },
+    {
+      "order": 5,
+      "beatId": "r4-c5-cta",
+      "sceneIds": [
+        "r4-c5-cta"
+      ],
+      "startMs": 20000,
+      "durationMs": 5000,
+      "endMs": 25000,
+      "narrativeFunction": "cta",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "fade",
+      "onScreenText": "marcasalao.com.br",
+      "narrationText": "Conheça o Marca Salão em marcasalao.com.br."
+    }
+  ],
+  "expectedArtifacts": [
+    {
+      "id": "primary-output",
+      "kind": "primary-output",
+      "required": true,
+      "logicalName": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output",
+      "contentType": "video"
+    },
+    {
+      "id": "captions",
+      "kind": "captions",
+      "required": true,
+      "logicalName": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-captions.srt",
+      "contentType": "text/srt"
+    },
+    {
+      "id": "narration-script",
+      "kind": "narration-script",
+      "required": true,
+      "logicalName": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-narration-script.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "execution-report",
+      "kind": "execution-report",
+      "required": true,
+      "logicalName": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-execution-report.json",
+      "contentType": "application/json"
+    }
+  ],
+  "source": {
+    "projectId": "marca-salao",
+    "compositionId": "r4-agenda-por-profissional-video-instagram-reels-video",
+    "outputPlanId": "instagram-reels-video",
+    "beatPlanId": "r4-agenda-por-profissional-video-instagram-reels-video-beats",
+    "projectSchemaVersion": 1,
+    "compositionSchemaVersion": 1,
+    "outputPlanSchemaVersion": 1,
+    "beatPlanSchemaVersion": 1
+  }
+}

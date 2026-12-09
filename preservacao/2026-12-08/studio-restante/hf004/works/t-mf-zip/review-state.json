@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-zip",
+  "exportsSeq": 3,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-9aa7107a",
+          "seq": 1,
+          "exportedAt": "2026-11-30T04:40:58Z",
+          "jobId": "8c14cd082931",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "t-mf-zip-video-instagram-reels-video",
+          "packageId": "execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats",
+          "manifestPath": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "7c1b1d38517e9b84e6124a94456477da8993f82bb86056d82a2879856999ae4e",
+          "artifactsFingerprint": "9aa7107a0ecf2f2bf033593d230ca58d9b4dd5f23b9666b6fe03093c9a7aed7e",
+          "draftFingerprint": "df64a9338a10bf2001367bf5aada331ff9c9d65d87af9bededf6ba4998a60a46",
+          "requestSha256": "075c94a93854bcfae33cd68ccbf990d433d4515dcf4e76d1d262d3a4f24366f9",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-zip-video",
+            "project": ".workspace/studio/projects/t-mf-proj.project.json",
+            "title": "Trabalho multiformato",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "youtube-video-horizontal"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "t-mf-zip-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-abertura",
+                "durationMs": 4000,
+                "mediaId": "abertura",
+                "caption": "Legenda de prova do quadro horizontal",
+                "narration": "Narracao 1",
+                "title": "TITULO HORIZONTAL DE PROVA",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "cena-prova",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Segunda legenda de prova",
+                "narration": "Narracao 2",
+                "title": "Agenda do dia",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "bytes": 10185,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "ffmpeg"
+          },
+          "sourceCuts": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-primary-output.mp4",
+              "sha256": "af5114291b7b36a8fd3ace652c7e4df7a814fe4f71b5d7c9b59ee868f128a4f2",
+              "bytes": 156065
+            },
+            "srt": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-captions.srt",
+              "sha256": "b40ad7ef31ac592a5ff29f9ea9550a076cf11396a11152c4bc35f0fcff404ef7",
+              "bytes": 128
+            },
+            "narration": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-narration-script.txt",
+              "sha256": "a466ad2a0173fa4e321eeade6ae06f88bebde6f459066b0a0dbae61300ab87fe",
+              "bytes": 335
+            },
+            "report": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats-execution-report.json",
+              "sha256": "940ad3a036c108935af755042b4d7f3f09cc50912c28ecb80815edde6acbc7d7",
+              "bytes": 7826
+            },
+            "package": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/instagram-reels-video/execution-t-mf-proj-t-mf-zip-video-instagram-reels-video-instagram-reels-video-t-mf-zip-video-instagram-reels-video-beats.execution-package.json",
+              "sha256": "e0423d4c638aaef2e1236901a6ad055d09b36299454ca80791dbc7aef98f9eb7",
+              "bytes": 2974
+            }
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-fc1d7e075c",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "video-instagram-reels-video-v1-9aa7107a",
+          "draftFingerprint": "df64a9338a10bf2001367bf5aada331ff9c9d65d87af9bededf6ba4998a60a46",
+          "artifactsFingerprint": "9aa7107a0ecf2f2bf033593d230ca58d9b4dd5f23b9666b6fe03093c9a7aed7e",
+          "decidedAt": "2026-11-30T04:41:04Z",
+          "note": ""
+        }
+      ]
+    },
+    "video:youtube-video-horizontal": {
+      "modality": "video",
+      "profileId": "youtube-video-horizontal",
+      "versions": [
+        {
+          "deliveryVersionId": "video-youtube-video-horizontal-v2-f250af38",
+          "seq": 2,
+          "exportedAt": "2026-11-30T04:40:58Z",
+          "jobId": "8c14cd082931",
+          "modality": "video",
+          "profileId": "youtube-video-horizontal",
+          "caseId": "t-mf-zip-video-youtube-video-horizontal",
+          "packageId": "execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1",
+          "manifestPath": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/delivery-manifest.json",
+          "manifestSha256": "035bfaa0a51bf7616bc9c6549b68175ead3a3fd465761a15074f7381e7687ded",
+          "artifactsFingerprint": "f250af38d76c1893623bfd390066b0a36b8b9e6f9ca8fa890b49d4ef3f83c47b",
+          "draftFingerprint": "df64a9338a10bf2001367bf5aada331ff9c9d65d87af9bededf6ba4998a60a46",
+          "requestSha256": "075c94a93854bcfae33cd68ccbf990d433d4515dcf4e76d1d262d3a4f24366f9",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-zip-video",
+            "project": ".workspace/studio/projects/t-mf-proj.project.json",
+            "title": "Trabalho multiformato",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "youtube-video-horizontal"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "t-mf-zip-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-abertura",
+                "durationMs": 4000,
+                "mediaId": "abertura",
+                "caption": "Legenda de prova do quadro horizontal",
+                "narration": "Narracao 1",
+                "title": "TITULO HORIZONTAL DE PROVA",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "cena-prova",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Segunda legenda de prova",
+                "narration": "Narracao 2",
+                "title": "Agenda do dia",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "bytes": 10185,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "ffmpeg"
+          },
+          "sourceCuts": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "cena-abertura",
+              "assetId": "asset-abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "cena-prova",
+              "assetId": "asset-agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-primary-output.mp4",
+              "sha256": "503444ec71d32f3523982d1ec294df3578b8021fcf62a3096ac101e3baa721c0",
+              "bytes": 96467
+            },
+            "srt": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-captions.srt",
+              "sha256": "b40ad7ef31ac592a5ff29f9ea9550a076cf11396a11152c4bc35f0fcff404ef7",
+              "bytes": 128
+            },
+            "narration": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-narration-script.txt",
+              "sha256": "85e4d4ea2fe557045bd06ffd81d77b503a56aa959b5accf2c0223e3972c45422",
+              "bytes": 291
+            },
+            "report": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1-execution-report.json",
+              "sha256": "4189c7838b7d15a35540fb2c1e3f374a571d96b0a4fa109d7eb2acec2f531d58",
+              "bytes": 7396
+            },
+            "package": {
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/video/youtube-video-horizontal/execution-v1-d431d5fdc17f15c283d33c7a8f24134246b4a86e92da3e5e95db352c49659cc1.execution-package.json",
+              "sha256": "a0e78494c83afb171ae424ae4c0ba0847577d3d70941f21e12fe5221140f1d95",
+              "bytes": 2810
+            }
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-bc327ceac3",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "video-youtube-video-horizontal-v2-f250af38",
+          "draftFingerprint": "df64a9338a10bf2001367bf5aada331ff9c9d65d87af9bededf6ba4998a60a46",
+          "artifactsFingerprint": "f250af38d76c1893623bfd390066b0a36b8b9e6f9ca8fa890b49d4ef3f83c47b",
+          "decidedAt": "2026-11-30T04:41:05Z",
+          "note": ""
+        }
+      ]
+    },
+    "carousel:instagram-feed-image-portrait": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-portrait",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-portrait-v3-cff1f82d",
+          "seq": 3,
+          "exportedAt": "2026-11-30T04:41:01Z",
+          "jobId": "0cecbee43a50",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-portrait",
+          "requestId": "t-mf-zip-carrossel",
+          "manifestPath": ".workspace/studio/works/t-mf-zip/deliveries/carousel/carousel-manifest.json",
+          "manifestSha256": "8db698f741f2fe28b1a42c6288b807cb4381923d05d3e3de7a3c0b815ac8a284",
+          "artifactsFingerprint": "cff1f82d783b62d4a9372b65a2a87e1b790de6d3a07141946f86493bf3f772be",
+          "draftFingerprint": "c6681ea3672e148233b65b98598e9108e6f58ad0e375df06a830543eb90804bb",
+          "requestSha256": "207ded62cd5898198dd021f25777b5149cab547bd5ec5ddfe7fd51ebe51c1773",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-mf-zip-carrossel",
+            "project": ".workspace/studio/projects/t-mf-proj.project.json",
+            "profile": "instagram-feed-image-portrait",
+            "title": "Trabalho multiformato — Carrossel",
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Capa multiformato",
+                "body": "Subtitulo direto",
+                "mediaId": "abertura"
+              },
+              {
+                "id": "conteudo",
+                "title": "Conteudo",
+                "body": "Texto de apoio do card",
+                "mediaId": "agenda"
+              },
+              {
+                "id": "fechamento",
+                "title": "Saiba mais",
+                "body": "Confira na descricao"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-mf-zip/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "95e2e92cc6de37dfb901c039965e2304f102424c8cd084b5bc7cc64af6357595",
+              "bytes": 10185,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-mf-zip/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/carousel/01-capa.jpg",
+              "sha256": "784002811858f83fa960e12a20277c63c98cf895c2465073a5d05dfa515e399a",
+              "bytes": 89036
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/carousel/02-conteudo.jpg",
+              "sha256": "066c034acba3a3aa3fbad07a1225ef908356ba2a3b5e8b64c2373c5a3d50f926",
+              "bytes": 76052
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/studio/works/t-mf-zip/deliveries/carousel/03-fechamento.jpg",
+              "sha256": "78ae02b81143bcfe075aa542521d933b7750c62d7dcd4975347e99ddcf640dd2",
+              "bytes": 40268
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/studio/works/t-mf-zip/deliveries/carousel/carousel.zip",
+            "bytes": 111979,
+            "sha256": "6e4b87240f6d886471b639365daa65e1ff5de765d6792262709537db3872b4f2"
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-315ead3c9e",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "carousel-instagram-feed-image-portrait-v3-cff1f82d",
+          "draftFingerprint": "c6681ea3672e148233b65b98598e9108e6f58ad0e375df06a830543eb90804bb",
+          "artifactsFingerprint": "cff1f82d783b62d4a9372b65a2a87e1b790de6d3a07141946f86493bf3f772be",
+          "decidedAt": "2026-11-30T04:41:05Z",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "channels": {
+    "instagram-reels-video": {
+      "profileId": "instagram-reels-video",
+      "decisions": [
+        {
+          "decisionId": "cdec-b5a0c5fc8e",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "copySha256": "93e5f0a04cf1bc095c54d2929ef692b46897131f7eb669e936c6abdac7f7c25c",
+          "decidedAt": "2026-11-30T04:41:02Z",
+          "note": ""
+        }
+      ]
+    },
+    "youtube-video-horizontal": {
+      "profileId": "youtube-video-horizontal",
+      "decisions": [
+        {
+          "decisionId": "cdec-3a8c426f91",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "copySha256": "02d579f2396c3053ac3bc5f0943d964d292e19ae41b806c7a761e2b75ecb233e",
+          "decidedAt": "2026-11-30T04:41:03Z",
+          "note": ""
+        },
+        {
+          "decisionId": "cdec-3fc92c1533",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "copySha256": "de30574d1c96f97c711a4147f81ca2b3253d4f4e3d5beb84e0de264a7743f2e3",
+          "decidedAt": "2026-11-30T04:41:06Z",
+          "note": ""
+        }
+      ]
+    },
+    "instagram-feed-image-portrait": {
+      "profileId": "instagram-feed-image-portrait",
+      "decisions": [
+        {
+          "decisionId": "cdec-7d672b64e9",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "copySha256": "1b28b52aa6b2b0ccf64d37e0ce657768ab2908fa18f05f89041c743af1d6b8d8",
+          "decidedAt": "2026-11-30T04:41:03Z",
+          "note": ""
+        }
+      ]
+    }
+  }
+}

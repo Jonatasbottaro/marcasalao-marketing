@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-rc-test-importacao-mp4-em-b",
+  "updatedAt": "2026-11-30T11:52:29Z",
+  "assets": [
+    {
+      "id": "abertura",
+      "name": "abertura.png",
+      "category": "other",
+      "createdAt": "2026-11-30T11:52:18Z",
+      "versions": [
+        {
+          "versionId": "v-0004657c19",
+          "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/abertura.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-11-30T11:52:18Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "297e0d423569084d6b81f5d809fc0446ed102019308e14ff5423c788930b466d",
+          "bytes": 10332,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-0004657c19"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-11-30T11:52:18Z",
+      "versions": [
+        {
+          "versionId": "v-4eb6755b99",
+          "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/agenda.png",
+          "origin": "studio-work",
+          "license": "pending",
+          "simulated": false,
+          "createdAt": "2026-11-30T11:52:18Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-4eb6755b99"
+    },
+    {
+      "id": "gravacao",
+      "name": "gravacao.mp4",
+      "category": "other",
+      "createdAt": "2026-11-30T11:52:29Z",
+      "versions": [
+        {
+          "versionId": "v-c8b840eb04",
+          "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/library/gravacao/v-c8b840eb04.mp4",
+          "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+          "bytes": 35486,
+          "width": 1080,
+          "height": 1920,
+          "format": "mp4",
+          "kind": "video",
+          "codec": "h264",
+          "durationSeconds": 12.0,
+          "origin": "imported-manual",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-30T11:52:29Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": {
+            "provider": "import-video",
+            "model": null,
+            "prompt": null,
+            "params": {
+              "fileName": "gravacao.mp4"
+            },
+            "anchor": null,
+            "resultSha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585"
+          },
+          "missing": false
+        },
+        {
+          "versionId": "v-0987be5d42",
+          "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/library/gravacao/v-0987be5d42.mp4",
+          "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+          "bytes": 35486,
+          "width": 1080,
+          "height": 1920,
+          "format": "mp4",
+          "kind": "video",
+          "codec": "h264",
+          "durationSeconds": 12.0,
+          "origin": "imported-manual",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-30T11:52:29Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": {
+            "provider": "import-video",
+            "model": null,
+            "prompt": null,
+            "params": {
+              "fileName": "gravacao.mp4"
+            },
+            "anchor": null,
+            "resultSha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585"
+          },
+          "missing": false
+        }
+      ],
+      "selectedVersionId": "v-c8b840eb04"
+    }
+  ],
+  "anchors": [],
+  "requests": [],
+  "selections": []
+}

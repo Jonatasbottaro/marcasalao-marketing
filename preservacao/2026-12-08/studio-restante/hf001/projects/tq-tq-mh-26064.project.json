@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-tq-mh-26064",
+  "name": "Projeto tq-mh-26064",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "multitrack-hub",
+  "assetRoot": ".workspace/studio/works/tq-mh-26064/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal",
+    "instagram-feed-image-square",
+    "instagram-feed-image-portrait"
+  ]
+}

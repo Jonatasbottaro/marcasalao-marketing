@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "adapter": "local-pipeline-render",
+  "status": "completed",
+  "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+  "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+  "projectId": "marca-salao",
+  "compositionId": "r4-agenda-por-profissional-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "r4-agenda-por-profissional-video-instagram-reels-video-beats",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "durationMs": 25000
+  },
+  "inspection": {
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "pixFmt": "yuv420p",
+    "duration": 25.0
+  },
+  "captions": {
+    "mode": "clean",
+    "burned": false,
+    "blocks": 0,
+    "valid": true
+  },
+  "assets": [
+    {
+      "beatId": "r4-c1-hook",
+      "assetId": "asset-00-r4-m1-hook",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/00-r4-m1-hook.mp4",
+      "bytes": 33321,
+      "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": 5.0,
+      "framing": null
+    },
+    {
+      "beatId": "r4-c2-filtro-profissional",
+      "assetId": "asset-01-r4-m2-agenda-filtro",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/01-r4-m2-agenda-filtro.mp4",
+      "bytes": 140997,
+      "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": 6.0,
+      "framing": null
+    },
+    {
+      "beatId": "r4-c3-recortes",
+      "assetId": "asset-02-r4-m3-recortes",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/02-r4-m3-recortes.mp4",
+      "bytes": 56431,
+      "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": 5.0,
+      "framing": null
+    },
+    {
+      "beatId": "r4-c4-cartoes",
+      "assetId": "asset-03-r4-m4-cartoes",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/03-r4-m4-cartoes.mp4",
+      "bytes": 91973,
+      "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": 4.0,
+      "framing": null
+    },
+    {
+      "beatId": "r4-c5-cta",
+      "assetId": "asset-04-r4-m5-cta",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/04-r4-m5-cta.mp4",
+      "bytes": 135002,
+      "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "width": 1080,
+      "height": 1920,
+      "durationSeconds": 5.0,
+      "framing": null
+    }
+  ],
+  "sourceCuts": [
+    {
+      "beatId": "r4-c1-hook",
+      "assetId": "asset-00-r4-m1-hook",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/00-r4-m1-hook.mp4",
+      "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "r4-c2-filtro-profissional",
+      "assetId": "asset-01-r4-m2-agenda-filtro",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/01-r4-m2-agenda-filtro.mp4",
+      "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "r4-c3-recortes",
+      "assetId": "asset-02-r4-m3-recortes",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/02-r4-m3-recortes.mp4",
+      "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "r4-c4-cartoes",
+      "assetId": "asset-03-r4-m4-cartoes",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/03-r4-m4-cartoes.mp4",
+      "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    },
+    {
+      "beatId": "r4-c5-cta",
+      "assetId": "asset-04-r4-m5-cta",
+      "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/04-r4-m5-cta.mp4",
+      "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+      "durationMs": 5000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 5000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1080,
+        "sourceHeight": 1920,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1080,
+        "cropHeight": 1920
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "package",
+      "kind": "execution-package",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b.execution-package.json",
+      "sha256": "e5f7c3758bcaea51e313d86159203ca90a7d1c25d1a21661f00f523469dd7d08",
+      "bytes": 4671
+    },
+    {
+      "id": "video",
+      "kind": "primary-output",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4",
+      "sha256": "185524eca00eb6da55367e5283d0778fa4f83f7c6f1b5ec7b745b4f57ef0a2b5",
+      "bytes": 497645
+    },
+    {
+      "id": "narration",
+      "kind": "narration-script",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-narration-script.txt",
+      "sha256": "21ca5637615ff77a869213e4b99603d08fa44ab7f6406c44a608a838c26f81df",
+      "bytes": 1028
+    },
+    {
+      "id": "textOverlayPlan",
+      "kind": "text-overlay-plan",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-text-overlay-plan.json",
+      "sha256": "8aba9ec956a60fbeb5ceacd2adc013689cc91cd0b8d0ab217ed8a25ea022ca04",
+      "bytes": 564
+    },
+    {
+      "id": "visualStyle",
+      "styleId": "r4-agenda-por-profissional-estilo",
+      "kind": "visual-style",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-visual-style.json",
+      "sha256": "bd8d31707543660d2c116c2a2d53fe348ac6a070af2ca048c00ba3dcc0e28a1a",
+      "bytes": 216
+    },
+    {
+      "id": "assetManifest",
+      "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+      "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+      "assetCount": 5,
+      "kind": "asset-manifest",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-asset-manifest.json",
+      "sha256": "4b4b95e1285ac800ffc64e71179798d2588db24d02e8d637981a8060c2a09067",
+      "bytes": 3626
+    }
+  ],
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "command": "python tools/render_pipeline.py --case .workspace/tmp/produce-video-w7lbbl23/instagram-reels-video/case.pipeline.json --asset-manifest .workspace/tmp/produce-video-w7lbbl23/instagram-reels-video/asset-manifest.json --output-dir .workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video --text-overlays .workspace/tmp/produce-video-w7lbbl23/instagram-reels-video/text-overlays.json --visual-style .workspace/tmp/produce-video-w7lbbl23/instagram-reels-video/visual-style.json --clean",
+  "visualStyleId": "r4-agenda-por-profissional-estilo",
+  "textOverlays": [
+    {
+      "beatId": "r4-c1-hook",
+      "text": "Cada profissional, sua semana",
+      "startMs": 0,
+      "endMs": 5000
+    },
+    {
+      "beatId": "r4-c2-filtro-profissional",
+      "text": "Filtre por profissional",
+      "startMs": 5000,
+      "endMs": 11000
+    },
+    {
+      "beatId": "r4-c3-recortes",
+      "text": "Busca, profissional e status",
+      "startMs": 11000,
+      "endMs": 16000
+    },
+    {
+      "beatId": "r4-c4-cartoes",
+      "text": "O dia a dia em um cartão",
+      "startMs": 16000,
+      "endMs": 20000
+    },
+    {
+      "beatId": "r4-c5-cta",
+      "text": "Conheça o Marca Salão",
+      "startMs": 20000,
+      "endMs": 25000
+    }
+  ],
+  "assetManifest": {
+    "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+    "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+    "assetCount": 5,
+    "bindingCount": 5,
+    "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-asset-manifest.json",
+    "sha256": "4b4b95e1285ac800ffc64e71179798d2588db24d02e8d637981a8060c2a09067",
+    "bytes": 3626
+  }
+}

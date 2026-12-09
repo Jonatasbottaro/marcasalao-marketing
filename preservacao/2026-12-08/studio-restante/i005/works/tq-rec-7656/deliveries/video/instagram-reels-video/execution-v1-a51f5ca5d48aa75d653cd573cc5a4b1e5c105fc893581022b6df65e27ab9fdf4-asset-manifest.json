@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tq-rec-7656-video-instagram-reels-video",
+  "packageId": "execution-v1-a51f5ca5d48aa75d653cd573cc5a4b1e5c105fc893581022b6df65e27ab9fdf4",
+  "assets": [
+    {
+      "id": "asset-03-clip-v1",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-1717a4ac625e/frozen/media/03-clip-v1.mp4",
+      "bytes": 5625,
+      "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "asset-01-tela-demo",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-1717a4ac625e/frozen/media/01-tela-demo.png",
+      "bytes": 9037,
+      "sha256": "ab9dad17b581a499de7e8680afe431db4df689605ff3ce8088e9b478df153ccb",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "asset-00-tela-abertura",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-1717a4ac625e/frozen/media/00-tela-abertura.png",
+      "bytes": 9818,
+      "sha256": "16abcbe54fee8aff2cbb41c3f3d16430738d1a28f15170b71029ed20df5aa86a",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-03-clip-v1",
+      "sourceStartMs": 300,
+      "framing": {
+        "centerX": 0.75,
+        "centerY": 0.5,
+        "zoomPercent": 140
+      }
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-01-tela-demo"
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-00-tela-abertura"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "jobId": "91851b8ae9c4",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/demo-marca-salao-54/deliveries/video",
+  "workId": "demo-marca-salao-54",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "demo-marca-salao-54-video",
+    "outputDir": ".workspace/studio/works/demo-marca-salao-54/deliveries/video",
+    "index": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "demo-marca-salao-54-video-instagram-reels-video",
+        "packageId": "execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d.execution-package.json",
+          "video": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-primary-output.mp4",
+          "srt": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-captions.srt",
+          "narration": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-narration-script.txt",
+          "report": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-execution-report.json",
+          "manifest": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-text-overlay-plan.json",
+          "visualStyle": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-visual-style.json",
+          "assetManifest": ".workspace/studio/works/demo-marca-salao-54/deliveries/video/instagram-reels-video/execution-v1-77cd718c72f237df4461ae4bf004b37497b2b1da487bbd6dd286ecd0e8cfe03d-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 8.0
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-12-03T01:12:16Z",
+  "finishedAt": "2026-12-03T01:12:20Z"
+}

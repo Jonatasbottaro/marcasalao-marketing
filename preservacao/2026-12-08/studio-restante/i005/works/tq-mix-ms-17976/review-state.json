@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "workId": "tq-mix-ms-17976",
+  "exportsSeq": 3,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-78ed065b",
+          "seq": 1,
+          "exportedAt": "2026-12-02T19:59:45Z",
+          "jobId": "att-0314aec2be45",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "tq-mix-ms-17976-video-instagram-reels-video",
+          "packageId": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97",
+          "manifestPath": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "fad932106ee8f11a04eb9bcf725b32f00988023582e0cc114df46543b9d1ada0",
+          "artifactsFingerprint": "78ed065be0c66f507b25bc5d35bdc5f9f6ea4f3be54fe8592e01775a264ff974",
+          "draftFingerprint": "4a5b6def8b7dc0fcb45c1925b4020b988862fe5c5861cfd3190d8a52d741ebbc",
+          "requestSha256": "fc152f271f74d08454d463af327500f2117582e3e525d3d8cf73479d45336dd3",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "tq-mix-ms-17976-video",
+            "project": ".workspace/studio/projects/tq-tq-mix-ms-17976.project.json",
+            "title": "Marca Salao - reel social de demonstracao",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "youtube-video-horizontal"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "tq-mix-ms-17976-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "tela-abertura",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-abertura.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "tela-demo",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-demo.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "clip-1",
+                "type": "video",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/clip-v1.mp4",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "abertura",
+                "durationMs": 1200,
+                "mediaId": "clip-1",
+                "caption": "Conheca o Marca Salao",
+                "narration": "Abertura tecnica do reel de demonstracao.",
+                "title": "Marca Salao",
+                "narrativeFunction": "hook",
+                "motionIntent": "none",
+                "sourceStartMs": 300,
+                "framingByProfile": {
+                  "instagram-reels-video": {
+                    "centerX": 0.75,
+                    "centerY": 0.5,
+                    "zoomPercent": 140
+                  },
+                  "youtube-video-horizontal": {
+                    "centerX": 0.5,
+                    "centerY": 0.5,
+                    "zoomPercent": 100
+                  }
+                }
+              },
+              {
+                "id": "demonstracao",
+                "durationMs": 6000,
+                "mediaId": "tela-demo",
+                "caption": "Sistema em funcionamento",
+                "narration": "Demonstracao tecnica do quadro central.",
+                "title": "Demonstracao",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "fecho",
+                "durationMs": 4000,
+                "mediaId": "tela-abertura",
+                "caption": "Acesse o link da descricao",
+                "narration": "Chamada tecnica final para conhecer o sistema.",
+                "title": "Conheca o sistema",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "tela-abertura",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-abertura.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "bytes": 9639,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "tela-demo",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-demo.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "bytes": 9169,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "clip-1",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/clip-v1.mp4",
+              "type": "video",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "bytes": 5625,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": null,
+          "sourceCuts": [
+            {
+              "beatId": "abertura",
+              "assetId": "asset-03-clip-v1",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/03-clip-v1.mp4",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "durationMs": 1200,
+              "sourceStartMs": 300,
+              "sourceEndMs": 1500,
+              "framing": {
+                "mode": "fill",
+                "centerX": 0.75,
+                "centerY": 0.5,
+                "zoomPercent": 140,
+                "sourceWidth": 1280,
+                "sourceHeight": 720,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "baseWidth": 405,
+                "baseHeight": 720,
+                "cropX": 816,
+                "cropY": 104,
+                "cropWidth": 290,
+                "cropHeight": 514
+              }
+            },
+            {
+              "beatId": "demonstracao",
+              "assetId": "asset-01-tela-demo",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/01-tela-demo.png",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "durationMs": 6000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "fecho",
+              "assetId": "asset-00-tela-abertura",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/00-tela-abertura.png",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "abertura",
+              "assetId": "asset-03-clip-v1",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/03-clip-v1.mp4",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "sourceStartMs": 300,
+              "sourceEndMs": 1500,
+              "durationMs": 1200,
+              "framing": {
+                "mode": "fill",
+                "centerX": 0.75,
+                "centerY": 0.5,
+                "zoomPercent": 140,
+                "sourceWidth": 1280,
+                "sourceHeight": 720,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "baseWidth": 405,
+                "baseHeight": 720,
+                "cropX": 816,
+                "cropY": 104,
+                "cropWidth": 290,
+                "cropHeight": 514
+              }
+            },
+            {
+              "beatId": "demonstracao",
+              "assetId": "asset-01-tela-demo",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/01-tela-demo.png",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "durationMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "fecho",
+              "assetId": "asset-00-tela-abertura",
+              "path": ".workspace/tmp/queue-att-0314aec2be45/frozen/media/00-tela-abertura.png",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-primary-output.mp4",
+              "sha256": "59541a1412faa04dad44d0eec0dc76e2e6da889a0460441b121eee10398829f3",
+              "bytes": 760616
+            },
+            "srt": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-captions.srt",
+              "sha256": "bf2a7e3fdf25600cfeed94cff55371fedd607a2077827045168798f995319f8a",
+              "bytes": 172
+            },
+            "narration": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-narration-script.txt",
+              "sha256": "2d9ca48c023fab9cc4f9733fed26a7f56145cac7c87952ece4eca46ab03a2875",
+              "bytes": 434
+            },
+            "report": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-execution-report.json",
+              "sha256": "503fcbe61c632ec4e942dd50af771e325fb1b3057eecc8fea90f7e51c8cc04ff",
+              "bytes": 8919
+            },
+            "package": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/instagram-reels-video/execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97.execution-package.json",
+              "sha256": "cc49039452e79c1fd593054a17752a420a65a5dea738675b517c6a8d0e486577",
+              "bytes": 3263
+            }
+          }
+        }
+      ],
+      "decisions": []
+    },
+    "video:youtube-video-horizontal": {
+      "modality": "video",
+      "profileId": "youtube-video-horizontal",
+      "versions": [
+        {
+          "deliveryVersionId": "video-youtube-video-horizontal-v2-901bf637",
+          "seq": 2,
+          "exportedAt": "2026-12-02T19:59:56Z",
+          "jobId": "att-060080cc8f6d",
+          "modality": "video",
+          "profileId": "youtube-video-horizontal",
+          "caseId": "tq-mix-ms-17976-video-youtube-video-horizontal",
+          "packageId": "execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2",
+          "manifestPath": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/delivery-manifest.json",
+          "manifestSha256": "1122c300b32bf65b35b4a97b8a2181b016184467a4338d96e125dcb278027e4a",
+          "artifactsFingerprint": "901bf6374584564c47d5fcd42ce8812b5584c404ea25243b2a9a6b5b153abbd6",
+          "draftFingerprint": "f6391d80c02a8b56af3687c06f74324ce2cc76b8d613877e3695a71acd8de618",
+          "requestSha256": "fc152f271f74d08454d463af327500f2117582e3e525d3d8cf73479d45336dd3",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "tq-mix-ms-17976-video",
+            "project": ".workspace/studio/projects/tq-tq-mix-ms-17976.project.json",
+            "title": "Marca Salao - reel social de demonstracao",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "youtube-video-horizontal"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "tq-mix-ms-17976-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "tela-abertura",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-abertura.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "tela-demo",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-demo.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "clip-1",
+                "type": "video",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/clip-v1.mp4",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "abertura",
+                "durationMs": 1200,
+                "mediaId": "clip-1",
+                "caption": "Conheca o Marca Salao",
+                "narration": "Abertura tecnica do reel de demonstracao.",
+                "title": "Marca Salao",
+                "narrativeFunction": "hook",
+                "motionIntent": "none",
+                "sourceStartMs": 300,
+                "framingByProfile": {
+                  "instagram-reels-video": {
+                    "centerX": 0.75,
+                    "centerY": 0.5,
+                    "zoomPercent": 140
+                  },
+                  "youtube-video-horizontal": {
+                    "centerX": 0.5,
+                    "centerY": 0.5,
+                    "zoomPercent": 100
+                  }
+                }
+              },
+              {
+                "id": "demonstracao",
+                "durationMs": 6000,
+                "mediaId": "tela-demo",
+                "caption": "Sistema em funcionamento",
+                "narration": "Demonstracao tecnica do quadro central.",
+                "title": "Demonstracao",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "slow-zoom"
+              },
+              {
+                "id": "fecho",
+                "durationMs": 4000,
+                "mediaId": "tela-abertura",
+                "caption": "Acesse o link da descricao",
+                "narration": "Chamada tecnica final para conhecer o sistema.",
+                "title": "Conheca o sistema",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "tela-abertura",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-abertura.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "bytes": 9639,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "tela-demo",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/tela-demo.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "bytes": 9169,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "clip-1",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/clip-v1.mp4",
+              "type": "video",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "bytes": 5625,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": null,
+          "sourceCuts": [
+            {
+              "beatId": "abertura",
+              "assetId": "asset-03-clip-v1",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/03-clip-v1.mp4",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "durationMs": 1200,
+              "sourceStartMs": 300,
+              "sourceEndMs": 1500,
+              "framing": {
+                "mode": "fill",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1280,
+                "sourceHeight": 720,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "baseWidth": 1280,
+                "baseHeight": 720,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1280,
+                "cropHeight": 720
+              }
+            },
+            {
+              "beatId": "demonstracao",
+              "assetId": "asset-01-tela-demo",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/01-tela-demo.png",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "durationMs": 6000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "fecho",
+              "assetId": "asset-00-tela-abertura",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/00-tela-abertura.png",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "abertura",
+              "assetId": "asset-03-clip-v1",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/03-clip-v1.mp4",
+              "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+              "sourceStartMs": 300,
+              "sourceEndMs": 1500,
+              "durationMs": 1200,
+              "framing": {
+                "mode": "fill",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1280,
+                "sourceHeight": 720,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "baseWidth": 1280,
+                "baseHeight": 720,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1280,
+                "cropHeight": 720
+              }
+            },
+            {
+              "beatId": "demonstracao",
+              "assetId": "asset-01-tela-demo",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/01-tela-demo.png",
+              "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "durationMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            },
+            {
+              "beatId": "fecho",
+              "assetId": "asset-00-tela-abertura",
+              "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/00-tela-abertura.png",
+              "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 540,
+                "sourceHeight": 960,
+                "outputWidth": 1920,
+                "outputHeight": 1080,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 540,
+                "cropHeight": 960
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-primary-output.mp4",
+              "sha256": "917a0cd8f491f4c231d21b6e95f815ec28380951cf00bdc2439ef714c4606443",
+              "bytes": 392388
+            },
+            "srt": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-captions.srt",
+              "sha256": "bf2a7e3fdf25600cfeed94cff55371fedd607a2077827045168798f995319f8a",
+              "bytes": 172
+            },
+            "narration": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-narration-script.txt",
+              "sha256": "bc82271ea5a4260e87cbbab5b01cea56b498fdbc6c246257112d327e4406c1ae",
+              "bytes": 434
+            },
+            "report": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-execution-report.json",
+              "sha256": "77889d041165a967335f3d9c07ee8b113e34d604170a6e90a0b467dc40d29689",
+              "bytes": 8972
+            },
+            "package": {
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2.execution-package.json",
+              "sha256": "40907f576401f393e89fcedcb346ab3540c1bfc4c9c87126e28c81cfccdcc623",
+              "bytes": 3319
+            }
+          }
+        }
+      ],
+      "decisions": []
+    },
+    "carousel:instagram-feed-image-portrait": {
+      "modality": "carousel",
+      "profileId": "instagram-feed-image-portrait",
+      "versions": [
+        {
+          "deliveryVersionId": "carousel-instagram-feed-image-portrait-v3-2a8e3686",
+          "seq": 3,
+          "exportedAt": "2026-12-02T19:59:59Z",
+          "jobId": "att-44d555ccdce5",
+          "modality": "carousel",
+          "profileId": "instagram-feed-image-portrait",
+          "requestId": "tq-mix-ms-17976-carrossel",
+          "manifestPath": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/carousel-manifest.json",
+          "manifestSha256": "d9faad356b991071d576d7915853d5b8bfe3a150ab41cd762830e1a8d8f34198",
+          "artifactsFingerprint": "2a8e3686582c6147102d852a52a3f68297a362558db3f0ef976c5297c4ebee92",
+          "draftFingerprint": "b39750dd1b6cb53d9ff8d7d3576a87fad21d61940af54ccea746095e17a08bce",
+          "requestSha256": "7a2d9e4b2ecc19609a60737185da64da6db0b619506609a0833daa26b628b9f6",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "tq-mix-ms-17976-carrossel",
+            "project": ".workspace/studio/projects/tq-tq-mix-ms-17976.project.json",
+            "profile": "instagram-feed-image-portrait",
+            "title": "Carrossel Marca Salao",
+            "media": [
+              {
+                "id": "fundo-01",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/fundo-01.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "fundo-02",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/fundo-02.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+                "type": "image",
+                "origin": "synthetic-demo",
+                "license": "owned-synthetic"
+              }
+            ],
+            "cards": [
+              {
+                "id": "capa",
+                "title": "Conheca o Marca Salao",
+                "body": "Gestao completa do seu salao",
+                "mediaId": "fundo-01"
+              },
+              {
+                "id": "conteudo",
+                "title": "Agenda e clientes",
+                "body": "Organize o dia a dia em um so lugar",
+                "mediaId": "fundo-02"
+              },
+              {
+                "id": "fechamento",
+                "title": "Acesse o link da descricao",
+                "body": "Conheca o sistema"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "fundo-01",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/fundo-01.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "10b5a9dca50c6aa824bc8056ca5f465134f4a17b96ae18b04173c19f23bd5783",
+              "bytes": 10413,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "fundo-02",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/fundo-02.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "1a3faedc35720aeb01f8ec305b6df55c064a103974675f9f83280353eee06580",
+              "bytes": 11479,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/media/agenda.png",
+              "type": "image",
+              "origin": "synthetic-demo",
+              "license": "owned-synthetic",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "cards": [
+            {
+              "order": 1,
+              "id": "capa",
+              "file": "01-capa.jpg",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/01-capa.jpg",
+              "sha256": "0520a8dd1bbc13081e939200a938df84726428ca5bfee1a0ce35f7016598bab9",
+              "bytes": 99485
+            },
+            {
+              "order": 2,
+              "id": "conteudo",
+              "file": "02-conteudo.jpg",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/02-conteudo.jpg",
+              "sha256": "8e6d9cba59ed2d9cf19d3e92c8f321b26b48ba50219521a4c899893a99647e2e",
+              "bytes": 110955
+            },
+            {
+              "order": 3,
+              "id": "fechamento",
+              "file": "03-fechamento.jpg",
+              "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/03-fechamento.jpg",
+              "sha256": "75bc40c093e8ba97a1398da2f3e510e5a0a6c5b5a953a5f85721597d64126d06",
+              "bytes": 37039
+            }
+          ],
+          "zip": {
+            "file": "carousel.zip",
+            "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/carousel/carousel.zip",
+            "bytes": 147405,
+            "sha256": "2c51a2402d06c85e7e4f05782e8bd5180de87a67e376f950e229f26a43ede9fb"
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

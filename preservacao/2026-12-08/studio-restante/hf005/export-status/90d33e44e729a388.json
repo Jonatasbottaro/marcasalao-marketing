@@ -1,0 +1,108 @@
+{
+  "jobId": "7c471088ce83",
+  "kind": "video",
+  "profile": null,
+  "outputDir": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega",
+  "workId": null,
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "marca-salao-social-reel-demo",
+    "outputDir": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega",
+    "index": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "marca-salao-social-reel-demo-instagram-reels-video",
+        "packageId": "execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5",
+        "status": "completed",
+        "outputDir": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video",
+        "deliveryManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5.execution-package.json",
+          "video": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-primary-output.mp4",
+          "narration": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-narration-script.txt",
+          "report": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-execution-report.json",
+          "manifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-text-overlay-plan.json",
+          "visualStyle": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-visual-style.json",
+          "assetManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/instagram-reels-video/execution-v1-e1c7e5a2ac28321692d263e304a4f6355308ab54e64df87683a5d1f2c24530a5-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean"
+      },
+      {
+        "profileId": "facebook-reels-video",
+        "caseId": "marca-salao-social-reel-demo-facebook-reels-video",
+        "packageId": "execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f",
+        "status": "completed",
+        "outputDir": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video",
+        "deliveryManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f.execution-package.json",
+          "video": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-primary-output.mp4",
+          "narration": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-narration-script.txt",
+          "report": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-execution-report.json",
+          "manifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-text-overlay-plan.json",
+          "visualStyle": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-visual-style.json",
+          "assetManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/facebook-reels-video/execution-v1-e8ec672d2fb5e5ce547b2315651cf3c429ee9f899437190e6d38e0037315809f-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean"
+      },
+      {
+        "profileId": "youtube-shorts",
+        "caseId": "marca-salao-social-reel-demo-youtube-shorts",
+        "packageId": "execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b",
+        "status": "completed",
+        "outputDir": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts",
+        "deliveryManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b.execution-package.json",
+          "video": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-primary-output.mp4",
+          "narration": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-narration-script.txt",
+          "report": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-execution-report.json",
+          "manifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-text-overlay-plan.json",
+          "visualStyle": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-visual-style.json",
+          "assetManifest": ".workspace/tmp/t_studio/test_export_clean_omits_srt_and_marks_captions_mode/entrega/youtube-shorts/execution-v1-e9d9fce1b23210c86b301816ae1b2f007760d8752d27ac96756160b118b6cd2b-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "captionsMode": "clean"
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T12:26:39Z",
+  "finishedAt": "2026-11-30T12:27:22Z"
+}

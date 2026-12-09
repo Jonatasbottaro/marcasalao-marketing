@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "tconn-proj-f-11148",
+  "name": "Projeto f",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "marca-salao",
+  "assetRoot": ".workspace/studio/works/tconn-f-11148/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "instagram-feed-image-square"
+  ]
+}

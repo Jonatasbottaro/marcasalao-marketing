@@ -1,0 +1,49 @@
+{
+  "jobId": "att-d7a0e767ef55",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i005-continue-19912/deliveries/video",
+  "workId": "i005-continue-19912",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "i005-continue-19912-video",
+    "outputDir": ".workspace/studio/works/i005-continue-19912/deliveries/video",
+    "index": ".workspace/studio/works/i005-continue-19912/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "i005-continue-19912-video-instagram-reels-video",
+        "packageId": "execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36.execution-package.json",
+          "video": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-primary-output.mp4",
+          "srt": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-captions.srt",
+          "narration": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-narration-script.txt",
+          "report": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-execution-report.json",
+          "manifest": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-text-overlay-plan.json",
+          "visualStyle": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-visual-style.json",
+          "assetManifest": ".workspace/studio/works/i005-continue-19912/deliveries/video/instagram-reels-video/execution-v1-b9f68af53bb6fb12d0578c5a8eba7feabdcf0176974540b1940624bd64acde36-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 14.0
+        },
+        "attemptId": "att-d7a0e767ef55"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-03T14:33:50Z"
+}

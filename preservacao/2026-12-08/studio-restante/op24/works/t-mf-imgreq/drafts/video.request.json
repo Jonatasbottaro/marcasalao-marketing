@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "t-mf-imgreq-video",
+  "project": ".workspace/studio/projects/t-mf-proj.project.json",
+  "title": "Trabalho multiformato",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal",
+    "youtube-shorts"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "t-mf-imgreq-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-mf-imgreq/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-mf-imgreq/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena-1",
+      "durationMs": 4000,
+      "mediaId": "abertura",
+      "caption": "Conheca Trabalho multiformato",
+      "narration": "Abertura do trabalho Trabalho multiformato.",
+      "title": "Trabalho multiformato",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "cena-2",
+      "durationMs": 4000,
+      "mediaId": "agenda",
+      "caption": "Confira os detalhes",
+      "narration": "Segunda cena com destaque visual.",
+      "title": "Detalhes",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    }
+  ]
+}

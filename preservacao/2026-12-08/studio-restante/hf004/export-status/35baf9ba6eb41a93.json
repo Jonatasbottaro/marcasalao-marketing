@@ -1,0 +1,10 @@
+{
+  "jobId": "att-8d5e8abf91f9",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tq-mix-ms-12168/deliveries/motion",
+  "workId": "tq-mix-ms-12168",
+  "status": "failed",
+  "error": "ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg",
+  "finishedAt": "2026-11-28T21:22:56Z"
+}

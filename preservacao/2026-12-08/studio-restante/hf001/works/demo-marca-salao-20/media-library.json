@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "workId": "demo-marca-salao-20",
+  "updatedAt": "2026-11-28T02:43:00Z",
+  "assets": [
+    {
+      "id": "tela-abertura",
+      "name": "tela-abertura.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:42:55Z",
+      "versions": [
+        {
+          "versionId": "v-a231d3a266",
+          "path": ".workspace/studio/works/demo-marca-salao-20/media/tela-abertura.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:42:55Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "0e120e340a8ecfb32379353d3c865f031e12f9cf432124a1ec268a634c98ad14",
+          "bytes": 9564,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-a231d3a266"
+    },
+    {
+      "id": "tela-demo",
+      "name": "tela-demo.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:42:56Z",
+      "versions": [
+        {
+          "versionId": "v-3146bbd2c6",
+          "path": ".workspace/studio/works/demo-marca-salao-20/media/tela-demo.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:42:56Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "9ec7435c970859c9162827efd5053519703328c01760aab06a4b81bd6ccbae2f",
+          "bytes": 9814,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-3146bbd2c6"
+    },
+    {
+      "id": "agenda",
+      "name": "agenda.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:42:54Z",
+      "versions": [
+        {
+          "versionId": "v-9875dee137",
+          "path": ".workspace/studio/works/demo-marca-salao-20/media/agenda.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:42:54Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+          "bytes": 5549,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-9875dee137"
+    },
+    {
+      "id": "fundo-01",
+      "name": "fundo-01.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:42:57Z",
+      "versions": [
+        {
+          "versionId": "v-14717ba0a1",
+          "path": ".workspace/studio/works/demo-marca-salao-20/media/fundo-01.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:42:57Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "142303a5eb9cdb951f2b3ff2959f1d8b037fdfcac3ed95673010d3f4d1ef651e",
+          "bytes": 10004,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-14717ba0a1"
+    },
+    {
+      "id": "fundo-02",
+      "name": "fundo-02.png",
+      "category": "other",
+      "createdAt": "2026-11-28T02:42:57Z",
+      "versions": [
+        {
+          "versionId": "v-0cfb87a6d7",
+          "path": ".workspace/studio/works/demo-marca-salao-20/media/fundo-02.png",
+          "origin": "synthetic-demo",
+          "license": "owned-synthetic",
+          "simulated": false,
+          "createdAt": "2026-11-28T02:42:57Z",
+          "requestId": null,
+          "candidateId": null,
+          "provenance": null,
+          "missing": false,
+          "kind": "image",
+          "sha256": "d671aeb5f1384d35621dbaec0b8af1c031907fa35c19b7d778c54c1d9624cfdd",
+          "bytes": 9346,
+          "width": 540,
+          "height": 960,
+          "format": "png"
+        }
+      ],
+      "selectedVersionId": "v-0cfb87a6d7"
+    }
+  ],
+  "anchors": [],
+  "requests": [
+    {
+      "request": {
+        "schemaVersion": 1,
+        "id": "img-184c2ef94b",
+        "target": {
+          "kind": "video_scene",
+          "id": "cena-abertura"
+        },
+        "profileId": "instagram-reels-video",
+        "prompt": "Ilustracao de abertura com agenda",
+        "purpose": "Abertura",
+        "framing": "Plano medio, elemento centralizado",
+        "aspectRatio": "9:16",
+        "geometry": {
+          "width": 1080,
+          "height": 1920
+        },
+        "anchor": null,
+        "context": {
+          "descriptor": "Ilustracao de abertura com agenda",
+          "contextSha256": "aa621950179333de1926398829238750c304a23c356f8fc8311b841144167aeb"
+        }
+      },
+      "status": "ready",
+      "createdAt": "2026-11-28T02:42:59Z",
+      "updatedAt": "2026-11-28T02:42:59Z",
+      "candidates": [],
+      "selectedCandidateId": null,
+      "attempts": []
+    },
+    {
+      "request": {
+        "schemaVersion": 1,
+        "id": "img-de1340efc3",
+        "target": {
+          "kind": "carousel_card",
+          "id": "capa"
+        },
+        "profileId": "instagram-feed-image-square",
+        "prompt": "Imagem de capa",
+        "purpose": "Capa",
+        "framing": "Plano medio, elemento centralizado",
+        "aspectRatio": "1:1",
+        "geometry": {
+          "width": 1080,
+          "height": 1080
+        },
+        "anchor": null,
+        "context": {
+          "descriptor": "Imagem de capa",
+          "contextSha256": "44d4d9c5569c92c3118e5f5baa2072490b3fc6198242e4c369758a31dbeef2b9"
+        }
+      },
+      "status": "ready",
+      "createdAt": "2026-11-28T02:43:00Z",
+      "updatedAt": "2026-11-28T02:43:00Z",
+      "candidates": [],
+      "selectedCandidateId": null,
+      "attempts": []
+    }
+  ],
+  "selections": []
+}

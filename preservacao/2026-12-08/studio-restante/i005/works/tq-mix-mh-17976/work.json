@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-mix-mh-17976",
+  "name": "Trabalho tq-mix-mh-17976",
+  "project": ".workspace/studio/projects/tq-tq-mix-mh-17976.project.json",
+  "projectId": "tq-tq-mix-mh-17976",
+  "tenantId": "multitrack-hub",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "ffmpeg"
+  },
+  "brand": {
+    "brandName": "Multitrack Hub",
+    "monogram": "MH",
+    "palette": {
+      "primary": "#06B6D4",
+      "secondary": "#8B5CF6",
+      "accent": "#22C55E",
+      "background": "#090D16",
+      "surface": "#161F30",
+      "textPrimary": "#F1F5F9",
+      "textMuted": "#94A3B8"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "regular"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "CATALOGO DE PROJETOS",
+      "catalogSectionTitle": "FAIXAS E RATEIOS",
+      "publicRouteFallback": "/",
+      "managerRouteFallback": "/rateios",
+      "journeyBridgeCaption": "DA ORGANIZACAO DOS STEMS AOS RATEIOS",
+      "itemUnitLabel": "projeto",
+      "customerLabel": "Musico"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "multitrack-hub-brand",
+      "title": {
+        "textColor": "#F1F5F9",
+        "outlineColor": "#090D16",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-12-02T19:59:24Z",
+  "updatedAt": "2026-12-02T19:59:26Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/tq-mix-mh-17976",
+    "workFile": ".workspace/studio/works/tq-mix-mh-17976/work.json",
+    "mediaDir": ".workspace/studio/works/tq-mix-mh-17976/media",
+    "videoDraft": ".workspace/studio/works/tq-mix-mh-17976/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/tq-mix-mh-17976/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/tq-mix-mh-17976/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/tq-mix-mh-17976/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/tq-mix-mh-17976/review-state.json",
+    "planningFile": ".workspace/studio/works/tq-mix-mh-17976/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/tq-mix-mh-17976/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/tq-mix-mh-17976/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/tq-mix-mh-17976/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/tq-mix-mh-17976/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/tq-mix-mh-17976/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/tq-mix-mh-17976/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/tq-mix-mh-17976/deliveries/package"
+  }
+}

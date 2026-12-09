@@ -1,0 +1,24 @@
+{
+  "jobId": "att-38e5bdff3379",
+  "kind": "carousel",
+  "profile": "instagram-feed-image-square",
+  "outputDir": ".workspace/studio/works/ci-astryx-piloto-01/deliveries/carousel",
+  "workId": "ci-astryx-piloto-01",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "ci-astryx-piloto-01-carrossel",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/studio/works/ci-astryx-piloto-01/deliveries/carousel",
+    "manifest": ".workspace/studio/works/ci-astryx-piloto-01/deliveries/carousel/carousel-manifest.json",
+    "index": ".workspace/studio/works/ci-astryx-piloto-01/deliveries/carousel/index.json",
+    "cards": [
+      "01-capa.jpg",
+      "02-conteudo.jpg",
+      "03-fechamento.jpg"
+    ],
+    "zip": ".workspace/studio/works/ci-astryx-piloto-01/deliveries/carousel/carousel.zip"
+  },
+  "finishedAt": "2026-11-29T19:43:21Z"
+}

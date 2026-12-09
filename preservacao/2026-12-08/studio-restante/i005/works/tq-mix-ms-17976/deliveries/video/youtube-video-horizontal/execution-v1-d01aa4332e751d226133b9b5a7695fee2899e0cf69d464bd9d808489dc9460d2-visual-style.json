@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-mix-ms-17976-estilo",
+  "title": {
+    "textColor": "#F5F7FA",
+    "outlineColor": "#121620",
+    "fontSize": 44,
+    "marginTop": 170,
+    "marginHorizontal": 70
+  }
+}

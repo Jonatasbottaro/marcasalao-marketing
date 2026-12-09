@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ci-recording-cuts-proj",
+  "name": "CI cortes por cena",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "ci-recording-cuts-proj",
+  "assetRoot": ".workspace/studio/projects/ci-recording-cuts-proj/assets",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "youtube-shorts",
+    "youtube-video-horizontal"
+  ]
+}

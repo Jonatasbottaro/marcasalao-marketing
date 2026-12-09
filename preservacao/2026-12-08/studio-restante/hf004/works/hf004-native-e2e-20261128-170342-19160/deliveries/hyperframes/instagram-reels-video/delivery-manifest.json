@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "adapter": "hyperframes",
+  "renderer": {
+    "adapter": "hyperframes",
+    "engine": "hyperframes"
+  },
+  "caseId": "hf004-native-e2e-20261128-170342-19160-video-instagram-reels-video",
+  "packageId": "execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5",
+  "projectId": "marca-salao",
+  "compositionId": "hf004-native-e2e-20261128-170342-19160-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "hf004-native-e2e-20261128-170342-19160-video-instagram-reels-video-beats",
+  "profileId": "instagram-reels-video",
+  "command": "python tools/render_hyperframes.py --input .workspace/tmp/queue-att-f3682b26780a/request.json --profile instagram-reels-video --output-dir .workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes",
+  "outputDir": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video",
+  "captionsMode": "clean",
+  "artifacts": {
+    "video": {
+      "id": "video",
+      "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video/execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5-primary-output.mp4",
+      "sha256": "d1dfaa59a6a584e658601b26c3e2fc223724f8c6f26ae6fb81f55b61e1b887b5",
+      "bytes": 3513353,
+      "ffprobe": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 24.0
+      }
+    },
+    "narration": {
+      "id": "narration",
+      "path": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes/instagram-reels-video/execution-v1-c2dd5770dabe99a953940ebf3c5ee831adb225c0d693fdae9ba2fff71c5740e5-narration-script.txt",
+      "sha256": "c77d0487957c19b0a18b523292e8e393842ed8dac53094c1c5cfc33a87791359",
+      "bytes": 694
+    }
+  },
+  "attemptId": "att-f3682b26780a"
+}

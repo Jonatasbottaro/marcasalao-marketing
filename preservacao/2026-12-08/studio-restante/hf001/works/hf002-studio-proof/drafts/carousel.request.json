@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "hf002-studio-proof-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "HF-002 Studio Proof — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/hf002-studio-proof/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/hf002-studio-proof/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "HF-002 Studio Proof",
+      "body": "Apresentacao inicial",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Destaques",
+      "body": "Organizacao e clareza",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

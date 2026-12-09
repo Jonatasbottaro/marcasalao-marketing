@@ -1,0 +1,10 @@
+{
+  "jobId": "att-10e658ed1f9f",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i005-no-evidence-16572/deliveries/video",
+  "workId": "i005-no-evidence-16572",
+  "status": "interrupted",
+  "error": "Execucao interrompida antes da promocao comprovada; entrega anterior preservada.",
+  "interruptedAt": "2026-12-03T11:55:14Z"
+}

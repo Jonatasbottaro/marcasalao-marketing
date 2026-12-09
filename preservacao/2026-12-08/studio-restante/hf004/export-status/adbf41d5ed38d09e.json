@@ -1,0 +1,10 @@
+{
+  "jobId": "att-c7c7ca582694",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/hf004-native-e2e-20261128-170342-19160/deliveries/hyperframes",
+  "workId": "hf004-native-e2e-20261128-170342-19160",
+  "status": "failed",
+  "error": "Projeto HyperFrames nativo modificado desde o enfileiramento. Enfileire a versao atual.",
+  "finishedAt": "2026-11-28T20:07:38Z"
+}

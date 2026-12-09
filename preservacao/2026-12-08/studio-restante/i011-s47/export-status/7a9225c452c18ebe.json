@@ -1,0 +1,49 @@
+{
+  "jobId": "att-2cb2d751d38e",
+  "kind": "video",
+  "profile": "youtube-video-horizontal",
+  "outputDir": ".workspace/studio/works/tq-rec-23256/deliveries/video",
+  "workId": "tq-rec-23256",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "tq-rec-23256-video",
+    "outputDir": ".workspace/studio/works/tq-rec-23256/deliveries/video",
+    "index": ".workspace/studio/works/tq-rec-23256/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "youtube-video-horizontal",
+        "caseId": "tq-rec-23256-video-youtube-video-horizontal",
+        "packageId": "execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal",
+        "deliveryManifest": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/delivery-manifest.json",
+        "artifacts": {
+          "package": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36.execution-package.json",
+          "video": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-primary-output.mp4",
+          "srt": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-captions.srt",
+          "narration": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-narration-script.txt",
+          "report": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-execution-report.json",
+          "manifest": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/delivery-manifest.json",
+          "textOverlayPlan": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-text-overlay-plan.json",
+          "visualStyle": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-visual-style.json",
+          "assetManifest": ".workspace/studio/works/tq-rec-23256/deliveries/video/youtube-video-horizontal/execution-v1-2819867564c93765dab8db6852c7c3f9e0e40384e4434dbe3b78655d807e8c36-asset-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 11.2
+        },
+        "attemptId": "att-2cb2d751d38e"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-03T11:05:10Z"
+}

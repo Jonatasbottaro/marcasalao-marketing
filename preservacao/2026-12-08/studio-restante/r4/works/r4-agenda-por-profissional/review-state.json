@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "workId": "r4-agenda-por-profissional",
+  "exportsSeq": 2,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-2dfbd486",
+          "seq": 1,
+          "exportedAt": "2026-12-06T09:47:04Z",
+          "jobId": "att-b5caf92ed17c",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+          "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+          "manifestPath": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "d676a728d4dc7a183198ad1ae7ab9724859c53ae64a4189d700d35a99ba88cfd",
+          "artifactsFingerprint": "2dfbd4861d295a516fdcf8380b5cbc9ddf6b34ce08e8b9f1e4df74b64721a163",
+          "draftFingerprint": "c96efae0a24b65ba399d067291bdf53e24d1b99930b1902be02b0e09f85fef18",
+          "requestSha256": "f050eeeb2ecdd62b3693f98995bd2b3b1303d1976196a050fdefa1839e9dd9c1",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "r4-agenda-por-profissional-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "R4 — Cada profissional, sua semana (agenda do salão por profissional) — VIDEO CLEAN",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "r4-agenda-por-profissional-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "r4-m1-hook",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m1-hook.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m2-agenda-filtro",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m2-agenda-filtro.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m3-recortes",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m3-recortes.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m4-cartoes",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m4-cartoes.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m5-cta",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m5-cta.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+                "license": "owned"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "r4-c1-hook",
+                "durationMs": 5000,
+                "mediaId": "r4-m1-hook",
+                "title": "Cada profissional, sua semana",
+                "caption": "A agenda do salão organizada por quem atende",
+                "narration": "Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c2-filtro-profissional",
+                "durationMs": 6000,
+                "mediaId": "r4-m2-agenda-filtro",
+                "title": "Filtre por profissional",
+                "caption": "Ambiente de demonstração — Studio Bella",
+                "narration": "No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c3-recortes",
+                "durationMs": 5000,
+                "mediaId": "r4-m3-recortes",
+                "title": "Busca, profissional e status",
+                "caption": "Três recortes para achar o atendimento",
+                "narration": "Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c4-cartoes",
+                "durationMs": 4000,
+                "mediaId": "r4-m4-cartoes",
+                "title": "O dia a dia em um cartão",
+                "caption": "Horário, serviço e status do atendimento",
+                "narration": "Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c5-cta",
+                "durationMs": 5000,
+                "mediaId": "r4-m5-cta",
+                "title": "Conheça o Marca Salão",
+                "caption": "marcasalao.com.br",
+                "narration": "Conheça o Marca Salão em marcasalao.com.br.",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "r4-m1-hook",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m1-hook.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+              "license": "owned",
+              "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+              "bytes": 33321,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m2-agenda-filtro",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m2-agenda-filtro.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+              "license": "owned",
+              "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+              "bytes": 140997,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m3-recortes",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m3-recortes.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+              "license": "owned",
+              "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+              "bytes": 56431,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m4-cartoes",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m4-cartoes.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+              "license": "owned",
+              "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+              "bytes": 91973,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m5-cta",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m5-cta.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+              "license": "owned",
+              "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+              "bytes": 135002,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": null,
+          "sourceCuts": [
+            {
+              "beatId": "r4-c1-hook",
+              "assetId": "asset-00-r4-m1-hook",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/00-r4-m1-hook.mp4",
+              "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+              "durationMs": 5000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c2-filtro-profissional",
+              "assetId": "asset-01-r4-m2-agenda-filtro",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/01-r4-m2-agenda-filtro.mp4",
+              "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+              "durationMs": 6000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c3-recortes",
+              "assetId": "asset-02-r4-m3-recortes",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/02-r4-m3-recortes.mp4",
+              "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+              "durationMs": 5000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c4-cartoes",
+              "assetId": "asset-03-r4-m4-cartoes",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/03-r4-m4-cartoes.mp4",
+              "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+              "durationMs": 4000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c5-cta",
+              "assetId": "asset-04-r4-m5-cta",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/04-r4-m5-cta.mp4",
+              "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+              "durationMs": 5000,
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "r4-c1-hook",
+              "assetId": "asset-00-r4-m1-hook",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/00-r4-m1-hook.mp4",
+              "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "durationMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c2-filtro-profissional",
+              "assetId": "asset-01-r4-m2-agenda-filtro",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/01-r4-m2-agenda-filtro.mp4",
+              "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+              "sourceStartMs": 0,
+              "sourceEndMs": 6000,
+              "durationMs": 6000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c3-recortes",
+              "assetId": "asset-02-r4-m3-recortes",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/02-r4-m3-recortes.mp4",
+              "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "durationMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c4-cartoes",
+              "assetId": "asset-03-r4-m4-cartoes",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/03-r4-m4-cartoes.mp4",
+              "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+              "sourceStartMs": 0,
+              "sourceEndMs": 4000,
+              "durationMs": 4000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "r4-c5-cta",
+              "assetId": "asset-04-r4-m5-cta",
+              "path": ".workspace/tmp/queue-att-b5caf92ed17c/frozen/media/04-r4-m5-cta.mp4",
+              "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+              "sourceStartMs": 0,
+              "sourceEndMs": 5000,
+              "durationMs": 5000,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4",
+              "sha256": "185524eca00eb6da55367e5283d0778fa4f83f7c6f1b5ec7b745b4f57ef0a2b5",
+              "bytes": 497645
+            },
+            "narration": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-narration-script.txt",
+              "sha256": "21ca5637615ff77a869213e4b99603d08fa44ab7f6406c44a608a838c26f81df",
+              "bytes": 1028
+            },
+            "report": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-execution-report.json",
+              "sha256": "db7ac35deaaf083a3580569b06ae6b01e5b62d3f487a9bb4ca2e29daebecf100",
+              "bytes": 11383
+            },
+            "package": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/video/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b.execution-package.json",
+              "sha256": "e5f7c3758bcaea51e313d86159203ca90a7d1c25d1a21661f00f523469dd7d08",
+              "bytes": 4671
+            }
+          }
+        }
+      ],
+      "decisions": []
+    },
+    "hyperframes:instagram-reels-video": {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-instagram-reels-video-v2-3d1df22a",
+          "seq": 2,
+          "exportedAt": "2026-12-06T10:01:49Z",
+          "jobId": "0fffa766412e",
+          "modality": "hyperframes",
+          "profileId": "instagram-reels-video",
+          "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+          "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+          "manifestPath": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "fdfd7a1257b0bf6ad3ae9c16df832f16023049dfda03ca6db70ccb4de60a2fec",
+          "artifactsFingerprint": "3d1df22afb8022f99da24d1a1e4dece1305ca85b23710a29db6e23f6b351bd9e",
+          "draftFingerprint": "bd215abfc6d34275e0db8a70b0759b891b53022e6e8d4e3b84ff3afba89b941c",
+          "requestSha256": "f050eeeb2ecdd62b3693f98995bd2b3b1303d1976196a050fdefa1839e9dd9c1",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "r4-agenda-por-profissional-video",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "R4 — Cada profissional, sua semana (agenda do salão por profissional) — VIDEO CLEAN",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "r4-agenda-por-profissional-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "r4-m1-hook",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m1-hook.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m2-agenda-filtro",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m2-agenda-filtro.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m3-recortes",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m3-recortes.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m4-cartoes",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m4-cartoes.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+                "license": "owned"
+              },
+              {
+                "id": "r4-m5-cta",
+                "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m5-cta.mp4",
+                "type": "video",
+                "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+                "license": "owned"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "r4-c1-hook",
+                "durationMs": 5000,
+                "mediaId": "r4-m1-hook",
+                "title": "Cada profissional, sua semana",
+                "caption": "A agenda do salão organizada por quem atende",
+                "narration": "Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c2-filtro-profissional",
+                "durationMs": 6000,
+                "mediaId": "r4-m2-agenda-filtro",
+                "title": "Filtre por profissional",
+                "caption": "Ambiente de demonstração — Studio Bella",
+                "narration": "No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c3-recortes",
+                "durationMs": 5000,
+                "mediaId": "r4-m3-recortes",
+                "title": "Busca, profissional e status",
+                "caption": "Três recortes para achar o atendimento",
+                "narration": "Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c4-cartoes",
+                "durationMs": 4000,
+                "mediaId": "r4-m4-cartoes",
+                "title": "O dia a dia em um cartão",
+                "caption": "Horário, serviço e status do atendimento",
+                "narration": "Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído.",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              },
+              {
+                "id": "r4-c5-cta",
+                "durationMs": 5000,
+                "mediaId": "r4-m5-cta",
+                "title": "Conheça o Marca Salão",
+                "caption": "marcasalao.com.br",
+                "narration": "Conheça o Marca Salão em marcasalao.com.br.",
+                "narrativeFunction": "cta",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "r4-m1-hook",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m1-hook.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+              "license": "owned",
+              "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+              "bytes": 33321,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m2-agenda-filtro",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m2-agenda-filtro.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+              "license": "owned",
+              "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+              "bytes": 140997,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m3-recortes",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m3-recortes.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+              "license": "owned",
+              "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+              "bytes": 56431,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m4-cartoes",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m4-cartoes.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+              "license": "owned",
+              "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+              "bytes": 91973,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "r4-m5-cta",
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m5-cta.mp4",
+              "type": "video",
+              "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+              "license": "owned",
+              "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+              "bytes": 135002,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "hyperframes"
+          },
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4",
+              "sha256": "0c1518fd347c43b3669cdf04d42ef684ee84341db86f268b0bb2547eeefab60d",
+              "bytes": 1549129
+            },
+            "narration": {
+              "path": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-narration-script.txt",
+              "sha256": "6391713693e50c49ee1088c6d33cfa9bf815e3e9bb251f3ebc21cb79ad920e17",
+              "bytes": 980
+            }
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

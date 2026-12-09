@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "r4-agenda-por-profissional-video",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "R4 — Cada profissional, sua semana (agenda do salão por profissional) — VIDEO CLEAN",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-shorts"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "r4-agenda-por-profissional-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "r4-m1-hook",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m1-hook.mp4",
+      "type": "video",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, região filtros-top; fonte versionada editorial-v27/fontes/CAP-02-inapp-semana-scroll.png, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+      "license": "owned"
+    },
+    {
+      "id": "r4-m2-agenda-filtro",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m2-agenda-filtro.mp4",
+      "type": "video",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro; fonte versionada editorial-v27/fontes/CAP-03-v24-filtro.jpg, SHA-256 455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a). O recorte isola a moldura do app e deixa fora o canvas menta da arte.",
+      "license": "owned"
+    },
+    {
+      "id": "r4-m3-recortes",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m3-recortes.mp4",
+      "type": "video",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-02-semana, regiões filtros-top + cartao-confirmado-limpo; fonte versionada CAP-02, SHA-256 52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c)",
+      "license": "owned"
+    },
+    {
+      "id": "r4-m4-cartoes",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m4-cartoes.mp4",
+      "type": "video",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (componente status-sequence, evidência cap-02-semana, regiões cartao-confirmado-limpo e cartao-concluido-limpo; valores 09:00 - 12:30 / Mechas e Iluminação / Confirmado e 16:30 - 19:00 / Coloração Completa / Concluído conferidos na captura integral)",
+      "license": "owned"
+    },
+    {
+      "id": "r4-m5-cta",
+      "path": ".workspace/studio/works/r4-agenda-por-profissional/media/r4-m5-cta.mp4",
+      "type": "video",
+      "origin": "tools/editorial_compose.py + campanha-r4.editorial.json (evidência cap-03-agenda-filtro, região app-agenda-filtro). No gerador HyperFrames a função narrativa cta desenha o card de marca sobre a mídia; a mídia fica registrada para o caso de revisão de tratamento.",
+      "license": "owned"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "r4-c1-hook",
+      "durationMs": 5000,
+      "mediaId": "r4-m1-hook",
+      "title": "Cada profissional, sua semana",
+      "caption": "A agenda do salão organizada por quem atende",
+      "narration": "Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r4-c2-filtro-profissional",
+      "durationMs": 6000,
+      "mediaId": "r4-m2-agenda-filtro",
+      "title": "Filtre por profissional",
+      "caption": "Ambiente de demonstração — Studio Bella",
+      "narration": "No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r4-c3-recortes",
+      "durationMs": 5000,
+      "mediaId": "r4-m3-recortes",
+      "title": "Busca, profissional e status",
+      "caption": "Três recortes para achar o atendimento",
+      "narration": "Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r4-c4-cartoes",
+      "durationMs": 4000,
+      "mediaId": "r4-m4-cartoes",
+      "title": "O dia a dia em um cartão",
+      "caption": "Horário, serviço e status do atendimento",
+      "narration": "Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído.",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    },
+    {
+      "id": "r4-c5-cta",
+      "durationMs": 5000,
+      "mediaId": "r4-m5-cta",
+      "title": "Conheça o Marca Salão",
+      "caption": "marcasalao.com.br",
+      "narration": "Conheça o Marca Salão em marcasalao.com.br.",
+      "narrativeFunction": "cta",
+      "motionIntent": "none"
+    }
+  ]
+}

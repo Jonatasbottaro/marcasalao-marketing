@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "rc",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "Trabalho de cortes",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "t-rc-test-revisao-draft-outda-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "gravacao",
+      "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-806b21d53a.mp4",
+      "type": "video",
+      "origin": "imported-manual",
+      "license": "owned-synthetic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena-1",
+      "durationMs": 2400,
+      "mediaId": "gravacao",
+      "caption": "Trecho B",
+      "narration": "Narracao B."
+    },
+    {
+      "id": "cena-2",
+      "durationMs": 1500,
+      "sourceStartMs": 8300,
+      "mediaId": "gravacao",
+      "caption": "Trecho C",
+      "narration": "Narracao C."
+    }
+  ]
+}

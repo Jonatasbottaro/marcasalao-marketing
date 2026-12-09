@@ -1,0 +1,8 @@
+Roteiro de narracao - execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:02,400] cena-1
+Narracao B.
+
+[00:00:02,400 --> 00:00:03,900] cena-2
+Narracao C.

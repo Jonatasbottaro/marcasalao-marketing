@@ -1,0 +1,19 @@
+{
+  "jobId": "att-026a1bdac193",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/i005-staging-18912/deliveries/video",
+  "workId": "i005-staging-18912",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "status": "completed"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-02T20:12:02Z"
+}

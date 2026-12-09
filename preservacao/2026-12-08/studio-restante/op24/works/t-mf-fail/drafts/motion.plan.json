@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "requestId": "t-mf-fail-video",
+  "effects": [
+    {
+      "sceneId": "cena-prova",
+      "region": {
+        "x": 0.1,
+        "y": 0.2,
+        "w": 0.5,
+        "h": 0.2
+      },
+      "color": "#FFD700",
+      "thickness": 6,
+      "startMs": 400,
+      "endMs": 2000
+    }
+  ]
+}

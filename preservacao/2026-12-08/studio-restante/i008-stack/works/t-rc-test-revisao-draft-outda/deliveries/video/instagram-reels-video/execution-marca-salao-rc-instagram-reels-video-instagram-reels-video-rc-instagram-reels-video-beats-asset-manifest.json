@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "caseId": "rc-instagram-reels-video",
+  "packageId": "execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats",
+  "assets": [
+    {
+      "id": "asset-v-6d3ade0473",
+      "type": "video",
+      "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-6d3ade0473.mp4",
+      "bytes": 35486,
+      "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+      "origin": "imported-manual",
+      "license": "owned-synthetic"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "cena-1",
+      "assetId": "asset-v-6d3ade0473"
+    },
+    {
+      "beatId": "cena-2",
+      "assetId": "asset-v-6d3ade0473",
+      "sourceStartMs": 8300
+    }
+  ]
+}

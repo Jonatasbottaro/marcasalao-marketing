@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-single3-e2e",
+  "exportsSeq": 1,
+  "pieces": {
+    "hyperframes:youtube-shorts": {
+      "modality": "hyperframes",
+      "profileId": "youtube-shorts",
+      "versions": [
+        {
+          "deliveryVersionId": "hyperframes-youtube-shorts-v1-ddd854ed",
+          "seq": 1,
+          "exportedAt": "2026-11-29T13:26:57Z",
+          "jobId": "bb5a2cee2144",
+          "modality": "hyperframes",
+          "profileId": "youtube-shorts",
+          "caseId": "t-single3-e2e-video-youtube-shorts",
+          "packageId": "execution-t-proj-e2e-t-single3-e2e-video-youtube-shorts-youtube-shorts-t-single3-e2e-video-youtube-shorts-beats",
+          "manifestPath": ".workspace/studio/works/t-single3-e2e/deliveries/video/youtube-shorts/delivery-manifest.json",
+          "manifestSha256": "651e9a1359a24805b4235cd60bdd6373cb507f2f20253262130a8358d58a3a60",
+          "artifactsFingerprint": "ddd854edd14b1e991b407065bfe8c840f00aeb6608c895fd55e69da11a5468cb",
+          "draftFingerprint": "0dd06aca7ecaf064e9956afbd192939a2fbc627f24cf4a0fa459d95c9d52db83",
+          "requestSha256": "2173d4848f8705c9be7d011c493e6662109ac3b4391b594adaaf2fee83318336",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "t-single3-e2e-video",
+            "project": ".workspace/studio/projects/t-proj-e2e.project.json",
+            "title": "Single",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video",
+              "facebook-reels-video",
+              "youtube-shorts"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "t-single3-e2e-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "abertura",
+                "path": ".workspace/studio/works/t-single3-e2e/media/abertura.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              },
+              {
+                "id": "agenda",
+                "path": ".workspace/studio/works/t-single3-e2e/media/agenda.png",
+                "type": "image",
+                "origin": "studio-work",
+                "license": "pending"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-1",
+                "durationMs": 4000,
+                "mediaId": "abertura",
+                "caption": "Conheca Single",
+                "narration": "Abertura do trabalho Single.",
+                "title": "Single",
+                "narrativeFunction": "hook",
+                "motionIntent": "none"
+              },
+              {
+                "id": "cena-2",
+                "durationMs": 4000,
+                "mediaId": "agenda",
+                "caption": "Confira os detalhes",
+                "narration": "Segunda cena com destaque visual.",
+                "title": "Detalhes",
+                "narrativeFunction": "demonstration",
+                "motionIntent": "none"
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "abertura",
+              "path": ".workspace/studio/works/t-single3-e2e/media/abertura.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "574c2bc98e8dbe049231a3ffcf2de5044e19b4fce9cb3a7b4894ac6d98de3b14",
+              "bytes": 9536,
+              "missing": false,
+              "confined": true
+            },
+            {
+              "id": "agenda",
+              "path": ".workspace/studio/works/t-single3-e2e/media/agenda.png",
+              "type": "image",
+              "origin": "studio-work",
+              "license": "pending",
+              "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+              "bytes": 5549,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "hyperframes"
+          },
+          "sourceCuts": [],
+          "framings": [],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/t-single3-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single3-e2e-video-youtube-shorts-youtube-shorts-t-single3-e2e-video-youtube-shorts-beats-primary-output.mp4",
+              "sha256": "a23ffd304993f4ece3ae4f43799c50a39a51184715df7025a977c1c386c6ed71",
+              "bytes": 190634
+            },
+            "narration": {
+              "path": ".workspace/studio/works/t-single3-e2e/deliveries/video/youtube-shorts/execution-t-proj-e2e-t-single3-e2e-video-youtube-shorts-youtube-shorts-t-single3-e2e-video-youtube-shorts-beats-narration-script.txt",
+              "sha256": "2c6ae51452302475c5ecf3d2f63ac969be58773888b28d09de9c3c201dc91309",
+              "bytes": 299
+            }
+          }
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "channels": {}
+}

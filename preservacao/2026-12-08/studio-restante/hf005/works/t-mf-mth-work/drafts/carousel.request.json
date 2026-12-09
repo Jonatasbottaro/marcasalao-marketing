@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "t-mf-mth-work-carrossel",
+  "project": ".workspace/studio/projects/t-mf-mth.project.json",
+  "profile": "instagram-feed-image-portrait",
+  "title": "Trabalho multiformato — Carrossel",
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-mf-mth-work/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-mf-mth-work/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "Capa multiformato",
+      "body": "Subtitulo direto",
+      "mediaId": "abertura"
+    },
+    {
+      "id": "conteudo",
+      "title": "Conteudo",
+      "body": "Texto de apoio do card",
+      "mediaId": "agenda"
+    },
+    {
+      "id": "fechamento",
+      "title": "Saiba mais",
+      "body": "Confira na descricao"
+    }
+  ]
+}

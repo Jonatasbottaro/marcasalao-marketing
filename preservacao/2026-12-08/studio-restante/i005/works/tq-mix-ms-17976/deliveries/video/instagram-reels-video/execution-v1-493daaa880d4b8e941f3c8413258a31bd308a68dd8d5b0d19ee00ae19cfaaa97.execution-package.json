@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "packageId": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97",
+  "projectId": "tq-tq-mix-ms-17976",
+  "compositionId": "tq-mix-ms-17976-video-instagram-reels-video",
+  "outputPlanId": "instagram-reels-video",
+  "beatPlanId": "tq-mix-ms-17976-video-instagram-reels-video-beats",
+  "output": {
+    "profileId": "instagram-reels-video",
+    "mediaKind": "video",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 30,
+    "rendererAdapter": "undecided",
+    "durationMs": 11200
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "beatId": "abertura",
+      "sceneIds": [
+        "abertura"
+      ],
+      "startMs": 0,
+      "durationMs": 1200,
+      "endMs": 1200,
+      "narrativeFunction": "hook",
+      "motionIntent": "none",
+      "transitionIn": "none",
+      "transitionOut": "cut",
+      "onScreenText": "Conheca o Marca Salao",
+      "narrationText": "Abertura tecnica do reel de demonstracao."
+    },
+    {
+      "order": 2,
+      "beatId": "demonstracao",
+      "sceneIds": [
+        "demonstracao"
+      ],
+      "startMs": 1200,
+      "durationMs": 6000,
+      "endMs": 7200,
+      "narrativeFunction": "demonstration",
+      "motionIntent": "slow-zoom",
+      "transitionIn": "cut",
+      "transitionOut": "cut",
+      "onScreenText": "Sistema em funcionamento",
+      "narrationText": "Demonstracao tecnica do quadro central."
+    },
+    {
+      "order": 3,
+      "beatId": "fecho",
+      "sceneIds": [
+        "fecho"
+      ],
+      "startMs": 7200,
+      "durationMs": 4000,
+      "endMs": 11200,
+      "narrativeFunction": "cta",
+      "motionIntent": "none",
+      "transitionIn": "cut",
+      "transitionOut": "fade",
+      "onScreenText": "Acesse o link da descricao",
+      "narrationText": "Chamada tecnica final para conhecer o sistema."
+    }
+  ],
+  "expectedArtifacts": [
+    {
+      "id": "primary-output",
+      "kind": "primary-output",
+      "required": true,
+      "logicalName": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-primary-output",
+      "contentType": "video"
+    },
+    {
+      "id": "captions",
+      "kind": "captions",
+      "required": true,
+      "logicalName": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-captions.srt",
+      "contentType": "text/srt"
+    },
+    {
+      "id": "narration-script",
+      "kind": "narration-script",
+      "required": true,
+      "logicalName": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-narration-script.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "execution-report",
+      "kind": "execution-report",
+      "required": true,
+      "logicalName": "execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97-execution-report.json",
+      "contentType": "application/json"
+    }
+  ],
+  "source": {
+    "projectId": "tq-tq-mix-ms-17976",
+    "compositionId": "tq-mix-ms-17976-video-instagram-reels-video",
+    "outputPlanId": "instagram-reels-video",
+    "beatPlanId": "tq-mix-ms-17976-video-instagram-reels-video-beats",
+    "projectSchemaVersion": 1,
+    "compositionSchemaVersion": 1,
+    "outputPlanSchemaVersion": 1,
+    "beatPlanSchemaVersion": 1
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "t-mf-mth-work",
+  "name": "Trabalho multiformato",
+  "project": ".workspace/studio/projects/t-mf-mth.project.json",
+  "projectId": "t-mf-mth",
+  "tenantId": "marca-salao",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "ffmpeg"
+  },
+  "brand": {
+    "brandName": "Marca Salão",
+    "monogram": "MS",
+    "palette": {
+      "primary": "#F5C107",
+      "secondary": "#4F8CFF",
+      "accent": "#28B463",
+      "background": "#121620",
+      "surface": "#222C40",
+      "textPrimary": "#F5F7FA",
+      "textMuted": "#B4C0D2"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "bold"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+      "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+      "publicRouteFallback": "/booking/[salonId]",
+      "managerRouteFallback": "/gestor/agenda",
+      "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+      "itemUnitLabel": "atendimento",
+      "customerLabel": "Cliente"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "marca-salao-brand",
+      "title": {
+        "textColor": "#F5F7FA",
+        "outlineColor": "#121620",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-12-03T00:44:10Z",
+  "updatedAt": "2026-12-03T00:44:13Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/t-mf-mth-work",
+    "workFile": ".workspace/studio/works/t-mf-mth-work/work.json",
+    "mediaDir": ".workspace/studio/works/t-mf-mth-work/media",
+    "videoDraft": ".workspace/studio/works/t-mf-mth-work/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/t-mf-mth-work/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/t-mf-mth-work/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/t-mf-mth-work/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/t-mf-mth-work/review-state.json",
+    "planningFile": ".workspace/studio/works/t-mf-mth-work/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/t-mf-mth-work/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/t-mf-mth-work/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/t-mf-mth-work/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/t-mf-mth-work/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/t-mf-mth-work/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/t-mf-mth-work/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/t-mf-mth-work/deliveries/package"
+  }
+}

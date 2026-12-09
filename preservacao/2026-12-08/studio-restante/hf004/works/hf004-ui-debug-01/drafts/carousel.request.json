@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "hf004-ui-debug-01-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "HF-PILOTO-001 — Reel: organização da agenda e dos atendimentos — Carrossel",
+  "media": [],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "HF-PILOTO-001 — Reel: organização da agenda e dos atendimentos",
+      "body": "HF-004 UI debug"
+    }
+  ]
+}

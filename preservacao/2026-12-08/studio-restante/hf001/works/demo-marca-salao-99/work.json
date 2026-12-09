@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-marca-salao-99",
+  "name": "Demonstracao guiada (marca-salao)",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "tenantId": "marca-salao",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "ffmpeg"
+  },
+  "brand": {
+    "brandName": "Marca Salão",
+    "monogram": "MS",
+    "palette": {
+      "primary": "#F5C107",
+      "secondary": "#4F8CFF",
+      "accent": "#28B463",
+      "background": "#121620",
+      "surface": "#222C40",
+      "textPrimary": "#F5F7FA",
+      "textMuted": "#B4C0D2"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "bold"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "PROFISSIONAIS DO SALAO",
+      "catalogSectionTitle": "SERVICOS DISPONIVEIS",
+      "publicRouteFallback": "/booking/[salonId]",
+      "managerRouteFallback": "/gestor/agenda",
+      "journeyBridgeCaption": "DO AGENDAMENTO DA CLIENTE A AGENDA DO SALAO",
+      "itemUnitLabel": "atendimento",
+      "customerLabel": "Cliente"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "marca-salao-brand",
+      "title": {
+        "textColor": "#F5F7FA",
+        "outlineColor": "#121620",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-11-28T04:13:55Z",
+  "updatedAt": "2026-11-28T04:13:55Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/demo-marca-salao-99",
+    "workFile": ".workspace/studio/works/demo-marca-salao-99/work.json",
+    "mediaDir": ".workspace/studio/works/demo-marca-salao-99/media",
+    "videoDraft": ".workspace/studio/works/demo-marca-salao-99/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/demo-marca-salao-99/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/demo-marca-salao-99/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/demo-marca-salao-99/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/demo-marca-salao-99/review-state.json",
+    "planningFile": ".workspace/studio/works/demo-marca-salao-99/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/demo-marca-salao-99/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/demo-marca-salao-99/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/demo-marca-salao-99/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/demo-marca-salao-99/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/demo-marca-salao-99/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/demo-marca-salao-99/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/demo-marca-salao-99/deliveries/package"
+  }
+}

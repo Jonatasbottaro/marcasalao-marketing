@@ -1,0 +1,47 @@
+{
+  "jobId": "att-6e1daf027129",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes",
+  "workId": "hf004-native-e2e-20261128-170058-24420",
+  "status": "completed",
+  "returncode": 0,
+  "result": {
+    "status": "completed",
+    "requestId": "hf004-native-e2e-20261128-170058-24420-video",
+    "outputDir": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes",
+    "index": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "hf004-native-e2e-20261128-170058-24420-video-instagram-reels-video",
+        "packageId": "execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-primary-output.mp4",
+          "narration": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-narration-script.txt",
+          "manifest": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 24.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes"
+        },
+        "attemptId": "att-6e1daf027129"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-28T20:03:13Z"
+}

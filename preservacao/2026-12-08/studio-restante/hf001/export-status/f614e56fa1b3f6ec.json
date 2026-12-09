@@ -1,0 +1,10 @@
+{
+  "jobId": "att-00687ad64ac5",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/hf005-interface-proof/deliveries/hyperframes",
+  "workId": "hf005-interface-proof",
+  "status": "failed",
+  "error": "TENANT_FILES_MISSING: adaptador HyperFrames falhou (codigo 3)",
+  "finishedAt": "2026-11-28T01:05:12Z"
+}

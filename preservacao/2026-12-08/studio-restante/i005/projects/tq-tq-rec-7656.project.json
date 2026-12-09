@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-tq-rec-7656",
+  "name": "Projeto tq-rec-7656",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "marca-salao",
+  "assetRoot": ".workspace/studio/works/tq-rec-7656/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal",
+    "instagram-feed-image-square",
+    "instagram-feed-image-portrait"
+  ]
+}

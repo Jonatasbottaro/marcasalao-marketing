@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "adapter": "local-pipeline-render",
+  "status": "completed",
+  "caseId": "tq-mix-ms-17976-video-youtube-video-horizontal",
+  "packageId": "execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2",
+  "projectId": "tq-tq-mix-ms-17976",
+  "compositionId": "tq-mix-ms-17976-video-youtube-video-horizontal",
+  "outputPlanId": "youtube-video-horizontal",
+  "beatPlanId": "tq-mix-ms-17976-video-youtube-video-horizontal-beats",
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "fps": 30,
+    "durationMs": 11200
+  },
+  "inspection": {
+    "videoStreams": 1,
+    "audioStreams": 0,
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "pixFmt": "yuv420p",
+    "duration": 11.2
+  },
+  "captions": {
+    "blocks": 3,
+    "valid": true
+  },
+  "assets": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-03-clip-v1",
+      "type": "video",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/03-clip-v1.mp4",
+      "bytes": 5625,
+      "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+      "durationMs": 1200,
+      "sourceStartMs": 300,
+      "sourceEndMs": 1500,
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 2.5,
+      "framing": {
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100
+      }
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-01-tela-demo",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/01-tela-demo.png",
+      "bytes": 9169,
+      "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "width": 540,
+      "height": 960,
+      "durationSeconds": null,
+      "framing": null
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-00-tela-abertura",
+      "type": "image",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/00-tela-abertura.png",
+      "bytes": 9639,
+      "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "width": 540,
+      "height": 960,
+      "durationSeconds": null,
+      "framing": null
+    }
+  ],
+  "sourceCuts": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-03-clip-v1",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/03-clip-v1.mp4",
+      "sha256": "d9debaa464f74afd0e0502e1208f1ec7fe38d4febc85600b9642c0f794b8c515",
+      "durationMs": 1200,
+      "sourceStartMs": 300,
+      "sourceEndMs": 1500,
+      "framing": {
+        "mode": "fill",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 1280,
+        "sourceHeight": 720,
+        "outputWidth": 1920,
+        "outputHeight": 1080,
+        "baseWidth": 1280,
+        "baseHeight": 720,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 1280,
+        "cropHeight": 720
+      }
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-01-tela-demo",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/01-tela-demo.png",
+      "sha256": "ba844c9efd7aa1aa0d1bea602bbaa5186769ff126b52aa6b9889ce45775dca56",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1920,
+        "outputHeight": 1080,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-00-tela-abertura",
+      "path": ".workspace/tmp/queue-att-060080cc8f6d/frozen/media/00-tela-abertura.png",
+      "sha256": "320e588e8d3507e850aad8a4409d026bf79f6200416acf37df36e1fb50a3c4c2",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1920,
+        "outputHeight": 1080,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "package",
+      "kind": "execution-package",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2.execution-package.json",
+      "sha256": "40907f576401f393e89fcedcb346ab3540c1bfc4c9c87126e28c81cfccdcc623",
+      "bytes": 3319
+    },
+    {
+      "id": "video",
+      "kind": "primary-output",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-primary-output.mp4",
+      "sha256": "917a0cd8f491f4c231d21b6e95f815ec28380951cf00bdc2439ef714c4606443",
+      "bytes": 392388
+    },
+    {
+      "id": "srt",
+      "kind": "captions",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-captions.srt",
+      "sha256": "bf2a7e3fdf25600cfeed94cff55371fedd607a2077827045168798f995319f8a",
+      "bytes": 172
+    },
+    {
+      "id": "narration",
+      "kind": "narration-script",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-narration-script.txt",
+      "sha256": "bc82271ea5a4260e87cbbab5b01cea56b498fdbc6c246257112d327e4406c1ae",
+      "bytes": 434
+    },
+    {
+      "id": "textOverlayPlan",
+      "kind": "text-overlay-plan",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-text-overlay-plan.json",
+      "sha256": "e549c0d55c73c4cc94d88f199facd104ae0c017f4fb7777633a195def565734e",
+      "bytes": 322
+    },
+    {
+      "id": "visualStyle",
+      "styleId": "tq-mix-ms-17976-estilo",
+      "kind": "visual-style",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-visual-style.json",
+      "sha256": "7a31d0e1d5c5b6d6d43105ed7615effd8fa690b1fedf6b42afa94bbacc2fee78",
+      "bytes": 205
+    },
+    {
+      "id": "assetManifest",
+      "caseId": "tq-mix-ms-17976-video-youtube-video-horizontal",
+      "packageId": "execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2",
+      "assetCount": 3,
+      "kind": "asset-manifest",
+      "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-asset-manifest.json",
+      "sha256": "8fd64f430c84bf1e62cd0e73e9651cc358f9486376784b54bc37ef7c0b5a5b98",
+      "bytes": 1583
+    }
+  ],
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "command": "python tools/render_pipeline.py --case .workspace/tmp/produce-video-6yqkzepi/youtube-video-horizontal/case.pipeline.json --asset-manifest .workspace/tmp/produce-video-6yqkzepi/youtube-video-horizontal/asset-manifest.json --output-dir .workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal --text-overlays .workspace/tmp/produce-video-6yqkzepi/youtube-video-horizontal/text-overlays.json --visual-style .workspace/tmp/produce-video-6yqkzepi/youtube-video-horizontal/visual-style.json",
+  "visualStyleId": "tq-mix-ms-17976-estilo",
+  "textOverlays": [
+    {
+      "beatId": "abertura",
+      "text": "Marca Salao",
+      "startMs": 0,
+      "endMs": 1200
+    },
+    {
+      "beatId": "demonstracao",
+      "text": "Demonstracao",
+      "startMs": 1200,
+      "endMs": 7200
+    },
+    {
+      "beatId": "fecho",
+      "text": "Conheca o sistema",
+      "startMs": 7200,
+      "endMs": 11200
+    }
+  ],
+  "assetManifest": {
+    "caseId": "tq-mix-ms-17976-video-youtube-video-horizontal",
+    "packageId": "execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2",
+    "assetCount": 3,
+    "bindingCount": 3,
+    "path": ".workspace/studio/works/tq-mix-ms-17976/deliveries/video/youtube-video-horizontal/execution-v1-d01aa4332e751d226133b9b5a7695fee2899e0cf69d464bd9d808489dc9460d2-asset-manifest.json",
+    "sha256": "8fd64f430c84bf1e62cd0e73e9651cc358f9486376784b54bc37ef7c0b5a5b98",
+    "bytes": 1583
+  }
+}

@@ -1,0 +1,12 @@
+# Roteiro de narracao — ci-hf-queue-work-video-instagram-reels-video
+# Video: 1080x1920 — duracao total 14s
+# Modo VIDEO CLEAN: este texto NAO esta no video; gravar a narracao em ferramenta externa.
+
+[0.0s - 4.0s] abertura
+Abertura tecnica do reel de demonstracao.
+
+[4.0s - 10.0s] demonstracao
+Demonstracao tecnica do quadro central.
+
+[10.0s - 14.0s] fecho
+Chamada tecnica final para conhecer o sistema.

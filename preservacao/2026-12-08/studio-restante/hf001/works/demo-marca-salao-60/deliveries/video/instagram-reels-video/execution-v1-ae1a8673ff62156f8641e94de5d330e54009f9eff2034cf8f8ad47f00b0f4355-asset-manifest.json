@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "demo-marca-salao-60-video-instagram-reels-video",
+  "packageId": "execution-v1-ae1a8673ff62156f8641e94de5d330e54009f9eff2034cf8f8ad47f00b0f4355",
+  "assets": [
+    {
+      "id": "asset-v-63be246b4c",
+      "type": "image",
+      "path": ".workspace/studio/works/demo-marca-salao-60/media/library/cena-abertura-imagem/v-63be246b4c.png",
+      "bytes": 11896,
+      "sha256": "31643138fd81565e1d2fa228b74e16faa3280539f4081be71a991bdaa6747e7c",
+      "origin": "generated-simulator",
+      "license": "owned-synthetic"
+    },
+    {
+      "id": "asset-agenda",
+      "type": "image",
+      "path": ".workspace/studio/works/demo-marca-salao-60/media/agenda.png",
+      "bytes": 5549,
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "origin": "synthetic-demo",
+      "license": "owned-synthetic"
+    }
+  ],
+  "bindings": [
+    {
+      "beatId": "cena-abertura",
+      "assetId": "asset-v-63be246b4c"
+    },
+    {
+      "beatId": "cena-prova",
+      "assetId": "asset-agenda"
+    }
+  ]
+}

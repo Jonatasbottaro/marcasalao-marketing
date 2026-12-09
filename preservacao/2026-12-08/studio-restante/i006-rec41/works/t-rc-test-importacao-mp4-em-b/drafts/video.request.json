@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "t-rc-test-importacao-mp4-em-b-video",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "title": "Trabalho de cortes",
+  "locale": "pt-BR",
+  "profiles": [
+    "instagram-reels-video",
+    "facebook-reels-video",
+    "youtube-video-horizontal",
+    "youtube-shorts"
+  ],
+  "visualStyle": {
+    "schemaVersion": 1,
+    "id": "t-rc-test-importacao-mp4-em-b-estilo",
+    "title": {
+      "textColor": "#F5F7FA",
+      "outlineColor": "#121620",
+      "fontSize": 44,
+      "marginTop": 170,
+      "marginHorizontal": 70
+    }
+  },
+  "media": [
+    {
+      "id": "abertura",
+      "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/abertura.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    },
+    {
+      "id": "agenda",
+      "path": ".workspace/studio/works/t-rc-test-importacao-mp4-em-b/media/agenda.png",
+      "type": "image",
+      "origin": "studio-work",
+      "license": "pending"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena-1",
+      "durationMs": 4000,
+      "mediaId": "abertura",
+      "caption": "Conheca Trabalho de cortes",
+      "narration": "Abertura do trabalho Trabalho de cortes.",
+      "title": "Trabalho de cortes",
+      "narrativeFunction": "hook",
+      "motionIntent": "none"
+    },
+    {
+      "id": "cena-2",
+      "durationMs": 4000,
+      "mediaId": "agenda",
+      "caption": "Confira os detalhes",
+      "narration": "Segunda cena com destaque visual.",
+      "title": "Detalhes",
+      "narrativeFunction": "demonstration",
+      "motionIntent": "none"
+    }
+  ]
+}

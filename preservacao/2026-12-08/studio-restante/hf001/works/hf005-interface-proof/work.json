@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "hf005-interface-proof",
+  "name": "HF-003.5 Interface Proof",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "tenantId": "clinica-vital",
+  "autoPublish": false,
+  "captionsMode": "burned",
+  "renderer": {
+    "adapter": "hyperframes"
+  },
+  "brand": {
+    "brandName": "Clínica Vital",
+    "monogram": "CV",
+    "palette": {
+      "primary": "#0EA5E9",
+      "secondary": "#14B8A6",
+      "accent": "#F59E0B",
+      "background": "#0B1324",
+      "surface": "#12203A",
+      "textPrimary": "#F1F5F9",
+      "textMuted": "#94A3B8"
+    },
+    "typography": {
+      "fontFamily": "Arial",
+      "titleWeight": "bold",
+      "bodyWeight": "regular"
+    },
+    "uiLabels": {
+      "teamSectionTitle": "ESPECIALISTAS DA CLINICA",
+      "catalogSectionTitle": "PROCEDIMENTOS DISPONIVEIS",
+      "publicRouteFallback": "/avaliacao/[clinicId]",
+      "managerRouteFallback": "/gestor/consultas",
+      "journeyBridgeCaption": "DA MARCACAO DO PACIENTE A AGENDA DA CLINICA",
+      "itemUnitLabel": "consulta",
+      "customerLabel": "Paciente"
+    },
+    "visualStyle": {
+      "schemaVersion": 1,
+      "id": "clinica-vital-brand",
+      "title": {
+        "textColor": "#F1F5F9",
+        "outlineColor": "#0B1324",
+        "fontSize": 44,
+        "marginTop": 170,
+        "marginHorizontal": 70
+      }
+    }
+  },
+  "createdAt": "2026-11-28T00:58:17Z",
+  "updatedAt": "2026-11-28T01:03:10Z",
+  "paths": {
+    "workDir": ".workspace/studio/works/hf005-interface-proof",
+    "workFile": ".workspace/studio/works/hf005-interface-proof/work.json",
+    "mediaDir": ".workspace/studio/works/hf005-interface-proof/media",
+    "videoDraft": ".workspace/studio/works/hf005-interface-proof/drafts/video.request.json",
+    "carouselDraft": ".workspace/studio/works/hf005-interface-proof/drafts/carousel.request.json",
+    "motionPlan": ".workspace/studio/works/hf005-interface-proof/drafts/motion.plan.json",
+    "editorialFile": ".workspace/studio/works/hf005-interface-proof/editorial.json",
+    "reviewStateFile": ".workspace/studio/works/hf005-interface-proof/review-state.json",
+    "planningFile": ".workspace/studio/works/hf005-interface-proof/planning.json",
+    "mediaLibraryFile": ".workspace/studio/works/hf005-interface-proof/media-library.json",
+    "videoRequestsFile": ".workspace/studio/works/hf005-interface-proof/video-requests.json",
+    "videoDeliveryDir": ".workspace/studio/works/hf005-interface-proof/deliveries/video",
+    "carouselDeliveryDir": ".workspace/studio/works/hf005-interface-proof/deliveries/carousel",
+    "motionDeliveryDir": ".workspace/studio/works/hf005-interface-proof/deliveries/motion",
+    "hyperframesDeliveryDir": ".workspace/studio/works/hf005-interface-proof/deliveries/hyperframes",
+    "packageDeliveryDir": ".workspace/studio/works/hf005-interface-proof/deliveries/package"
+  }
+}

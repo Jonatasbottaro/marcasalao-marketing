@@ -1,0 +1,26 @@
+{
+  "jobId": "76d22f7570e1",
+  "kind": "carousel",
+  "profile": null,
+  "outputDir": ".workspace/studio/works/demo-marca-salao-30/deliveries/carousel",
+  "workId": "demo-marca-salao-30",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "demo-marca-salao-30-carrossel",
+    "profileId": "instagram-feed-image-square",
+    "outputDir": ".workspace/studio/works/demo-marca-salao-30/deliveries/carousel",
+    "manifest": ".workspace/studio/works/demo-marca-salao-30/deliveries/carousel/carousel-manifest.json",
+    "index": ".workspace/studio/works/demo-marca-salao-30/deliveries/carousel/index.json",
+    "cards": [
+      "01-capa.jpg",
+      "02-conteudo.jpg",
+      "03-fechamento.jpg"
+    ],
+    "zip": ".workspace/studio/works/demo-marca-salao-30/deliveries/carousel/carousel.zip"
+  },
+  "startedAt": "2026-11-28T02:44:53Z",
+  "finishedAt": "2026-11-28T02:44:55Z"
+}

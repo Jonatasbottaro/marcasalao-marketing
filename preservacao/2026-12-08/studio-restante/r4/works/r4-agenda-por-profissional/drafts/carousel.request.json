@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "r4-agenda-por-profissional-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "R4 — Cada profissional, sua semana (agenda do salão por profissional) — VIDEO CLEAN — Carrossel",
+  "media": [],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "R4 — Cada profissional, sua semana (agenda do salão por profissional) — VIDEO CLEAN",
+      "body": "R4 — Agenda por profissional (primeira campanha)"
+    }
+  ]
+}

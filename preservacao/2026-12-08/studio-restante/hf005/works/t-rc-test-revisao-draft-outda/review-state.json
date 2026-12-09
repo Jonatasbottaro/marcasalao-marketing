@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-rc-test-revisao-draft-outda",
+  "exportsSeq": 2,
+  "pieces": {
+    "video:instagram-reels-video": {
+      "modality": "video",
+      "profileId": "instagram-reels-video",
+      "versions": [
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v1-40cfcf08",
+          "seq": 1,
+          "exportedAt": "2026-11-30T11:52:58Z",
+          "jobId": "34ae3a8a7d46",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "rc-instagram-reels-video",
+          "packageId": "execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats",
+          "manifestPath": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "224df0c84e8d7c50f417e6ed0a4f478d1599e3b2f8cb297daeae41bf3e91c723",
+          "artifactsFingerprint": "40cfcf085e951ac97ca2d09cc1801aac25a855187e9f09956b1fb236d4bcc17d",
+          "draftFingerprint": "8e7b345833d968b266dc5ad7b49290b90a56420851d360779b81ccc8ea535547",
+          "requestSha256": "5ed22b75d32e78dfff3995c2e4cc7322b03e59afe5dec289a55d6933fa2a80cf",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "rc",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "Trabalho de cortes",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "t-rc-test-revisao-draft-outda-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "gravacao",
+                "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+                "type": "video",
+                "origin": "imported-manual",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-1",
+                "durationMs": 2400,
+                "sourceStartMs": 4200,
+                "mediaId": "gravacao",
+                "caption": "Trecho B",
+                "narration": "Narracao B."
+              },
+              {
+                "id": "cena-2",
+                "durationMs": 1500,
+                "sourceStartMs": 8300,
+                "mediaId": "gravacao",
+                "caption": "Trecho C",
+                "narration": "Narracao C."
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "gravacao",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "type": "video",
+              "origin": "imported-manual",
+              "license": "owned-synthetic",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "bytes": 35486,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "ffmpeg"
+          },
+          "sourceCuts": [
+            {
+              "beatId": "cena-1",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "durationMs": 2400,
+              "sourceStartMs": 4200,
+              "sourceEndMs": 6600,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-2",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "durationMs": 1500,
+              "sourceStartMs": 8300,
+              "sourceEndMs": 9800,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "cena-1",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "sourceStartMs": 4200,
+              "sourceEndMs": 6600,
+              "durationMs": 2400,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-2",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "sourceStartMs": 8300,
+              "sourceEndMs": 9800,
+              "durationMs": 1500,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-primary-output.mp4",
+              "sha256": "0581270b3f948e7034c58c0bb10521f2fb529656658c2dda40193e978e881f61",
+              "bytes": 22950
+            },
+            "srt": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-captions.srt",
+              "sha256": "5aa04103e2546f4b48541ec070f22d05510abcbdfbfc423482039095b480ffb7",
+              "bytes": 83
+            },
+            "narration": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-narration-script.txt",
+              "sha256": "1a24223b1b435cc07f6792ce54c1c9f4714b704d429d00f2a1b7daa9c4a48f52",
+              "bytes": 304
+            },
+            "report": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json",
+              "sha256": "340790ac78db1bd5d0a5c77d3b9d373a792c9a9d50c71bca7d5a0a008c7068b4",
+              "bytes": 7167
+            },
+            "package": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats.execution-package.json",
+              "sha256": "8ce9cb28fc45848f0803defab41acfd73432b7c4ffe706accffa24b458688c88",
+              "bytes": 2745
+            }
+          }
+        },
+        {
+          "deliveryVersionId": "video-instagram-reels-video-v2-9ad0376c",
+          "seq": 2,
+          "exportedAt": "2026-11-30T11:53:05Z",
+          "jobId": "09e0c1d6e3a7",
+          "modality": "video",
+          "profileId": "instagram-reels-video",
+          "caseId": "rc-instagram-reels-video",
+          "packageId": "execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats",
+          "manifestPath": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/delivery-manifest.json",
+          "manifestSha256": "f1ecbcccb4f214ee8e065f348443983bf83b3af6a8a8c553aaf6fdefa200e7a1",
+          "artifactsFingerprint": "9ad0376c915eeed8b2ab309434c9d8be1d16230db81eccf9c0e3fc23f1546614",
+          "draftFingerprint": "712360d18ffb7593c3fae99b0fbd529fcf3366868482046b350b457b137b6c29",
+          "requestSha256": "2017c3dbe5716bfaefdf0aab6ab2c6eacb1122c6fac1fae573b0120bf2f7d9fe",
+          "motionPlanSha256": null,
+          "requestSnapshot": {
+            "schemaVersion": 1,
+            "id": "rc",
+            "project": "platform/examples/projects/marca-salao-social.project.json",
+            "title": "Trabalho de cortes",
+            "locale": "pt-BR",
+            "profiles": [
+              "instagram-reels-video"
+            ],
+            "visualStyle": {
+              "schemaVersion": 1,
+              "id": "t-rc-test-revisao-draft-outda-estilo",
+              "title": {
+                "textColor": "#F5F7FA",
+                "outlineColor": "#121620",
+                "fontSize": 44,
+                "marginTop": 170,
+                "marginHorizontal": 70
+              }
+            },
+            "media": [
+              {
+                "id": "gravacao",
+                "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+                "type": "video",
+                "origin": "imported-manual",
+                "license": "owned-synthetic"
+              }
+            ],
+            "scenes": [
+              {
+                "id": "cena-1",
+                "durationMs": 2400,
+                "mediaId": "gravacao",
+                "caption": "Trecho B",
+                "narration": "Narracao B."
+              },
+              {
+                "id": "cena-2",
+                "durationMs": 1500,
+                "sourceStartMs": 8300,
+                "mediaId": "gravacao",
+                "caption": "Trecho C",
+                "narration": "Narracao C."
+              }
+            ]
+          },
+          "motionPlanSnapshot": null,
+          "mediaOrigins": [
+            {
+              "id": "gravacao",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "type": "video",
+              "origin": "imported-manual",
+              "license": "owned-synthetic",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "bytes": 35486,
+              "missing": false,
+              "confined": true
+            }
+          ],
+          "nativeProject": null,
+          "renderer": {
+            "adapter": "ffmpeg"
+          },
+          "sourceCuts": [
+            {
+              "beatId": "cena-1",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "durationMs": 2400,
+              "sourceStartMs": 0,
+              "sourceEndMs": 2400,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-2",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "durationMs": 1500,
+              "sourceStartMs": 8300,
+              "sourceEndMs": 9800,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "framings": [
+            {
+              "beatId": "cena-1",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "sourceStartMs": 0,
+              "sourceEndMs": 2400,
+              "durationMs": 2400,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            },
+            {
+              "beatId": "cena-2",
+              "assetId": "asset-v-b5b6c1e2c6",
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/media/library/gravacao/v-b5b6c1e2c6.mp4",
+              "sha256": "b286aad8409541c8d8a0b21eb6824f176f4aa8cd33ab4cca10447c1391848585",
+              "sourceStartMs": 8300,
+              "sourceEndMs": 9800,
+              "durationMs": 1500,
+              "framing": {
+                "mode": "fit",
+                "centerX": 0.5,
+                "centerY": 0.5,
+                "zoomPercent": 100,
+                "sourceWidth": 1080,
+                "sourceHeight": 1920,
+                "outputWidth": 1080,
+                "outputHeight": 1920,
+                "cropX": 0,
+                "cropY": 0,
+                "cropWidth": 1080,
+                "cropHeight": 1920
+              }
+            }
+          ],
+          "artifacts": {
+            "video": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-primary-output.mp4",
+              "sha256": "f33c28a0419207abbc575eddb10e59f0ece71b0523b963d5d2b7d8c8c0659a6f",
+              "bytes": 22685
+            },
+            "srt": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-captions.srt",
+              "sha256": "5aa04103e2546f4b48541ec070f22d05510abcbdfbfc423482039095b480ffb7",
+              "bytes": 83
+            },
+            "narration": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-narration-script.txt",
+              "sha256": "1a24223b1b435cc07f6792ce54c1c9f4714b704d429d00f2a1b7daa9c4a48f52",
+              "bytes": 304
+            },
+            "report": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats-execution-report.json",
+              "sha256": "3afcdead9183822ba446d1d2c306ef89838517583d619849e32f9e3dd42d2b25",
+              "bytes": 7161
+            },
+            "package": {
+              "path": ".workspace/studio/works/t-rc-test-revisao-draft-outda/deliveries/video/instagram-reels-video/execution-marca-salao-rc-instagram-reels-video-instagram-reels-video-rc-instagram-reels-video-beats.execution-package.json",
+              "sha256": "8ce9cb28fc45848f0803defab41acfd73432b7c4ffe706accffa24b458688c88",
+              "bytes": 2745
+            }
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "decisionId": "dec-adf0941213",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "video-instagram-reels-video-v1-40cfcf08",
+          "draftFingerprint": "8e7b345833d968b266dc5ad7b49290b90a56420851d360779b81ccc8ea535547",
+          "artifactsFingerprint": "40cfcf085e951ac97ca2d09cc1801aac25a855187e9f09956b1fb236d4bcc17d",
+          "decidedAt": "2026-11-30T11:52:59Z",
+          "note": ""
+        },
+        {
+          "decisionId": "dec-189ade95f0",
+          "decision": "approved_for_local_delivery",
+          "decisionLabel": "Aprovado para entrega local",
+          "deliveryVersionId": "video-instagram-reels-video-v2-9ad0376c",
+          "draftFingerprint": "712360d18ffb7593c3fae99b0fbd529fcf3366868482046b350b457b137b6c29",
+          "artifactsFingerprint": "9ad0376c915eeed8b2ab309434c9d8be1d16230db81eccf9c0e3fc23f1546614",
+          "decidedAt": "2026-11-30T11:53:05Z",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "channels": {}
+}

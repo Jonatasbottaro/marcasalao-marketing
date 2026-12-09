@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "r41-candidato-c-carrossel",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "profile": "instagram-feed-image-square",
+  "title": "R4.1 — Candidato C — Motion Comercial (refinamento do candidato B, agenda por profissional) — VIDEO CLEAN — Carrossel",
+  "media": [],
+  "cards": [
+    {
+      "id": "capa",
+      "title": "R4.1 — Candidato C — Motion Comercial (refinamento do candidato B, agenda por profissional) — VIDEO CLEAN",
+      "body": "R4.1 Candidato C - Motion Comercial"
+    }
+  ]
+}

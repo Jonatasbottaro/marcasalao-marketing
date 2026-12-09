@@ -1,0 +1,10 @@
+{
+  "jobId": "att-1c274da38d5f",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/tq-frz-12060/deliveries/video",
+  "workId": "tq-frz-12060",
+  "status": "failed",
+  "error": "ffmpeg/ffprobe nao encontrados; exponha no PATH ou em .workspace/tools/ffmpeg",
+  "finishedAt": "2026-11-29T18:56:45Z"
+}

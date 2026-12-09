@@ -1,0 +1,11 @@
+Roteiro de narracao - execution-v1-493daaa880d4b8e941f3c8413258a31bd308a68dd8d5b0d19ee00ae19cfaaa97
+Video sem audio; texto para ferramenta externa, organizado por cena e tempos.
+
+[00:00:00,000 --> 00:00:01,200] abertura
+Abertura tecnica do reel de demonstracao.
+
+[00:00:01,200 --> 00:00:07,200] demonstracao
+Demonstracao tecnica do quadro central.
+
+[00:00:07,200 --> 00:00:11,200] fecho
+Chamada tecnica final para conhecer o sistema.

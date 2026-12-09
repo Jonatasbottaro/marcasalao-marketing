@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "requestId": "t-mf-fail-video",
+  "profileCount": 1,
+  "completedCount": 0,
+  "overallStatus": "partial",
+  "profiles": [
+    {
+      "profileId": "youtube-video-horizontal",
+      "caseId": "t-mf-fail-video-youtube-video-horizontal",
+      "status": "failed",
+      "lastAttempt": {
+        "profileId": "youtube-video-horizontal",
+        "caseId": "t-mf-fail-video-youtube-video-horizontal",
+        "status": "failed",
+        "failureCode": "MOTION_LOCAL_UNSUPPORTED_GEOMETRY",
+        "errors": [
+          {
+            "code": "MOTION_LOCAL_UNSUPPORTED_GEOMETRY",
+            "path": "youtube-video-horizontal",
+            "message": "Motion local disponivel apenas em 9:16 nesta rodada; o contorno usa coordenadas relativas ao quadro final e exige configuracao propria para outro enquadramento."
+          }
+        ],
+        "error": null
+      },
+      "lastValidDelivery": null
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "adapter": "local-pipeline-render",
+  "caseId": "demo-marca-salao-video-facebook-reels-video",
+  "packageId": "execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e",
+  "projectId": "marca-salao",
+  "compositionId": "demo-marca-salao-video-facebook-reels-video",
+  "outputPlanId": "facebook-reels-video",
+  "beatPlanId": "demo-marca-salao-video-facebook-reels-video-beats",
+  "command": "python tools/render_pipeline.py --case .workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/case.pipeline.json --asset-manifest .workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/asset-manifest.json --output-dir .workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video --text-overlays .workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/text-overlays.json --visual-style .workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/visual-style.json --clean",
+  "outputDir": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video",
+  "sourceCuts": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-agenda",
+      "path": ".workspace/studio/works/demo-marca-salao/media/agenda.png",
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-tela-demo",
+      "path": ".workspace/studio/works/demo-marca-salao/media/tela-demo.png",
+      "sha256": "5a4515fe31495aa1ac59e25f0fe66ba375cc7c0eed763e3bc16522bcaba7f03c",
+      "durationMs": 6000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-tela-abertura",
+      "path": ".workspace/studio/works/demo-marca-salao/media/tela-abertura.png",
+      "sha256": "e01e07bf394988951869ab5378980a0595092d7b4eb50be95f1ffa4926f16434",
+      "durationMs": 4000,
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    }
+  ],
+  "framings": [
+    {
+      "beatId": "abertura",
+      "assetId": "asset-agenda",
+      "path": ".workspace/studio/works/demo-marca-salao/media/agenda.png",
+      "sha256": "2efb08c9169e560ceb72b548385de084866e20b022ede374f5a94b39b4b33d67",
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "durationMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    },
+    {
+      "beatId": "demonstracao",
+      "assetId": "asset-tela-demo",
+      "path": ".workspace/studio/works/demo-marca-salao/media/tela-demo.png",
+      "sha256": "5a4515fe31495aa1ac59e25f0fe66ba375cc7c0eed763e3bc16522bcaba7f03c",
+      "sourceStartMs": 0,
+      "sourceEndMs": 6000,
+      "durationMs": 6000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    },
+    {
+      "beatId": "fecho",
+      "assetId": "asset-tela-abertura",
+      "path": ".workspace/studio/works/demo-marca-salao/media/tela-abertura.png",
+      "sha256": "e01e07bf394988951869ab5378980a0595092d7b4eb50be95f1ffa4926f16434",
+      "sourceStartMs": 0,
+      "sourceEndMs": 4000,
+      "durationMs": 4000,
+      "framing": {
+        "mode": "fit",
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoomPercent": 100,
+        "sourceWidth": 540,
+        "sourceHeight": 960,
+        "outputWidth": 1080,
+        "outputHeight": 1920,
+        "cropX": 0,
+        "cropY": 0,
+        "cropWidth": 540,
+        "cropHeight": 960
+      }
+    }
+  ],
+  "artifacts": {
+    "package": {
+      "id": "package",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e.execution-package.json",
+      "sha256": "f2798e57a8094393d6e8da826b5ed211213eae1fd7e9f5d8f027cec4f2a571b7",
+      "bytes": 3248
+    },
+    "video": {
+      "id": "video",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-primary-output.mp4",
+      "sha256": "b7586214a401f122bd6bfb486fcb349f1d49608120e117db462eaa5046244d96",
+      "bytes": 568532,
+      "ffprobe": {
+        "videoStreams": 1,
+        "audioStreams": 0,
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "pixFmt": "yuv420p",
+        "duration": 14.0
+      }
+    },
+    "narration": {
+      "id": "narration",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-narration-script.txt",
+      "sha256": "f76f77611ce241222ff8f61897e191455202817c431557267f62f5ffafcb15e8",
+      "bytes": 434
+    },
+    "report": {
+      "id": "report",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-execution-report.json",
+      "sha256": "242df0f7dbee44160e48b8637a3aed3d7e41c525b847f16655a44d8a34001c88",
+      "bytes": 8406
+    },
+    "textOverlayPlan": {
+      "id": "textOverlayPlan",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-text-overlay-plan.json",
+      "sha256": "7a4e24c87ceedd511fc44b91b5b9e292f80d0832b6f791026eeaf8480547dcbc",
+      "bytes": 319
+    },
+    "visualStyle": {
+      "id": "demo-marca-salao-estilo",
+      "styleId": "demo-marca-salao-estilo",
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-visual-style.json",
+      "sha256": "0117894f231805ede0cbfdf6eac79b1d0e05635e6124875efbf4aa624fdf0de1",
+      "bytes": 206
+    },
+    "assetManifest": {
+      "id": "assetManifest",
+      "caseId": "demo-marca-salao-video-facebook-reels-video",
+      "packageId": "execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e",
+      "assetCount": 3,
+      "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-asset-manifest.json",
+      "sha256": "5c8e8df4468300171f79c55668bc50d18c09489bc03bb9fdf28580985cc09311",
+      "bytes": 1409
+    }
+  },
+  "captionsMode": "clean",
+  "assetManifest": ".workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/asset-manifest.json",
+  "assetManifestSummary": {
+    "id": "assetManifest",
+    "caseId": "demo-marca-salao-video-facebook-reels-video",
+    "packageId": "execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e",
+    "assetCount": 3,
+    "path": ".workspace/studio/works/demo-marca-salao/deliveries/video/facebook-reels-video/execution-v1-ced794d275d3d0434c8eb79a33e96cb8073f4b64ae545d5b97e1b39d5e70c67e-asset-manifest.json",
+    "sha256": "5c8e8df4468300171f79c55668bc50d18c09489bc03bb9fdf28580985cc09311",
+    "bytes": 1409
+  },
+  "textOverlays": ".workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/text-overlays.json",
+  "visualStyleId": "demo-marca-salao-estilo",
+  "visualStyle": ".workspace/tmp/produce-video-3xzc7shj/facebook-reels-video/visual-style.json"
+}

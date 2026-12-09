@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "demo-marca-salao-58-video-instagram-reels-video",
+  "overlays": [
+    {
+      "beatId": "cena-abertura",
+      "text": "Abertura"
+    },
+    {
+      "beatId": "cena-prova",
+      "text": "Prova"
+    }
+  ]
+}

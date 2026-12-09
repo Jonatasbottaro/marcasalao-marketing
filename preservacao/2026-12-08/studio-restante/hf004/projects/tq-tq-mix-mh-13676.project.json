@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tq-tq-mix-mh-13676",
+  "name": "Projeto tq-mix-mh-13676",
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "brandTheme": "multitrack-hub",
+  "assetRoot": ".workspace/studio/works/tq-mix-mh-13676/media",
+  "contentPolicies": {
+    "requireApprovedBriefing": true,
+    "requireApprovedScript": true,
+    "prohibitPersonalData": true,
+    "requireFunctionalEvidence": true
+  },
+  "outputProfiles": [
+    "instagram-reels-video",
+    "youtube-video-horizontal",
+    "instagram-feed-image-square",
+    "instagram-feed-image-portrait"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "jobId": "8c65b3f0b90f",
+  "kind": "video",
+  "profile": "youtube-shorts",
+  "outputDir": ".workspace/studio/works/t-rev-full/deliveries/video",
+  "workId": null,
+  "status": "failed",
+  "returncode": 1,
+  "error": "asset nao encontrado: .workspace/studio/works/t-rev-full/media/ausente.png",
+  "result": {
+    "status": "partial",
+    "requestId": "t-rev-full-video",
+    "outputDir": ".workspace/studio/works/t-rev-full/deliveries/video",
+    "index": ".workspace/studio/works/t-rev-full/deliveries/video/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "youtube-shorts",
+        "caseId": "t-rev-full-video-youtube-shorts",
+        "status": "failed",
+        "failureCode": null,
+        "errors": [],
+        "error": "asset nao encontrado: .workspace/studio/works/t-rev-full/media/ausente.png"
+      }
+    ]
+  },
+  "startedAt": "2026-11-30T06:56:11Z",
+  "finishedAt": "2026-11-30T06:56:13Z"
+}

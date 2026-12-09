@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "connections": [],
+  "selections": {},
+  "calls": [
+    {
+      "at": "2026-12-03T15:22:06Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-03T15:22:08Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-03T15:22:42Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_DISABLED"
+    },
+    {
+      "at": "2026-12-03T15:22:43Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-03T15:22:45Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_TIMEOUT"
+    },
+    {
+      "at": "2026-12-03T15:22:45Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_EMPTY_RESPONSE"
+    },
+    {
+      "at": "2026-12-03T15:22:46Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_INVALID_JSON"
+    },
+    {
+      "at": "2026-12-03T15:22:46Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-03T15:22:49Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "text",
+      "model": "qwen3:8b",
+      "status": "failed",
+      "code": "LLM_UNAVAILABLE"
+    },
+    {
+      "at": "2026-12-03T15:26:53Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:27:03Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "gemini-3.1-flash-image",
+      "status": "failed",
+      "code": "IMAGE_PROVIDER_NO_CREDENTIAL"
+    },
+    {
+      "at": "2026-12-03T15:27:08Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "gemini-3.1-flash-image",
+      "status": "completed",
+      "code": null
+    },
+    {
+      "at": "2026-12-03T15:27:36Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:05Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:15Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:29Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:36Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:47Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:28:52Z",
+      "project": "platform/examples/projects/marca-salao-social.project.json",
+      "connectionId": null,
+      "capability": "image",
+      "model": "simulator-v1",
+      "status": "completed",
+      "code": null,
+      "usage": {
+        "imageCount": 1
+      }
+    }
+  ]
+}

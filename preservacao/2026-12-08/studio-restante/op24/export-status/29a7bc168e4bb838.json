@@ -1,0 +1,35 @@
+{
+  "jobId": "799d4c21f1c9",
+  "kind": "video",
+  "profile": "youtube-video-horizontal",
+  "outputDir": ".workspace/studio/works/t-mf-fail/deliveries/motion",
+  "workId": "t-mf-fail",
+  "status": "failed",
+  "returncode": 1,
+  "error": "MOTION_LOCAL_UNSUPPORTED_GEOMETRY",
+  "result": {
+    "status": "partial",
+    "requestId": "t-mf-fail-video",
+    "outputDir": ".workspace/studio/works/t-mf-fail/deliveries/motion",
+    "index": ".workspace/studio/works/t-mf-fail/deliveries/motion/index.json",
+    "overallStatus": "partial",
+    "profiles": [
+      {
+        "profileId": "youtube-video-horizontal",
+        "caseId": "t-mf-fail-video-youtube-video-horizontal",
+        "status": "failed",
+        "failureCode": "MOTION_LOCAL_UNSUPPORTED_GEOMETRY",
+        "errors": [
+          {
+            "code": "MOTION_LOCAL_UNSUPPORTED_GEOMETRY",
+            "path": "youtube-video-horizontal",
+            "message": "Motion local disponivel apenas em 9:16 nesta rodada; o contorno usa coordenadas relativas ao quadro final e exige configuracao propria para outro enquadramento."
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "startedAt": "2026-11-27T13:38:58Z",
+  "finishedAt": "2026-11-27T13:38:59Z"
+}

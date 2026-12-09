@@ -1,0 +1,49 @@
+{
+  "jobId": "0fffa766412e",
+  "kind": "video",
+  "profile": "instagram-reels-video",
+  "outputDir": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes",
+  "workId": "r4-agenda-por-profissional",
+  "status": "completed",
+  "returncode": 0,
+  "error": null,
+  "result": {
+    "status": "completed",
+    "requestId": "r4-agenda-por-profissional-video",
+    "outputDir": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes",
+    "index": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/index.json",
+    "overallStatus": "completed",
+    "profiles": [
+      {
+        "profileId": "instagram-reels-video",
+        "caseId": "r4-agenda-por-profissional-video-instagram-reels-video",
+        "packageId": "execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b",
+        "status": "completed",
+        "outputDir": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video",
+        "deliveryManifest": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json",
+        "artifacts": {
+          "video": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-primary-output.mp4",
+          "narration": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/execution-v1-db8a853c3dc4d25a9a9239e5415650bb3317121e920055bb695a761fb216842b-narration-script.txt",
+          "manifest": ".workspace/studio/works/r4-agenda-por-profissional/deliveries/hyperframes/instagram-reels-video/delivery-manifest.json"
+        },
+        "inspection": {
+          "videoStreams": 1,
+          "audioStreams": 0,
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "pixFmt": "yuv420p",
+          "duration": 25.0
+        },
+        "captionsMode": "clean",
+        "renderer": {
+          "adapter": "hyperframes",
+          "version": "0.9.103"
+        }
+      }
+    ]
+  },
+  "startedAt": "2026-12-06T10:00:06Z",
+  "finishedAt": "2026-12-06T10:01:49Z"
+}

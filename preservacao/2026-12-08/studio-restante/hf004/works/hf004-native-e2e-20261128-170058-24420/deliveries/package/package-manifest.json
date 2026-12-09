@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hf004-native-e2e-20261128-170058-24420-pkg-8ba63be850",
+  "workId": "hf004-native-e2e-20261128-170058-24420",
+  "workName": "HF-004 E2E nativo — Reel v4",
+  "project": "platform/examples/projects/marca-salao-social.project.json",
+  "projectId": "marca-salao",
+  "createdAt": "2026-11-28T20:03:16Z",
+  "modalities": [
+    "hyperframes"
+  ],
+  "profiles": [
+    "instagram-reels-video"
+  ],
+  "briefingSha256": "45181626ce2544bd07e938b7444cf129c2c696eaffbe5942d569d2052543a54a",
+  "briefing": {
+    "objective": "Apresentar a organizacao da agenda e dos horarios do Marca Salao",
+    "audience": "Donos de saloes de beleza",
+    "coreMessage": "Agenda e horarios organizados em um so lugar",
+    "supportEvidence": "Demonstracao visual de agenda, horarios e agendamentos",
+    "hook": "Sua agenda, mais organizada",
+    "scriptSummary": "Abertura, agenda semanal, horarios, agendamentos e chamada para conhecer o Marca Salao.",
+    "cta": "Conheca o Marca Salao"
+  },
+  "pieces": [
+    {
+      "modality": "hyperframes",
+      "profileId": "instagram-reels-video",
+      "deliveryVersionId": "hyperframes-instagram-reels-video-v1-1e957940",
+      "draftFingerprint": "db12ed38be03bbcd2b5d5f7fb2b72abd61368c98db291c60e9d0b2bac34811e5",
+      "artifactsFingerprint": "1e957940c3f2da453bf36b13913bdafd7c12b471c7ef974b0c1fa288fabea3a8",
+      "reviewedDecision": {
+        "decisionId": "dec-329008304c",
+        "decision": "approved_for_local_delivery",
+        "decisionLabel": "Aprovado para entrega local",
+        "deliveryVersionId": "hyperframes-instagram-reels-video-v1-1e957940",
+        "draftFingerprint": "db12ed38be03bbcd2b5d5f7fb2b72abd61368c98db291c60e9d0b2bac34811e5",
+        "artifactsFingerprint": "1e957940c3f2da453bf36b13913bdafd7c12b471c7ef974b0c1fa288fabea3a8",
+        "decidedAt": "2026-11-28T20:03:16Z",
+        "note": "Aprovacao tecnica local do teste E2E; nao equivale a aprovacao comercial."
+      },
+      "folderInZip": "hyperframes/instagram-reels-video",
+      "cardOrder": [],
+      "mediaOrigins": [
+        {
+          "mediaId": "cap-painel",
+          "path": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/media/CAP-01-painel-1080x1920.jpg",
+          "type": "image",
+          "origin": "captura-studio-bella-real",
+          "license": "owned",
+          "sha256": "765e856379217ff8cceaf18c348bfda5aa4c67d47d2355d43926cf9125cef16a"
+        },
+        {
+          "mediaId": "cap-semana",
+          "path": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/media/CAP-02-semana-1080x1920.jpg",
+          "type": "image",
+          "origin": "captura-studio-bella-real",
+          "license": "owned",
+          "sha256": "c531c10d2aaf001ab0170079aa12370003e33171883e8fecc166bae93ba02f2e"
+        },
+        {
+          "mediaId": "cap-dia",
+          "path": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/media/CAP-03-dia-1080x1920.jpg",
+          "type": "image",
+          "origin": "captura-studio-bella-real",
+          "license": "owned",
+          "sha256": "4b95500a09e764362da7f955459ed5937a6097fcc0235703b26cc72f27691c7f"
+        },
+        {
+          "mediaId": "cap-detalhes",
+          "path": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/media/CAP-08-detalhes-1080x1920.jpg",
+          "type": "image",
+          "origin": "captura-studio-bella-real",
+          "license": "owned",
+          "sha256": "75d0bdad7f5a4c535f4c93adaf5a2489eaa97bf9efc44109757fafb78f24f66c"
+        },
+        {
+          "mediaId": "cap-confirmado",
+          "path": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/media/CAP-10-confirmado-1080x1920.jpg",
+          "type": "image",
+          "origin": "captura-studio-bella-real",
+          "license": "owned",
+          "sha256": "aa9c8af05b4e0855b547a22be439b45f91bebb75d5308544b3fd8b56a865607e"
+        }
+      ],
+      "sourceCuts": [],
+      "framings": [],
+      "metrics": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "durationSec": 24.0,
+        "durationMs": 24000,
+        "audioStreams": 0,
+        "videoSha256": "f0bf534d658c6d0f25d051ef61390b6ba77e1e1fcbc7f9a7b708ad0d2817173d",
+        "videoBytes": 3515665
+      },
+      "files": [
+        {
+          "archivePath": "hyperframes/instagram-reels-video/primary-output.mp4",
+          "kind": "video",
+          "sourcePath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-primary-output.mp4",
+          "bytes": 3515665,
+          "sha256": "f0bf534d658c6d0f25d051ef61390b6ba77e1e1fcbc7f9a7b708ad0d2817173d"
+        },
+        {
+          "archivePath": "hyperframes/instagram-reels-video/narration.txt",
+          "kind": "narration",
+          "sourcePath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-narration-script.txt",
+          "bytes": 694,
+          "sha256": "c77d0487957c19b0a18b523292e8e393842ed8dac53094c1c5cfc33a87791359"
+        }
+      ]
+    }
+  ],
+  "channels": [],
+  "files": [
+    {
+      "archivePath": "briefing/ficha-editorial.json",
+      "kind": "editorial-json",
+      "sourcePath": null,
+      "bytes": 919,
+      "sha256": "3042e608ac2a93b0a80f6c8884cf10247c92e198b93a900beeea65929dc7bab7"
+    },
+    {
+      "archivePath": "briefing/ficha-editorial.txt",
+      "kind": "editorial-txt",
+      "sourcePath": null,
+      "bytes": 579,
+      "sha256": "6e6c6a41fb9ca30473384688fd50c1f0fe6402fcfc443bf1602a575bc8ceeabf"
+    },
+    {
+      "archivePath": "hyperframes/instagram-reels-video/primary-output.mp4",
+      "kind": "video",
+      "sourcePath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-primary-output.mp4",
+      "bytes": 3515665,
+      "sha256": "f0bf534d658c6d0f25d051ef61390b6ba77e1e1fcbc7f9a7b708ad0d2817173d"
+    },
+    {
+      "archivePath": "hyperframes/instagram-reels-video/narration.txt",
+      "kind": "narration",
+      "sourcePath": ".workspace/studio/works/hf004-native-e2e-20261128-170058-24420/deliveries/hyperframes/instagram-reels-video/execution-v1-f052c3a13340954474f0e207bfcee8c633842dda375dad460041f194f3021a45-narration-script.txt",
+      "bytes": 694,
+      "sha256": "c77d0487957c19b0a18b523292e8e393842ed8dac53094c1c5cfc33a87791359"
+    }
+  ]
+}

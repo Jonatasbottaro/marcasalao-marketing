@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "workId": "t-mf-imgreq",
+  "updatedAt": "2026-11-30T11:41:50Z",
+  "currentStage": "briefing",
+  "ideaText": "",
+  "briefing": {
+    "objective": "",
+    "audience": "",
+    "coreMessage": "",
+    "supportEvidence": "",
+    "hook": "",
+    "scriptSummary": "",
+    "cta": ""
+  },
+  "briefingExtended": {
+    "product": "",
+    "tone": "",
+    "recommendedProfiles": [
+      "instagram-reels-video",
+      "instagram-feed-image-square"
+    ]
+  },
+  "carouselProfileId": "",
+  "gaps": [],
+  "questions": [
+    {
+      "id": "q-product",
+      "dimension": "product",
+      "question": "Qual produto, funcionalidade ou servico especifico esta em foco nesta peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-audience",
+      "dimension": "audience",
+      "question": "Quem e o publico principal que deve assistir ou ler este conteudo?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-objective",
+      "dimension": "objective",
+      "question": "Qual resultado pratico esta campanha busca gerar (ex.: clareza, visitas, pedidos)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-coremessage",
+      "dimension": "coreMessage",
+      "question": "Em uma frase direta, qual ideia central precisa ficar clara?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-supportevidence",
+      "dimension": "supportEvidence",
+      "question": "Qual evidencia real ou tela do trabalho comprova essa mensagem?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-cta",
+      "dimension": "cta",
+      "question": "Qual chamada para acao e destino final devem orientar quem viu a peca?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-tone",
+      "dimension": "tone",
+      "question": "Qual tom de voz combina com esta entrega (ex.: pratico, objetivo, didatico)?",
+      "suggestedAnswer": "",
+      "answer": ""
+    },
+    {
+      "id": "q-channels",
+      "dimension": "channels",
+      "question": "Quais perfis permitidos pelo projeto receberao o video, o carrossel ou os textos?",
+      "suggestedAnswer": "",
+      "answer": ""
+    }
+  ],
+  "claims": [],
+  "creative": {
+    "basedOnBriefingSha256": "f30272946d7d6269aa8d6294be74d279e065bbb7c1661bf57472cdbe4ac443bc",
+    "hookOptions": [
+      {
+        "id": "hook-1",
+        "text": "Agenda organizada",
+        "angle": "clareza"
+      }
+    ],
+    "selectedHookId": "hook-1",
+    "scriptSummary": "Prova ficticia multiformato.",
+    "videoScenes": [
+      {
+        "id": "cena-abertura",
+        "objective": "Abertura",
+        "narrativeFunction": "hook",
+        "durationMs": 4000,
+        "titleOverlay": "TITULO HORIZONTAL DE PROVA",
+        "caption": "Legenda de prova do quadro horizontal",
+        "narration": "Narracao 1",
+        "requiredMediaDescriptor": "Ilustracao ficticia de abertura",
+        "mediaId": "abertura",
+        "motionIntent": "none"
+      },
+      {
+        "id": "cena-prova",
+        "objective": "Prova",
+        "narrativeFunction": "demonstration",
+        "durationMs": 4000,
+        "titleOverlay": "Agenda do dia",
+        "caption": "Segunda legenda de prova",
+        "narration": "Narracao 2",
+        "requiredMediaDescriptor": "Captura ficticia da agenda",
+        "mediaId": "agenda",
+        "motionIntent": "none"
+      }
+    ],
+    "carouselCards": [
+      {
+        "id": "capa",
+        "role": "cover",
+        "title": "Capa multiformato",
+        "body": "Subtitulo direto",
+        "requiredMediaDescriptor": "",
+        "mediaId": "abertura"
+      },
+      {
+        "id": "conteudo",
+        "role": "content",
+        "title": "Conteudo",
+        "body": "Texto de apoio do card",
+        "requiredMediaDescriptor": "",
+        "mediaId": "agenda"
+      },
+      {
+        "id": "fechamento",
+        "role": "cta",
+        "title": "Saiba mais",
+        "body": "Confira na descricao",
+        "requiredMediaDescriptor": "",
+        "mediaId": ""
+      }
+    ],
+    "channelCopies": {},
+    "motionSuggestions": []
+  },
+  "suggestionHistory": [],
+  "lastApplied": null,
+  "lastSyncedEditorialBriefingSha256": "f3e69d13018e157f67668730d5cfd71b93be97fdd89a220335429a45f0a5f50f"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "requestId": "demo-marca-salao-27-carrossel",
+  "lastAttempt": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/carousel-manifest.json"
+  },
+  "lastValidDelivery": {
+    "status": "completed",
+    "manifest": ".workspace/studio/works/demo-marca-salao-27/deliveries/carousel/carousel-manifest.json",
+    "cardCount": 3
+  }
+}
