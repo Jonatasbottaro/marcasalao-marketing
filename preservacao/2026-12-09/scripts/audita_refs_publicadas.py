@@ -26,7 +26,7 @@ PADROES = [
     ("atribuicao_segredo", "media", re.compile(r"(?i)\b(api[_-]?key|secret|password|senha|token)\b\s*[:=]\s*[\"']?[A-Za-z0-9_\-]{8,}")),
     ("bearer_solto", "media", re.compile(r"(?i)bearer\s+[A-Za-z0-9._\-]{12,}")),
     ("email", "baixa", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
-    ("caminho_absoluto_estacao", "baixa", re.compile(r"[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}Usuario|/home/[a-z0-9_]+/")),
+    ("caminho_absoluto_estacao", "baixa", re.compile(r"[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}<CONTA>|/home/[a-z0-9_]+/")),
 ]
 
 refs = subprocess.run(

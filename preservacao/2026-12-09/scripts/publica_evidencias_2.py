@@ -58,7 +58,7 @@ def sanitizar(texto):
     for v in VARIANTES:
         texto = texto.replace(v, "<RAIZ>")
     # Primeiro o RAIZ (preserva o significado de "raiz do projeto"); depois o resto
-    # da estacao, que nao e RAIZ e ainda exporia a conta de usuario da maquina.
+    # da estacao, que nao e RAIZ e ainda exporia a conta de <CONTA> da maquina.
     texto = RX_HOME.sub("<HOME>", texto)
     texto = RX_USERS_SOLTO.sub("<HOME>", texto)
     return EMAIL.sub(mascarar, texto)

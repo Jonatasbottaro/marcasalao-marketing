@@ -79,16 +79,28 @@ if base_sha != BASE_ESPERADA:
     bloqueios.append("base da PR divergente da esperada")
 
 st, runs = req("GET", "/repos/%s/commits/%s/check-runs?per_page=100" % (REPO, head))
+# O GitHub acumula check_suites de pushes anteriores na mesma head: a lista crua mistura
+# pontas superadas (um "cancelled" antigo nao representa a tentativa vigente). Gate correto =
+# ultima tentativa por nome.
+por_nome = {}
+brutos = [c for c in runs.get("check_runs", []) if c.get("head_sha") == head]
+for cr in brutos:
+    atual = por_nome.get(cr["name"])
+    if atual is None or cr.get("id", 0) > atual.get("id", 0):
+        por_nome[cr["name"]] = cr
 resumo = []
-for cr in runs.get("check_runs", []):
-    nome, status, concl = cr["name"], cr["status"], cr.get("conclusion")
+for nome in sorted(por_nome):
+    cr = por_nome[nome]
+    status, concl = cr["status"], cr.get("conclusion")
     resumo.append((nome, status, concl))
     if status != "completed":
         bloqueios.append("%s ainda em %s" % (nome, status))
     elif concl not in ("success", "skipped", "neutral"):
         bloqueios.append("%s concluiu como %s" % (nome, concl))
 
-print("\ncheck-runs (%d):" % len(resumo))
+print("\ncheck-runs brutos na head: %d | agrupados por nome: %d" % (
+    len([c for c in runs.get("check_runs", []) if c.get("head_sha") == head]), len(resumo)))
+print("check-runs (ultima tentativa por nome):")
 for nome, status, concl in sorted(resumo):
     print("  %-46s %-12s %s" % (nome, status, concl))
 

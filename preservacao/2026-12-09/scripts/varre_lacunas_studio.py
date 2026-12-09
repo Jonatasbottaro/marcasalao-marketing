@@ -25,7 +25,7 @@ PADROES = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
     ("telefone_br", re.compile(r"(?<!\d)(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}(?!\d)")),
     ("cpf", re.compile(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)")),
-    ("caminho_absoluto_estacao", re.compile(r"[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}Usuario|/home/[a-z0-9_]+/|%LOCALAPPDATA%|%TEMP%")),
+    ("caminho_absoluto_estacao", re.compile(r"[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}<CONTA>|/home/[a-z0-9_]+/|%LOCALAPPDATA%|%TEMP%")),
 ]
 
 TEXTO = {".json", ".jsonl", ".txt", ".md", ".srt", ".html", ".js", ".css", ".yml", ".yaml", ".csv", ".log", ".sh", ".py", ""}

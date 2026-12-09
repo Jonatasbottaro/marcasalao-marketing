@@ -1,0 +1,97 @@
+{
+ "metodo": "git grep -F -f <arquivo-com-o-valor> contra cada arvore; stdout so com prazos e comprimentos",
+ "token_vivo": {
+  "obtido": true,
+  "comprimento": 40,
+  "sha256_16": "c7ce3bdb2ebbd713"
+ },
+ "busca_do_valor_vivo": {
+  "origin/main": {
+   "rev": "origin/main",
+   "arquivos": [],
+   "code": 1
+  },
+  "head da PR #62": {
+   "rev": "cc8dc7ae0db3",
+   "arquivos": [],
+   "code": 1
+  },
+  "backup/mkt-backup-01b tip": {
+   "rev": "73f34f8ef959",
+   "arquivos": [],
+   "code": 1
+  },
+  "backup/mkt-backup-01b pai abbdaa7b": {
+   "rev": "abbdaa7b",
+   "arquivos": [],
+   "code": 1
+  },
+  "backup/pre-format-2026-12-08": {
+   "rev": "09f1038a",
+   "arquivos": [],
+   "code": 1
+  },
+  "integration/qoder-continuity": {
+   "rev": "origin/integ",
+   "arquivos": [],
+   "code": 128
+  }
+ },
+ "candidatas_comprimento_alto": [
+  {
+   "arquivo": "preservacao/2026-12-09/scripts/varre_segredos.py",
+   "linha": 38,
+   "quantos_runs": 1,
+   "comprimentos": [
+    40
+   ],
+   "sha256_primeiro": "49e7237e11464693",
+   "ignora_maiusculas_placeholder": true,
+   "palavras_vizinhas": [
+    "exit",
+    "prova positiva ----------",
+    "ctrl ",
+    "path",
+    "join",
+    "prova-positiva-sintetica",
+    "with open",
+    "ctrl",
+    "encoding",
+    "utf-",
+    "as fh",
+    "write",
+    "token sintetica",
+    "ghp_AAAAAAAAAAAAAAAAAAAAA"
+   ],
+   "igual_ao_token_vivo": false
+  },
+  {
+   "arquivo": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py",
+   "linha": 750,
+   "quantos_runs": 1,
+   "comprimentos": [
+    25
+   ],
+   "sha256_primeiro": "92d7e3f6d74ecb7b",
+   "ignora_maiusculas_placeholder": true,
+   "palavras_vizinhas": [
+    "return ",
+    "p for p in ",
+    "api_key",
+    "apikey",
+    "access_token",
+    "secret",
+    "password",
+    "ghp_",
+    "github_pat_",
+    "bearer ",
+    "begin private key",
+    "if p in low",
+    "doc ",
+    "path"
+   ],
+   "igual_ao_token_vivo": false
+  }
+ ],
+ "probe_apagado": true
+}

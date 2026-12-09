@@ -1,0 +1,74 @@
+{
+  "pacote": "<RAIZ>\\.workspace\\archives\\pacote-externo-2026-12-09",
+  "manifesto": "<RAIZ>\\.workspace\\archives\\pacote-externo-2026-12-09\\PACOTE.sha256",
+  "entradasNoManifesto": 4929,
+  "verificadasIdenticas": 4929,
+  "divergentes": [],
+  "divergentesTotal": 0,
+  "ausentes": [],
+  "ausentesTotal": 0,
+  "bytesRecomputados": 439119409,
+  "porSecao": {
+    "LEIA-ME.md": {
+      "ok": 1,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 5897
+    },
+    "archives-nao-publicados": {
+      "ok": 48,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 686633
+    },
+    "bundles": {
+      "ok": 2,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 143551696
+    },
+    "documentacao-publicada": {
+      "ok": 17,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 721792
+    },
+    "evidencias": {
+      "ok": 65,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 7525991
+    },
+    "logs-nao-publicados": {
+      "ok": 947,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 59189580
+    },
+    "manifestos": {
+      "ok": 3,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 1999419
+    },
+    "originais-cr": {
+      "ok": 11,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 37968
+    },
+    "scripts": {
+      "ok": 120,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 3143665
+    },
+    "tmp-essencial": {
+      "ok": 3715,
+      "divergentes": 0,
+      "faltando": 0,
+      "bytes": 222256768
+    }
+  },
+  "conclusao": "PACOTE INTEGRAL"
+}

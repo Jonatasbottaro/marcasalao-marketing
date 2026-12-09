@@ -1,0 +1,1333 @@
+{
+ "headsRemotas": 86,
+ "backupRemotas": [
+  "backup/hf004-dirty-2026-12-08",
+  "backup/i001-pr40-dirty-2026-12-08",
+  "backup/i006-rec41-2026-12-08",
+  "backup/i041-index-2026-12-08",
+  "backup/main-dirty-2026-12-08",
+  "backup/mkt-backup-01b-2026-12-09",
+  "backup/n003-dirty-2026-12-08",
+  "backup/n003-head-2026-12-08",
+  "backup/orphan-i008-2026-12-08",
+  "backup/orphan-i009-2026-12-08",
+  "backup/pre-format-2026-12-08",
+  "backup/qoder-continuity-2026-12-08",
+  "backup/r42-dirty-2026-12-08",
+  "backup/sim-i006-compat-2026-12-08",
+  "backup/studio-restante-2026-12-08"
+ ],
+ "codexRemotas": [
+  "codex/ai-memory-integration",
+  "codex/etapa1-piloto-ns002",
+  "codex/etapa2-agente1-arquitetura-tenants",
+  "codex/etapa2-agente2-preset-runner",
+  "codex/etapa2-agente3-escala-ci",
+  "codex/etapa3-agente3-publish-utm",
+  "codex/etapa3-agente4-novo-nicho-sync",
+  "codex/fase1-conformidade-editorial",
+  "codex/hf006-hyperframes-production-consolidation",
+  "codex/hf006-trilha-a",
+  "codex/hyperframes-core-migration",
+  "codex/hyperframes-creative-hf004",
+  "codex/hyperframes-hardening-hf005",
+  "codex/i005-queue-liveness",
+  "codex/i015-homologacao-operacional",
+  "codex/n003-operational-readiness",
+  "codex/n004-campaign-readiness",
+  "codex/nightly-consolidation-20261130",
+  "codex/ns001-hf-v11-visual-refinement",
+  "codex/ns001-v29-controlled-production",
+  "codex/ns001-v291-visual-refinement",
+  "codex/operacao-resultado-24",
+  "codex/operacao-resultado-26",
+  "codex/scene-framing-preview-v1",
+  "codex/studio-astryx-browser-cancel-fix",
+  "codex/studio-astryx-package-zip-v1",
+  "codex/studio-astryx-pilot-v1",
+  "codex/studio-astryx-queue-v1",
+  "codex/studio-batch-preflight-ui-v1",
+  "codex/studio-connections-v1",
+  "codex/studio-delivery-package-verification",
+  "codex/studio-mcp-planning-v1",
+  "codex/studio-production-preflight-v1",
+  "codex/studio-production-queue-v1",
+  "codex/studio-video-api-v1",
+  "codex/studio-video-proof-geometry-v1",
+  "codex/studio-work-backup-v1",
+  "codex/studio-work-templates-v1",
+  "codex/utm-ab-recommendations"
+ ],
+ "r42ouQoder": [
+  "backup/qoder-continuity-2026-12-08",
+  "backup/r42-dirty-2026-12-08",
+  "feat/r42-presets-comerciais"
+ ],
+ "tagsRemotas": [
+  "refs/tags/v0.1-demo-link-agendamento"
+ ],
+ "headsLocais": 49,
+ "mainRemota": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+ "branchesLocais": [
+  {
+   "branch": "backup/hf004-dirty-2026-12-08",
+   "local": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+   "remoto": "10a905dfee8b13252475a79f8f075d2ced62dfee",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/i001-pr40-dirty-2026-12-08",
+   "local": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+   "remoto": "8e49eecf4c6f027cd616ba981222c49c287927a7",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/i006-rec41-2026-12-08",
+   "local": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+   "remoto": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/i041-index-2026-12-08",
+   "local": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+   "remoto": "faa57320e91a6bb2134f5b66bdeb3446548c3d39",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/main-dirty-2026-12-08",
+   "local": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+   "remoto": "3e07a26ae08e23aaac8491eda76ff832f5a7542a",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/n003-dirty-2026-12-08",
+   "local": "73ee588032d2151a0a2bfc069169c68503b4beda",
+   "remoto": "73ee588032d2151a0a2bfc069169c68503b4beda",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/n003-head-2026-12-08",
+   "local": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+   "remoto": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/orphan-i008-2026-12-08",
+   "local": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+   "remoto": "f325ab11f8b538d365a3fc92e089e00a4a8010b9",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/orphan-i009-2026-12-08",
+   "local": "84256f1f095ae5f15b90b57d44c4250580e88108",
+   "remoto": "84256f1f095ae5f15b90b57d44c4250580e88108",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/pre-format-2026-12-08",
+   "local": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+   "remoto": "09f1038a1fbe01d1270f44085353453505d7f1b0",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/qoder-continuity-2026-12-08",
+   "local": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+   "remoto": "fef4875294b417f6e8fc98bf0680fd2cf1d665ec",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/r42-dirty-2026-12-08",
+   "local": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+   "remoto": "635467f570e11f2bee480da1c16269c5b5d4fe59",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/sim-i006-compat-2026-12-08",
+   "local": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+   "remoto": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "backup/studio-restante-2026-12-08",
+   "local": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+   "remoto": "4061ba6f66aee505de50ebc40fd778f75b941c09",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "codex/hf006-hyperframes-production-consolidation",
+   "local": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+   "remoto": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/hf006-trilha-a",
+   "local": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+   "remoto": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/hyperframes-core-migration",
+   "local": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+   "remoto": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/hyperframes-creative-hf004",
+   "local": "42555049cd21e732e6817d465eddb35576370981",
+   "remoto": "42555049cd21e732e6817d465eddb35576370981",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/hyperframes-hardening-hf005",
+   "local": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+   "remoto": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/i005-queue-liveness",
+   "local": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+   "remoto": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/i015-homologacao-operacional",
+   "local": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+   "remoto": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/n003-operational-readiness",
+   "local": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+   "remoto": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "codex/n004-campaign-readiness",
+   "local": "a24ec8496122f4128fd051093a29397512bb60b9",
+   "remoto": "a24ec8496122f4128fd051093a29397512bb60b9",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "codex/nightly-consolidation-20261130",
+   "local": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+   "remoto": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/ns001-hf-v11-visual-refinement",
+   "local": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+   "remoto": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/ns001-v29-controlled-production",
+   "local": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+   "remoto": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "codex/ns001-v291-visual-refinement",
+   "local": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+   "remoto": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "codex/operacao-resultado-24",
+   "local": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+   "remoto": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "codex/operacao-resultado-26",
+   "local": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+   "remoto": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i006-consolidacao",
+   "local": "b026efdadbc90a955a53145af3145948b9dedb27",
+   "remoto": "2337ef93906115c50adce9165f7a74b2670a38f7",
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i013-pr50-reconcile",
+   "local": "2337ef93906115c50adce9165f7a74b2670a38f7",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": true
+  },
+  {
+   "branch": "docs/i016-d1-bash-portatil",
+   "local": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+   "remoto": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i016-registro-merge-53",
+   "local": "f6553e8341e873e351451462d681f5a2e981f773",
+   "remoto": "f6553e8341e873e351451462d681f5a2e981f773",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i016f-fechamento-homologacao",
+   "local": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+   "remoto": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i016f-fechamento-pos-merge",
+   "local": "895da82686afe9bf740172c23996195ebb5abc24",
+   "remoto": "895da82686afe9bf740172c23996195ebb5abc24",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "docs/restauracao-pos-formatacao-2026-12-08",
+   "local": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+   "remoto": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "feat/hf-first-01-studio-functional",
+   "local": "f60a960f6514ce345132a127273b58198522c629",
+   "remoto": "f60a960f6514ce345132a127273b58198522c629",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "feat/ns001-studio-bella-v2",
+   "local": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+   "remoto": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "feat/r4-primeira-campanha-piloto",
+   "local": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+   "remoto": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "feat/r41-refinamento-motion-comercial",
+   "local": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+   "remoto": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "feat/r42-presets-comerciais",
+   "local": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+   "remoto": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+   "igual": true,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "fix/i014-astryx-console-location",
+   "local": "e0945c33d144af0841537054b3e982b3a7258b24",
+   "remoto": "e0945c33d144af0841537054b3e982b3a7258b24",
+   "igual": true,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "heads/origin/backup/mkt-backup-01b-2026-12-09",
+   "local": "abbdaa7b3ac3fd2e27c5d0bd9edcd2a519ab7c46",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": true,
+   "observacao": "ponta local sem remoto e fora da main"
+  },
+  {
+   "branch": "i012-pr41",
+   "local": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": true
+  },
+  {
+   "branch": "integration/i006-pr41-reconcile",
+   "local": "0899ac7007c05b8731a4b3d0ed6b519da2300121",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": true,
+   "observacao": "ponta local sem remoto e fora da main"
+  },
+  {
+   "branch": "integration/qoder-continuity",
+   "local": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": true
+  },
+  {
+   "branch": "integration/r42-consolidation",
+   "local": "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": true,
+   "observacao": "ponta local sem remoto e fora da main"
+  },
+  {
+   "branch": "main",
+   "local": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+   "remoto": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "sim/i006-compat",
+   "local": "7c0753928c636a60b3a2f77e5632fd1964a76526",
+   "remoto": null,
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": true,
+   "observacao": "ponta local sem remoto e fora da main"
+  }
+ ],
+ "soLocaisNaoContidasNaMain": [
+  "heads/origin/backup/mkt-backup-01b-2026-12-09",
+  "integration/i006-pr41-reconcile",
+  "integration/r42-consolidation",
+  "sim/i006-compat"
+ ],
+ "divergentes": [
+  {
+   "branch": "codex/n003-operational-readiness",
+   "local": "66ce21b00bb8890bd8afa76328f9e6e3561174c6",
+   "remoto": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+   "igual": false,
+   "contido_na_main": false,
+   "so_local": false
+  },
+  {
+   "branch": "docs/i006-consolidacao",
+   "local": "b026efdadbc90a955a53145af3145948b9dedb27",
+   "remoto": "2337ef93906115c50adce9165f7a74b2670a38f7",
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": false
+  },
+  {
+   "branch": "main",
+   "local": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+   "remoto": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+   "igual": false,
+   "contido_na_main": true,
+   "so_local": false
+  }
+ ],
+ "prStatus": 200,
+ "prs": [
+  {
+   "numero": 62,
+   "titulo": "docs(backup): consolidação final MKT-BACKUP-01B, dossiê e pacote exter",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "headRef": "docs/consolidacao-final-2026-12-09",
+   "base": "main",
+   "merge_sha": "422ac2cfe194c72b1a60c8616f49da646441a4e7"
+  },
+  {
+   "numero": 61,
+   "titulo": "docs(backup): restauracao pos-formatacao, direcao HF-FIRST-01 e estado",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "eafbf7eb4e4f046dc77ccc5270d83e4a177e4dd0",
+   "headRef": "docs/restauracao-pos-formatacao-2026-12-08",
+   "base": "main",
+   "merge_sha": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99"
+  },
+  {
+   "numero": 60,
+   "titulo": "build(deps-dev): bump vite from 8.3.8 to 8.4.1 in /tools/studio/fronte",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+   "headRef": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+   "base": "main",
+   "merge_sha": "7d81396b33460032c3ad8cd83a0ef8f8cf97b20f"
+  },
+  {
+   "numero": 59,
+   "titulo": "R4.1 — Candidato C — Motion Comercial (refinamento do B, empilhado na ",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+   "headRef": "feat/r41-refinamento-motion-comercial",
+   "base": "feat/r4-primeira-campanha-piloto",
+   "merge_sha": "078fbd521a172b2e09cfa6fee521006054ff56d5"
+  },
+  {
+   "numero": 58,
+   "titulo": "R4 — primeira campanha comercial candidata (pacote para avaliação)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+   "headRef": "feat/r4-primeira-campanha-piloto",
+   "base": "main",
+   "merge_sha": "3c64356663b6236a1f95c908e021eb2b2826ee61"
+  },
+  {
+   "numero": 57,
+   "titulo": "docs(contexto): integracao da PR #56, CI pos-merge e encerramento das ",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "895da82686afe9bf740172c23996195ebb5abc24",
+   "headRef": "docs/i016f-fechamento-pos-merge",
+   "base": "main",
+   "merge_sha": "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27"
+  },
+  {
+   "numero": 56,
+   "titulo": "docs(i016f): fechamento das homologações I-015/I-016 + runbook Windows",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "3a454b12dd8f7ec66ce045509f335c82430d1c57",
+   "headRef": "docs/i016f-fechamento-homologacao",
+   "base": "main",
+   "merge_sha": "8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466"
+  },
+  {
+   "numero": 55,
+   "titulo": "docs(contexto): corrigir a premissa do D1 — há bash portátil no worksp",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "da059fbf5088980c51f94117bebc7ff2aac9d627",
+   "headRef": "docs/i016-d1-bash-portatil",
+   "base": "main",
+   "merge_sha": "f8f12093a49cd02a463b8c8500ceb77bb446ed74"
+  },
+  {
+   "numero": 54,
+   "titulo": "docs(contexto): registrar o merge da PR #53 e o CI da main",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "f6553e8341e873e351451462d681f5a2e981f773",
+   "headRef": "docs/i016-registro-merge-53",
+   "base": "main",
+   "merge_sha": "4351d206ac7d103d97c4847cbb0a48d881962c93"
+  },
+  {
+   "numero": 53,
+   "titulo": "fix(studio): corrige D2, D3 e D4 da homologacao I-015 e torna a readin",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "cdd86630edd52fd974a76ffef4cbd8481f16670e",
+   "headRef": "codex/i015-homologacao-operacional",
+   "base": "main",
+   "merge_sha": "b30e76604f4d03a3e7f11a684b3f258eccc90071"
+  },
+  {
+   "numero": 52,
+   "titulo": "test(astryx): registrar a URL do recurso nos erros de console do gate",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "e0945c33d144af0841537054b3e982b3a7258b24",
+   "headRef": "fix/i014-astryx-console-location",
+   "base": "main",
+   "merge_sha": "1e8ef73a2cffad170df147023f4e6bf19f409e2b"
+  },
+  {
+   "numero": 51,
+   "titulo": "docs: registrar roadmap futuro Reanimate (MKT-FUTURE-REANIMATE-001)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+   "headRef": "docs/future-reanimate-001",
+   "base": "main",
+   "merge_sha": "c0767363cbadb6c8493e9c3011833feb85974732"
+  },
+  {
+   "numero": 50,
+   "titulo": "docs(I-006): relatório de consolidação da main e das PRs #41/#46/#47/#",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "2337ef93906115c50adce9165f7a74b2670a38f7",
+   "headRef": "docs/i006-consolidacao",
+   "base": "main",
+   "merge_sha": "279c23a4697247e9bcb64718fc2a8a3d320ea92d"
+  },
+  {
+   "numero": 49,
+   "titulo": "feat(ns001): HF v1.1 — refinamento visual nativo (hierarquia, evidênci",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "fc98bb8fe8c2a508cc18c607b4bd101250936171",
+   "headRef": "codex/ns001-hf-v11-visual-refinement",
+   "base": "main",
+   "merge_sha": "402670164d54a7fdf81e485aa26862ce9080d04f"
+  },
+  {
+   "numero": 48,
+   "titulo": "fix(fila): I-005 - liquida item preso em running quando a finalizacao ",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "07b9462d409e7c46c0d721c76261c38f2adcdd23",
+   "headRef": "codex/i005-queue-liveness",
+   "base": "main",
+   "merge_sha": "823d75198ee367ad5b0da4390677a54ff4daac1c"
+  },
+  {
+   "numero": 47,
+   "titulo": "HF-006 Trilha B — composição nativa NS-001 HF v1 + gates G7",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "68761d8b41784f0e4968ccb561c97d82f280cfc7",
+   "headRef": "codex/hf006-hyperframes-production-consolidation",
+   "base": "main",
+   "merge_sha": "40577294164ce15367227170c9726ab6902eea93"
+  },
+  {
+   "numero": 46,
+   "titulo": "HF-006 Trilha A — auditoria do pipeline e roteamento explícito de moto",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "fa015939d1801b77bd0e1f08804ef79d08ef61a4",
+   "headRef": "codex/hf006-trilha-a",
+   "base": "main",
+   "merge_sha": "ffb397add251feca7b08769727aaa9851b11d4ce"
+  },
+  {
+   "numero": 45,
+   "titulo": "feat(campaign): NS-001 v2.9.1 — refinamento visual",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+   "headRef": "codex/ns001-v291-visual-refinement",
+   "base": "codex/ns001-v29-controlled-production",
+   "merge_sha": "3a7309cbb76c17b6033bce1d002a6b5bd80e40fd"
+  },
+  {
+   "numero": 44,
+   "titulo": "feat(campaign): NS-001 v2.9 — produção controlada e QA visual",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+   "headRef": "codex/ns001-v29-controlled-production",
+   "base": "codex/n004-campaign-readiness",
+   "merge_sha": "126b8a1ae403ceff4b7c4adb4c467d7749a09eca"
+  },
+  {
+   "numero": 43,
+   "titulo": "docs(homologacao): pacote N-004 de prontidão de campanhas",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "a24ec8496122f4128fd051093a29397512bb60b9",
+   "headRef": "codex/n004-campaign-readiness",
+   "base": "main",
+   "merge_sha": "d2c6089be8b2e99f7d8a32e0bcffd21365fc24fd"
+  },
+  {
+   "numero": 41,
+   "titulo": "N-003: estabilização operacional, validações e preparação da v1",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "6401bf394a37b189e50eb36d3651f0ca135bcd78",
+   "headRef": "codex/n003-operational-readiness",
+   "base": "main",
+   "merge_sha": "3538cf80303e4333f7e5b4a8812b244fc6eca5e1"
+  },
+  {
+   "numero": 40,
+   "titulo": "chore: consolidar contexto, onboarding e preparação operacional pós-Hy",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "577f63ab7cf7249ae35c531dec872d4c03aed101",
+   "headRef": "codex/nightly-consolidation-20261130",
+   "base": "main",
+   "merge_sha": "a89604c5b5a861e9a2e80a74135e1a876ec038e8"
+  },
+  {
+   "numero": 39,
+   "titulo": "chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in /tools/studio/fronte",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "fa82362e2b7bac93e3b2cf451b8e557d497c5d61",
+   "headRef": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.0",
+   "base": "main",
+   "merge_sha": "08a1e649a8f489ba1bac27441a51629ef6d1025b"
+  },
+  {
+   "numero": 38,
+   "titulo": "HF-005 — hardening de rede, Chrome e prontidão de integração",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "d9182ce8acd10e70e64a73a727f9ad8b49982ffe",
+   "headRef": "codex/hyperframes-hardening-hf005",
+   "base": "main",
+   "merge_sha": "f07c1c9aceb3f9f453147dd854c47973b088ba50"
+  },
+  {
+   "numero": 37,
+   "titulo": "HF-004 — Creative Engine, campanha v4, skills e templates",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "42555049cd21e732e6817d465eddb35576370981",
+   "headRef": "codex/hyperframes-creative-hf004",
+   "base": "main",
+   "merge_sha": "a9b49a43ffc535b29c9aca8ead65f72b201d0637"
+  },
+  {
+   "numero": 36,
+   "titulo": "HF-001 — migração e infraestrutura HyperFrames",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "fc6e7078ef2fac6329cf57b6ba6203a9c204785a",
+   "headRef": "codex/hyperframes-core-migration",
+   "base": "main",
+   "merge_sha": "3235d8386fec386c9f1cdb0699173e56929b873e"
+  },
+  {
+   "numero": 35,
+   "titulo": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+   "headRef": "codex/operacao-resultado-26",
+   "base": "codex/operacao-resultado-24",
+   "merge_sha": "45c5a8cbb7b221adc76ee2f1ebcce0dd655146d1"
+  },
+  {
+   "numero": 34,
+   "titulo": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional ",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+   "headRef": "codex/operacao-resultado-24",
+   "base": "feat/ns001-studio-bella-v2",
+   "merge_sha": "77af66d5c65957c0c9928009a541b8654a63944a"
+  },
+  {
+   "numero": 33,
+   "titulo": "feat(producao): revisão NS-001-P001 v2 Studio Bella (branch isolada)",
+   "estado": "closed",
+   "draft": true,
+   "merged": null,
+   "head": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a",
+   "headRef": "feat/ns001-studio-bella-v2",
+   "base": "main",
+   "merge_sha": "1efecbb01baee47b94aa870dcd0c3b7db6858f7a"
+  },
+  {
+   "numero": 32,
+   "titulo": "docs(editorial): prepara homologação da campanha NS-001",
+   "estado": "closed",
+   "draft": true,
+   "merged": null,
+   "head": "103b67ee3435147bea771cb72fe58ec49666f99d",
+   "headRef": "feat/ns-001-homologacao-editorial",
+   "base": "main",
+   "merge_sha": "103b67ee3435147bea771cb72fe58ec49666f99d"
+  },
+  {
+   "numero": 31,
+   "titulo": "docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "675e2c49d47fe2f77af65dcc25d403232b283947",
+   "headRef": "docs/handoff-pos-merge-pr29",
+   "base": "main",
+   "merge_sha": null
+  },
+  {
+   "numero": 30,
+   "titulo": "build(deps): bump the astryx group across 1 directory with 2 updates",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "df1487958d4a421b37d5be737a418f1067a8fd73",
+   "headRef": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+   "base": "main",
+   "merge_sha": "85c6968605d0b5cd5ba0f80fe1d568378c553351"
+  },
+  {
+   "numero": 29,
+   "titulo": "fix(release): portabilidade FFmpeg/FFprobe e estabilização dos gates",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "6d5f60bcfef34603cbeda3492a88b7b93a319b80",
+   "headRef": "fix/release-check-portabilidade",
+   "base": "main",
+   "merge_sha": "bcabc0096e563a3bf28626962e8e783d23cd5338"
+  },
+  {
+   "numero": 28,
+   "titulo": "feat(campanhas): ferramenta de prova e pilotos NS-001 e NS-002",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "9afce26e07b2f8312cea5b9399452e75ff35c0ad",
+   "headRef": "docs/prova-campanha-ns001-ns002",
+   "base": "main",
+   "merge_sha": "584f8429442c5236db0dbfea5d0bbeca64ec180a"
+  },
+  {
+   "numero": 27,
+   "titulo": "docs(campanhas): validação de destinos da NS-001 e NS-002",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "a85d17c27a916222630400760e8622854ec7646c",
+   "headRef": "docs/validacao-destinos-ns001-ns002",
+   "base": "main",
+   "merge_sha": "8d2583dbcd09b3497809ccad3d5c033114d3db1a"
+  },
+  {
+   "numero": 26,
+   "titulo": "feat(studio): verificação técnica do pacote ZIP de entrega",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "4f10431713580747c6f69bd7ed3c4be21e07b4bf",
+   "headRef": "codex/studio-delivery-package-verification",
+   "base": "main",
+   "merge_sha": "6388ba91d297a325bc666348dce79644384f9fa4"
+  },
+  {
+   "numero": 25,
+   "titulo": "feat(studio): backup e restauracao de um trabalho salvo do Video Studi",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "cb02cc9ec4da735894774c9b85e4f4831eeb5b0f",
+   "headRef": "codex/studio-work-backup-v1",
+   "base": "main",
+   "merge_sha": "d9084f2501070faa5a0e936e0caf817beb2a79bb"
+  },
+  {
+   "numero": 24,
+   "titulo": "docs(mensuracao): kit operacional para NS-001 e NS-002",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "2711ef2f46322a6d794d21594854ccd2e8d0df9f",
+   "headRef": "docs/mensuracao-campanhas-ns001-ns002",
+   "base": "main",
+   "merge_sha": "9016952ac989a5f904a5dc3af24099589c07abcc"
+  },
+  {
+   "numero": 23,
+   "titulo": "feat(studio-ui): pré-voo no diálogo Exportar em lote",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "e891932dedff9024b1f6915a21aade8a737c9a23",
+   "headRef": "codex/studio-batch-preflight-ui-v1",
+   "base": "main",
+   "merge_sha": "b17f9e0f911995abe3e55eece265ea754d029b28"
+  },
+  {
+   "numero": 22,
+   "titulo": "feat(studio): pré-voo de produção e correção da disponibilidade na Fil",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "86f32d851a12e18a9371fcfeb5c220aa50c44edf",
+   "headRef": "codex/studio-production-preflight-v1",
+   "base": "main",
+   "merge_sha": "b0a06ae7ad84cd86791a9ab7fe3e0ba2dd403c59"
+  },
+  {
+   "numero": 21,
+   "titulo": "feat(studio): painel ZIP da Revisão em React/Astryx + correção na troc",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "73008adb9293f1ffe5ca7b92fc58a559aa9e4d4b",
+   "headRef": "codex/studio-astryx-package-zip-v1",
+   "base": "main",
+   "merge_sha": "22a0d4a87f81f4c0f972705ab545a3d8e12adf94"
+  },
+  {
+   "numero": 20,
+   "titulo": "test(studio): remove cancel da regressao Astryx e loga erros HTTP",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "e5cec5bcb94ea667d2409bf093a0516576d3e856",
+   "headRef": "codex/studio-astryx-browser-cancel-fix",
+   "base": "main",
+   "merge_sha": "7e31cb7300f291fbcc85821900dfbaf837123ee7"
+  },
+  {
+   "numero": 19,
+   "titulo": "Codex/studio astryx queue v1",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "860da4bb3b8bdab04433cdfd48ee5883a9ff424d",
+   "headRef": "codex/studio-astryx-queue-v1",
+   "base": "main",
+   "merge_sha": "1a1af38118efc8de0cb61fd45dd7c2029e987b84"
+  },
+  {
+   "numero": 18,
+   "titulo": "Codex/studio astryx pilot v1",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "95b4c49ad85882f1004fa89b9710ddb17e33e891",
+   "headRef": "codex/studio-astryx-pilot-v1",
+   "base": "main",
+   "merge_sha": "b4f886971a9d996a1cd0e3bcf93cddfc143420f3"
+  },
+  {
+   "numero": 17,
+   "titulo": "feat(studio): entrada MCP de Planejamento com reconferencia sob lock",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "1cc1ecdc337a0d804563aa1ea77c6bf3e73d879e",
+   "headRef": "codex/studio-mcp-planning-v1",
+   "base": "main",
+   "merge_sha": "4976c2365900237c12ba013cb0ccb93eac4aeb95"
+  },
+  {
+   "numero": 16,
+   "titulo": "Prova de clipes por API: geometria real 720x1280 4s com tolerancia pel",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "2adeb76d0ae4fff2fb6096c1cf47ac91cc6a8453",
+   "headRef": "codex/studio-video-proof-geometry-v1",
+   "base": "main",
+   "merge_sha": "1316154969349e14346fed2d49da2e5b107187ef"
+  },
+  {
+   "numero": 15,
+   "titulo": "Video Studio: clipes por API texto para video (Gemini Omni Flash)",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "bf2ed3f4633e8908a9b9fb49832cae0afd677c65",
+   "headRef": "codex/studio-video-api-v1",
+   "base": "main",
+   "merge_sha": "17179665b55496b3d4531d855c876c2951441f7f"
+  },
+  {
+   "numero": 14,
+   "titulo": "Conexões de texto e imagem no Video Studio (cofre, seleção por projeto",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "4cb8a77431c840a95d26ad875932dfcbb932c251",
+   "headRef": "codex/studio-connections-v1",
+   "base": "main",
+   "merge_sha": "9c90f674c026e3667220705246fa63809cc7ad3f"
+  },
+  {
+   "numero": 13,
+   "titulo": "Modelos reutilizáveis e variações em série no Video Studio",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "043c58d55f693bf5a115a2bb18d97f8ea1b48843",
+   "headRef": "codex/studio-work-templates-v1",
+   "base": "main",
+   "merge_sha": "3f4600b186465356d7b1699080a9e22b3fe5f028"
+  },
+  {
+   "numero": 12,
+   "titulo": "feat(studio): producao em lote com fila local persistente e largura do",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "c73e0b358d17064ab3a6561dad94644959110e01",
+   "headRef": "codex/studio-production-queue-v1",
+   "base": "main",
+   "merge_sha": "801025aceeb444dadb75c688f4a4498f2af3019a"
+  },
+  {
+   "numero": 11,
+   "titulo": "feat(studio): enquadramento por cena e destino com previa da montagem",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "097a4609a13828a4e7af1455543736d68972a923",
+   "headRef": "codex/scene-framing-preview-v1",
+   "base": "main",
+   "merge_sha": "cfb0e62ec15ad7609f32108e2e458da6bb2a3e46"
+  },
+  {
+   "numero": 10,
+   "titulo": "Edição de gravações e cortes por cena no Video Studio",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "cb4c7e55c2a069e4bbfd6c2a137d2e66d5ea9f91",
+   "headRef": "codex/recording-cuts-v1",
+   "base": "main",
+   "merge_sha": "74e9b54727ac56f0522b0b6d32f09eea6a07916a"
+  },
+  {
+   "numero": 9,
+   "titulo": "Exportacao multiformato no Studio local (YouTube horizontal 16:9 e Car",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "6c48f20d92551046a027bb4d361ace657c9fe625",
+   "headRef": "codex/multi-format-export-v1",
+   "base": "main",
+   "merge_sha": "bff2e4690dc283579b7da91348917b58e3fdede1"
+  },
+  {
+   "numero": 8,
+   "titulo": "Biblioteca de midia por trabalho conectada ao Planejamento (VisualAnch",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "46f5d93003fc3a6b3726d4dce3320fb6dc26d8d0",
+   "headRef": "codex/media-library-v1",
+   "base": "main",
+   "merge_sha": "5d9a900c63a772c0956374fe5757d7140c793ae1"
+  },
+  {
+   "numero": 7,
+   "titulo": "Centralizar contexto e continuidade do projeto de marketing",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "f94eff28aef956533039d707db1a22b23c9d8981",
+   "headRef": "codex/atualiza-contexto-projeto",
+   "base": "main",
+   "merge_sha": "fbd222d996527f6cf226051a8526f932accd7e5e"
+  },
+  {
+   "numero": 6,
+   "titulo": "Contratos da platform: tipos, schemas, validadores e gate de CI",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "b0988cb767a1420cb53de086a15968f173383183",
+   "headRef": "codex/corrige-contratos-validacao",
+   "base": "main",
+   "merge_sha": "0c97c2a4918e425a9d405dfb9ba0952e0212d181"
+  },
+  {
+   "numero": 5,
+   "titulo": "docs: registra continuidade do merge do PR 4",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "0a117513e319dff48af0e70c94fd8803bd353fd0",
+   "headRef": "codex/continuidade-merge-pr2",
+   "base": "main",
+   "merge_sha": "ee18bfa08aa155ed41fecd99e6acf45b37ac3511"
+  },
+  {
+   "numero": 4,
+   "titulo": "docs: registra continuidade do merge do PR 3",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "98848d25efb1d9bf512d61b3c21d1e79902653c3",
+   "headRef": "codex/continuidade-merge-pr2",
+   "base": "main",
+   "merge_sha": "a93ff1fd892a4f657a6c2ff5497bf50fdbb0d972"
+  },
+  {
+   "numero": 3,
+   "titulo": "docs: registra continuidade do merge do PR 2",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "398eb3884970f80299f7d3f83da8e9f29d2bde22",
+   "headRef": "codex/continuidade-merge-pr2",
+   "base": "main",
+   "merge_sha": "f63b325d8a9f0df95db67506c0d74870bf1dbf88"
+  },
+  {
+   "numero": 2,
+   "titulo": "docs: registra historico das apresentacoes do sistema",
+   "estado": "closed",
+   "draft": false,
+   "merged": null,
+   "head": "72060b43ea50ab216c995c2ebfa47bdb8347dfd7",
+   "headRef": "codex/historico-apresentacoes-salao02",
+   "base": "main",
+   "merge_sha": "dd12a85c4810efb975a4e57aabda74e227947d1a"
+  },
+  {
+   "numero": 1,
+   "titulo": "Configurar ai-memory e memória de regras, decisões, procedimentos e ca",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+   "headRef": "codex/ai-memory-integration",
+   "base": "main",
+   "merge_sha": null
+  }
+ ],
+ "abertas": [
+  {
+   "numero": 62,
+   "titulo": "docs(backup): consolidação final MKT-BACKUP-01B, dossiê e pacote exter",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "headRef": "docs/consolidacao-final-2026-12-09",
+   "base": "main",
+   "merge_sha": "422ac2cfe194c72b1a60c8616f49da646441a4e7"
+  },
+  {
+   "numero": 60,
+   "titulo": "build(deps-dev): bump vite from 8.3.8 to 8.4.1 in /tools/studio/fronte",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "e358888bdeafdd0edaedb001ff9a76c9cf88248d",
+   "headRef": "dependabot/npm_and_yarn/tools/studio/frontend/vite-8.4.1",
+   "base": "main",
+   "merge_sha": "7d81396b33460032c3ad8cd83a0ef8f8cf97b20f"
+  },
+  {
+   "numero": 59,
+   "titulo": "R4.1 — Candidato C — Motion Comercial (refinamento do B, empilhado na ",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "de128357cef1abe1258d091be3fda4f5bb6b4e45",
+   "headRef": "feat/r41-refinamento-motion-comercial",
+   "base": "feat/r4-primeira-campanha-piloto",
+   "merge_sha": "078fbd521a172b2e09cfa6fee521006054ff56d5"
+  },
+  {
+   "numero": 58,
+   "titulo": "R4 — primeira campanha comercial candidata (pacote para avaliação)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "eb9c82640e5eb04aa97d352129ece625e0ec699b",
+   "headRef": "feat/r4-primeira-campanha-piloto",
+   "base": "main",
+   "merge_sha": "3c64356663b6236a1f95c908e021eb2b2826ee61"
+  },
+  {
+   "numero": 51,
+   "titulo": "docs: registrar roadmap futuro Reanimate (MKT-FUTURE-REANIMATE-001)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "6f60874b8821bdef289eb1d5d94749f9edf532c3",
+   "headRef": "docs/future-reanimate-001",
+   "base": "main",
+   "merge_sha": "c0767363cbadb6c8493e9c3011833feb85974732"
+  },
+  {
+   "numero": 45,
+   "titulo": "feat(campaign): NS-001 v2.9.1 — refinamento visual",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "ea9e22636ae822647a0994529d2244c36ad5bac6",
+   "headRef": "codex/ns001-v291-visual-refinement",
+   "base": "codex/ns001-v29-controlled-production",
+   "merge_sha": "3a7309cbb76c17b6033bce1d002a6b5bd80e40fd"
+  },
+  {
+   "numero": 44,
+   "titulo": "feat(campaign): NS-001 v2.9 — produção controlada e QA visual",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "4482124a9bdc95984f365aa36c3128d8d05e4bb6",
+   "headRef": "codex/ns001-v29-controlled-production",
+   "base": "codex/n004-campaign-readiness",
+   "merge_sha": "126b8a1ae403ceff4b7c4adb4c467d7749a09eca"
+  },
+  {
+   "numero": 43,
+   "titulo": "docs(homologacao): pacote N-004 de prontidão de campanhas",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "a24ec8496122f4128fd051093a29397512bb60b9",
+   "headRef": "codex/n004-campaign-readiness",
+   "base": "main",
+   "merge_sha": "d2c6089be8b2e99f7d8a32e0bcffd21365fc24fd"
+  },
+  {
+   "numero": 35,
+   "titulo": "Op 26 - Qualidade Criativa V3 do piloto (post 4:5, carrossel, reel)",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "3cf2fdc46fae85219434f29558ee6ed6fe21a668",
+   "headRef": "codex/operacao-resultado-26",
+   "base": "codex/operacao-resultado-24",
+   "merge_sha": "45c5a8cbb7b221adc76ee2f1ebcce0dd655146d1"
+  },
+  {
+   "numero": 34,
+   "titulo": "Video Studio: VIDEO CLEAN pelo painel + 4:5 nativo + guia operacional ",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "2bb1414ec3808bddb9ba5bb27d19e8c55d0cb45a",
+   "headRef": "codex/operacao-resultado-24",
+   "base": "feat/ns001-studio-bella-v2",
+   "merge_sha": "77af66d5c65957c0c9928009a541b8654a63944a"
+  },
+  {
+   "numero": 31,
+   "titulo": "docs(contexto): handoff pós-merge do PR #29 e proposta da Etapa 2 (NS-",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "675e2c49d47fe2f77af65dcc25d403232b283947",
+   "headRef": "docs/handoff-pos-merge-pr29",
+   "base": "main",
+   "merge_sha": null
+  },
+  {
+   "numero": 30,
+   "titulo": "build(deps): bump the astryx group across 1 directory with 2 updates",
+   "estado": "open",
+   "draft": false,
+   "merged": null,
+   "head": "df1487958d4a421b37d5be737a418f1067a8fd73",
+   "headRef": "dependabot/npm_and_yarn/tools/studio/frontend/astryx-85e508778e",
+   "base": "main",
+   "merge_sha": "85c6968605d0b5cd5ba0f80fe1d568378c553351"
+  },
+  {
+   "numero": 1,
+   "titulo": "Configurar ai-memory e memória de regras, decisões, procedimentos e ca",
+   "estado": "open",
+   "draft": true,
+   "merged": null,
+   "head": "ed43716fef011b3a16341ee2625e78dd6f5c1694",
+   "headRef": "codex/ai-memory-integration",
+   "base": "main",
+   "merge_sha": null
+  }
+ ],
+ "mescladas": [],
+ "rascunho": [
+  59,
+  58,
+  51,
+  45,
+  44,
+  43,
+  35,
+  34,
+  31,
+  1
+ ]
+}

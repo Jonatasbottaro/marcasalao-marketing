@@ -1,0 +1,341 @@
+{
+  "medidoEm": "2026-12-09T06:20:41+00:00",
+  "arquivos": 14,
+  "detalhe": [
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Account Web Data",
+      "bytes": 75776,
+      "tabelas": [
+        "meta",
+        "autofill_sync_metadata",
+        "autofill_model_type_state",
+        "credit_cards",
+        "local_ibans",
+        "masked_credit_cards",
+        "server_card_metadata",
+        "payments_customer_data",
+        "server_card_cloud_token_data",
+        "offer_data",
+        "offer_merchant_domain",
+        "virtual_card_usage_data",
+        "local_stored_cvc",
+        "server_stored_cvc",
+        "masked_bank_accounts",
+        "masked_bank_accounts_metadata",
+        "masked_ibans",
+        "masked_ibans_metadata",
+        "masked_credit_card_benefits",
+        "benefit_merchant_domains",
+        "generic_payment_instruments",
+        "payment_instrument_creation_options"
+      ]
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/History",
+      "bytes": 212992,
+      "tabelas": [
+        "meta",
+        "urls",
+        "sqlite_sequence",
+        "visits",
+        "visit_source",
+        "keyword_search_terms",
+        "downloads",
+        "downloads_url_chains",
+        "downloads_slices",
+        "segments",
+        "segment_usage",
+        "content_annotations",
+        "context_annotations",
+        "clusters",
+        "clusters_and_visits",
+        "cluster_keywords",
+        "cluster_visit_duplicates",
+        "visited_links",
+        "history_sync_metadata",
+        "journeys",
+        "journey_history_entries",
+        "journey_continuation_queries",
+        "journey_collections",
+        "journey_collection_items",
+        "journey_sync_metadata"
+      ]
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Login Data",
+      "bytes": 40960,
+      "tabelas": [
+        "meta",
+        "logins",
+        "sqlite_sequence",
+        "sync_entities_metadata",
+        "sync_model_metadata",
+        "insecure_credentials",
+        "password_notes",
+        "stats"
+      ],
+      "logins": {
+        "linhas": 0,
+        "origens": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Login Data For Account",
+      "bytes": 40960,
+      "tabelas": [
+        "meta",
+        "logins",
+        "sqlite_sequence",
+        "sync_entities_metadata",
+        "sync_model_metadata",
+        "insecure_credentials",
+        "password_notes",
+        "stats"
+      ],
+      "logins": {
+        "linhas": 0,
+        "origens": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Network/Cookies",
+      "bytes": 20480,
+      "tabelas": [
+        "meta",
+        "cookies"
+      ],
+      "cookies": {
+        "linhas": 0,
+        "com_valor_criptografado": 0,
+        "dominios": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Top Sites",
+      "bytes": 20480,
+      "tabelas": [
+        "meta",
+        "top_sites"
+      ],
+      "top_sites": {
+        "linhas": 1
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chrome-probe/Default/Web Data",
+      "bytes": 161792,
+      "tabelas": [
+        "meta",
+        "token_service",
+        "autocomplete",
+        "addresses",
+        "address_type_tokens",
+        "autofill",
+        "autofill_sync_metadata",
+        "autofill_model_type_state",
+        "credit_cards",
+        "local_ibans",
+        "masked_credit_cards",
+        "server_card_metadata",
+        "payments_customer_data",
+        "server_card_cloud_token_data",
+        "offer_data",
+        "offer_merchant_domain",
+        "virtual_card_usage_data",
+        "local_stored_cvc",
+        "server_stored_cvc",
+        "masked_bank_accounts",
+        "masked_bank_accounts_metadata",
+        "masked_ibans",
+        "masked_ibans_metadata",
+        "masked_credit_card_benefits",
+        "benefit_merchant_domains",
+        "generic_payment_instruments",
+        "payment_instrument_creation_options",
+        "autofill_ai_attributes",
+        "autofill_ai_entities",
+        "autofill_ai_entities_metadata",
+        "autofill_ai_entities_metadata_wallet",
+        "keywords",
+        "web_app_manifest_section",
+        "payment_method_manifest",
+        "secure_payment_confirmation_instrument",
+        "secure_payment_confirmation_browser_bound_key",
+        "loyalty_cards",
+        "loyalty_card_merchant_domain",
+        "valuables_metadata"
+      ],
+      "autofill": {
+        "linhas": 0
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Account Web Data",
+      "bytes": 75776,
+      "tabelas": [
+        "meta",
+        "autofill_sync_metadata",
+        "autofill_model_type_state",
+        "credit_cards",
+        "local_ibans",
+        "masked_credit_cards",
+        "server_card_metadata",
+        "payments_customer_data",
+        "server_card_cloud_token_data",
+        "offer_data",
+        "offer_merchant_domain",
+        "virtual_card_usage_data",
+        "local_stored_cvc",
+        "server_stored_cvc",
+        "masked_bank_accounts",
+        "masked_bank_accounts_metadata",
+        "masked_ibans",
+        "masked_ibans_metadata",
+        "masked_credit_card_benefits",
+        "benefit_merchant_domains",
+        "generic_payment_instruments",
+        "payment_instrument_creation_options"
+      ]
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/History",
+      "bytes": 212992,
+      "tabelas": [
+        "meta",
+        "urls",
+        "sqlite_sequence",
+        "visits",
+        "visit_source",
+        "keyword_search_terms",
+        "downloads",
+        "downloads_url_chains",
+        "downloads_slices",
+        "segments",
+        "segment_usage",
+        "content_annotations",
+        "context_annotations",
+        "clusters",
+        "clusters_and_visits",
+        "cluster_keywords",
+        "cluster_visit_duplicates",
+        "visited_links",
+        "history_sync_metadata",
+        "journeys",
+        "journey_history_entries",
+        "journey_continuation_queries",
+        "journey_collections",
+        "journey_collection_items",
+        "journey_sync_metadata"
+      ]
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Login Data",
+      "bytes": 40960,
+      "tabelas": [
+        "meta",
+        "logins",
+        "sqlite_sequence",
+        "sync_entities_metadata",
+        "sync_model_metadata",
+        "insecure_credentials",
+        "password_notes",
+        "stats"
+      ],
+      "logins": {
+        "linhas": 0,
+        "origens": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Login Data For Account",
+      "bytes": 40960,
+      "tabelas": [
+        "meta",
+        "logins",
+        "sqlite_sequence",
+        "sync_entities_metadata",
+        "sync_model_metadata",
+        "insecure_credentials",
+        "password_notes",
+        "stats"
+      ],
+      "logins": {
+        "linhas": 0,
+        "origens": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Network/Cookies",
+      "bytes": 20480,
+      "tabelas": [
+        "meta",
+        "cookies"
+      ],
+      "cookies": {
+        "linhas": 0,
+        "com_valor_criptografado": 0,
+        "dominios": []
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Top Sites",
+      "bytes": 20480,
+      "tabelas": [
+        "meta",
+        "top_sites"
+      ],
+      "top_sites": {
+        "linhas": 1
+      }
+    },
+    {
+      "arquivo": "<PACOTE>/tmp-essencial/hf007/chromium-probe/profile2/Default/Web Data",
+      "bytes": 161792,
+      "tabelas": [
+        "meta",
+        "token_service",
+        "autocomplete",
+        "addresses",
+        "address_type_tokens",
+        "autofill",
+        "autofill_sync_metadata",
+        "autofill_model_type_state",
+        "credit_cards",
+        "local_ibans",
+        "masked_credit_cards",
+        "server_card_metadata",
+        "payments_customer_data",
+        "server_card_cloud_token_data",
+        "offer_data",
+        "offer_merchant_domain",
+        "virtual_card_usage_data",
+        "local_stored_cvc",
+        "server_stored_cvc",
+        "masked_bank_accounts",
+        "masked_bank_accounts_metadata",
+        "masked_ibans",
+        "masked_ibans_metadata",
+        "masked_credit_card_benefits",
+        "benefit_merchant_domains",
+        "generic_payment_instruments",
+        "payment_instrument_creation_options",
+        "autofill_ai_attributes",
+        "autofill_ai_entities",
+        "autofill_ai_entities_metadata",
+        "autofill_ai_entities_metadata_wallet",
+        "keywords",
+        "web_app_manifest_section",
+        "payment_method_manifest",
+        "secure_payment_confirmation_instrument",
+        "secure_payment_confirmation_browser_bound_key",
+        "loyalty_cards",
+        "loyalty_card_merchant_domain",
+        "valuables_metadata"
+      ],
+      "autofill": {
+        "linhas": 0
+      }
+    }
+  ],
+  "dominios_com_cookie": []
+}

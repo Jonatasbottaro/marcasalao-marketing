@@ -1,0 +1,44 @@
+{
+  "pacote": "<RAIZ>\\.workspace\\archives\\pacote-externo-2026-12-09",
+  "entradasNoManifesto": 4929,
+  "comandos": [
+    {
+      "comando": "sha256sum PACOTE.sha256",
+      "saida": "6933e0880dad894137a408da34c4ee4aa93f3949826fc32e04bfe50aef8f51c2 *PACOTE.sha256",
+      "esperado": "6933e0880dad894137a408da34c4ee4aa93f3949826fc32e04bfe50aef8f51c2",
+      "bate": true
+    },
+    {
+      "comando": "awk '{print $1\"  \"$2}' PACOTE.sha256 | sha256sum -c -",
+      "escopo": "manifesto integral",
+      "ok": 4833,
+      "falhas": 192,
+      "linhasMalFormatadas": 0,
+      "rc": 1,
+      "segundos": 4.7,
+      "caudaStderr": "al/hf007/chromium-probe/profile2/Default/Web: No such file or directory\nsha256sum: tmp-essencial/hf007/chromium-probe/profile2/Last: No such file or directory\nsha256sum: tmp-essencial/hf007/chromium-probe/profile2/Local: No such file or directory\nsha256sum: WARNING: 96 listed files could not be read",
+      "bate": false
+    },
+    {
+      "caminhos_com_espaco": 96,
+      "exemplos": [
+        "tmp-essencial/hf005/tmp/system-commandline-sentinel-files/dotnet-suggest-registration-git-credential-manager, Version=2.6.1.0, Culture=neutral, PublicKeyToken=null",
+        "tmp-essencial/hf007/chrome-probe/Default/Account Web Data",
+        "tmp-essencial/hf007/chrome-probe/Default/Affiliation Database",
+        "tmp-essencial/hf007/chrome-probe/Default/Code Cache/js/index",
+        "tmp-essencial/hf007/chrome-probe/Default/Code Cache/js/index-dir/the-real-index"
+      ],
+      "bate": false
+    },
+    {
+      "comando": "trecho PowerShell do LEIA-ME (Get-FileHash + -split '  ', 3)",
+      "hashDoManifesto": "6933E0880DAD894137A408DA34C4EE4AA93F3949826FC32E04BFE50AEF8F51C2",
+      "igualEsperadoCaseInsensitive": true,
+      "arquivosOk": 5,
+      "amostra": 5,
+      "bate": true
+    }
+  ],
+  "conclusao": "COMANDO DOCUMENTADO NAO BATE",
+  "medidoEm": "2026-12-09T06:01:53+00:00"
+}

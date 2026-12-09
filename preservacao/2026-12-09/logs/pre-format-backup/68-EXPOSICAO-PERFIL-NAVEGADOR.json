@@ -1,0 +1,53 @@
+{
+  "geradoEm": "2026-12-09T06:02:49+00:00",
+  "entradasNoManifesto": 4929,
+  "perfil_arquivos": 391,
+  "perfil_bytes": 7430798,
+  "critico_arquivos": 20,
+  "critico_bytes": 1211949,
+  "criticos_por_grupo": {
+    "hf007/chrome-probe": {
+      "arquivos": 10,
+      "bytes": 616104
+    },
+    "hf007/chromium-probe": {
+      "arquivos": 10,
+      "bytes": 595845
+    }
+  },
+  "publicado_em_ref_viva": {
+    "refs/heads/main": {
+      "arquivos_na_ref": 2749,
+      "perfis": 2,
+      "criticos": 0,
+      "exemplos": []
+    },
+    "refs/heads/docs/consolidacao-final-2026-12-09": {
+      "arquivos_na_ref": 2756,
+      "perfis": 2,
+      "criticos": 0,
+      "exemplos": []
+    },
+    "refs/heads/backup/mkt-backup-01b-2026-12-09": {
+      "arquivos_na_ref": 2886,
+      "perfis": 2,
+      "criticos": 0,
+      "exemplos": []
+    },
+    "refs/heads/backup/studio-restante-2026-12-08": {
+      "arquivos_na_ref": 11548,
+      "perfis": 9,
+      "criticos": 0,
+      "exemplos": []
+    }
+  },
+  "scanner_de_texto_cobriu": 4,
+  "binarios_fora_da_varredura": 16,
+  "binarios_com_strings_url": 4,
+  "exemplos_url_em_binario": [
+    "tmp-essencial/hf007/chrome-probe/Default/Top Sites",
+    "tmp-essencial/hf007/chrome-probe/Default/Web Data",
+    "tmp-essencial/hf007/chromium-probe/profile2/Default/Top Sites",
+    "tmp-essencial/hf007/chromium-probe/profile2/Default/Web Data"
+  ]
+}

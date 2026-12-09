@@ -1,0 +1,80 @@
+{
+ "pacote": "<RAIZ>\\.workspace\\archives\\pacote-externo-2026-12-09",
+ "arquivos": 4929,
+ "bytes": 439119409,
+ "gib": 0.409,
+ "sha256DoManifesto": "6933e0880dad894137a408da34c4ee4aa93f3949826fc32e04bfe50aef8f51c2",
+ "arquivosNoLeia": 4928,
+ "bytesNoLeia": 439113512,
+ "copias": {
+  "evidencias": 65,
+  "scripts": 97,
+  "documentacao_publicada": 17
+ },
+ "varridosComoTexto": 3481,
+ "token_vivo_no_pacote": [],
+ "candidatos_gh": [
+  {
+   "arquivo": "evidencias/53-PROVA-EXPOSICAO-CREDENCIAL.json",
+   "comprimento": 25
+  },
+  {
+   "arquivo": "scripts/varre_segredos.py",
+   "comprimento": 40
+  },
+  {
+   "arquivo": "tmp-essencial/mktbackup/varre_segredos.py",
+   "comprimento": 40
+  }
+ ],
+ "bundles": {
+  "backup-complementar-2026-12-09.bundle": {
+   "bytes": 26431427,
+   "refs": 2,
+   "sha256": "c87e0229a2d1e7cb46714308212650bfffad981f54a43a4e11b9df33c0138903"
+  },
+  "backup-pre-format-2026-12-08.bundle": {
+   "bytes": 117120269,
+   "refs": 175,
+   "sha256": "982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96"
+  }
+ },
+ "porSecao": {
+  "archives-nao-publicados": {
+   "arquivos": 48,
+   "bytes": 686633
+  },
+  "bundles": {
+   "arquivos": 2,
+   "bytes": 143551696
+  },
+  "documentacao-publicada": {
+   "arquivos": 17,
+   "bytes": 721792
+  },
+  "evidencias": {
+   "arquivos": 65,
+   "bytes": 7525991
+  },
+  "logs-nao-publicados": {
+   "arquivos": 947,
+   "bytes": 59189580
+  },
+  "manifestos": {
+   "arquivos": 3,
+   "bytes": 1999419
+  },
+  "originais-cr": {
+   "arquivos": 11,
+   "bytes": 37968
+  },
+  "scripts": {
+   "arquivos": 120,
+   "bytes": 3143665
+  },
+  "tmp-essencial": {
+   "arquivos": 3715,
+   "bytes": 222256768
+  }
+ }
+}

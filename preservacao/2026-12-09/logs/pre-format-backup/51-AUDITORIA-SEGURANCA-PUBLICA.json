@@ -1,0 +1,357 @@
+{
+ "metodo": "git grep -o sobre a base de objetos do remoto; contagens apenas, nenhum valor transcrito",
+ "ressalva": "ausencia de padrao nao equivale a garantia absoluta de ausencia de dado sensivel",
+ "alvos": {
+  "origin_main": {
+   "cabecalho_autorizacao": {
+    "ocorrencias": 1,
+    "arquivos": 1,
+    "top": [
+     [
+      "Authorization",
+      1
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 1,
+    "dominios": {
+     "30": 22,
+     "v2": 1,
+     "30fps": 2,
+     "0.1.0": 2,
+     "1.18.29": 1,
+     "gmail.com": 8,
+     "latest": 1
+    }
+   }
+  },
+  "origin_main_raiz": {
+   "caminho_de_estacao": {
+    "ocorrencias": 2,
+    "arquivos": 1,
+    "top": [
+     [
+      "C",
+      2
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 0,
+    "dominios": {}
+   }
+  },
+  "pr62_head": {
+   "conta_da_estacao": {
+    "ocorrencias": 6,
+    "arquivos": 1,
+    "top": [
+     [
+      "<CONTA>",
+      6
+     ]
+    ]
+   },
+   "caminho_de_estacao": {
+    "ocorrencias": 7,
+    "arquivos": 1,
+    "top": [
+     [
+      "C",
+      7
+     ]
+    ]
+   },
+   "token_github": {
+    "ocorrencias": 2,
+    "arquivos": 1,
+    "top": [
+     [
+      "ghp_",
+      2
+     ]
+    ]
+   },
+   "outro_credential": {
+    "ocorrencias": 2,
+    "arquivos": 1,
+    "top": [
+     [
+      "AKIA",
+      2
+     ]
+    ]
+   },
+   "cabecalho_autorizacao": {
+    "ocorrencias": 1,
+    "arquivos": 1,
+    "top": [
+     [
+      "Authorization",
+      1
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 1,
+    "dominios": {
+     "30": 30,
+     "v4": 18,
+     "v2": 10,
+     "v5": 6,
+     "melhorsalao.com.br": 5,
+     "email.com": 1,
+     "f07c1c9ac": 2,
+     "577f63ab7": 1,
+     "a89604c5b": 5,
+     "fa015939d": 1,
+     "30fps": 2,
+     "0.1.0": 2,
+     "0.9.103": 8,
+     "1.18.29": 1,
+     "gmail.com": 8,
+     "latest": 1
+    }
+   }
+  },
+  "backup_tip": {
+   "conta_da_estacao": {
+    "ocorrencias": 2,
+    "arquivos": 1,
+    "top": [
+     [
+      "<CONTA>",
+      2
+     ]
+    ]
+   },
+   "caminho_de_estacao": {
+    "ocorrencias": 2,
+    "arquivos": 1,
+    "top": [
+     [
+      "C",
+      2
+     ]
+    ]
+   },
+   "token_github": {
+    "ocorrencias": 9,
+    "arquivos": 3,
+    "top": [
+     [
+      "github_pat_",
+      6
+     ],
+     [
+      "ghp_",
+      2
+     ],
+     [
+      "gho_",
+      1
+     ]
+    ]
+   },
+   "outro_credential": {
+    "ocorrencias": 8,
+    "arquivos": 3,
+    "top": [
+     [
+      "AKIA",
+      5
+     ],
+     [
+      "AIza",
+      2
+     ],
+     [
+      "BEGIN PRIVATE",
+      1
+     ]
+    ]
+   },
+   "cabecalho_autorizacao": {
+    "ocorrencias": 13,
+    "arquivos": 1,
+    "top": [
+     [
+      "password=",
+      13
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 1,
+    "dominios": {
+     "local": 1,
+     "gmail": 1
+    }
+   }
+  },
+  "backup_pai_anterior": {
+   "conta_da_estacao": {
+    "ocorrencias": 702,
+    "arquivos": 1,
+    "top": [
+     [
+      "<CONTA>",
+      702
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 1,
+    "dominios": {
+     "local": 1
+    }
+   }
+  },
+  "backup_2026_12_08": {
+   "conta_da_estacao": {
+    "ocorrencias": 2095,
+    "arquivos": 1,
+    "top": [
+     [
+      "<CONTA>",
+      2095
+     ]
+    ]
+   },
+   "caminho_de_estacao": {
+    "ocorrencias": 1388,
+    "arquivos": 1,
+    "top": [
+     [
+      "C",
+      1388
+     ]
+    ]
+   },
+   "token_github": {
+    "ocorrencias": 40,
+    "arquivos": 3,
+    "top": [
+     [
+      "ghp_",
+      24
+     ],
+     [
+      "github_pat_",
+      11
+     ],
+     [
+      "gho_",
+      5
+     ]
+    ]
+   },
+   "outro_credential": {
+    "ocorrencias": 1,
+    "arquivos": 1,
+    "top": [
+     [
+      "AKIA",
+      1
+     ]
+    ]
+   },
+   "cabecalho_autorizacao": {
+    "ocorrencias": 43,
+    "arquivos": 2,
+    "top": [
+     [
+      "Authorization",
+      24
+     ],
+     [
+      "password=",
+      19
+     ]
+    ]
+   },
+   "emails": {
+    "arquivos": 1,
+    "dominios": {
+     "1": 174,
+     "2": 60,
+     "30": 84,
+     "99": 1,
+     "v4": 96,
+     "v5": 32,
+     "v2": 24,
+     "158.0.8127.88": 3,
+     "melhorsalao.com.br": 11,
+     "example.invalid": 1,
+     "108a114": 3,
+     "1.0.0": 9,
+     "f07c1c9ac": 11,
+     "577f63ab7": 3,
+     "a89604c5b": 18,
+     "fa015939d": 8,
+     "github.com": 514,
+     "gmail.com": 500,
+     "7f1c7ffd": 1,
+     "7f1c7ff": 4,
+     "577f63ab": 2,
+     "0.9.103": 58,
+     "marcasalao.local": 2,
+     "108a1146d": 3,
+     "a24ec8496": 6,
+     "4482124a9": 6,
+     "ea9e22636": 3,
+     "68761d8b4": 4,
+     "07b9462d4": 3,
+     "62a54a5": 1,
+     "ed43716": 1,
+     "3235d83": 2,
+     "7d3dc73": 1,
+     "bcabc00": 1,
+     "675e2c4": 1,
+     "1efecbb": 1,
+     "2bb1414": 2,
+     "3cf2fdc": 1,
+     "fa82362": 1,
+     "a89604c": 2,
+     "f07c1c9": 2,
+     "a24ec84": 2,
+     "4482124": 2,
+     "ea9e226": 1,
+     "fa01593": 2,
+     "68761d8": 1,
+     "07b9462": 1,
+     "local": 96,
+     "fc98bb8": 2,
+     "05bcb96": 3,
+     "c8d5610": 1,
+     "b026efd": 1,
+     "greensock.com": 4,
+     "6568f5fea6ce06ee35d98abaf50d990f2cf5ce27": 3,
+     "1b2cdbef314bd4ec1b4a3ef93ff1e293a2f6a95d": 6,
+     "7f1c7ffd9d197e380c6a77a239a1a234d18bda57": 12,
+     "6568f5fe": 10,
+     "1b2cdbe": 6,
+     "example.com": 32,
+     "b.com": 22,
+     "origin": 8,
+     "local..r42": 1,
+     "local..feat": 1,
+     "6f60874b": 1,
+     "ea9e2263": 1,
+     "4482124a": 1,
+     "a24ec849": 1,
+     "main": 5,
+     "cfaefdc5": 2,
+     "0.10.15": 1,
+     "0.1.0": 8,
+     "2026": 10,
+     "b": 10,
+     "d": 10,
+     "r2": 4,
+     "r3": 2
+    }
+   }
+  }
+ }
+}

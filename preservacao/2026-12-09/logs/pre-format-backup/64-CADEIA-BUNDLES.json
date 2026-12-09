@@ -1,0 +1,94 @@
+{
+  "metodo": "git init --bare + fetch sequencial dos bundles + fsck + rev-parse/cat-file por ref anunciada + comparacao de arvore e de dois blobs com a estacao",
+  "instanteUTC": "20261209T054456Z",
+  "bundlesUsados": [
+    {
+      "arquivo": "backup-pre-format-2026-12-08.bundle",
+      "bytes": 117120269,
+      "sha256": "982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96",
+      "refsAnunciadas": 175
+    },
+    {
+      "arquivo": "backup-complementar-2026-12-09.bundle",
+      "bytes": 26431427,
+      "sha256": "c87e0229a2d1e7cb46714308212650bfffad981f54a43a4e11b9df33c0138903",
+      "refsAnunciadas": 2
+    }
+  ],
+  "passos": [
+    {
+      "bundle": "backup-pre-format-2026-12-08.bundle",
+      "rc": 0,
+      "refsDepois": 130,
+      "saida": ""
+    },
+    {
+      "bundle": "backup-complementar-2026-12-09.bundle",
+      "rc": 0,
+      "refsDepois": 132,
+      "saida": ""
+    }
+  ],
+  "fsck": {
+    "rc": 0,
+    "saida": "dangling commit 7b2903ae900f1695015547d5848bd1eee09b719a\ndangling commit 6f725f3260d843a6ef24a6f8baf5c08dfd77af90\ndangling commit 7ba2c73872217d66f92422603535fa4acfdcaac5\ndangling commit 34c28d15b6591c63116cfbe37200384afe15ad7c\ndangling commit c8c8dd3c09aa7d4972a81c3ee44a185c75bed5b6\ndangling commit 70e1e683e596f88b2ae557ecca461eb28f20b9cd\ndangling commit 17f3c55e33a6d52357118fd16f2c25de10661ec4\nnotice: HEAD points to an unborn branch (master)"
+  },
+  "refsRestauradas": {
+    "refsNoRepo": 132,
+    "heads": 48,
+    "remotes": 83,
+    "tags": 1
+  },
+  "refsAnunciadasUnicas": 177,
+  "conferidas": 177,
+  "divergentes": [],
+  "ausentes": [],
+  "pontasVivasDoRemoto": 86,
+  "pontasVivasCobertasOffline": 83,
+  "pontasVivasAusentesDaCadeia": [
+    {
+      "ref": "refs/heads/backup/mkt-backup-01b-2026-12-09",
+      "sha": "73f34f8ef9592f7dffdf0bfb3603667630aecbd1"
+    },
+    {
+      "ref": "refs/heads/docs/consolidacao-final-2026-12-09",
+      "sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7"
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99"
+    }
+  ],
+  "amostrasDeConteudo": [
+    {
+      "caminho": "docs/operacao/RESTAURACAO-POS-FORMATACAO.md",
+      "commit": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "blobRestaurado": null,
+      "blobEstacao": null,
+      "identico": false
+    },
+    {
+      "caminho": "AGENTS.md",
+      "commit": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "blobRestaurado": "2c14fa12106ab6ce134bcd5e02cfa49e1abdd6ba",
+      "blobEstacao": "2c14fa12106ab6ce134bcd5e02cfa49e1abdd6ba",
+      "identico": true
+    },
+    {
+      "caminho": "docs/README.md",
+      "commit": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "blobRestaurado": "62d813371441d2650dfa284b11dc8e4c9fa44da8",
+      "blobEstacao": "62d813371441d2650dfa284b11dc8e4c9fa44da8",
+      "identico": true
+    },
+    {
+      "caminho": "docs/INICIO-AQUI.md",
+      "commit": "7f1c7ffd9d197e380c6a77a239a1a234d18bda57",
+      "blobRestaurado": null,
+      "blobEstacao": null,
+      "identico": false
+    }
+  ],
+  "repositorioDeTeste": "<RAIZ>\\.workspace\\tmp\\mktbackup\\chain-20261209T054456Z",
+  "conclusao": "CADEIA OK"
+}

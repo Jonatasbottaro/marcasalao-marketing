@@ -1,0 +1,1507 @@
+{
+ "origin/main (toda a arvore)": {
+  "rev": "origin/main",
+  "sub": "(arvore inteira)",
+  "conta::<CONTA>": {
+   "ocorrencias": 37,
+   "arquivos": {
+    "origin/main:.workspace/devlogs/etapa5-agente2.md:<CONTA>": 1,
+    "origin/main:.workspace/devlogs/etapa5-agente2b.md:<CONTA>": 1,
+    "origin/main:.workspace/devlogs/etapa5-agente3.md:<CONTA>": 3,
+    "origin/main:.workspace/devlogs/etapa5-agente4.md:<CONTA>": 1,
+    "origin/main:.workspace/devlogs/etapa5-agente6.md:<CONTA>": 3,
+    "origin/main:.workspace/devlogs/etapa5-agente9.md:<CONTA>": 1,
+    "origin/main:.workspace/devlogs/etapa6-agente2.md:<CONTA>": 1,
+    "origin/main:.workspace/devlogs/etapa6-agente3.md:<CONTA>": 2,
+    "origin/main:.workspace/devlogs/etapa6-agente5.md:<CONTA>": 3,
+    "origin/main:.workspace/devlogs/etapa6-agente8.md:<CONTA>": 1,
+    "origin/main:contexto_projeto.md:<CONTA>": 13,
+    "origin/main:docs/historico/2026-11-27-operacao-resultado-26.md:<CONTA>": 3,
+    "origin/main:docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md:<CONTA>": 1,
+    "origin/main:docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md:<CONTA>": 2,
+    "origin/main:tools/tests/test_editorial_compose.py:<CONTA>": 1
+   }
+  },
+  "conta::C:/Users": {
+   "ocorrencias": 40,
+   "arquivos": {
+    ".agents/plugins/egm/docs/claude.md": 1,
+    ".workspace/devlogs/etapa5-agente2.md": 1,
+    ".workspace/devlogs/etapa5-agente2b.md": 1,
+    ".workspace/devlogs/etapa5-agente3.md": 3,
+    ".workspace/devlogs/etapa5-agente4.md": 1,
+    ".workspace/devlogs/etapa5-agente6.md": 3,
+    ".workspace/devlogs/etapa5-agente9.md": 1,
+    ".workspace/devlogs/etapa6-agente2.md": 1,
+    ".workspace/devlogs/etapa6-agente3.md": 2,
+    ".workspace/devlogs/etapa6-agente5.md": 3,
+    ".workspace/devlogs/etapa6-agente8.md": 1,
+    "02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md": 1,
+    "AGENTS.md": 2,
+    "contexto_projeto.md": 13,
+    "docs/historico/2026-11-27-operacao-resultado-26.md": 3,
+    "docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md": 1,
+    "tools/tests/test_editorial_compose.py": 1,
+    "tools/tests/test_release_audit.py": 1
+   }
+  },
+  "conta::C:\\Users": {
+   "ocorrencias": 7,
+   "arquivos": {
+    ".agents/plugins/egm/docs/claude.md": 1,
+    ".agents/skills/hyperframes/scripts/plugin-cli.test.mjs": 2,
+    "docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md": 1,
+    "docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md": 2,
+    "tools/edit_link_reel.py": 1
+   }
+  },
+  "prefixos_credencial": {
+   "total": 5,
+   "maior_comprimento": 3,
+   "credencial_real": false,
+   "amostra": [
+    {
+     "prefixo": "ghp_",
+     "arquivo": ".agents/skills/microsoft-foundry/foundry-agent/create/references/tools.md",
+     "linha": "70",
+     "comprimentos": [
+      3
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    }
+   ]
+  },
+  "marcadores": {
+   "Authorization: Bearer": {
+    "ocorrencias": 20,
+    "arquivos": {
+     ".agents/skills/media-use/audio/references/captions/transcript-handling.md": 2,
+     ".agents/skills/media-use/audio/references/requirements.md": 2,
+     ".agents/skills/media-use/audio/references/tts.md": 1,
+     ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md": 5,
+     ".agents/skills/microsoft-foundry/foundry-agent/create/references/toolbox-reference.md": 3,
+     ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/invocations-ws.md": 2,
+     ".agents/skills/microsoft-foundry/foundry-agent/invocations-ws/references/invocations-ws-protocol.md": 1,
+     ".agents/skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md": 1,
+     ".agents/skills/microsoft-foundry/quota/references/ptu-guide.md": 1,
+     "docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md": 1,
+     "tools/produce/README.md": 1
+    }
+   },
+   "access_token": {
+    "ocorrencias": 12,
+    "arquivos": {
+     ".agents/skills/media-use/audio/scripts/gemini-pipeline.test.mjs": 1,
+     ".agents/skills/media-use/audio/scripts/lib/heygen.mjs": 2,
+     ".agents/skills/media-use/audio/scripts/lib/heygen.test.mjs": 6,
+     ".agents/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md": 2,
+     "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts": 1
+    }
+   },
+   "refresh_token": {
+    "ocorrencias": 1,
+    "arquivos": {
+     "orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts": 1
+    }
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {
+    "greensock.com": 8,
+    "cq.staz": 1,
+    "ie.ex": 1,
+    "rbcqpb.mt": 1,
+    "e.uf": 1,
+    "3.ngl": 1,
+    "ktlu.pr": 1,
+    "lu.df": 1,
+    "qcp.lk": 1,
+    "lsp.erhg": 1,
+    "mi.rnb": 1,
+    "rjhqeiybsn1mauh.wr": 1,
+    "ow-.julnf": 1,
+    "l8l.pkiaqv": 1,
+    "jbms.kgkjdu": 1,
+    "4irrrn0coj.trqv": 1,
+    "j.gkss": 1,
+    "hwpu7zc1.hiuk": 1,
+    "q.iqn": 1,
+    "udr.iftnl": 1,
+    "cqx.cmcouhpp": 1,
+    "d27.ofj": 1,
+    "n.iqp": 1,
+    "qnh.lpn": 1,
+    "-.gz": 1,
+    "zc.kq": 1,
+    "snwh.fr": 1,
+    "h.qrb": 1,
+    "d.zt": 1,
+    "jc.uohd": 1,
+    "wpcjooc.ar": 1,
+    "ex.idf": 1,
+    "gmail.com": 9,
+    "melhorsalao.com": 5,
+    "email.com": 1,
+    "example.com": 11,
+    "b.com": 4,
+    "example.invalid": 2
+   },
+   "arquivos": {
+    "origin/main:.agents/skills/music-to-video/references/motion-primitives/assets/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:.agents/skills/talking-head-recut/assets/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:+***@cq.StAZ": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:I***@IE.eX": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:b-J***@RBCQPB.Mt": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:.***@e.uF": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:L***@3.NGl": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:M1U***@KTlu.pr": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:aoZ***@LU.dF": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:.***@qcp.LK": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:mEs***@LsP.ErHG": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:3***@Mi.rNb": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:6***@RjHqEIYbSn1mauh.Wr": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:1***@oW-.JULNf": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:f***@L8l.PkIaqV": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:j***@jbMs.KgkjdU": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:UDL***@4iRrrN0coJ.tRqV": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:E***@j.gKSS": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:l***@hWPU7Zc1.hiuK": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:l***@q.Iqn": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:NkM***@UdR.IfTNL": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:q***@CQX.cMcOUHpP": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:X***@D27.oFJ": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:+66***@N.IqP": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:O***@QNh.Lpn": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:+_b***@-.GZ": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:F***@Zc.kq": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:_8L***@SnWH.fr": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:AbZ***@H.qRB": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:k***@D.ZT": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:Bip***@Jc.uOhd": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:e***@WPcjoOc.Ar": 1,
+    "origin/main:03-youtube-pdf/tutorial_marcasalao.pdf:F***@EX.Idf": 1,
+    "origin/main:04-legendas/roteiro_demo_link_agendamento.md:pro***@gmail.com": 1,
+    "origin/main:docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md:con***@melhorsalao.com": 3,
+    "origin/main:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:con***@melhorsalao.com": 1,
+    "origin/main:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:s***@email.com": 1,
+    "origin/main:docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md:con***@melhorsalao.com": 1,
+    "origin/main:docs/hermes/2026-10-18/BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mul***@gmail.com": 2,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mui***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1,
+    "origin/main:orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts:<CONTA>-si***@example.com": 1,
+    "origin/main:orchestration/temporal/tests/composition-validation/composition-validation-preflight.test.ts:sen***@example.com": 1,
+    "origin/main:platform/README.md:<CONTA>@example.com": 2,
+    "origin/main:platform/README.md:a***@b.com": 2,
+    "origin/main:platform/README.md:pas***@example.com": 1,
+    "origin/main:platform/README.md:sen***@example.com": 1,
+    "origin/main:platform/tests/composition-validation.test.ts:pas***@example.com": 1,
+    "origin/main:platform/tests/contract-corpus.ts:<CONTA>@example.com": 1,
+    "origin/main:platform/tests/contract-corpus.ts:pas***@example.com": 1,
+    "origin/main:platform/tests/contract-corpus.ts:sen***@example.com": 1,
+    "origin/main:platform/tests/contract-corpus.ts:a***@b.com": 2,
+    "origin/main:platform/tests/path-url-validation.test.ts:<CONTA>@example.com": 1,
+    "origin/main:renderers/hyperframes/adapter/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:renderers/hyperframes/compositions/marca-salao/reel-v4/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:renderers/hyperframes/compositions/marca-salao/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:renderers/hyperframes/compositions/vendor/gsap.min.js:jac***@greensock.com": 1,
+    "origin/main:tests/e2e/_support.py:fac***@example.invalid": 1,
+    "origin/main:tools/tests/test_release_audit.py:rel***@example.invalid": 1
+   }
+  }
+ },
+ "origin/main docs": {
+  "rev": "origin/main",
+  "sub": "docs",
+  "conta::<CONTA>": {
+   "ocorrencias": 6,
+   "arquivos": {
+    "origin/main:docs/historico/2026-11-27-operacao-resultado-26.md:<CONTA>": 3,
+    "origin/main:docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md:<CONTA>": 1,
+    "origin/main:docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md:<CONTA>": 2
+   }
+  },
+  "conta::C:/Users": {
+   "ocorrencias": 4,
+   "arquivos": {
+    "docs/historico/2026-11-27-operacao-resultado-26.md": 3,
+    "docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md": 1
+   }
+  },
+  "conta::C:\\Users": {
+   "ocorrencias": 3,
+   "arquivos": {
+    "docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md": 1,
+    "docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md": 2
+   }
+  },
+  "prefixos_credencial": {
+   "total": 4,
+   "maior_comprimento": 0,
+   "credencial_real": false,
+   "amostra": [
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    }
+   ]
+  },
+  "marcadores": {
+   "Authorization: Bearer": {
+    "ocorrencias": 1,
+    "arquivos": {
+     "docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md": 1
+    }
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {
+    "melhorsalao.com": 5,
+    "email.com": 1,
+    "gmail.com": 8
+   },
+   "arquivos": {
+    "origin/main:docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md:con***@melhorsalao.com": 3,
+    "origin/main:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:con***@melhorsalao.com": 1,
+    "origin/main:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:s***@email.com": 1,
+    "origin/main:docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md:con***@melhorsalao.com": 1,
+    "origin/main:docs/hermes/2026-10-18/BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mul***@gmail.com": 2,
+    "origin/main:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mui***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "origin/main:docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1
+   }
+  }
+ },
+ "head da PR #62 docs": {
+  "rev": "cc8dc7ae0db3",
+  "sub": "docs",
+  "conta::<CONTA>": {
+   "ocorrencias": 6,
+   "arquivos": {
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/historico/2026-11-27-operacao-resultado-26.md:<CONTA>": 3,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md:<CONTA>": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md:<CONTA>": 2
+   }
+  },
+  "conta::C:/Users": {
+   "ocorrencias": 4,
+   "arquivos": {
+    "docs/historico/2026-11-27-operacao-resultado-26.md": 3,
+    "docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md": 1
+   }
+  },
+  "conta::C:\\Users": {
+   "ocorrencias": 3,
+   "arquivos": {
+    "docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md": 1,
+    "docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md": 2
+   }
+  },
+  "prefixos_credencial": {
+   "total": 4,
+   "maior_comprimento": 0,
+   "credencial_real": false,
+   "amostra": [
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/EVIDENCIAS.md:83:| F17 Segurança | **Concluído (27/11/2026, varreduras com saída real).** (1) Confinamento de caminhos no adaptador: `workdir`/`out` e mídias validados contra escape de `<RAIZ>` (`ASSET_PATH_ESCAPE`, `PATH_ESCAPE`) — provado no F6 (critério de aceite marcado). (2) Varredura de segredos (`grep -rniE` de api key/secret/password/bearer/AKIA/ghp_/sk-) sobre o código novo do HF-001 (`renderers/hyperframes/{adapter,config,scripts,tests}/`, `package.json`, `tools/render_hyperframes.py`, `tools/render_hyperframes_still.py`) → **nenhuma correspondência**; sobre os arquivos versionados do piloto (`02-reels-shorts/hf-piloto-001-organizacao-agenda/`, `04-legendas/hf-piloto-001-narracao-reel.txt`) → **nenhuma correspondência**; sobre os artefatos de entrega em `.workspace/tmp/hf-piloto-001/{entrega,revisao}/` (JSON/TXT/MD/HTML) → **nenhuma correspondência**. (3) Ausência de comandos de nuvem",
+     "linha": " varredura por `hyperframes publish|cloud|auth|lambda|cloudrun` e endpoints HeyGen no código novo → única correspondência é a declaração `$schema` (namespace do schema, não chamada) em `adapter/compose.mjs`; nenhum comando de nuvem/login executado na operação. (4) Entrega sem segredos",
+     "comprimentos": []
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "docs/migracao-hyperframes/RELATORIO-MASTER.md",
+     "linha": "350",
+     "comprimentos": [
+      0
+     ]
+    }
+   ]
+  },
+  "marcadores": {
+   "Authorization: Bearer": {
+    "ocorrencias": 1,
+    "arquivos": {
+     "docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md": 1
+    }
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {
+    "melhorsalao.com": 5,
+    "email.com": 1,
+    "gmail.com": 8
+   },
+   "arquivos": {
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md:con***@melhorsalao.com": 3,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:con***@melhorsalao.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md:s***@email.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md:con***@melhorsalao.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-18/BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mar***@gmail.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mul***@gmail.com": 2,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-18/GUIA-COMPLETO.md:mui***@gmail.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md:mar***@gmail.com": 1,
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7:docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md:mul***@gmail.com": 1
+   }
+  }
+ },
+ "backup/mkt-backup-01b (tip 73f34f8e) preservacao": {
+  "rev": "73f34f8ef959",
+  "sub": "preservacao",
+  "conta::<CONTA>": {
+   "ocorrencias": 2,
+   "arquivos": {
+    "73f34f8ef9592f7dffdf0bfb3603667630aecbd1:preservacao/2026-12-09/scripts/audita_refs_publicadas.py:<CONTA>": 1,
+    "73f34f8ef9592f7dffdf0bfb3603667630aecbd1:preservacao/2026-12-09/scripts/varre_lacunas_studio.py:<CONTA>": 1
+   }
+  },
+  "conta::C:/Users": {
+   "ocorrencias": 2,
+   "arquivos": {
+    "preservacao/2026-12-09/scripts/abre_pr_consolidacao.py": 1,
+    "preservacao/2026-12-09/scripts/confere_estagiados.py": 1
+   }
+  },
+  "prefixos_credencial": {
+   "total": 16,
+   "maior_comprimento": 36,
+   "credencial_real": true,
+   "amostra": [
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-09/scripts/confere_estagiados.py",
+     "linha": "68",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-09/scripts/varre_segredos.py:38",
+     "linha": "    fh.write(\"token sintetica",
+     "comprimentos": [
+      36
+     ]
+    },
+    {
+     "prefixo": "gho_",
+     "arquivo": "preservacao/2026-12-09/scripts/confere_estagiados.py",
+     "linha": "68",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/audita_refs_publicadas.py",
+     "linha": "17",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/audita_sensiveis.py",
+     "linha": "28",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/confere_estagiados.py",
+     "linha": "68",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/varre_lacunas_studio.py",
+     "linha": "14",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/varre_pacote_externo.py",
+     "linha": "15",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "github_pat_",
+     "arquivo": "preservacao/2026-12-09/scripts/varre_segredos.py",
+     "linha": "16",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "preservacao/2026-12-09/scripts/audita_refs_publicadas.py",
+     "linha": "19",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "preservacao/2026-12-09/scripts/audita_sensiveis.py",
+     "linha": "30",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "AKIA",
+     "arquivo": "preservacao/2026-12-09/scripts/varre_lacunas_studio.py",
+     "linha": "16",
+     "comprimentos": [
+      0
+     ]
+    }
+   ]
+  },
+  "marcadores": {
+   "password=": {
+    "ocorrencias": 13,
+    "arquivos": {
+     "preservacao/2026-12-09/scripts/abre_pr_consolidacao.py": 1,
+     "preservacao/2026-12-09/scripts/aguarda_run.py": 1,
+     "preservacao/2026-12-09/scripts/atualiza_corpo_pr62.py": 1,
+     "preservacao/2026-12-09/scripts/atualiza_corpo_pr62_c7.py": 1,
+     "preservacao/2026-12-09/scripts/confere_estagiados.py": 1,
+     "preservacao/2026-12-09/scripts/consulta_pr.py": 1,
+     "preservacao/2026-12-09/scripts/consulta_repo.py": 1,
+     "preservacao/2026-12-09/scripts/consulta_runs.py": 1,
+     "preservacao/2026-12-09/scripts/gera_artefatos_07_09.py": 1,
+     "preservacao/2026-12-09/scripts/merge_pr.py": 1,
+     "preservacao/2026-12-09/scripts/merge_pr62.py": 1,
+     "preservacao/2026-12-09/scripts/snapshot_remoto_final.py": 1,
+     "preservacao/2026-12-09/scripts/vigia_pr62.py": 1
+    }
+   },
+   "access_token": {
+    "ocorrencias": 4,
+    "arquivos": {
+     "preservacao/2026-12-09/scripts/audita_refs_publicadas.py": 1,
+     "preservacao/2026-12-09/scripts/inspeciona_hits_mascarado.py": 1,
+     "preservacao/2026-12-09/scripts/varre_lacunas_studio.py": 1,
+     "preservacao/2026-12-09/scripts/varre_pacote_externo.py": 1
+    }
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {},
+   "arquivos": {}
+  }
+ },
+ "backup/pre-format-2026-12-08 (09f1038a) preservacao": {
+  "rev": "09f1038a",
+  "sub": "preservacao",
+  "conta::<CONTA>": {
+   "ocorrencias": 2095,
+   "arquivos": {
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/regression-qoder04-results.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/synthetic-results.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json.prev:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run3.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run5.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run6.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run7.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run8.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-append-run7.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run4.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run5.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run7.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run8.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run5.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run7.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/MANIFEST.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_continuity_schemas.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/dangling/blobs/84608d86ece7.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/h264-proof-render.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/h264-proof2-render.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf005-factory-filtered.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf005-fast-regression.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf005-release-audit.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf005-render-regression.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf0059-final-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf0059-final-merged-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf0059-final-render-2.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/hf0059-night-checkpoint.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/legacy-proofs-final.json:<CONTA>": 13,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/pr36-legacy-proofs.json:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/pr37-fast-first.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/pr37-legacy-proofs.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/pr37-release-check-local.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/pr37-workspace-doctor-local.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i001/RELATORIO-I001-FINAL.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i004/e2e/01-readiness.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i004/e2e/05-hf-preview.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i004/e2e/defeito-fila/db-snapshot-pre-restart.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/i004/e2e/steps.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i004/midias-orfas.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i005/RELATORIO-I-005.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i005/frozen-workspace-doctor.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/RELATORIO-I-006.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i006/post48-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/post48-run.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-render-suites.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-render.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-render.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-render2.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-render3.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-run.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41-then-render.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41_render_suites.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i006/rec41_render_suites_resume.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i006/sim-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/sim-run.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i008/RELATORIO-I-008-GATE-FINAL-2026-12-03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-gates.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-gates2.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-gates3.sh:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-plano.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-refresh.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-render-suites.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-run.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-stack-table.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-stack.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-transfer.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008_render_suites.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/PRONTUARIO-46.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/RELATORIO-I-009-PREPARACAO-2026-12-03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-api.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-poll49.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-resolve-docs.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-run.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-stack.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i009/watch49.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i010/RELATORIO-I-010-INTEGRACAO-46-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-irmao47.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-merge.sh:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-merge2.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-postmerge.sh:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-preflight.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-preflight2.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-reviewgate.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-run-fast.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i010/watch-main.sh:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-FECHAMENTO-2026-12-03.md:<CONTA>": 9,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-PREPARACAO.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-A-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-PR41-PONTIDAO-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-C-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-C-fast.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-preflight.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-validate.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-worktrees.txt:<CONTA>": 26,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011F-produce.sh:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011F-queue.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i041-band.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i041-band2.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i041-band3.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049A-write.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-ci-watch.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-merge-commit.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-validate.sh:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i012-posmerge/fast-posmerge.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i012-posmerge/video-studio.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/i012/RELATORIO-I-012-RECONCILIACAO-PR41-2026-12-03.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i012/RELATORIO-POS-MERGE-PR41-2026-12-03.md:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i012/fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i012/video-studio.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/i013/PROPOSTA-PROMOCAO-RELATORIOS-I008-I012-2026-12-03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i013/RELATORIO-I-013-ETAPA-A-2026-12-03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i013/RELATORIO-I-013-ETAPA-B-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i013/RELATORIO-I-013-RECONCILIACAO-PR50-2026-12-03.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i014/RELATORIO-I-014-2026-12-04.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/i015/RELATORIO-I-015-HOMOLOGACAO-OPERACIONAL.md:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/i016/doctor-local.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/COMPLEMENTO-I-016-D2.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/021054a2-29b8-4210-96f2-62ef9ce46dc0.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/2bfeea12-2a98-4bd6-ade8-f920dcde9e7e.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/34414a84-bbb6-4f25-96f7-febe9e65b8fe.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/57f3fa01-34d8-4968-ad1c-05378af5955e.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/6077beff-f4ed-4398-b4cb-37a2d0e5e583.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/64be9ed4-96be-4de5-b0be-4adc917e741a.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/84dac9ac-44d2-4d7c-b487-7d95a24f50de.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/90202ea9-66ca-49d3-a55b-49dc11e216ea.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/9d122451-b03c-46f9-8428-c23ecf531e92.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/b009e416-3278-4dcd-a45c-d45667aa031a.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/e995dda0-bae2-4a75-97f2-d5b1751cecd4.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/checks/eb445558-7854-409d-be8b-81f4db2bd7a1.json:<CONTA>": 7,
+    "09f1038a:preservacao/2026-12-08/logs/i016d2/export-status-final.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i016f/RELATORIO-FECHAMENTO-I-015-I-016.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i016f/fase-b-env-sh.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i016f/fase-f-g-validacao.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/03-MANIFESTO-PRESERVACAO.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/05-DRIVER-ATIVO-CANDIDATO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/06-RELATORIO-TESTES.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/07-FINDINGS-RECONCILIADOS.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/ETAPA-J-CONTABILIDADE-OPERACIONAL.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K0-CHECKPOINT-RETOMADA.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K4-EXECUCAO-SEGURA-EM-WORKTREES.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K5-CONTRATO-DO-PLANO-DE-CONTROLE.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K6-CONFINAMENTO-JUNCTIONS-SYMLINKS.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K7-HARDENING-Q06-F01.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K8-MATRIZ-TESTES.md:<CONTA>": 290,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/K9-VALIDACAO-INDEPENDENTE.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/O-INVESTIGACAO-BUILD-RELEASE.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-k6-suite-A.txt:<CONTA>": 21,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-k6-suite-D.txt:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-k7-suite-A.txt:<CONTA>": 18,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-k7-suite-vermelha.txt:<CONTA>": 13,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite42-ativo.txt:<CONTA>": 43,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite42-candidato.txt:<CONTA>": 34,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k10/pos-teardown-confinamento.json:<CONTA>": 9,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k10/pos-teardown-plano_de_controle.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k11/contrato-modulo-antes.txt:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k11/fast-depois.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k11/smoke-depois.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-manifest-relativo.json:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite-worktree.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite-worktree.stdout.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-antes-da-correcao.json:<CONTA>": 78,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-execucao-direta.stdout.txt:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-homologacao-com-base.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-homologacao-com-base.stdout.txt:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-sem-base.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-sem-base.stdout.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_continuity_runner.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_continuity_runner.stdout.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_continuity_runner_modos.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_continuity_runner_modos.stdout.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_qoder_continuity_contabilidade.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k4-test_qoder_continuity_contabilidade.stdout.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k5-homolog-r42.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k5-medicao.json:<CONTA>": 20,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k6-medicao-escrita.json:<CONTA>": 15,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k6-medicao.json:<CONTA>": 226,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k6-mutacao.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k7-medicao-antes.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k7-medicao-depois.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k7-medicao.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8-matriz.json:<CONTA>": 289,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/A-homolog-plano-resultados.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/A-homolog-resultados.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/A-worktree-plano-resultados.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/A-worktree-resultados.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/B-homolog-plano-resultados.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/B-homolog-resultados.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/B-worktree-plano-resultados.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/B-worktree-resultados.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/C-homologacao-AxD-raiz.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/C-homologacao-AxD-worktree.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/C-qoder_continuity-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/C-qoder_continuity-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/D-qoder_continuity_q06f01-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/D-qoder_continuity_q06f01-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/E-continuity_runner-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/E-continuity_runner-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/E-continuity_runner_modos-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/E-continuity_runner_modos-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/F-qoder_continuity_worktree-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/F-qoder_continuity_worktree-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/G-qoder_continuity_plano_de_controle-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/G-qoder_continuity_plano_de_controle-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/H-qoder_continuity_confinamento-raiz.json:<CONTA>": 10,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/H-qoder_continuity_confinamento-worktree.json:<CONTA>": 10,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/I-qoder_continuity_contabilidade-raiz.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/I-qoder_continuity_contabilidade-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-homologacao.json:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-regressao.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9-auto-prova.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9-observador.json:<CONTA>": 100,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/F1-fixture-todos.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/F2-fixture-so-skip.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/F3-fixture-so-passa.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R1-runner.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R10-q06f01-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R11-42casos-homologacao-worktree.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R2-runner-modos.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R3-q06f01.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R4-contabilidade.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R5-worktree.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R6-confinamento.json:<CONTA>": 10,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R7-plano-de-controle.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R8-42casos-regressao.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/R9-42casos-homologacao.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/k9/auto-prova-baseline.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/l/fast.stdout.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/mkt-final-00/l/smoke.stdout.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n001/release_audit-2026-12-01.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n001/release_audit-worktree-f07c1c9a.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n002/fast-new-head.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n002/fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n002/smoke-new-head.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n002/workspace-doctor.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-00-INVENTARIO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-02b-fast-after-fixes.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-04-diag.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-04-responsive-sweep.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-04b-responsive-after.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07-release-audit-BEFORE.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07-release-audit-after-audio-probe.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07-render-after-fixes.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07c-skip-attribution.txt:<CONTA>": 9,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07d-fast-final.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07e-release-check-final.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07g-workspace-doctor.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07h-release-audit.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07k-fast-after-test05-fix.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07l-render-86157c5.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07m-smoke-after-ci-test.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07n-skip-attribution2.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07o-fast-6e8c125.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/CP-07p-smoke-after-docs.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/baseline-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/baseline-smoke.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/clean-validate.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/n003/pr-body-n003.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/ns001-resultado04/HANDOFF-RESULTADO-04.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/ns001-resultado04/metrics.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/ns001-resultado05/evidencias-browser.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/ns001-studio-bella-v2/ffprobe-hashes-revisao.json:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/ns001-studio-bella-v2/zip-revisao-v2-manifest.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/op18/firebase.security.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/01-INVENTARIO-GIT.md:<CONTA>": 6,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/02-INVENTARIO-WORKTREES.md:<CONTA>": 42,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/03-INVENTARIO-STASHES.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/04-INVENTARIO-WORKSPACE.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/gera-inventarios.sh:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/01-ESTADO-ATUAL-CONSOLIDADO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/15-HANDOFF-QODER06.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/context-state.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/candidate-generation.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/ctx-relatorio.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/observacao-renovacao-2026-12-07T2107Z.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN-1.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/evidencias/q06-RED.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/01-RELATORIO-EXECUTIVO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/03-HARDENING-F22-F24.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/04-BACKLOG-DESTRAVAMENTO.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/05-FINDINGS-CONSOLIDADOS.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/07-MATRIZ-PRONTIDAO-PRODUTO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/08-PACOTE-AUTORIZACAO-GIT.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/11-HANDOFF.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/12-ESTRATEGIA-TESTES.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/g-domain-check-att.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/g-domain-check.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/g-gate-check-att.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/inventario-dominios-produto-subagente.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/om-release-audit.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/om-video-studio-check.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-fast-main.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-release-check.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-smoke-main.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-video-studio-check.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-workspace-doctor.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-finalization/finalization-state.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/01-RELATORIO-ESTADO-ATUAL.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/03-BACKLOG-CONSOLIDADO.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/07-CONFIGURACAO-QODER03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/08-PROPOSTA-PROMPT-QODER03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/09-HANDOFF.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/10-ATIVACAO-QODER03.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/continuity/regression-qoder04-results.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/continuity/synthetic-results.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/foundation-state.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T1940Z-skip-dominio-bloqueado.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2343Z-nada-a-fazer.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0345Z-skip-dominio-sessao-ativa.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0748Z-nada-a-fazer.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-foundation/state/BACKLOG.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/00-CONTENCAO-QODER03.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/09-FINDINGS.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/15-GATES-G01-G17.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/16-HANDOFF.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_backlog.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_r42.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_tests.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot-pos-experimento.json:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot-pre-experimento.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot.py:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot_pos.py:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-quality/quality-state.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/01-ESTADO-AUTOMACAO-ANTIGA.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/02-INVENTARIO-TRABALHO-REALIZADO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/03-ESTADO-TASKFLOW.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/04-HANDOFF-PROXIMA-FASE.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/06-PROMPT-NOVA-AUTOMACAO.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/qoder-transition/transition-state.json:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r4/fase-a-preflight.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r4/studio-check.json:<CONTA>": 5,
+    "09f1038a:preservacao/2026-12-08/logs/r41/RELATORIO-R41-REFINAMENTO-CRIATIVO.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/DRIVER.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/A.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/C.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/D.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/E.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/F.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G-evidencia/check.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G-evidencia/check2.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G-evidencia/check3.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G-evidencia/gates2.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G-evidencia/lint.json:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/G.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/K.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/M.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/fases/N.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T1710Z-T-041-A.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T1728Z-push-antecipado.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T1731Z-06e86846-B.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T1810Z-4d19a099-C.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T1910Z-4aa6d18b-D.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T2010Z-T-045-E.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T2110Z-T-046-F.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T2217Z-T-047-G.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-06T2232Z-skip-collision-T-047.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0127Z-verificacao-liberacao-lock-T-049.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-fast.json:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0312Z-parecer-final-T-051.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0418Z-observacao-in-flight-L.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0426Z-parecer-final-T-052.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0540Z-parecer-final-T-053.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0545Z-relatorio-consolidado-A-M.md:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0556Z-nota-subdivisao-fase-N.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0558Z-T-063-N-reuse-proof.txt:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0601Z-T-063-N-verificacao-allowlist.txt:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0612Z-T-063-N-sonda-midia.txt:<CONTA>": 3,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0620Z-bloqueio-continuidade-T-064.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0620Z-nota-revisao-T-063.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0625Z-observacao-in-flight-N.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0714Z-colisao-continuidade-T-064.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0910Z-bloqueio-continuidade-T-064.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1010Z-bloqueio-continuidade-5o-tick.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1011Z-regressao-formato-RUN.lock-tick-1010Z.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1110Z-bloqueio-continuidade-6o-tick.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1510Z-nada-a-fazer-bloqueio-7o-tick.md:<CONTA>": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1514Z-revisao-tick-1110Z-lacuna-12-14Z-e-causa-raiz-do-lock.md:<CONTA>": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T1732Z-Q03-N.0-revalidacao.md:<CONTA>": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T2043Z-n5-matriz-negativa.md:<CONTA>": 1
+   }
+  },
+  "conta::C:/Users": {
+   "ocorrencias": 1251,
+   "arquivos": {
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/continuity/build_backlog.py": 1,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json": 1,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/logs/qoder-foundation/state/BACKLOG.json.prev": 1,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run3.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run5.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run6.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run7.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/domain-check-run8.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/history-append-run7.json": 1,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run4.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run5.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run7.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/lock-acquire-run8.json": 1,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run5.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/.workspace/tmp/qoder02/state-write-run7.json": 2,
+    "preservacao/2026-12-08/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/MANIFEST.json": 1,
+    "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py": 2,
+    "preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/tools/tests/test_release_audit.py": 1,
+    "preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md": 2,
+    "preservacao/2026-12-08/logs/hf005/hf0059-night-checkpoint.md": 1,
+    "preservacao/2026-12-08/logs/hf005/pr37-release-check-local.json": 1,
+    "preservacao/2026-12-08/logs/i001/RELATORIO-I001-FINAL.md": 2,
+    "preservacao/2026-12-08/logs/i004/midias-orfas.md": 1,
+    "preservacao/2026-12-08/logs/i005/RELATORIO-I-005.md": 2,
+    "preservacao/2026-12-08/logs/i006/RELATORIO-I-006.md": 1,
+    "preservacao/2026-12-08/logs/i006/post48-run.sh": 1,
+    "preservacao/2026-12-08/logs/i006/rec41-render-suites.json": 1,
+    "preservacao/2026-12-08/logs/i006/rec41-render.sh": 2,
+    "preservacao/2026-12-08/logs/i006/rec41-render2.sh": 1,
+    "preservacao/2026-12-08/logs/i006/rec41-render3.sh": 1,
+    "preservacao/2026-12-08/logs/i006/rec41-run.sh": 2,
+    "preservacao/2026-12-08/logs/i006/rec41-then-render.sh": 1,
+    "preservacao/2026-12-08/logs/i006/rec41_render_suites.py": 1,
+    "preservacao/2026-12-08/logs/i006/rec41_render_suites_resume.py": 1,
+    "preservacao/2026-12-08/logs/i006/sim-run.sh": 2,
+    "preservacao/2026-12-08/logs/i008/RELATORIO-I-008-GATE-FINAL-2026-12-03.md": 1,
+    "preservacao/2026-12-08/logs/i008/i008-plano.py": 1,
+    "preservacao/2026-12-08/logs/i008/i008-render-suites.json": 1,
+    "preservacao/2026-12-08/logs/i008/i008_render_suites.py": 1,
+    "preservacao/2026-12-08/logs/i009/RELATORIO-I-009-PREPARACAO-2026-12-03.md": 1,
+    "preservacao/2026-12-08/logs/i009/i009-resolve-docs.py": 1,
+    "preservacao/2026-12-08/logs/i010/RELATORIO-I-010-INTEGRACAO-46-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i010/i010-irmao47.sh": 1,
+    "preservacao/2026-12-08/logs/i010/i010-merge.sh": 4,
+    "preservacao/2026-12-08/logs/i010/i010-merge2.sh": 1,
+    "preservacao/2026-12-08/logs/i010/i010-postmerge.sh": 2,
+    "preservacao/2026-12-08/logs/i010/i010-preflight2.sh": 1,
+    "preservacao/2026-12-08/logs/i010/i010-reviewgate.sh": 1,
+    "preservacao/2026-12-08/logs/i010/watch-main.sh": 1,
+    "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-FECHAMENTO-2026-12-03.md": 7,
+    "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR47-PREPARACAO.md": 4,
+    "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-A-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i011/RELATORIO-PR41-PONTIDAO-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i011/i011-preflight.sh": 1,
+    "preservacao/2026-12-08/logs/i011/i011B-worktrees.txt": 26,
+    "preservacao/2026-12-08/logs/i011/i011F-produce.sh": 2,
+    "preservacao/2026-12-08/logs/i011/i049B-merge-commit.json": 1,
+    "preservacao/2026-12-08/logs/i012/RELATORIO-I-012-RECONCILIACAO-PR41-2026-12-03.md": 2,
+    "preservacao/2026-12-08/logs/i012/RELATORIO-POS-MERGE-PR41-2026-12-03.md": 5,
+    "preservacao/2026-12-08/logs/i013/PROPOSTA-PROMOCAO-RELATORIOS-I008-I012-2026-12-03.md": 1,
+    "preservacao/2026-12-08/logs/i013/RELATORIO-I-013-ETAPA-A-2026-12-03.md": 1,
+    "preservacao/2026-12-08/logs/i013/RELATORIO-I-013-ETAPA-B-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i013/RELATORIO-I-013-RECONCILIACAO-PR50-2026-12-03.md": 3,
+    "preservacao/2026-12-08/logs/i014/RELATORIO-I-014-2026-12-04.md": 4,
+    "preservacao/2026-12-08/logs/i015/RELATORIO-I-015-HOMOLOGACAO-OPERACIONAL.md": 5,
+    "preservacao/2026-12-08/logs/i016d2/COMPLEMENTO-I-016-D2.md": 3,
+    "preservacao/2026-12-08/logs/i016f/RELATORIO-FECHAMENTO-I-015-I-016.md": 3,
+    "preservacao/2026-12-08/logs/i016f/fase-b-env-sh.md": 1,
+    "preservacao/2026-12-08/logs/i016f/fase-f-g-validacao.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/03-MANIFESTO-PRESERVACAO.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/05-DRIVER-ATIVO-CANDIDATO.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/06-RELATORIO-TESTES.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/07-FINDINGS-RECONCILIADOS.json": 3,
+    "preservacao/2026-12-08/logs/mkt-final-00/ETAPA-J-CONTABILIDADE-OPERACIONAL.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K0-CHECKPOINT-RETOMADA.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K4-EXECUCAO-SEGURA-EM-WORKTREES.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K5-CONTRATO-DO-PLANO-DE-CONTROLE.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K6-CONFINAMENTO-JUNCTIONS-SYMLINKS.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K7-HARDENING-Q06-F01.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/K8-MATRIZ-TESTES.md": 274,
+    "preservacao/2026-12-08/logs/mkt-final-00/K9-VALIDACAO-INDEPENDENTE.md": 4,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.txt": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k4-manifest-relativo.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k4-suite42-antes-da-correcao.json": 76,
+    "preservacao/2026-12-08/logs/mkt-final-00/k5-homolog-r42.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k5-medicao.json": 20,
+    "preservacao/2026-12-08/logs/mkt-final-00/k6-medicao-escrita.json": 9,
+    "preservacao/2026-12-08/logs/mkt-final-00/k6-medicao.json": 145,
+    "preservacao/2026-12-08/logs/mkt-final-00/k6-mutacao.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k7-medicao-antes.json": 4,
+    "preservacao/2026-12-08/logs/mkt-final-00/k7-medicao-depois.json": 4,
+    "preservacao/2026-12-08/logs/mkt-final-00/k7-medicao.json": 4,
+    "preservacao/2026-12-08/logs/mkt-final-00/k8-matriz.json": 245,
+    "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-homologacao.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-regressao.json": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/k9-auto-prova.json": 2,
+    "preservacao/2026-12-08/logs/mkt-final-00/k9-observador.json": 86,
+    "preservacao/2026-12-08/logs/n003/CP-00-INVENTARIO.md": 1,
+    "preservacao/2026-12-08/logs/n003/CP-04-diag.json": 2,
+    "preservacao/2026-12-08/logs/n003/CP-07e-release-check-final.json": 1,
+    "preservacao/2026-12-08/logs/n003/clean-validate.sh": 1,
+    "preservacao/2026-12-08/logs/n003/pr-body-n003.md": 2,
+    "preservacao/2026-12-08/logs/ns001-resultado04/HANDOFF-RESULTADO-04.md": 4,
+    "preservacao/2026-12-08/logs/ns001-resultado04/metrics.json": 1,
+    "preservacao/2026-12-08/logs/ns001-resultado05/evidencias-browser.md": 1,
+    "preservacao/2026-12-08/logs/op18/firebase.security.json": 2,
+    "preservacao/2026-12-08/logs/pre-format-backup/01-INVENTARIO-GIT.md": 1,
+    "preservacao/2026-12-08/logs/pre-format-backup/02-INVENTARIO-WORKTREES.md": 42,
+    "preservacao/2026-12-08/logs/pre-format-backup/03-INVENTARIO-STASHES.md": 1,
+    "preservacao/2026-12-08/logs/pre-format-backup/04-INVENTARIO-WORKSPACE.md": 1,
+    "preservacao/2026-12-08/logs/pre-format-backup/gera-inventarios.sh": 1,
+    "preservacao/2026-12-08/logs/qoder-context/01-ESTADO-ATUAL-CONSOLIDADO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-context/15-HANDOFF-QODER06.md": 2,
+    "preservacao/2026-12-08/logs/qoder-context/context-state.json": 2,
+    "preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN-1.json": 1,
+    "preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN.json": 1,
+    "preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py": 2,
+    "preservacao/2026-12-08/logs/qoder-finalization/01-RELATORIO-EXECUTIVO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/03-HARDENING-F22-F24.md": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/04-BACKLOG-DESTRAVAMENTO.json": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/05-FINDINGS-CONSOLIDADOS.json": 5,
+    "preservacao/2026-12-08/logs/qoder-finalization/07-MATRIZ-PRONTIDAO-PRODUTO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/08-PACOTE-AUTORIZACAO-GIT.md": 2,
+    "preservacao/2026-12-08/logs/qoder-finalization/11-HANDOFF.md": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/12-ESTRATEGIA-TESTES.md": 4,
+    "preservacao/2026-12-08/logs/qoder-finalization/evidencias/inventario-dominios-produto-subagente.md": 2,
+    "preservacao/2026-12-08/logs/qoder-finalization/evidencias/t-release-check.json": 1,
+    "preservacao/2026-12-08/logs/qoder-finalization/finalization-state.json": 2,
+    "preservacao/2026-12-08/logs/qoder-foundation/01-RELATORIO-ESTADO-ATUAL.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/03-BACKLOG-CONSOLIDADO.json": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/05-CONTRATO-CONCORRENCIA.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/09-HANDOFF.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/continuity/build_backlog.py": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/foundation-state.json": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T1940Z-skip-dominio-bloqueado.md": 3,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2050Z-q03-run2-n5.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-07T2343Z-nada-a-fazer.md": 2,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0345Z-skip-dominio-sessao-ativa.md": 2,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0548Z-nada-a-fazer.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/2026-12-08T0748Z-nada-a-fazer.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/runs/BLOQUEIO-SISTEMICO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-foundation/state/BACKLOG.json": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/00-CONTENCAO-QODER03.md": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/09-FINDINGS.json": 3,
+    "preservacao/2026-12-08/logs/qoder-quality/15-GATES-G01-G17.md": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/16-HANDOFF.md": 2,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_backlog.py": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_r42.py": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/audit_tests.py": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/domain-check-2026-12-07T2011Z.json": 2,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot-pos-experimento.json": 2,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot-pre-experimento.json": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot.py": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/evidencias/snapshot_pos.py": 2,
+    "preservacao/2026-12-08/logs/qoder-quality/quality-state.json": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/01-ESTADO-AUTOMACAO-ANTIGA.md": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/02-INVENTARIO-TRABALHO-REALIZADO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/03-ESTADO-TASKFLOW.md": 3,
+    "preservacao/2026-12-08/logs/qoder-transition/04-HANDOFF-PROXIMA-FASE.md": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/06-PROMPT-NOVA-AUTOMACAO.md": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/transition-state.json": 3,
+    "preservacao/2026-12-08/logs/r4/fase-a-preflight.md": 1,
+    "preservacao/2026-12-08/logs/r4/studio-check.json": 1,
+    "preservacao/2026-12-08/logs/r41/RELATORIO-R41-REFINAMENTO-CRIATIVO.md": 2,
+    "preservacao/2026-12-08/logs/r42/DRIVER.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/A.md": 3,
+    "preservacao/2026-12-08/logs/r42/fases/C.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/D.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/E.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/F.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/G.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/K.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/M.md": 2,
+    "preservacao/2026-12-08/logs/r42/fases/N.md": 4,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T1710Z-T-041-A.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T1728Z-push-antecipado.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T1731Z-06e86846-B.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T1810Z-4d19a099-C.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T1910Z-4aa6d18b-D.md": 3,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T2010Z-T-045-E.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T2110Z-T-046-F.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T2217Z-T-047-G.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-06T2232Z-skip-collision-T-047.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0127Z-verificacao-liberacao-lock-T-049.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0312Z-parecer-final-T-051.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0418Z-observacao-in-flight-L.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0426Z-parecer-final-T-052.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0540Z-parecer-final-T-053.md": 4,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0545Z-relatorio-consolidado-A-M.md": 3,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0556Z-nota-subdivisao-fase-N.md": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0601Z-T-063-N-verificacao-allowlist.txt": 2,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0620Z-bloqueio-continuidade-T-064.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0620Z-nota-revisao-T-063.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0625Z-observacao-in-flight-N.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0714Z-colisao-continuidade-T-064.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0910Z-bloqueio-continuidade-T-064.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1010Z-bloqueio-continuidade-5o-tick.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1011Z-regressao-formato-RUN.lock-tick-1010Z.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1110Z-bloqueio-continuidade-6o-tick.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1510Z-nada-a-fazer-bloqueio-7o-tick.md": 4,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1514Z-revisao-tick-1110Z-lacuna-12-14Z-e-causa-raiz-do-lock.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1732Z-Q03-N.0-revalidacao.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T2043Z-n5-matriz-negativa.md": 1
+   }
+  },
+  "conta::C:\\Users": {
+   "ocorrencias": 137,
+   "arquivos": {
+    "preservacao/2026-12-08/dangling/blobs/84608d86ece7.md": 1,
+    "preservacao/2026-12-08/logs/i001/RELATORIO-I001-FINAL.md": 2,
+    "preservacao/2026-12-08/logs/i008/i008-gates2.sh": 1,
+    "preservacao/2026-12-08/logs/i008/i008-gates3.sh": 1,
+    "preservacao/2026-12-08/logs/i008/i008-stack.sh": 1,
+    "preservacao/2026-12-08/logs/i011/i049B-validate.sh": 1,
+    "preservacao/2026-12-08/logs/i012-posmerge/video-studio.json": 5,
+    "preservacao/2026-12-08/logs/i012/video-studio.json": 5,
+    "preservacao/2026-12-08/logs/i014/RELATORIO-I-014-2026-12-04.md": 1,
+    "preservacao/2026-12-08/logs/i016f/fase-f-g-validacao.md": 1,
+    "preservacao/2026-12-08/logs/mkt-final-00/O-INVESTIGACAO-BUILD-RELEASE.md": 2,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-k6-suite-A.txt": 10,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-k7-suite-A.txt": 16,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-k7-suite-vermelha.txt": 12,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite42-ativo.txt": 26,
+    "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite42-candidato.txt": 20,
+    "preservacao/2026-12-08/logs/mkt-final-00/k11/contrato-modulo-antes.txt": 6,
+    "preservacao/2026-12-08/logs/n003/CP-07c-skip-attribution.txt": 6,
+    "preservacao/2026-12-08/logs/n003/CP-07n-skip-attribution2.json": 5,
+    "preservacao/2026-12-08/logs/pre-format-backup/01-INVENTARIO-GIT.md": 5,
+    "preservacao/2026-12-08/logs/qoder-foundation/10-ATIVACAO-QODER03.md": 1,
+    "preservacao/2026-12-08/logs/qoder-quality/00-CONTENCAO-QODER03.md": 1,
+    "preservacao/2026-12-08/logs/qoder-transition/01-ESTADO-AUTOMACAO-ANTIGA.md": 1,
+    "preservacao/2026-12-08/logs/r42/fases/G-evidencia/gates2.txt": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0558Z-T-063-N-reuse-proof.txt": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0612Z-T-063-N-sonda-midia.txt": 3,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T0714Z-colisao-continuidade-T-064.md": 1,
+    "preservacao/2026-12-08/logs/r42/runs/2026-12-07T1514Z-revisao-tick-1110Z-lacuna-12-14Z-e-causa-raiz-do-lock.md": 1
+   }
+  },
+  "prefixos_credencial": {
+   "total": 41,
+   "maior_comprimento": 21,
+   "credencial_real": true,
+   "amostra": [
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py",
+     "linha": "746",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py:750",
+     "linha": "        write(doc, \"access_token",
+     "comprimentos": [
+      21
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity_clone_limpo.py:165:                     ' \"home\": \"C",
+     "linha": "\\\\\\\\Users\\\\\\\\alguem\", \"tok\"",
+     "comprimentos": [
+      6
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.json",
+     "linha": "251",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.json",
+     "linha": "261",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k4-manifest-relativo.json",
+     "linha": "271",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k4-manifest-relativo.json",
+     "linha": "323",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-homologacao.json",
+     "linha": "271",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-homologacao.json",
+     "linha": "323",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-regressao.json",
+     "linha": "271",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-regressao.json",
+     "linha": "323",
+     "comprimentos": [
+      0
+     ]
+    },
+    {
+     "prefixo": "ghp_",
+     "arquivo": "preservacao/2026-12-08/logs/qoder-context/07-RELATORIO-TESTES-CONTEXTO.md",
+     "linha": "46",
+     "comprimentos": [
+      0
+     ]
+    }
+   ]
+  },
+  "marcadores": {
+   "Authorization: Bearer": {
+    "ocorrencias": 24,
+    "arquivos": {
+     "preservacao/2026-12-08/logs/i008/i008-gates.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-gates2.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-gates3.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-refresh.sh": 1,
+     "preservacao/2026-12-08/logs/i009/PRONTUARIO-46.sh": 1,
+     "preservacao/2026-12-08/logs/i009/i009-api.sh": 1,
+     "preservacao/2026-12-08/logs/i009/i009-poll49.sh": 4,
+     "preservacao/2026-12-08/logs/i009/watch49.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-irmao47.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-merge.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-merge2.sh": 2,
+     "preservacao/2026-12-08/logs/i010/i010-postmerge.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-preflight.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-preflight2.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-reviewgate.sh": 1,
+     "preservacao/2026-12-08/logs/i010/watch-main.sh": 1,
+     "preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md": 1,
+     "preservacao/2026-12-08/logs/i011/i011-preflight.sh": 1,
+     "preservacao/2026-12-08/logs/i011/i049A-write.sh": 1,
+     "preservacao/2026-12-08/logs/i011/i049B-ci-watch.sh": 1
+    }
+   },
+   "password=": {
+    "ocorrencias": 19,
+    "arquivos": {
+     "preservacao/2026-12-08/logs/i008/i008-gates.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-gates2.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-gates3.sh": 1,
+     "preservacao/2026-12-08/logs/i008/i008-refresh.sh": 1,
+     "preservacao/2026-12-08/logs/i009/PRONTUARIO-46.sh": 1,
+     "preservacao/2026-12-08/logs/i009/i009-api.sh": 1,
+     "preservacao/2026-12-08/logs/i009/i009-poll49.sh": 1,
+     "preservacao/2026-12-08/logs/i009/watch49.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-irmao47.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-merge.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-merge2.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-postmerge.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-preflight.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-preflight2.sh": 1,
+     "preservacao/2026-12-08/logs/i010/i010-reviewgate.sh": 1,
+     "preservacao/2026-12-08/logs/i010/watch-main.sh": 1,
+     "preservacao/2026-12-08/logs/i011/i011-preflight.sh": 1,
+     "preservacao/2026-12-08/logs/i011/i049A-write.sh": 1,
+     "preservacao/2026-12-08/logs/i011/i049B-ci-watch.sh": 1
+    }
+   },
+   "access_token": {
+    "ocorrencias": 21,
+    "arquivos": {
+     "preservacao/2026-12-08/archives/pre-format-2026-12-08/f00c/tools/tests/test_qoder_continuity.py": 2,
+     "preservacao/2026-12-08/logs/mkt-final-00/evidencia-suite-staging-com-base.json": 2,
+     "preservacao/2026-12-08/logs/mkt-final-00/k4-manifest-relativo.json": 2,
+     "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-homologacao.json": 2,
+     "preservacao/2026-12-08/logs/mkt-final-00/k8/manifesto-regressao.json": 2,
+     "preservacao/2026-12-08/logs/qoder-context/07-RELATORIO-TESTES-CONTEXTO.md": 1,
+     "preservacao/2026-12-08/logs/qoder-context/evidencias/ctx-relatorio.json": 2,
+     "preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN-1.json": 2,
+     "preservacao/2026-12-08/logs/qoder-context/evidencias/q06-GREEN.json": 2,
+     "preservacao/2026-12-08/logs/qoder-context/evidencias/q06-RED.json": 2,
+     "preservacao/2026-12-08/logs/qoder-context/staging/tools/tests/test_qoder_continuity.py": 2
+    }
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {
+    "melhorsalao.com": 11,
+    "example.invalid": 1,
+    "gmail.com": 500,
+    "marcasalao.local": 2,
+    "greensock.com": 4,
+    "example.com": 32,
+    "b.com": 22
+   },
+   "arquivos": {
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md:con***@melhorsalao.com": 3,
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md:con***@melhorsalao.com": 1,
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/staged-vs-head.patch:con***@melhorsalao.com": 2,
+    "09f1038a:preservacao/2026-12-08/archives/pre-format-2026-12-08/i041-tree/tools/tests/test_release_audit.py:rel***@example.invalid": 1,
+    "09f1038a:preservacao/2026-12-08/dangling/blobs/8b2aab23723a.md:con***@melhorsalao.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46404949312.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46404959056.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46405173143.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46405185132.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46410687632.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46410696531.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/hf005/run-46410696561.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006-ci/runs_main_push.json:jon***@gmail.com": 69,
+    "09f1038a:preservacao/2026-12-08/logs/i006-ci/runs_main_push.json:rel***@marcasalao.local": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/pr41-files.json:con***@melhorsalao.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i006/pr41-head-runs.json:jon***@gmail.com": 14,
+    "09f1038a:preservacao/2026-12-08/logs/i008/i008-render-runs-history.json:jon***@gmail.com": 12,
+    "09f1038a:preservacao/2026-12-08/logs/i008/pr41-commits.json:jon***@gmail.com": 34,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-BASEBRANCH49-68761d8b4.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-branch-50.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i009/i009-timeline-48.json:jon***@gmail.com": 6,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-hw-timeline-38.json:jon***@gmail.com": 144,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-hw-timeline-40.json:jon***@gmail.com": 36,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-hw-timeline-46.json:jon***@gmail.com": 8,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-hw-timeline-47.json:jon***@gmail.com": 16,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-hw-timeline-48.json:jon***@gmail.com": 6,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-mergecommit.txt:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i010/i010-pos-branch46.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i010/raw-branch-main.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/RELATORIO-I-011-PR49-ETAPA-B-2026-12-03.md:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-47-checksuites.json:jon***@gmail.com": 14,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-47-commits.json:jon***@gmail.com": 16,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-47-files.json:jac***@greensock.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-47-runs.json:jon***@gmail.com": 10,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011-runs-main.json:jon***@gmail.com": 10,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011A-ghmerge.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011A-ghmerge.json:jac***@greensock.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-46merge.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-branch-main.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-main-commit.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-main-commit.json:jac***@greensock.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-run-main.json:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i011B-runs-main.json:jon***@gmail.com": 10,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i041-commits.json:jon***@gmail.com": 34,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i041-files.json:con***@melhorsalao.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-merge-commit.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-merge-commit.json:jac***@greensock.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-run-poll.json:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i011/i049B-runs-main.json:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/i012-posmerge/runs-live.json:jon***@gmail.com": 3,
+    "09f1038a:preservacao/2026-12-08/logs/i013/i013-antiga-run-47202266771.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/i013/i013-etapaB-validacao.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/checks-suites-6e8c125.json:jon***@gmail.com": 6,
+    "09f1038a:preservacao/2026-12-08/logs/n003/prs-all-v3.json:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/prs-all-v3.json:a***@b.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/run-46890133233.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/run-46895505463.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/run-46895505478.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/run-46895505494.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/n003/run-46895505495.json:jon***@gmail.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/pre-format-backup/03-INVENTARIO-STASHES.md:jon***@gmail.com": 1,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt:<CONTA>@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt:pas***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0210Z-T-051-K-npm-test.txt:a***@b.com": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt:<CONTA>@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt:pas***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0310Z-T-052-L-npm-test.txt:a***@b.com": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt:<CONTA>@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt:pas***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0429Z-T-053-M-npm-test.txt:a***@b.com": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt:<CONTA>@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt:pas***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/2026-12-07T0618Z-T-063-N-npm-test.txt:a***@b.com": 4,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt:<CONTA>@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt:pas***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt:sen***@example.com": 2,
+    "09f1038a:preservacao/2026-12-08/logs/r42/runs/npm-test-correcoes-0712.txt:a***@b.com": 4
+   }
+  }
+ },
+ "pai substituido abbdaa7b preservacao": {
+  "rev": "abbdaa7b",
+  "sub": "preservacao",
+  "conta::<CONTA>": {
+   "ocorrencias": 702,
+   "arquivos": {
+    "abbdaa7b:preservacao/2026-12-09/logs/pre-format-backup/22-LACUNAS-WORKSPACE.json:<CONTA>": 351,
+    "abbdaa7b:preservacao/2026-12-09/logs/pre-format-backup/23-TMP-ESSENCIAL.json:<CONTA>": 351
+   }
+  },
+  "emails_nao_github": {
+   "dominios": {},
+   "arquivos": {}
+  }
+ }
+}

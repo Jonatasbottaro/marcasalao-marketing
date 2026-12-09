@@ -1,0 +1,91 @@
+{
+ "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+ "base": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+ "ls_remote_main": [
+  "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99"
+ ],
+ "ls_remote_docs": [
+  "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7"
+ ],
+ "pr_status": 200,
+ "pr": {
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+  "base": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+  "mergeable": true,
+  "mergeable_state": "unstable",
+  "commits": 9,
+  "changed_files": 15,
+  "additions": 987,
+  "deletions": 20
+ },
+ "head_check_runs": [
+  {
+   "name": "CodeRabbit",
+   "status": "completed",
+   "conclusion": "skipped",
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T04:40:33Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/runs/148051987659"
+  },
+  {
+   "name": "ubuntu-latest · HyperFrames 0.9.103",
+   "status": "completed",
+   "conclusion": "success",
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T04:59:41Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230174406/job/148051756624"
+  },
+  {
+   "name": "windows-latest · HyperFrames 0.9.103",
+   "status": "completed",
+   "conclusion": "success",
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T04:58:40Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230174406/job/148051756316"
+  },
+  {
+   "name": "ubuntu-latest · render real",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T05:15:26Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230173613/job/148051746115"
+  },
+  {
+   "name": "windows-latest · render real",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T05:15:21Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230173613/job/148051745853"
+  },
+  {
+   "name": "ubuntu-latest · render real",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T05:21:40Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230166125/job/148051723059"
+  },
+  {
+   "name": "windows-latest · render real",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+   "started": "2026-12-09T05:11:48Z",
+   "html": "https://github.com/Jonatasbottaro/marcasalao-marketing/actions/runs/48230166125/job/148051722719"
+  }
+ ],
+ "head_por_conclusao": {
+  "completed/skipped": 1,
+  "completed/success": 2,
+  "in_progress/None": 4
+ },
+ "agregado": {
+  "error": "{\r\n  \"message\": \"Not Found\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"404\"\r\n}"
+ },
+ "reviews": 0
+}

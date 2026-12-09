@@ -1,0 +1,107 @@
+{
+  "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+  "bruto": 7,
+  "runs": [
+    {
+      "id": 148051987659,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "CodeRabbit",
+      "status": "completed",
+      "conclusao": "skipped",
+      "startedAt": "2026-12-09T04:40:33Z",
+      "completedAt": "2026-12-09T04:40:32Z"
+    },
+    {
+      "id": 148051756624,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "ubuntu-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusao": "success",
+      "startedAt": "2026-12-09T04:59:41Z",
+      "completedAt": "2026-12-09T05:01:53Z"
+    },
+    {
+      "id": 148051723059,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusao": "success",
+      "startedAt": "2026-12-09T05:21:40Z",
+      "completedAt": "2026-12-09T06:12:43Z"
+    },
+    {
+      "id": 148051746115,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusao": "success",
+      "startedAt": "2026-12-09T05:15:26Z",
+      "completedAt": "2026-12-09T06:17:37Z"
+    },
+    {
+      "id": 148051756316,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "windows-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusao": "success",
+      "startedAt": "2026-12-09T04:58:40Z",
+      "completedAt": "2026-12-09T05:06:24Z"
+    },
+    {
+      "id": 148051722719,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "windows-latest · render real",
+      "status": "in_progress",
+      "conclusao": null,
+      "startedAt": "2026-12-09T05:11:48Z",
+      "completedAt": null
+    },
+    {
+      "id": 148051745853,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "nome": "windows-latest · render real",
+      "status": "in_progress",
+      "conclusao": null,
+      "startedAt": "2026-12-09T05:15:21Z",
+      "completedAt": null
+    }
+  ],
+  "agregadoMaiorId": {
+    "CodeRabbit": {
+      "status": "completed",
+      "conclusao": "skipped",
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "id": 148051987659
+    },
+    "ubuntu-latest · HyperFrames 0.9.103": {
+      "status": "completed",
+      "conclusao": "success",
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "id": 148051756624
+    },
+    "ubuntu-latest · render real": {
+      "status": "completed",
+      "conclusao": "success",
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "id": 148051746115
+    },
+    "windows-latest · HyperFrames 0.9.103": {
+      "status": "completed",
+      "conclusao": "success",
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "id": 148051756316
+    },
+    "windows-latest · render real": {
+      "status": "in_progress",
+      "conclusao": null,
+      "head_sha": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+      "id": 148051745853
+    }
+  },
+  "emAndamento": [
+    "windows-latest · render real"
+  ],
+  "concluidosNaoOk": [],
+  "m09": "BLOQUEADO",
+  "medidoEm": "2026-12-09T06:23:00+00:00"
+}

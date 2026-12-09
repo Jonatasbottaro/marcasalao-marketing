@@ -1,0 +1,22 @@
+{
+  "ref": "refs/remotes/origin/backup/mkt-backup-01b-2026-12-09",
+  "noClone": "73f34f8ef9592f7dffdf0bfb3603667630aecbd1",
+  "lsRemote": "73f34f8ef9592f7dffdf0bfb3603667630aecbd1\trefs/heads/backup/mkt-backup-01b-2026-12-09",
+  "manifestos": {
+    "MANIFESTO.sha256": {
+      "entradas": 54,
+      "ok": 54,
+      "divergentes": 0,
+      "ausentes": 0,
+      "amostra": []
+    },
+    "MANIFESTO-SCRIPTS.sha256": {
+      "entradas": 80,
+      "ok": 80,
+      "divergentes": 0,
+      "ausentes": 0,
+      "amostra": []
+    }
+  },
+  "tudoOk": true
+}

@@ -1,0 +1,111 @@
+{
+  "fonte_dos_pontas": "47-AUDITORIA-PERDAS-FINAIS.json -> pontasLocaisDivergentes",
+  "metodo": "git ls-remote origin + git merge-base --is-ancestor <ponta> <sha_remoto> para cada refs/heads/*",
+  "total_pontas": 9,
+  "alcancaveis_por_refs_remotas": 9,
+  "nao_alcancaveis": [],
+  "pontas": [
+    {
+      "branch": "codex/n003-operational-readiness",
+      "localSha": "66ce21b00bb8",
+      "refs_remotas_que_a_alcancam": 2,
+      "exemplos": [
+        "refs/heads/backup/n003-dirty-2026-12-08",
+        "refs/heads/backup/n003-head-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "docs/i006-consolidacao",
+      "localSha": "b026efdadbc9",
+      "refs_remotas_que_a_alcancam": 23,
+      "exemplos": [
+        "refs/heads/backup/mkt-backup-01b-2026-12-09",
+        "refs/heads/backup/pre-format-2026-12-08",
+        "refs/heads/backup/qoder-continuity-2026-12-08",
+        "refs/heads/backup/r42-dirty-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "docs/i013-pr50-reconcile",
+      "localSha": "2337ef939061",
+      "refs_remotas_que_a_alcancam": 23,
+      "exemplos": [
+        "refs/heads/backup/mkt-backup-01b-2026-12-09",
+        "refs/heads/backup/pre-format-2026-12-08",
+        "refs/heads/backup/qoder-continuity-2026-12-08",
+        "refs/heads/backup/r42-dirty-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "i012-pr41",
+      "localSha": "6401bf394a37",
+      "refs_remotas_que_a_alcancam": 25,
+      "exemplos": [
+        "refs/heads/backup/mkt-backup-01b-2026-12-09",
+        "refs/heads/backup/pre-format-2026-12-08",
+        "refs/heads/backup/qoder-continuity-2026-12-08",
+        "refs/heads/backup/r42-dirty-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "integration/i006-pr41-reconcile",
+      "localSha": "0899ac7007c0",
+      "refs_remotas_que_a_alcancam": 4,
+      "exemplos": [
+        "refs/heads/backup/i006-rec41-2026-12-08",
+        "refs/heads/backup/orphan-i008-2026-12-08",
+        "refs/heads/backup/orphan-i009-2026-12-08",
+        "refs/heads/backup/sim-i006-compat-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "integration/qoder-continuity",
+      "localSha": "6568f5fea6ce",
+      "refs_remotas_que_a_alcancam": 16,
+      "exemplos": [
+        "refs/heads/backup/mkt-backup-01b-2026-12-09",
+        "refs/heads/backup/pre-format-2026-12-08",
+        "refs/heads/backup/qoder-continuity-2026-12-08",
+        "refs/heads/backup/r42-dirty-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "integration/r42-consolidation",
+      "localSha": "1b2cdbef314b",
+      "refs_remotas_que_a_alcancam": 3,
+      "exemplos": [
+        "refs/heads/backup/r42-dirty-2026-12-08",
+        "refs/heads/feat/hf-first-01-studio-functional",
+        "refs/heads/feat/r42-presets-comerciais"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "main",
+      "localSha": "7f1c7ffd9d19",
+      "refs_remotas_que_a_alcancam": 49,
+      "exemplos": [
+        "refs/heads/backup/hf004-dirty-2026-12-08",
+        "refs/heads/backup/i001-pr40-dirty-2026-12-08",
+        "refs/heads/backup/i006-rec41-2026-12-08",
+        "refs/heads/backup/i041-index-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    },
+    {
+      "branch": "sim/i006-compat",
+      "localSha": "7c0753928c63",
+      "refs_remotas_que_a_alcancam": 1,
+      "exemplos": [
+        "refs/heads/backup/sim-i006-compat-2026-12-08"
+      ],
+      "alcancavel_no_remoto": true
+    }
+  ]
+}

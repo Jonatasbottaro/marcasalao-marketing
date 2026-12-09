@@ -1,0 +1,65 @@
+{
+ "pacote": "<HOME>",
+ "copias": {
+  "evidencias": 60,
+  "scripts": 82,
+  "varridos_como_texto": 3448
+ },
+ "token_vivo_no_pacote": [],
+ "candidatos_gh": [
+  {
+   "arquivo": "evidencias/53-PROVA-EXPOSICAO-CREDENCIAL.json",
+   "comprimento": 25
+  },
+  {
+   "arquivo": "scripts/varre_segredos.py",
+   "comprimento": 40
+  },
+  {
+   "arquivo": "tmp-essencial/mktbackup/varre_segredos.py",
+   "comprimento": 40
+  }
+ ],
+ "token_vivo_obtido": true,
+ "arquivos": 4896,
+ "bytes": 438274609,
+ "porSecao": {
+  "(raiz)": {
+   "arquivos": 1,
+   "bytes": 5074
+  },
+  "archives-nao-publicados": {
+   "arquivos": 48,
+   "bytes": 686633
+  },
+  "bundles": {
+   "arquivos": 2,
+   "bytes": 143551696
+  },
+  "evidencias": {
+   "arquivos": 60,
+   "bytes": 7475212
+  },
+  "logs-nao-publicados": {
+   "arquivos": 947,
+   "bytes": 59189580
+  },
+  "manifestos": {
+   "arquivos": 3,
+   "bytes": 1999419
+  },
+  "originais-cr": {
+   "arquivos": 11,
+   "bytes": 37968
+  },
+  "scripts": {
+   "arquivos": 109,
+   "bytes": 3072259
+  },
+  "tmp-essencial": {
+   "arquivos": 3715,
+   "bytes": 222256768
+  }
+ },
+ "sha256DoManifesto": "36a0cc33096e5b31d0d31e2ea85ca54c16c6d29f1801bdb808e134586d56c40e"
+}

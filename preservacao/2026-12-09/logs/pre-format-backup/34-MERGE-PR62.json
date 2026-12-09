@@ -1,0 +1,48 @@
+{
+  "pr": 62,
+  "head": "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7",
+  "base": "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+  "checks": [
+    {
+      "nome": "CodeRabbit",
+      "status": "completed",
+      "conclusao": "skipped"
+    },
+    {
+      "nome": "ubuntu-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusao": "success"
+    },
+    {
+      "nome": "ubuntu-latest · render real",
+      "status": "completed",
+      "conclusao": "success"
+    },
+    {
+      "nome": "windows-latest · HyperFrames 0.9.103",
+      "status": "completed",
+      "conclusao": "success"
+    },
+    {
+      "nome": "windows-latest · render real",
+      "status": "completed",
+      "conclusao": "success"
+    }
+  ],
+  "mergeHttp": 200,
+  "merged": true,
+  "mergedAt": "2026-12-09T06:24:58Z",
+  "mergeCommitSha": "0823ce354c931b76d0d71d12efedb78da9d27562",
+  "lsRemoteMain": "0823ce354c931b76d0d71d12efedb78da9d27562\trefs/heads/main",
+  "lsRemoteIgualAoMergeCommit": true,
+  "parents": [
+    "b8156c7b9e8bd73601ae3dae0cad398fd5b65f99",
+    "cc8dc7ae0db3f6acbbf735cadf61603e2b6859c7"
+  ],
+  "treeMerge": "80e6fcc88c23bbc851e580fc67d9e9f11d758178",
+  "treeHead": "80e6fcc88c23bbc851e580fc67d9e9f11d758178",
+  "arvoresIdenticas": true,
+  "diffShortstat": "15 files changed, 987 insertions(+), 20 deletions(-)",
+  "arquivosForaDocs": [],
+  "mergeMethod": "merge (2 pais, sem squash, sem force)"
+}
