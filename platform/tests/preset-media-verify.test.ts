@@ -196,6 +196,26 @@ test('H.3: tipo real divergente da extensao e recusado por bytes, nao por nome',
     assert.equal(rejectedCode(definition, videoInstance, root).code, 'PRESET_MEDIA_TYPE_MISMATCH')
 })
 
+test('A-04: subtipo farejado e amarrado a extensao — JPEG nomeado .png e recusado', () => {
+    const root = staging('subtype')
+    acceptedMediaPath(root, 'midia/jpeg-disfarcado.png', jpegBytes(1080, 1920))
+    acceptedMediaPath(root, 'midia/png-disfarcado.jpg', pngBytes(1080, 1920))
+    acceptedMediaPath(root, 'midia/webp-disfarcado.png', webpBytes(800, 600))
+    acceptedMediaPath(root, 'midia/jpeg-coerente.jpeg', jpegBytes(1080, 1920))
+    const definition = acceptedDefinition({ mediaSlots: [imageSlot(), imageSlot({ id: 'coerente', scene: 'abertura', purpose: 'Midia coerente', required: false })] })
+    for (const bad of ['jpeg-disfarcado.png', 'png-disfarcado.jpg', 'webp-disfarcado.png']) {
+        const instance = instanceWith([{ slotId: 'captura', type: 'image', path: `midia/${bad}`, origin: 'screen-capture' }])
+        const rejection = rejectedCode(definition, instance, root)
+        assert.equal(rejection.code, 'PRESET_MEDIA_SUBTYPE_MISMATCH', `subtipo divergente deveria ser recusado: ${bad}`)
+        assert.match(rejection.message, /nao declara esse subtipo/)
+        assert.equal(rejection.subject, 'captura')
+    }
+    const passed = verifyPresetMediaFiles(definition, instanceWith([
+        { slotId: 'coerente', type: 'image', path: 'midia/jpeg-coerente.jpeg', origin: 'screen-capture' },
+    ]), { stagingRoot: root })
+    assert.ok(passed.ok, `JPEG com extensao jpeg deveria passar: ${passed.ok ? '' : passed.failureCode}`)
+})
+
 test('H.3: path traversal, caminho absoluto e barra invertida sao recusados no lexico', () => {
     const root = staging('lexico')
     const definition = acceptedDefinition()

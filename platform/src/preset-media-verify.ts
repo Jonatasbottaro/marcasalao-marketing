@@ -39,6 +39,7 @@ export type PresetMediaVerifyFailureCode =
     | 'PRESET_MEDIA_FILE_MISSING'
     | 'PRESET_MEDIA_NOT_REGULAR_FILE'
     | 'PRESET_MEDIA_EXTENSION_MISMATCH'
+    | 'PRESET_MEDIA_SUBTYPE_MISMATCH'
     | 'PRESET_MEDIA_TYPE_MISMATCH'
     | 'PRESET_MEDIA_TOO_LARGE'
     | 'PRESET_MEDIA_DIMENSIONS_UNREADABLE'
@@ -114,6 +115,13 @@ const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const
 const WEBP_RIFF = 'RIFF'
 const WEBP_FORMAT = 'WEBP'
 const MP4_BOX_TYPE = 'ftyp'
+
+/** Subtipo farejado ↔ extensões que o declaram; sem isto um JPEG nomeado `.png` passava (A-04). */
+const PRESET_MEDIA_SUBTYPE_EXTENSIONS: Record<'png' | 'jpeg' | 'webp', readonly string[]> = {
+    png: ['.png'],
+    jpeg: ['.jpg', '.jpeg'],
+    webp: ['.webp'],
+}
 
 function startsWithBytes(header: Buffer, signature: readonly number[]): boolean {
     if (header.length < signature.length) return false
@@ -281,6 +289,9 @@ export function verifyPresetMediaFiles(definition: PresetDefinition, instance: P
                         : null
             if (realType === null) {
                 return fail('PRESET_MEDIA_TYPE_MISMATCH', entry.slotId, `Bytes de ${entry.path} nao sao de imagem PNG, JPEG ou WebP: tipo real diverge da extensao.`)
+            }
+            if (!PRESET_MEDIA_SUBTYPE_EXTENSIONS[realType].includes(extension)) {
+                return fail('PRESET_MEDIA_SUBTYPE_MISMATCH', entry.slotId, `Bytes de ${entry.path} sao ${realType}; a extensao "${extension}" nao declara esse subtipo.`)
             }
             const dimensions = inspectImageDimensions(header)
             if (dimensions === null || !Number.isFinite(dimensions.width) || !Number.isFinite(dimensions.height) || dimensions.width <= 0 || dimensions.height <= 0) {
