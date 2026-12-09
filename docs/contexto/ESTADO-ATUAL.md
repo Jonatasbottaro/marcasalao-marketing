@@ -10,6 +10,134 @@ nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cab
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## MKT-FINAL-00B — K.10/K.11/K.12 + Etapa L: continuidade portável versionada, runner oficial, runbook verificado, posse e exclusão mútua da trava (08/12/2026)
+
+**Onde está o trabalho:** branch local `integration/qoder-continuity` em `6568f5f` (base == ponta
+da `main` da época), checkout isolado em `<RAIZ>/.workspace/worktrees/f00c`. **Nada foi commitado
+nem enviado** [medido 08/12/2026 (após a Etapa L): `git status --porcelain --untracked-files=all` → 30 arquivos `??` + 8 ` M`;
+`git status --short -- .github` vazio]. Push, merge na main, PR, alteração de workflow, deploy e
+reativação de automação permanecem proibidos pela missão; a autorização de commit é do titular.
+
+1. **K.10 — infraestrutura versionável criada.** 2 módulos (`tools/qoder_continuity.py`,
+   `tools/continuity_runner.py`), 9 schemas em `schemas/`, 11 suítes em `tools/tests/` (189 casos),
+   a fixture `tools/tests/fixtures/control-plane.sintetico.json` e 5 documentos
+   (`docs/continuidade/{README,CONTRATO-CONTINUIDADE,INVENTARIO-VERSIONAVEL,MIGRACAO-E-ROLLBACK}.md`
+   + `docs/operacao/QODER-RUNBOOK.md`), indexados em `docs/README.md` §3 e
+   `docs/governanca/MAPA-DOCUMENTAL.md` §16. Nenhum dos dois módulos existia em HEAD
+   (`git ls-files` → 0): a consolidação cria, não sobrepõe [medido].
+2. **Clone limpo provado por fixture.** `test_qoder_continuity_clone_limpo.py` monta um checkout
+   falso sob o TMPBASE da suíte, copia só o manifesto e conduz driver e runner a partir dele:
+   recusa `plano-de-controle-incompleto` sem inventar UUID, resolve a raiz do clone, grava relatório
+   conforme o schema do próprio clone e não escreve fora do sandbox. 14/14 OK [medido].
+3. **K.11 — integração ao runner oficial.** As 11 suítes entraram em `FAST_MODULES` de
+   `tools/run_tests.py`. Causa: a partição é **fechada** — antes da classificação,
+   `python tools/run_tests.py --fast` terminava com **exit 2** citando os 11 módulos órfãos (stdout
+   vazio), e `test_run_tests.py` dava 2 falhas + 2 erros em 47 casos [medido]. Depois: 47/47 OK e
+   partição real `fast` **45** / `smoke` **41** / `render` 25 / `all` 70, `unclassified` 0,
+   `absent` 0 [medido].
+4. **Nenhuma suíte de continuidade entrou em `HEAVY_CONTRACT_MODULES`.** O critério daquela lista é
+   mecanismo (sandbox Git completo, ponte Node/MCP, servidor HTTP local), não duração. Varredura dos
+   11 módulos: nenhum FFmpeg/FFprobe, nenhum `http.server`/`socketserver`, nenhum Node; as chamadas a
+   `git` são só de leitura e `test_ctx20` assere HEAD e árvore rastreada inalterados durante a suíte
+   [lido]. Custo medido na estação: 189 casos em 59,8 s somados, maior módulo 18,6 s — contra 121,0 s
+   de `test_release_audit`, um dos quatro pesados [medido].
+5. **Contagem travada por teste atualizada com causa.** `test_run_tests.py::test_31` passa a
+   `fast` 45 / `smoke` 41, com comentário datado no padrão N-001/N-003/I-016. A matriz de
+   `docs/arquitetura-fabrica.md` §5.1 foi corrigida e registrava **25/29/22/51** quando o código já
+   tinha **30/34/25** na base `6568f5f` — defasagem anterior a esta missão, agora medida e escrita
+   [medido].
+6. **CI sem alteração de workflow.** Nenhum arquivo em `.github/` mudou [medido]. As suítes já eram
+   alcançadas pelo laço `for test_file in tools/tests/test*.py` de
+   `local-render-validation.yml:178`; com a classificação passam a valer também no gate 8 de
+   `release_check.py` (`run_tests.py --fast`), que é o passo "Verificacao unica de release" do mesmo
+   workflow [lido].
+7. **Banda de estação, não de código.** Executadas isoladamente nesta máquina, `test_editorial_qa`
+   devolve 1 falha, `test_studio_connections` 5 erros e `test_studio_mcp` coleta 0 testes — ambiente
+   sem `platform/dist` e dependências de Node, independente da classificação [medido].
+
+8. **K.12 — runbook verificado contra o módulo, não contra a memória.** Os 15 procedimentos exigidos
+   pela missão foram mapeados em `docs/operacao/QODER-RUNBOOK.md` §P0 e os novos §P16–§P24 cobrem clone
+   limpo, plano de controle da estação, execução das suítes, execução em worktree, comparação entre
+   drivers, checkpoint, histórico legado, ciclo da trava e circuito. Cada comando foi **executado** em
+   sandbox (`<RAIZ>/.workspace/tmp/k12/state/`), nunca contra o estado vivo [medido]. Duas correções
+   saíram daí: (a) o §P6 afirmava `state-write ACCEPTED` com "ownership verified" — o marcador não
+   existe no módulo (zero ocorrências de `ACCEPTED` em `tools/qoder_continuity.py`) e a posse só é
+   verificada com `--lock-root`; (b) `tools/qoder_continuity.py:2033` declarava `prog="qf.py"`, o mesmo
+   nome do mecanismo legado, deixando as duas saídas de uso indistinguíveis — corrigido para
+   `qoder_continuity.py` e as suítes então existentes reexecutadas depois disso: 236 casos, 0 falhas, 0 erros,
+   4 pulados, 68,9 s [medido; contagem histórica da K.11 — depois da Etapa L o conjunto é 13 suítes e 200
+   casos, item 9 abaixo]. Comparação medida dos dois drivers: legado 20 subcomandos, portável 23
+   (`root-audit`, `history-verify`, `closure-status` são exclusivos do portável; nenhum existe só no
+   legado) [medido]. Varredura de identidade no runbook: 0 ocorrências de hostname, usuário, token ou
+   caminho absoluto de máquina [medido].
+
+9. **Etapa L — hardening da posse da trava.** A cobertura por subcomando mostrou `lock-heartbeat` sem
+   nenhum teste e `attest-revoke` exercitado só por schema **[medido: `logs/mkt-final-00/l/
+   cobertura-subcomandos.json`]**. Lendo o código: `cmd_lock_heartbeat` e `cmd_lock_release` guardavam
+   apenas `runId`, que o próprio `lock-status` publica — qualquer sessão que lesse a trava alheia podia
+   renová-la ou removê-la. Ciclo red-green completo: sonda manual (intruso obteve `HEARTBEATED` e
+   `RELEASED`), suíte nova `tools/tests/test_qoder_continuity_posse.py` com 6 casos vermelhos, correção
+   para o par `(sessionId, runId)` com recusa `NOT_OWNER` + exit 2 e byte a byte inalterado, 6/6 OK
+   **[medido]**. Os dois chamadores de `lock-release` nas suítes foram atualizados
+   (`test_qoder_continuity.py:1056`, `test_qoder_continuity_contabilidade.py:202-203`); o driver legado
+   `<RAIZ>/.workspace/logs/qoder-foundation/continuity/qf.py` — o mecanismo A em produção, fora do
+   Git — tem a mesma lacuna e mantém a assinatura de um argumento só (`:1334` e `:1336` aceitam
+   apenas `--run-id`); **não** foi alterado, porque a autorização cobre o mecanismo portável e mexer
+   no driver vivo é decisão do titular. Bandas
+   re-medidas depois de entrar também a suíte de exclusão mútua: `smoke` 43 / `fast` 47 / `render` 25 /
+   `all` 72, `unclassified` 0, `absent` 0; as 13 suítes de continuidade somam 200 casos (196 ok, 0 falhas,
+   0 erros, 4 pulados) em 67,5 s de processo único e, com `test_run_tests`, 14 módulos e 247 casos em
+   69,5 s **[medido]**. Antes de classificar a suíte nova, a recusa foi medida: `run_tests.py --fast` →
+   exit 2, stdout vazio, stderr citando `test_qoder_continuity_mutua` **[medido]**.
+10. **Etapa L — exclusão mútua da trava sob concorrência.** Nenhuma suíte citava `RUN.lock.guard`
+   **[medido: grep = 0 ocorrências em `tools/tests/` antes da Etapa L]**; a exclusão mútua era afirmada
+   pelo contrato e nunca medida. `tools/tests/test_qoder_continuity_mutua.py` executa os comandos como
+   processos separados de verdade: 8 aquisição simultâneas → 1 `ACQUIRED` + 7 `HELD_BY_OTHER` (exit 0×1,
+   exit 2×7) com `RUN.lock` contendo as sete chaves, cada uma uma vez; 2 reivindicantes de trava órfã →
+   1 `CLAIMED` + 1 recusa e exatamente 1 `RUN.lock.orphan-*` com o sha256 da trava derrubada; 4 heartbeats
+   de intruso em corrida com o dono → 4 `NOT_OWNER` + 1 `HEARTBEATED`. Dois mutantes provaram que a suíte
+   tem dente: sem `@guarded` em `cmd_lock_acquire` com janela de 0,5 s, MU-04 fica vermelha com
+   `['CLAIMED','CLAIMED']` — dois donos em memória, **um** no disco (`runId: RUN-X1`), com a trava do
+   primeiro reivindicante **substituída sem arquivamento** e sem o `RUN.lock.guard` chegar a existir; no
+   candidato real a mesma corrida dá `['CLAIMED','HELD_BY_OTHER']` e o guard presente. Com a posse
+   revertida ao critério de `runId` sozinho, MU-05 fica vermelha com 4 `HEARTBEATED`, junto com POS-06
+   **[medido: `logs/mkt-final-00/l/mutantes-evidencia.log` + `.workspace/tmp/l/sonda_mutacao_guard.py`,
+   `sonda_mutante_posse.py`]**. Descoberta
+   colateral, não corrigida nesta etapa: o `suggestedRoot` da recusa `raiz-operacional-duplicada` troca só a
+   primeira ocorrência de `.workspace/` e devolve um caminho com `.workspace/.workspace/` (cosmético; a
+   recusa em si está correta e é o gate F22). A correção não enfraquece proteção alguma: só acrescenta
+   exigência de identidade, e nenhuma allowlist, workflow ou automação foi tocada
+   [medido: `git status --short -- .github` vazio].
+
+11. **Etapa M — migração do driver ativo tentada e bloqueada por fato medido.** As cinco precondições do
+   item foram conferidas uma a uma: P1 QODER-03 pausada **confirmada** (`enabled:false`,
+   `pauseReason:"manual"`, `nextRunAt:null`, `revision:2` e `updatedAt` 16:31:07Z idênticos em duas
+   leituras de `qoder_cron list`) **[medido]**; P2 sem execução concorrente **confirmada com ressalva**
+   (nenhum `python.exe`, nenhuma porta 8800-8899/5173/3000 em escuta, ≥14 h sem escrita em área
+   operacional); P3 sem trava viva **confirmada** (`lock-status present:false`, só os `RUN.lock.guard` de
+   1 byte); P4 schemas compatíveis **confirmada** (8 comandos somente-leitura com exit 0 sobre cópia byte a
+   byte do estado vivo, vereditos idênticos aos do legado); **P5 NÃO confirmada** — não existe
+   `control-plane.json` no diretório operacional e a atestação venceu em `2026-12-08T21:11:58Z`, lida ~53
+   min depois (`attest-verify INVALID`, `domain-check BLOCKED` com `blockingCount:1`) **[medido]**. **A
+   migração não foi executada**: renovar atestação é competência exclusiva do supervisor interativo e o
+   gate M0 continua aberto. O que a etapa entrega é (a) **backup verificável** de 47 arquivos com
+   `MANIFEST.json` (`sha256` + `mtimeUtc`, re-hash e `filecmp` → 0 falhas) em
+   `<RAIZ>/.workspace/archives/mkt-final-00/M0-backup-2026-12-08T221116Z/`; (b) **ensaio de migração +
+   rollback em sandbox** montado a partir do backup, com `paridade_com_baseline:true`, sha restaurado a
+   `6f06639a…` e os 47 arquivos do vivo com **0 divergências**; (c) `control-plane.json` pronto em sandbox
+   e **deliberadamente não instalado**; (d) cinco achados para M3, incluindo `history-verify OK` com
+   `comparados:0` sobre histórico v1 e `closure-status` exigindo carimbo que o legado nunca escreveu
+   **[medido]**. Nada do ambiente operacional foi alterado: driver `6f06639a…` intacto, mtimes do estado
+   idênticos, `.github/` vazio, nenhuma automação tocada **[medido]**. Detalhe em
+   `docs/continuidade/MIGRACAO-E-ROLLBACK.md` §7 e no registro de bancada
+   `<RAIZ>/.workspace/logs/mkt-final-00/M-MIGRACAO-BLOQUEADA.md` (local à estação, não sincroniza).
+
+Evidência de execução (não versionável): `<RAIZ>/.workspace/logs/mkt-final-00/K10-CONSOLIDACAO-E-VERSIONAMENTO.md`
+e `.../K11-INTEGRACAO-RUNNER.md`; traços da execução da K.12 em `.../k12/` (`ciclo-lock.log`, `ciclo2.log` a `ciclo6.log`). Migração do driver ativo **não foi executada** (re-medido 08/12: `RUN-HISTORY.jsonl` com 12 linhas,
+maior sequência limpa 2 e cauda `CIRCUIT_OPEN` às 08/12 07:49:12Z; atestação do plano vencida às
+21:11:58Z; `control-plane.json` inexistente no diretório operacional) [medido]; ver
+`docs/continuidade/MIGRACAO-E-ROLLBACK.md` §7.
+
 ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
 
 1. **PR #56 mesclada** pelo titular (autorização específica) em 2026-12-05T20:58:58Z como

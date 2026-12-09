@@ -122,6 +122,8 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Backlog e critérios de aceite | [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) | Propostas nunca como implementação |
 | CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | 6 workflows reais + checklist de PR |
 | Retomada entre sessões/estações | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
+| Continuidade de automação (mecanismo portável) | [continuidade/README.md](continuidade/README.md) | Contrato, inventário versionável, migração/rollback do driver de continuidade; plano preparado, nenhuma fase de migração executada |
+| Operação QODER multiestação | [operacao/QODER-RUNBOOK.md](operacao/QODER-RUNBOOK.md) | P1–P15: raiz, trava viva, disparo agendado, atestação, plano preso, limpeza; runbook não autoriza nada |
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens reconferidas na base deste índice |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
 | Operação do Studio (CLI + painel + ZIP) | [../tools/produce/README.md](../tools/produce/README.md) | Inclui multiformato, cortes, Motion, biblioteca |

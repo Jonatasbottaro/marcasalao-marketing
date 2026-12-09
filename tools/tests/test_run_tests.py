@@ -478,15 +478,28 @@ class SmokePartitionTest(unittest.TestCase):
             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
         )
 
-    def test_31_fast_preserva_34_modulos_e_smoke_30(self) -> None:
+    def test_31_fast_preserva_47_modulos_e_smoke_43(self) -> None:
         # N-001 (01/12/2026): test_studio_readiness entrou classificado em FAST_MODULES;
         # nao e modulo pesado, entao smoke sobe junto. Contagem = contrato de banda.
         # N-003 (02/12/2026): test_ci_workflows entrou por motivo igual — leve, nao
         # pesado, entao fast 32->33 e smoke 28->29.
         # I-016 (04/12/2026): test_studio_ui_sync entrou leve (node sem render),
         # entao fast 33->34 e smoke 29->30.
-        self.assertEqual(len(self.partition["fast"]), 34, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 30, "smoke deve ter 30 modulos")
+        # MKT-FINAL-00B (08/12/2026): as 11 suítes de continuidade (3 do runner/esquemas
+        # + 8 do driver portavel) foram classificadas em FAST_MODULES. Causa: a particao e
+        # fechada, entao sem classificacao o runner oficial saia com exit 2 e o gate 8 de
+        # release_check.py reprovaria. Nenhuma delas renderiza midia, sobe servidor HTTP
+        # ou ponte Node, portanto nenhuma entra em HEAVY_CONTRACT_MODULES: fast 34->45 e
+        # smoke 30->41 (K.11, `.workspace/logs/mkt-final-00/K11-INTEGRACAO-RUNNER.md`).
+        # MKT-FINAL-00B (08/12/2026, Etapa L): test_qoder_continuity_posse entrou classificada
+        # — 6 casos de posse da trava executados em ~3 s, sem midia, servidor HTTP ou ponte
+        # Node, entao fast 45->46 e smoke 41->42. Motivo: a particao e fechada e um modulo
+        # sem classificacao sai com exit 2 no runner oficial (gate 8 de release_check.py).
+        # MKT-FINAL-00B (08/12/2026, Etapa L): test_qoder_continuity_mutua entrou classificada
+        # — 5 casos de exclusao mutua sob processos concorrentes, 4,0 s, sem midia, servidor HTTP
+        # ou ponte Node, entao fast 46->47 e smoke 42->43. Mesma causa da posse: particao fechada.
+        self.assertEqual(len(self.partition["fast"]), 47, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 43, "smoke deve ter 43 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

@@ -423,17 +423,17 @@ python tools/executive_summary.py --tenant <id> --week 3
 #   o portal de revisão passa a exibir o digest por tenant
 
 # 23. Suíte Python particionada (Etapa 13 / 13.1) — faixas mutuamente exclusivas
-python tools/run_tests.py --smoke --json   # loop de dev: 25 modulos, sem contratos pesados
-python tools/run_tests.py --fast --json    # gate oficial: 29 modulos, sem render
-python tools/run_tests.py --render --json  # testes que usam FFmpeg/FFprobe (22 modulos)
-python tools/run_tests.py --all --json     # fast + render (51 modulos)
+python tools/run_tests.py --smoke --json   # loop de dev: 42 modulos, sem contratos pesados
+python tools/run_tests.py --fast --json    # gate oficial: 46 modulos, sem render
+python tools/run_tests.py --render --json  # testes que usam FFmpeg/FFprobe (25 modulos)
+python tools/run_tests.py --all --json     # fast + render (70 modulos)
 ```
 
 Para cadastrar um novo nicho/tenant, siga [docs/guia-novo-nicho.md](guia-novo-nicho.md) (estrutura, schemas, fixture, campanha, validação e render em menos de 10 minutos).
 
 ## 5. Testes e CI
 
-Suíte consolidada da fábrica — **51 módulos em 4 faixas** (`smoke` 25, `fast` 29, `render` 22, `all` 51; contagem de módulos verificada em `tools/run_tests.py:61-134` na base `05ca7fa`, 22/11/2026), executada no CI (`.github/workflows/local-render-validation.yml`) em `ubuntu-latest` e `windows-latest`. O workflow roda, após compilar `platform/` (`npm run build && npm test`): (1) a verificação única `python tools/release_check.py --skip-ts --json`, que orquestra higiene Git + `autoPublish: false`, contratos (5 tenants), editorial `--all --strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (**8 domínios**), empacotamento, a suíte particionada (`--fast`) e a suíte E2E; e (2) a suíte `unittest` canônica da fábrica, o `discover -s tests/e2e` e um laço com `REQUIRE_RENDER=1` sobre todos os `tools/tests/test*.py`. Os módulos também são apanhados pela descoberta `python -m unittest discover -s tools/tests -v`:
+Suíte consolidada da fábrica — **51 módulos em 4 faixas** (`smoke` 25, `fast` 29, `render` 22, `all` 51; contagem de módulos verificada em `tools/run_tests.py:61-134` na base `05ca7fa`, 22/11/2026; bandas atuais medidas em [§5.1](#51-matriz-de-execução-da-suíte-etapa-131)), executada no CI (`.github/workflows/local-render-validation.yml`) em `ubuntu-latest` e `windows-latest`. O workflow roda, após compilar `platform/` (`npm run build && npm test`): (1) a verificação única `python tools/release_check.py --skip-ts --json`, que orquestra higiene Git + `autoPublish: false`, contratos (5 tenants), editorial `--all --strict` (14 campanhas/7 lentes), `workspace_doctor --check`, `release_audit --strict` (**8 domínios**), empacotamento, a suíte particionada (`--fast`) e a suíte E2E; e (2) a suíte `unittest` canônica da fábrica, o `discover -s tests/e2e` e um laço com `REQUIRE_RENDER=1` sobre todos os `tools/tests/test*.py`. Os módulos também são apanhados pela descoberta `python -m unittest discover -s tools/tests -v`:
 
 ```bash
 python -m unittest \
@@ -466,10 +466,19 @@ As quatro faixas são **mutuamente exclusivas** na CLI; combinar duas retorna ex
 
 | Faixa | Composição | Módulos | Uso recomendado |
 | --- | --- | --- | --- |
-| `--smoke` | `fast` menos `HEAVY_CONTRACT_MODULES` | 25 | loop de desenvolvimento iterativo e pré-commit local |
-| `--fast` | unitários e de contrato, sem render — **gate oficial** | 29 | gate 8 de `release_check.py`; CI sem FFmpeg |
-| `--render` | módulos que renderizam via FFmpeg/FFprobe | 22 | validar o pipeline de mídia com as ferramentas portáteis instaladas |
-| `--all` | `fast` + `render` | 51 | bateria integral antes de release |
+| `--smoke` | `fast` menos `HEAVY_CONTRACT_MODULES` | 43 | loop de desenvolvimento iterativo e pré-commit local |
+| `--fast` | unitários e de contrato, sem render — **gate oficial** | 47 | gate 8 de `release_check.py`; CI sem FFmpeg |
+| `--render` | módulos que renderizam via FFmpeg/FFprobe | 25 | validar o pipeline de mídia com as ferramentas portáteis instaladas |
+| `--all` | `fast` + `render` | 72 | bateria integral antes de release |
+
+**Contagem medida em 08/12/2026 (MKT-FINAL-00B, Etapa K.11)** [medido] **(bandas atuais da Etapa L: `smoke` 43, `fast` 47, `render` 25 — ver parágrafos após a lista)**: `smoke` 41, `fast` 45, `render` 25, `all` 70, `unclassified` 0 e `absent` 0, por `run_tests.partition_modules("<checkout>")` na branch `integration/qoder-continuity`. As 11 suítes de continuidade (3 do runner/esquemas + 8 do driver portável) entraram em `FAST_MODULES` nessa data: a partição é fechada, então **sem classificação o runner oficial terminava com exit 2** e o gate 8 de `release_check.py` reprovaria antes de rodar qualquer teste. Nenhuma delas entrou em `HEAVY_CONTRACT_MODULES`, porque o critério dessa lista é **mecanismo** (sandbox Git completo, ponte Node/MCP, servidor HTTP local) e não duração: a varredura dos 11 módulos não achou FFmpeg/FFprobe, `http.server`/`socketserver` nem Node, e as chamadas a `git` são só de leitura (`rev-parse`, `cat-file -t`, `status --porcelain`). Custo medido nesta estação: 189 casos em 59,8 s somados, máximo de 18,6 s em um módulo.
+
+**Etapa L (08/12/2026)** acrescentou duas suítes ao contrato, ambas sem mídia, sem servidor HTTP e sem Node: `tools/tests/test_qoder_continuity_posse.py` (6 casos, 3,2 s em módulo isolado) e `tools/tests/test_qoder_continuity_mutua.py` (5 casos de concorrência entre processos, 4,1 s). A partição fechada foi medida antes e depois de classificar a segunda: com ela fora de `FAST_MODULES`, `run_tests.py --fast` termina **exit 2 com stdout de 0 bytes** e stderr `modulos sem classificacao em FAST_MODULES/RENDER_MODULES: test_qoder_continuity_mutua`; classificada, a partição passa de smoke 42 / fast 46 / unclassified 1 para **smoke 43 / fast 47 / render 25 / unclassified 0 / absent 0** [medido]. Bandas re-medidas depois das duas entradas: **smoke 43 módulos / 661 casos (654 ok, 0 falhas, 0 erros, 7 pulados), exit 0, 160,8 s** e **fast 47 módulos / 714 casos (701 ok, 0 falhas, 5 erros de estação em `test_studio_connections`, 8 pulados), exit 1, 307,8 s**. As 13 suítes de continuidade somam **200 casos** (196 ok, 0 falhas, 0 erros, 4 pulados) em **67,5 s** num processo único, e 74,2 s de parede somando os 13 processos [medido].
+
+A tabela acima estava **defasada antes** desta mudança (25/29/22/51 contra 30/34/25 reais na base `6568f5f`) [medido]: as entradas de `test_studio_readiness`, `test_ci_workflows` e `test_studio_ui_sync` nunca foram refletidas aqui. O valor travado por teste é
+`tools/tests/test_run_tests.py::test_31_fast_preserva_47_modulos_e_smoke_43` — o nome acompanha a banda em
+cada entrada (smoke/fast: 30/34 no HEAD `6568f5f`, 41/45 na K.11, 42/46 na L.1, 43/47 na L.2) **[medido:
+`git show HEAD:tools/tests/test_run_tests.py`]**, que registra a causa de cada alteração de banda.
 
 `HEAVY_CONTRACT_MODULES` são os 4 módulos que **não renderizam mídia** mas dominam o tempo do gate completo, por criarem sandboxes Git completos, inicializarem ponte Node/MCP ou subirem servidores HTTP locais: `test_release_audit`, `test_studio_mcp`, `test_studio_connections`, `test_editorial_qa`. Eles permanecem em `fast` (o gate oficial continua cobrindo esses contratos) e ficam fora de `smoke`.
 

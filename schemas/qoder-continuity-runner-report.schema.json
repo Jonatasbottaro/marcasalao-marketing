@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-continuity-runner-report",
+  "title": "Relatório do runner de continuidade",
+  "description": "relatório estruturado que o `continuity_runner.py` grava em disco e repete como última linha JSON do stdout. As duas fontes são confrontadas pela Etapa K.9; divergir entre elas é INCONSISTENTE.",
+  "x-fonte-da-observacao": [
+    "`continuity_runner.py` v. 96050355…",
+    "SCHEMA na linha 47"
+  ],
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "qoder-continuity/runner-report@1"
+    },
+    "suite": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "regressao",
+        "comparativa",
+        "diagnostico",
+        "homologacao"
+      ]
+    },
+    "target": {
+      "type": "null"
+    },
+    "baseline": {
+      "type": "null"
+    },
+    "startedUtc": {
+      "type": "string"
+    },
+    "finishedUtc": {
+      "type": "string"
+    },
+    "durationS": {
+      "type": "number"
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "errors": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requiredSkipped": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "optionalSkipped": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requiredMissing": {
+      "type": "array",
+      "items": {},
+      "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+    },
+    "simulated": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unproven": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "skip"
+            ]
+          },
+          "detalhe": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "test",
+          "outcome",
+          "detalhe"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "skips": {
+      "type": "array",
+      "items": {},
+      "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+    },
+    "ressalvas": {
+      "type": "array",
+      "items": {},
+      "x-amostra": "lista vazia na emissão: tipo do elemento não observado"
+    },
+    "reportError": {
+      "type": "null"
+    },
+    "configError": {
+      "type": "null"
+    },
+    "inconsistencia": {
+      "type": "null"
+    },
+    "exitCode": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "APROVADO",
+        "REPROVADO",
+        "INCOMPLETO",
+        "CONFIGURACAO_AUSENTE",
+        "INTERROMPIDO",
+        "INCONSISTENTE",
+        "DIAGNOSTICO"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "mode",
+    "startedUtc",
+    "finishedUtc",
+    "total",
+    "passed",
+    "failed",
+    "errors",
+    "skipped",
+    "exitCode",
+    "verdict"
+  ],
+  "additionalProperties": true,
+  "x-invariante": "passed == total - failed - errors - skipped",
+  "x-codigos-de-saida": {
+    "0": "APROVADO (ou DIAGNOSTICO)",
+    "1": "REPROVADO",
+    "2": "INCOMPLETO",
+    "3": "CONFIGURACAO_AUSENTE",
+    "4": "INTERROMPIDO",
+    "5": "INCONSISTENTE"
+  }
+}

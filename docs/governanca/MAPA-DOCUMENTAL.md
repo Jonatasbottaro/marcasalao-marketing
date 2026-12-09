@@ -315,3 +315,26 @@ Nenhum documento existente foi movido; contradições receberam nota datada sem 
 registro original. Dumps Crashpad, patch temporário do env.sh (worktree i015), logs e a
 entrega demo permanecem em `.workspace/` — **não sincronizam por Git**; preservação e
 descarte exigem autorização do titular.
+
+## 16. Adendo — MKT-FINAL-00: família de continuidade de automação (08/12/2026)
+
+Consolidação documental do mecanismo de continuidade (K.10), na branch
+`integration/qoder-continuity` (worktree `<RAIZ>/.workspace/worktrees/f00c`, base `6568f5fe`).
+Entrada canônica: [../continuidade/README.md](../continuidade/README.md).
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/continuidade/README.md` | Índice da família e mapa das peças | propria | **novo/vigente na branch** | descritivo, não autorizativo |
+| `docs/continuidade/CONTRATO-CONTINUIDADE.md` | Contrato técnico: raiz, confinamento, plano de controle, schemas, enums, transições, trava, breaker, histórico v2, atestação, exit codes, equivalência entre drivers | propria | **novo/vigente na branch** | âncoras por linha de `tools/qoder_continuity.py`; se divergir, código e schema vencem |
+| `docs/continuidade/INVENTARIO-VERSIONAVEL.md` | O que é versionável × estado de estação, com a varredura de proibidos e as exceções medidas | propria | **novo/vigente na branch** | registra que `.workspace/devlogs/` tem 19 arquivos versionados apesar do exclude |
+| `docs/continuidade/MIGRACAO-E-ROLLBACK.md` | Fases M0–M6, compatibilidade de formato, rollback por cenário, janela de risco | propria | **novo/vigente na branch** | plano **preparado**; M0 não fechou, migração não executada |
+| `docs/operacao/QODER-RUNBOOK.md` | P1–P15 de operação multiestação | propria | **novo/vigente na branch** | substitui o candidato que vivia só em `.workspace/logs/qoder-context/staging/` |
+| `tools/qoder_continuity.py`, `tools/continuity_runner.py` | Mecanismo portável e runner de suítes | tecnica | novo na branch | stdlib puro; sem `jsonschema`, sem `git` no PATH |
+| `schemas/qoder-foundation-*.schema.json`, `schemas/qoder-continuity-runner-report.schema.json` | Nove schemas de contrato (draft-07, subset autovalidável) | tecnica | novo na branch | geradas a partir de documentos realmente emitidos pelo driver |
+| `tools/tests/test_qoder_continuity*.py`, `tools/tests/test_continuity_*.py`, `tools/tests/fixtures/control-plane.sintetico.json` | Suítes de contrato e fixture sintética | tecnica | novo na branch | nenhuma chama de produção; identificadores prefixados `SINTETICO-` |
+| `.workspace/logs/qoder-foundation/**`, `.workspace/tmp/qoder02/**`, `.workspace/logs/qoder-context/**` | Mecanismo legado, estado vivo, handoffs de missão | externa | **não versionável** | sessão/job IDs, trava viva, atestação host-vinculada; ficam fora do Git por desenho |
+
+Nenhum documento anterior foi movido nem reescrito retroativamente. O runbook que existia apenas em
+staging foi **reescrito** para o layout oficial, com as duas afirmações de estado já superadas
+removidas (`docs/operacao/` existe no HEAD; a família passa a ser versionável) e com os
+referenciais pendentes a "doc 05/06/10/15" substituídos pelos documentos versionados desta pasta.

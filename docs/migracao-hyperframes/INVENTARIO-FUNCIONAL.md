@@ -55,7 +55,7 @@ Detalhe do destino por recurso: [MATRIZ-DE-MIGRACAO.md](MATRIZ-DE-MIGRACAO.md).
 
 | Funcionalidade (código) | Documentação | Migração |
 | --- | --- | --- |
-| `python tools/run_tests.py --smoke|--fast|--render|--all` (25/29/22/51 módulos) | `docs/governanca/CI-E-PRS.md` | **MANTER** — gates locais preservados |
+| `python tools/run_tests.py --smoke|--fast|--render|--all` (42/46/25/70 módulos, medido 08/12/2026) | `docs/governanca/CI-E-PRS.md` | **MANTER** — gates locais preservados |
 | Workflows: `platform-validation.yml`, `local-render-validation.yml`, `studio-frontend-ci.yml`, `temporal-pilot-ci.yml` | `docs/governanca/CI-E-PRS.md` | **MANTER** — novo gate HyperFrames entra em adição (F14) |
 | `video-preview.yml` — workflow morto | Registrado em auditoria | **REMOVER FUTURAMENTE** — fora do escopo imediato; decisão registrada na matriz |
 | Smoke do runtime: `renderers/hyperframes/tests/smoke.sh` (init→check→render draft→ffprobe) | `renderers/hyperframes/README.md` | **NOVO** — base do gate de CI da migração |

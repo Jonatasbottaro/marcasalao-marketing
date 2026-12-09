@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://marcasalao.com.br/schemas/qoder-foundation-runlock",
+  "title": "Trava de execução (RUN.lock)",
+  "description": "RUN.lock NÃO é JSON: é texto `chave: valor` com as sete chaves abaixo, uma por linha, na ordem do dicionário do driver. `host` traz o nome da máquina e o caminho absoluto do checkout observado, o que torna o arquivo intrinsecamente específico de estação — por isso ele é proibido na árvore versionável.",
+  "x-formato": "linha `chave: valor`, sem JSON, sem comentários",
+  "x-ordem-observada": [
+    "sessionId",
+    "runId",
+    "taskId",
+    "attemptId",
+    "startedUtc",
+    "heartbeatUtc",
+    "host"
+  ],
+  "type": "object",
+  "required": [
+    "sessionId",
+    "runId",
+    "taskId",
+    "attemptId",
+    "startedUtc",
+    "heartbeatUtc",
+    "host"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "description": "sessão que detém a trava"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null até o start do item"
+    },
+    "attemptId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "startedUtc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "heartbeatUtc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "host": {
+      "type": "string",
+      "description": "<máquina> | <caminho absoluto do checkout>"
+    }
+  },
+  "x-nota": "a gravação é transacional: o arquivo é escrito por inteiro e renomeado, nunca aberto com `>`; uma trava incompleta não pode ser lida como válida."
+}
