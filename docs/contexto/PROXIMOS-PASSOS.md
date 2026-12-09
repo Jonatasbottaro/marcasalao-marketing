@@ -1,11 +1,43 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da
-PR #57, 2026-12-05T23:52:14Z; reconferida por `git ls-remote origin` em 08/12/2026, missão
-MKT-BACKUP-01). Base anterior: `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
-A fila vigente é a **BK-001** abaixo. A seção **I-016F** permanece válida como fila técnica da
+Base deste índice: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da
+PR #61, 2026-12-09T03:50:59Z; reconferida por `git ls-remote origin` em 09/12/2026, missão
+MKT-BACKUP-01B). Bases anteriores: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
+e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
+A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodada anterior. A seção **I-016F** permanece válida como fila técnica da
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
+
+## BK-002 — Fila após a consolidação (09/12/2026)
+
+Ordenada por risco de perda. **Nenhum item abaixo autoriza publicar, agendar, implantar,
+formatar ou retomar automações.**
+
+1. **Copiar o pacote externo para um destino autorizado e conferir o hash no destino.**
+   `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/`, definido por `PACOTE.sha256` e
+   `inventario-pacote.json`. Enquanto não existir cópia conferida fora desta máquina, o estado
+   oficial é **GO PARCIAL — BACKUP INCOMPLETO** e a formatação não deve acontecer.
+2. **Decisão sobre dados pessoais publicados** (auditoria de 09/12/2026): 5 endereços de e-mail
+   com 14 ocorrências em 9 arquivos de `origin/main`, e o e-mail do titular com 500 ocorrências
+   em `backup/pre-format-2026-12-08` e `backup/studio-restante-2026-12-08`. Remediação exige
+   decisão do titular; reescrever histórico remoto é proibido nesta missão.
+3. **Decisão sobre a deploy key com escrita** (`Hermes vps 02`): revogar, restringir ou manter.
+4. **Decisão sobre proteção de `main`:** hoje não há *required status checks* nem *required
+   reviews*; a disciplina de CI depende de quem mescla.
+5. **PRs com CI vermelho:** #34 (10 checks `failure`) e #35 (4 checks `failure`). Não mesclar sem
+   corrigir; permanecem preservadas remotamente.
+6. **PRs Draft aguardando revisão humana:** #1, #31, #43, #44, #45, #51, #58, #59. #30 e #60 são
+   Dependabot e exigem decisão de supply chain, não merge automático.
+7. **PR desta própria rodada documental:** #62 estava **aberta** em 09/12/2026, com base
+   `b8156c7b…` e 15 arquivos sob `docs/`; conteúdo somente documental, nenhuma linha de código.
+   Não se registra aqui a SHA da head: a head é a ponta de
+   `refs/heads/docs/consolidacao-final-2026-12-09`, e cada commit desta rodada desfaz o valor
+   anterior — uma versão desta linha chegou a fixar `4248c6da…` e nasceu superada, porque o push
+   que a publicou moveu a branch. Ler por `git ls-remote origin` e pela API da PR antes de agir;
+   o estado (aberta ou mesclada) também muda a cada merge.
+8. **Próxima missão de produto: HF-FIRST-01**, Fase 1 (primeiro fluxo utilizável no Studio).
+   Documentação já integrada na `main`; a branch `feat/hf-first-01-studio-functional` continua
+   preservada e **não** homologada.
 
 ## BK-001 — Fila após a preservação pré-formatação (08/12/2026)
 

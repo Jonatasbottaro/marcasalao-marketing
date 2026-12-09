@@ -1,6 +1,6 @@
 # INÍCIO AQUI — Marca Salão Marketing
 
-Entrada única de continuidade para Codex, Qoder, Antigravity e qualquer IDE. Atualizado em 08/12/2026. Base remota consultada: main 6568f5fea6ce06ee35d98abaf50d990f2cf5ce27; R4.2 50 commits exclusivos e 0 atrás, conforme comparação GitHub. Este documento é um índice operacional, não substitui evidência executável.
+Entrada única de continuidade para Codex, Qoder, Antigravity e qualquer IDE. Atualizado em 09/12/2026. Base remota consultada: main `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 09/12 03:50Z). Comparação por ancestralidade no Git, lida em 09/12/2026: `feat/r42-presets-comerciais` (ponta `1b2cdbe`) tem 50 commits exclusivos e está **2 atrás** dessa base; `feat/hf-first-01-studio-functional` (ponta `f60a960`) tem 65 exclusivos e 2 atrás. A ponta da `main` muda a cada merge: conferir sempre por `git ls-remote origin refs/heads/main`, nunca por suposição. Este documento é um índice operacional, não substitui evidência executável.
 
 ## Direção vigente
 Ler [MKT-VIDEO-004 — HyperFrames First](decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) antes de propor trabalho audiovisual. Prioridade: entregar uma jornada funcional, não expandir a infraestrutura de automação nem recriar recursos nativos. Três modos aprovados: guiado, criativo IA e avançado.
@@ -17,6 +17,7 @@ Ler [MKT-VIDEO-004 — HyperFrames First](decisoes/MKT-VIDEO-004-hyperframes-fir
 - [Guia Studio](guia-painel-video-studio.md), [contrato técnico Studio](../tools/produce/README.md), [runtime](../renderers/hyperframes/package.json), [runbook Windows](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md).
 - [Auditoria de duplicações N-001](auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md).
 - R4.2: documentos docs/planejamento/R42-* existem na branch feat/r42-presets-comerciais; consultar nessa referência até integração, não presumir presença na main.
+- Preservação e restauração da estação (MKT-BACKUP-01 e 01B, 08–09/12/2026): [operacao/RESTAURACAO-POS-FORMATACAO.md](operacao/RESTAURACAO-POS-FORMATACAO.md) e o dossiê [operacao/MKT-BACKUP-01/README.md](operacao/MKT-BACKUP-01/README.md). Fila vigente: seção **BK-002** de [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md). Veredito registrado em 09/12/2026: **GO PARCIAL — BACKUP INCOMPLETO** (há material que só existe neste computador; formatar continua fora do escopo).
 - [CI e PRs](governanca/CI-E-PRS.md), [fluxo editorial](../WORKFLOW.md).
 
 ## Regras de continuidade

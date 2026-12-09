@@ -6,8 +6,8 @@
 - `<RAIZ>` significa o resultado de `git rev-parse --show-toplevel` no checkout principal **da
   estação que restaura** (regra de portabilidade em `AGENTS.md`). Nenhum caminho absoluto de
   máquina aparece aqui de propósito: o guia vale em qualquer estação.
-- Este arquivo é versionado na branch `docs/restauracao-pos-formatacao-2026-12-08`, a partir de
-  `origin/main`.
+- Este arquivo está versionado na `main` (integrado pela PR #61 em 09/12/2026); a branch de
+  origem `docs/restauracao-pos-formatacao-2026-12-08` permanece publicada.
 
 ## 0. O que este guia restaura, e o que ele não restaura
 
@@ -37,7 +37,11 @@ Medido por `git remote -v` no clone limpo. O produto correspondente é `https://
 ## 2. Branch principal
 
 `main`. Ponta no momento da captura: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`
-(verificado por `git ls-remote`, não pela mensagem de um comando local).
+(verificado por `git ls-remote`, não pela mensagem de um comando local). A ponta da `main`
+na data desta publicação é `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61,
+09/12/2026), que acrescenta a este guia 9 arquivos de documentação e nenhum código; a
+consolidação documental da PR #62 é publicada em seguida. A ponta vigente deve sempre ser
+lida por `git ls-remote origin refs/heads/main`.
 
 ## 3. Branches de desenvolvimento relevantes no remoto
 
@@ -46,14 +50,14 @@ Não-main vivas em `origin` (amostra; contagem completa em
 
 | Ref | Ponta | Por que importa |
 | --- | --- | --- |
-| `feat/hf-first-01-studio-functional` | `f60a960f` | HF-FIRST-01: `docs/INICIO-AQUI.md`, `docs/decisoes/MKT-VIDEO-004…`, `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md`, `platform/src/preset-media-verify.ts` — **nenhum desses está na `main`** |
-| `feat/r42-presets-comerciais` | `364f499` | fila R4.2 (Fases A–M, T-063 concluído) |
+| `feat/hf-first-01-studio-functional` | `f60a960f` | HF-FIRST-01: os 3 documentos (`docs/INICIO-AQUI.md`, `docs/decisoes/MKT-VIDEO-004…`, `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md`) já estão na `main` com blob idêntico (PR #61); `platform/src/preset-media-verify.ts` e os demais arquivos exclusivos medidos contra a `main` de 09/12 **não** estão |
+| `feat/r42-presets-comerciais` | `1b2cdbe` | fila R4.2 (Fases A–M, T-063 concluído) |
 | `codex/n003-operational-readiness` | `6401bf3` | base da PR #40/#41 |
 | `codex/i015-homologacao-operacional` | `cdd8663` | homologação operacional |
 | `codex/i005-queue-liveness` | `07b9462` | I-22 / vivacidade da fila |
 | `codex/hf006-*`, `codex/hyperframes-*` | várias | trilhas HyperFrames |
 
-## 4. Branches de preservação (13 refs)
+## 4. Branches de preservação (14 refs)
 
 Todas existem no remoto e foram **confirmadas por `git ls-remote`**:
 
@@ -71,6 +75,7 @@ backup/pre-format-2026-12-08           09f1038   ← 2.572 arquivos de evidênci
 backup/qoder-continuity-2026-12-08     fef4875   ← driver de continuidade + schemas + testes + runbook
 backup/r42-dirty-2026-12-08            635467f
 backup/sim-i006-compat-2026-12-08      7c07539
+backup/studio-restante-2026-12-08      4061ba6   ← 6.227 arquivos de dados do Video Studio + manifestos
 ```
 
 ## 5. SHAs e hashes de referência
@@ -401,12 +406,12 @@ estação, que continuam valendo na nova:
 
 A próxima missão continua sendo **HF-FIRST-01** (primeira jornada funcional do Video Studio sob
 `MKT-VIDEO-004`), retomada pela **Etapa 6 de estação** e pelos achados abertos. Fontes:
-`docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` e `docs/INICIO-AQUI.md` — que hoje vivem **só**
-na branch `feat/hf-first-01-studio-functional`, ainda não integradas à `main`.
+`docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` e `docs/INICIO-AQUI.md` — integradas à `main`
+pela PR #61 em 09/12/2026 (blobs idênticos aos da branch `feat/hf-first-01-studio-functional`).
 
 Ordem de retomada sugerida (não é autorização de execução):
 
-1. Integrar a documentação HyperFrames First na `main` (itens 1–2 da Etapa R de MKT-BACKUP-01).
+1. ~~Integrar a documentação HyperFrames First na `main`~~ — **concluído** pela PR #61 (09/12/2026).
 2. Fechar T-064 (prova N.4 em navegador) e o gate audiovisual do R4 — pendência do titular.
 3. Tratar I-22 (vigia de órfãos da fila) e o teto de render de estações lentas.
 4. Só depois, retomar expansão de automação — que **não** é prioridade desta missão.
@@ -451,3 +456,152 @@ confirmado ausente por `ls` e `cmd dir`). Aquele arquivo foi desclassificado com
 números deste documento vêm exclusivamente da reexecução controlada registrada nos itens 21–22
 (`prova-w/`, `prova-x/` em `<RAIZ>/.workspace/tmp/mktbackup/`), com HEAD, interpretador, comando,
 duração e código de saída gravados.
+
+## Atualização de 09/12/2026 (MKT-BACKUP-01B)
+
+Esta seção atualiza o guia depois do merge da PR #61 e da montagem do pacote externo.
+
+### Main na data desta publicação
+
+`main` = `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z). O
+diff contra a base deste guia (`6568f5fe…`) é de 9 arquivos de documentação; nenhum código, nenhum
+arquivo em `tools/` ou `platform/` mudou. As medições de manifesto, de fim de linha e de smoke
+continuam válidas. A consolidação documental da PR #62 é publicada em seguida e também não toca
+código; a ponta vigente da `main` deve ser lida por `git ls-remote origin refs/heads/main`.
+
+### Pacote externo (o que não está no GitHub)
+
+Caminho: `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/`.
+O pacote é definido por dois arquivos que devem ser lidos **no momento da cópia**:
+
+- `PACOTE.sha256` — uma linha por arquivo, no formato `<sha256>  <caminho relativo>  <bytes>`;
+- `inventario-pacote.json` — totais, bytes por seção e `sha256DoManifestoDoPacote` (o sha256 do
+  próprio `PACOTE.sha256`, que é a identidade do pacote).
+
+Conteúdo por seção: `bundles/` (2 bundles Git), `manifestos/` (3 manifestos publicados),
+`originais-cr/` (originais com fim de linha misto: 7 de logs e 2 de dados do Studio),
+`tmp-essencial/` (arquivos de `.workspace/tmp` classificados como essenciais),
+`logs-nao-publicados/` e `archives-nao-publicados/` (material de `.workspace` fora do Git),
+`evidencias/` (relatórios e JSONs da missão) e `scripts/` (scripts de medição usados).
+
+Instruções de cópia e verificação (não executadas: nenhum destino externo foi autorizado):
+
+```bash
+# 1. conferir o manifesto do pacote antes da copia
+sha256sum "<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/PACOTE.sha256"
+
+# 2. copiar o diretorio inteiro para o destino autorizado
+
+# 3. no destino, validar todos os arquivos
+cd <destino>/pacote-externo-2026-12-09
+python - <<'PY'
+import hashlib, pathlib
+raiz = pathlib.Path(".")
+falhas = 0
+for linha in (raiz / "PACOTE.sha256").read_text(encoding="utf-8").splitlines():
+    if not linha.strip():
+        continue
+    esquerda, bytes_esperados = linha.rsplit("  ", 1)
+    sha_esperado, caminho = esquerda.rsplit("  ", 1)
+    dados = (raiz / caminho).read_bytes()
+    ok = hashlib.sha256(dados).hexdigest() == sha_esperado and len(dados) == int(bytes_esperados)
+    falhas += 0 if ok else 1
+    print("OK   " if ok else "FALHA", caminho)
+print("falhas:", falhas)
+PY
+```
+
+**Não use `awk` nem `cut` com colunas fixas:** 96 dos caminhos do pacote contêm espaços, e o
+manifesto tem o tamanho na **última** coluna. O verificador acima separa da direita para a
+esquerda, que é a única leitura correta desse formato.
+
+### Bundles Git
+
+| Arquivo | Bytes | SHA-256 | `git bundle verify` | Refs |
+| --- | --- | --- | --- | --- |
+| `backup-pre-format-2026-12-08.bundle` | 117.120.269 | `982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96` | ok (rc 0) | 175 |
+| `backup-complementar-2026-12-09.bundle` | 26.431.427 | `c87e0229a2d1e7cb46714308212650bfffad981f54a43a4e11b9df33c0138903` | ok (rc 0) | 2 |
+
+O complementar é delta: exige `6568f5fe…` e `09f1038a…`, que dentro do principal são
+respectivamente `refs/heads/integration/qoder-continuity` e
+`refs/heads/backup/pre-format-2026-12-08`. Ele anuncia 2 pontas:
+`docs/restauracao-pos-formatacao-2026-12-08` em `eafbf7eb…` e
+`backup/studio-restante-2026-12-08` em `4061ba6f…`.
+
+#### Composição das 175 pontas do bundle principal
+
+Medido com `git bundle list-heads` sobre o arquivo:
+
+| Namespace | Pontas |
+| --- | --- |
+| `refs/heads/*` | 46 |
+| `refs/remotes/origin/*` | 83 |
+| `worktrees/<nome>/HEAD` | 36 |
+| `refs/t3/orchestration-v2/checkpoints/*/ordinal/*` | 7 |
+| `refs/hf007/pr48` | 1 |
+| `refs/tags/v0.1-demo-link-agendamento` | 1 |
+| `HEAD` | 1 |
+
+#### Restauração testada nesta estação
+
+Estes comandos foram executados sobre um repositório recém-criado e reproduziram o resultado
+descrito abaixo. `<RAIZ>` é o valor de `git rev-parse --show-toplevel` na sua estação.
+
+```sh
+git init -q --bare <RAIZ>/.workspace/tmp/restaura-prova.git
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fetch -q \
+  <RAIZ>/.workspace/archives/pacote-externo-2026-12-09/bundles/backup-pre-format-2026-12-08.bundle \
+  "+refs/heads/*:refs/heads/*" "+refs/remotes/*:refs/remotes/*"
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fetch -q \
+  <RAIZ>/.workspace/archives/pacote-externo-2026-12-09/bundles/backup-complementar-2026-12-09.bundle \
+  "+refs/heads/*:refs/heads/*"
+
+git -C <RAIZ>/.workspace/tmp/restaura-prova.git fsck --connectivity-only
+```
+
+Resultado medido: **132 refs** — 48 `refs/heads/*` (46 do principal + 2 do complementar), 83
+`refs/remotes/origin/*` e 1 tag; 14 delas são `refs/heads/backup/*`. O `fsck` não reporta quebra de
+integridade, apenas o aviso de `HEAD` apontando para uma branch inexistente em repositório nuvem.
+
+Duas armadilhas reais desse procedimento:
+
+- **83 das pontas não são branches locais**: vivem em `refs/remotes/origin/*`. Um fetch que mapeie só
+  `refs/heads/*` devolve 46 refs e parece ter perdido metade do trabalho. Os dois refspecs acima não
+  são opcionais.
+- As 36 refs `worktrees/*/HEAD` e as 7 `refs/t3/…/checkpoints/*` não entram num clone comum: as
+  primeiras são estado local de `.git/worktrees/`, e os checkpoints do Taskflow não são branches de
+  código. O conteúdo versionado que ambos referenciam está nas refs de branch restauradas.
+
+#### Cobertura medida e o bundle que ainda falta
+
+Testada ponta a ponta com `git merge-base --is-ancestor` contra cada uma das 86 `refs/heads/*` do
+remoto: **83 cobertas** pelos dois bundles, **3 não cobertas**.
+
+| Ref não coberta | Por quê |
+| --- | --- |
+| `main` | o principal congela `refs/heads/main` em `7f1c7ffd…` e `refs/remotes/origin/main` em `6568f5fe…`, ambos anteriores aos merges de 09/12 |
+| `docs/consolidacao-final-2026-12-09` | criada nesta rodada, depois da captura |
+| `backup/mkt-backup-01b-2026-12-09` | criada nesta rodada, depois da captura |
+
+Um terceiro bundle delta cobre exatamente essas três pontas, com os pré-requisitos já satisfeitos
+pela cadeia 1 → 2, e é gerado **depois** do merge da PR #62. Até que ele exista e seja verificado,
+esses três refs existem apenas no remoto do GitHub: nenhuma cópia offline deste pacote os cobre.
+
+### Dados do Video Studio
+
+`backup/studio-restante-2026-12-08` publica 6.227 arquivos de `.workspace/studio` de 19 bases de
+worktree mais 1 arquivo do checkout principal, conferidos por manifesto no clone de recuperação
+(6.227/6.227, 0 ausentes, 0 divergências). `MANIFESTO.sha256` registra os bytes publicados e
+`MANIFESTO-LOCAL.sha256` registra os bytes originais do disco; a diferença são caracteres CR
+removidos pelo Git em 2 arquivos, cujos originais estão em `originais-cr/studio-restante/`.
+
+### Segurança
+
+Nenhuma credencial real foi encontrada no repositório (345.649 arquivos varridos; os achados de
+alta severidade são sintéticos e estão documentados em
+`docs/operacao/MKT-BACKUP-01/06-RELATORIO-SEGURANCA.md`). Há, porém, **exposição confirmada de
+dados pessoais**: 5 endereços de e-mail em 9 arquivos de `origin/main` e o e-mail do titular em
+duas branches de preservação. A remediação exige decisão do titular; esta missão não reescreve
+histórico remoto nem apaga branches.
