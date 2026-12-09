@@ -332,7 +332,7 @@ class ReleaseAuditTests(unittest.TestCase):
             ),
             lambda manifest: manifest["artifacts"]["video"]["ffprobe"].__setitem__("audioStreams", 1),
         )
-        # Tenant que permite audio (aac) sem faixa declarada no ffprobe.
+        # Tenant que permite audio nao exige faixa: zero streams e valido.
         self._edit_json(
             os.path.join(
                 sandbox, "02-reels-shorts", "deliveries", "multitrack-hub",
@@ -346,9 +346,19 @@ class ReleaseAuditTests(unittest.TestCase):
         violations = [
             p for p in entregas["problems"] if p["code"] == "POLITICA_AUDIO_DESCUMPRIDA"
         ]
-        self.assertEqual(len(violations), 2)
+        self.assertEqual(len(violations), 1)
+        self.assertIn("allowAudioTrack=false", violations[0]["message"])
         self.assertTrue(all(p["severity"] == "error" for p in violations))
-        self.assertEqual(result["summary"]["campaigns"]["deliveriesFailed"], 2)
+        self.assertEqual(result["summary"]["campaigns"]["deliveriesFailed"], 1)
+
+    def test_07c_audio_permission_does_not_require_stream(self) -> None:
+        manifest = {
+            "guardrails": {"allowAudioTrack": True},
+            "artifacts": {"video": {"ffprobe": {"audioStreams": 0}}},
+        }
+        problems: list[dict] = []
+        release_audit._check_audio_policy(manifest, "multitrack-hub/camp-x", problems)
+        self.assertEqual(problems, [])
 
     def test_07b_audio_declaration_is_measured_against_the_file(self):
         """Com o MP4 em disco a contagem real manda; a declaracao sozinha nao aprova."""

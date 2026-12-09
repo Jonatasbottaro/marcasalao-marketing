@@ -162,6 +162,7 @@ def build_factory_report(
             narration = arts.get("narration") or {}
             storyboard = arts.get("storyboard") or {}
             guardrails = manifest.get("guardrails") or {}
+            audio = manifest.get("audio") or {}
             deliveries.append({
                 "tenantId": tid,
                 "brandName": kit.get("brandName"),
@@ -173,6 +174,12 @@ def build_factory_report(
                 "deliveryDir": render_local.rel(root_real, out_dir),
                 "manifestPath": render_local.rel(root_real, manifest_path),
                 "allowAudioTrack": bool(guardrails.get("allowAudioTrack", False)),
+                "audio": {
+                    "source": audio.get("source", "undeclared"),
+                    "audioStream": audio.get(
+                        "audioStream", (video.get("ffprobe") or {}).get("audioStreams")
+                    ),
+                },
                 "ffprobe": video.get("ffprobe") or {},
                 "artifacts": {
                     "video": {
@@ -355,6 +362,10 @@ def cmd_render(
                 "deliveryDir": render_local.rel(root_real, out_dir),
                 "manifestPath": render_local.rel(root_real, os.path.join(out_dir, "manifest.json")),
                 "allowAudioTrack": manifest["guardrails"]["allowAudioTrack"],
+                "audio": {
+                    "source": manifest["audio"]["source"],
+                    "audioStream": manifest["audio"]["audioStream"],
+                },
                 "ffprobe": video_art["ffprobe"],
                 "artifacts": {
                     "video": {

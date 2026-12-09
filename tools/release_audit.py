@@ -257,15 +257,7 @@ def _check_audio_policy(
             )
         )
         return
-    if allow and streams < 1:
-        problems.append(
-            _error(
-                "POLITICA_AUDIO_DESCUMPRIDA",
-                f"{label}: allowAudioTrack=true exige audioStreams >= 1 (trilha aac), "
-                f"manifesto declara {streams}",
-            )
-        )
-    elif not allow and streams != 0:
+    if not allow and streams != 0:
         problems.append(
             _error(
                 "POLITICA_AUDIO_DESCUMPRIDA",

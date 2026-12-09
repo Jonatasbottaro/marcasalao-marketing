@@ -9,7 +9,7 @@ a politica de audio por tenant e o manifesto versionado v2:
   3. Cover PNG 1080x1920 com tarjas na paleta do tenant e copia versionada.
   4. Thumb 16:9 e prancha comparativa (preview-grid) 1920x1080 com copias versionadas.
   5. Preservacao AAC (44100 Hz stereo) em tenant allowAudioTrack=true
-     (multitrack-hub) e erro FONTE_SEM_AUDIO quando a fonte nao tem trilha.
+     (multitrack-hub) quando a fonte tem trilha; fonte muda gera derivados com -an.
   6. Integridade SHA-256/bytes dos derivados contra o derivatives.json v2 em disco,
      sem caminhos absolutos de estacao no manifesto.
   7. Erros contratuais FONTE_AUSENTE / ENTREGA_NAO_ENCONTRADA / FORMATO_INVALIDO.
@@ -317,7 +317,7 @@ class DerivativeFormatsTest(unittest.TestCase):
             self.assertEqual(render_local.sha256_file(versioned_abs), entry["sha256"], name)
 
     # ------------------------------------------------------------------
-    # 5. Preservacao AAC em multitrack-hub + erro FONTE_SEM_AUDIO
+    # 5. Preservacao AAC em multitrack-hub + fonte muda permitida
     # ------------------------------------------------------------------
     def test_05_aac_preservation_multitrack(self) -> None:
         m = self.mth_result
@@ -334,14 +334,16 @@ class DerivativeFormatsTest(unittest.TestCase):
             self.assertEqual(int(audio[0]["sample_rate"]), 44100, kind)
             self.assertEqual(int(audio[0]["channels"]), 2, kind)
 
-    def test_06_fonte_sem_audio_rejected(self) -> None:
-        deriv_dir = os.path.join(ARCHIVES_ROOT, MTH_NOAUDIO_SLUG, "derivatives")
-        with self.assertRaises(derivative_formats.DerivativeFormatsError) as ctx:
-            derivative_formats.generate_campaign_derivatives(
-                MTH_TENANT, MTH_NOAUDIO_SLUG, root=REPO_ROOT, archives_dir=ARCHIVES_ROOT,
-            )
-        self.assertEqual(ctx.exception.code, "FONTE_SEM_AUDIO")
-        self.assertFalse(os.path.exists(deriv_dir), "nenhum derivado deve ser gerado")
+    def test_06_mute_source_is_allowed_when_audio_is_only_permitted(self) -> None:
+        result = derivative_formats.generate_campaign_derivatives(
+            MTH_TENANT, MTH_NOAUDIO_SLUG, root=REPO_ROOT, archives_dir=ARCHIVES_ROOT,
+        )
+        self.assertTrue(result["allowAudioTrack"])
+        self.assertEqual(result["appliedAudioPolicy"], "-an")
+        for kind in ("1x1", "16x9"):
+            derivative = result["derivatives"][kind]
+            self.assertEqual(derivative["audioStreams"], 0, kind)
+            self.assertIsNone(derivative["audioCodec"], kind)
 
     # ------------------------------------------------------------------
     # 6. Integridade SHA-256/bytes contra o derivatives.json v2 em disco
@@ -468,6 +470,25 @@ class DerivativeFormatsTest(unittest.TestCase):
             archives_dir=ARCHIVES_ROOT,
         )
         self.assertEqual(forced["status"], "generated")
+
+    def test_10b_skip_revalidates_source_and_effective_audio_policy(self) -> None:
+        manifest_path = _manifest_path(MTH_TENANT, MTH_SLUG)
+        for field, stale_value in (
+            ("sourceVideoSha256", "0" * 64),
+            ("appliedAudioPolicy", "-an"),
+        ):
+            with self.subTest(field=field):
+                with open(render_local.fs_path(manifest_path), "r", encoding="utf-8") as handle:
+                    disk = json.load(handle)
+                disk[field] = stale_value
+                with open(render_local.fs_path(manifest_path), "w", encoding="utf-8") as handle:
+                    json.dump(disk, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                result = derivative_formats.generate_campaign_derivatives(
+                    MTH_TENANT, MTH_SLUG, root=REPO_ROOT, formats=("cover",),
+                    archives_dir=ARCHIVES_ROOT,
+                )
+                self.assertEqual(result["status"], "generated")
 
     # ------------------------------------------------------------------
     # 10. CLI --tenant + --campaign + --formats + --json (exit 0)

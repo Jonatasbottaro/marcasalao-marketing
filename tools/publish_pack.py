@@ -333,8 +333,11 @@ def _build_checklist(
                 texto = handle.read()
         except OSError:
             return "arquivo_nao_encontrado", []
+        audited_text = (
+            tenant_validator.extract_spoken_text(texto) if kind == "narration" else texto
+        )
         violations = tenant_validator.validate_text_against_guardrails(
-            texto, guardrails, check_ui_elements=True
+            audited_text, guardrails, check_ui_elements=True
         )
         return ("ok" if not violations else "violacao"), violations
 

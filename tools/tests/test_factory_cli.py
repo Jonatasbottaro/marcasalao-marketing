@@ -126,6 +126,8 @@ class FactoryCliTest(unittest.TestCase):
         self.assertEqual(delivery["tenantId"], "meu-salao")
         self.assertEqual(delivery["preset"], "saas-demo")
         self.assertFalse(delivery["allowAudioTrack"])
+        self.assertEqual(delivery["audio"]["source"], "none")
+        self.assertEqual(delivery["audio"]["audioStream"], 0)
         fp = delivery["ffprobe"]
         self.assertEqual((fp["width"], fp["height"], fp["fps"], fp["audioStreams"]), (1080, 1920, 30.0, 0))
 
@@ -178,6 +180,25 @@ class FactoryCliTest(unittest.TestCase):
                 self.assertTrue(os.path.isfile(art_abs), f"{label}: {kind} ausente em {art_abs}")
                 self.assertEqual(render_local.sha256_file(art_abs), art["sha256"], f"{label}: sha256 {kind}")
                 self.assertEqual(os.path.getsize(art_abs), art["bytes"], f"{label}: bytes {kind}")
+
+    def test_03b_report_preserves_audio_source_from_manifests(self) -> None:
+        report = factory_cli.build_factory_report(
+            root=REPO_ROOT,
+            report_path=".workspace/tmp/test_factory_cli/report-audio.json",
+        )
+        self.assertTrue(report["ok"])
+        for delivery in report["deliveries"]:
+            with self.subTest(tenant=delivery["tenantId"], slug=delivery["campaignSlug"]):
+                with open(self._path(delivery["manifestPath"]), "r", encoding="utf-8") as handle:
+                    manifest = json.load(handle)
+                audio = manifest.get("audio")
+                expected_source = audio["source"] if audio else "undeclared"
+                expected_streams = (
+                    audio["audioStream"] if audio
+                    else manifest["artifacts"]["video"]["ffprobe"]["audioStreams"]
+                )
+                self.assertEqual(delivery["audio"]["source"], expected_source)
+                self.assertEqual(delivery["audio"]["audioStream"], expected_streams)
 
     def test_04_invalid_tenant_or_campaign_returns_error(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):

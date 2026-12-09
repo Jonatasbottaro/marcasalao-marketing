@@ -423,17 +423,9 @@ def _build_concat_filter(num_inputs: int, srt_path: str, subtitle_style: str,
     return chains, "[vfinal]"
 
 
-def _audio_filter_chain(audio_path: str | None, total_s: float, input_index: int) -> tuple[list[str], str]:
-    """Devolve (argumentos de entrada extra, cadeia de filtro de audio, label de mapeamento).
-
-    - Arquivo externo: trima para a duracao exata e padoca se for menor.
-    - Sem arquivo (preset com audio permitido): anullsrc (silencio limpo) trimmado.
-    """
-    extra_inputs: list[str] = []
-    if audio_path is not None:
-        extra_inputs = ["-i", str(audio_path)]
-    else:
-        extra_inputs = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+def _audio_filter_chain(audio_path: str, total_s: float, input_index: int) -> tuple[list[str], str]:
+    """Trima a trilha externa para a duracao exata e preenche se for menor."""
+    extra_inputs = ["-i", str(audio_path)]
     audio_label = f"[{input_index}:a]"
     atrim = f"{audio_label}atrim=0:{total_s:.3f},apad=pad_dur={total_s:.3f}[audio]"
     return extra_inputs, atrim
@@ -446,7 +438,8 @@ def _build_render_command(scenes: list[tuple[str, float]], srt_path: str, subtit
     """Constrói o comando FFmpeg completo (video + opcional audio AAC).
 
     Quando include_audio e falso (allowAudioTrack=false), força -an e nao
-    injeta nenhuma faixa de audio, independentemente de audio_path.
+    injeta nenhuma faixa de audio, independentemente de audio_path. A permissao
+    allowAudioTrack=true, sozinha, tambem nao cria trilha: sem audio_path sai -an.
     """
     ffmpeg = build_video.get_ffmpeg()
     num_inputs = len(scenes)
@@ -455,16 +448,9 @@ def _build_render_command(scenes: list[tuple[str, float]], srt_path: str, subtit
         cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(png_path)]
 
     audio_chain = ""
-    if include_audio:
-        if audio_path is not None:
-            # Som externo fornecido pelo usuario.
-            extra_inputs, audio_chain = _audio_filter_chain(audio_path, total_s, num_inputs)
-            cmd += extra_inputs
-        else:
-            # Trilha limpa gerada pelo proprio FFmpeg (anullsrc) quando nenhum
-            # arquivo externo e passado, garantindo 1 stream de audio AAC valido.
-            extra_inputs, audio_chain = _audio_filter_chain(None, total_s, num_inputs)
-            cmd += extra_inputs
+    if include_audio and audio_path is not None:
+        extra_inputs, audio_chain = _audio_filter_chain(audio_path, total_s, num_inputs)
+        cmd += extra_inputs
 
     filter_chains, final_label = _build_concat_filter(num_inputs, srt_path, subtitle_style, width, height, fps)
     if audio_chain:
@@ -1074,7 +1060,7 @@ def run_preset_pipeline(tenant_id: str, config_path: str, output_dir: str,
             f"tenant '{tenant_id}' tem allowAudioTrack=false; nao e possivel injetar trilha sonora. "
             "Use narracao externa (.txt) + .str e saida com -an."
         )
-    expect_audio = 1 if allow_audio else 0
+    expect_audio = 1 if audio_path is not None else 0
 
     # 4. Normaliza cenas e valida soma de duracoes.
     scenes = list(config.get("scenes", []))
@@ -1215,7 +1201,7 @@ def run_preset_pipeline(tenant_id: str, config_path: str, output_dir: str,
             "audio": {
                 "allowAudioTrack": allow_audio,
                 "audioStream": expect_audio,
-                "source": "external" if audio_path else ("anullsrc" if allow_audio else "none"),
+                "source": "external" if audio_path is not None else "none",
             },
             "command": (
                 f"python tools/preset_runner.py --tenant {tenant_id} "

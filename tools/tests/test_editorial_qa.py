@@ -255,6 +255,67 @@ class EditorialQATests(unittest.TestCase):
         self.assertTrue(any("instagram-reels.md" in p["message"] for p in row["problems"]))
         self.assertFalse(result["ok"])
 
+    def test_04b_technical_narration_notes_are_not_spoken_guardrails(self) -> None:
+        with open(os.path.join(
+            REPO_ROOT, "04-legendas", "ns001_roteiro_001_v28_studio_bella_narracao_final.txt"
+        ), "r", encoding="utf-8") as handle:
+            narration = handle.read()
+        with open(os.path.join(
+            REPO_ROOT, "tenants", "marca-salao", "guardrails.json"
+        ), "r", encoding="utf-8") as handle:
+            guardrails = json.load(handle)
+        ctx = {
+            "guardrails": guardrails,
+            "problems": {"guardrails_cruzados": []},
+            "label": "marca-salao/ns001-v28",
+            "srt_text": "",
+            "narration_text": narration,
+            "social_texts": {},
+        }
+        editorial_qa._check_guardrails(ctx)
+        self.assertEqual(ctx["problems"]["guardrails_cruzados"], [])
+
+    def test_04c_forbidden_spoken_narration_and_legacy_script_still_fail(self) -> None:
+        with open(os.path.join(
+            REPO_ROOT, "tenants", "marca-salao", "guardrails.json"
+        ), "r", encoding="utf-8") as handle:
+            guardrails = json.load(handle)
+        cases = {
+            "texto-explicito": (
+                "CENA 1\nNota tecnica: No-show.\nTexto: Cliente no-show.\n",
+                "no-show",
+            ),
+            "legado": (
+                "Roteiro de narracao - ns001\n\n"
+                "[00:00:00,000 --> 00:00:06,000] cena\n"
+                "O status no-show identifica a ausencia.\n",
+                "no-show",
+            ),
+            "paragrafo-apos-marcador": (
+                "Texto: Cliente no-show.\n\n"
+                "Segundo paragrafo: WhatsApp automático.\n",
+                "whatsapp",
+            ),
+            "fala-antes-do-marcador": (
+                "Fala anterior: WhatsApp automático.\n\n"
+                "Texto: Cliente no-show.\n",
+                "whatsapp",
+            ),
+        }
+        for name, (narration, expected_term) in cases.items():
+            with self.subTest(case=name):
+                ctx = {
+                    "guardrails": guardrails,
+                    "problems": {"guardrails_cruzados": []},
+                    "label": f"marca-salao/{name}",
+                    "srt_text": "",
+                    "narration_text": narration,
+                    "social_texts": {},
+                }
+                editorial_qa._check_guardrails(ctx)
+                self.assertTrue(ctx["problems"]["guardrails_cruzados"])
+                self.assertIn(expected_term, ctx["problems"]["guardrails_cruzados"][0]["message"].lower())
+
     # ------------------------------------------------------------------
     # 5. Filtro --tenant
     # ------------------------------------------------------------------

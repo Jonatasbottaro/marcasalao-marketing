@@ -430,7 +430,10 @@ def _check_guardrails(ctx: dict) -> None:
         return
     problems = ctx["problems"]["guardrails_cruzados"]
     label = ctx["label"]
-    sources = [("srt", ctx["srt_text"]), ("narracao", ctx["narration_text"])]
+    sources = [
+        ("srt", ctx["srt_text"]),
+        ("narracao", tenant_validator.extract_spoken_text(ctx["narration_text"])),
+    ]
     sources.extend(ctx["social_texts"].items())
     for source, text in sources:
         if not text:

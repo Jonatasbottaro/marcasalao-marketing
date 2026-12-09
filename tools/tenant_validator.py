@@ -175,6 +175,56 @@ def _strip_editorial_footer(text: str) -> str:
     return "\n".join(kept)
 
 
+def extract_spoken_text(text: str) -> str:
+    """Extrai a fala explicita; prosa nao classificada permanece sob auditoria."""
+    spoken: list[str] = []
+    mode = "prose"
+    structural = re.compile(
+        r"^(cena\b|resumo\b|total\s*:|pausas\s+somadas\s*:|"
+        r"ocupa[cç][aã]o\s+estimada\s*:|cena\s+mais\s+apertada\s*:)",
+        re.IGNORECASE,
+    )
+    technical = re.compile(
+        r"^(palavras|folga|entona[cç][aã]o|pausa|coer[eê]ncia|entrada|sa[ií]da|"
+        r"nota\s+t[eé]cnica|observa[cç][aã]o\s+t[eé]cnica)\s*:",
+        re.IGNORECASE,
+    )
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        lowered = line.lower()
+        if lowered.startswith(("observação editorial:", "observacao editorial:")):
+            break
+        if lowered.startswith("texto corrido") and (
+            "copiar" in lowered or "sintese" in lowered or "síntese" in lowered
+        ):
+            mode = "running"
+            continue
+        if mode == "running":
+            if not line or set(line) <= {"=", "-"} or line.startswith("("):
+                continue
+            spoken.append(line)
+            continue
+        match = re.match(r"^texto\s*:\s*(.*)$", line, re.IGNORECASE)
+        if match:
+            spoken.append(match.group(1))
+            mode = "prose"
+            continue
+        if not line or set(line) <= {"=", "-"}:
+            mode = "prose"
+            continue
+        if structural.match(line):
+            mode = "prose"
+            continue
+        if technical.match(line):
+            mode = "technical"
+            continue
+        if mode == "technical":
+            continue
+        spoken.append(line)
+    content = "\n".join(spoken).strip()
+    return content or _strip_editorial_footer(text)
+
+
 def _match_forbidden_term(term: str, content: str) -> str | None:
     stripped = term.strip()
     if not stripped:

@@ -44,8 +44,8 @@ Politica de audio estrita (sempre, antes de qualquer render):
     estudio-flow) -> saida forcada com ``-an`` (0 streams de audio), mesmo que
     a fonte tenha trilha.
     == true (multitrack-hub) -> trilha AAC recodificada em 44100 Hz stereo
-    (``-c:a aac -b:a 128k -ar 44100 -ac 2``); fonte sem stream de audio e
-    recusada (FONTE_SEM_AUDIO).
+    (``-c:a aac -b:a 128k -ar 44100 -ac 2``) quando a fonte tem audio; sem
+    stream de audio, a saida permanece muda com ``-an``.
 
 Resolucao de ``.workspace/``: ``resolve_workspace_root(repo_root)`` tenta
 ``repo_root/.workspace`` e, em worktree sem ``.workspace/`` proprio, resolve o
@@ -549,7 +549,8 @@ def _normalize_formats(formats: Any) -> tuple[str, ...]:
 
 
 def _campaign_complete(manifest_path: str, derivatives_dir: str, delivery_dir: str,
-                       requested: tuple[str, ...]) -> bool:
+                       requested: tuple[str, ...], source_sha256: str,
+                       applied_policy: str) -> bool:
     """True quando o manifesto v2 em disco ja cobre os formatos pedidos com arquivos integros."""
     if not os.path.isfile(render_local.fs_path(manifest_path)):
         return False
@@ -559,6 +560,10 @@ def _campaign_complete(manifest_path: str, derivatives_dir: str, delivery_dir: s
     except (OSError, ValueError):
         return False
     if disk.get("schemaVersion") != 2:
+        return False
+    if disk.get("sourceVideoSha256") != source_sha256:
+        return False
+    if disk.get("appliedAudioPolicy") != applied_policy:
         return False
     entries = disk.get("derivatives") or {}
     for key in requested:
@@ -604,7 +609,6 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
     background_hex = str(palette.get("background") or "#000000")
     primary_ff = _hex_color(primary_hex)
     background_ff = _hex_color(background_hex)
-    applied_policy = "aac-44100-stereo" if allow_audio else "-an"
 
     # 2. Manifesto da entrega vigente (versionado).
     delivery_dir = os.path.join(root_real, "02-reels-shorts", "deliveries", tenant_id, slug)
@@ -635,11 +639,8 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
             f"{source_v.get('width')}x{source_v.get('height')}",
         )
     source_a = _audio_stream(source_info)
-    if allow_audio and source_a is None:
-        raise DerivativeFormatsError(
-            "FONTE_SEM_AUDIO",
-            "allowAudioTrack=true exige trilha AAC na fonte, mas o MP4 nao tem stream de audio",
-        )
+    emit_audio = allow_audio and source_a is not None
+    applied_policy = "aac-44100-stereo" if emit_audio else "-an"
     duration = float(source_info.get("format", {}).get("duration", 0.0))
     if duration <= 0:
         raise DerivativeFormatsError("FONTE_DURACAO_INVALIDA", f"duracao observada: {duration}s")
@@ -662,7 +663,10 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
         inner = os.path.relpath(abs_path, archives_root).replace(os.sep, "/")
         return f"{archive_prefix}/{inner}"
 
-    if not force and _campaign_complete(manifest_path, derivatives_dir, delivery_dir, requested):
+    if not force and _campaign_complete(
+        manifest_path, derivatives_dir, delivery_dir, requested,
+        render_local.sha256_file(source_path), applied_policy,
+    ):
         return {
             "tenantId": tenant_id,
             "slug": slug,
@@ -696,10 +700,10 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
         rel_path = _archive_rel(out_path)
         if key == "1x1":
             _render_video(ffmpeg, source_path, out_path, SQUARE_WIDTH, SQUARE_HEIGHT,
-                          SQUARE_BG_FILTERS, primary_ff, duration, allow_audio,
+                          SQUARE_BG_FILTERS, primary_ff, duration, emit_audio,
                           framing=tokens_1x1["framing"])
             probe = probe_media(out_path)
-            _audit_derivative("1x1", probe, SQUARE_WIDTH, SQUARE_HEIGHT, allow_audio, duration)
+            _audit_derivative("1x1", probe, SQUARE_WIDTH, SQUARE_HEIGHT, emit_audio, duration)
             entries[key] = _format_entry(rel_path, out_path, probe, {
                 "kind": "1x1",
                 "pixFmt": "yuv420p",
@@ -717,10 +721,10 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
             })
         elif key == "16x9":
             _render_video(ffmpeg, source_path, out_path, WIDE_WIDTH, WIDE_HEIGHT,
-                          WIDE_BG_FILTERS, primary_ff, duration, allow_audio,
+                          WIDE_BG_FILTERS, primary_ff, duration, emit_audio,
                           framing=tokens_16x9["framing"])
             probe = probe_media(out_path)
-            _audit_derivative("16x9", probe, WIDE_WIDTH, WIDE_HEIGHT, allow_audio, duration)
+            _audit_derivative("16x9", probe, WIDE_WIDTH, WIDE_HEIGHT, emit_audio, duration)
             entries[key] = _format_entry(rel_path, out_path, probe, {
                 "kind": "16x9",
                 "pixFmt": "yuv420p",
@@ -739,7 +743,7 @@ def generate_campaign_derivatives(tenant_id: str, slug: str, root: str = ".",
         elif key == "cover":
             _render_cover(ffmpeg, source_path, out_path, frame_ts, background_ff, primary_ff)
             probe = probe_media(out_path)
-            _audit_derivative("cover", probe, SOURCE_WIDTH, SOURCE_HEIGHT, allow_audio, duration)
+            _audit_derivative("cover", probe, SOURCE_WIDTH, SOURCE_HEIGHT, emit_audio, duration)
             entries[key] = _format_entry(rel_path, out_path, probe, {
                 "kind": "cover-png",
                 "timestampSeconds": frame_ts,

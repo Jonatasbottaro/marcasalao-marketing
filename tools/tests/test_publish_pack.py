@@ -330,6 +330,44 @@ class PublishPackTest(unittest.TestCase):
         # A suite grava somente em raizes temporarias.
         self.assertEqual(_snapshot(PUBLICACAO_ROOT), self.real_snapshot_before)
 
+    def test_11_narration_audit_ignores_technical_annotations_only(self) -> None:
+        guardrails = self._load_json("tenants/marca-salao/guardrails.json")
+        narration_dir = os.path.join(self.root, "narration-audit")
+        os.makedirs(narration_dir, exist_ok=True)
+        narration_path = os.path.join(narration_dir, "narracao.txt")
+        source_path = os.path.join(
+            REPO_ROOT, "04-legendas", "ns001_roteiro_001_v28_studio_bella_narracao_final.txt"
+        )
+        shutil.copyfile(source_path, narration_path)
+        with open(narration_path, "rb") as handle:
+            narration_bytes = handle.read()
+        manifest = {
+            "tenantId": "marca-salao",
+            "artifacts": {
+                "narration": {
+                    "path": "narration-audit/narracao.txt",
+                    "sha256": _sha256_bytes(narration_bytes),
+                    "bytes": len(narration_bytes),
+                }
+            },
+        }
+        checklist = publish_pack._build_checklist(
+            manifest, {}, guardrails, "ns001-v28", self.root, self.root
+        )
+        self.assertEqual(checklist["guardrailStatus"]["narration"], "ok")
+        self.assertEqual(checklist["guardrailStatus"]["narration_violations"], [])
+
+        with open(narration_path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("CENA 1\nNota tecnica: No-show.\nTexto: Cliente no-show.\n")
+        with open(narration_path, "rb") as handle:
+            narration_bytes = handle.read()
+        manifest["artifacts"]["narration"]["sha256"] = _sha256_bytes(narration_bytes)
+        manifest["artifacts"]["narration"]["bytes"] = len(narration_bytes)
+        checklist = publish_pack._build_checklist(
+            manifest, {}, guardrails, "ns001-v28", self.root, self.root
+        )
+        self.assertEqual(checklist["guardrailStatus"]["narration"], "violacao")
+
 
 if __name__ == "__main__":
     unittest.main()

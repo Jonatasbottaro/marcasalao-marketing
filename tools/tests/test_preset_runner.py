@@ -2,7 +2,8 @@
 
 Cobre obrigatoriamente:
   1. Renderizacao saas-demo (marca-salao): MP4 1080x1920 @ 30 fps, 0 streams de audio (-an).
-  2. Renderizacao shorts-completo (multitrack-hub): MP4 1080x1920 @ 30 fps, 1 stream de audio AAC.
+  2. Renderizacao shorts-completo (multitrack-hub): MP4 1080x1920 @ 30 fps, 0 streams sem --audio.
+  2b. Com --audio externo, o mesmo preset gera 1 stream AAC.
   3. Bloqueio de guardrails: falha ANTES de renderizar quando o roteiro/SRT contem
      frase proibida (ex.: "WhatsApp automático" no marca-salao) ou quando --audio e
      passado para um tenant com allowAudioTrack: false.
@@ -124,7 +125,7 @@ class PresetRunnerTest(unittest.TestCase):
             MS_TENANT, MS_CONFIG, cls.ms_output, audio_path=None, root=REPO_ROOT,
             archives_dir=cls.archives_dir,
         )
-        # Render real: shorts-completo (multitrack-hub) -> gera audio anullsrc (AAC).
+        # Render real: shorts-completo (multitrack-hub) -> permissoes nao exigem trilha.
         cls.MTH_MANIFEST = preset_runner.run_preset_pipeline(
             MTH_TENANT, MTH_CONFIG, cls.mth_output, audio_path=None, root=REPO_ROOT,
             archives_dir=cls.archives_dir,
@@ -189,22 +190,23 @@ class PresetRunnerTest(unittest.TestCase):
         self.assertEqual(int(sb_stream["height"]), 1920)
 
     # ------------------------------------------------------------------
-    # 2. Renderizacao shorts-completo (multitrack-hub): 1080x1920, 30 fps, 1 audio AAC
+    # 2. Renderizacao shorts-completo (multitrack-hub): sem --audio, VIDEO MUDO
     # ------------------------------------------------------------------
-    def test_02_shorts_completo_multitrack_hub_one_audio_aac(self) -> None:
+    def test_02_shorts_completo_multitrack_hub_without_audio_is_mute(self) -> None:
         m = self.MTH_MANIFEST
         self.assertEqual(m["tenantId"], MTH_TENANT)
         self.assertEqual(m["preset"], "shorts-completo")
         self.assertTrue(m["guardrails"]["allowAudioTrack"])
-        self.assertEqual(m["audio"]["source"], "anullsrc")
+        self.assertEqual(m["audio"]["source"], "none")
+        self.assertEqual(m["audio"]["audioStream"], 0)
 
         video = m["artifacts"]["video"]
         fp = video["ffprobe"]
         self.assertEqual(fp["width"], 1080)
         self.assertEqual(fp["height"], 1920)
         self.assertEqual(fp["fps"], 30.0)
-        self.assertEqual(fp["audioStreams"], 1)
-        self.assertEqual(fp["audioCodec"], "aac")
+        self.assertEqual(fp["audioStreams"], 0)
+        self.assertIsNone(fp.get("audioCodec"))
         self.assertEqual(fp["codec"], "h264")
         self.assertEqual(fp["pixFmt"], "yuv420p")
         self.assertAlmostEqual(fp["duration"], 30.0, places=1)
@@ -225,6 +227,15 @@ class PresetRunnerTest(unittest.TestCase):
         self.assertEqual(fp["audioStreams"], 1)
         self.assertEqual(fp["audioCodec"], "aac")
         self.assertAlmostEqual(fp["duration"], 30.0, places=1)
+
+    def test_02b_render_command_omits_audio_input_when_none_supplied(self) -> None:
+        command = preset_runner._build_render_command(
+            [("scene.png", 30.0)], "captions.srt", "style", 1080, 1920, 30, 30.0,
+            "veryfast", True, None, "out.mp4",
+        )
+        self.assertEqual(command.count("-i"), 1)
+        self.assertNotIn("anullsrc", command)
+        self.assertIn("-an", command)
 
     # ------------------------------------------------------------------
     # 3. Bloqueio de guardrails (falha ANTES de renderizar)
@@ -365,7 +376,8 @@ class PresetRunnerTest(unittest.TestCase):
         self.assertEqual(manifest["format"]["width"], 1080)
         self.assertEqual(manifest["format"]["height"], 1920)
         self.assertEqual(manifest["format"]["fps"], 30)
-        self.assertEqual(manifest["artifacts"]["video"]["ffprobe"]["audioStreams"], 1)
+        self.assertEqual(manifest["artifacts"]["video"]["ffprobe"]["audioStreams"], 0)
+        self.assertEqual(manifest["audio"]["source"], "none")
 
     # ------------------------------------------------------------------
     # 6. Isolamento de archives e contencao do --archives-dir
