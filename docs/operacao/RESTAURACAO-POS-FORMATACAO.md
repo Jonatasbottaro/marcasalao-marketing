@@ -474,8 +474,9 @@ código; a ponta vigente da `main` deve ser lida por `git ls-remote origin refs/
 Caminho: `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/`.
 O pacote é definido por dois arquivos que devem ser lidos **no momento da cópia**:
 
-- `PACOTE.sha256` — `<sha256>  <bytes>  <caminho relativo>` por arquivo;
-- `inventario-pacote.json` — totais, bytes por seção e `sha256DoManifestoDoPacote`.
+- `PACOTE.sha256` — uma linha por arquivo, no formato `<sha256>  <caminho relativo>  <bytes>`;
+- `inventario-pacote.json` — totais, bytes por seção e `sha256DoManifestoDoPacote` (o sha256 do
+  próprio `PACOTE.sha256`, que é a identidade do pacote).
 
 Conteúdo por seção: `bundles/` (2 bundles Git), `manifestos/` (3 manifestos publicados),
 `originais-cr/` (originais com fim de linha misto: 7 de logs e 2 de dados do Studio),
@@ -493,10 +494,26 @@ sha256sum "<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/PACOTE.sha256"
 
 # 3. no destino, validar todos os arquivos
 cd <destino>/pacote-externo-2026-12-09
-awk '{print $1 "  " $3}' PACOTE.sha256 | sha256sum -c -
+python - <<'PY'
+import hashlib, pathlib
+raiz = pathlib.Path(".")
+falhas = 0
+for linha in (raiz / "PACOTE.sha256").read_text(encoding="utf-8").splitlines():
+    if not linha.strip():
+        continue
+    esquerda, bytes_esperados = linha.rsplit("  ", 1)
+    sha_esperado, caminho = esquerda.rsplit("  ", 1)
+    dados = (raiz / caminho).read_bytes()
+    ok = hashlib.sha256(dados).hexdigest() == sha_esperado and len(dados) == int(bytes_esperados)
+    falhas += 0 if ok else 1
+    print("OK   " if ok else "FALHA", caminho)
+print("falhas:", falhas)
+PY
 ```
 
-Em PowerShell, o equivalente usa `Get-FileHash` arquivo a arquivo contra `PACOTE.sha256`.
+**Não use `awk` nem `cut` com colunas fixas:** 96 dos caminhos do pacote contêm espaços, e o
+manifesto tem o tamanho na **última** coluna. O verificador acima separa da direita para a
+esquerda, que é a única leitura correta desse formato.
 
 ### Bundles Git
 
