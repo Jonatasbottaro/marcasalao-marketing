@@ -1,14 +1,113 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466`
-(merge da PR #56, 2026-12-05T20:58:58Z), conferido por `git fetch --prune` + API do GitHub
-nesta estação em 05/12/2026 (fechamento da I-016F). Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`
+(merge da PR #57, 2026-12-05T23:52:14Z), reconferida por `git ls-remote origin` nesta estação em
+08/12/2026 (missão MKT-BACKUP-01). Bases anteriores deste cabeçalho:
+`8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56, 2026-12-05T20:58:58Z),
 `f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55, 2026-12-05T02:05:11Z),
 `b30e76604f4d03a3e7f11a684b3f258eccc90071` (merge da PR #53, 2026-12-04T19:20:22Z),
 `1e8ef73a2cffad170df147023f4e6bf19f409e2b` (merge da PR #52, 2026-12-04) e
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
+
+## BK-001 — MKT-BACKUP-01: preservação pré-formatação e prova de recuperação (08/12/2026)
+
+Missão de preservação, integração e preparação da estação para formatação. **Nenhuma
+funcionalidade nova foi criada nesta rodada** e **nenhuma automação foi expandida**. Veredito
+da missão: **GO PARCIAL — BACKUP INCOMPLETO**, porque os dados locais essenciais enumerados em
+§K ainda não têm destino independente nomeado pelo titular. O procedimento canônico de
+restauração está em [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md).
+
+1. **Preservação remota comprovada.** Treze refs `backup/*-2026-12-08` foram criadas por
+   plumbing (sem mover HEAD, sem tocar índice do checkout principal) e estão no remoto, lidas
+   por `git ls-remote origin 'refs/heads/backup/*'` em 08/12/2026: `hf004-dirty` `10a905d`,
+   `i001-pr40-dirty` `8e49eec`, `i006-rec41` `0899ac7`, `i041-index` `faa5732`,
+   `main-dirty` `3e07a26`, `n003-dirty` `73ee588`, `n003-head` `66ce21b`, `orphan-i008`
+   `f325ab1`, `orphan-i009` `84256f1`, `pre-format` `09f1038` (2.572 arquivos de evidência +
+   dangling), `qoder-continuity` `fef4875`, `r42-dirty` `635467f`, `sim-i006-compat`
+   `7c07539`. A integridade do repositório foi reconfirmada nesta rodada com
+   `git fsck --connectivity-only --dangling` (rc **0**, 0 links quebrados, 0 objetos
+   faltando, 71 dangling) e a presença local de cada tip publicado conferida por
+   `git cat-file -e <sha>^{commit}` — **0 ausentes**. Manifesto legível por máquina com esses
+   dados:
+   `<RAIZ>/.workspace/logs/pre-format-backup/05-MANIFESTO-PRESERVACAO.json`.
+2. **Auditoria de branches locais (resposta à Etapa Z).** **47** branches locais classificadas
+   contra `git ls-remote --refs origin refs/heads/*`: **37 em sincronia**; **2 com remoto à
+   frente** (`docs/i006-consolidacao`,
+   `main` — local ancestral, nada a preservar); **1 divergente** (`codex/n003-operational-readiness`
+   local `66ce21b` vs remoto `6401bf3` — o tip local está publicado como
+   `backup/n003-head-2026-12-08`); **4 locais-only ancestrais da `main`**; **3 locais-only com
+   commits exclusivos** (`integration/i006-pr41-reconcile` `0899ac7`,
+   `integration/r42-consolidation` `1b2cdbe`, `sim/i006-compat` `7c07539`) cujos **tips são
+   byte-idênticos a refs já publicadas no remoto** (verificadas por igualdade de SHA, não por
+   nome) — conteúdo preservado, nomes não.
+   **Nenhum commit relevante existe exclusivamente nesta estação.**
+3. **Automação parada antes da captura.** Os dois jobs agendados do projeto estão
+   `enabled: false` com `pauseReason: manual`, e nenhuma porta de Studio estava em escuta no
+   momento da medição (Gate G01). Portanto nenhuma automação escreve arquivos do projeto depois
+   da captura.
+4. **Prova de recuperação a partir do remoto (clone limpo, área isolada).** Em
+   `<RAIZ>/.workspace/clones/recuperacao-w` (clone novo da `main`, HEAD `6568f5fe…`):
+   - `python tools/run_tests.py --smoke --json` **sem FFmpeg** → exit **1**: 461 testes, 453
+     aprovados, 0 falhas, **3 erros**, 5 pulados, 99,96 s. Os três erros nomeados são
+     `test_no_audio_injection`, `test_overlay_fade_window` e
+     `test_comando_clean_sem_audio_e_sem_legenda` (todos em `test_build_video`), com
+     `build_video.DeliveryError: ffmpeg nao encontrado no PATH` em
+     `tools/build_video.py:46` chamado por `tools/render_local.py:660` — defeito de ambiente,
+     não de código.
+   - FFmpeg/ffprobe portátil instalado em `<RAIZ>/.workspace/tools/ffmpeg` (gyan.dev
+     9.1-essentials) → `python tools/video_studio.py --check --json` continua `ready: false`
+     por falta dos builds (`platformBuild`, `frontendBuild`).
+   - `npm ci && npm run build` em `platform/` e em `tools/studio/frontend/` (exit 0, 145
+     arquivos em `platform/dist/src` ~11 s; `dist/assets` ~16 s) → `--check` **`ready: true`**
+     e smoke **exit 0**: 461 testes, **458 aprovados, 0 falhas, 0 erros, 3 pulados**, 107,149 s.
+   - Partição medida do runner nesta base: **smoke 30 / fast 34 / render 25** módulos. O runner
+     devolve código ≠ 0 quando há erro (confirmado no passo A) — requisito §24 atendido com
+     medição, não com presunção.
+5. **Integração documental (Etapa R item 1).** Extraiu-se da branch experimental
+   `feat/hf-first-01-studio-functional` (`f60a960`, **sem PR aberta**) apenas três documentos
+   de direção, um arquivo por vez (`git checkout <ref> -- <path>`):
+   [../INICIO-AQUI.md](../INICIO-AQUI.md),
+   [../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md)
+   e [../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md).
+   Os 13 `planejamento/R42-*.md` dessa branch **não** foram integrados: descrevem código que
+   ainda não está na `main`. Os arquivos de código da branch permanecem preservados na própria
+   ref remota, sem merge.
+6. **Trabalho não integrado, preservado e pendente de decisão.** `feat/r42-presets-comerciais`
+   (`1b2cdbe`, +50 commits sobre a `main`, 0 atrás — conferido por `git rev-list --count`),
+   `feat/hf-first-01-studio-functional` (`f60a960`), as PRs Draft abertas **#58** (R4 primeira
+   campanha) e **#59** (R4.1 candidato C, empilhada na #58), além de #51, #43, #44, #45, #34,
+   #35, #31 e #1. Nada disso é homologado; nada foi mesclado por esta missão além do que cumpriu
+   os gates documentais.
+7. **Pendência formal (não omitir).** O bundle `git bundle create` de 2026-12-08
+   (117.120.269 B, sha256 `982ec59e987a85fa3fb5c7ec1fb458d9521f32096db7dca0ed9745a9ceaecb96`,
+   175 refs, `git bundle verify` = ok) e os volumes locais abaixo existem **somente neste
+   computador**:
+
+   | Item | Tamanho | Estado |
+   | --- | --- | --- |
+   | Bundle de preservação | 117.120.269 B | `PENDENTE DE BACKUP EXTERNO` |
+   | Logs `.log`/`.err`/`.dmp` de rodadas anteriores | 51.840.547 / 321.073 / 1.013.632 B | descartável com autorização; não versionado |
+   | `.workspace/tools/` (ferramentas portáteis) | ~1,86 GB | reinstalável (procedimento publicado) |
+   | `.workspace/clones/salao02` | ~2,61 GB | reobtenível do remoto de origem |
+   | `.workspace/tmp/` | ~2,10 GB | transitório |
+
+   O titular não nomeou destino externo; por regra da missão, **não se declara a estação pronta
+   para formatação** enquanto isso permanecer assim.
+8. **Correções de registro feitas nesta rodada.** Afirmativas herdadas de rodadas anteriores
+   estavam erradas e foram corrigidas por medição: (a) `scripts/hf.sh` e
+   `scripts/hf-project.sh` **existem** em `renderers/hyperframes/scripts/`; (b)
+   `tools/station_snapshot.py`, `restore-station.py`, `migrate-station.py` e um
+   `requirements.txt` da raiz **não existem** em disco nem em nenhuma ref; (c) o artefato
+   `.workspace/tmp/mktbackup/clone-smoke.json` é de **procedência desconhecida** (schema
+   `by_category`, stack de pytest, interprete `.workbuddy`, linha `video_studio.py:4132` que não
+   corresponde ao arquivo desta base) e foi **desclassificado** como evidência — a prova
+   atribuível desta estação é `prova-w/` e `prova-x/` no mesmo diretório.
+9. **Limites desta medição.** Os 4 passos de setup foram executados no clone isolado; a `main`
+   local do checkout principal continua **atrasada** e **suja** por decisão de estação
+   (registrado em rodadas anteriores), e não foi atualizada nem limpa por esta missão. Render
+   real de campanha não foi executado aqui; o gate de render continua o runbook Windows.
 
 ## I-016F — integração da PR #56 e encerramento de ambiente (05/12/2026)
 
