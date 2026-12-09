@@ -1296,7 +1296,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "youtube",
@@ -1388,7 +1388,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "youtube",
@@ -1480,7 +1480,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "instagram",
@@ -1572,7 +1572,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "instagram",
@@ -1664,7 +1664,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "facebook",
@@ -1756,7 +1756,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "facebook",
@@ -2399,7 +2399,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "youtube",
@@ -2537,7 +2537,7 @@
       "audioPolicy": {
         "allowAudioTrack": false,
         "requireExternalNarration": true,
-        "requireSrt": true,
+        "requireSrt": false,
         "ffmpegFlag": "-an"
       },
       "canal": "instagram",
