@@ -1,5 +1,36 @@
 # Handoff: retomar o projeto
 
+## BK-002 — MKT-BACKUP-01B: estado final e o que ainda depende do titular (09/12/2026)
+
+- **Base:** `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61,
+  2026-12-09T03:50:59Z), lida por `git ls-remote origin` e reconferida em clone limpo. Esta
+  rodada integrou **documentação** (9 arquivos, +750/−16); nenhum código entrou na `main`.
+- **No GitHub (prova, não presunção):** 14 refs `backup/*-2026-12-08`; a branch
+  `docs/restauracao-pos-formatacao-2026-12-08` (mesclada); as branches de trabalho preservadas
+  `feat/hf-first-01-studio-functional` (`f60a960`), `feat/r42-presets-comerciais` (`1b2cdbe`),
+  `feat/r4-primeira-campanha-piloto` (#58 Draft), `feat/r41-refinamento-motion-comercial`
+  (#59 Draft), `codex/*` e `docs/*`. As 6 branches locais sem remoto têm seus SHAs contidos em
+  refs remotas — **nenhum commit existe só nesta estação**.
+- **Recuperação comprovada em clone limpo:** `git clone` com `core.longpaths=true` e
+  `core.autocrlf=true` → `npm ci && npm run build` em `platform/` e `tools/studio/frontend/` →
+  FFmpeg no PATH → `python tools/video_studio.py --check --json` **`ready: true`** e
+  `python tools/run_tests.py --smoke --json` **exit 0** (461 testes, 458 aprovados, 0 falhas,
+  0 erros, 3 pulados, 107,149 s). Sem os builds e sem FFmpeg, o mesmo clone devolve `ready: false`
+  e 3 erros nomeados.
+- **O que NÃO está no GitHub:** o pacote externo
+  `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/` (bundles, manifestos, originais com fim
+  de linha misto, `tmp` essencial, logs e archives não publicados, evidências e scripts). Ele
+  existe **apenas nesta máquina**. Nenhum destino externo foi autorizado.
+- **Veredito:** **GO PARCIAL — BACKUP INCOMPLETO**. A formatação continua sendo decisão do
+  titular e **não** faz parte desta missão.
+- **O que ler primeiro numa máquina nova:**
+  [../INICIO-AQUI.md](../INICIO-AQUI.md) → [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md)
+  → [MKT-BACKUP-01](../operacao/MKT-BACKUP-01/README.md) → este arquivo →
+  [ESTADO-ATUAL.md](ESTADO-ATUAL.md) seção BK-002.
+- **Handoff não é autorização:** publicação, agendamento, deploy, merge de código não homologado,
+  exclusão de branches/worktrees, reativação de automações e formatação continuam dependendo de
+  autorização específica.
+
 ## BK-001 — MKT-BACKUP-01: o que está protegido e o que depende do titular (08/12/2026)
 
 - **Base:** `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57,

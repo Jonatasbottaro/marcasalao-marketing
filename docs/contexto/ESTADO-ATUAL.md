@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27`
-(merge da PR #57, 2026-12-05T23:52:14Z), reconferida por `git ls-remote origin` nesta estação em
-08/12/2026 (missão MKT-BACKUP-01). Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99`
+(merge da PR #61, 2026-12-09T03:50:59Z), reconferida por `git ls-remote origin` nesta estação em
+09/12/2026 (missão MKT-BACKUP-01B). Bases anteriores deste cabeçalho:
+`6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57, 2026-12-05T23:52:14Z),
 `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56, 2026-12-05T20:58:58Z),
 `f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55, 2026-12-05T02:05:11Z),
 `b30e76604f4d03a3e7f11a684b3f258eccc90071` (merge da PR #53, 2026-12-04T19:20:22Z),
@@ -10,6 +11,72 @@ Base verificada deste cabeçalho: `origin/main` @ `6568f5fea6ce06ee35d98abaf50d9
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
+
+## BK-002 — MKT-BACKUP-01B: consolidação final, pacote externo e decisão de formatação (09/12/2026)
+
+Continuação da BK-001. **Nenhuma funcionalidade nova, nenhuma automação reativada, nenhuma
+publicação de campanha, nenhuma formatação.** O que mudou nesta rodada: a documentação de
+restauração e a direção HF-FIRST-01 entraram na `main` (PR #61), o pacote externo foi montado e
+medido, e a decisão de formatação foi reavaliada com evidência.
+
+1. **`main` final desta rodada: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99`** — merge da PR #61 em
+   2026-12-09T03:50:59Z, 2 pais, **árvore do merge idêntica à da head** `eafbf7eb…`. Diff
+   `6568f5fe..b8156c7b`: 9 arquivos, +750/−16, **exclusivamente documentação**. Conferido no clone
+   de recuperação (`.workspace/clones/recuperacao-w`), não no checkout original.
+2. **Branches de preservação: 14 refs `backup/*`** (correção: o checkpoint informava 12 e uma
+   medição intermediária registrou 13, antes da publicação de `backup/studio-restante-2026-12-08`).
+   Todas lidas por `git ls-remote` e idênticas às locais: `hf004-dirty` `10a905d`,
+   `i001-pr40-dirty` `8e49eec`, `i006-rec41` `0899ac7`, `i041-index` `faa5732`,
+   `main-dirty` `3e07a26`, `n003-dirty` `73ee588`, `n003-head` `66ce21b`, `orphan-i008` `f325ab1`,
+   `orphan-i009` `84256f1`, `pre-format` `09f1038`, `qoder-continuity` `fef4875`,
+   `r42-dirty` `635467f`, `sim-i006-compat` `7c07539`, `studio-restante` `4061ba6`.
+3. **Trabalho integrado nesta rodada:** apenas documentação — `docs/INICIO-AQUI.md`,
+   `docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md`,
+   `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md`,
+   `docs/operacao/RESTAURACAO-POS-FORMATACAO.md`, `docs/README.md`, `docs/contexto/*` e
+   `docs/governanca/MAPA-DOCUMENTAL.md`. **Nenhum código foi integrado.** Os três documentos da
+   HF-FIRST-01 têm blob **idêntico** ao da branch `feat/hf-first-01-studio-functional`: não há
+   segunda integração a fazer.
+4. **Trabalho preservado sem merge** (`PRESERVADO_BRANCH_REMOTA`), medido por blob contra a
+   `main`: `feat/hf-first-01-studio-functional` `f60a960` (170 arquivos exclusivos, 65 commits),
+   `feat/r42-presets-comerciais` `1b2cdbe` (162 arquivos, 50 commits),
+   `feat/r4-primeira-campanha-piloto` `eb9c826` (41 arquivos, PR #58 Draft),
+   `feat/r41-refinamento-motion-comercial` `de12835` (83 arquivos, PR #59 Draft),
+   `codex/n004-campaign-readiness` `a24ec84` (72), `codex/ns001-v29-controlled-production`
+   `4482124` (78), `codex/ns001-v291-visual-refinement` `ea9e226` (84),
+   `codex/operacao-resultado-24` `2bb1414` (214, PR #34 com CI vermelho),
+   `codex/operacao-resultado-26` `3cf2fdc` (214, PR #35 com CI vermelho),
+   `docs/future-reanimate-001` `6f60874` (22), `docs/handoff-pos-merge-pr29` `675e2c4` (215) e
+   `codex/ai-memory-integration` `ed43716` (177, PR #1 Draft).
+5. **Estado das funcionalidades:** Video Studio `ready: true` **depois** de `npm ci && npm run
+   build` em `platform/` e `tools/studio/frontend/` e de FFmpeg no PATH (sem isso, `ready: false`
+   e 3 erros nomeados). Runtime HyperFrames **ausente** na estação. R4 e R4.1 seguem em avaliação
+   humana. R4.2 (Fases A–M e N.1–N.3 concluídas; N.4 e N.5 em `awaiting_validation`) **não**
+   integrada. PRs #34 e #35 com CI vermelho, não mescladas. Nenhuma campanha foi publicada.
+6. **Procedimento de recuperação:** `git clone` com `core.longpaths=true` e `core.autocrlf=true`
+   (ambos obrigatórios por medição), `git fetch origin '+refs/heads/*:refs/remotes/origin/*'`,
+   builds de `platform/` e `tools/studio/frontend/`, FFmpeg no PATH, sobreposição de
+   `preservacao/2026-12-08/studio-restante/` sobre `.workspace/studio/`, e conferência por
+   `MANIFESTO.sha256`. Guia completo: [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md).
+7. **Dependências e variáveis:** Node (declarado `>=22 <25`; a estação usou 26.13.1), Python
+   3.15.2, FFmpeg/FFprobe, HyperFrames `0.9.103`. Variáveis por nome, **sem valores**:
+   `STUDIO_CREDENTIAL_BACKEND`, `STUDIO_CREDENTIAL_STORE_PATH`, `STUDIO_LLM_ENABLED`,
+   `STUDIO_LLM_ENDPOINT`, `STUDIO_LLM_MODEL`, `STUDIO_LLM_TEMPERATURE`, `STUDIO_LLM_TIMEOUT_SEC`,
+   `STUDIO_MCP_PORT`, `STUDIO_QUEUE_DB_PATH`.
+8. **Pacote externo:** `<RAIZ>/.workspace/archives/pacote-externo-2026-12-09/`, definido por
+   `PACOTE.sha256` e `inventario-pacote.json`. Conteúdo: 2 bundles Git, 3 manifestos publicados,
+   originais com fim de linha misto (7 de logs + 2 do Studio), `tmp` essencial, logs e archives
+   não publicados, evidências e scripts. **Nenhum destino externo foi autorizado pelo titular**:
+   enquanto o pacote não for copiado e conferido fora desta máquina, o veredito permanece
+   **GO PARCIAL — BACKUP INCOMPLETO**.
+9. **Decisões que dependem do titular:** (a) destino externo do pacote; (b) endereços de e-mail
+   pessoais publicados em `origin/main` (5 endereços, 14 ocorrências, 9 arquivos) e o e-mail do
+   próprio titular nas duas branches de preservação (500 ocorrências); (c) deploy key com
+   permissão de escrita (`Hermes vps 02`); (d) ausência de *required status checks* e de
+   *required reviews* em `main` — a disciplina de CI hoje é manual.
+10. **Próxima missão de desenvolvimento:** HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no
+    Studio), conforme [../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md](../planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md).
+    Não reativar automações como prioridade.
 
 ## BK-001 — MKT-BACKUP-01: preservação pré-formatação e prova de recuperação (08/12/2026)
 
