@@ -13,6 +13,8 @@ permanecem em `<RAIZ>/.workspace/logs/pre-format-backup/` e no pacote externo.
 | `09-RESULTADOS-TESTES.md` | CI, prova de recuperação em clone limpo, manifestos e bundles |
 | `10-VERIFICACAO-RECUPERACAO.md` | recuperação medida em clone independente, antes e depois do merge |
 | `11-PENDENCIAS-FORMATACAO.md` | bloqueios, decisões do titular e auditoria de perda |
+| `12-RELATORIO-FINAL-MKT-BACKUP-01B.md` | relatório final da rodada B: integrações, preservação, restauração, segurança e parecer de formatação |
+| `backup-state.json` | estado consolidado legível por máquina (refs, hashes, bundles, pacote, gates) |
 
 Contexto: [../RESTAURACAO-POS-FORMATACAO.md](../RESTAURACAO-POS-FORMATACAO.md),
 [../../contexto/ESTADO-ATUAL.md](../../contexto/ESTADO-ATUAL.md) (seção BK-002) e
