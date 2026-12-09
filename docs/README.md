@@ -5,9 +5,10 @@ IDE ou agente. Ele não substitui as fontes canônicas: aponta para elas. Regras
 continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
 
 - **Base verificada deste índice:** branch `main`, commit
-  `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (2026-12-05 23:52Z, merge da PR #57). Consolidação
+  `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (2026-12-09 03:50Z, merge da PR #61). Consolidação
   documental da integração em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md). Bases
-  anteriores deste índice: `402670164d54` (2026-12-03, merge da PR #49), `f07c1c9a`
+  anteriores deste índice: `6568f5fea6ce` (2026-12-05, merge da PR #57), `402670164d54`
+  (2026-12-03, merge da PR #49), `f07c1c9a`
   (2026-12-01, merge da PR #38) e `05ca7fa` (2026-11-22, registrada em
   [auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md](auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md)).
 - **Integrações de 03–05/12/2026 (#41, #50, #52–#57):** sete PRs entraram na `main` depois da
@@ -24,6 +25,13 @@ continuam em [AGENTS.md](../AGENTS.md); este índice organiza o resto.
   trabalhos e prova de recuperação) em
   [operacao/RESTAURACAO-POS-FORMATACAO.md](operacao/RESTAURACAO-POS-FORMATACAO.md). Nenhuma
   dessas páginas autoriza publicar, agendar, implantar ou formatar.
+- **Consolidação final da preservação (MKT-BACKUP-01B, 09/12/2026):** dossiê da missão em
+  [operacao/MKT-BACKUP-01/README.md](operacao/MKT-BACKUP-01/README.md) — segurança, commits e
+  pushes, pull requests e merges, resultados de testes, verificação de recuperação e pendências
+  de formatação. Fila vigente: seção **BK-002** de
+  [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md). Veredito registrado:
+  **GO PARCIAL — BACKUP INCOMPLETO**; o pacote externo ainda depende de cópia para destino
+  autorizado pelo titular.
 - **Integração da pilha HyperFrames (01/12/2026):** as PRs #36, #37 e #38 foram **mescladas**
   na `main` nos merge commits `3235d838`, `a9b49a43` e `f07c1c9a`. Os adendos abaixo, escritos
   antes da integração, descrevem o estado de suas branches e **não** o estado da `main`: onde
@@ -141,6 +149,7 @@ Fontes: [../platform/README.md](../platform/README.md) e
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
 | Operação do Studio (CLI + painel + ZIP) | [../tools/produce/README.md](../tools/produce/README.md) | Inclui multiformato, cortes, Motion, biblioteca |
 | Restauração da estação após formatação | [operacao/RESTAURACAO-POS-FORMATACAO.md](operacao/RESTAURACAO-POS-FORMATACAO.md) | Caminhos portáveis por `<RAIZ>`; prova de recuperação feita em clone limpo; não autoriza formatar |
+| Dossiê da missão de preservação (MKT-BACKUP-01/01B) | [operacao/MKT-BACKUP-01/README.md](operacao/MKT-BACKUP-01/README.md) | Relatórios sanitizados; evidências brutas permanecem em `<RAIZ>/.workspace/logs/pre-format-backup/` |
 | Execução Windows do HyperFrames/Studio (procedimento validado) | [operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md](operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md) | Sessão desktop interativa obrigatória para render; diagnóstico Chrome/bash; contextos não interativos não homologados |
 | Fechamento das homologações I-015/I-016 (I-016F) | [auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md](auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md) | Render real comprovado, patch env.sh redundante, riscos R1–R7; evidências brutas locais em `.workspace/` |
 | Render local / adaptador / determinismo | [../tools/render/README.md](../tools/render/README.md) | Limites de determinismo documentados lá |

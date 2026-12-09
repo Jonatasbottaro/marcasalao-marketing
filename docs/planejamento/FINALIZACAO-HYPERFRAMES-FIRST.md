@@ -1,6 +1,9 @@
 # Plano de finalização — HyperFrames First
 
-08/12/2026. Base consultada: main 6568f5fea6ce06ee35d98abaf50d990f2cf5ce27, comparação da R4.2: +50 commits, 0 atrás. Fonte normativa: [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Estado abaixo é diagnóstico documental/remoto, não nova execução local.
+08/12/2026, base e comparações reconferidas em 09/12/2026. Base consultada: main `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61); comparação da R4.2: +50 commits exclusivos, 2 atrás. Fonte normativa: [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Estado abaixo é diagnóstico documental/remoto, não nova execução local.
+
+## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
+Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
 ## Inventário preliminar
 | Área | Decisão | Evidência / condição |
