@@ -573,6 +573,7 @@ function applyOpenedWork(data) {
     renderVideoDeliveryPayload('#m-delivery-output', data.deliveries.motion, p.motionDeliveryDir, 'motion');
   }
   renderReviewPanel(data.review || null, data.packageDelivery || null);
+  if (typeof renderGuidedMode === 'function') renderGuidedMode();
   loadWorks().catch(() => {});
 }
 
@@ -588,6 +589,7 @@ async function createWork() {
   try {
     const data = await post('/api/works/create', {
       id, name: name || id, project, template, renderer: rendererConfigFromControls(),
+      productionMode: homeEl('#work-mode')?.value || 'guided',
     });
     applyOpenedWork(data);
     setMode('video');

@@ -117,6 +117,13 @@
             <option value="blank">Trabalho em branco com estrutura e mídia inicial</option>
           </select>
         </label>
+        <label>Modo de produção
+          <select id="work-mode">
+            <option value="guided" selected>Guiado (passo a passo)</option>
+            <option value="advanced">Avançado (Studio completo)</option>
+            <option value="ai-creative" disabled>Criativo IA (indisponível sem STUDIO_LLM_* nesta estação)</option>
+          </select>
+        </label>
         <button id="btn-create-work">Criar e abrir trabalho</button>
       </div>
       <p id="work-paths-preview" class="muted"></p>
@@ -467,6 +474,13 @@
 
   <!-- ================= Planejamento ================= -->
   <div id="mode-planning" hidden>
+    <section id="sec-guided" hidden>
+      <h2>Modo guiado — produzir passo a passo</h2>
+      <p class="muted">Roteiro sobre as seções existentes do Studio (sem motor ou persistência paralelos). Siga as etapas; o estado abaixo reflete o trabalho aberto.</p>
+      <ol id="guided-steps" class="guided-steps"></ol>
+      <p id="guided-note" class="muted"></p>
+    </section>
+
     <section>
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -1059,6 +1073,7 @@
   <script src="/static/planning.js"></script>
   <script src="/static/media.js"></script>
   <script src="/static/presets.js"></script>
+  <script src="/static/guided.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>

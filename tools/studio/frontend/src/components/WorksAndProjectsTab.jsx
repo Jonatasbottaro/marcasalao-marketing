@@ -84,6 +84,7 @@ export function WorksAndProjectsTab() {
   const [workId, setWorkId] = useState('');
   const [workProject, setWorkProject] = useState('');
   const [workTemplate, setWorkTemplate] = useState('marca-salao');
+  const [workMode, setWorkMode] = useState('guided');
   const [createWorkBusy, setCreateWorkBusy] = useState(false);
   const [createWorkError, setCreateWorkError] = useState('');
 
@@ -245,6 +246,7 @@ export function WorksAndProjectsTab() {
         name,
         project: workProject,
         template: workTemplate,
+        productionMode: workMode,
       });
       const bridge = getStudioBridge();
       bridge?.applyOpenedWork?.(data);
@@ -611,6 +613,19 @@ export function WorksAndProjectsTab() {
                       </option>
                     );
                   })}
+                </select>
+              </label>
+              <label className="astryx-select-field">
+                <span className="astryx-select-label">Modo de produção</span>
+                <select
+                  id="work-mode"
+                  className="astryx-native-select"
+                  value={workMode}
+                  onChange={(e) => setWorkMode(e.target.value)}
+                >
+                  <option value="guided">Guiado (passo a passo)</option>
+                  <option value="advanced">Avançado (Studio completo)</option>
+                  <option value="ai-creative" disabled>Criativo IA (indisponível sem STUDIO_LLM_* nesta estação)</option>
                 </select>
               </label>
             </div>

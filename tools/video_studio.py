@@ -792,6 +792,34 @@ def _normalize_captions_mode(value, default='burned'):
     return normalized if normalized in VALID_CAPTIONS_MODES else default
 
 
+# Modo de producao do trabalho (HF-FIRST-01B): 'guided' e a jornada orientada
+# do painel; 'advanced' e o Studio completo atual; 'ai-creative' fica reservado
+# ao modo criativo com IA e so e aceito quando o LLM local esta habilitado por
+# variaveis STUDIO_LLM_* (mesma fonte de llm_adapter). Trabalhos antigos sem o
+# campo leem como 'advanced' (compatibilidade, sem migracao destrutiva).
+VALID_PRODUCTION_MODES = ('guided', 'advanced', 'ai-creative')
+DEFAULT_PRODUCTION_MODE = 'advanced'
+
+
+def _production_mode_of(work):
+    mode = str((work or {}).get('productionMode') or '').strip().lower()
+    return mode if mode in VALID_PRODUCTION_MODES else DEFAULT_PRODUCTION_MODE
+
+
+def _normalize_production_mode(value, default=DEFAULT_PRODUCTION_MODE):
+    normalized = str(value or '').strip().lower()
+    if not normalized:
+        return default if default in VALID_PRODUCTION_MODES else DEFAULT_PRODUCTION_MODE
+    if normalized not in VALID_PRODUCTION_MODES:
+        raise ValueError(
+            f"modo de producao invalido: {value!r}; use guided, advanced ou ai-creative")
+    if normalized == 'ai-creative' and not llm_adapter._env_override_defaults().get('enabled'):
+        raise ValueError(
+            'modo criativo IA indisponivel nesta estacao: defina STUDIO_LLM_ENABLED=1 '
+            'e STUDIO_LLM_ENDPOINT (o modo guiado nao exige IA)')
+    return normalized
+
+
 # Selecao explicita de motor de render por trabalho (MKT-VIDEO-003):
 # 'ffmpeg' e o legado (produce_video); 'hyperframes' aciona o adaptador HF-001
 # na fila. Trabalho novo sem escolha explicita segue o motor preferencial da
@@ -1723,6 +1751,7 @@ class Studio:
             except (OSError, ValueError):
                 continue
             paths = work.get('paths', {})
+            work['productionMode'] = _production_mode_of(work)
             work_id = work.get('id') or entry
             work['summary'] = self._delivery_badge_summary(
                 paths.get('videoDeliveryDir', f'.workspace/studio/works/{entry}/deliveries/video'),
@@ -1743,6 +1772,8 @@ class Studio:
     def create_work(self, body):
         if not isinstance(body, dict):
             raise ValueError('dados do trabalho invalidos')
+        # valida o modo antes de qualquer efeito colateral (projeto/midia/rascunhos)
+        _normalize_production_mode(body.get('productionMode'))
         work_id = (body.get('id') or '').strip()
         paths = self.work_paths(work_id)
         work_abs = self.confine_workspace(paths['workFile'])
@@ -2077,6 +2108,7 @@ class Studio:
             'tenantId': tenant_id,
             'autoPublish': False,
             'captionsMode': _normalize_captions_mode(body.get('captionsMode')),
+            'productionMode': _normalize_production_mode(body.get('productionMode')),
             'renderer': renderer_config,
             'brand': {
                 'brandName': brand['brandName'],
@@ -2127,7 +2159,7 @@ class Studio:
         with open(fs(work_abs), 'r', encoding='utf-8') as handle:
             work = json.load(handle)
         wpaths = studio_review.merged_work_paths(self, work_id, work)
-        work_view = {**work, 'paths': wpaths}
+        work_view = {**work, 'paths': wpaths, 'productionMode': _production_mode_of(work)}
         video_req = self._load_json(wpaths['videoDraft'])
         carousel_req = self._load_json(wpaths['carouselDraft'])
         motion_plan = self._load_json(wpaths['motionPlan'])
@@ -2192,6 +2224,10 @@ class Studio:
         if 'captionsMode' in body:
             work['captionsMode'] = _normalize_captions_mode(
                 body.get('captionsMode'), work.get('captionsMode') or 'burned')
+
+        if 'productionMode' in body:
+            work['productionMode'] = _normalize_production_mode(
+                body.get('productionMode'), _production_mode_of(work))
 
         if 'renderer' in body:
             current_renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {'adapter': DEFAULT_RENDERER_ADAPTER}
