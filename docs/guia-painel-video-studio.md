@@ -23,6 +23,7 @@ O painel mostra "Ambiente pronto ✓" quando o FFmpeg local e as dependências e
 2. **Criar uma campanha (trabalho).** Em "Trabalhos & Projetos", use "Demonstração guiada" para ver o fluxo
    completo em 1 clique, "Criar a partir de modelo" para o seu conteúdo, ou "Reabrir" um trabalho existente.
    Cada trabalho é persistente: feche e reabra sem perder rascunhos, mídias e entregas.
+   Ao criar, escolha o **modo de produção**: *Guiado* (roteiro passo a passo sobre as seções existentes — projeto, briefing, formato/preset, cenas, preview, validação, exportar, salvar/reabrir) ou *Avançado* (Studio completo). *Criativo IA* aparece como indisponível enquanto `STUDIO_LLM_*` não estiver configurado nesta estação; o guiado funciona sem credenciais de IA.
 3. **Criar ou importar imagens** (aba **Mídias**), escolhendo o formato/destino primeiro:
    - **Vídeo/Reel** vertical 9:16 (1080×1920); **Carrossel/Imagem** quadrado 1:1 (1080×1080) e retrato 4:5 (1080×1350).
    - **Importação manual** (não exige chave): gere a arte em ferramenta autorizada e importe o arquivo.

@@ -12,6 +12,57 @@ Base verificada deste cabeçalho: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad3
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-01A/B — presets integrados e modo guiado na branch de continuidade (10/12/2026)
+
+Base: `origin/main` @ `b6b1110c` (merge da PR #63). Trabalho na branch
+`feat/hf-first-01-continuacao` (worktree isolada), **não integrado à `main`** e sem
+PR aberta nesta rodada. A PR #64 (fechamento BK-002, head `7482c4c`, somente docs,
+6 checks `success` + `CodeRabbit` **skipped** — bot externo, não é gate de workflow)
+segue aberta aguardando decisão do titular; o checkout principal sujo com o mesmo
+conteúdo BK-002 foi preservado sem alterações.
+
+**Rastreabilidade da recuperação (Fase A):** `feat/hf-first-01-studio-functional`
+contém integralmente `feat/r42-presets-comerciais` (merge-base = ponta da R4.2).
+Integração seletiva por cherry-pick de 14 commits funcionais da R4.2 + `9843e06f` da
+HF-FIRST-01, preservando autoria: contrato de preset e esquemas, preset
+`pc-saas-product-showcase` (composição-fixture e `.gitattributes`), parametrização,
+integridade, catálogo, integração ao Studio, persistência/reabertura, congelamento
+do motor na fila e testes/provas correspondentes. **Deliberadamente excluídos:** os
+13 commits de campanha R4/R4.1 (pacote `r4-agenda-por-profissional`, composição
+`r41-candidato-c`, hash correspondente no guardrails do tenant) — trilha própria nas
+PRs #58/#59 — e os commits só de documentação de fases R42 não absorvidos como
+contrato (permanecem nas branches de origem, preservadas). Ajustes próprios da
+integração: classificação de `test_studio_hyperframes_ui` nas faixas (nunca registrada
+na origem) e alinhamento do teste de integridade ao escopo sem a campanha R4.1
+(allowlist do tenant volta às 4 aprovações da `main`; o pin do `pc-saas` permanece
+integral). Diff da branch contra a `main`: nenhum caminho `r4-agenda*`/`r41-candidato-c`.
+
+**Modo guiado (Fase B):** campo `productionMode` no trabalho (`guided`/`advanced`/
+`ai-creative`), default `advanced` para compatibilidade (trabalhos antigos sem o
+campo leem como avançado, sem migração). `ai-creative` só é aceito com
+`STUDIO_LLM_ENABLED` habilitado via `llm_adapter`; a UI oferece Guiado e Avançado e
+mostra Criativo IA como indisponível sem `STUDIO_LLM_*`. O painel guiado
+(`tools/studio/guided.js`) é uma sequência sobre as seções/ações existentes
+(projeto → briefing → formato/preset → cenas → preview → validação → exportar →
+salvar/reabrir), sem motor, persistência ou preview paralelos; preview indisponível
+é dito como indisponível. **Correção D5:** o plano de lote normaliza
+`selectedByDefault` para no máximo um destino por (trabalho, perfil), com
+`hyperframes` prevalecendo; escolha explícita do usuário não é afetada.
+
+**Evidência medida nesta estação (por commit; suítes completas no SHA final da
+branch):** platform `npm test` 1131 aprovados/0 falhas/7 skipped (nomes dos skips não
+exportados pelo runner do Node); suítes Python dirigidas de presets/fila/contratos/
+readiness e do modo guiado verdes; provas `ci_studio_presets_proof` e
+`ci_studio_preset_reopen_proof` OK via HTTP. A prova `ci_studio_preset_reuse_proof`
+depende dos assets da campanha R4.1 (excluída) e não foi executada neste escopo —
+permanece na branch de origem. **Skip identificado do smoke:** `StudioNativeProjectTest.test_inventory_rejects_escape_absolute_and_symlink`
+(`tools/tests/test_video_studio.py`), `WinError 1314` — esta estação não tem o
+privilégio de symlink; o ramo de escape por symlink não é exercitado aqui (não conta
+como aprovado). **Render real não executado** nesta missão (exige autorização
+específica e sessão desktop interativa): gate audiovisual pendente. Homologação
+visual em navegador não executada (Playwright Python ausente nesta estação);
+verificação foi build do frontend + `node --check` + testes de UI existentes.
+
 ## BK-002 — MKT-BACKUP-01B: consolidação final, pacote externo e decisão de formatação (09/12/2026)
 
 Continuação da BK-001. **Nenhuma funcionalidade nova, nenhuma automação reativada, nenhuma

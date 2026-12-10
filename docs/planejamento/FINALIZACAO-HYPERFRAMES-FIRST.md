@@ -5,6 +5,10 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 10/12/2026 (HF-FIRST-01A/B)
+
+Implementado **em branch** `feat/hf-first-01-continuacao` (base `main@b6b1110c`), ainda **não integrado nem homologado**: presets comerciais da R4.2 integrados por cherry-pick seletivo (sem a campanha R4/R4.1, que segue nas PRs #58/#59) e modo **guiado** funcional sobre o Studio existente (contrato `productionMode`, painel passo a passo reaproveitando planejamento/preset/cenas/preview/validação/exportação/persistência). O modo Criativo IA **não** foi implementado (exige `STUDIO_LLM_*`); o Avançado é o Studio atual. Conferir a seção HF-FIRST-01A/B em [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) para evidências, gates pendentes (render real autorizado, navegador) e rastreabilidade por commit. Esta nota não altera o diagnóstico de 09/12 acima.
+
 ## Inventário preliminar
 | Área | Decisão | Evidência / condição |
 |---|---|---|

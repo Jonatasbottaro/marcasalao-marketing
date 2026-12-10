@@ -1,5 +1,27 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-01A/B — presets integrados e modo guiado implementados em branch (10/12/2026)
+
+- **Base:** `origin/main` @ `b6b1110c` (merge da PR #63). Branch de trabalho
+  `feat/hf-first-01-continuacao` em `.workspace/worktrees/hf-first-01-continuacao`;
+  checkout principal sujo (BK-002) preservado e não tocado. **Nada mesclado,
+  publicado ou renderizado**; PR #64 segue aberta (docs BK-002; `CodeRabbit` skipped
+  é bot externo, não gate).
+- **O que a branch contém:** cherry-picks funcionais da R4.2/HF-FIRST-01 (contrato,
+  preset `pc-saas-product-showcase`, parametrização/integridade/catálogo, Studio,
+  fila) + `9843e06f`; campanha R4/R4.1 deliberadamente fora (PRs #58/#59); modo
+  guiado (`productionMode` com default `advanced`, painel guiado sobre as seções
+  existentes, Criativo IA indisponível sem `STUDIO_LLM_*`); correção D5 (um destino
+  padrão por perfil no lote).
+- **Evidência:** platform 1131 aprovados/7 skipped; suítes Python dirigidas verdes;
+  provas HTTP de presets/reabertura OK. **Pendentes:** suítes completas no SHA final
+  registradas no relatório da missão; render real (autorização + sessão interativa);
+  gate de navegador (Playwright ausente); skip de symlink por `WinError 1314` não é
+  aprovação.
+- **Próxima ação segura:** titular decide a PR #64; reconciliar a `main` na branch;
+  só então abrir PR Draft da continuidade. Relatório MKT-RESTORE-01 preservado na
+  branch local `docs/mkt-restore-01-recuperacao` (`5c132946`), sem push nesta rodada.
+
 ## BK-002 — MKT-BACKUP-01B: estado final e o que ainda depende do titular (09/12/2026)
 
 - **Base:** `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61,
