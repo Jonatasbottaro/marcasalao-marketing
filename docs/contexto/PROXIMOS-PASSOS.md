@@ -1,14 +1,41 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da
-PR #61, 2026-12-09T03:50:59Z; reconferida por `git ls-remote origin` em 09/12/2026, missão
-MKT-BACKUP-01B). Bases anteriores: `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
+Base deste índice: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da
+PR #63, 2026-12-09; reconferida por `git ls-remote origin` em 10/12/2026, fechamento da BK-002).
+Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
+`6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
 e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
 A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodada anterior. A seção **I-016F** permanece válida como fila técnica da
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
 ## BK-002 — Fila após a consolidação (09/12/2026)
+
+### Fechamento da fila (10/12/2026)
+
+Os dois primeiros itens do checklist de 09/12 abaixo — cópia do pacote para destino autorizado e
+bundle 3 com a cadeia B1 → B2 → B3 — estão **encerrados** nesta data, com o destino autorizado
+pelo titular: o segundo disco fixo interno desta estação (unidade `E:` nesta estação), que não é
+o disco do checkout. Medido no destino: pacote com **4.992/4.992 entradas OK**, manifesto
+`c09a21fa…`; três bundles com `git bundle verify` okay; cadeia B1 → B2 → B3 provada em
+repositório novo cobrindo **87 de 87** heads vivas; as 49 pontas locais daquele clone são todas
+alcançáveis pelo remoto. Detalhe e ressalvas em
+[../operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md](../operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md).
+
+Ressalva que não fecha: o destino é outro disco **da mesma máquina**. O pacote sobrevive à
+formatação do disco do checkout, não à formatação da máquina inteira.
+
+Permanecem abertos, sem alteração, os itens 2 a 8 da lista numerada abaixo (dados pessoais
+publicados, deploy key, proteção de `main`, PRs com CI vermelho, PRs em rascunho, PR da rodada
+documental e HF-FIRST-01).
+
+**Ambiente da estação (10/12/2026):** reconstruído por autorização do titular — Node portátil
+v24.24.0 em `<RAIZ>/.workspace/tools/node/`, `npm ci` + build da `platform` e do frontend do
+Studio, `npm install` do HyperFrames `0.9.103`, FFmpeg/FFprobe portáteis em
+`<RAIZ>/.workspace/tools/ffmpeg/`; `python tools/video_studio.py --check --json` devolve
+**`ready: true`**. Continuam pendentes: variáveis `STUDIO_*` e credenciais, trabalhos do Video
+Studio em `<RAIZ>/.workspace/studio/works/`, `gh` e a prova de recuperação do guia (nenhum teste
+de fumaça, render ou CI foi executado).
 
 Ordenada por risco de perda. **Nenhum item abaixo autoriza publicar, agendar, implantar,
 formatar ou retomar automações.**
@@ -50,6 +77,16 @@ formatar ou retomar automações.**
 - [ ] Decidir as quatro pendências de segurança/privacidade: e-mails e nome de conta publicados,
       deploy key com escrita, ausência de required checks/reviews em `main`.
 - [ ] Só depois: retomar HF-FIRST-01 e, com autorização explícita, reativar automações.
+
+**Nota de 10/12/2026:** os dois primeiros itens deste checklist estão **concluídos** — pacote
+copiado e conferido no destino autorizado, bundle 3 existente e cadeia B1 → B2 → B3 provada em
+repositório novo. Ver
+[13-FECHAMENTO-BK002-DESTINO-2026-12-10.md](../operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md).
+O terceiro item também: a PR #63 está mesclada na `main` (`b6b1110c`, "Merge da PR #63 (fechamento
+documental MKT-BACKUP-01B)"); os gates M01–M17 não foram reconferidos nesta sessão. O ambiente da
+estação foi reconstruído no mesmo dia (ver acima). Restam as decisões de segurança/privacidade, as
+variáveis/credenciais do Studio, os trabalhos do Video Studio e a prova de recuperação.
+
 ## BK-001 — Fila após a preservação pré-formatação (08/12/2026)
 
 Ordenada por risco de perda, não por conveniência de implementação. **Nenhum item abaixo

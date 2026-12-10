@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99`
-(merge da PR #61, 2026-12-09T03:50:59Z), reconferida por `git ls-remote origin` nesta estação em
-09/12/2026 (missão MKT-BACKUP-01B). Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2`
+(merge da PR #63, 2026-12-09), reconferida por `git ls-remote origin` nesta estação em
+10/12/2026 (fechamento da BK-002). Bases anteriores deste cabeçalho:
+`b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57, 2026-12-05T23:52:14Z),
 `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56, 2026-12-05T20:58:58Z),
 `f8f12093a49cd02a463b8c8500ceb77bb446ed74` (merge da PR #55, 2026-12-05T02:05:11Z),
@@ -11,6 +12,51 @@ Base verificada deste cabeçalho: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad3
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
+
+## BK-002 — fechamento: destino do pacote, conferência e cadeia provada (10/12/2026)
+
+Base: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2`, lida por `git ls-remote` e
+idêntica à `main` local. Relatório da rodada:
+[../operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md](../operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md).
+
+1. **Destino autorizado pelo titular:** o segundo disco fixo interno desta estação (unidade `E:`
+   nesta estação; WDC WD5000AAKX-08U6AA0, SATA, 465,8 GB), que guarda uma cópia completa da
+   estação anterior, incluindo `.workspace/`. É **outro disco da mesma máquina**, não um destino
+   externo: sobrevive à formatação do disco do checkout, não à da máquina inteira.
+2. **Pacote externo conferido no destino:** 4.992/4.992 entradas recomputadas por SHA-256,
+   0 divergentes, 0 ausentes, 0 tamanhos divergentes; 440.675.339 bytes declarados; manifesto
+   `c09a21faa0c6fc3a148600e8bf41ec6f51e549f6ac876e23a91dcb52b4f48000`, igual a
+   `inventario-pacote.json` (dentro do pacote) e ao recibo `95-PACOTE-EXTERNO-POS-MERGE.json`
+   (fora dele). Os 2 arquivos fora do manifesto são o próprio manifesto e o inventário.
+3. **Bundles:** três, com SHA-256 idêntico ao `LEIA-ME.md` do pacote e `git bundle verify` = okay
+   em todos. O terceiro bundle — o delta de fechamento — **existe**, ao contrário do que a seção
+   BK-002 abaixo registra.
+4. **Cadeia offline provada em repositório novo:** B1 → B2 → B3 restauram 135 refs (51 heads,
+   83 remotes, 1 tag), `git fsck --connectivity-only` rc 0, `refs/heads/main` restaurada igual à
+   ponta viva do remoto, e cobertura de **87 de 87 heads vivas** do remoto, 0 divergentes,
+   0 ausentes.
+5. **Nada existe só no disco de destino:** as 49 pontas de branch locais daquele clone são todas
+   alcançáveis por refs remotas vivas.
+6. **Divergência registrada (nota aditiva, sem reescrita):** o relatório final publicado mede o
+   pacote com 4.947 entradas / 439.211.398 bytes / manifesto `f0187961d896…`; o pacote encontrado é
+   o selo **pós-merge**, com 4.992 / 440.675.339 / `c09a21fa…`. O `LEIA-ME.md` do próprio pacote
+   explica a sucessão e informa que o manifesto antigo não foi regravado.
+7. **Estação no momento do fechamento:** o checkout era um clone novo — `main` no SHA do remoto,
+   árvore limpa, sem branches locais além da `main`, sem worktrees adicionais, sem `node_modules`,
+   sem FFmpeg/ffprobe e sem `gh`; `.workspace/` continha apenas os 19 devlogs versionados.
+   Python 3.15.3 e Node 26.15.0.
+8. **Ambiente reconstruído depois do fechamento (10/12/2026):** por autorização do titular, foram
+   instalados Node portátil v24.24.0 em `<RAIZ>/.workspace/tools/node/` (o Node 26 do sistema está
+   fora do `engines` `>=22 <25`), `npm ci` + build da `platform` (145 módulos) e do frontend do
+   Studio, `npm install` do runtime HyperFrames `0.9.103` e FFmpeg/FFprobe portáteis em
+   `<RAIZ>/.workspace/tools/ffmpeg/`. `python tools/video_studio.py --check --json` devolve
+   **`ready: true`**, sem itens com falha e sem avisos. Origem e versão das ferramentas portáteis
+   em `<RAIZ>/.workspace/tools/ORIGEM.md`. Continuam não restaurados: variáveis `STUDIO_*` e
+   credenciais, trabalhos do Video Studio e `gh`.
+9. **Itens da fila BK-002 que permanecem abertos:** dados pessoais publicados, deploy key com
+   escrita, proteção de `main`, PRs #34/#35 com CI vermelho e PRs em rascunho. Nenhum teste de
+   fumaça, gate, render ou CI foi executado nesta sessão: a prova de recuperação do guia de
+   restauração continua pendente.
 
 ## BK-002 — MKT-BACKUP-01B: consolidação final, pacote externo e decisão de formatação (09/12/2026)
 
