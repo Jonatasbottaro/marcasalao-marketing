@@ -715,6 +715,39 @@ class TestStudioQueue(unittest.TestCase):
         self.assertFalse(c_port2['selectedByDefault'])
         self.assertIn(creq_bad['cards'][0]['id'], c_port2['unavailableReason'] or '')
 
+    def test_12_plan_batch_d5_um_destino_marcado_por_perfil(self):
+        """D5 (HF-FIRST-01A): video+hyperframes+motion do mesmo perfil nao entram
+        pre-marcados juntos; por (trabalho, perfil) no maximo um destino marcado
+        por padrao e o motor principal (hyperframes) prevalece."""
+        studio = self._make_studio(auto_start=False)
+        w1 = f'tq-d5-{os.getpid()}'
+        self._seed_work(studio, w1, 'marca-salao')
+        studio.save_work({'workId': w1, 'renderer': {'adapter': 'hyperframes'}})
+
+        def fake_preview(request, profile=None, kind='video', motion_plan=None):
+            if kind == 'carousel':
+                return {'returncode': 0, 'result': {'status': 'preview', 'overflowCards': []}}
+            return {'returncode': 0, 'result': {'status': 'preview', 'profiles': [
+                {'profileId': 'instagram-reels-video', 'status': 'compiled'},
+            ]}}
+
+        studio.preview = fake_preview
+        plan = studio.queue.plan_batch([w1])
+        opts = plan['works'][0]['options']
+
+        by_profile = {}
+        for o in opts:
+            by_profile.setdefault(o['profileId'], []).append(o)
+        for pid, group in by_profile.items():
+            marked = [o['modality'] for o in group if o['selectedByDefault']]
+            self.assertLessEqual(len(marked), 1, f'{pid}: destinos marcados por padrao {marked}')
+
+        reels = [o for o in opts if o['profileId'] == 'instagram-reels-video']
+        hf = [o for o in reels if o['modality'] == 'hyperframes']
+        self.assertTrue(hf and hf[0]['available'], hf)
+        marked_reels = [o['modality'] for o in reels if o['selectedByDefault']]
+        self.assertEqual(marked_reels, ['hyperframes'])
+
     def test_09_captions_mode_frozen_snapshot(self):
         """VIDEO CLEAN (MKT-VIDEO-002): o snapshot congela o modo de legenda; default e 'burned'."""
         studio = self._make_studio(auto_start=False)

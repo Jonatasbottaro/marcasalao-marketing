@@ -929,6 +929,23 @@ class StudioQueue:
                         'unavailableReason': reason,
                     })
 
+            # D5 (HF-FIRST-01A): video/hyperframes/motion do mesmo perfil eram
+            # pre-marcados juntos pelo selectedByDefault de origem, o que
+            # enfileirava o mesmo destino duas vezes por motores diferentes.
+            # Normaliza: por (trabalho, perfil), no maximo um destino marcado
+            # por padrao — o motor principal (hyperframes) prevalece. A escolha
+            # explicita do usuario no modal nao passa por este plano.
+            _mode_pref = {'hyperframes': 0, 'video': 1, 'motion': 2, 'carousel': 3}
+            _by_profile = {}
+            for _opt in options:
+                _by_profile.setdefault(_opt.get('profileId'), []).append(_opt)
+            for _group in _by_profile.values():
+                _marked = [o for o in _group if o.get('selectedByDefault')]
+                if len(_marked) > 1:
+                    _marked.sort(key=lambda o: _mode_pref.get(o.get('modality'), 99))
+                    for _extra in _marked[1:]:
+                        _extra['selectedByDefault'] = False
+
             works_out.append({
                 'workId': wid,
                 'title': work.get('title') or wid,
