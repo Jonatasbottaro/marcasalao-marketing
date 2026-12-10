@@ -129,9 +129,16 @@ def resolve_workspace_root(root: str = ".") -> str:
     """
     root_real = os.path.realpath(root)
     candidate = os.path.join(root_real, ".workspace")
+    main_root = _main_checkout_root(root_real)
+    # Em worktree ligada, o workspace compartilhado e o do checkout principal
+    # mesmo que a worktree tenha um archives/ proprio (criado por testes/provas):
+    # e la que vivem as midias preservadas. O checkout principal nao muda.
+    if main_root and os.path.normcase(os.path.realpath(main_root)) != os.path.normcase(root_real):
+        main_ws_first = os.path.join(main_root, ".workspace")
+        if os.path.isdir(render_local.fs_path(main_ws_first)):
+            return main_ws_first
     if os.path.isdir(render_local.fs_path(os.path.join(candidate, "archives"))):
         return candidate
-    main_root = _main_checkout_root(root_real)
     main_ws = os.path.join(main_root, ".workspace") if main_root else ""
     if main_ws and os.path.isdir(render_local.fs_path(os.path.join(main_ws, "archives"))):
         return main_ws
