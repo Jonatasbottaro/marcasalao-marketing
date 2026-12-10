@@ -406,9 +406,11 @@ test('I.3: symlink ou junction dentro do projeto nativo reprova a conferencia', 
 /* ------------------------------------------------------------------ arvoes reais da main */
 
 test('I.3: os projetos com pin de linha reproduzem o hash registrado em qualquer estacao', () => {
+    // HF-FIRST-01A: a composicao r41-candidato-c e pacote de campanha das PRs
+    // #58/#59 e nao integra esta branch; o pin dela permanece na branch de
+    // origem. Aqui so o template de preset generico e pinado.
     const pins: Record<string, { hash: string; files: number }> = {
         'pc-saas-product-showcase': { hash: 'c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a', files: 19 },
-        'r41-candidato-c': { hash: '5496f905ff6f03ff070732164fbc1bfe3aa3ce06a9733554990ef204fee924d9', files: 23 },
     }
     for (const [name, expected] of Object.entries(pins)) {
         const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, name))
@@ -425,7 +427,7 @@ test('I.3: projetos antigos sem pin de linha ainda caem na allowlist pela projec
         hyperframes: { nativeProjectSha256Allowlist: string[] }
     }
     const allowlist = guardrails.hyperframes.nativeProjectSha256Allowlist
-    assert.equal(allowlist.length, 5, 'a allowlist do tenant e exatamente a aprovada pelo titular')
+    assert.equal(allowlist.length, 4, 'a allowlist do tenant e exatamente a aprovada pelo titular (sem o hash da campanha R4.1, que trilha nas PRs #58/#59)')
     for (const name of ['ns001-hf-v1', 'ns001-hf-v11', 'reel-v4']) {
         const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, name))
         assert.ok(result.ok, `${name} recusado: ${result.ok ? '' : result.message}`)
@@ -462,7 +464,6 @@ test('I.4: a allowlist do tenant permanece intocada e sem o hash da Fase G', () 
         'cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888',
         '05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1',
         '58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7',
-        '5496f905ff6f03ff070732164fbc1bfe3aa3ce06a9733554990ef204fee924d9',
     ])
     assert.ok(
         !guardrails.hyperframes.nativeProjectSha256Allowlist.includes('c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a'),
