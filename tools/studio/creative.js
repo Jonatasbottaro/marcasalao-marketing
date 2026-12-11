@@ -1,11 +1,13 @@
-// Criativo IA (HF-FIRST-03): entrada livre -> proposta estruturada estagiada.
+// Criativo IA (HF-FIRST-03/03F): ideia livre -> proposta estagiada editavel.
 // Reutiliza o fluxo de sugestoes do planejamento (validacao da platform,
-// aceite humano e anti-409 existentes); nao cria motor, fila ou persistencia
-// paralelos. A geracao so acontece no clique explicito do operador.
+// aceite humano e anti-409 existentes); a geracao so acontece no clique
+// explicito do operador. Edicao e regeneracao parcial reestagiam o par
+// (historico preservado) e o aceite e atomico via /api/works/creative/accept.
 (function () {
   'use strict';
 
   let lastProposal = null;
+  let lastIds = null;
   let generating = false;
 
   function $(id) { return document.getElementById(id); }
@@ -30,8 +32,6 @@
         ? 'Criativo IA (proposta assistida)'
         : 'Criativo IA (indisponível sem modelo configurado)';
     });
-    // Astryx (React) tem seu proprio select com o mesmo id; o estado dele e
-    // consultado na propria tela de criacao. Aqui vale a copia classica.
   }
 
   function showError(message) {
@@ -39,6 +39,11 @@
     if (!box) return;
     box.hidden = !message;
     box.textContent = message || '';
+  }
+
+  function fingerprintNow() {
+    return window.planningOverview && window.planningOverview.fingerprints
+      ? window.planningOverview.fingerprints.contextFingerprint : undefined;
   }
 
   async function refreshStatus() {
@@ -87,43 +92,214 @@
     if (current && profiles.some((p) => p.id === current)) sel.value = current;
   }
 
-  function renderProposal(prop, meta) {
+  function field(labelText, id, value, multiline) {
+    const label = document.createElement('label');
+    label.textContent = labelText + ' ';
+    const input = document.createElement(multiline ? 'textarea' : 'input');
+    input.id = id;
+    if (multiline) input.rows = 2;
+    else input.type = 'text';
+    input.value = value || '';
+    label.append(input);
+    return label;
+  }
+
+  function collectProposal() {
+    const get = (id) => { const el = $(id); return el ? el.value.trim() : ''; };
+    const mediaOptions = (lastProposal && lastProposal._mediaOptions) || [];
+    const scenes = [];
+    document.querySelectorAll('#creative-proposal [data-scene-index]').forEach((box) => {
+      const i = Number(box.getAttribute('data-scene-index'));
+      const mediaSel = box.querySelector('[data-field="mediaId"]');
+      scenes[i] = {
+        narrativeFunction: box.getAttribute('data-function'),
+        durationMs: Number(box.getAttribute('data-duration')),
+        caption: (box.querySelector('[data-field="caption"]') || {}).value || '',
+        narration: (box.querySelector('[data-field="narration"]') || {}).value || '',
+        titleOverlay: (box.querySelector('[data-field="titleOverlay"]') || {}).value || undefined,
+        mediaId: mediaSel && mediaSel.value ? mediaSel.value : undefined,
+        mediaDescriptor: (box.querySelector('[data-field="mediaDescriptor"]') || {}).value || undefined,
+      };
+    });
+    return {
+      concept: get('creative-f-concept'),
+      objective: get('creative-f-objective'),
+      audience: get('creative-f-audience'),
+      tone: get('creative-f-tone'),
+      coreMessage: get('creative-f-coreMessage'),
+      hook: get('creative-f-hook'),
+      cta: get('creative-f-cta'),
+      profileId: lastProposal ? lastProposal.profileId : undefined,
+      presetId: lastProposal ? (lastProposal.presetId || undefined) : undefined,
+      scenes: scenes.filter(Boolean),
+      captionPost: lastProposal ? lastProposal.captionPost : undefined,
+      totalDurationMs: lastProposal ? lastProposal.totalDurationMs : undefined,
+    };
+  }
+
+  function renderStoryboard(box, prop, mediaOptions) {
+    const wrap = document.createElement('div');
+    wrap.className = 'creative-storyboard';
+    const bar = document.createElement('div');
+    bar.className = 'creative-timeline';
+    let acc = 0;
+    (prop.scenes || []).forEach((sc) => {
+      const seg = document.createElement('div');
+      seg.className = 'creative-timeline-seg';
+      seg.style.flexGrow = String(sc.durationMs);
+      seg.title = sc.narrativeFunction + ' ' + (acc / 1000) + '–' + ((acc + sc.durationMs) / 1000) + 's';
+      const label = document.createElement('span');
+      label.textContent = (acc / 1000) + '–' + ((acc + sc.durationMs) / 1000) + 's';
+      seg.append(label);
+      bar.append(seg);
+      acc += sc.durationMs;
+    });
+    wrap.append(bar);
+    const ol = document.createElement('ol');
+    (prop.scenes || []).forEach((sc, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('data-scene-index', String(i));
+      li.setAttribute('data-function', sc.narrativeFunction);
+      li.setAttribute('data-duration', String(sc.durationMs));
+      const start = (prop.scenes.slice(0, i).reduce((a, s) => a + s.durationMs, 0)) / 1000;
+      const head = document.createElement('strong');
+      head.textContent = 'Cena ' + (i + 1) + ' · ' + sc.narrativeFunction +
+        ' · ' + start + '–' + ((start * 1000 + sc.durationMs) / 1000) + 's';
+      li.append(head);
+      li.append(field('Texto visual', 'creative-scene-caption-' + i, sc.caption));
+      li.append(field('Título sobreposto', 'creative-scene-title-' + i, sc.titleOverlay || '', false));
+      const narr = field('Narração (TXT separado)', 'creative-scene-narration-' + i, sc.narration, true);
+      narr.querySelector('textarea').setAttribute('data-field', 'narration');
+      li.append(narr);
+      li.querySelector('input').setAttribute('data-field', 'caption');
+      const mediaLabel = document.createElement('label');
+      mediaLabel.textContent = 'Mídia do trabalho ';
+      const msel = document.createElement('select');
+      msel.setAttribute('data-field', 'mediaId');
+      const empty = document.createElement('option');
+      empty.value = '';
+      empty.textContent = sc.mediaId ? sc.mediaId : '— sem mídia selecionada (placeholder identificado) —';
+      msel.append(empty);
+      (mediaOptions || []).forEach((m) => {
+        if (m.id === sc.mediaId) return;
+        const o = document.createElement('option');
+        o.value = m.id; o.textContent = m.id + ' (' + (m.type || 'mídia') + ')';
+        msel.append(o);
+      });
+      mediaLabel.append(msel);
+      li.append(mediaLabel);
+      li.append(field('Necessidade de mídia', 'creative-scene-media-' + i, sc.mediaDescriptor || '', false));
+      li.querySelectorAll('input')[li.querySelectorAll('input').length - 1]
+        .setAttribute('data-field', 'mediaDescriptor');
+      const titleInput = li.querySelectorAll('input')[1];
+      if (titleInput) titleInput.setAttribute('data-field', 'titleOverlay');
+      const regen = document.createElement('button');
+      regen.type = 'button';
+      regen.className = 'secondary';
+      regen.textContent = 'Regenerar narração';
+      regen.setAttribute('data-regen-scene', String(i));
+      li.append(regen);
+      ol.append(li);
+    });
+    wrap.append(ol);
+    box.append(wrap);
+  }
+
+  function renderProposal(res) {
+    const prop = res.proposal;
+    prop._mediaOptions = res.mediaOptions || [];
+    lastProposal = prop;
+    lastIds = { briefing: res.briefingSuggestionId, creative: res.creativeSuggestionId };
     const box = $('creative-proposal');
     if (!box) return;
     box.hidden = false;
     box.innerHTML = '';
-    const add = (title, text) => {
-      const h = document.createElement('h4'); h.textContent = title; box.append(h);
-      const p = document.createElement('p'); p.textContent = text; box.append(p);
-    };
-    add('Conceito', prop.concept + ' — ' + prop.objective);
-    add('Público e tom', prop.audience + ' · ' + prop.tone + ' · ' + prop.coreMessage);
-    add('Gancho', prop.hook);
-    const hScenes = document.createElement('h4'); hScenes.textContent = 'Cenas (' + (prop.totalDurationMs / 1000) + ' s)'; box.append(hScenes);
-    const ol = document.createElement('ol');
-    (prop.scenes || []).forEach((sc) => {
-      const li = document.createElement('li');
-      li.textContent = sc.narrativeFunction + ' (' + (sc.durationMs / 1000) + ' s) — ' + sc.caption +
-        ' | Narração: ' + sc.narration +
-        (sc.mediaId ? ' | Mídia: ' + sc.mediaId : (sc.mediaDescriptor ? ' | Mídia pendente: ' + sc.mediaDescriptor : ''));
-      ol.append(li);
-    });
-    box.append(ol);
-    add('CTA', prop.cta);
-    add('Recursos técnicos',
-      'Formato ' + prop.profileId +
+    const h = document.createElement('h3');
+    h.textContent = 'Proposta criativa (estagiada — edição valida no servidor)';
+    box.append(h);
+    box.append(field('Conceito', 'creative-f-concept', prop.concept));
+    box.append(field('Objetivo', 'creative-f-objective', prop.objective));
+    box.append(field('Público', 'creative-f-audience', prop.audience));
+    box.append(field('Tom', 'creative-f-tone', prop.tone));
+    box.append(field('Mensagem principal', 'creative-f-coreMessage', prop.coreMessage, true));
+    const hookWrap = document.createElement('div');
+    hookWrap.append(field('Gancho', 'creative-f-hook', prop.hook));
+    const hookRegen = document.createElement('button');
+    hookRegen.type = 'button'; hookRegen.className = 'secondary';
+    hookRegen.textContent = 'Regenerar gancho'; hookRegen.id = 'btn-creative-regen-hook';
+    hookWrap.append(hookRegen);
+    box.append(hookWrap);
+    const ctaWrap = document.createElement('div');
+    ctaWrap.append(field('CTA', 'creative-f-cta', prop.cta));
+    const ctaRegen = document.createElement('button');
+    ctaRegen.type = 'button'; ctaRegen.className = 'secondary';
+    ctaRegen.textContent = 'Regenerar CTA'; ctaRegen.id = 'btn-creative-regen-cta';
+    ctaWrap.append(ctaRegen);
+    box.append(ctaWrap);
+    renderStoryboard(box, prop, res.mediaOptions || []);
+    const meta = document.createElement('p');
+    meta.className = 'muted';
+    meta.textContent = 'Formato ' + prop.profileId +
       (prop.presetId ? (' · Preset sugerido ' + prop.presetId + ' (escolha manual em Modelos comerciais)') : ' · sem preset sugerido') +
-      ' · Cenas ' + (prop.scenes || []).length + ' · Motor HyperFrames · Vídeo sem áudio (narração em TXT separado).');
-    if (meta) {
-      const p = document.createElement('p');
-      p.className = 'muted';
-      p.textContent = 'Modelo: ' + (meta.model || '-') + ' · Contexto ' + String(meta.contextHash || '').slice(0, 12) + '…';
-      box.append(p);
-    }
+      ' · Total ' + (prop.totalDurationMs / 1000) + ' s · Motor HyperFrames · Vídeo sem áudio (narração em TXT separado).' +
+      ' Modelo: ' + (res.model || '-') + '.';
+    box.append(meta);
+    const saveEdit = document.createElement('button');
+    saveEdit.type = 'button'; saveEdit.className = 'secondary';
+    saveEdit.textContent = 'Salvar edição da proposta';
+    saveEdit.id = 'btn-creative-save-edit';
+    box.append(saveEdit);
+    box.querySelectorAll('[data-regen-scene]').forEach((b) => {
+      b.addEventListener('click', () => regenerate('sceneNarration', Number(b.getAttribute('data-regen-scene'))));
+    });
+    hookRegen.addEventListener('click', () => regenerate('hook'));
+    ctaRegen.addEventListener('click', () => regenerate('cta'));
+    saveEdit.addEventListener('click', saveEditProposal);
     const actions = $('creative-actions');
     if (actions) actions.hidden = false;
     const presetBtn = $('btn-creative-preset');
     if (presetBtn) presetBtn.hidden = !prop.presetId;
+    const acceptBtn = $('btn-creative-accept');
+    if (acceptBtn) acceptBtn.disabled = false;
+  }
+
+  async function saveEditProposal() {
+    if (!currentWork || !lastProposal) return;
+    showError('');
+    try {
+      const res = await apiJson('/api/works/creative/update-proposal', {
+        method: 'POST',
+        body: JSON.stringify({
+          workId: currentWork.id, proposal: collectProposal(),
+          creativeSuggestionId: lastIds ? lastIds.creative : undefined,
+          expectedContextFingerprint: fingerprintNow(),
+        }),
+      });
+      renderProposal(res);
+      document.getElementById('p-btn-refresh')?.click();
+    } catch (err) {
+      showError('Edição inválida: ' + err.message + ' A última proposta válida foi preservada.');
+    }
+  }
+
+  async function regenerate(fieldName, sceneIndex) {
+    if (!currentWork || !lastProposal) return;
+    showError('');
+    try {
+      const res = await apiJson('/api/works/creative/regenerate-field', {
+        method: 'POST',
+        body: JSON.stringify({
+          workId: currentWork.id, proposal: collectProposal(), field: fieldName,
+          sceneIndex: sceneIndex,
+          creativeSuggestionId: lastIds ? lastIds.creative : undefined,
+          expectedContextFingerprint: fingerprintNow(),
+        }),
+      });
+      renderProposal(res);
+      document.getElementById('p-btn-refresh')?.click();
+    } catch (err) {
+      showError('Não foi possível regenerar: ' + err.message + ' A proposta atual foi preservada.');
+    }
   }
 
   async function generate() {
@@ -137,17 +313,14 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando proposta…'; }
     try {
       const profileId = ($('creative-profile') || {}).value || undefined;
-      const fp = window.planningOverview && window.planningOverview.fingerprints
-        ? window.planningOverview.fingerprints.contextFingerprint : undefined;
       const res = await apiJson('/api/works/creative/propose', {
         method: 'POST',
         body: JSON.stringify({
           workId: currentWork.id, instruction: instruction.trim(),
-          profileId: profileId, expectedContextFingerprint: fp,
+          profileId: profileId, expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      lastProposal = res;
-      renderProposal(res.proposal, res);
+      renderProposal(res);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
       showError('Não foi possível gerar a proposta: ' + err.message +
@@ -160,27 +333,17 @@
   }
 
   async function acceptPair() {
-    if (!lastProposal || !currentWork) return;
+    if (!lastIds || !currentWork) return;
     const btn = $('btn-creative-accept');
     if (btn) btn.disabled = true;
     try {
-      await apiJson('/api/works/planning/accept-suggestion', {
+      await apiJson('/api/works/creative/accept', {
         method: 'POST',
         body: JSON.stringify({
           workId: currentWork.id,
-          suggestionId: lastProposal.briefingSuggestionId,
-          expectedContextFingerprint: window.planningOverview?.fingerprints?.contextFingerprint,
-        }),
-      });
-      document.getElementById('p-btn-refresh')?.click();
-      await new Promise((r) => setTimeout(r, 900));
-      await apiJson('/api/works/planning/accept-suggestion', {
-        method: 'POST',
-        body: JSON.stringify({
-          workId: currentWork.id,
-          suggestionId: lastProposal.creativeSuggestionId,
-          expectedContextFingerprint: window.planningOverview?.fingerprints?.contextFingerprint,
-          allowOutdated: true,
+          briefingSuggestionId: lastIds.briefing,
+          creativeSuggestionId: lastIds.creative,
+          expectedContextFingerprint: fingerprintNow(),
         }),
       });
       document.getElementById('p-btn-refresh')?.click();
@@ -189,14 +352,13 @@
       if (box) {
         const done = document.createElement('p');
         done.className = 'muted';
-        done.textContent = 'Proposta aceita e incorporada ao planejamento. Revise as cenas e prepare a exportação pela Fila de Produção — nenhum render foi disparado.';
+        done.textContent = 'Proposta aceita e incorporada ao planejamento. Revise as cenas, aplique o preset sugerido em Modelos comerciais se desejar e prepare a exportação pela Fila de Produção — nenhum render foi disparado.';
         box.append(done);
       }
-      if (btn) btn.disabled = true;
       if (typeof renderGuidedMode === 'function') renderGuidedMode();
     } catch (err) {
       showError('Não foi possível incorporar a proposta: ' + err.message +
-        ' O trabalho atual foi preservado; recarregue o planejamento e tente novamente.');
+        ' Se o briefing já foi incorporado, aceite o roteiro restante pela caixa de sugestões do Planejamento.');
       if (btn) btn.disabled = false;
     }
   }

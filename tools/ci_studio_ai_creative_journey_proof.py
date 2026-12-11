@@ -110,7 +110,9 @@ class _StubHandler(BaseHTTPRequestHandler):
             if m.get('role') == 'user':
                 user_prompt = str(m.get('content') or '')
         type(self).seen.append({'model': body.get('model'), 'chars': len(user_prompt)})
-        if 'JSONQUEBRADO' in user_prompt:
+        if 'REGENERAR_CAMPO:hook' in user_prompt:
+            content = json.dumps({'value': 'Gancho regenerado pelo stub'}, ensure_ascii=False)
+        elif 'JSONQUEBRADO' in user_prompt:
             content = 'isto nao e json valido'
         elif 'PRESETINVENTADO' in user_prompt:
             prop = _stub_proposal(user_prompt)
@@ -181,10 +183,27 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
     page.fill('#creative-instruction', instruction)
     page.click('#btn-creative-generate')
     page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
-    text = page.locator('#creative-proposal').inner_text()
+    text = page.evaluate("""() => {
+        const box = document.getElementById('creative-proposal');
+        const vals = [...box.querySelectorAll('input, textarea, select')]
+            .map(el => el.value || '').join(' ');
+        return box.innerText + ' ' + vals;
+    }""")
     assert expect_concept_part in text, text[:400]
     note(f'{slug}-proposta', text.replace('\n', ' ')[:260])
     shot(page, f'{slug}-01-proposta.png', '#sec-creative')
+    if slug == 'ms':
+        # Edicao individual + regeneracao parcial do gancho (sem regerar tudo).
+        page.fill('#creative-f-hook', 'Gancho editado manualmente')
+        page.click('#btn-creative-save-edit')
+        page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
+            document.getElementById('creative-f-hook').value === 'Gancho editado manualmente'""", timeout=30000)
+        note('ms-edicao', 'gancho editado reestagiado e preservado no formulario')
+        page.click('#btn-creative-regen-hook')
+        page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
+            document.getElementById('creative-f-hook').value === 'Gancho regenerado pelo stub'""", timeout=60000)
+        note('ms-regeneracao', 'gancho regenerado; demais campos preservados')
+        shot(page, 'ms-02-proposta-editada.png', '#sec-creative')
     page.click('#btn-creative-accept')
     page.wait_for_function("""() => {
         const o = document.getElementById('p-b-objective');
