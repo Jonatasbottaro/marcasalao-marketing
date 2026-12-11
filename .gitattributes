@@ -48,6 +48,7 @@ renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/*.js -text
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/vendor/*.js -text
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.html text eol=lf
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.json text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.txt text eol=lf
 
 # R4.2 Fase I: o registro de templates e a identidade canonica das presets lida em qualquer estacao; LF incondicional fixa os bytes do arquivo.
 platform/registry/*.json text eol=lf
