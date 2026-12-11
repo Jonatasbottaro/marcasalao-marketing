@@ -83,6 +83,9 @@ def _env_override_defaults():
     return cfg
 
 
+MAX_RESPONSE_BYTES = 2_000_000
+
+
 def validate_endpoint_url(url):
     if not isinstance(url, str) or not url.strip():
         raise ValueError('endpoint do modelo local nao pode ser vazio')
@@ -92,6 +95,10 @@ def validate_endpoint_url(url):
     parsed = urlparse(cleaned)
     if parsed.scheme not in ('http', 'https') or not parsed.hostname:
         raise ValueError('endpoint do modelo local deve usar http:// ou https:// com host valido (ex.: http://127.0.0.1:11434/v1/chat/completions)')
+    if parsed.username or parsed.password:
+        # Credencial embutida na URL vaza em logs/erros; segredos pertencem ao
+        # cofre das Conexoes (campo apiKey interno do adaptador).
+        raise ValueError('endpoint do modelo local nao pode embutir credenciais na URL; use o cofre de Conexoes')
     return cleaned
 
 
@@ -222,7 +229,13 @@ class TextModelAdapter:
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                raw_bytes = resp.read()
+                raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw_bytes) > MAX_RESPONSE_BYTES:
+                    raise LLMAdapterError(
+                        'LLM_RESPONSE_TOO_LARGE',
+                        f'Resposta do modelo excede o limite de {MAX_RESPONSE_BYTES} bytes na etapa "{stage}". '
+                        'Reduza o contexto ou ajuste a proposta.',
+                    )
         except urllib.error.HTTPError as exc:
             err_body = ''
             try:

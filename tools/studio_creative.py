@@ -19,6 +19,7 @@ guardrails do tenant antes de qualquer estagiamento.
 import hashlib
 import json
 import re
+import uuid
 
 import llm_adapter
 import studio_connections
@@ -41,7 +42,7 @@ NARRATIVE_FUNCTIONS = (
 
 PROPOSAL_FIELDS = {
     'concept', 'objective', 'audience', 'tone', 'coreMessage', 'hook',
-    'profileId', 'presetId', 'scenes', 'cta', 'captionPost',
+    'profileId', 'presetId', 'scenes', 'cta', 'captionPost', 'totalDurationMs',
 }
 SCENE_FIELDS = {
     'narrativeFunction', 'durationMs', 'caption', 'narration',
@@ -247,12 +248,13 @@ def _preset_context(studio, tenant_id, profile_id):
     return out[:10], by_id
 
 
-def build_context(studio, work_id, instruction, profile_id=None):
+def build_context(studio, work_id, instruction, profile_id=None, require_instruction=True):
     """Monta o contexto autorizado (camadas 1-6) com limites explicitos."""
-    if not isinstance(instruction, str) or not instruction.strip():
+    if require_instruction and (not isinstance(instruction, str) or not instruction.strip()):
         raise CreativeError('CREATIVE_INSTRUCTION_REQUIRED',
                             'Descreva o que voce deseja produzir antes de gerar a proposta.',
                             subject='instruction')
+    instruction = instruction if isinstance(instruction, str) else ''
     if len(instruction) > MAX_INSTRUCTION_CHARS:
         raise CreativeError('CREATIVE_INSTRUCTION_TOO_LONG',
                             f'A instrucao tem {len(instruction)} caracteres; o limite e {MAX_INSTRUCTION_CHARS}. Resuma o pedido.',
@@ -456,6 +458,11 @@ def validate_proposal(raw, ctx):
         raise CreativeError('CREATIVE_INVALID_PROPOSAL',
                             f'A duracao total ({total} ms) deve ficar entre {TOTAL_MIN_MS} e {TOTAL_MAX_MS} ms.',
                             subject='scenes')
+    declared_total = raw.get('totalDurationMs')
+    if declared_total is not None and declared_total != total:
+        raise CreativeError('CREATIVE_INVALID_PROPOSAL',
+                            f'A duracao total declarada ({declared_total} ms) diverge da soma das cenas ({total} ms).',
+                            subject='totalDurationMs')
     proposal['scenes'] = scenes
     proposal['totalDurationMs'] = total
 
@@ -589,31 +596,221 @@ def propose(studio, work_id, body):
         usage=studio_connections._normalize_usage(llm_res.get('usage')))
 
     proposal = validate_proposal(llm_res['parsed'], ctx)
-    briefing_sug, creative_sug = to_suggestions(proposal, ctx)
     fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
+    return _restage_pair(studio, work_id, ctx, proposal, fingerprint, llm_res['model'],
+                         instruction_chars=len(str(instruction or '').strip()))
+
+
+def _restage_pair(studio, work_id, ctx, proposal, fingerprint, model_name,
+                  instruction_chars=0, supersedes_pair_id=None):
+    """Converte a proposta em duas sugestoes estagiadas vinculadas por pairId."""
+    briefing_sug, creative_sug = to_suggestions(proposal, ctx)
+    pair_id = 'pair-' + uuid.uuid4().hex[:12]
     staged_b = studio_planning.validate_and_stage_suggestion(
         studio, work_id,
         {'stage': 'briefing', 'suggestion': briefing_sug, 'expectedContextFingerprint': fingerprint},
-        mode='ai-creative', model_name=llm_res['model'])
+        mode='ai-creative', model_name=model_name)
     staged_c = studio_planning.validate_and_stage_suggestion(
         studio, work_id,
         {'stage': 'creative', 'suggestion': creative_sug, 'expectedContextFingerprint': fingerprint},
-        mode='ai-creative', model_name=llm_res['model'])
-    _attach_meta(studio, work_id, staged_c['suggestionRecord']['suggestionId'], {
+        mode='ai-creative', model_name=model_name)
+    meta_common = {
         'promptVersion': ctx['meta']['promptVersion'],
         'contextHash': ctx['meta']['contextHash'],
+        'pairId': pair_id,
+        'supersedesPairId': supersedes_pair_id,
+        'instructionChars': instruction_chars,
+    }
+    _attach_meta(studio, work_id, staged_b['suggestionRecord']['suggestionId'], {
+        **meta_common,
+        'siblingSuggestionId': staged_c['suggestionRecord']['suggestionId'],
+        'profileId': proposal['profileId'],
+        'presetId': proposal.get('presetId'),
+    })
+    _attach_meta(studio, work_id, staged_c['suggestionRecord']['suggestionId'], {
+        **meta_common,
+        'siblingSuggestionId': staged_b['suggestionRecord']['suggestionId'],
         'profileId': proposal['profileId'],
         'presetId': proposal.get('presetId'),
         'sceneCount': len(proposal['scenes']),
         'totalDurationMs': proposal['totalDurationMs'],
-        'instructionChars': len(str(instruction or '').strip()),
     })
     return {
         'proposal': proposal,
         'briefingSuggestionId': staged_b['suggestionRecord']['suggestionId'],
         'creativeSuggestionId': staged_c['suggestionRecord']['suggestionId'],
+        'pairId': pair_id,
         'warnings': staged_c.get('warnings') or [],
         'context': {k: ctx['meta'][k] for k in ('promptVersion', 'contextHash', 'tenantId', 'profileId', 'presetIds', 'mediaCount', 'contextChars')},
-        'model': llm_res['model'],
+        'mediaOptions': [{'id': mid} for mid in sorted(ctx['mediaIds'])],
+        'model': model_name,
         'applied': False,
     }
+
+
+def _pair_meta(record):
+    meta = record.get('creativeProposal') if isinstance(record, dict) else None
+    return meta if isinstance(meta, dict) else {}
+
+
+def accept_pair(studio, work_id, body):
+    """Aceite atomico do par briefing+creative de UMA proposta (HF-FIRST-03F).
+
+    Sob um unico lock: confere que os dois registros sao do mesmo par
+    (`pairId` mutuo), que nenhum dos dois pertence a outro trabalho (eles
+    vivem no historico DESTE trabalho) e que o contexto nao mudou desde a
+    geracao (fingerprint atual == base dos dois). So entao incorpora
+    briefing e creative em sequencia — o `allowOutdated` da segunda
+    incorporacao e seguro aqui porque nao houve edicao externa entre a
+    conferencia e a aplicacao: o lock fica retido durante as duas.
+    """
+    if not isinstance(body, dict):
+        raise CreativeError('CREATIVE_INVALID_REQUEST', 'Payload de aceite invalido.')
+    briefing_id = str(body.get('briefingSuggestionId') or '').strip()
+    creative_id = str(body.get('creativeSuggestionId') or '').strip()
+    if not briefing_id or not creative_id:
+        raise CreativeError('CREATIVE_PAIR_REQUIRED',
+                            'Informe briefingSuggestionId e creativeSuggestionId do par a aceitar.',
+                            subject='suggestionId')
+    with studio_review._STATE_LOCK:
+        overview = studio_planning.build_planning_overview(studio, work_id)
+        current_fp = overview['fingerprints']['contextFingerprint']
+        expected = body.get('expectedContextFingerprint')
+        if expected is not None and expected != current_fp:
+            raise CreativeError('CREATIVE_CONFLICT',
+                                'O trabalho mudou desde que a proposta foi gerada. Recarregue e revise antes de aceitar.',
+                                subject='expectedContextFingerprint', http_status=409)
+        hist = overview['planning']['suggestionHistory']
+        brec = next((r for r in hist if r.get('suggestionId') == briefing_id), None)
+        crec = next((r for r in hist if r.get('suggestionId') == creative_id), None)
+        if brec is None or crec is None:
+            raise CreativeError('CREATIVE_SUGGESTION_NOT_FOUND',
+                                'Uma das sugestoes do par nao pertence a este trabalho.',
+                                subject='suggestionId', http_status=404)
+        mb, mc = _pair_meta(brec), _pair_meta(crec)
+        if not mb.get('pairId') or mb.get('pairId') != mc.get('pairId') \
+                or mb.get('siblingSuggestionId') != creative_id \
+                or mc.get('siblingSuggestionId') != briefing_id:
+            raise CreativeError('CREATIVE_PAIR_MISMATCH',
+                                'As sugestoes informadas nao formam um par de proposta deste trabalho.',
+                                subject='suggestionId', http_status=409)
+        if brec.get('baseContextFingerprint') != current_fp or crec.get('baseContextFingerprint') != current_fp:
+            raise CreativeError('CREATIVE_CONFLICT',
+                                'O trabalho mudou desde que a proposta foi gerada (edicao manual ou outro aceite). '
+                                'Os registros atuais foram preservados; gere uma nova proposta.',
+                                subject='expectedContextFingerprint', http_status=409)
+        studio_planning.accept_suggestion(studio, work_id, {
+            'suggestionId': briefing_id, 'expectedContextFingerprint': current_fp})
+        fp2 = studio_planning.build_planning_overview(studio, work_id)['fingerprints']['contextFingerprint']
+        try:
+            studio_planning.accept_suggestion(studio, work_id, {
+                'suggestionId': creative_id, 'expectedContextFingerprint': fp2,
+                'allowOutdated': True})
+        except Exception as exc:
+            raise CreativeError(
+                'CREATIVE_PAIR_PARTIAL',
+                f'O briefing foi incorporado, mas o roteiro nao: {exc} '
+                'O briefing aceito permanece no trabalho e o roteiro pode ser aceito pela caixa de sugestoes.',
+                subject='creativeSuggestionId', http_status=422)
+    return {'applied': True, 'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
+
+
+def update_proposal(studio, work_id, body):
+    """Reestagia o par a partir da proposta EDITADA (validacao no servidor).
+
+    Os registros anteriores permanecem no historico; a edicao invalida nao
+    destroi a ultima proposta valida porque nada e gravado antes da
+    validacao completa.
+    """
+    if not isinstance(body, dict) or not isinstance(body.get('proposal'), dict):
+        raise CreativeError('CREATIVE_INVALID_REQUEST', 'Informe a proposta editada.')
+    ctx = build_context(studio, work_id, '', profile_id=body.get('profileId'),
+                        require_instruction=False)
+    proposal = validate_proposal(body['proposal'], ctx)
+    fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
+    supersedes = None
+    old_id = str(body.get('creativeSuggestionId') or '').strip()
+    if old_id:
+        hist = ctx['overview']['planning']['suggestionHistory']
+        rec = next((r for r in hist if r.get('suggestionId') == old_id), None)
+        if rec:
+            supersedes = _pair_meta(rec).get('pairId')
+    return _restage_pair(studio, work_id, ctx, proposal, fingerprint, body.get('model') or 'manual-edit',
+                         supersedes_pair_id=supersedes)
+
+
+REGENERATE_FIELDS = ('hook', 'cta', 'sceneNarration', 'sceneCaption')
+
+
+def regenerate_field(studio, work_id, body):
+    """Regenera UM campo autorizado da proposta e reestagia o par completo."""
+    if not isinstance(body, dict) or not isinstance(body.get('proposal'), dict):
+        raise CreativeError('CREATIVE_INVALID_REQUEST', 'Informe a proposta atual.')
+    field = str(body.get('field') or '').strip()
+    if field not in REGENERATE_FIELDS:
+        raise CreativeError('CREATIVE_INVALID_REQUEST',
+                            f'Campo de regeneracao invalido: use um de {", ".join(REGENERATE_FIELDS)}.',
+                            subject='field')
+    ctx = build_context(studio, work_id, '', profile_id=body.get('profileId'),
+                        require_instruction=False)
+    proposal = validate_proposal(body['proposal'], ctx)
+    scene_index = body.get('sceneIndex')
+    if field in ('sceneNarration', 'sceneCaption'):
+        if not isinstance(scene_index, int) or isinstance(scene_index, bool) \
+                or not (0 <= scene_index < len(proposal['scenes'])):
+            raise CreativeError('CREATIVE_INVALID_REQUEST',
+                                'Informe sceneIndex valido para regenerar a cena.',
+                                subject='sceneIndex')
+    avail = availability(studio, work_id)
+    if not avail['available']:
+        raise CreativeError(avail.get('reasonCode') or 'CREATIVE_LLM_DISABLED',
+                            avail.get('message') or 'Criativo IA indisponivel nesta estacao.',
+                            http_status=409)
+    cfg, resolved, project = resolve_config(studio, work_id)
+    system = (SYSTEM_PROMPT + '\nRegeneracao parcial: responda somente {"value": "<novo texto do campo>"} '
+              'sem markdown, mantendo o limite de caracteres do campo.')
+    user = (
+        'REGENERAR_CAMPO:' + field + (f':{scene_index}' if scene_index is not None else '') + '\n'
+        'Proposta atual (dados): ' + json.dumps(proposal, ensure_ascii=False) +
+        '\nGere apenas o novo valor para o campo pedido.'
+    )
+    adapter = llm_adapter.TextModelAdapter(cfg)
+    try:
+        llm_res = adapter.request_stage_json('ai-creative-field', system, user)
+    except llm_adapter.LLMAdapterError as exc:
+        studio_connections.record_call(
+            studio, project, resolved['connectionId'] if resolved else None,
+            'text', cfg.get('model'), 'failed', exc.code)
+        raise
+    studio_connections.record_call(
+        studio, project, resolved['connectionId'] if resolved else None,
+        'text', llm_res['model'], 'completed', None,
+        usage=studio_connections._normalize_usage(llm_res.get('usage')))
+    parsed = llm_res['parsed']
+    if not isinstance(parsed, dict) or set(parsed) - {'value'}:
+        raise CreativeError('CREATIVE_INVALID_PROPOSAL',
+                            'A resposta de regeneracao deve ser {"value": "..."}.',
+                            subject='field')
+    if field == 'hook':
+        proposal['hook'] = _bounded_str(parsed.get('value'), 'hook', 200)
+    elif field == 'cta':
+        proposal['cta'] = _bounded_str(parsed.get('value'), 'cta', 200)
+    elif field == 'sceneNarration':
+        proposal['scenes'][scene_index]['narration'] = _bounded_str(
+            parsed.get('value'), 'narration', 600)
+    else:
+        proposal['scenes'][scene_index]['caption'] = _bounded_str(
+            parsed.get('value'), 'caption', 200)
+    proposal = validate_proposal(proposal, ctx)
+    fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
+    supersedes = None
+    old_id = str(body.get('creativeSuggestionId') or '').strip()
+    if old_id:
+        hist = ctx['overview']['planning']['suggestionHistory']
+        rec = next((r for r in hist if r.get('suggestionId') == old_id), None)
+        if rec:
+            supersedes = _pair_meta(rec).get('pairId')
+    result = _restage_pair(studio, work_id, ctx, proposal, fingerprint, llm_res['model'],
+                           supersedes_pair_id=supersedes)
+    result['regeneratedField'] = field
+    return result

@@ -3314,6 +3314,18 @@ class Studio:
         work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
         return studio_creative.propose(self, work_id, body if isinstance(body, dict) else {})
 
+    def creative_accept_pair(self, body):
+        work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
+        return studio_creative.accept_pair(self, work_id, body if isinstance(body, dict) else {})
+
+    def creative_update_proposal(self, body):
+        work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
+        return studio_creative.update_proposal(self, work_id, body if isinstance(body, dict) else {})
+
+    def creative_regenerate_field(self, body):
+        work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
+        return studio_creative.regenerate_field(self, work_id, body if isinstance(body, dict) else {})
+
     def preview_planning_diff(self, body):
         work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
         return studio_planning.preview_editors_diff(self, work_id, body)
@@ -3974,6 +3986,12 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.accept_planning_suggestion(body)})
             elif path == '/api/works/creative/propose':
                 self.send_json(200, {'ok': True, **studio.creative_propose(body)})
+            elif path == '/api/works/creative/accept':
+                self.send_json(200, {'ok': True, **studio.creative_accept_pair(body)})
+            elif path == '/api/works/creative/update-proposal':
+                self.send_json(200, {'ok': True, **studio.creative_update_proposal(body)})
+            elif path == '/api/works/creative/regenerate-field':
+                self.send_json(200, {'ok': True, **studio.creative_regenerate_field(body)})
             elif path == '/api/works/planning/diff':
                 self.send_json(200, {'ok': True, **studio.preview_planning_diff(body)})
             elif path == '/api/works/planning/apply':

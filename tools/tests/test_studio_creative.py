@@ -320,17 +320,11 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(meta['creativeProposal']['presetId'], 'pc-saas-product-showcase')
         # nada aplicado antes do aceite humano
         self.assertNotEqual(overview['planning']['briefing'].get('objective'), res['proposal']['objective'])
-        # aceite dos dois estagios aplica briefing + cenas sem apagar a ideia
-        fp = overview['fingerprints']['contextFingerprint']
-        studio_planning.accept_suggestion(studio, wid, {
-            'suggestionId': res['briefingSuggestionId'], 'expectedContextFingerprint': fp})
-        fp = studio_planning.build_planning_overview(studio, wid)['fingerprints']['contextFingerprint']
-        # O aceite do briefing rotaciona o fingerprint: o par da proposta e
-        # incorporado com allowOutdated explicito apos revisao do operador
-        # (mecanismo existente do aceite estagiado).
-        studio_planning.accept_suggestion(studio, wid, {
-            'suggestionId': res['creativeSuggestionId'], 'expectedContextFingerprint': fp,
-            'allowOutdated': True})
+        # aceite atomico do par (briefing + roteiro) sob um unico lock
+        studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': res['briefingSuggestionId'],
+            'creativeSuggestionId': res['creativeSuggestionId'],
+            'expectedContextFingerprint': overview['fingerprints']['contextFingerprint']})
         after = studio_planning.build_planning_overview(studio, wid)
         self.assertEqual(after['planning']['briefing']['objective'], res['proposal']['objective'])
         scenes = after['planning']['creative']['videoScenes']
@@ -378,6 +372,144 @@ class CreativeTest(unittest.TestCase):
                 'expectedContextFingerprint': '0' * 64})
         self.assertIn('Conflito', str(cm.exception))
         self.assertEqual(studio.open_work(wid)['work']['id'], opened_before['work']['id'])
+
+
+    # -- HF-FIRST-03F: aceite atomico do par, edicao, regeneracao, transporte
+
+    def _propose_valid(self, studio, wid):
+        with mock.patch.dict(os.environ, {
+                'STUDIO_LLM_ENABLED': '1',
+                'STUDIO_LLM_ENDPOINT': 'http://127.0.0.1:9/v1/chat/completions',
+                'STUDIO_LLM_MODEL': 'stub-1'}, clear=False):
+            with self._stub_adapter(_proposal()):
+                return studio_creative.propose(studio, wid, {'instruction': 'ideia sintetica valida'})
+
+    def test_13_pair_accept_conflicts_after_manual_edit(self):
+        studio = self._studio()
+        wid = f'creative-pair-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        # edicao manual concorrente depois da geracao invalida o par inteiro
+        studio_planning.save_planning(studio, wid, {'ideaText': 'edicao manual posterior'})
+        before = studio_planning.build_planning_overview(studio, wid)['planning']['briefing'].get('objective')
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.accept_pair(studio, wid, {
+                'briefingSuggestionId': res['briefingSuggestionId'],
+                'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_CONFLICT')
+        after = studio_planning.build_planning_overview(studio, wid)['planning']['briefing'].get('objective')
+        self.assertEqual(before, after, 'conflito nao pode aplicar parcialmente')
+
+    def test_14_pair_accept_rejects_other_work_and_replay(self):
+        studio = self._studio()
+        wid_a = f'creative-pair-a-{os.getpid()}'
+        wid_b = f'creative-pair-b-{os.getpid()}'
+        self._create(studio, wid_a)
+        self._create(studio, wid_b)
+        res_a = self._propose_valid(studio, wid_a)
+        res_b = self._propose_valid(studio, wid_b)
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.accept_pair(studio, wid_b, {
+                'briefingSuggestionId': res_a['briefingSuggestionId'],
+                'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
+        # par correto aceita uma vez; repetir conflita (contexto ja incorporado)
+        studio_creative.accept_pair(studio, wid_a, {
+            'briefingSuggestionId': res_a['briefingSuggestionId'],
+            'creativeSuggestionId': res_a['creativeSuggestionId']})
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.accept_pair(studio, wid_a, {
+                'briefingSuggestionId': res_a['briefingSuggestionId'],
+                'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_CONFLICT')
+        self.assertTrue(res_b['creativeSuggestionId'])  # outro trabalho intacto
+
+    def test_15_update_proposal_restages_and_preserves_original(self):
+        studio = self._studio()
+        wid = f'creative-edit-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        edited = json.loads(json.dumps(res['proposal']))
+        edited['hook'] = 'Gancho editado pelo operador'
+        edited['scenes'][1]['caption'] = 'Legenda editada da cena 2'
+        upd = studio_creative.update_proposal(studio, wid, {
+            'proposal': edited, 'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertNotEqual(upd['creativeSuggestionId'], res['creativeSuggestionId'])
+        self.assertEqual(upd['pairId'], upd['pairId'])
+        hist = studio_planning.build_planning_overview(studio, wid)['planning']['suggestionHistory']
+        pairs = [r for r in hist if (r.get('creativeProposal') or {}).get('pairId')]
+        self.assertEqual(len(pairs), 4, 'par original e editado coexistem no historico')
+        # edicao invalida nao destroi a ultima proposta valida
+        bad = json.loads(json.dumps(edited))
+        bad['presetId'] = 'preset-inventado'
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.update_proposal(studio, wid, {'proposal': bad})
+        self.assertEqual(cm.exception.code, 'CREATIVE_PRESET_NOT_ALLOWED')
+        studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': upd['briefingSuggestionId'],
+            'creativeSuggestionId': upd['creativeSuggestionId']})
+        after = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(after['planning']['briefing']['hook'], 'Gancho editado pelo operador')
+
+    def test_16_regenerate_field_preserves_rest(self):
+        studio = self._studio()
+        wid = f'creative-regen-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+
+        def fake(adapter_self, stage, system, user):
+            if 'REGENERAR_CAMPO:hook' in user:
+                return {'parsed': {'value': 'Gancho regenerado pelo modelo'},
+                        'rawText': '{}', 'model': 'stub-1',
+                        'endpoint': 'http://127.0.0.1:9/v1/chat/completions', 'usage': None}
+            raise AssertionError('prompt inesperado: ' + user[:120])
+
+        with mock.patch.dict(os.environ, {
+                'STUDIO_LLM_ENABLED': '1',
+                'STUDIO_LLM_ENDPOINT': 'http://127.0.0.1:9/v1/chat/completions',
+                'STUDIO_LLM_MODEL': 'stub-1'}, clear=False):
+            with mock.patch.object(llm_adapter.TextModelAdapter, 'request_stage_json', fake):
+                out = studio_creative.regenerate_field(studio, wid, {
+                    'proposal': res['proposal'], 'field': 'hook'})
+        self.assertEqual(out['proposal']['hook'], 'Gancho regenerado pelo modelo')
+        self.assertEqual(out['proposal']['scenes'], res['proposal']['scenes'])
+        self.assertEqual(out['proposal']['totalDurationMs'], 25000)
+        self.assertEqual(out['regeneratedField'], 'hook')
+
+    def test_17_transport_rejects_userinfo_and_oversize(self):
+        with self.assertRaises(ValueError):
+            llm_adapter.validate_endpoint_url('http://user:pass@127.0.0.1:11434/v1/chat/completions')
+        self.assertEqual(llm_adapter.validate_endpoint_url('http://127.0.0.1:11434/v1/chat/completions'),
+                         'http://127.0.0.1:11434/v1/chat/completions')
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        class BigHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                length = int(self.headers.get('Content-Length') or 0)
+                self.rfile.read(length)
+                body = (b'{"choices":[{"message":{"content":"' + b'x' * (llm_adapter.MAX_RESPONSE_BYTES + 64) +
+                        b'"}}]}')
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        srv = ThreadingHTTPServer(('127.0.0.1', 0), BigHandler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            cfg = llm_adapter.normalize_llm_config({
+                'enabled': True, 'endpoint': f'http://127.0.0.1:{srv.server_address[1]}/v1/chat/completions',
+                'model': 'stub-big', 'timeoutSec': 30.0, 'temperature': 0.2})
+            with self.assertRaises(llm_adapter.LLMAdapterError) as cm:
+                llm_adapter.TextModelAdapter(cfg).request_stage_json('creative', 'sys', 'user')
+            self.assertEqual(cm.exception.code, 'LLM_RESPONSE_TOO_LARGE')
+        finally:
+            srv.shutdown()
 
 
 if __name__ == '__main__':
