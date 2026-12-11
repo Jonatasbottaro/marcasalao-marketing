@@ -214,4 +214,5 @@ hr.preview-sep { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; 
 .guided-steps { margin: 8px 0; padding-left: 22px; }
 .guided-step { margin: 8px 0; }
 .guided-step button { margin-left: 6px; }
+.guided-step button:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
 @media (max-width: 640px) { .guided-step button { display: block; margin: 4px 0 0; } }

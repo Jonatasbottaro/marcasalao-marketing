@@ -91,8 +91,15 @@ def create_work(page, base, work_id, name, tenant, template):
     page.goto(base + '/', wait_until='load', timeout=60000)
     page.wait_for_function('() => !!window.StudioBridge', timeout=30000)
     page.wait_for_timeout(1500)
-    http_json(base + '/api/tenants/select', 'POST', {'tenant_id': tenant})
-    page.wait_for_timeout(800)
+    # Selecionar o tenant pela UI do cabecalho (como o operador): o trabalho
+    # nasce no tenant selecionado ali; selecionar so via API divergiria.
+    page.wait_for_function("""() => {
+        const s = document.getElementById('studio-tenant-select');
+        return s && [...s.options].some(o => o.value === arguments);
+    }""".replace('arguments', repr(tenant)), timeout=30000)
+    page.select_option('#studio-tenant-select', tenant)
+    page.wait_for_timeout(1200)
+    assert page.input_value('#studio-tenant-select') == tenant
     page.fill('#work-name', name)
     page.fill('#work-id', work_id)
     proj_values = page.evaluate("""() => [...document.querySelectorAll('#work-project option')].map(o => o.value)""")
@@ -110,6 +117,8 @@ def create_work(page, base, work_id, name, tenant, template):
     note('criar', f'{work_id} criado em modo guiado (tenant {tenant}, projeto {proj})')
     work = http_json(f'{base}/api/works/open?id={work_id}').get('work') or {}
     assert work.get('productionMode') == 'guided', work.get('productionMode')
+    assert work.get('tenantId') == tenant, work.get('tenantId')
+    assert page.input_value('#studio-tenant-select') == tenant, 'cabecalho de tenant divergente do trabalho aberto'
     return work
 
 
@@ -137,6 +146,23 @@ def journey(page, base, work_id, slug):
     page.wait_for_selector('#mode-planning', state='visible', timeout=20000)
     page.wait_for_selector('#sec-guided', state='visible', timeout=20000)
     page.wait_for_timeout(600)
+    # Acessibilidade: navegar por Tab ate um botao do roteiro e conferir o
+    # indicador de foco visivel (regressao HF02: outline ausente).
+    page.evaluate('() => document.body.focus()')
+    focus_visible = False
+    for _ in range(60):
+        page.keyboard.press('Tab')
+        got = page.evaluate("""() => {
+            const el = document.activeElement;
+            if (!el || el.tagName !== 'BUTTON' || !el.closest('#guided-steps')) return null;
+            const cs = getComputedStyle(el);
+            return {text: el.innerText.trim(), outline: cs.outlineStyle, shadow: cs.boxShadow !== 'none'};
+        }""")
+        if got:
+            focus_visible = got['outline'] != 'none' or got['shadow']
+            note('a11y-foco', f"botao {got['text']!r} focado por Tab; outline={got['outline']} sombra={got['shadow']}")
+            break
+    assert focus_visible, 'botao guiado focado por teclado sem indicador visivel'
     # Passo 2: briefing com ida/volta entre etapas do planejamento.
     page.click('#p-stage-btn-briefing')
     page.wait_for_selector('#p-stage1-section', timeout=20000)
