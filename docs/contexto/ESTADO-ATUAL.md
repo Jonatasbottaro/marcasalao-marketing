@@ -13,6 +13,23 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
+
+Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
+
+- **Aceite atômico:** par briefing+creative incorporado sob um único lock
+  com `pairId` e fingerprint pré-conferidos; falha na 2ª incorporação vira
+  `CREATIVE_PAIR_PARTIAL` nomeado (briefing preservado, roteiro recuperável).
+- **Transporte:** redirect cross-origin recusado sem contatar o destino;
+  credenciais removidas em redirect same-host; `reasoning_effort` opt-in
+  para provedores thinking; chave normalizada sem whitespace.
+- **Reais (2 chamadas, orçamento da missão):** regeneração do gancho
+  **rejeitada pelo guardrail** (claim proibida “whatsapp” — nada aplicado,
+  proposta original preservada); Multitrack Hub **válida** (87,8 s, tokens
+  1073/866/2475, zero vazamento Marca Salão, sem preset allowlisted).
+- **Render da 03F preservado** (código audiovisual inalterado); gates finais
+  e merge da PR #66 registrados na conversa de entrega.
+
 ## HF-FIRST-03F — Criativo IA finalizado com provedor real (11/12/2026)
 
 Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).

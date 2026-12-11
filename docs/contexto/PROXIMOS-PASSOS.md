@@ -9,6 +9,17 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-03G — Fila após o fechamento (11/12/2026)
+
+Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
+
+1. **PR #66 integrada** (ver SHA/CI na entrega); branch preservada.
+2. **Conexão Gemini na `main`:** reconfigurar pela aba Conexões a partir do
+   checkout principal quando for usar o modo real lá (não copiar stores);
+   revogar/substituir a chave temporária após a homologação.
+3. **HF-FIRST-04** — formalizar o modo avançado (mapeamento na §Z do
+   relatório da 03G); depois HF-FIRST-05/06 conforme o roadmap.
+
 ## HF-FIRST-03F — Fila após a homologação real (11/12/2026)
 
 Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).

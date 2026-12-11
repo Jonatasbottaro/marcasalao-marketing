@@ -1,5 +1,20 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-03G — fechamento e integração (11/12/2026)
+
+- **PR #66:** ver relatório
+  [HF-FIRST-03G](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md)
+  e a conversa de entrega (HEAD, checks e merge).
+- **Conexão Gemini (`gemini-3.8-flash`)** vive no store **da worktree hf03**
+  (metadados + referência ao cofre do Windows). Para usar o Criativo IA real
+  no checkout principal, **refaça o cadastro pela aba Conexões** a partir
+  daquela raiz — não copie arquivos de credencial entre stores. A chave
+  temporária deve ser substituída/revogada pelo titular após a homologação.
+- **Aceite atômico sob lock;** regeneração real do gancho foi barrada pelo
+  guardrail (claim proibida) sem tocar o trabalho homologado.
+- **Próxima frente:** HF-FIRST-04 (modo avançado formal) — mapeamento na §Z
+  do relatório da 03G.
+
 ## HF-FIRST-03F — Criativo IA homologado com provedor real (11/12/2026)
 
 - **Branch/PR:** `feat/hf-first-03-criativo-ia` (worktree `hf03`), **PR #66
