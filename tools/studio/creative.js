@@ -319,6 +319,16 @@
     }
   }
 
+  function startElapsed(label) {
+    const el = $('creative-status');
+    const started = Date.now();
+    const timer = setInterval(() => {
+      if (el) el.textContent = label + '… (' + Math.round((Date.now() - started) / 1000) +
+        's — modelos de raciocínio podem levar 1–2 min; a ideia digitada está preservada).';
+    }, 1000);
+    return () => clearInterval(timer);
+  }
+
   async function generate() {
     if (generating) return;
     const instruction = ($('creative-instruction') || {}).value || '';
@@ -326,6 +336,7 @@
     if (!currentWork) { showError('Abra ou crie um trabalho primeiro.'); return; }
     generating = true;
     showError('');
+    const stopElapsed = startElapsed('Gerando proposta');
     const btn = $('btn-creative-generate');
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando proposta…'; }
     try {
@@ -343,6 +354,7 @@
       showError('Não foi possível gerar a proposta: ' + err.message +
         ' Sua ideia foi preservada acima; ajuste e tente novamente.');
     } finally {
+      stopElapsed();
       generating = false;
       if (btn) { btn.disabled = false; btn.textContent = 'Gerar proposta criativa'; }
       refreshStatus();

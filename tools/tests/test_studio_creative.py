@@ -554,7 +554,7 @@ class CreativeTest(unittest.TestCase):
             def read(self, amt=-1):
                 return json.dumps({'choices': [{'message': {'content': '{"value": 2}'}}]}).encode()
 
-        def fake_urlopen(req, timeout=None):
+        def fake_open(self, req, timeout=None):
             captured['headers'] = dict(req.header_items())
             return FakeResp()
 
@@ -562,7 +562,7 @@ class CreativeTest(unittest.TestCase):
             'enabled': True, 'endpoint': 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
             'model': 'gemini-3.8-flash', 'timeoutSec': 30.0, 'temperature': 0.2, 'apiKey': 'AQ.fake'},
             fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
-        with mock.patch.object(llm_adapter.urllib.request, 'urlopen', fake_urlopen):
+        with mock.patch.object(llm_adapter.urllib.request.OpenerDirector, 'open', fake_open):
             llm_adapter.TextModelAdapter(cfg).request_stage_json('creative', 's', 'u')
         self.assertEqual(captured['headers'].get('Authorization'), 'Bearer AQ.fake')
         self.assertEqual(captured['headers'].get('X-goog-api-key'), 'AQ.fake')
@@ -601,6 +601,120 @@ class CreativeTest(unittest.TestCase):
             self.assertEqual(cm.exception.code, 'LLM_RESPONSE_TOO_LARGE')
         finally:
             srv.shutdown()
+
+
+    # -- HF-FIRST-03G: transporte (redirect/reasoning) e falha parcial do par
+
+    def test_18_redirect_cross_host_blocked_and_reasoning_opt_in(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        hits = {'target': 0, 'body': None}
+
+        class Target(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                hits['target'] += 1
+                length = int(self.headers.get('Content-Length') or 0)
+                hits['body'] = self.rfile.read(length)
+                body = json.dumps({'choices': [{'message': {'content': '{}'}}]}).encode()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        target = ThreadingHTTPServer(('127.0.0.1', 0), Target)
+        threading.Thread(target=target.serve_forever, daemon=True).start()
+        target_port = target.server_address[1]
+
+        class Redirector(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                length = int(self.headers.get('Content-Length') or 0)
+                self.rfile.read(length)
+                hits['body'] = hits.get('body')
+                self.send_response(302)
+                self.send_header('Location', f'http://127.0.0.1:{target_port}/v1/chat/completions')
+                self.end_headers()
+
+        redir = ThreadingHTTPServer(('127.0.0.1', 0), Redirector)
+        threading.Thread(target=redir.serve_forever, daemon=True).start()
+        try:
+            cfg = llm_adapter.normalize_llm_config({
+                'enabled': True,
+                'endpoint': f'http://127.0.0.1:{redir.server_address[1]}/v1/chat/completions',
+                'model': 'stub-1', 'timeoutSec': 10.0, 'temperature': 0.2, 'apiKey': 'AQ.fake-secret'},
+                fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+            with self.assertRaises(llm_adapter.LLMAdapterError) as cm:
+                llm_adapter.TextModelAdapter(cfg).request_stage_json('creative', 's', 'u')
+            self.assertEqual(cm.exception.code, 'LLM_REDIRECT_BLOCKED')
+            self.assertEqual(hits['target'], 0, 'destino do redirect nao pode ser contatado')
+
+            # reasoning_effort so vai quando configurado explicitamente.
+            seen = {}
+
+            class Echo(BaseHTTPRequestHandler):
+                def log_message(self, *a):
+                    pass
+
+                def do_POST(self):
+                    length = int(self.headers.get('Content-Length') or 0)
+                    seen['body'] = json.loads(self.rfile.read(length).decode('utf-8'))
+                    body = json.dumps({'choices': [{'message': {'content': '{"value": 3}'}}]}).encode()
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+            echo = ThreadingHTTPServer(('127.0.0.1', 0), Echo)
+            threading.Thread(target=echo.serve_forever, daemon=True).start()
+            try:
+                base = {'enabled': True, 'endpoint': f'http://127.0.0.1:{echo.server_address[1]}/v1/chat/completions',
+                        'model': 'stub-1', 'timeoutSec': 10.0, 'temperature': 0.2}
+                llm_adapter.TextModelAdapter(llm_adapter.normalize_llm_config(
+                    base, fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))).request_stage_json('creative', 's', 'u')
+                self.assertNotIn('reasoning_effort', seen['body'])
+                cfg2 = llm_adapter.normalize_llm_config(
+                    {**base, 'reasoningEffort': 'low'}, fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+                llm_adapter.TextModelAdapter(cfg2).request_stage_json('creative', 's', 'u')
+                self.assertEqual(seen['body'].get('reasoning_effort'), 'low')
+            finally:
+                echo.shutdown()
+        finally:
+            redir.shutdown()
+            target.shutdown()
+        with self.assertRaises(ValueError):
+            llm_adapter.normalize_llm_config(
+                {'reasoningEffort': 'turbo'}, fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+
+    def test_19_pair_partial_failure_is_named_and_briefing_kept(self):
+        studio = self._studio()
+        wid = f'creative-partial-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        real_accept = studio_planning.accept_suggestion
+        calls = {'n': 0}
+
+        def flaky(st, work_id, body):
+            calls['n'] += 1
+            if calls['n'] == 2:
+                raise RuntimeError('falha simulada no segundo aceite')
+            return real_accept(st, work_id, body)
+
+        with mock.patch.object(studio_planning, 'accept_suggestion', flaky):
+            with self.assertRaises(studio_creative.CreativeError) as cm:
+                studio_creative.accept_pair(studio, wid, {
+                    'briefingSuggestionId': res['briefingSuggestionId'],
+                    'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_PAIR_PARTIAL')
+        overview = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(overview['planning']['briefing'].get('objective'), res['proposal']['objective'])
 
 
 if __name__ == '__main__':
