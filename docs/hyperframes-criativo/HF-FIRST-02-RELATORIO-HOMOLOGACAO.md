@@ -212,10 +212,11 @@ cache ou log versionado; evidências locais sob `.workspace/logs/hf02*`
 ## X. Estado da branch e PR
 
 Branch `feat/hf-first-01-continuacao` com os commits acima sobre `5a9bc113`
-(20 commits HF-FIRST-01A/B + 10 desta missão, 0 atrás da `main`). Push/PR
-Draft dependem de credencial/`gh` (ausentes nesta estação): a branch foi
-preparada para push normal; **nenhum merge/auto-merge** foi feito ou será sem
-autorização do titular.
+(20 commits HF-FIRST-01A/B + 10 desta missão, 0 atrás da `main`). **Push
+normal concluído** (`5a9bc113..bfb73cd0`, com a credencial do GitHub Desktop
+desta estação) e **PR #65 Draft** aberta contra a `main`:
+https://github.com/Jonatasbottaro/marcasalao-marketing/pull/65 .
+**Nenhum merge/auto-merge** foi feito ou será sem autorização do titular.
 
 ## Y. Bloqueios restantes
 

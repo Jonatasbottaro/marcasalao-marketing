@@ -6,7 +6,8 @@
   `docs/hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md` §A) na branch
   `feat/hf-first-01-continuacao`, worktree `.workspace/worktrees/hf02`.
   Checkout principal `main` @ `b6b1110c` limpo, intocado. **Nada mesclado ou
-  publicado**; push/PR pendem de credencial nesta estação.
+  publicado**; branch pushada e **PR #65 Draft** aberta
+  (https://github.com/Jonatasbottaro/marcasalao-marketing/pull/65).
 - **Comprovado:** `--check` ready 6/6 · doctor 0/0 · platform 1131 pass/7 skip
   (symlink EPERM) · smoke 496 (495+1 skip) · fast 565 (564+1 skip) · Astryx e
   clássica em navegador real · jornada guiada nas duas marcas · **render real
