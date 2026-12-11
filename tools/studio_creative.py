@@ -159,7 +159,12 @@ Regras obrigatorias:
 Contrato de saida (campos do objeto JSON):
 concept, objective, audience, tone, coreMessage, hook, profileId, presetId (ou null),
 scenes[] {narrativeFunction, durationMs, caption, narration, titleOverlay?, mediaId?, mediaDescriptor?},
-cta, captionPost {title, postText, hashtags} (opcional)."""
+cta, captionPost {title, postText, hashtags} (opcional).
+Enums exatos (sem texto livre, sem acentos): narrativeFunction ∈
+hook, context, problem, demonstration, explanation, proof, transition, cta, closing.
+Se presetId for informado, repita exatamente as duracoes e a quantidade de
+cenas do preset, na ordem; profileId e presetId devem ser ids literais do
+contexto."""
 
 
 def _trunc(text, limit):
