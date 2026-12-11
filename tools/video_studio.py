@@ -67,6 +67,7 @@ import studio_planning
 import studio_presets
 import studio_review
 import studio_connections
+import studio_creative
 import studio_templates
 import studio_video_api
 import tenant_validator
@@ -806,7 +807,7 @@ def _production_mode_of(work):
     return mode if mode in VALID_PRODUCTION_MODES else DEFAULT_PRODUCTION_MODE
 
 
-def _normalize_production_mode(value, default=DEFAULT_PRODUCTION_MODE):
+def _normalize_production_mode(value, default=DEFAULT_PRODUCTION_MODE, studio=None, project=None):
     normalized = str(value or '').strip().lower()
     if not normalized:
         return default if default in VALID_PRODUCTION_MODES else DEFAULT_PRODUCTION_MODE
@@ -814,9 +815,20 @@ def _normalize_production_mode(value, default=DEFAULT_PRODUCTION_MODE):
         raise ValueError(
             f"modo de producao invalido: {value!r}; use guided, advanced ou ai-creative")
     if normalized == 'ai-creative' and not llm_adapter._env_override_defaults().get('enabled'):
-        raise ValueError(
-            'modo criativo IA indisponivel nesta estacao: defina STUDIO_LLM_ENABLED=1 '
-            'e STUDIO_LLM_ENDPOINT (o modo guiado nao exige IA)')
+        # HF-FIRST-03: Conexao de texto selecionada para o projeto tambem
+        # habilita o modo (mesma resolucao de studio_creative.availability);
+        # sem studio/projeto conhecidos vale apenas o legado por ambiente.
+        available = False
+        if studio is not None:
+            try:
+                available = bool(studio_creative.availability(studio, project=project)['available'])
+            except Exception:
+                available = False
+        if not available:
+            raise ValueError(
+                'modo criativo IA indisponivel nesta estacao: selecione uma Conexao de texto '
+                'para o projeto ou defina STUDIO_LLM_ENABLED=1 e STUDIO_LLM_ENDPOINT '
+                '(o modo guiado nao exige IA)')
     return normalized
 
 
@@ -1773,7 +1785,7 @@ class Studio:
         if not isinstance(body, dict):
             raise ValueError('dados do trabalho invalidos')
         # valida o modo antes de qualquer efeito colateral (projeto/midia/rascunhos)
-        _normalize_production_mode(body.get('productionMode'))
+        _normalize_production_mode(body.get('productionMode'), studio=self, project=body.get('project'))
         work_id = (body.get('id') or '').strip()
         paths = self.work_paths(work_id)
         work_abs = self.confine_workspace(paths['workFile'])
@@ -2108,7 +2120,7 @@ class Studio:
             'tenantId': tenant_id,
             'autoPublish': False,
             'captionsMode': _normalize_captions_mode(body.get('captionsMode')),
-            'productionMode': _normalize_production_mode(body.get('productionMode')),
+            'productionMode': _normalize_production_mode(body.get('productionMode'), studio=self, project=project_rel),
             'renderer': renderer_config,
             'brand': {
                 'brandName': brand['brandName'],
@@ -2227,7 +2239,8 @@ class Studio:
 
         if 'productionMode' in body:
             work['productionMode'] = _normalize_production_mode(
-                body.get('productionMode'), _production_mode_of(work))
+                body.get('productionMode'), _production_mode_of(work), studio=self,
+                project=body.get('project') or work.get('project'))
 
         if 'renderer' in body:
             current_renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {'adapter': DEFAULT_RENDERER_ADAPTER}
@@ -3294,6 +3307,13 @@ class Studio:
         work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
         return studio_planning.accept_suggestion(self, work_id, body)
 
+    def creative_status(self, work_id=None, project=None):
+        return studio_creative.availability(self, work_id=work_id or None, project=project or None)
+
+    def creative_propose(self, body):
+        work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
+        return studio_creative.propose(self, work_id, body if isinstance(body, dict) else {})
+
     def preview_planning_diff(self, body):
         work_id = (body.get('workId') or body.get('id') or '').strip() if isinstance(body, dict) else ''
         return studio_planning.preview_editors_diff(self, work_id, body)
@@ -3718,6 +3738,9 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.wfile.write(payload)
             elif path == '/api/works/open':
                 self.send_json(200, {'ok': True, **studio.open_work(query.get('id', [''])[0])})
+            elif path == '/api/creative/status':
+                self.send_json(200, {'ok': True, **studio.creative_status(
+                    work_id=query.get('workId', [None])[0], project=query.get('project', [None])[0])})
             elif path == '/api/works/planning':
                 self.send_json(200, {'ok': True, **studio.get_planning_overview(query.get('id', [''])[0])})
             elif path == '/api/works/media-library':
@@ -3841,6 +3864,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 'subject': exc.subject,
                 'stage': exc.stage,
             })
+        except studio_creative.CreativeError as exc:
+            self.send_error_json(exc.http_status, str(exc), {'code': exc.code, 'subject': exc.subject})
         except llm_adapter.LLMTimeoutError as exc:
             self.send_error_json(504, str(exc), {'code': exc.code})
         except llm_adapter.LLMUnavailableError as exc:
@@ -3947,6 +3972,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.generate_planning_suggestion(body)})
             elif path == '/api/works/planning/accept-suggestion':
                 self.send_json(200, {'ok': True, **studio.accept_planning_suggestion(body)})
+            elif path == '/api/works/creative/propose':
+                self.send_json(200, {'ok': True, **studio.creative_propose(body)})
             elif path == '/api/works/planning/diff':
                 self.send_json(200, {'ok': True, **studio.preview_planning_diff(body)})
             elif path == '/api/works/planning/apply':
@@ -4077,6 +4104,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 'subject': exc.subject,
                 'stage': exc.stage,
             })
+        except studio_creative.CreativeError as exc:
+            self.send_error_json(exc.http_status, str(exc), {'code': exc.code, 'subject': exc.subject})
         except llm_adapter.LLMTimeoutError as exc:
             self.send_error_json(504, str(exc), {'code': exc.code})
         except llm_adapter.LLMUnavailableError as exc:
