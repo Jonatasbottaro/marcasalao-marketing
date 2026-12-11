@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PresetInstance",
+  "description": "Contrato declarativo de PresetInstance v1 (R4.2, Fase F): dados de UMA campanha, pinados a presetId + presetVersion. A conformidade com a definicao (parametros declarados, tipos, slots obrigatorios, origens e extensoes) e verificada em platform/src/validate-preset.ts contra a definicao pinada.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "campaignId",
+    "presetId",
+    "presetVersion",
+    "tenant",
+    "profileIds",
+    "values",
+    "media"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Unica versao de contrato suportada nesta fatia."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identificador da instancia em kebab-case."
+    },
+    "campaignId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Campanha a que a instancia pertence; nunca reusado entre campanhas."
+    },
+    "presetId": {
+      "type": "string",
+      "pattern": "^pc-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Preset da familia; igualdade com a definicao e conferida pelo validador."
+    },
+    "presetVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Versao pinada; uma campanha nunca pointer para outra versao (F.5)."
+    },
+    "tenant": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Tenant da campanha; identico ao da definicao."
+    },
+    "profileIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "Subconjunto dos perfis declarados na definicao.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Valores por ID de parametro declarado; chaves desconhecidas sao recusadas.",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "Vinculos de midia da campanha aos slots declarados.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slotId",
+          "type",
+          "path",
+          "origin"
+        ],
+        "properties": {
+          "slotId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+            "description": "Caminho relativo ao staging da tentativa, sem barra inicial e sem barra invertida. Traversal (..) e segmento . sao cortados por inspectRelativePath no validador."
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Procedencia informada pela campanha, entre as admitidas pelo slot (R-E1)."
+          }
+        }
+      }
+    }
+  }
+}

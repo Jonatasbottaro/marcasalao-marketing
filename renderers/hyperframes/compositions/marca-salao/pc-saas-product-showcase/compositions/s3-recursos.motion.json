@@ -1,0 +1,15 @@
+{
+  "duration": 5,
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#s3-title", "bySec": 1.05 },
+    { "kind": "appearsBy", "selector": "#s3-sub", "bySec": 1.15 },
+    { "kind": "appearsBy", "selector": "#s3-card-a", "bySec": 1.65 },
+    { "kind": "appearsBy", "selector": "#s3-rotulo-a", "bySec": 1.6 },
+    { "kind": "appearsBy", "selector": "#s3-card-b", "bySec": 2.1 },
+    { "kind": "appearsBy", "selector": "#s3-rotulo-b", "bySec": 2.05 },
+    { "kind": "appearsBy", "selector": "#s3-ring", "bySec": 3.05 },
+    { "kind": "before", "a": "#s3-card-a", "b": "#s3-card-b" },
+    { "kind": "before", "a": "#s3-card-b", "b": "#s3-ring" },
+    { "kind": "staysInFrame", "selector": "#s3-header" }
+  ]
+}

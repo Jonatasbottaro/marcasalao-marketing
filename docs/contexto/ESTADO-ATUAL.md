@@ -13,6 +13,97 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-02F — revisão e integração das PRs #64/#65 (11/12/2026)
+
+Relatório: [HF-FIRST-02F-RELATORIO-INTEGRACAO.md](../hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md).
+**PR #64 mesclada** (merge commit `2e4c9fdc`, só docs, sem findings; CodeRabbit
+`skipped` = repo <10 estrelas). Branch funcional reconciliada com a nova
+`main` por merge commit (delta só docs; conflitos apenas em
+ESTADO-ATUAL/HANDOFF, preservando BK-002 + HF-FIRST-02). Revisão do diff da
+PR #65 (91 arquivos, sem campanhas R4/R4.1, scan de segredos limpo) sem
+findings impeditivos remanescentes; GO COM RESSALVAS condicionado aos checks
+no SHA exato. HEADs finais e merge da #65 registrados na conversa de entrega.
+
+## HF-FIRST-02 — homologação funcional e audiovisual na branch de continuidade (11/12/2026)
+
+Relatório completo: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).
+Branch `feat/hf-first-01-continuacao` sobre `5a9bc113` (+10 commits até
+`7e219e67` + docs), **não integrada**; PR #64 segue aberta (`mergeable: clean`,
+6 success + CodeRabbit skipped, parecer GO documental §B do relatório).
+
+- **Ambiente (worktree `hf02`):** Node portátil **24.24.0**, Git Bash portátil,
+  FFmpeg 9.1, Playwright em venv Python 3.14 (`pyvenv-hf02`, browsers
+  confinados em `.workspace/tools/pw-browsers`). `--check` `ready: true` 6/6.
+- **Browser real:** Astryx aprovada (0 exceções JS), clássica aprovada,
+  **jornada guiada aprovada nas duas marcas** (`tools/ci_studio_guided_journey_proof.py`).
+- **Defeitos corrigidos com regressão:** `sync.*` ReferenceError que impedia
+  salvar o planejamento pela UI (também na `main`), botões guiados que não
+  trocavam de modo, painel guiado cego ao planejamento, saves concorrentes
+  409 silenciosos, hidratação que apagava digitação, foco invisível.
+- **Render real:** preset `pc-saas-product-showcase` renderizado pela fila
+  (item `item-9c59bc5ab8`, HyperFrames 0.9.103): H.264 1080×1920@30, 25,0 s,
+  **1 stream de vídeo, 0 de áudio**, frames inspecionados, narração TXT e
+  manifesto conferidos. Para isso: duração autoral do host prevalece sobre o
+  plano genérico, `narration-pt-br.txt` adicionado à composição e hash
+  revisado `d0f3e286…` allowlisted **com autorização expressa do titular**
+  (escopo segue `internal-draft`).
+- **Gates no HEAD:** platform 1138 (1131 pass, 7 skip symlink/EPERM), smoke
+  496 (495+1 skip), fast 565 (564+1 skip), doctor 0/0. Reuse proof bloqueado
+  por desenho (assets R4.1 das PRs #58/#59, §32 do prompt).
+- **Pareceres:** técnico/visual GO COM RESSALVAS; audiovisual (técnico) GO;
+  integração NO-GO para merge direto (push/PR dependem de credencial e
+  autorização do titular).
+
+## HF-FIRST-01A/B — presets integrados e modo guiado na branch de continuidade (10/12/2026)
+
+Base: `origin/main` @ `b6b1110c` (merge da PR #63). Trabalho na branch
+`feat/hf-first-01-continuacao` (worktree isolada), **não integrado à `main`** e sem
+PR aberta nesta rodada. A PR #64 (fechamento BK-002, head `7482c4c`, somente docs,
+6 checks `success` + `CodeRabbit` **skipped** — bot externo, não é gate de workflow)
+segue aberta aguardando decisão do titular; o checkout principal sujo com o mesmo
+conteúdo BK-002 foi preservado sem alterações.
+
+**Rastreabilidade da recuperação (Fase A):** `feat/hf-first-01-studio-functional`
+contém integralmente `feat/r42-presets-comerciais` (merge-base = ponta da R4.2).
+Integração seletiva por cherry-pick de 14 commits funcionais da R4.2 + `9843e06f` da
+HF-FIRST-01, preservando autoria: contrato de preset e esquemas, preset
+`pc-saas-product-showcase` (composição-fixture e `.gitattributes`), parametrização,
+integridade, catálogo, integração ao Studio, persistência/reabertura, congelamento
+do motor na fila e testes/provas correspondentes. **Deliberadamente excluídos:** os
+13 commits de campanha R4/R4.1 (pacote `r4-agenda-por-profissional`, composição
+`r41-candidato-c`, hash correspondente no guardrails do tenant) — trilha própria nas
+PRs #58/#59 — e os commits só de documentação de fases R42 não absorvidos como
+contrato (permanecem nas branches de origem, preservadas). Ajustes próprios da
+integração: classificação de `test_studio_hyperframes_ui` nas faixas (nunca registrada
+na origem) e alinhamento do teste de integridade ao escopo sem a campanha R4.1
+(allowlist do tenant volta às 4 aprovações da `main`; o pin do `pc-saas` permanece
+integral). Diff da branch contra a `main`: nenhum caminho `r4-agenda*`/`r41-candidato-c`.
+
+**Modo guiado (Fase B):** campo `productionMode` no trabalho (`guided`/`advanced`/
+`ai-creative`), default `advanced` para compatibilidade (trabalhos antigos sem o
+campo leem como avançado, sem migração). `ai-creative` só é aceito com
+`STUDIO_LLM_ENABLED` habilitado via `llm_adapter`; a UI oferece Guiado e Avançado e
+mostra Criativo IA como indisponível sem `STUDIO_LLM_*`. O painel guiado
+(`tools/studio/guided.js`) é uma sequência sobre as seções/ações existentes
+(projeto → briefing → formato/preset → cenas → preview → validação → exportar →
+salvar/reabrir), sem motor, persistência ou preview paralelos; preview indisponível
+é dito como indisponível. **Correção D5:** o plano de lote normaliza
+`selectedByDefault` para no máximo um destino por (trabalho, perfil), com
+`hyperframes` prevalecendo; escolha explícita do usuário não é afetada.
+
+**Evidência medida nesta estação (por commit; suítes completas no SHA final da
+branch):** platform `npm test` 1131 aprovados/0 falhas/7 skipped (nomes dos skips não
+exportados pelo runner do Node); suítes Python dirigidas de presets/fila/contratos/
+readiness e do modo guiado verdes; provas `ci_studio_presets_proof` e
+`ci_studio_preset_reopen_proof` OK via HTTP. A prova `ci_studio_preset_reuse_proof`
+depende dos assets da campanha R4.1 (excluída) e não foi executada neste escopo —
+permanece na branch de origem. **Skip identificado do smoke:** `StudioNativeProjectTest.test_inventory_rejects_escape_absolute_and_symlink`
+(`tools/tests/test_video_studio.py`), `WinError 1314` — esta estação não tem o
+privilégio de symlink; o ramo de escape por symlink não é exercitado aqui (não conta
+como aprovado). **Render real não executado** nesta missão (exige autorização
+específica e sessão desktop interativa): gate audiovisual pendente. Homologação
+visual em navegador não executada (Playwright Python ausente nesta estação);
+verificação foi build do frontend + `node --check` + testes de UI existentes.
 ## BK-002 — fechamento: destino do pacote, conferência e cadeia provada (10/12/2026)
 
 Base: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2`, lida por `git ls-remote` e

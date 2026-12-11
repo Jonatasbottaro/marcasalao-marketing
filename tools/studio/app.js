@@ -432,7 +432,7 @@ async function loadWorks() {
   tbody.innerHTML = '';
   const works = data.works || [];
   if (!works.length) {
-    tbody.append(el('tr', {}, el('td', { colspan: '9', class: 'muted', text: 'Nenhum trabalho criado ainda. Use a demonstração guiada ou crie um trabalho abaixo.' })));
+    tbody.append(el('tr', {}, el('td', { colspan: '10', class: 'muted', text: 'Nenhum trabalho criado ainda. Use a demonstração guiada ou crie um trabalho abaixo.' })));
     updateBatchSelectionCount();
     return;
   }
@@ -464,6 +464,7 @@ async function loadWorks() {
       el('td', {}, mk(s.videoValidCount, s.videoLastStatus)),
       el('td', {}, mk(s.carouselValid, s.carouselLastStatus)),
       el('td', {}, mk(s.motionValidCount, s.motionLastStatus)),
+      el('td', {}, mk(s.hyperframesValidCount, s.hyperframesLastStatus)),
       el('td', { text: (w.updatedAt || '').replace('T', ' ').replace('Z', '') }),
       el('td', {}, [
         el('button', {
@@ -572,6 +573,7 @@ function applyOpenedWork(data) {
     renderVideoDeliveryPayload('#m-delivery-output', data.deliveries.motion, p.motionDeliveryDir, 'motion');
   }
   renderReviewPanel(data.review || null, data.packageDelivery || null);
+  if (typeof renderGuidedMode === 'function') renderGuidedMode();
   loadWorks().catch(() => {});
 }
 
@@ -587,6 +589,7 @@ async function createWork() {
   try {
     const data = await post('/api/works/create', {
       id, name: name || id, project, template, renderer: rendererConfigFromControls(),
+      productionMode: homeEl('#work-mode')?.value || 'guided',
     });
     applyOpenedWork(data);
     setMode('video');
@@ -2090,9 +2093,11 @@ function renderVideoDeliveryPayload(containerSel, data, dir, mode) {
     const id = prof.profileId;
     const base = `/media?dir=${encodeURIComponent(dir)}&profile=${encodeURIComponent(id)}`;
     const valid = data.index ? (data.index.profiles.find((p) => p.profileId === id) || {}) : {};
+    const artifacts = (prof.manifest && prof.manifest.artifacts) || valid.artifacts || {};
     const actions = [
       el('a', { href: base + '&kind=video', download: '', text: 'Baixar MP4' }),
-      el('a', { href: base + '&kind=srt', download: '', text: 'Baixar SRT' }),
+      // VIDEO CLEAN (MKT-VIDEO-002) nao produz SRT: o link so aparece quando o manifesto declara o artefato.
+      artifacts.srt ? el('a', { href: base + '&kind=srt', download: '', text: 'Baixar SRT' }) : null,
       el('a', { href: base + '&kind=narration', download: '', text: 'Baixar narração TXT' }),
     ];
     if (mode === 'video') {
@@ -3509,7 +3514,7 @@ function renderReviewPanel(review, pkg) {
       const viewer = el('pre', { class: 'artifact-viewer', hidden: 'hidden' });
       card.append(
         el('div', { class: 'row' }, [
-          el('button', { class: 'secondary', text: 'Inspecionar legendas (.srt)', onclick: () => inspectArtifactText(p, 'srt', viewer) }),
+          p.artifacts.srt ? el('button', { class: 'secondary', text: 'Inspecionar legendas (.srt)', onclick: () => inspectArtifactText(p, 'srt', viewer) }) : null,
           el('button', { class: 'secondary', text: 'Inspecionar narração (.txt)', onclick: () => inspectArtifactText(p, 'narration', viewer) }),
         ]),
         viewer,

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="pc-saas-showcase-main-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121620;
+        font-family: "Marca Salão Sans", Arial, sans-serif;
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="pc-saas-showcase-main"
+      data-start="0"
+      data-duration="25"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="pc-s1-slot"
+        class="clip"
+        data-composition-id="pc-saas-showcase-s1"
+        data-composition-src="compositions/s1-abertura.html"
+        data-start="0"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="pc-s2-slot"
+        class="clip"
+        data-composition-id="pc-saas-showcase-s2"
+        data-composition-src="compositions/s2-demo.html"
+        data-start="4"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="pc-s3-slot"
+        class="clip"
+        data-composition-id="pc-saas-showcase-s3"
+        data-composition-src="compositions/s3-recursos.html"
+        data-start="10"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="pc-s4-slot"
+        class="clip"
+        data-composition-id="pc-saas-showcase-s4"
+        data-composition-src="compositions/s4-valor.html"
+        data-start="15"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="pc-s5-slot"
+        class="clip"
+        data-composition-id="pc-saas-showcase-s5"
+        data-composition-src="compositions/s5-encerramento.html"
+        data-start="21"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 25 });
+      tl.seek(0);
+      window.__timelines["pc-saas-showcase-main"] = tl;
+    </script>
+  </body>
+</html>

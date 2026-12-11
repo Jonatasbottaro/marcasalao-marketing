@@ -1038,6 +1038,20 @@ const TENANT_POLICY_SOURCE_FILES = [
     'validate-execution-tenant-compatibility.ts',
 ]
 
+/** Camada de presets comerciais (R4.2, Fase F contrato + validador; Fase H parametrizacao; Fase J catalogo). */
+const PRESET_SOURCE_FILES = [
+    'preset-contract.ts',
+    'validate-preset.ts',
+    'validate-preset-cli.ts',
+    'preset-variables.ts',
+    'preset-media-verify.ts',
+    'preset-composition-verify.ts',
+    'preset-integrity.ts',
+    'preset-catalog.ts',
+    'preset-catalog-cli.ts',
+]
+const PRESET_SCHEMA_FILES = ['preset-definition.schema.json', 'preset-instance.schema.json']
+
 /** Arquivos que ja existiam na main apos o R001 e seguem intactos. */
 const PREEXISTING_SOURCE_FILES = [
     'cli-input.ts',
@@ -1094,11 +1108,24 @@ test('o nucleo de beat plan nao contem referencia a projetos nem a fornecedores'
     // fornecedores/ferramentas, e os demais arquivos do nucleo seguem estritos.
     const tenantAwareBasenames = new Set(TENANT_POLICY_SOURCE_FILES.map((file) => path.basename(file)))
     const tenantIdentifierNeedles = new Set(['multitrack', 'multitrackhub.com.br'])
+    // Excecao cirurgica: a camada de presets (R4.2, Fase F) declara o motor homologado
+    // (MKT-VIDEO-003) e o tenant dono do projeto nativo, entao cita o nome do motor e o
+    // identificador do tenant. A liberacao e por arquivo E por agulha: nenhuma ferramenta
+    // de fornecedor sai da lista estrita, e os demais arquivos do nucleo seguem intactos.
+    // Compensacao verificada em tests/preset-validation.test.ts (a camada de presets nao
+    // cita ferramentas nem dados de campanha).
+    const presetLayerBasenames = new Set([...PRESET_SOURCE_FILES, ...PRESET_SCHEMA_FILES].map((file) => path.basename(file)))
+    const presetLayerNeedles = new Set(['hyperframes', 'marca-salao'])
     for (const filePath of scanned) {
         const content = readFileSync(filePath, 'utf8').toLowerCase()
-        const isTenantAware = tenantAwareBasenames.has(path.basename(filePath))
+        const basename = path.basename(filePath)
+        const isTenantAware = tenantAwareBasenames.has(basename)
+        const isPresetLayer = presetLayerBasenames.has(basename)
         for (const needle of forbidden) {
             if (isTenantAware && tenantIdentifierNeedles.has(needle)) {
+                continue
+            }
+            if (isPresetLayer && presetLayerNeedles.has(needle)) {
                 continue
             }
             assert.ok(
@@ -1197,6 +1224,8 @@ test('nenhum contrato fora do escopo desta fatia foi criado', () => {
         ['schemas', MEDIA_LIBRARY_SCHEMA_FILES],
         ['src', MULTI_FORMAT_SOURCE_FILES],
         ['src', TENANT_POLICY_SOURCE_FILES],
+        ['src', PRESET_SOURCE_FILES],
+        ['schemas', PRESET_SCHEMA_FILES],
     ] as const) {
         for (const file of relative) {
             assert.ok(
@@ -1208,12 +1237,12 @@ test('nenhum contrato fora do escopo desta fatia foi criado', () => {
 
     assert.deepEqual(
         sourceFiles,
-        [...PREEXISTING_SOURCE_FILES, ...BEAT_PLAN_SOURCE_FILES, ...PIPELINE_SOURCE_FILES, ...CASE_SOURCE_FILES, ...EXECUTION_PACKAGE_SOURCE_FILES, ...SIMULATED_EXECUTION_SOURCE_FILES, ...LOCAL_RENDER_INPUT_SOURCE_FILES, ...TEXT_OVERLAY_PLAN_SOURCE_FILES, ...VISUAL_STYLE_SOURCE_FILES, ...ASSET_MANIFEST_SOURCE_FILES, ...VIDEO_REQUEST_SOURCE_FILES, ...CAROUSEL_REQUEST_SOURCE_FILES, ...MOTION_PLAN_SOURCE_FILES, ...PLANNING_SUGGESTION_SOURCE_FILES, ...MEDIA_LIBRARY_SOURCE_FILES, ...MULTI_FORMAT_SOURCE_FILES, ...TENANT_POLICY_SOURCE_FILES].sort(),
+        [...PREEXISTING_SOURCE_FILES, ...BEAT_PLAN_SOURCE_FILES, ...PIPELINE_SOURCE_FILES, ...CASE_SOURCE_FILES, ...EXECUTION_PACKAGE_SOURCE_FILES, ...SIMULATED_EXECUTION_SOURCE_FILES, ...LOCAL_RENDER_INPUT_SOURCE_FILES, ...TEXT_OVERLAY_PLAN_SOURCE_FILES, ...VISUAL_STYLE_SOURCE_FILES, ...ASSET_MANIFEST_SOURCE_FILES, ...VIDEO_REQUEST_SOURCE_FILES, ...CAROUSEL_REQUEST_SOURCE_FILES, ...MOTION_PLAN_SOURCE_FILES, ...PLANNING_SUGGESTION_SOURCE_FILES, ...MEDIA_LIBRARY_SOURCE_FILES, ...MULTI_FORMAT_SOURCE_FILES, ...TENANT_POLICY_SOURCE_FILES, ...PRESET_SOURCE_FILES].sort(),
         'src/ so pode conter os contratos da main mais os arquivos desta fatia',
     )
     assert.deepEqual(
         schemaFiles,
-        [...PREEXISTING_SCHEMA_FILES, ...BEAT_PLAN_SCHEMA_FILES, ...EXECUTION_PACKAGE_SCHEMA_FILES, ...SIMULATED_EXECUTION_SCHEMA_FILES, ...TEXT_OVERLAY_PLAN_SCHEMA_FILES, ...VISUAL_STYLE_SCHEMA_FILES, ...ASSET_MANIFEST_SCHEMA_FILES, ...VIDEO_REQUEST_SCHEMA_FILES, ...CAROUSEL_REQUEST_SCHEMA_FILES, ...MOTION_PLAN_SCHEMA_FILES, ...PLANNING_SUGGESTION_SCHEMA_FILES, ...MEDIA_LIBRARY_SCHEMA_FILES].sort(),
+        [...PREEXISTING_SCHEMA_FILES, ...BEAT_PLAN_SCHEMA_FILES, ...EXECUTION_PACKAGE_SCHEMA_FILES, ...SIMULATED_EXECUTION_SCHEMA_FILES, ...TEXT_OVERLAY_PLAN_SCHEMA_FILES, ...VISUAL_STYLE_SCHEMA_FILES, ...ASSET_MANIFEST_SCHEMA_FILES, ...VIDEO_REQUEST_SCHEMA_FILES, ...CAROUSEL_REQUEST_SCHEMA_FILES, ...MOTION_PLAN_SCHEMA_FILES, ...PLANNING_SUGGESTION_SCHEMA_FILES, ...MEDIA_LIBRARY_SCHEMA_FILES, ...PRESET_SCHEMA_FILES].sort(),
         'schemas/ so pode conter os espelhos da main mais o do BeatPlan',
     )
 

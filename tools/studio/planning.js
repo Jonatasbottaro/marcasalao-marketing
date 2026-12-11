@@ -174,18 +174,27 @@
     }
   }
 
-  function applyPlanningOverview(overview) {
+  // O painel do modo guiado (guided.js, outro IIFE) le o estado do
+  // planejamento; sem o espelho, ele veria sempre o valor inicial e o
+  // passo "Ideia e briefing" nunca sairia de pendente.
+  function setPlanningOverview(overview) {
     planningOverview = overview || null;
+    window.planningOverview = planningOverview;
+  }
+
+  function applyPlanningOverview(overview) {
+    setPlanningOverview(overview);
     syncStage3Availability();
     updateWorkBarPlanningBadge(planningOverview);
     renderPlanningPanel();
     renderMotionPlanningSuggestions();
+    if (typeof window.renderGuidedMode === 'function') window.renderGuidedMode();
   }
 
   async function loadPlanningOverview() {
     const seq = ++planningLoadSeq;
     if (!currentWork) {
-      planningOverview = null;
+      setPlanningOverview(null);
       stagedSuggestionState = null;
       renderPlanningPanel();
       renderMotionPlanningSuggestions();
@@ -194,8 +203,14 @@
     // D2: se o painel ainda mostra o trabalho anterior, o DOM nao representa este
     // trabalho; zerar o estado evita gravar campos vazios (ou de outro trabalho).
     if (planningOverview && planningOverview.work && planningOverview.work.id !== currentWork.id) {
-      planningOverview = null;
+      setPlanningOverview(null);
       planningDomHydrated = false;
+      // Troca de trabalho: o texto digitado nao vaza para o painel do novo
+      // trabalho — esquecer a marca de hidratacao dos campos antes de limpar.
+      for (const id of ['p-idea-text', 'p-b-product', 'p-b-audience', 'p-b-objective', 'p-b-core', 'p-b-evidence', 'p-b-cta', 'p-b-tone', 'p-b-hook', 'p-b-script']) {
+        const el = document.getElementById(id);
+        if (el) { delete el.dataset.hydratedValue; el.value = ''; }
+      }
       renderPlanningPanel();
     }
     const data = await api('/api/works/planning?id=' + encodeURIComponent(currentWork.id));
@@ -952,6 +967,19 @@
     }
   }
 
+  // Hidrata o campo somente se o operador nao divergiu do ultimo valor
+  // hidratado: re-renderizar apos um salvamento nao pode apagar o que foi
+  // digitado enquanto o POST estava em voo.
+  function hydrateField(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const last = el.dataset.hydratedValue !== undefined ? el.dataset.hydratedValue : el.value;
+    if (last === el.value) {
+      el.value = value || '';
+      el.dataset.hydratedValue = el.value;
+    }
+  }
+
   function renderPlanningPanel() {
     renderWorkBanner();
     const pl = planningOverview?.planning;
@@ -959,20 +987,20 @@
 
     if (pl) {
       planningDomHydrated = true;
-      $('#p-idea-text').value = pl.ideaText || '';
-      $('#p-b-product').value = pl.briefingExtended?.product || '';
-      $('#p-b-audience').value = pl.briefing?.audience || '';
-      $('#p-b-objective').value = pl.briefing?.objective || '';
-      $('#p-b-core').value = pl.briefing?.coreMessage || '';
-      $('#p-b-evidence').value = pl.briefing?.supportEvidence || '';
-      $('#p-b-cta').value = pl.briefing?.cta || '';
-      $('#p-b-tone').value = pl.briefingExtended?.tone || '';
-      $('#p-b-hook').value = pl.briefing?.hook || '';
-      $('#p-b-script').value = pl.creative?.scriptSummary || pl.briefing?.scriptSummary || '';
+      hydrateField('p-idea-text', pl.ideaText || '');
+      hydrateField('p-b-product', pl.briefingExtended?.product || '');
+      hydrateField('p-b-audience', pl.briefing?.audience || '');
+      hydrateField('p-b-objective', pl.briefing?.objective || '');
+      hydrateField('p-b-core', pl.briefing?.coreMessage || '');
+      hydrateField('p-b-evidence', pl.briefing?.supportEvidence || '');
+      hydrateField('p-b-cta', pl.briefing?.cta || '');
+      hydrateField('p-b-tone', pl.briefingExtended?.tone || '');
+      hydrateField('p-b-hook', pl.briefing?.hook || '');
+      hydrateField('p-b-script', pl.creative?.scriptSummary || pl.briefing?.scriptSummary || '');
       renderCarouselProfileSelect();
     } else {
       for (const id of ['p-idea-text', 'p-b-product', 'p-b-audience', 'p-b-objective', 'p-b-core', 'p-b-evidence', 'p-b-cta', 'p-b-tone', 'p-b-hook', 'p-b-script']) {
-        if ($('#' + id)) $('#' + id).value = '';
+        hydrateField(id, '');
       }
     }
 
@@ -1000,7 +1028,7 @@
     const pl = planningOverview.planning;
     // I-016 (D2): a Etapa 3 nao renderiza os campos da Etapa 1. Ler o DOM sem
     // checar presenca gravava ideaText vazio e apagava o texto do trabalho.
-    sync.applyText(pl, 'ideaText', $('#p-idea-text'), false);
+    syncApi.applyText(pl, 'ideaText', $('#p-idea-text'), false);
     const brief = Object.assign({}, pl.briefing || {});
     const briefFields = [
       ['objective', '#p-b-objective', true],
@@ -1011,10 +1039,10 @@
       ['scriptSummary', '#p-b-script', true],
       ['cta', '#p-b-cta', true],
     ];
-    if (sync.applyFields(brief, briefFields, (sel) => document.querySelector(sel))) pl.briefing = brief;
+    if (syncApi.applyFields(brief, briefFields, (sel) => document.querySelector(sel))) pl.briefing = brief;
     const ext = Object.assign({}, pl.briefingExtended || {});
     const extFields = [['product', '#p-b-product', true], ['tone', '#p-b-tone', true]];
-    let extTouched = sync.applyFields(ext, extFields, (sel) => document.querySelector(sel));
+    let extTouched = syncApi.applyFields(ext, extFields, (sel) => document.querySelector(sel));
     const recProfiles = [];
     document.querySelectorAll('.p-profile-check:checked').forEach((chk) => recProfiles.push(chk.value));
     if (document.querySelectorAll('.p-profile-check').length) {
@@ -1130,9 +1158,32 @@
       channelCopies,
       motionSuggestions,
     };
+
+    // Os valores recem-sincronizados viram a nova linha de base da
+    // hidratacao: limpar um campo depois disso e divergencia do operador
+    // (preservada), nao um campo "ainda nao hidratado" a sobrescrever.
+    for (const id of ['p-idea-text', 'p-b-product', 'p-b-audience', 'p-b-objective', 'p-b-core', 'p-b-evidence', 'p-b-cta', 'p-b-tone', 'p-b-hook', 'p-b-script']) {
+      const el = document.getElementById(id);
+      if (el) el.dataset.hydratedValue = el.value;
+    }
   }
 
-  async function savePlanning(extraOpts) {
+  // Salvamentos serializados: a troca de etapa salva automaticamente e o
+  // botao Salvar pode disparar logo em seguida; dois POSTs concorrentes com o
+  // mesmo fingerprint faziam o segundo colidir (409) e perder a edicao em
+  // silencio (.catch(()=>{}) nos chamadores). O segundo aguarda o primeiro.
+  let planningSaveInFlight = null;
+  function savePlanning(extraOpts) {
+    if (planningSaveInFlight) {
+      // Enfileira um salvamento novo apos o atual: ele rele o DOM (com as
+      // edicoes ja feitas) e usa o fingerprint que o servidor rotacionou.
+      return planningSaveInFlight.then(() => savePlanning(extraOpts));
+    }
+    planningSaveInFlight = savePlanningOnce(extraOpts).finally(() => { planningSaveInFlight = null; });
+    return planningSaveInFlight;
+  }
+
+  async function savePlanningOnce(extraOpts) {
     if (!currentWork) { toast('Abra ou crie um trabalho primeiro.'); return null; }
     syncPlanningFromDOM();
     if (!planningOverview || !planningOverview.planning) {

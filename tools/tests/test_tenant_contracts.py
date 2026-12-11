@@ -178,6 +178,10 @@ class TenantContractsTest(unittest.TestCase):
                 "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
                 # HF-007: NS-001 HF v1.1 (vendor com regra -text, hash unico por estacao).
                 "58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7",
+                # HF-FIRST-02: preset pc-saas-product-showcase revisado (narracao
+                # adicionada), allowlisted com autorizacao expressa do titular
+                # para a homologacao tecnica do render sintetico.
+                "d0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5",
             ],
         )
 

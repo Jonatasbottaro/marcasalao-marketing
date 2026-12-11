@@ -42,3 +42,13 @@ docs/**/*.json text eol=lf
 renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/*.js -text
 # HF-007: mesma regra para a HF v1.1 (composicao nova, mesmo risco de ACH-01).
 renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/vendor/*.js -text
+# R4.2 Fase G: o preset pc-saas-product-showcase repete o risco de ACH-01 do candidato C — o hash
+# canonico do projeto nativo trata os bytes do GSAP vendorizado como significativos. -text impede a
+# normalizacao por core.autocrlf e o LF incondicional fixa o texto, para o hash valer em qualquer estacao.
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/vendor/*.js -text
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.html text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.json text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.txt text eol=lf
+
+# R4.2 Fase I: o registro de templates e a identidade canonica das presets lida em qualquer estacao; LF incondicional fixa os bytes do arquivo.
+platform/registry/*.json text eol=lf

@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-saas-product-showcase",
+  "version": "1.0.0",
+  "name": "SaaS Product Showcase",
+  "category": "demonstracao-produto-saas",
+  "description": "Familia de pecas verticais que mostram um produto de software em cinco batidas fixas: abertura com categoria, titulo e frase de destaque; demonstracao com captura principal e regiao de destaque; dois recursos com rotulos; uma cena de valor com dois elementos de demonstracao; e encerramento com identidade do tenant, chamada e dominio. Todo conteudo variavel entra por parametros e slots de midia na instancia da campanha; o projeto nativo HyperFrames permanece imutavel.",
+  "status": "experimental",
+  "compatibility": {
+    "renderer": "hyperframes",
+    "minEngineVersion": "0.9.103",
+    "outputProfiles": [
+      { "profileId": "facebook-reels-video", "revision": 2 },
+      { "profileId": "instagram-reels-video", "revision": 2 },
+      { "profileId": "youtube-shorts", "revision": 3 }
+    ],
+    "capabilities": [
+      "composition-variables",
+      "native-project-render",
+      "still-preview",
+      "strict-variables",
+      "variables-file"
+    ],
+    "duration": { "minMs": 25000, "maxMs": 25000 }
+  },
+  "composition": {
+    "tenant": "marca-salao",
+    "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase"
+  },
+  "scenes": [
+    { "id": "s1-abertura", "name": "Abertura", "narrativeFunction": "hook", "durationMs": 4000 },
+    { "id": "s2-demonstracao", "name": "Demonstracao", "narrativeFunction": "demonstration", "durationMs": 6000 },
+    { "id": "s3-recursos", "name": "Recursos", "narrativeFunction": "explanation", "durationMs": 5000 },
+    { "id": "s4-valor", "name": "Valor", "narrativeFunction": "proof", "durationMs": 6000 },
+    { "id": "s5-encerramento", "name": "Encerramento", "narrativeFunction": "cta", "durationMs": 4000 }
+  ],
+  "parameters": [
+    {
+      "id": "hook-categoria",
+      "label": "Categoria da abertura",
+      "type": "string",
+      "required": false,
+      "default": "ROTINA DA EQUIPE",
+      "maxLength": 26,
+      "errorMessage": "A categoria da abertura precisa de ate 26 caracteres em uma linha.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-titulo",
+      "label": "Titulo principal",
+      "type": "string",
+      "required": true,
+      "default": "Cada pessoa do time",
+      "maxLength": 20,
+      "errorMessage": "O titulo principal e uma linha de ate 20 caracteres dentro da mascara.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-destaque",
+      "label": "Texto de destaque",
+      "type": "string",
+      "required": true,
+      "default": "com a semana em dia",
+      "maxLength": 20,
+      "errorMessage": "O texto de destaque recebe o sublinhado e cabe em ate 20 caracteres.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-subtitulo",
+      "label": "Subtitulo",
+      "type": "string",
+      "required": false,
+      "default": "Abra a visão do dia.",
+      "maxLength": 22,
+      "errorMessage": "O subtitulo da abertura cabe em ate 22 caracteres em uma linha.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "demo-titulo",
+      "label": "Titulo da demonstracao",
+      "type": "string",
+      "required": true,
+      "default": "A rotina em uma tela",
+      "maxLength": 30,
+      "errorMessage": "O titulo da demonstracao precisa de ate 30 caracteres.",
+      "scene": "s2-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "demo-subtitulo",
+      "label": "Subtitulo da demonstracao",
+      "type": "string",
+      "required": false,
+      "default": "Filtre por período e veja o atendimento.",
+      "maxLength": 46,
+      "errorMessage": "O subtitulo da demonstracao cabe em uma linha de ate 46 caracteres.",
+      "scene": "s2-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "demo-texto",
+      "label": "Texto demonstrativo",
+      "type": "string",
+      "required": false,
+      "default": "Ambiente de demonstração — dados fictícios",
+      "maxLength": 52,
+      "errorMessage": "A nota abaixo da captura precisa de ate 52 caracteres.",
+      "scene": "s2-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "destaque-x",
+      "label": "Destaque — deslocamento X",
+      "type": "number",
+      "required": false,
+      "default": 200,
+      "min": 0,
+      "max": 540,
+      "errorMessage": "O deslocamento horizontal do destaque fica entre 0 e 540 pixels da captura.",
+      "scene": "s2-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "destaque-y",
+      "label": "Destaque — deslocamento Y",
+      "type": "number",
+      "required": false,
+      "default": 118,
+      "min": 0,
+      "max": 440,
+      "errorMessage": "O deslocamento vertical do destaque fica entre 0 e 440 pixels da captura.",
+      "scene": "s2-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "recursos-titulo",
+      "label": "Titulo dos recursos",
+      "type": "string",
+      "required": true,
+      "default": "Dois pontos da tela",
+      "maxLength": 30,
+      "errorMessage": "O titulo da cena de recursos precisa de ate 30 caracteres.",
+      "scene": "s3-recursos",
+      "editable": true
+    },
+    {
+      "id": "recursos-texto",
+      "label": "Texto auxiliar dos recursos",
+      "type": "string",
+      "required": false,
+      "default": "Mostre o fluxo sem esconder o detalhe.",
+      "maxLength": 46,
+      "errorMessage": "O texto auxiliar dos recursos cabe em ate 46 caracteres.",
+      "scene": "s3-recursos",
+      "editable": true
+    },
+    {
+      "id": "recurso-a-rotulo",
+      "label": "Rotulo do recurso A",
+      "type": "string",
+      "required": false,
+      "default": "Filtro rápido",
+      "maxLength": 18,
+      "errorMessage": "O rotulo da primeira captura cabe em ate 18 caracteres.",
+      "scene": "s3-recursos",
+      "editable": true
+    },
+    {
+      "id": "recurso-b-rotulo",
+      "label": "Rotulo do recurso B",
+      "type": "string",
+      "required": false,
+      "default": "Detalhe do card",
+      "maxLength": 18,
+      "errorMessage": "O rotulo da segunda captura cabe em ate 18 caracteres.",
+      "scene": "s3-recursos",
+      "editable": true
+    },
+    {
+      "id": "beneficio-titulo",
+      "label": "Titulo do beneficio",
+      "type": "string",
+      "required": true,
+      "default": "O que muda no dia",
+      "maxLength": 30,
+      "errorMessage": "O titulo da cena de valor precisa de ate 30 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-a-rotulo",
+      "label": "Rotulo do elemento A",
+      "type": "string",
+      "required": false,
+      "default": "Visão por pessoa",
+      "maxLength": 18,
+      "errorMessage": "O rotulo do primeiro card cabe em ate 18 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-a-valor",
+      "label": "Valor do elemento A",
+      "type": "string",
+      "required": false,
+      "default": "1 tela",
+      "maxLength": 16,
+      "errorMessage": "O numero ou palavra em destaque do primeiro card cabe em ate 16 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-b-rotulo",
+      "label": "Rotulo do elemento B",
+      "type": "string",
+      "required": false,
+      "default": "Mudança de status",
+      "maxLength": 18,
+      "errorMessage": "O rotulo do segundo card cabe em ate 18 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-b-valor",
+      "label": "Valor do elemento B",
+      "type": "string",
+      "required": false,
+      "default": "3 cliques",
+      "maxLength": 16,
+      "errorMessage": "O numero ou palavra em destaque do segundo card cabe em ate 16 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-info",
+      "label": "Informacoes auxiliares",
+      "type": "string",
+      "required": false,
+      "default": "Exemplo de uso — dados fictícios",
+      "maxLength": 52,
+      "errorMessage": "A linha auxiliar abaixo dos cards cabe em ate 52 caracteres.",
+      "scene": "s4-valor",
+      "editable": true
+    },
+    {
+      "id": "marca-exibicao",
+      "label": "Identidade da marca",
+      "type": "string",
+      "required": false,
+      "default": "Marca Salão",
+      "maxLength": 14,
+      "errorMessage": "A identidade do encerramento vem do brand-kit do tenant e nao e editavel por campanha.",
+      "scene": "s5-encerramento",
+      "editable": false
+    },
+    {
+      "id": "cta-encerramento",
+      "label": "Chamada final",
+      "type": "string",
+      "required": true,
+      "default": "Conheça o sistema",
+      "maxLength": 24,
+      "errorMessage": "A chamada final do encerramento cabe em ate 24 caracteres no botao grafico.",
+      "scene": "s5-encerramento",
+      "editable": true
+    },
+    {
+      "id": "dominio",
+      "label": "Dominio",
+      "type": "string",
+      "required": false,
+      "default": "marcasalao.com.br",
+      "maxLength": 26,
+      "errorMessage": "O dominio exibido no encerramento vem do brand-kit do tenant e nao e editavel por campanha.",
+      "scene": "s5-encerramento",
+      "editable": false
+    },
+    {
+      "id": "apoio-encerramento",
+      "label": "Texto de apoio",
+      "type": "string",
+      "required": false,
+      "default": "Imagens de ambiente de demonstração",
+      "maxLength": 40,
+      "errorMessage": "A linha de apoio do encerramento cabe em ate 40 caracteres.",
+      "scene": "s5-encerramento",
+      "editable": true
+    }
+  ],
+  "mediaSlots": [
+    {
+      "id": "midia-abertura",
+      "scene": "s1-abertura",
+      "purpose": "Imagem de introducao exibida na faixa da abertura, recortada pela geometria autoral do projeto.",
+      "acceptedTypes": ["image"],
+      "recommended": { "width": 1920, "height": 1080 },
+      "aspectRatio": "16:9",
+      "allowedOrigins": ["screen-capture", "tenant-asset-library"],
+      "crop": "authored",
+      "onMissing": "authored-fallback",
+      "required": false
+    },
+    {
+      "id": "captura-principal",
+      "scene": "s2-demonstracao",
+      "purpose": "Captura que ocupa o painel da demonstracao; sem ela a cena mostra apenas o fallback autoral neutro.",
+      "acceptedTypes": ["image"],
+      "recommended": { "width": 1920, "height": 1080 },
+      "aspectRatio": "16:9",
+      "allowedOrigins": ["screen-capture", "tenant-asset-library"],
+      "crop": "authored",
+      "onMissing": "block",
+      "required": true
+    },
+    {
+      "id": "captura-recurso-a",
+      "scene": "s3-recursos",
+      "purpose": "Primeira imagem de detalhe da cena de recursos, com rotulo proprio.",
+      "acceptedTypes": ["image"],
+      "recommended": { "width": 1920, "height": 1080 },
+      "aspectRatio": "16:9",
+      "allowedOrigins": ["screen-capture", "tenant-asset-library"],
+      "crop": "authored",
+      "onMissing": "block",
+      "required": true
+    },
+    {
+      "id": "captura-recurso-b",
+      "scene": "s3-recursos",
+      "purpose": "Segunda imagem de detalhe da cena de recursos, recebendo o anel de destaque autoral.",
+      "acceptedTypes": ["image"],
+      "recommended": { "width": 1920, "height": 1080 },
+      "aspectRatio": "16:9",
+      "allowedOrigins": ["screen-capture", "tenant-asset-library"],
+      "crop": "authored",
+      "onMissing": "block",
+      "required": true
+    },
+    {
+      "id": "selo-encerramento",
+      "scene": "s5-encerramento",
+      "purpose": "Imagem quadrada exibida no topo do encerramento; o fallback autoral mantem a cena valida.",
+      "acceptedTypes": ["image"],
+      "recommended": { "width": 1080, "height": 1080 },
+      "aspectRatio": "1:1",
+      "allowedOrigins": ["tenant-asset-library"],
+      "crop": "authored",
+      "onMissing": "authored-fallback",
+      "required": false
+    }
+  ]
+}

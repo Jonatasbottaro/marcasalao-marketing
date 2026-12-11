@@ -50,6 +50,7 @@
 
     <nav id="mode-nav">
       <button id="mode-home-btn" class="mode-btn active">Trabalhos &amp; Projetos</button>
+      <button id="mode-presets-btn" class="mode-btn">Modelos comerciais</button>
       <button id="mode-planning-btn" class="mode-btn">Planejamento</button>
       <button id="mode-media-btn" class="mode-btn">Mídias</button>
       <button id="mode-video-btn" class="mode-btn">Vídeos</button>
@@ -90,7 +91,7 @@
       <div class="table-scroll">
       <table id="works-table">
         <thead>
-          <tr><th><input id="works-select-all" type="checkbox" title="Selecionar todos"></th><th>ID</th><th>Trabalho</th><th>Projeto</th><th>Vídeo</th><th>Carrossel</th><th>Motion</th><th>Atualizado</th><th></th></tr>
+          <tr><th><input id="works-select-all" type="checkbox" title="Selecionar todos"></th><th>ID</th><th>Trabalho</th><th>Projeto</th><th>Vídeo</th><th>Carrossel</th><th>Motion</th><th>HyperFrames</th><th>Atualizado</th><th></th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -114,6 +115,13 @@
             <option value="marca-salao">Modelo fictício Marca Salão (3 módulos prontos)</option>
             <option value="multitrack-hub">Modelo fictício Multitrack Hub (3 módulos prontos)</option>
             <option value="blank">Trabalho em branco com estrutura e mídia inicial</option>
+          </select>
+        </label>
+        <label>Modo de produção
+          <select id="work-mode">
+            <option value="guided" selected>Guiado (passo a passo)</option>
+            <option value="advanced">Avançado (Studio completo)</option>
+            <option value="ai-creative" disabled>Criativo IA (indisponível sem STUDIO_LLM_* nesta estação)</option>
           </select>
         </label>
         <button id="btn-create-work">Criar e abrir trabalho</button>
@@ -466,6 +474,13 @@
 
   <!-- ================= Planejamento ================= -->
   <div id="mode-planning" hidden>
+    <section id="sec-guided" hidden>
+      <h2>Modo guiado — produzir passo a passo</h2>
+      <p class="muted">Roteiro sobre as seções existentes do Studio (sem motor ou persistência paralelos). Siga as etapas; o estado abaixo reflete o trabalho aberto.</p>
+      <ol id="guided-steps" class="guided-steps"></ol>
+      <p id="guided-note" class="muted"></p>
+    </section>
+
     <section>
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -1011,6 +1026,39 @@
       </div>
     </section>
   </div>
+
+  <!-- ================= Modelos comerciais (R4.2 Fase K) ================= -->
+  <div id="mode-presets" hidden>
+    <section id="sec-preset-library">
+      <h2>Modelos comerciais</h2>
+      <p class="muted">
+        O catálogo versionado é a única fonte dos modelos. Aplicar um modelo cria um trabalho editável;
+        a exportação continua saindo pela Fila de Produção.
+      </p>
+      <div class="row-actions">
+        <button id="preset-btn-refresh" class="secondary">Recarregar catálogo</button>
+        <span id="preset-summary" class="muted"></span>
+      </div>
+      <div id="preset-error-box" class="alert-box err" hidden></div>
+      <div id="preset-cards"></div>
+    </section>
+
+    <section id="sec-preset-work">
+      <h2>Instância do modelo no trabalho</h2>
+      <p class="muted">
+        Painel das cinco cenas do trabalho aberto: campos, espaços de mídia, narração e estado de validação.
+        Não substitui a aba Motion nem a linha do tempo completa.
+      </p>
+      <div class="row-actions">
+        <label class="inline-check">Trabalho
+          <select id="preset-work-select"></select>
+        </label>
+        <button id="preset-btn-work-refresh" class="secondary">Atualizar painel</button>
+        <button id="preset-btn-validate" class="secondary">Revalidar instância</button>
+      </div>
+      <div id="preset-work-panel"></div>
+    </section>
+  </div>
   </main>
 
   <div id="toast"></div>
@@ -1018,11 +1066,14 @@
   <div id="batch-dialog-root"></div>
   <div id="template-dialog-root"></div>
   <div id="conn-dialog-root"></div>
+  <div id="preset-dialog-root"></div>
 
   <script src="/static/ui-sync.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/planning.js"></script>
   <script src="/static/media.js"></script>
+  <script src="/static/presets.js"></script>
+  <script src="/static/guided.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>

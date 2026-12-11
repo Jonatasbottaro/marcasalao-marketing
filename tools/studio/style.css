@@ -166,3 +166,53 @@ hr.preview-sep { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; 
 .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table-scroll table { min-width: 640px; }
 #works-table input[type="checkbox"] { min-width: auto; width: 16px; height: 16px; padding: 0; cursor: pointer; }
+
+/* ---- Modelos comerciais (R4.2 Fase K) ---- */
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.preset-card, .preset-scene-card { margin: 0; }
+.preset-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.preset-card-head h3, .preset-card-head h4 { margin: 0; font-size: 15px; }
+.preset-card-badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.preset-h3 { font-size: 14px; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.preset-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 14px; margin: 8px 0; }
+.preset-facts > div { min-width: 0; }
+.preset-facts dt { font-size: 12px; color: var(--muted); }
+.preset-facts dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.preset-thumb-note { font-size: 12px; }
+.preset-k5 { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; display: grid; gap: 6px; }
+.preset-k5-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.preset-k5-row > div { flex-basis: 100%; font-size: 12px; }
+.preset-k5-kind { font-weight: 600; }
+.preset-messages { margin: 8px 0; padding-left: 18px; font-size: 13px; }
+.preset-messages li { margin-bottom: 6px; }
+.preset-message { font-size: 13px; margin: 6px 0; }
+.preset-tech { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.preset-tech summary { cursor: pointer; }
+.preset-scene-blocks { display: grid; gap: 10px; }
+.preset-scene-block { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #0d0f13; }
+.preset-scene-block h4 { margin: 0 0 8px; font-size: 13px; color: var(--accent); }
+.preset-scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.preset-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.preset-field { display: block; margin-bottom: 8px; }
+.preset-field > span:first-child { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.preset-field input, .preset-field select, .preset-field textarea { width: 100%; }
+.preset-field-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.preset-count { font-size: 12px; }
+.err-text { color: var(--err); }
+.preset-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.preset-list { margin: 6px 0; padding-left: 4px; list-style: none; font-size: 13px; display: grid; gap: 4px; }
+.preset-narration { font-size: 13px; white-space: pre-wrap; }
+.preset-slot { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #14171d; margin-bottom: 8px; }
+.preset-slot-head { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; font-size: 13px; }
+.preset-slot-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.preset-slot-row > div { flex: 1 1 220px; min-width: 0; }
+.preset-slot-row select { width: 100%; }
+.preset-slot-thumb { flex: 0 0 96px; width: 96px; height: 128px; border: 1px solid var(--line); border-radius: 6px; background: #0d0f13; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; text-align: center; }
+.preset-slot-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.preset-slot-facts { font-size: 12px; margin-top: 4px; }
+.preset-dialog { max-width: 1040px; }
+.guided-steps { margin: 8px 0; padding-left: 22px; }
+.guided-step { margin: 8px 0; }
+.guided-step button { margin-left: 6px; }
+.guided-step button:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
+@media (max-width: 640px) { .guided-step button { display: block; margin: 4px 0 0; } }

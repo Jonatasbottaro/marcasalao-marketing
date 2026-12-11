@@ -478,15 +478,26 @@ class SmokePartitionTest(unittest.TestCase):
             tuple(m for m in run_tests.FAST_MODULES if m not in run_tests.HEAVY_CONTRACT_MODULES),
         )
 
-    def test_31_fast_preserva_34_modulos_e_smoke_30(self) -> None:
+    def test_31_fast_preserva_38_modulos_e_smoke_34(self) -> None:
         # N-001 (01/12/2026): test_studio_readiness entrou classificado em FAST_MODULES;
         # nao e modulo pesado, entao smoke sobe junto. Contagem = contrato de banda.
         # N-003 (02/12/2026): test_ci_workflows entrou por motivo igual — leve, nao
         # pesado, entao fast 32->33 e smoke 28->29.
         # I-016 (04/12/2026): test_studio_ui_sync entrou leve (node sem render),
         # entao fast 33->34 e smoke 29->30.
-        self.assertEqual(len(self.partition["fast"]), 34, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 30, "smoke deve ter 30 modulos")
+        # R4.2 L (07/12/2026): test_studio_preset_identity entrou leve (funcoes puras, sem
+        # servidor nem CLI da platform), entao fast 34->35 e smoke 30->31.
+        # R4.2 M (07/12/2026): test_studio_engine_consistency entrou leve - cria Studio em
+        # disco e stuba a CLI da platform, mas nao renderiza nem sobe servidor, entao
+        # fast 35->36 e smoke 31->32.
+        # HF-FIRST-01A (10/12/2026): test_studio_hyperframes_ui (do commit 9843e06f da
+        # branch HF-FIRST-01, nunca classificado na origem) entrou leve, entao
+        # fast 36->37 e smoke 32->33.
+        # HF-FIRST-01B (10/12/2026): test_studio_guided_mode entrou leve (cria Studio
+        # em disco com catalogo stubado, sem render nem servidor), entao
+        # fast 37->38 e smoke 33->34.
+        self.assertEqual(len(self.partition["fast"]), 38, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 34, "smoke deve ter 34 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

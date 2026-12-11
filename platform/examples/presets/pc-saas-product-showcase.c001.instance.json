@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-saas-product-showcase-c001",
+  "campaignId": "c-2026-12-exemplo-saas-showcase",
+  "presetId": "pc-saas-product-showcase",
+  "presetVersion": "1.0.0",
+  "tenant": "marca-salao",
+  "profileIds": [
+    "facebook-reels-video",
+    "instagram-reels-video"
+  ],
+  "values": {
+    "hook-categoria": "VISAO DA EQUIPE",
+    "hook-titulo": "Um painel por pessoa",
+    "hook-destaque": "sem planilha a parte",
+    "demo-titulo": "A semana em uma tela",
+    "demo-subtitulo": "Filtre por periodo e acompanhe tudo.",
+    "destaque-x": 260,
+    "destaque-y": 150,
+    "recursos-titulo": "Filtro e detalhe",
+    "recurso-a-rotulo": "Periodo",
+    "recurso-b-rotulo": "Cartao do dia",
+    "beneficio-titulo": "O que a equipe ve",
+    "beneficio-a-rotulo": "Um painel",
+    "beneficio-a-valor": "1 tela",
+    "beneficio-b-rotulo": "Status manual",
+    "beneficio-b-valor": "3 cliques",
+    "beneficio-info": "Exemplo de instancia — dados ficticios",
+    "cta-encerramento": "Conheca o sistema",
+    "apoio-encerramento": "Imagens de ambiente de demonstracao"
+  },
+  "media": [
+    {
+      "slotId": "midia-abertura",
+      "type": "image",
+      "path": "midia/abertura.png",
+      "origin": "screen-capture"
+    },
+    {
+      "slotId": "captura-principal",
+      "type": "image",
+      "path": "midia/captura-principal.png",
+      "origin": "screen-capture"
+    },
+    {
+      "slotId": "captura-recurso-a",
+      "type": "image",
+      "path": "midia/recurso-a.png",
+      "origin": "screen-capture"
+    },
+    {
+      "slotId": "captura-recurso-b",
+      "type": "image",
+      "path": "midia/recurso-b.png",
+      "origin": "screen-capture"
+    },
+    {
+      "slotId": "selo-encerramento",
+      "type": "image",
+      "path": "midia/selo.png",
+      "origin": "tenant-asset-library"
+    }
+  ]
+}
