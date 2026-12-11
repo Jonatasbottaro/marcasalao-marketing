@@ -233,11 +233,12 @@
     box.append(wrap);
   }
 
-  function renderProposal(res) {
+  function renderProposal(res, originWorkId) {
     const prop = res.proposal;
     prop._mediaOptions = res.mediaOptions || [];
     lastProposal = prop;
-    proposalWorkId = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null;
+    proposalWorkId = originWorkId ||
+      ((typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null);
     clearProposalDirty();
     lastIds = { briefing: res.briefingSuggestionId, creative: res.creativeSuggestionId };
     const box = $('creative-proposal');
@@ -320,6 +321,7 @@
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
       return;
     }
+    const originId = currentWork.id;
     showError('');
     setAcceptEnabled(false);
     try {
@@ -331,7 +333,8 @@
           expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      renderProposal(res);
+      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
       if (!retried && /conflit|409|fingerprint|desatualiz/i.test(err.message + ' ' + (err.code || ''))) {
@@ -353,6 +356,7 @@
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
       return;
     }
+    const originId = currentWork.id;
     showError('');
     setAcceptEnabled(false);
     try {
@@ -365,7 +369,8 @@
           expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      renderProposal(res);
+      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
       refreshStatus();
     } catch (err) {
@@ -391,6 +396,7 @@
     if (!currentWork) { showError('Abra ou crie um trabalho primeiro.'); return; }
     generating = true;
     showError('');
+    const originId = currentWork.id;
     const stopElapsed = startElapsed('Gerando proposta');
     const btn = $('btn-creative-generate');
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando proposta…'; }
@@ -403,7 +409,8 @@
           profileId: profileId, expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      renderProposal(res);
+      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
       showError('Não foi possível gerar a proposta: ' + err.message +
@@ -478,6 +485,16 @@
     document.querySelectorAll('#work-project').forEach((sel) => {
       sel.addEventListener('change', () => refreshStatus());
     });
+    const titleEl = $('active-work-title');
+    if (titleEl && window.MutationObserver) {
+      new MutationObserver(() => {
+        if (typeof currentWork !== 'undefined' && currentWork && lastProposal &&
+            currentWork.id !== proposalWorkId) {
+          clearProposalState();
+          refreshStatus();
+        }
+      }).observe(titleEl, { childList: true, characterData: true, subtree: true });
+    }
     refreshStatus();
   }
 

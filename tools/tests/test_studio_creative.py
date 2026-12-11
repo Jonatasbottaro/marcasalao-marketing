@@ -27,6 +27,7 @@ import video_studio
 
 PROFILE_FIELDS = {
     'instagram-reels-video': {'mediaKind': 'video', 'aspectRatio': '9:16', 'name': 'Reels do Instagram', 'width': 1080, 'height': 1920, 'fps': 30},
+    'facebook-reels-video': {'mediaKind': 'video', 'aspectRatio': '9:16', 'name': 'Reels do Facebook', 'width': 1080, 'height': 1920, 'fps': 30},
     'instagram-feed-image-square': {'mediaKind': 'image', 'aspectRatio': '1:1', 'name': 'Feed', 'width': 1080, 'height': 1080, 'fps': None},
 }
 
@@ -750,6 +751,22 @@ class CreativeTest(unittest.TestCase):
             studio_creative.update_proposal(studio, wid_b, {
                 'proposal': edited, 'creativeSuggestionId': res_a['creativeSuggestionId']})
         self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
+
+
+    def test_22_update_uses_proposal_profile_not_default(self):
+        studio = self._studio()
+        wid = f'creative-prof-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        self.assertEqual(res['proposal']['profileId'], 'instagram-reels-video')
+        # padrao do trabalho muda para outro perfil de video depois da geracao
+        studio_planning.save_planning(studio, wid, {
+            'briefingExtended': {'recommendedProfiles': ['facebook-reels-video']}})
+        edited = json.loads(json.dumps(res['proposal']))
+        edited['hook'] = 'Gancho apos mudar o padrao'
+        upd = studio_creative.update_proposal(studio, wid, {'proposal': edited})
+        self.assertEqual(upd['context']['profileId'], 'instagram-reels-video')
+        self.assertEqual(upd['proposal']['presetId'], 'pc-saas-product-showcase')
 
 
 if __name__ == '__main__':

@@ -722,6 +722,20 @@ def accept_pair(studio, work_id, body):
     return {'applied': True, 'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
 
 
+def _proposal_profile(body):
+    """Perfil do contexto de edicao: o da proposta enviada pelo editor.
+
+    O editor manda o perfil dentro de `proposal.profileId` (nao no topo do
+    payload); usar body.profileId geraria contexto com o perfil padrao e
+    rejeitaria presets validos do perfil realmente proposto.
+    """
+    direct = body.get('profileId') if isinstance(body, dict) else None
+    if direct:
+        return direct
+    proposal = body.get('proposal') if isinstance(body, dict) else None
+    return proposal.get('profileId') if isinstance(proposal, dict) else None
+
+
 def _supersedes_pair_id(ctx, body):
     """PairId da proposta substituida; se o cliente cita um registro, ele
     precisa pertencer ESTE trabalho (vinculo servidor editor↔origem)."""
@@ -746,7 +760,7 @@ def update_proposal(studio, work_id, body):
     """
     if not isinstance(body, dict) or not isinstance(body.get('proposal'), dict):
         raise CreativeError('CREATIVE_INVALID_REQUEST', 'Informe a proposta editada.')
-    ctx = build_context(studio, work_id, '', profile_id=body.get('profileId'),
+    ctx = build_context(studio, work_id, '', profile_id=_proposal_profile(body),
                         require_instruction=False)
     proposal = validate_proposal(body['proposal'], ctx)
     fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
@@ -767,7 +781,7 @@ def regenerate_field(studio, work_id, body):
         raise CreativeError('CREATIVE_INVALID_REQUEST',
                             f'Campo de regeneracao invalido: use um de {", ".join(REGENERATE_FIELDS)}.',
                             subject='field')
-    ctx = build_context(studio, work_id, '', profile_id=body.get('profileId'),
+    ctx = build_context(studio, work_id, '', profile_id=_proposal_profile(body),
                         require_instruction=False)
     proposal = validate_proposal(body['proposal'], ctx)
     scene_index = body.get('sceneIndex')
