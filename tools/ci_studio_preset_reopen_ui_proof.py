@@ -281,7 +281,12 @@ def main(port):
             pick_work(page)
             assert page.input_value('#preset-field-hook-titulo') == 'Agenda por pessoa', 'parametro nao persistiu'
             assert page.input_value('#preset-panel-narr-s1-abertura') == 'Cada pessoa abre a semana em um painel so.'
-            assert page.input_value('#preset-slot-captura-principal').endswith('principal.png')
+            # O <select> de midia e preenchido pela biblioteca assincrona: esperar
+            # estabilizar antes de ler, em vez de exigir sincronia da tela.
+            page.wait_for_function("""() => {
+                const el = document.querySelector('#preset-slot-captura-principal');
+                return !!el && el.value.endsWith('principal.png');
+            }""", timeout=25000)
             assert 'instância gravada' in page.inner_text('#preset-work-panel')
             assert 'arquivo conforme o registro' in identity_text(page)
             note('passo 8', 'reaberto apos o reinicio: titulo, narracao e midia voltam gravados no formulario')
