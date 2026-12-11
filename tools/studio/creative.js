@@ -9,12 +9,16 @@
   let lastProposal = null;
   let lastIds = null;
   let proposalWorkId = null;
+  let proposalDirty = false;
   let generating = false;
 
   function clearProposalState() {
     lastProposal = null;
     lastIds = null;
     proposalWorkId = null;
+    proposalDirty = false;
+    const hint = $('creative-dirty-hint');
+    if (hint) hint.hidden = true;
     const box = $('creative-proposal');
     if (box) { box.hidden = true; box.innerHTML = ''; }
     const actions = $('creative-actions');
@@ -234,6 +238,7 @@
     prop._mediaOptions = res.mediaOptions || [];
     lastProposal = prop;
     proposalWorkId = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null;
+    clearProposalDirty();
     lastIds = { briefing: res.briefingSuggestionId, creative: res.creativeSuggestionId };
     const box = $('creative-proposal');
     if (!box) return;
@@ -293,6 +298,21 @@
     if (b) b.disabled = !on;
   }
 
+  // Edicao nao salva nao pode ser aceita: o aceite envia os IDs estagiados,
+  // entao os valores exibidos precisam estar salvos/reestagiados antes.
+  function markProposalDirty() {
+    proposalDirty = true;
+    setAcceptEnabled(false);
+    const hint = $('creative-dirty-hint');
+    if (hint) hint.hidden = false;
+  }
+
+  function clearProposalDirty() {
+    proposalDirty = false;
+    const hint = $('creative-dirty-hint');
+    if (hint) hint.hidden = true;
+  }
+
   async function saveEditProposal(retried) {
     if (!currentWork || !lastProposal) return;
     if (!proposalBelongsToCurrentWork()) {
@@ -322,7 +342,7 @@
         return saveEditProposal(true);
       }
       showError('Edição inválida: ' + err.message + ' A última proposta válida foi preservada.');
-      setAcceptEnabled(true);
+      setAcceptEnabled(!proposalDirty);
     }
   }
 
@@ -347,9 +367,10 @@
       });
       renderProposal(res);
       document.getElementById('p-btn-refresh')?.click();
+      refreshStatus();
     } catch (err) {
       showError('Não foi possível regenerar: ' + err.message + ' A proposta atual foi preservada.');
-      setAcceptEnabled(true);
+      setAcceptEnabled(!proposalDirty);
     }
   }
 
@@ -397,6 +418,10 @@
 
   async function acceptPair() {
     if (!lastIds || !currentWork) return;
+    if (proposalDirty) {
+      showError('Salve a edição da proposta antes de aceitar — o aceite incorpora os valores salvos/estagiados, não os digitados ainda não salvos.');
+      return;
+    }
     if (!proposalBelongsToCurrentWork()) {
       clearProposalState();
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
@@ -432,6 +457,11 @@
   }
 
   function bind() {
+    const proposalBox = $('creative-proposal');
+    if (proposalBox) {
+      proposalBox.addEventListener('input', markProposalDirty);
+      proposalBox.addEventListener('change', markProposalDirty);
+    }
     $('btn-creative-generate')?.addEventListener('click', generate);
     $('btn-creative-regenerate')?.addEventListener('click', generate);
     $('btn-creative-accept')?.addEventListener('click', () => acceptPair().catch(() => {}));

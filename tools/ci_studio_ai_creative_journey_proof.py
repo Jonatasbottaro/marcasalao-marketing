@@ -195,6 +195,11 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
     if slug == 'ms':
         # Edicao individual + regeneracao parcial do gancho (sem regerar tudo).
         page.fill('#creative-f-hook', 'Gancho editado manualmente')
+        page.wait_for_function("""() => {
+            const b = document.getElementById('btn-creative-accept');
+            return b && b.disabled;
+        }""", timeout=15000)
+        note('ms-edicao-sujo', 'aceite travado com edicao nao salva')
         page.click('#btn-creative-save-edit')
         page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
             document.getElementById('creative-f-hook').value === 'Gancho editado manualmente'""", timeout=30000)
@@ -204,6 +209,8 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
             document.getElementById('creative-f-hook').value === 'Gancho regenerado pelo stub'""", timeout=60000)
         note('ms-regeneracao', 'gancho regenerado; demais campos preservados')
         page.wait_for_timeout(1500)
+        page.click('#mode-planning-btn')
+        page.wait_for_selector('#sec-creative', state='visible', timeout=30000)
         # Selecionar midias reais do trabalho por cena (sem isso o editor
         # mantem o rascunho anterior, por desenho anti-perda).
         media_cycle = ['tela-abertura', 'tela-demo', 'agenda', 'tela-demo', 'tela-abertura']
