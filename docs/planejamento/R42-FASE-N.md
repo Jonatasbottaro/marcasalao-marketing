@@ -182,4 +182,3 @@ Resultado: APROVADO — 552/555 aprovados em 357.175s
 ```
 
 A suíte foi executada duas vezes nesta estação (um job em segundo plano e um em primeiro plano) e os dois passes fecharam a mesma banda: **555 / 0 / 0 / 3 em 36 módulos**, iguais à Fase M. `archives: 0 masters fotografados, 0 restaurados, 0 descartados` confirma que a fase não tocou em arquivamento.
-
