@@ -177,7 +177,7 @@
       const msel = document.createElement('select');
       msel.setAttribute('data-field', 'mediaId');
       const empty = document.createElement('option');
-      empty.value = '';
+      empty.value = sc.mediaId || '';
       empty.textContent = sc.mediaId ? sc.mediaId : '— sem mídia selecionada (placeholder identificado) —';
       msel.append(empty);
       (mediaOptions || []).forEach((m) => {
@@ -186,6 +186,7 @@
         o.value = m.id; o.textContent = m.id + ' (' + (m.type || 'mídia') + ')';
         msel.append(o);
       });
+      if (sc.mediaId) msel.value = sc.mediaId;
       mediaLabel.append(msel);
       li.append(mediaLabel);
       li.append(field('Necessidade de mídia', 'creative-scene-media-' + i, sc.mediaDescriptor || '', false));
@@ -263,9 +264,15 @@
     if (acceptBtn) acceptBtn.disabled = false;
   }
 
-  async function saveEditProposal() {
+  function setAcceptEnabled(on) {
+    const b = $('btn-creative-accept');
+    if (b) b.disabled = !on;
+  }
+
+  async function saveEditProposal(retried) {
     if (!currentWork || !lastProposal) return;
     showError('');
+    setAcceptEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/update-proposal', {
         method: 'POST',
@@ -278,13 +285,22 @@
       renderProposal(res);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
+      if (!retried && /conflit|409|fingerprint|desatualiz/i.test(err.message + ' ' + (err.code || ''))) {
+        // O fingerprint mudou com o reestagiamento anterior: recarrega o
+        // planejamento e tenta uma unica vez com a versao atual.
+        document.getElementById('p-btn-refresh')?.click();
+        await new Promise((r) => setTimeout(r, 900));
+        return saveEditProposal(true);
+      }
       showError('Edição inválida: ' + err.message + ' A última proposta válida foi preservada.');
+      setAcceptEnabled(true);
     }
   }
 
   async function regenerate(fieldName, sceneIndex) {
     if (!currentWork || !lastProposal) return;
     showError('');
+    setAcceptEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/regenerate-field', {
         method: 'POST',
@@ -299,6 +315,7 @@
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
       showError('Não foi possível regenerar: ' + err.message + ' A proposta atual foi preservada.');
+      setAcceptEnabled(true);
     }
   }
 

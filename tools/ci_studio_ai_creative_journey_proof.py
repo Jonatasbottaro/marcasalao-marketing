@@ -203,6 +203,20 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
         page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
             document.getElementById('creative-f-hook').value === 'Gancho regenerado pelo stub'""", timeout=60000)
         note('ms-regeneracao', 'gancho regenerado; demais campos preservados')
+        page.wait_for_timeout(1500)
+        # Selecionar midias reais do trabalho por cena (sem isso o editor
+        # mantem o rascunho anterior, por desenho anti-perda).
+        media_cycle = ['tela-abertura', 'tela-demo', 'agenda', 'tela-demo', 'tela-abertura']
+        selects = page.locator('#creative-proposal select[data-field="mediaId"]')
+        for i, mid in enumerate(media_cycle):
+            selects.nth(i).select_option(mid)
+        with page.expect_response(lambda r: '/api/works/creative/update-proposal' in r.url and r.status == 200, timeout=60000):
+            page.click('#btn-creative-save-edit')
+        page.wait_for_function("""() => {
+            const sels = document.querySelectorAll('#creative-proposal select[data-field="mediaId"]');
+            return sels.length === 5 && [...sels].every(s => s.value);
+        }""", timeout=30000)
+        note('ms-midias', 'midias do trabalho selecionadas por cena e reestagiadas')
         shot(page, 'ms-02-proposta-editada.png', '#sec-creative')
     page.click('#btn-creative-accept')
     page.wait_for_function("""() => {
@@ -212,6 +226,8 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
     page.wait_for_timeout(800)
     assert page.input_value('#p-b-objective'), 'briefing nao aplicado apos aceite'
     note(f'{slug}-aceite', 'briefing incorporado; objetivo=' + page.input_value('#p-b-objective')[:80])
+    if slug == 'ms':
+        render_leg(page, base, work_id)
     # Persistencia: recarrega, reabre e confere modo + objetivo + estagiamento preservado.
     page.evaluate("""(id) => { if (typeof saveWork === 'function') saveWork(false); }""", work_id)
     page.wait_for_timeout(1200)
@@ -237,6 +253,131 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
     }""", work_id)
     assert mode == 'ai-creative', mode
     note(f'{slug}-reabertura', 'productionMode=ai-creative e briefing preservados apos reload')
+
+
+def render_leg(page, base, work_id):
+    """Etapa E: proposta aceita -> editores -> Fila HyperFrames -> entrega."""
+    import hashlib as _hashlib
+    import sqlite3 as _sqlite3
+    import subprocess as _subprocess
+    import render_local as _rl
+
+    media_ids = page.evaluate("""async (wid) => {
+        const d = await fetch('/api/works/planning?id=' + encodeURIComponent(wid)).then(r => r.json());
+        return (d.workMedia || []).map(m => m.id);
+    }""", work_id)
+    note('render-media-ids', f'midias do trabalho: {media_ids}')
+    accepted_scenes = page.evaluate("""async (wid) => {
+        const d = await fetch('/api/works/planning?id=' + encodeURIComponent(wid)).then(r => r.json());
+        return ((d.planning.creative || {}).videoScenes || []).map(s => [s.id, s.mediaId || '', s.durationMs]);
+    }""", work_id)
+    note('render-cenas-aceitas', f'cenas no planejamento: {accepted_scenes}')
+    applied = page.evaluate("""async (wid) => {
+        const r = await fetch('/api/works/planning/apply', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({workId: wid, applyVideo: true, applyBriefing: true})});
+        return {status: r.status, body: await r.json().catch(() => ({}))};
+    }""", work_id)
+    note('render-apply', f"planning/apply HTTP {applied['status']} " +
+         json.dumps(applied['body'], ensure_ascii=False)[:500])
+    assert applied['status'] == 200, applied['body']
+    enq = page.evaluate("""async (wid) => {
+        const plan = await fetch('/api/queue/plan', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({workIds: [wid]})}).then(r => r.json());
+        const opts = (plan.works[0] || {}).options || [];
+        const chosen = opts.find(o => o.available &&
+            JSON.stringify(o).toLowerCase().includes('hyperframes')) || opts.find(o => o.available);
+        if (!chosen) return {error: 'sem opcao', options: opts};
+        const res = await fetch('/api/queue/enqueue', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({label: 'Render HF03 proposta IA',
+                items: [{workId: wid, modality: chosen.modality, profileId: chosen.profileId}]})
+        }).then(r => r.json());
+        return {chosen, res, options: opts};
+    }""", work_id)
+    note('render-enqueue', json.dumps(enq.get('chosen'), ensure_ascii=False)[:300])
+    assert enq.get('res', {}).get('ok'), enq
+    db = os.path.join(ROOT, '.workspace', 'studio', 'production-queue.sqlite')
+    deadline = time.time() + 900
+    status = None
+    while time.time() < deadline:
+        conn = _sqlite3.connect(db)
+        row = conn.execute(
+            'SELECT status, error_message FROM queue_items WHERE work_id = ? ORDER BY created_at DESC LIMIT 1',
+            (work_id,)).fetchone()
+        conn.close()
+        if row:
+            status = row[0]
+            if status in ('completed', 'failed', 'cancelled', 'interrupted'):
+                if status != 'completed':
+                    raise AssertionError(f'render da proposta falhou: {row[1]}')
+                break
+        time.sleep(2)
+    assert status == 'completed', status
+    note('render-fila', 'item completed pela Fila de Producao (HyperFrames)')
+    work_dir = os.path.join(ROOT, '.workspace', 'studio', 'works', work_id)
+    mp4s = []
+    narrations = []
+    manifests = []
+    for dirpath, _dirs, files in os.walk(work_dir):
+        for f in files:
+            low = f.lower()
+            if low.endswith('.mp4'):
+                mp4s.append(os.path.join(dirpath, f))
+            elif low.endswith('.txt') and 'narra' in low:
+                narrations.append(os.path.join(dirpath, f))
+            elif low == 'delivery-manifest.json':
+                manifests.append(os.path.join(dirpath, f))
+    assert mp4s, 'MP4 da proposta nao encontrado'
+    mp4 = sorted(mp4s, key=os.path.getmtime)[-1]
+    _rl.ensure_video_tools(ROOT)
+    ffprobe = shutil.which('ffprobe')
+    out = _subprocess.run([ffprobe, '-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4],
+                          capture_output=True, text=True, timeout=120)
+    probe = json.loads(out.stdout)
+    videos = [s for s in probe['streams'] if s['codec_type'] == 'video']
+    audios = [s for s in probe['streams'] if s['codec_type'] == 'audio']
+    v = videos[0]
+    note('render-ffprobe', f"{v['codec_name']} {v['width']}x{v['height']} dur={probe['format'].get('duration')}s "
+                           f"video={len(videos)} audio={len(audios)}")
+    assert len(videos) == 1 and not audios, 'VIDEO CLEAN violado no render da proposta'
+    evidence = os.path.join(ROOT, '.workspace', 'logs', 'hf03-creative', 'runs')
+    os.makedirs(evidence, exist_ok=True)
+    shutil.copy2(mp4, os.path.join(evidence, 'ai-proposal-evidence.mp4'))
+    ffmpeg = shutil.which('ffmpeg')
+    dur = float(probe['format']['duration'])
+    for label, ts in (('frame-inicio', 0.5), ('frame-meio', round(dur / 2, 2)), ('frame-fim', round(max(dur - 0.5, 0), 2))):
+        png = os.path.join(evidence, f'ai-{label}.png')
+        r = _subprocess.run([ffmpeg, '-y', '-v', 'error', '-ss', str(ts), '-i', mp4,
+                             '-frames:v', '1', png], capture_output=True, timeout=180)
+        assert r.returncode == 0 and os.path.isfile(png), label
+    narr_text = ''
+    for t in narrations:
+        narr_text += open(t, encoding='utf-8', errors='replace').read() + '\n'
+    assert 'A rotina em uma tela' in narr_text, narr_text[:300]
+    note('render-narracao', f'{len(narrations)} TXT(s) com a narracao da proposta aceita')
+    assert manifests, 'delivery-manifest.json ausente'
+    man = json.load(open(manifests[-1], encoding='utf-8'))
+    def _walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('sha256'), str) and isinstance(o.get('path'), str):
+                yield o
+            for val in o.values():
+                yield from _walk(val)
+        elif isinstance(o, list):
+            for val in o:
+                yield from _walk(val)
+    checked = 0
+    for entry in _walk(man):
+        cand = os.path.join(os.path.dirname(manifests[-1]), entry['path'])
+        if not os.path.isfile(cand):
+            cand = os.path.join(work_dir, entry['path'])
+        if os.path.isfile(cand):
+            h = _hashlib.sha256(open(cand, 'rb').read()).hexdigest()
+            assert h.lower() == entry['sha256'].lower(), entry['path']
+            checked += 1
+    note('render-manifesto', f'{checked} hash(es) recomputados e iguais')
 
 
 def main(port):

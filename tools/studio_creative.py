@@ -543,16 +543,17 @@ def to_suggestions(proposal, ctx):
         ],
         'channelCopies': [],
     }
-    cp = proposal.get('captionPost')
-    if cp:
-        creative['channelCopies'] = [{
-            'profileId': proposal['profileId'],
-            'title': cp.get('title') or proposal['concept'][:80],
-            'postText': cp['postText'],
-            'cta': proposal['cta'],
-            'destinationUrl': brand.get('url') or '',
-            'hashtags': cp.get('hashtags') or '',
-        }]
+    cp = proposal.get('captionPost') or {}
+    # O contrato creative exige ao menos 1 copia de canal; sem captionPost do
+    # modelo, deriva uma minima dos textos da proposta (nada inventado).
+    creative['channelCopies'] = [{
+        'profileId': proposal['profileId'],
+        'title': cp.get('title') or proposal['concept'][:80],
+        'postText': cp.get('postText') or proposal['coreMessage'],
+        'cta': proposal['cta'],
+        'destinationUrl': brand.get('url') or '',
+        'hashtags': cp.get('hashtags') or '',
+    }]
     return briefing, creative
 
 
