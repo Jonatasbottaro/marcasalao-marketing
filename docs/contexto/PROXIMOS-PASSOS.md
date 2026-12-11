@@ -9,6 +9,19 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-03 — Fila após o Criativo IA implementado (11/12/2026)
+
+Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+
+1. **Revisão e merge da PR da HF-FIRST-03** (Draft; merge não autorizado
+   nesta missão).
+2. **Homologação com provedor real** — só com autorização específica de
+   chamadas (roteiro curto na §U do relatório; dados sintéticos).
+3. **HF-FIRST-04** — formalizar o modo avançado; depois HF-FIRST-05
+   (integração dos três modos) e HF-FIRST-06 (primeira campanha).
+4. Reuse proof (§32) e skips de symlink seguem como estavam (ambientais/fora
+   de escopo), sem importar campanha R4/R4.1.
+
 ## HF-FIRST-02 — Fila após a homologação (11/12/2026)
 
 Relatório: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).

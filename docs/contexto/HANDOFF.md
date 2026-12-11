@@ -1,5 +1,23 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-03 — Criativo IA implementado em branch (11/12/2026)
+
+- **Branch** `feat/hf-first-03-criativo-ia` (worktree `.workspace/worktrees/hf03`)
+  sobre `main` @ `86a330fa`. PR Draft na entrega; **sem merge**.
+- **Como funciona:** com Conexão de texto selecionada para o projeto (ou
+  legado `STUDIO_LLM_*` habilitado), o modo `ai-creative` fica escolhível na
+  criação e a seção “Criativo IA” aparece no Planejamento: ideia livre →
+  contexto autorizado montado pelo servidor → proposta validada
+  deterministicamente → estagiada como sugestões briefing+creative →
+  aceite humano no fluxo existente. Preset sugerido é só sugestão navegável.
+- **Comprovado (mock):** jornada em navegador nas duas marcas + erro
+  controlado; unitários `test_studio_creative` (12) no runner (smoke 508/
+  fast 577); guiado sem regressão. **Provedor real não chamado nem
+  homologado** — roteiro na §U do relatório
+  [HF-FIRST-03](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+- **Próxima ação segura:** revisar a PR; homologar provedor real só com
+  autorização específica de chamadas.
+
 ## HF-FIRST-02F — integração em curso (11/12/2026)
 
 - **PR #64 MERGE CONCLUÍDO** (`main` @ `2e4c9fdc`). Branch funcional

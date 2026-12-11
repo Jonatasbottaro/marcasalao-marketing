@@ -13,6 +13,30 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-03 — Criativo IA implementado em branch (11/12/2026)
+
+Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+Branch `feat/hf-first-03-criativo-ia` sobre a `main` pós-#65 (`86a330fa`),
+worktree `.workspace/worktrees/hf03`, **não integrada** (PR Draft na entrega).
+
+- **Reuso:** `llm_adapter` + Conexões (seleção por projeto) + fluxo de
+  sugestões estaginadas do planejamento; proposta vira duas
+  `PlanningSuggestion` (briefing+creative) validadas pela platform e aceitas
+  pelo humano no fluxo existente. Sem segundo Studio/motor/fila/provedor.
+- **Disponibilidade:** estado real sem chamada externa (Conexão →
+  LEGADO `STUDIO_LLM_*` → disabled/invalid); gate `ai-creative` aceita
+  Conexão além do env. Guiado/avançado intactos sem IA.
+- **Contexto:** camadas marca/catálogo/trabalho/mídia/solicitação como dado
+  delimitado, limites explícitos (instrução ≤2000, contexto ≤14000), hash e
+  versão registrados no estagio (sem prompt bruto nem segredos).
+- **Validação:** preset/perfil/mídia só do catálogo autorizado, duração
+  autoral do preset exigida, `forbiddenClaims` do tenant rejeitam, campos
+  fechados. Aceite do par com `allowOutdated` explícito na 2ª incorporação.
+- **Evidência:** jornada em navegador (stub `/v1/chat/completions` local,
+  zero chamada externa) nas duas marcas + erro JSON preservando a ideia;
+  suítes smoke 508/fast 577 verdes. **Provedor real NÃO homologado**: roteiro
+  curto na §U do relatório, aguardando autorização específica.
+
 ## HF-FIRST-02F — revisão e integração das PRs #64/#65 (11/12/2026)
 
 Relatório: [HF-FIRST-02F-RELATORIO-INTEGRACAO.md](../hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md).
