@@ -782,7 +782,13 @@
         const current = f.value !== undefined && f.value !== null ? f.value : f.defaultValue;
         nodes.push(fieldNode({ ...f, defaultValue: current }, st));
       }
-      for (const s of sc.slots || []) nodes.push(slotNode(s, st));
+      for (const s of sc.slots || []) {
+        nodes.push(slotNode(s, st));
+        // Mídia gravada registrada já na renderização (síncrono): protege o
+        // salvamento antes de a biblioteca assíncrona estabilizar os selects.
+        const entry = st.slots[s.slotId];
+        if (entry) { entry.boundPath = s.path || ''; entry.boundOrigin = s.origin; }
+      }
       const area = el('textarea', { rows: '2', id: 'preset-panel-narr-' + sc.sceneId });
       area.value = sc.narration || '';
       st.narration[sc.sceneId] = area;
@@ -846,6 +852,10 @@
         : options;
       fillSlotOptions(list, entry);
       if (cur.path) entry.select.value = cur.path;
+      // Caminho gravado lembrado no slot: um salvamento disparado antes desta
+      // estabilização assíncrona não pode omitir a mídia já gravada.
+      entry.boundPath = cur.path || '';
+      entry.boundOrigin = cur.origin;
       entry.onchange();
     }
     if (note) {
@@ -882,9 +892,14 @@
     }
     const media = [];
     for (const [slotId, entry] of Object.entries(st.slots)) {
-      if (!entry.select.value) continue;
+      if (!entry.select.value) {
+        // Slot ainda não estabilizado (biblioteca pendente): preserva a mídia
+        // gravada em vez de omiti-la do salvamento.
+        if (entry.boundPath) media.push({ slotId, path: entry.boundPath, origin: entry.boundOrigin || undefined });
+        continue;
+      }
       const opt = (entry.byId || {})[entry.select.value] || {};
-      media.push({ slotId, path: entry.select.value, origin: opt.origin || undefined });
+      media.push({ slotId, path: entry.select.value, origin: opt.origin || entry.boundOrigin || undefined });
     }
     const narration = {};
     for (const [sid, area] of Object.entries(st.narration)) {
