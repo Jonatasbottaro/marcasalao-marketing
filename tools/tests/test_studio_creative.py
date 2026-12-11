@@ -254,6 +254,19 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(prop['totalDurationMs'], 25000)
         self.assertEqual(prop['presetId'], 'pc-saas-product-showcase')
 
+    def test_07b_suggestions_always_carry_channel_copy(self):
+        studio = self._studio()
+        wid = f'creative-ch-{os.getpid()}'
+        self._create(studio, wid)
+        ctx = self._ctx(studio, wid)
+        raw = _proposal(presetId=None, scenes=[_scene('hook', 4000)])
+        raw.pop('captionPost', None)
+        prop = studio_creative.validate_proposal(raw, ctx)
+        _briefing, creative = studio_creative.to_suggestions(prop, ctx)
+        self.assertEqual(len(creative['channelCopies']), 1)
+        self.assertEqual(creative['channelCopies'][0]['profileId'], 'instagram-reels-video')
+        self.assertGreaterEqual(len(creative['carouselCards']), 2)
+
     def test_08_validate_proposal_rejects_inventions(self):
         studio = self._studio()
         wid = f'creative-inv-{os.getpid()}'
