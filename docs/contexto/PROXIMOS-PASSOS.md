@@ -9,6 +9,18 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-03F — Fila após a homologação real (11/12/2026)
+
+Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).
+
+1. **Revisão e merge da PR #66** — Draft atualizada com gates verdes;
+   merge depende de autorização específica do titular.
+2. **Regeneração real do gancho + Multitrack real** — 2 chamadas quando
+   houver nova autorização (capacidades já provadas com stub determinístico).
+3. **HF-FIRST-04** — formalizar o modo avançado; depois HF-FIRST-05
+   (integração dos três modos) e HF-FIRST-06 (primeira campanha).
+4. Reuse proof (§32) e skips de symlink seguem ambientais/fora de escopo.
+
 ## HF-FIRST-03 — Fila após o Criativo IA implementado (11/12/2026)
 
 Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).

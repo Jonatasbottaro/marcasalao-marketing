@@ -13,6 +13,31 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-03F — Criativo IA finalizado com provedor real (11/12/2026)
+
+Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).
+Branch `feat/hf-first-03-criativo-ia`, PR **#66 Draft** atualizada; sem merge.
+
+- **Aceite seguro:** par briefing+creative incorporado por
+  `POST /api/works/creative/accept` sob um único lock, com `pairId` mútuo e
+  fingerprint conferido antes de aplicar (edição concorrente → conflito sem
+  escrita; outro trabalho → not-found; replay → conflito).
+- **Editor + regeneração parcial:** proposta editável campo/cena com
+  revalidação no servidor e reestagiamento (histórico preservado);
+  regeneração de gancho/CTA/narração/caption por campo; storyboard temporal
+  proporcional na UI.
+- **Transporte:** secret sem whitespace, recusa de credencial na URL, teto
+  de resposta de 2 MB, `x-goog-api-key` só no host oficial ao lado do Bearer.
+- **Provedor real (Gemini `gemini-3.8-flash`, conexão no cofre):** 3 chamadas
+  no total — 503 transitório do modelo, 1 proposta rejeitada por enum livre
+  (prompt reforçado), **1 proposta válida aceita** (tokens 1350/788/3947,
+  100,6 s). Regeneração real e Multitrack real fora do orçamento realocado.
+- **Render originado da proposta real:** item `item-89286b84bc` completed —
+  H.264 1080×1920@30 25,0 s, **1 stream de vídeo / 0 de áudio**, narração e
+  manifesto conferidos, reabertura sem novo render.
+- **Gates:** smoke 516 (515+1), fast 585 (584+1), platform 1131+7 skip de
+  symlink; guiado/Astryx sem regressão.
+
 ## HF-FIRST-03 — Criativo IA implementado em branch (11/12/2026)
 
 Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
