@@ -44,7 +44,7 @@ DEF_DIR = 'presets/pc-saas-product-showcase'
 REGISTRY = 'platform/registry/preset-templates.json'
 GUARDRAILS = 'tenants/marca-salao/guardrails.json'
 NATIVE_PROJECT = TEMPLATE_DIR
-CANONICAL_HASH = 'c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a'
+CANONICAL_HASH = 'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5'
 
 # N.1: as capturas versionadas do candidato C, pelas same cenas da preset.
 REF_MEDIA = (

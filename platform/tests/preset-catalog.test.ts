@@ -45,7 +45,7 @@ const REAL_VERSION = '1.0.0'
 const REAL_DEFINITION_PATH = `${PRESET_CATALOG_DIRECTORY}/${REAL_ID}/${REAL_VERSION}.json`
 const REAL_TENANT = 'marca-salao'
 const REAL_PROJECT = `renderers/hyperframes/compositions/${REAL_TENANT}/${REAL_ID}`
-const REAL_CONTENT_SHA = 'c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a'
+const REAL_CONTENT_SHA = 'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5'
 
 /** Nomes listados em 14.1 como expansao futura: nao podem aparecer no catalogo de hoje. */
 const FUTURE_NAMES = [
@@ -264,9 +264,9 @@ test('J.1: cada campo projeta a definicao, o registro e o guardrails, sem valor 
     assert.equal(entry.integrity.tenant, REAL_TENANT)
     assert.equal(entry.integrity.project, REAL_PROJECT)
     assert.equal(entry.integrity.nativeProjectScope, guardrails.hyperframes.nativeProjectScope)
-    assert.equal(guardrails.hyperframes.nativeProjectSha256Allowlist.includes(REAL_CONTENT_SHA), false, 'premissa: o hash segue fora da allowlist do tenant')
-    assert.equal(entry.integrity.authorization, 'not-allowlisted', 'o catalogo reporta o bloqueio em vez de disfarca-lo')
-    assert.ok(codesOf(entry).includes('TEMPLATE_NOT_ALLOWLISTED'))
+    assert.equal(guardrails.hyperframes.nativeProjectSha256Allowlist.includes(REAL_CONTENT_SHA), true, 'premissa HF-FIRST-02: hash revisado do preset esta allowlisted para a homologacao tecnica')
+    assert.equal(entry.integrity.authorization, 'allowlisted', 'o catalogo reporta a autorizacao vigente')
+    assert.ok(!codesOf(entry).includes('TEMPLATE_NOT_ALLOWLISTED'))
 
     assert.equal(entry.preview.projectDirectoryPresent, true, 'arvore sondada com leitura, nao presumida')
     assert.equal(entry.preview.compositionEntryPresent, true)

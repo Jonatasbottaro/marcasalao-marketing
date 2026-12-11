@@ -33,7 +33,7 @@ rmSync(tempRoot, { recursive: true, force: true })
 mkdirSync(tempRoot, { recursive: true })
 
 const REAL_ID = 'pc-saas-product-showcase'
-const REAL_SHA = 'c1efc9a4e426c39d766728ba81d296c570e60f4681eb370ea57f37a6669b688a'
+const REAL_SHA = 'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5'
 
 interface CliResult {
     status: number | null

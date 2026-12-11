@@ -150,12 +150,14 @@ def main(argv=None):
             assert card.get(key) not in (None, '', [], {}), key
         assert (card['sceneCount'], card['fieldCount'], card['slotCount']) == (5, 23, 5), card
         assert card['preview']['thumbnail']['isPlaybackProof'] is False
-        assert card['preview']['finalRender']['blockedBy'] == 'TENANT_ALLOWLIST'
+        # HF-FIRST-02: o hash revisado do preset entrou na allowlist do tenant
+        # (autorizacao expressa para a homologacao tecnica do render sintetico).
+        assert card['preview']['finalRender']['blockedBy'] is None
         assert card['integrity']['identity'] and 'templateSha256' not in card['integrity']
         assert card['engine']['label'] == 'HyperFrames'
-        assert any(m['code'] == 'TEMPLATE_NOT_ALLOWLISTED' for m in card['messages'])
+        assert not any(m['code'] == 'TEMPLATE_NOT_ALLOWLISTED' for m in card['messages'])
         assert cat['summary']['directory'] == 'presets'
-        assert cat['readyCount'] == 0, 'allowlist do tenant continua fechada'
+        assert cat['readyCount'] == 1, 'o preset revisado conta como pronto na allowlist'
 
         # 1b. Fios da interface (K.1/K.3/K.4): a area existe no shell, o modulo e servido,
         #     e a midia so vem da biblioteca existente — nada de segundo uploader na area de modelos.
@@ -271,7 +273,7 @@ def main(argv=None):
         ))
         work = used['work']
         assert work['preset']['presetId'] == PRESET_ID
-        assert work['preset']['integrity']['authorization'] == 'not-allowlisted'
+        assert work['preset']['integrity']['authorization'] == 'allowlisted'
         assert work['preset']['integrity']['nativeProject'] == work['renderer']['nativeProject']
         assert work['renderer']['adapter'] == 'hyperframes', work['renderer']
         assert used['validation']['valid'] is True, used['validation']
@@ -318,8 +320,7 @@ def main(argv=None):
         exp = state['export']
         assert exp['route'] == 'fila-de-producao' and exp['manualCommandAllowed'] is False
         assert exp['startEndpoint'] == '/api/queue/enqueue'
-        assert exp['blocked'] == 'TENANT_ALLOWLIST', exp
-        assert 'decisao do titular' in exp['blockMessage']
+        assert exp['blocked'] is None and exp['blockMessage'] is None, exp
         assert {p['profileId'] for p in exp['profiles']} == {'facebook-reels-video',
                                                              'instagram-reels-video'}, exp['profiles']
         assert all(p['resolved'] and p['exportState'] == 'tool-export-observed' for p in exp['profiles'])
@@ -358,7 +359,7 @@ def main(argv=None):
             assert reopened['work']['preset']['presetId'] == PRESET_ID
             after = _http_json(f'{base}/api/works/preset?workId={WORK_ID}')
             assert len(after['scenes']) == 5 and after['persisted'] is True
-            assert after['export']['blocked'] == 'TENANT_ALLOWLIST'
+            assert after['export']['blocked'] is None
             assert [s['slotId'] for s in after['instance']['media']] == [
                 'midia-abertura', 'captura-principal', 'captura-recurso-a', 'captura-recurso-b',
                 'selo-encerramento']
