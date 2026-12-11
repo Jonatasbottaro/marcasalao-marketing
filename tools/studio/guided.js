@@ -11,6 +11,14 @@
     return node;
   }
 
+  // As seções do roteiro vivem em modos diferentes (Vídeos, Revisão, Modelos,
+  // Planejamento). Sem trocar de modo antes, rolar para uma seção oculta não
+  // produz efeito visível — o botão do passo parecia não responder.
+  function goToMode(mode, id) {
+    if (mode && typeof setMode === 'function') setMode(mode);
+    requestAnimationFrame(() => requestAnimationFrame(() => scrollToId(id)));
+  }
+
   function textOf(id) {
     const node = document.getElementById(id);
     return node ? (node.textContent || '').trim() : '';
@@ -79,7 +87,7 @@
         status: `${work.name || work.id} · projeto ${work.projectId || work.project || '-'}`,
         ok: true,
         actionLabel: 'Ver projeto',
-        action: () => scrollToId('sec-project'),
+        action: () => goToMode('video', 'sec-project'),
       },
       {
         title: '2. Ideia e briefing',
@@ -99,35 +107,35 @@
           : `Sem preset vinculado${profile ? ` · perfil de vídeo: ${profile}` : ''}`,
         ok: Boolean(presetId || profile),
         actionLabel: 'Escolher preset',
-        action: () => scrollToId('sec-preset-library'),
+        action: () => goToMode('presets', 'sec-preset-library'),
       },
       {
         title: '4. Cenas e textos',
         status: scenes ? `${scenes} cena(s) no editor` : 'Nenhuma cena ainda',
         ok: scenes > 0,
         actionLabel: 'Editar cenas',
-        action: () => scrollToId('sec-scenes'),
+        action: () => goToMode('video', 'sec-scenes'),
       },
       {
         title: '5. Preview',
         status: previewState(),
         ok: /^Preview gerado/.test(previewState()),
         actionLabel: 'Ver preview',
-        action: () => scrollToId('sec-preview'),
+        action: () => goToMode('video', 'sec-preview'),
       },
       {
         title: '6. Validação',
         status: 'Erros impeditivos bloqueiam a exportação — corrija na Revisão & Entrega.',
         ok: false,
         actionLabel: 'Revisar e validar',
-        action: () => scrollToId('sec-delivery'),
+        action: () => goToMode('review', 'sec-delivery'),
       },
       {
         title: '7. Exportar (preparar, sem publicar)',
         status: deliveryState(),
         ok: /^Entrega existente/.test(deliveryState()),
         actionLabel: 'Preparar exportação',
-        action: () => scrollToId('sec-export'),
+        action: () => goToMode('video', 'sec-export'),
       },
       {
         title: '8. Salvar e reabrir',
