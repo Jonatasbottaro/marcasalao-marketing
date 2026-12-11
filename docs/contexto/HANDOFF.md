@@ -1,5 +1,14 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-02F — integração em curso (11/12/2026)
+
+- **PR #64 MERGE CONCLUÍDO** (`main` @ `2e4c9fdc`). Branch funcional
+  reconciliada por merge (`364647ba` + docs); HEAD e destino da PR #65 na
+  conversa de entrega e no relatório
+  [HF-FIRST-02F](../hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md).
+- Não excluir a branch funcional nem remover a worktree `hf02` sem
+  autorização. Próxima missão: HF-FIRST-03 (Criativo IA, §P do relatório).
+
 ## HF-FIRST-02 — homologação concluída em branch (11/12/2026)
 
 - **Base:** `5a9bc113` + 10 commits funcionais/de teste + docs (HEAD em

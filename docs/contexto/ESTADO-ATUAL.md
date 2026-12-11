@@ -13,6 +13,17 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-02F — revisão e integração das PRs #64/#65 (11/12/2026)
+
+Relatório: [HF-FIRST-02F-RELATORIO-INTEGRACAO.md](../hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md).
+**PR #64 mesclada** (merge commit `2e4c9fdc`, só docs, sem findings; CodeRabbit
+`skipped` = repo <10 estrelas). Branch funcional reconciliada com a nova
+`main` por merge commit (delta só docs; conflitos apenas em
+ESTADO-ATUAL/HANDOFF, preservando BK-002 + HF-FIRST-02). Revisão do diff da
+PR #65 (91 arquivos, sem campanhas R4/R4.1, scan de segredos limpo) sem
+findings impeditivos remanescentes; GO COM RESSALVAS condicionado aos checks
+no SHA exato. HEADs finais e merge da #65 registrados na conversa de entrega.
+
 ## HF-FIRST-02 — homologação funcional e audiovisual na branch de continuidade (11/12/2026)
 
 Relatório completo: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).
