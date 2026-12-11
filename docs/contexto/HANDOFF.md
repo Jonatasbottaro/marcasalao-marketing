@@ -1,5 +1,29 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-02 — homologação concluída em branch (11/12/2026)
+
+- **Base:** `5a9bc113` + 10 commits funcionais/de teste + docs (HEAD em
+  `docs/hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md` §A) na branch
+  `feat/hf-first-01-continuacao`, worktree `.workspace/worktrees/hf02`.
+  Checkout principal `main` @ `b6b1110c` limpo, intocado. **Nada mesclado ou
+  publicado**; push/PR pendem de credencial nesta estação.
+- **Comprovado:** `--check` ready 6/6 · doctor 0/0 · platform 1131 pass/7 skip
+  (symlink EPERM) · smoke 496 (495+1 skip) · fast 565 (564+1 skip) · Astryx e
+  clássica em navegador real · jornada guiada nas duas marcas · **render real
+  do preset `pc-saas-product-showcase`** (item `item-9c59bc5ab8` completed,
+  H.264 1080×1920@30 25,0 s, **1 stream de vídeo / 0 de áudio**, frames e
+  manifesto conferidos).
+- **Defeitos corrigidos:** salvar planejamento quebrado (`sync.*`), botões
+  guiados sem troca de modo, painel guiado cego ao briefing, saves 409
+  silenciosos, hidratação que apagava digitação, render de preset impossível
+  (duração autoral do host + `narration-pt-br.txt` + hash `d0f3e286…`
+  allowlisted com autorização do titular; escopo `internal-draft`).
+- **Pendências:** push/PR da branch; merge da PR #64 (titular); reuse proof
+  bloqueado por assets R4.1 (§32); próxima missão HF-FIRST-03 (Criativo IA,
+  levantamento §Z do relatório). Evidências locais em
+  `.workspace/logs/hf02*` (gitignored); MP4 de evidência em
+  `.workspace/logs/hf02-render/evidence.mp4`.
+
 ## HF-FIRST-01A/B — presets integrados e modo guiado implementados em branch (10/12/2026)
 
 - **Base:** `origin/main` @ `b6b1110c` (merge da PR #63). Branch de trabalho

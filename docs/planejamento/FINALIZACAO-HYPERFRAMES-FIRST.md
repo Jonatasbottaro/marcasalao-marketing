@@ -5,6 +5,19 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 11/12/2026 (HF-FIRST-02)
+
+Homologação funcional e audiovisual concluída **em branch** (ver
+[HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md)):
+jornada guiada aprovada em navegador nas duas marcas, Astryx e clássica
+aprovadas, render real do preset sintético com VIDEO CLEAN comprovado
+(ffprobe + frames). Defeitos P1/P2 do caminho de planejamento/guiado e do
+render de preset corrigidos com regressão. Numeração do roadmap a partir
+daqui: **HF-FIRST-03** Criativo IA (levantamento na §Z do relatório; infra
+`llm_adapter`/Conexões já existe, modo segue bloqueado sem `STUDIO_LLM_*`),
+**HF-FIRST-04** modo avançado formal, **HF-FIRST-05** integração dos três
+modos, **HF-FIRST-06** primeira campanha (aprov. comercial do titular).
+
 ## Estado em 10/12/2026 (HF-FIRST-01A/B)
 
 Implementado **em branch** `feat/hf-first-01-continuacao` (base `main@b6b1110c`), ainda **não integrado nem homologado**: presets comerciais da R4.2 integrados por cherry-pick seletivo (sem a campanha R4/R4.1, que segue nas PRs #58/#59) e modo **guiado** funcional sobre o Studio existente (contrato `productionMode`, painel passo a passo reaproveitando planejamento/preset/cenas/preview/validação/exportação/persistência). O modo Criativo IA **não** foi implementado (exige `STUDIO_LLM_*`); o Avançado é o Studio atual. Conferir a seção HF-FIRST-01A/B em [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) para evidências, gates pendentes (render real autorizado, navegador) e rastreabilidade por commit. Esta nota não altera o diagnóstico de 09/12 acima.

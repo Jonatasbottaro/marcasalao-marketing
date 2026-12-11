@@ -12,6 +12,36 @@ Base verificada deste cabeçalho: `origin/main` @ `b8156c7b9e8bd73601ae3dae0cad3
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-02 — homologação funcional e audiovisual na branch de continuidade (11/12/2026)
+
+Relatório completo: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).
+Branch `feat/hf-first-01-continuacao` sobre `5a9bc113` (+10 commits até
+`7e219e67` + docs), **não integrada**; PR #64 segue aberta (`mergeable: clean`,
+6 success + CodeRabbit skipped, parecer GO documental §B do relatório).
+
+- **Ambiente (worktree `hf02`):** Node portátil **24.24.0**, Git Bash portátil,
+  FFmpeg 9.1, Playwright em venv Python 3.14 (`pyvenv-hf02`, browsers
+  confinados em `.workspace/tools/pw-browsers`). `--check` `ready: true` 6/6.
+- **Browser real:** Astryx aprovada (0 exceções JS), clássica aprovada,
+  **jornada guiada aprovada nas duas marcas** (`tools/ci_studio_guided_journey_proof.py`).
+- **Defeitos corrigidos com regressão:** `sync.*` ReferenceError que impedia
+  salvar o planejamento pela UI (também na `main`), botões guiados que não
+  trocavam de modo, painel guiado cego ao planejamento, saves concorrentes
+  409 silenciosos, hidratação que apagava digitação, foco invisível.
+- **Render real:** preset `pc-saas-product-showcase` renderizado pela fila
+  (item `item-9c59bc5ab8`, HyperFrames 0.9.103): H.264 1080×1920@30, 25,0 s,
+  **1 stream de vídeo, 0 de áudio**, frames inspecionados, narração TXT e
+  manifesto conferidos. Para isso: duração autoral do host prevalece sobre o
+  plano genérico, `narration-pt-br.txt` adicionado à composição e hash
+  revisado `d0f3e286…` allowlisted **com autorização expressa do titular**
+  (escopo segue `internal-draft`).
+- **Gates no HEAD:** platform 1138 (1131 pass, 7 skip symlink/EPERM), smoke
+  496 (495+1 skip), fast 565 (564+1 skip), doctor 0/0. Reuse proof bloqueado
+  por desenho (assets R4.1 das PRs #58/#59, §32 do prompt).
+- **Pareceres:** técnico/visual GO COM RESSALVAS; audiovisual (técnico) GO;
+  integração NO-GO para merge direto (push/PR dependem de credencial e
+  autorização do titular).
+
 ## HF-FIRST-01A/B — presets integrados e modo guiado na branch de continuidade (10/12/2026)
 
 Base: `origin/main` @ `b6b1110c` (merge da PR #63). Trabalho na branch

@@ -8,6 +8,23 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-02 — Fila após a homologação (11/12/2026)
+
+Relatório: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).
+
+1. **Push da branch funcional + PR Draft** (credencial/`gh` ausentes nesta
+   estação): publicar `feat/hf-first-01-continuacao` no HEAD pós-HF-FIRST-02 e
+   abrir a PR; merge continua dependendo de autorização específica.
+2. **PR #64** (BK-002, documental): parecer GO já registrado; merge é do titular.
+3. **Reuse proof (§32):** segue bloqueado pelos assets R4.1 (PRs #58/#59);
+   não importar a campanha só para o teste — reavaliar quando #58/#59 forem
+   decididas.
+4. **HF-FIRST-03 (Criativo IA):** primeira fatia = liberar `ai-creative`
+   quando `STUDIO_LLM_*`/conexão existir e plugar o passo 2 do guiado na
+   sugestão estaginada do planejamento (levantamento na §Z do relatório).
+5. **Skips de symlink** (7 platform + 1 Python) seguem por ambiente; não
+   exigir elevação global para eliminá-los.
+
 ## HF-FIRST-01A/B — Fila após a integração de presets e o modo guiado (10/12/2026)
 
 1. **Decisão do titular sobre a PR #64** (fechamento BK-002): conferir e mesclar;
