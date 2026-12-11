@@ -489,6 +489,49 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(out['proposal']['totalDurationMs'], 25000)
         self.assertEqual(out['regeneratedField'], 'hook')
 
+    def test_17b_gemini_endpoint_preserved_verbatim(self):
+        # O endpoint configurado e usado como esta (sem acrescimo/duplicacao
+        # de /chat/completions): provado contra servidor local que registra
+        # o caminho recebido.
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        seen = {}
+
+        class PathHandler(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                length = int(self.headers.get('Content-Length') or 0)
+                self.rfile.read(length)
+                seen['path'] = self.path
+                seen['auth'] = self.headers.get('Authorization')
+                body = json.dumps({'choices': [{'message': {'content': '{"value": 1}'}}]}).encode()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        srv = ThreadingHTTPServer(('127.0.0.1', 0), PathHandler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            cfg = llm_adapter.normalize_llm_config({
+                'enabled': True,
+                'endpoint': f'http://127.0.0.1:{srv.server_address[1]}/v1beta/openai/chat/completions',
+                'model': 'gemini-3.8-flash', 'timeoutSec': 30.0, 'temperature': 0.2,
+                'apiKey': 'stub-key-nao-real'}, fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+            res = llm_adapter.TextModelAdapter(cfg).request_stage_json('creative', 'sys', 'user')
+            self.assertEqual(seen['path'], '/v1beta/openai/chat/completions')
+            self.assertEqual(seen['auth'], 'Bearer stub-key-nao-real')
+            self.assertEqual(res['parsed'], {'value': 1})
+        finally:
+            srv.shutdown()
+        # URL base do Gemini OpenAI-compat e aceita e preservada.
+        self.assertEqual(
+            llm_adapter.validate_endpoint_url('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'),
+            'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions')
+
     def test_17_transport_rejects_userinfo_and_oversize(self):
         with self.assertRaises(ValueError):
             llm_adapter.validate_endpoint_url('http://user:pass@127.0.0.1:11434/v1/chat/completions')
