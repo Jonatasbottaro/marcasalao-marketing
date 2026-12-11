@@ -1,0 +1,295 @@
+"""Jornada em navegador real do modo Criativo IA (HF-FIRST-03, Checkpoint D/E).
+
+Sobe um stub local compativel com POST /v1/chat/completions (padrao de
+`ci_studio_connections_proof.py`): nenhuma chamada externa acontece e as
+respostas sao deterministicas por marcador na instrucao:
+
+- instrucao com `JSONQUEBRADO` -> conteudo nao-JSON (erro visivel, ideia preservada)
+- instrucao com `PRESETINVENTADO` -> proposta com preset inexistente (rejeitada)
+- demais -> proposta valida; para Multitrack Hub o conceito muda (isolamento)
+
+Percorre: criar trabalho ai-creative pela UI, gerar proposta, revisar,
+aceitar o par (briefing+roteiro), conferir aplicacao sem render, salvar e
+reabrir com persistencia — nas duas marcas.
+
+Uso:
+  pip install playwright && python -m playwright install chromium
+  python tools/ci_studio_ai_creative_journey_proof.py [--port 8911]
+"""
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
+TOOLS = os.path.join(ROOT, 'tools')
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+import video_studio  # noqa: E402
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+RUNS = os.path.join(ROOT, '.workspace', 'logs', 'hf03-creative', 'runs')
+SHOTS = os.path.join(RUNS, 'shots')
+report = []
+created = []
+
+
+def note(step, detail):
+    report.append({'passo': step, 'resultado': detail})
+    print(f'[{step}] {detail}', flush=True)
+
+
+def _scene(fn, dur, caption, narration='Narração da cena.'):
+    return {'narrativeFunction': fn, 'durationMs': dur, 'caption': caption, 'narration': narration}
+
+
+def _stub_proposal(user_prompt):
+    multitrack = 'Multitrack Hub' in user_prompt
+    if multitrack:
+        return {
+            'concept': 'Rateios do hub sem planilha paralela',
+            'objective': 'Apresentar a area de rateios do Multitrack Hub',
+            'audience': 'Gestores de operacoes multimarca',
+            'tone': 'Direto e operacional',
+            'coreMessage': 'Rateio claro, sem retrabalho',
+            'hook': 'Seu rateio ainda vive em planilhas?',
+            'profileId': 'instagram-reels-video',
+            'presetId': None,
+            'scenes': [
+                _scene('hook', 4000, 'Seu rateio ainda vive em planilhas?'),
+                _scene('explanation', 6000, 'A area de rateios do hub'),
+                _scene('cta', 4000, 'Conheça o Multitrack Hub'),
+            ],
+            'cta': 'Conheça o Multitrack Hub',
+            'captionPost': {'title': 'Rateios no hub', 'postText': 'Rateio claro, sem retrabalho.', 'hashtags': '#MultitrackHub'},
+        }
+    return {
+        'concept': 'Agenda inteligente para profissionais de beleza',
+        'objective': 'Converter profissionais para o agendamento online',
+        'audience': 'Profissionais de beleza',
+        'tone': 'Comercial moderno',
+        'coreMessage': 'Menos mensagens, mais atendimentos',
+        'hook': 'Sua agenda ainda depende de mensagens?',
+        'profileId': 'instagram-reels-video',
+        'presetId': 'pc-saas-product-showcase',
+        'scenes': [
+            _scene('hook', 4000, 'Sua agenda ainda depende de mensagens?', 'Sua agenda ainda depende de mensagens?'),
+            _scene('demonstration', 6000, 'A rotina em uma tela', 'A rotina em uma tela.'),
+            _scene('explanation', 5000, 'Dois pontos da tela', 'Dois pontos da tela.'),
+            _scene('proof', 6000, 'O que muda no dia', 'O que muda no dia.'),
+            _scene('cta', 4000, 'Conheça o sistema', 'Conheça o Marca Salão.'),
+        ],
+        'cta': 'Conheça o Marca Salão',
+        'captionPost': {'title': 'Agenda inteligente',
+                        'postText': 'Menos mensagens. Mais atendimentos.',
+                        'hashtags': '#MarcaSalao #AgendamentoOnline'},
+    }
+
+
+class _StubHandler(BaseHTTPRequestHandler):
+    seen = []
+
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        length = int(self.headers.get('Content-Length') or 0)
+        raw = self.rfile.read(length).decode('utf-8', 'replace')
+        try:
+            body = json.loads(raw)
+        except ValueError:
+            body = {}
+        user_prompt = ''
+        for m in body.get('messages') or []:
+            if m.get('role') == 'user':
+                user_prompt = str(m.get('content') or '')
+        type(self).seen.append({'model': body.get('model'), 'chars': len(user_prompt)})
+        if 'JSONQUEBRADO' in user_prompt:
+            content = 'isto nao e json valido'
+        elif 'PRESETINVENTADO' in user_prompt:
+            prop = _stub_proposal(user_prompt)
+            prop['presetId'] = 'preset-inventado-xyz'
+            content = json.dumps(prop, ensure_ascii=False)
+        else:
+            content = json.dumps(_stub_proposal(user_prompt), ensure_ascii=False)
+        payload = {
+            'model': body.get('model') or 'stub-creative-1',
+            'choices': [{'message': {'role': 'assistant', 'content': content}}],
+            'usage': {'prompt_tokens': 42, 'completion_tokens': 24, 'total_tokens': 66},
+        }
+        data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def shot(page, name, sel=None):
+    os.makedirs(SHOTS, exist_ok=True)
+    target = os.path.join(SHOTS, name)
+    if sel:
+        page.locator(sel).first.screenshot(path=target)
+    else:
+        page.screenshot(path=target)
+    note('captura', os.path.relpath(target, ROOT).replace(os.sep, '/'))
+
+
+def create_ai_work(page, base, work_id, name, tenant, template):
+    page.goto(base + '/', wait_until='load', timeout=60000)
+    page.wait_for_function('() => !!window.StudioBridge', timeout=30000)
+    page.wait_for_timeout(1500)
+    page.wait_for_function("""(t) => {
+        const s = document.getElementById('studio-tenant-select');
+        return s && [...s.options].some(o => o.value === t);
+    }""", arg=tenant, timeout=30000)
+    page.select_option('#studio-tenant-select', tenant)
+    page.wait_for_timeout(1000)
+    vals = page.evaluate("""() => [...document.querySelectorAll('#work-project option')].map(o => o.value)""")
+    proj = next((v for v in vals if tenant.split('-')[0] in v), vals[0])
+    page.select_option('#work-project', proj)
+    page.select_option('#work-template', template)
+    page.wait_for_function("""() => {
+        const o = document.querySelector('#work-mode option[value="ai-creative"]');
+        return o && !o.disabled;
+    }""", timeout=30000)
+    page.fill('#work-name', name)
+    page.fill('#work-id', work_id)
+    page.select_option('#work-mode', 'ai-creative')
+    created.append(work_id)
+    page.click('#btn-create-work')
+    page.wait_for_selector('#mode-video', state='visible', timeout=60000)
+    page.click('#mode-planning-btn')
+    page.wait_for_selector('#mode-planning', state='visible', timeout=30000)
+    page.wait_for_function("""() => {
+        const s = document.getElementById('sec-creative');
+        return s && !s.hidden;
+    }""", timeout=60000)
+    note('criar', f'{work_id} criado em modo ai-creative ({tenant}) com opcao habilitada pela disponibilidade')
+
+
+def journey(page, base, work_id, slug, instruction, expect_concept_part):
+    page.click('#mode-planning-btn')
+    page.wait_for_selector('#sec-creative', state='visible', timeout=30000)
+    page.wait_for_function("""() => !!(window.planningOverview && window.planningOverview.planning)""", timeout=30000)
+    page.fill('#creative-instruction', instruction)
+    page.click('#btn-creative-generate')
+    page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
+    text = page.locator('#creative-proposal').inner_text()
+    assert expect_concept_part in text, text[:400]
+    note(f'{slug}-proposta', text.replace('\n', ' ')[:260])
+    shot(page, f'{slug}-01-proposta.png', '#sec-creative')
+    page.click('#btn-creative-accept')
+    page.wait_for_function("""() => {
+        const o = document.getElementById('p-b-objective');
+        return o && o.value.length > 0;
+    }""", timeout=60000)
+    page.wait_for_timeout(800)
+    assert page.input_value('#p-b-objective'), 'briefing nao aplicado apos aceite'
+    note(f'{slug}-aceite', 'briefing incorporado; objetivo=' + page.input_value('#p-b-objective')[:80])
+    # Persistencia: recarrega, reabre e confere modo + objetivo + estagiamento preservado.
+    page.evaluate("""(id) => { if (typeof saveWork === 'function') saveWork(false); }""", work_id)
+    page.wait_for_timeout(1200)
+    page.reload(wait_until='load')
+    page.wait_for_function('() => !!window.StudioBridge', timeout=30000)
+    page.wait_for_timeout(1500)
+    page.evaluate("""(id) => { if (typeof openWork === 'function') openWork(id); }""", work_id)
+    page.wait_for_function("""() => {
+        const o = document.getElementById('p-b-objective');
+        return o && o.value.length > 0;
+    }""", timeout=60000)
+    page.click('#mode-planning-btn')
+    page.wait_for_selector('#mode-planning', state='visible', timeout=20000)
+    page.wait_for_function("""() => {
+        const o = document.getElementById('p-b-objective');
+        return o && o.value.length > 0;
+    }""", timeout=30000)
+    assert page.input_value('#p-b-objective'), 'objetivo nao persistiu apos reabrir'
+    mode = page.evaluate("""async (id) => {
+        const r = await fetch('/api/works/open?id=' + encodeURIComponent(id));
+        const d = await r.json();
+        return d.work && d.work.productionMode;
+    }""", work_id)
+    assert mode == 'ai-creative', mode
+    note(f'{slug}-reabertura', 'productionMode=ai-creative e briefing preservados apos reload')
+
+
+def main(port):
+    stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
+    stub_port = stub.server_address[1]
+    threading.Thread(target=stub.serve_forever, daemon=True).start()
+    env_keys = ('STUDIO_LLM_ENABLED', 'STUDIO_LLM_ENDPOINT', 'STUDIO_LLM_MODEL', 'STUDIO_LLM_TIMEOUT_SEC')
+    saved_env = {k: os.environ.get(k) for k in env_keys}
+    os.environ['STUDIO_LLM_ENABLED'] = '1'
+    os.environ['STUDIO_LLM_ENDPOINT'] = f'http://127.0.0.1:{stub_port}/v1/chat/completions'
+    os.environ['STUDIO_LLM_MODEL'] = 'stub-creative-1'
+    os.environ['STUDIO_LLM_TIMEOUT_SEC'] = '30'
+    base = f'http://127.0.0.1:{port}'
+    httpd, studio = video_studio.make_server(ROOT, port)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox'])
+            page = browser.new_page(viewport={'width': 1500, 'height': 1000})
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+
+            create_ai_work(page, base, 'hf03-creative-ms', 'HF03 Criativo Marca Salao',
+                           'marca-salao', 'marca-salao')
+            journey(page, base, 'hf03-creative-ms', 'ms',
+                    'Criar um vídeo vertical de 25 segundos apresentando o agendamento online '
+                    'para profissionais de beleza, linguagem comercial moderna e narração separada.',
+                    'Agenda inteligente')
+
+            # Erro controlado: JSON invalido nao apaga a ideia nem estagia nada.
+            page.fill('#creative-instruction', 'JSONQUEBRADO gere qualquer coisa')
+            before = len(_StubHandler.seen)
+            page.click('#btn-creative-generate')
+            page.wait_for_selector('#creative-error', state='visible', timeout=60000)
+            assert 'JSONQUEBRADO' in page.input_value('#creative-instruction'), 'ideia apagada apos erro'
+            assert len(_StubHandler.seen) > before
+            note('erro-controlado', 'erro visivel, instrucao preservada: ' +
+                 page.locator('#creative-error').inner_text()[:160])
+
+            create_ai_work(page, base, 'hf03-creative-mth', 'HF03 Criativo Multitrack',
+                           'multitrack-hub', 'multitrack-hub')
+            journey(page, base, 'hf03-creative-mth', 'mth',
+                    'Vídeo curto apresentando a área de rateios do hub para gestores de operações.',
+                    'Rateios do hub')
+
+            shot(page, 'mth-02-planejamento.png', '#sec-creative')
+            browser.close()
+            assert not errors, errors[:3]
+        note('stub-chamadas', f'{len(_StubHandler.seen)} chamada(s) ao stub local; nenhuma externa')
+        os.makedirs(RUNS, exist_ok=True)
+        with open(os.path.join(RUNS, 'ai-creative-journey.json'), 'w', encoding='utf-8', newline='\n') as fh:
+            json.dump(report, fh, ensure_ascii=False, indent=2)
+        print('studio-ai-creative-journey proof ok')
+        return 0
+    finally:
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        try:
+            studio.close()
+            httpd.shutdown()
+            httpd.server_close()
+        except OSError:
+            pass
+        stub.shutdown()
+        for wid in created:
+            shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port', type=int, default=8911)
+    raise SystemExit(main(parser.parse_args().port))

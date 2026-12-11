@@ -474,6 +474,28 @@
 
   <!-- ================= Planejamento ================= -->
   <div id="mode-planning" hidden>
+    <section id="sec-creative" hidden>
+      <h2>Criativo IA — proposta criativa</h2>
+      <p class="muted" id="creative-status">Verificando disponibilidade da IA nesta estação…</p>
+      <label>O que você deseja produzir?
+        <textarea id="creative-instruction" rows="3" placeholder="Ex.: Vídeo vertical de 25 segundos apresentando o agendamento online para profissionais de beleza, linguagem comercial moderna e narração separada."></textarea>
+      </label>
+      <div class="row">
+        <label>Formato
+          <select id="creative-profile"></select>
+        </label>
+        <button id="btn-creative-generate" type="button">Gerar proposta criativa</button>
+      </div>
+      <div id="creative-error" class="alert-box err" hidden></div>
+      <div id="creative-proposal" class="review-card" hidden></div>
+      <div id="creative-actions" class="row-actions" hidden>
+        <button id="btn-creative-accept" type="button">Aceitar proposta (briefing + roteiro)</button>
+        <button id="btn-creative-regenerate" type="button" class="secondary">Gerar outra proposta</button>
+        <button id="btn-creative-preset" type="button" class="secondary" hidden>Ver preset sugerido em Modelos comerciais</button>
+      </div>
+      <p class="muted">A proposta fica <strong>estagiada</strong> para revisão: nada é aplicado ao trabalho, renderizado ou publicado sem o seu aceite acima. Aceitar incorpora briefing e roteiro ao planejamento; o preset sugerido continua exigindo a sua escolha na área de Modelos comerciais.</p>
+    </section>
+
     <section id="sec-guided" hidden>
       <h2>Modo guiado — produzir passo a passo</h2>
       <p class="muted">Roteiro sobre as seções existentes do Studio (sem motor ou persistência paralelos). Siga as etapas; o estado abaixo reflete o trabalho aberto.</p>
@@ -1074,6 +1096,7 @@
   <script src="/static/media.js"></script>
   <script src="/static/presets.js"></script>
   <script src="/static/guided.js"></script>
+  <script src="/static/creative.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>
