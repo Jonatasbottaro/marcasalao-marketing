@@ -243,9 +243,11 @@ export function prepareNativeProject({ projectDir, profilePlan }) {
             throw new Error('NATIVE_PROFILE_GEOMETRY_MISMATCH')
         }
     }
-    if (profilePlan?.durationMs && Math.abs(profilePlan.durationMs / 1000 - totalSeconds) > 0.001) {
-        throw new Error('NATIVE_PROFILE_DURATION_MISMATCH')
-    }
+    // A duracao autoral e a do host: a consistencia interna (slots somando o
+    // total) e validada abaixo. O durationMs do plano externo deriva do
+    // VideoRequest generico da instancia e nao pode recusar a composicao
+    // nativa — para presets comerciais ele divergia sempre (8s vs 25s do host).
+    void profilePlan
 
     const projectFileList = projectFiles(root)
     const htmlFiles = projectFileList.filter((file) => file.toLowerCase().endsWith('.html'))

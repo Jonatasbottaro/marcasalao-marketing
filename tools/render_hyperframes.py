@@ -303,7 +303,10 @@ def export_delivery(root, request, profile, adapter_verdict, output_dir, staging
         if not narration_bytes.decode('utf-8').strip():
             raise build_video.DeliveryError('narracao vazia ou nao UTF-8')
 
-        duration_s = plan['durationMs'] / 1000.0
+        # Projeto nativo: a duracao autoral e a do host (veredito do adaptador);
+        # o plano generico da instancia pode divergir legitimamente.
+        expected_s = adapter_verdict.get('expectedDurationSeconds') or adapter_verdict.get('totalSeconds')
+        duration_s = float(expected_s) if expected_s else plan['durationMs'] / 1000.0
         inspection = build_video.validate_mp4(
             staging_paths['video'], plan['geometry']['width'], plan['geometry']['height'],
             plan['fps'], duration_s, timeout=render_local.PROBE_TIMEOUT_SECONDS)
