@@ -532,6 +532,41 @@ class CreativeTest(unittest.TestCase):
             llm_adapter.validate_endpoint_url('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'),
             'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions')
 
+    def test_17c_key_formats_and_google_headers(self):
+        # Normalizacao: espacos/quebras acidentais removidos; qualquer prefixo
+        # de chave (AIza padrao ou AQ. Authorization) e aceito (sem filtro local).
+        for raw in ('AQ.fake-key-123', 'AIzaFakeKey123', '  AQ.fake-key-123\n'):
+            cfg = llm_adapter.normalize_llm_config(
+                {'enabled': True, 'endpoint': 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+                 'model': 'gemini-3.8-flash', 'timeoutSec': 120.0, 'temperature': 0.2, 'apiKey': raw},
+                fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+            self.assertEqual(cfg['apiKey'], ''.join(raw.split()))
+        # Headers: host Google recebe Bearer + x-goog-api-key; local so Bearer.
+        captured = {}
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, amt=-1):
+                return json.dumps({'choices': [{'message': {'content': '{"value": 2}'}}]}).encode()
+
+        def fake_urlopen(req, timeout=None):
+            captured['headers'] = dict(req.header_items())
+            return FakeResp()
+
+        cfg = llm_adapter.normalize_llm_config({
+            'enabled': True, 'endpoint': 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+            'model': 'gemini-3.8-flash', 'timeoutSec': 30.0, 'temperature': 0.2, 'apiKey': 'AQ.fake'},
+            fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
+        with mock.patch.object(llm_adapter.urllib.request, 'urlopen', fake_urlopen):
+            llm_adapter.TextModelAdapter(cfg).request_stage_json('creative', 's', 'u')
+        self.assertEqual(captured['headers'].get('Authorization'), 'Bearer AQ.fake')
+        self.assertEqual(captured['headers'].get('X-goog-api-key'), 'AQ.fake')
+
     def test_17_transport_rejects_userinfo_and_oversize(self):
         with self.assertRaises(ValueError):
             llm_adapter.validate_endpoint_url('http://user:pass@127.0.0.1:11434/v1/chat/completions')

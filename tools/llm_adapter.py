@@ -126,6 +126,10 @@ def normalize_llm_config(raw, fallback=None):
     api_key = raw.get('apiKey', base.get('apiKey'))
     if api_key is not None and not isinstance(api_key, str):
         raise ValueError('apiKey do modelo local deve ser texto')
+    if isinstance(api_key, str):
+        # Colar uma chave nao pode introduzir espacos/quebras (Authorization
+        # Keys AQ. e chaves padrao nao contem whitespace valido).
+        api_key = ''.join(api_key.split())
     return {
         'schemaVersion': 1,
         'enabled': enabled,
@@ -221,6 +225,11 @@ class TextModelAdapter:
         headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
         if self.config.get('apiKey'):
             headers['Authorization'] = f'Bearer {self.config["apiKey"]}'
+            # Authorization Keys do Gemini (prefixo AQ.) sao aceitas nos dois
+            # esquemas documentados; no host oficial enviamos tambem o header
+            # nativo, sem vazar a chave para endpoints de terceiros.
+            if (urlparse(endpoint).hostname or '').endswith('generativelanguage.googleapis.com'):
+                headers['x-goog-api-key'] = self.config['apiKey']
         req = urllib.request.Request(
             endpoint,
             data=encoded,
