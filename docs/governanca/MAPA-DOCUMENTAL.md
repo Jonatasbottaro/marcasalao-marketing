@@ -367,3 +367,34 @@ correta para aquela data) para **14**, porque `backup/studio-restante-2026-12-08
 09/12; a ponta de `feat/r42-presets-comerciais` citada no guia de restauração era `364f499` e é
 `1b2cdbe`; a comparação dessa branch com a `main`, registrada como "0 atrás" em 08/12, passa a **2 atrás** contra a base `b8156c7b` (por `git rev-list --left-right --count`, 09/12). Nenhum valor histórico foi reescrito: as seções BK-001 permanecem como registro da
 rodada em que foram escritas.
+
+## 18. Adendo — BK-002: fechamento do destino do pacote (10/12/2026)
+
+Base `origin/main` `b6b1110c82cc` (merge da PR #63), lida por `git ls-remote` em 10/12/2026.
+Nenhum documento foi movido ou apagado; a divergência com o relatório final entra como nota
+aditiva, sem reescrita.
+
+| Caminho | Finalidade | Categoria | Situação | Observação |
+| --- | --- | --- | --- | --- |
+| `docs/operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md` | Destino autorizado do pacote, conferência no destino, cadeia de bundles e estado da estação | propria | novo/vigente | medições feitas no destino; nenhum teste do projeto executado |
+| `docs/operacao/MKT-BACKUP-01/README.md` | Índice do dossiê | propria | vigente | linha do `13-` acrescentada |
+| `docs/contexto/ESTADO-ATUAL.md` | Seção de fechamento da BK-002 no topo | propria | vigente | cabeçalho re-pinado para `b6b1110c`; seções anteriores preservadas |
+| `docs/contexto/PROXIMOS-PASSOS.md` | Checklist de 09/12 com os dois primeiros itens encerrados | propria | vigente | cabeçalho re-pinado; nota datada no checklist |
+| `docs/contexto/HANDOFF.md` | Handoff da rodada | propria | vigente | nova seção no topo |
+| `docs/README.md` | Índice central | propria | vigente | base re-pinada; *bullet* e linha de tabela do dossiê |
+| `docs/INICIO-AQUI.md` | Porta de entrada de continuidade | propria | vigente | base re-pinada; veredito e destino do pacote atualizados |
+| `<RAIZ>/.workspace/logs/bk002-fechamento/` | Evidências brutas desta sessão | transitório | **local** | três JSON; fora do Git |
+| `<RAIZ>/.workspace/tmp/bk002-fechamento/` | Scripts de verificação | transitório | **local** | fora do Git; repositório bare de prova removido ao final |
+| `<RAIZ>/.workspace/tools/` | Ferramentas portáteis da estação | transitório | **local** | Node v24.24.0 e FFmpeg/FFprobe; origem e versão em `ORIGEM.md`; fora do Git |
+
+Correções de registro desta rodada: o pacote externo medido no destino é o selo **pós-merge**
+(4.992 entradas / 440.675.339 bytes / manifesto `c09a21fa…`), posterior ao pacote de 4.947
+entradas / `f0187961d896…` citado no relatório final; o bundle 3 existe e a cadeia cobre 87 de 87
+heads vivas, ao contrário do que a seção 17 registra. A linha da seção 17 que descreve o pacote
+como "não copiado para destino externo" permanece como registro de 09/12 e foi superada pela
+decisão do titular de 10/12.
+
+Reconstrução do ambiente (10/12/2026, após o fechamento): `python tools/video_studio.py --check
+--json` passou a devolver `ready: true`. Os documentos que descreviam a estação como não restaurada
+foram atualizados com a data da reconstrução, preservando o estado medido no momento do
+fechamento. Nenhum teste de fumaça, render ou CI foi executado.

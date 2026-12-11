@@ -46,6 +46,48 @@
 - **Próxima ação segura:** titular decide a PR #64; reconciliar a `main` na branch;
   só então abrir PR Draft da continuidade. Relatório MKT-RESTORE-01 preservado na
   branch local `docs/mkt-restore-01-recuperacao` (`5c132946`), sem push nesta rodada.
+## BK-002 — fechamento: destino do pacote e cadeia provada (10/12/2026)
+
+- **Base:** `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63),
+  lida por `git ls-remote origin refs/heads/main` e idêntica à `main` local. Árvore limpa, nenhuma
+  worktree além do próprio checkout, 87 heads remotas vivas.
+- **O que fechou:** o titular autorizou como destino do pacote o segundo disco fixo interno desta
+  estação (unidade `E:` nesta estação). Conferido **no destino**: 4.992/4.992 entradas do
+  manifesto recomputadas por SHA-256, 0 divergentes, 0 ausentes, 440.675.339 bytes, manifesto
+  `c09a21faa0c6fc3a148600e8bf41ec6f51e549f6ac876e23a91dcb52b4f48000`; três bundles com
+  `git bundle verify` okay; cadeia B1 → B2 → B3 restaurada em repositório bare novo com 135 refs,
+  `fsck` rc 0, `refs/heads/main` igual à ponta viva e cobertura de **87 de 87** heads vivas; as 49
+  pontas de branch locais do clone preservado são todas alcançáveis pelo remoto.
+- **Ressalva que continua valendo:** o destino é outro disco **da mesma máquina**, não um meio
+  externo. O pacote sobrevive à formatação do disco do checkout, não à da máquina inteira.
+- **Divergência com o relatório publicado:** o `12-RELATORIO-FINAL` mede 4.947 entradas /
+  439.211.398 bytes / manifesto `f0187961d896…` e diz que o bundle 3 não existe; o pacote
+  encontrado é o selo pós-merge (4.992 / 440.675.339 / `c09a21fa…`) e o bundle 3 existe. Registrado
+  como nota aditiva, sem reescrita do relatório.
+- **Estação no momento do fechamento:** o checkout era um clone novo — sem `node_modules`, sem
+  FFmpeg/ffprobe, sem `gh`, sem worktrees adicionais e sem branches locais além da `main`;
+  `.workspace/` só tinha os 19 devlogs versionados. Python 3.15.3, Node 26.15.0.
+- **Ambiente reconstruído depois do fechamento (10/12/2026):** por autorização do titular, Node
+  portátil v24.24.0 em `<RAIZ>/.workspace/tools/node/` (o Node 26 do sistema está fora do `engines`
+  `>=22 <25`; uso por sessão, sem alterar PATH global), `npm ci` + build da `platform` e do
+  frontend do Studio, `npm install` do HyperFrames `0.9.103` e FFmpeg/FFprobe portáteis em
+  `<RAIZ>/.workspace/tools/ffmpeg/`. `python tools/video_studio.py --check --json` devolve
+  **`ready: true`**, sem falhas e sem avisos. Origem e versão em
+  `<RAIZ>/.workspace/tools/ORIGEM.md`. Continuam não restaurados: variáveis `STUDIO_*` e
+  credenciais, trabalhos do Video Studio (`<RAIZ>/.workspace/studio/works/`) e `gh`.
+- **Não executado nesta sessão:** nenhum teste de fumaça, gate, render ou CI. A prova de
+  recuperação do guia de restauração continua pendente.
+- **Pendências que seguem abertas:** dados pessoais publicados, deploy key com escrita, proteção
+  de `main`, PRs #34/#35 com CI vermelho, PRs em rascunho, variáveis/credenciais do Studio e
+  trabalhos do Video Studio.
+- **Próxima ação segura:** decidir as pendências de segurança/privacidade ou, para voltar a
+  produzir, restaurar variáveis/credenciais e trabalhos do Studio conforme
+  [../operacao/RESTAURACAO-POS-FORMATACAO.md](../operacao/RESTAURACAO-POS-FORMATACAO.md) e rodar a
+  prova de recuperação. Publicação, agendamento, deploy, merge de código não homologado e
+  formatação continuam dependendo de autorização específica.
+- **Evidências locais:** `<RAIZ>/.workspace/logs/bk002-fechamento/` (três JSON) e
+  `<RAIZ>/.workspace/tmp/bk002-fechamento/` (scripts). O repositório bare de prova foi removido
+  ao final da sessão; é reproduzível a partir dos bundles do pacote no destino.
 
 ## BK-002 — MKT-BACKUP-01B: estado final e o que ainda depende do titular (09/12/2026)
 
