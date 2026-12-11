@@ -485,9 +485,10 @@ def validate_proposal(raw, ctx):
     else:
         proposal['captionPost'] = None
 
-    haystack = ' '.join(
-        [proposal[k] for k in ('concept', 'objective', 'hook', 'cta')]
-        + [s['caption'] for s in scenes] + [s['narration'] for s in scenes]).casefold()
+    # Varre TODOS os textos entregaveis da proposta normalizada (incluindo
+    # titleOverlay, coreMessage e captionPost): qualquer campo que chegue ao
+    # planejamento/render nao pode carregar claim proibida do tenant.
+    haystack = json.dumps(proposal, ensure_ascii=False).casefold()
     for claim in (ctx['brand'].get('forbiddenClaims') or []):
         if claim and claim.casefold() in haystack:
             raise CreativeError('CREATIVE_FORBIDDEN_CLAIM',
@@ -721,6 +722,21 @@ def accept_pair(studio, work_id, body):
     return {'applied': True, 'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
 
 
+def _supersedes_pair_id(ctx, body):
+    """PairId da proposta substituida; se o cliente cita um registro, ele
+    precisa pertencer ESTE trabalho (vinculo servidor editor↔origem)."""
+    old_id = str(body.get('creativeSuggestionId') or '').strip()
+    if not old_id:
+        return None
+    hist = ctx['overview']['planning']['suggestionHistory']
+    rec = next((r for r in hist if r.get('suggestionId') == old_id), None)
+    if rec is None:
+        raise CreativeError('CREATIVE_SUGGESTION_NOT_FOUND',
+                            'A sugestao informada nao pertence a este trabalho.',
+                            subject='creativeSuggestionId', http_status=404)
+    return _pair_meta(rec).get('pairId')
+
+
 def update_proposal(studio, work_id, body):
     """Reestagia o par a partir da proposta EDITADA (validacao no servidor).
 
@@ -734,13 +750,7 @@ def update_proposal(studio, work_id, body):
                         require_instruction=False)
     proposal = validate_proposal(body['proposal'], ctx)
     fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
-    supersedes = None
-    old_id = str(body.get('creativeSuggestionId') or '').strip()
-    if old_id:
-        hist = ctx['overview']['planning']['suggestionHistory']
-        rec = next((r for r in hist if r.get('suggestionId') == old_id), None)
-        if rec:
-            supersedes = _pair_meta(rec).get('pairId')
+    supersedes = _supersedes_pair_id(ctx, body)
     return _restage_pair(studio, work_id, ctx, proposal, fingerprint, body.get('model') or 'manual-edit',
                          supersedes_pair_id=supersedes)
 
@@ -809,13 +819,7 @@ def regenerate_field(studio, work_id, body):
             parsed.get('value'), 'caption', 200)
     proposal = validate_proposal(proposal, ctx)
     fingerprint = body.get('expectedContextFingerprint') or ctx['meta']['fingerprint']
-    supersedes = None
-    old_id = str(body.get('creativeSuggestionId') or '').strip()
-    if old_id:
-        hist = ctx['overview']['planning']['suggestionHistory']
-        rec = next((r for r in hist if r.get('suggestionId') == old_id), None)
-        if rec:
-            supersedes = _pair_meta(rec).get('pairId')
+    supersedes = _supersedes_pair_id(ctx, body)
     result = _restage_pair(studio, work_id, ctx, proposal, fingerprint, llm_res['model'],
                            supersedes_pair_id=supersedes)
     result['regeneratedField'] = field

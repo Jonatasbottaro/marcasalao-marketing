@@ -717,5 +717,40 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(overview['planning']['briefing'].get('objective'), res['proposal']['objective'])
 
 
+    # -- HF-FIRST-03G: findings da revisao da PR #66 (Codex P2 x3)
+
+    def test_20_forbidden_claim_scans_all_deliverable_fields(self):
+        studio = self._studio()
+        wid = f'creative-claims-{os.getpid()}'
+        self._create(studio, wid)
+        ctx = self._ctx(studio, wid)
+        claim = (studio.get_tenant_brand('marca-salao')['guardrails']['forbiddenClaims'] or [None])[0]
+        if not claim:
+            self.skipTest('tenant sem forbiddenClaims configuradas')
+        variants = [
+            _proposal(presetId=None, scenes=[_scene('hook', 4000, titleOverlay=claim)]),
+            _proposal(presetId=None, scenes=[_scene('hook', 4000)],
+                      captionPost={'title': 't', 'postText': f'detalhe {claim} aqui', 'hashtags': ''}),
+            _proposal(presetId=None, scenes=[_scene('hook', 4000)], coreMessage=f'promessa {claim}'),
+        ]
+        for body in variants:
+            with self.assertRaises(studio_creative.CreativeError) as cm:
+                studio_creative.validate_proposal(body, ctx)
+            self.assertEqual(cm.exception.code, 'CREATIVE_FORBIDDEN_CLAIM', body)
+
+    def test_21_update_proposal_rejects_suggestion_from_other_work(self):
+        studio = self._studio()
+        wid_a = f'creative-bind-a-{os.getpid()}'
+        wid_b = f'creative-bind-b-{os.getpid()}'
+        self._create(studio, wid_a)
+        self._create(studio, wid_b)
+        res_a = self._propose_valid(studio, wid_a)
+        edited = json.loads(json.dumps(res_a['proposal']))
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.update_proposal(studio, wid_b, {
+                'proposal': edited, 'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
+
+
 if __name__ == '__main__':
     unittest.main()

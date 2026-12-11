@@ -8,7 +8,22 @@
 
   let lastProposal = null;
   let lastIds = null;
+  let proposalWorkId = null;
   let generating = false;
+
+  function clearProposalState() {
+    lastProposal = null;
+    lastIds = null;
+    proposalWorkId = null;
+    const box = $('creative-proposal');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    const actions = $('creative-actions');
+    if (actions) actions.hidden = true;
+  }
+
+  function proposalBelongsToCurrentWork() {
+    return Boolean(currentWork && lastProposal && proposalWorkId === currentWork.id);
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -50,10 +65,18 @@
     const statusEl = $('creative-status');
     const btn = $('btn-creative-generate');
     const section = $('sec-creative');
+    // Proposta estagiada pertence ao trabalho que a gerou: trocar de
+    // trabalho limpa o estado visivel (o servidor tambem vincula por ID).
+    const widNow = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null;
+    if (lastProposal && widNow !== proposalWorkId) clearProposalState();
     let data;
     try {
-      const wid = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : '';
-      data = await apiJson('/api/creative/status' + (wid ? ('?workId=' + encodeURIComponent(wid)) : ''));
+      const wid = widNow || '';
+      const projSel = document.querySelector('#work-project');
+      const proj = !wid && projSel && projSel.value ? projSel.value : '';
+      const qs = wid ? ('?workId=' + encodeURIComponent(wid))
+        : (proj ? ('?project=' + encodeURIComponent(proj)) : '');
+      data = await apiJson('/api/creative/status' + qs);
     } catch (err) {
       if (statusEl) statusEl.textContent = 'Não foi possível verificar a disponibilidade da IA.';
       if (btn) btn.disabled = true;
@@ -210,6 +233,7 @@
     const prop = res.proposal;
     prop._mediaOptions = res.mediaOptions || [];
     lastProposal = prop;
+    proposalWorkId = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null;
     lastIds = { briefing: res.briefingSuggestionId, creative: res.creativeSuggestionId };
     const box = $('creative-proposal');
     if (!box) return;
@@ -271,6 +295,11 @@
 
   async function saveEditProposal(retried) {
     if (!currentWork || !lastProposal) return;
+    if (!proposalBelongsToCurrentWork()) {
+      clearProposalState();
+      showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
+      return;
+    }
     showError('');
     setAcceptEnabled(false);
     try {
@@ -299,6 +328,11 @@
 
   async function regenerate(fieldName, sceneIndex) {
     if (!currentWork || !lastProposal) return;
+    if (!proposalBelongsToCurrentWork()) {
+      clearProposalState();
+      showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
+      return;
+    }
     showError('');
     setAcceptEnabled(false);
     try {
@@ -363,6 +397,11 @@
 
   async function acceptPair() {
     if (!lastIds || !currentWork) return;
+    if (!proposalBelongsToCurrentWork()) {
+      clearProposalState();
+      showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
+      return;
+    }
     const btn = $('btn-creative-accept');
     if (btn) btn.disabled = true;
     try {
@@ -405,6 +444,10 @@
         if (!planning.hidden) { refreshStatus(); populateProfiles(); }
       }).observe(planning, { attributes: true, attributeFilter: ['hidden'] });
     }
+    // Disponibilidade na criacao depende do projeto selecionado (Conexao e por projeto).
+    document.querySelectorAll('#work-project').forEach((sel) => {
+      sel.addEventListener('change', () => refreshStatus());
+    });
     refreshStatus();
   }
 

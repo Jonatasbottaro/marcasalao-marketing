@@ -88,11 +88,12 @@ export function WorksAndProjectsTab() {
   const [creativeReady, setCreativeReady] = useState(false);
   useEffect(() => {
     let alive = true;
-    apiGet('/api/creative/status')
+    const qs = workProject ? ('?project=' + encodeURIComponent(workProject)) : '';
+    apiGet('/api/creative/status' + qs)
       .then((data) => { if (alive) setCreativeReady(Boolean(data.available)); })
       .catch(() => { if (alive) setCreativeReady(false); });
     return () => { alive = false; };
-  }, []);
+  }, [workProject]);
   const [createWorkBusy, setCreateWorkBusy] = useState(false);
   const [createWorkError, setCreateWorkError] = useState('');
 
