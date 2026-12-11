@@ -302,9 +302,9 @@ def main(port):
             assert 'allowlist' in panel.lower(), panel[-500:]
             assert 'render' in panel.lower() and 'fila' in panel.lower(), 'saida continua pela Fila de Producao'
             assert not page.query_selector('#preset-work-panel button:has-text("Exportar agora")')
-            note('passo 10', 'bloqueio da allowlist continua declarado; nenhum botao de render na area de modelos')
-            shot(page, 'l-08-exportacao.png', '#preset-work-panel .review-card:has-text("allowlist")',
-                 contains='allowlist')
+            note('passo 10', 'saida segue pela Fila de Producao (allowlist liberada na HF-FIRST-02); nenhum botao de render na area de modelos')
+            shot(page, 'l-08-exportacao.png', '#preset-work-panel .review-card:has-text("Fila de Produção")',
+                 contains='Fila de Produção')
             browser.close()
             browsers.pop()
 
