@@ -265,14 +265,16 @@ def main(argv=None):
 
     before = _snapshot()
     assert before['presetDirs'] == [PRESET_ID], before['presetDirs']
-    assert len(before['template']) == 19, sorted(before['template'])
+    assert len(before['template']) == 20, sorted(before['template'])
     with open(_abs(REGISTRY), encoding='utf-8') as handle:
         registry = json.load(handle)
     entries = registry.get('entries') or registry.get('templates') or []
     assert len(entries) == 1, entries
     assert entries[0].get('contentSha256') == CANONICAL_HASH, entries[0]
     with open(_abs(GUARDRAILS), encoding='utf-8') as handle:
-        assert CANONICAL_HASH not in json.dumps(handle.read()), 'allowlist ja aberta?'
+        # HF-FIRST-02: o hash revisado entrou na allowlist (autorizacao expressa
+        # para a homologacao tecnica); a premissa antiga era hash fora dela.
+        assert CANONICAL_HASH in json.dumps(handle.read()), 'hash revisado do preset deve estar allowlisted'
 
     for wid in (REF_WORK, C2_WORK):
         shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
