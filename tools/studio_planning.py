@@ -1604,6 +1604,113 @@ def _work_project(studio, work_id):
     return (work_doc or {}).get('project')
 
 
+def _apply_suggestion_mutation(planning_doc, sug, body, allowed_ids, media_ids,
+                               is_marca_salao, briefing_sha):
+    """Aplica a sugestao ao planning_doc em memoria (sem persistir).
+
+    Extraido de accept_suggestion (HF-FIRST-04A) para permitir aceite
+    multiplo com UMA unica gravacao atomica do documento.
+    """
+    if sug['stage'] == 'briefing':
+        preserve_fields = set(body.get('preserveBriefingFields') or [])
+        if 'product' not in preserve_fields:
+            planning_doc['briefingExtended']['product'] = sug['product']
+        if 'tone' not in preserve_fields:
+            planning_doc['briefingExtended']['tone'] = sug['tone']
+        if 'recommendedProfiles' not in preserve_fields:
+            planning_doc['briefingExtended']['recommendedProfiles'] = [
+                pid for pid in sug['recommendedProfiles'] if pid in allowed_ids
+            ] or _default_recommended_profiles(allowed_profiles)
+        for f in ('objective', 'audience', 'coreMessage', 'supportEvidence', 'cta'):
+            if f not in preserve_fields:
+                planning_doc['briefing'][f] = sug[f]
+        planning_doc['gaps'] = list(sug.get('gaps') or [])
+
+        if not body.get('preserveQuestions'):
+            prev_answers = {q['dimension']: q.get('answer', '') for q in planning_doc['questions']}
+            merged_qs = []
+            for q in sug['questions']:
+                dim = q['dimension']
+                merged_qs.append({
+                    **q,
+                    'answer': prev_answers.get(dim) or '',
+                })
+            planning_doc['questions'] = _normalize_questions(merged_qs)
+
+        if not body.get('preserveClaims'):
+            planning_doc['claims'] = _normalize_claims(sug['claims'], media_ids, is_marca_salao)
+        if planning_doc['currentStage'] == 'briefing':
+            planning_doc['currentStage'] = 'creative'
+    else:
+        cr = planning_doc['creative']
+        if not body.get('preserveHook'):
+            cr['hookOptions'] = list(sug['hookOptions'])
+            cr['selectedHookId'] = sug.get('selectedHookId') or sug['hookOptions'][0]['id']
+            sel_hook_obj = next((h for h in cr['hookOptions'] if h['id'] == cr['selectedHookId']), None)
+            if sel_hook_obj and not body.get('preserveBriefingHook'):
+                planning_doc['briefing']['hook'] = sel_hook_obj['text']
+        if not body.get('preserveScriptSummary'):
+            cr['scriptSummary'] = sug['scriptSummary']
+            planning_doc['briefing']['scriptSummary'] = sug['scriptSummary']
+
+        preserve_scenes = set(body.get('preserveSceneIds') or [])
+        if preserve_scenes:
+            kept = {s['id']: s for s in cr['videoScenes'] if s['id'] in preserve_scenes}
+            merged_scenes = []
+            seen = set()
+            for s in sug['videoScenes']:
+                sid = s['id']
+                seen.add(sid)
+                merged_scenes.append(kept[sid] if sid in kept else dict(s))
+            for sid, s in kept.items():
+                if sid not in seen:
+                    merged_scenes.append(s)
+            cr['videoScenes'] = merged_scenes
+        else:
+            # Preserva midia ja escolhida pelo operador se ID coincidir
+            old_media = {s['id']: s.get('mediaId', '') for s in cr['videoScenes']}
+            cr['videoScenes'] = [
+                {**s, 'mediaId': s.get('mediaId') or old_media.get(s['id'], '')}
+                for s in sug['videoScenes']
+            ]
+
+        preserve_cards = set(body.get('preserveCardIds') or [])
+        if preserve_cards:
+            kept_c = {c['id']: c for c in cr['carouselCards'] if c['id'] in preserve_cards}
+            merged_cards = []
+            seen_c = set()
+            for c in sug['carouselCards']:
+                cid = c['id']
+                seen_c.add(cid)
+                merged_cards.append(kept_c[cid] if cid in kept_c else dict(c))
+            for cid, c in kept_c.items():
+                if cid not in seen_c:
+                    merged_cards.append(c)
+            cr['carouselCards'] = merged_cards
+        else:
+            cr['carouselCards'] = list(sug['carouselCards'])
+
+        preserve_ch = set(body.get('preserveChannelIds') or [])
+        next_ch = {}
+        for pid, existing_copy in cr['channelCopies'].items():
+            if pid in preserve_ch:
+                next_ch[pid] = dict(existing_copy)
+        for ch in sug['channelCopies']:
+            pid = ch['profileId']
+            if pid in preserve_ch and pid in next_ch:
+                continue
+            if pid in allowed_ids:
+                next_ch[pid] = dict(ch)
+        cr['channelCopies'] = next_ch
+
+        if not body.get('preserveMotionSuggestions'):
+            cr['motionSuggestions'] = list(sug.get('motionSuggestions') or [])
+
+        cr['basedOnBriefingSha256'] = briefing_sha
+        planning_doc['creative'] = _normalize_creative(cr, allowed_ids, is_marca_salao)
+        planning_doc['currentStage'] = 'apply'
+
+
 def accept_suggestion(studio, work_id, body):
     """Incorpora uma sugestao validada no rascunho de planejamento preservando escolhas do operador."""
     if not isinstance(body, dict):
@@ -1638,105 +1745,67 @@ def accept_suggestion(studio, work_id, body):
         allowed_ids = {p['id'] for p in allowed_profiles}
         media_ids = {m['id'] for m in work_media}
 
-        if sug['stage'] == 'briefing':
-            preserve_fields = set(body.get('preserveBriefingFields') or [])
-            if 'product' not in preserve_fields:
-                planning_doc['briefingExtended']['product'] = sug['product']
-            if 'tone' not in preserve_fields:
-                planning_doc['briefingExtended']['tone'] = sug['tone']
-            if 'recommendedProfiles' not in preserve_fields:
-                planning_doc['briefingExtended']['recommendedProfiles'] = [
-                    pid for pid in sug['recommendedProfiles'] if pid in allowed_ids
-                ] or _default_recommended_profiles(allowed_profiles)
-            for f in ('objective', 'audience', 'coreMessage', 'supportEvidence', 'cta'):
-                if f not in preserve_fields:
-                    planning_doc['briefing'][f] = sug[f]
-            planning_doc['gaps'] = list(sug.get('gaps') or [])
+        _apply_suggestion_mutation(
+            planning_doc, sug, body, allowed_ids, media_ids, is_marca_salao,
+            fps['briefingSha256'])
 
-            if not body.get('preserveQuestions'):
-                prev_answers = {q['dimension']: q.get('answer', '') for q in planning_doc['questions']}
-                merged_qs = []
-                for q in sug['questions']:
-                    dim = q['dimension']
-                    merged_qs.append({
-                        **q,
-                        'answer': prev_answers.get(dim) or '',
-                    })
-                planning_doc['questions'] = _normalize_questions(merged_qs)
+        _save_planning_doc(studio, wpaths, planning_doc)
+        return build_planning_overview(studio, work_id)
 
-            if not body.get('preserveClaims'):
-                planning_doc['claims'] = _normalize_claims(sug['claims'], media_ids, is_marca_salao)
-            if planning_doc['currentStage'] == 'briefing':
-                planning_doc['currentStage'] = 'creative'
-        else:
-            cr = planning_doc['creative']
-            if not body.get('preserveHook'):
-                cr['hookOptions'] = list(sug['hookOptions'])
-                cr['selectedHookId'] = sug.get('selectedHookId') or sug['hookOptions'][0]['id']
-                sel_hook_obj = next((h for h in cr['hookOptions'] if h['id'] == cr['selectedHookId']), None)
-                if sel_hook_obj and not body.get('preserveBriefingHook'):
-                    planning_doc['briefing']['hook'] = sel_hook_obj['text']
-            if not body.get('preserveScriptSummary'):
-                cr['scriptSummary'] = sug['scriptSummary']
-                planning_doc['briefing']['scriptSummary'] = sug['scriptSummary']
 
-            preserve_scenes = set(body.get('preserveSceneIds') or [])
-            if preserve_scenes:
-                kept = {s['id']: s for s in cr['videoScenes'] if s['id'] in preserve_scenes}
-                merged_scenes = []
-                seen = set()
-                for s in sug['videoScenes']:
-                    sid = s['id']
-                    seen.add(sid)
-                    merged_scenes.append(kept[sid] if sid in kept else dict(s))
-                for sid, s in kept.items():
-                    if sid not in seen:
-                        merged_scenes.append(s)
-                cr['videoScenes'] = merged_scenes
-            else:
-                # Preserva midia ja escolhida pelo operador se ID coincidir
-                old_media = {s['id']: s.get('mediaId', '') for s in cr['videoScenes']}
-                cr['videoScenes'] = [
-                    {**s, 'mediaId': s.get('mediaId') or old_media.get(s['id'], '')}
-                    for s in sug['videoScenes']
-                ]
+def accept_suggestions_atomic(studio, work_id, entries, stamp_pair_id=None,
+                              stamp_suggestion_ids=()):
+    """Aceita varias sugestoes com UMA unica gravacao atomica (HF-FIRST-04A).
 
-            preserve_cards = set(body.get('preserveCardIds') or [])
-            if preserve_cards:
-                kept_c = {c['id']: c for c in cr['carouselCards'] if c['id'] in preserve_cards}
-                merged_cards = []
-                seen_c = set()
-                for c in sug['carouselCards']:
-                    cid = c['id']
-                    seen_c.add(cid)
-                    merged_cards.append(kept_c[cid] if cid in kept_c else dict(c))
-                for cid, c in kept_c.items():
-                    if cid not in seen_c:
-                        merged_cards.append(c)
-                cr['carouselCards'] = merged_cards
-            else:
-                cr['carouselCards'] = list(sug['carouselCards'])
-
-            preserve_ch = set(body.get('preserveChannelIds') or [])
-            next_ch = {}
-            for pid, existing_copy in cr['channelCopies'].items():
-                if pid in preserve_ch:
-                    next_ch[pid] = dict(existing_copy)
-            for ch in sug['channelCopies']:
-                pid = ch['profileId']
-                if pid in preserve_ch and pid in next_ch:
-                    continue
-                if pid in allowed_ids:
-                    next_ch[pid] = dict(ch)
-            cr['channelCopies'] = next_ch
-
-            if not body.get('preserveMotionSuggestions'):
-                cr['motionSuggestions'] = list(sug.get('motionSuggestions') or [])
-
-            cr['basedOnBriefingSha256'] = fps['briefingSha256']
-            planning_doc['creative'] = _normalize_creative(cr, allowed_ids, is_marca_salao)
-            planning_doc['currentStage'] = 'apply'
-
+    Valida todos os registros e fingerprints sob o lock, aplica as mutacoes
+    em memoria na ordem dada e persiste o planning_doc uma so vez via
+    _save_planning_doc (temp + fsync + os.replace). Crash antes da gravacao
+    deixa o documento anterior intacto; nao existe estado parcial entre as
+    sugestoes do lote. Opcionalmente carimba os registros aceitos (e os ids
+    extras em stamp_suggestion_ids) com pairAppliedPairId/pairAppliedAt na
+    MESMA gravacao, para replay idempotente do aceite do par criativo.
+    """
+    with studio_review._STATE_LOCK:
+        work_doc, wpaths, video_req, carousel_req, motion_plan, listing = studio_review._read_work_core(studio, work_id)
+        editorial = studio_review._load_editorial_doc(studio, work_id, wpaths)
+        work_media = _build_work_media_catalog(studio, wpaths, video_req, carousel_req)
+        planning_doc, allowed_profiles, is_marca_salao = _load_planning_doc(
+            studio, work_id, work_doc, wpaths, editorial, listing, work_media
+        )
+        fps = _compute_context_fingerprints(planning_doc, editorial, video_req, carousel_req, motion_plan)
+        allowed_ids = {p['id'] for p in allowed_profiles}
+        media_ids = {m['id'] for m in work_media}
+        planned = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise ValueError('payload de aceite invalido')
+            expected_ctx = entry.get('expectedContextFingerprint')
+            if expected_ctx is not None and expected_ctx != fps['contextFingerprint']:
+                raise studio_review.ReviewVersionConflictError(
+                    'Conflito de versao: o briefing ou os editores mudaram antes da incorporacao da sugestao. Atualize e confira a diferenca.'
+                )
+            sug_id = str(entry.get('suggestionId') or '').strip()
+            record = next((r for r in planning_doc['suggestionHistory'] if r.get('suggestionId') == sug_id), None)
+            if not record:
+                raise ValueError(f'Sugestao "{sug_id}" nao encontrada no historico deste trabalho.')
+            if not entry.get('allowOutdated') and record.get('baseContextFingerprint') != fps['contextFingerprint']:
+                raise studio_review.ReviewVersionConflictError(
+                    'Esta sugestao ficou desatualizada porque o briefing, planejamento ou editor mudou apos ela ser gerada.'
+                )
+            planned.append((record, entry))
+        for record, entry in planned:
+            briefing_sha = _briefing_payload_hash(
+                planning_doc['briefing'], planning_doc['briefingExtended'])
+            _apply_suggestion_mutation(
+                planning_doc, record['suggestion'], entry, allowed_ids, media_ids,
+                is_marca_salao, briefing_sha)
+        if stamp_pair_id:
+            stamp_ids = {r.get('suggestionId') for r, _ in planned} | set(stamp_suggestion_ids or ())
+            stamp_at = studio_review.now_iso()
+            for record in planning_doc['suggestionHistory']:
+                if record.get('suggestionId') in stamp_ids:
+                    record['pairAppliedPairId'] = stamp_pair_id
+                    record['pairAppliedAt'] = stamp_at
         _save_planning_doc(studio, wpaths, planning_doc)
         return build_planning_overview(studio, work_id)
 

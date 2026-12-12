@@ -427,15 +427,15 @@ class CreativeTest(unittest.TestCase):
                 'briefingSuggestionId': res_a['briefingSuggestionId'],
                 'creativeSuggestionId': res_a['creativeSuggestionId']})
         self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
-        # par correto aceita uma vez; repetir conflita (contexto ja incorporado)
+        # par correto aceita uma vez; repetir e replay idempotente (HF-FIRST-04A)
         studio_creative.accept_pair(studio, wid_a, {
             'briefingSuggestionId': res_a['briefingSuggestionId'],
             'creativeSuggestionId': res_a['creativeSuggestionId']})
-        with self.assertRaises(studio_creative.CreativeError) as cm:
-            studio_creative.accept_pair(studio, wid_a, {
-                'briefingSuggestionId': res_a['briefingSuggestionId'],
-                'creativeSuggestionId': res_a['creativeSuggestionId']})
-        self.assertEqual(cm.exception.code, 'CREATIVE_CONFLICT')
+        replay = studio_creative.accept_pair(studio, wid_a, {
+            'briefingSuggestionId': res_a['briefingSuggestionId'],
+            'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertTrue(replay['applied'])
+        self.assertTrue(replay.get('alreadyApplied'))
         self.assertTrue(res_b['creativeSuggestionId'])  # outro trabalho intacto
 
     def test_15_update_proposal_restages_and_preserves_original(self):
@@ -694,28 +694,37 @@ class CreativeTest(unittest.TestCase):
             llm_adapter.normalize_llm_config(
                 {'reasoningEffort': 'turbo'}, fallback=dict(llm_adapter.DEFAULT_LLM_CONFIG))
 
-    def test_19_pair_partial_failure_is_named_and_briefing_kept(self):
+    def test_19_pair_persist_failure_is_named_and_doc_preserved(self):
+        # HF-FIRST-04A: o par e gravado UMA vez; falha na gravacao nao deixa
+        # parcial — o documento anterior permanece intacto no disco.
         studio = self._studio()
         wid = f'creative-partial-{os.getpid()}'
         self._create(studio, wid)
         res = self._propose_valid(studio, wid)
-        real_accept = studio_planning.accept_suggestion
-        calls = {'n': 0}
-
-        def flaky(st, work_id, body):
-            calls['n'] += 1
-            if calls['n'] == 2:
-                raise RuntimeError('falha simulada no segundo aceite')
-            return real_accept(st, work_id, body)
-
-        with mock.patch.object(studio_planning, 'accept_suggestion', flaky):
+        before = studio_planning.build_planning_overview(studio, wid)
+        self.assertNotEqual(before['planning']['briefing'].get('objective'),
+                            res['proposal']['objective'])
+        with mock.patch.object(studio_planning, '_save_planning_doc',
+                               side_effect=OSError('falha simulada de disco')):
             with self.assertRaises(studio_creative.CreativeError) as cm:
                 studio_creative.accept_pair(studio, wid, {
                     'briefingSuggestionId': res['briefingSuggestionId'],
                     'creativeSuggestionId': res['creativeSuggestionId']})
-        self.assertEqual(cm.exception.code, 'CREATIVE_PAIR_PARTIAL')
-        overview = studio_planning.build_planning_overview(studio, wid)
-        self.assertEqual(overview['planning']['briefing'].get('objective'), res['proposal']['objective'])
+        self.assertEqual(cm.exception.code, 'CREATIVE_PERSIST_FAILED')
+        after = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(after['planning']['briefing'].get('objective'),
+                         before['planning']['briefing'].get('objective'))
+        self.assertEqual(after['fingerprints']['contextFingerprint'],
+                         before['fingerprints']['contextFingerprint'])
+        # Sem a falha, a mesma operacao aplica o par inteiro de uma vez.
+        done = studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': res['briefingSuggestionId'],
+            'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertTrue(done['applied'])
+        applied = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(applied['planning']['briefing'].get('objective'),
+                         res['proposal']['objective'])
+        self.assertTrue(applied['planning']['creative']['videoScenes'])
 
 
     # -- HF-FIRST-03G: findings da revisao da PR #66 (Codex P2 x3)
@@ -856,6 +865,56 @@ class CreativeTest(unittest.TestCase):
         with self.assertRaises(studio_creative.CreativeError) as cm:
             studio_creative.validate_proposal(_proposal(), ctx_switched)
         self.assertEqual(cm.exception.code, 'CREATIVE_PRESET_NOT_ALLOWED')
+
+
+    # -- HF-FIRST-04A: integridade duravel do aceite do par
+
+    def test_26_pair_accept_replay_is_idempotent(self):
+        studio = self._studio()
+        wid = f'creative-replay-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        body = {'briefingSuggestionId': res['briefingSuggestionId'],
+                'creativeSuggestionId': res['creativeSuggestionId']}
+        first = studio_creative.accept_pair(studio, wid, dict(body))
+        self.assertTrue(first['applied'])
+        fp_after = studio_planning.build_planning_overview(
+            studio, wid)['fingerprints']['contextFingerprint']
+        second = studio_creative.accept_pair(studio, wid, dict(body))
+        self.assertTrue(second['applied'])
+        self.assertTrue(second.get('alreadyApplied'))
+        self.assertEqual(fp_after, studio_planning.build_planning_overview(
+            studio, wid)['fingerprints']['contextFingerprint'])
+        hist = studio_planning.build_planning_overview(studio, wid)['planning']['suggestionHistory']
+        stamps = {r.get('pairAppliedPairId') for r in hist
+                  if r.get('suggestionId') in (res['briefingSuggestionId'], res['creativeSuggestionId'])}
+        self.assertEqual(stamps, {res['pairId']})
+
+    def test_27_pair_accept_recovers_legacy_partial(self):
+        studio = self._studio()
+        wid = f'creative-legacy-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        # Simula o crash do fluxo antigo: so o briefing foi incorporado.
+        studio_planning.accept_suggestion(studio, wid, {
+            'suggestionId': res['briefingSuggestionId']})
+        mid = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(mid['planning']['briefing'].get('objective'),
+                         res['proposal']['objective'])
+        self.assertFalse(mid['planning']['creative'].get('videoScenes'))
+        done = studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': res['briefingSuggestionId'],
+            'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertTrue(done['applied'])
+        self.assertTrue(done.get('recoveredFromPartial'))
+        after = studio_planning.build_planning_overview(studio, wid)
+        self.assertEqual(after['planning']['briefing'].get('objective'),
+                         res['proposal']['objective'])
+        self.assertTrue(after['planning']['creative']['videoScenes'])
+        hist = after['planning']['suggestionHistory']
+        stamps = {r.get('pairAppliedPairId') for r in hist
+                  if r.get('suggestionId') in (res['briefingSuggestionId'], res['creativeSuggestionId'])}
+        self.assertEqual(stamps, {res['pairId']})
 
 
 if __name__ == '__main__':
