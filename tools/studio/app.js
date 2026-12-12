@@ -574,6 +574,7 @@ function applyOpenedWork(data) {
   }
   renderReviewPanel(data.review || null, data.packageDelivery || null);
   if (typeof renderGuidedMode === 'function') renderGuidedMode();
+  if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
   loadWorks().catch(() => {});
 }
 

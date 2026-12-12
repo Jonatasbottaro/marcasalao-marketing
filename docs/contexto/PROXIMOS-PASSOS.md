@@ -9,6 +9,18 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-04 — Fila após o modo avançado (12/12/2026)
+
+Relatório: [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md).
+
+1. **PR #67 (HF-FIRST-04)** integrada após a nova homologação audiovisual da
+   04F.1 (hashes 2/2 conferidos). Branch e worktree `hf04` preservadas;
+   SHA do merge registrado na entrega.
+2. **HF-FIRST-05** — navegação unificada guiado/Criativo IA/avançado sobre os
+   painéis existentes (`sec-guided`, `sec-creative`, `sec-advanced`).
+3. **Regeneração real do Criativo IA** segue pendente de autorização
+   específica de chamadas (guardrail barrou o texto na 03G; stub prova o fluxo).
+
 ## HF-FIRST-03G — Fila após o fechamento (11/12/2026)
 
 Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
