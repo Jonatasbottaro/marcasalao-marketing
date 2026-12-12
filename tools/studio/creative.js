@@ -340,7 +340,16 @@
 
   // Edicao nao salva nao pode ser aceita: o aceite envia os IDs estagiados,
   // entao os valores exibidos precisam estar salvos/reestagiados antes.
+  function setProposalFieldsEnabled(on) {
+    const box = $('creative-proposal');
+    if (!box) return;
+    box.querySelectorAll('input, textarea, select, button').forEach((el) => { el.disabled = !on; });
+  }
+
   function markProposalDirty() {
+    // Editar durante uma operacao em voo invalida o token dela: a resposta
+    // (baseada no snapshot anterior) nao pode apagar edicoes mais novas.
+    if (proposalBusyToken) opSeq += 1;
     proposalDirty = true;
     setAcceptEnabled(false);
     const hint = $('creative-dirty-hint');
@@ -366,6 +375,7 @@
     const token = beginProposalOp();
     showError('');
     setAcceptEnabled(false);
+    setProposalFieldsEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/update-proposal', {
         method: 'POST',
@@ -393,7 +403,10 @@
       showError('Edição inválida: ' + err.message + ' A última proposta válida foi preservada.');
       setAcceptEnabled(!proposalDirty);
     } finally {
-      if (proposalBusyToken === token) proposalBusyToken = 0;
+      if (proposalBusyToken === token) {
+        proposalBusyToken = 0;
+        setProposalFieldsEnabled(true);
+      }
     }
   }
 
@@ -410,6 +423,7 @@
     const token = beginProposalOp();
     showError('');
     setAcceptEnabled(false);
+    setProposalFieldsEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/regenerate-field', {
         method: 'POST',
@@ -429,7 +443,10 @@
       showError('Não foi possível regenerar: ' + err.message + ' A proposta atual foi preservada.');
       setAcceptEnabled(!proposalDirty);
     } finally {
-      if (proposalBusyToken === token) proposalBusyToken = 0;
+      if (proposalBusyToken === token) {
+        proposalBusyToken = 0;
+        setProposalFieldsEnabled(true);
+      }
     }
   }
 
@@ -453,6 +470,7 @@
     const originId = currentWork.id;
     const originKey = originKeyOf(currentWork);
     const token = beginProposalOp();
+    setProposalFieldsEnabled(false);
     const stopElapsed = startElapsed('Gerando proposta');
     const btn = $('btn-creative-generate');
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando proposta…'; }
@@ -476,7 +494,10 @@
       showError('Não foi possível gerar a proposta: ' + err.message +
         ' Sua ideia foi preservada acima; ajuste e tente novamente.');
     } finally {
-      if (proposalBusyToken === token) proposalBusyToken = 0;
+      if (proposalBusyToken === token) {
+        proposalBusyToken = 0;
+        setProposalFieldsEnabled(true);
+      }
       stopElapsed();
       generating = false;
       if (btn) { btn.disabled = false; btn.textContent = 'Gerar proposta criativa'; }
@@ -499,6 +520,7 @@
     const originId = currentWork.id;
     const originKey = originKeyOf(currentWork);
     const token = beginProposalOp();
+    setProposalFieldsEnabled(false);
     const btn = $('btn-creative-accept');
     if (btn) btn.disabled = true;
     try {
@@ -528,7 +550,10 @@
         ' Se o briefing já foi incorporado, aceite o roteiro restante pela caixa de sugestões do Planejamento.');
       if (btn) btn.disabled = false;
     } finally {
-      if (proposalBusyToken === token) proposalBusyToken = 0;
+      if (proposalBusyToken === token) {
+        proposalBusyToken = 0;
+        setProposalFieldsEnabled(true);
+      }
     }
   }
 
