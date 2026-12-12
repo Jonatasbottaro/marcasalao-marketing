@@ -27,8 +27,9 @@ e inventário [HF-FIRST-04-INVENTARIO.md](../hyperframes-criativo/HF-FIRST-04-IN
 - **Homologação audiovisual autorizada executada:** render local do trabalho
   editado no avançado (1080×1920, 12,5 s, 1 vídeo/0 áudio, narração editada
   no TXT, frame inspecionado; hashes do manifesto com ressalva documentada).
-- Gates: platform 1131+7skip · smoke 523+3skip · fast 592+3skip · jornadas
-  guiada/criativo/Astryx/avançada verdes. PR Draft aberta; merge não executado.
+- Gates: platform 1131+7skip · smoke 525+1skip · fast 594+1skip (HEAD final) ·
+  jornadas guiada/criativo/Astryx/avançada verdes. PR Draft aberta com CI
+  verde no SHA exato; merge não executado.
 
 ## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
 

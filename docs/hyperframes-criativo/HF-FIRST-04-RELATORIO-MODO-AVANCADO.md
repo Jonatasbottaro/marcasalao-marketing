@@ -174,10 +174,11 @@ declarada.
 ## X. Testes e skips (HEAD de código `b467789c`)
 
 - Platform: **1131 pass / 7 skip** (typecheck limpo).
-- Smoke: **523 pass / 3 skip**; Fast: **592 pass / 3 skip** — os 2 skips
-  extras vs. 03G eram o runtime HyperFrames ausente na worktree nova;
-  instalado, o módulo `test_render_hyperframes` roda 10 pass + 1 skip de
-  symlink (ambiental, mesma baseline). Skips **não** contam como aprovação.
+- Smoke (HEAD final): **525 pass / 1 skip**; Fast (HEAD final): **594 pass /
+  1 skip**. Medição intermediária na worktree nova registrou 523/592 com
+  3 skips — os 2 extras eram o runtime HyperFrames ainda não instalado ali;
+  após `npm ci` do renderer, o módulo roda 10 pass + 1 skip de symlink
+  (ambiental, mesma baseline da 03G). Skips **não** contam como aprovação.
 - Criativo IA + guiado (unitários): 36/36.
 - Jornadas de navegador: guiada ✔ (1 flake de timing de clique na 1ª corrida,
   verde na reexecução), Criativo IA stub ✔, Astryx ✔, **avançada ✔**.
