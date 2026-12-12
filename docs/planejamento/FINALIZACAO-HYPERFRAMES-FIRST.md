@@ -5,6 +5,16 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 12/12/2026 (HF-FIRST-04)
+
+Modo **avançado formalizado** em PR Draft: workspace sobre os editores
+existentes (cenas/timeline por ID estável, propriedades suportadas, preview
+com estado honesto, camadas derivadas), aceite do par criativo com
+integridade durável (gravação única + replay) e homologação audiovisual
+local autorizada a partir de trabalho editado no modo. Ver
+[HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md).
+Próxima frente: **HF-FIRST-05** (integração dos três modos).
+
 ## Estado em 11/12/2026 (HF-FIRST-03G)
 
 Fechamento do Criativo IA: aceite atômico do par, edição/regeneração
