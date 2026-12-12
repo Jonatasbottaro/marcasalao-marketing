@@ -215,6 +215,60 @@ def save_and_reopen(page, base, work_id, scene_id):
     shot(page, 'adv-03-reaberto.png', '#sec-advanced')
 
 
+def _walk_manifest(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('sha256'), str) and isinstance(o.get('path'), str):
+            yield o
+        for val in o.values():
+            yield from _walk_manifest(val)
+    elif isinstance(o, list):
+        for val in o:
+            yield from _walk_manifest(val)
+
+
+def _inside_root(path, root):
+    rp = os.path.realpath(path)
+    rr = os.path.realpath(root)
+    return os.path.commonpath([rp, rr]) == rr
+
+
+def verify_manifest_hashes(manifest_path, work_dir, root):
+    """Recomputa os hashes do manifesto; qualquer divergencia FALHA a prova.
+
+    Manifesto ausente, artefato ausente, caminho fora da raiz autorizada,
+    hash divergente ou zero hashes verificados levantam AssertionError —
+    nunca um passe silencioso (HF-FIRST-04F). Retorna a contagem verificada.
+    """
+    assert os.path.isfile(manifest_path), f'manifesto nao encontrado: {manifest_path}'
+    man = json.load(open(manifest_path, encoding='utf-8'))
+    entries = list(_walk_manifest(man))
+    assert entries, 'manifesto sem entradas com sha256/path: nenhum hash a verificar'
+    checked = 0
+    for entry in entries:
+        raw = entry['path'].replace('\\', '/')
+        direct = os.path.join(root, raw)
+        if not _inside_root(direct, root):
+            raise AssertionError(f'caminho do manifesto fora da area autorizada: {entry["path"]}')
+        candidates = [direct,
+                      os.path.join(os.path.dirname(os.path.abspath(manifest_path)), raw),
+                      os.path.join(work_dir, raw)]
+        cand = next((c for c in candidates if os.path.isfile(c) and _inside_root(c, root)), None)
+        if cand is None:
+            base = os.path.basename(raw)
+            for dirpath, _d, files in os.walk(work_dir):
+                if base in files:
+                    found = os.path.join(dirpath, base)
+                    if _inside_root(found, root):
+                        cand = found
+                    break
+        assert cand, f'artefato do manifesto nao localizado: {entry["path"]}'
+        h = hashlib.sha256(open(cand, 'rb').read()).hexdigest()
+        assert h.lower() == entry['sha256'].lower(), f'hash divergente: {entry["path"]}'
+        checked += 1
+    assert checked >= 1, 'nenhum hash do manifesto foi recomputado'
+    return checked
+
+
 def render_leg(page, base, work_id):
     """Unica renderizacao sintetizada autorizada: trabalho editado no modo avancado."""
     enq = page.evaluate("""async (wid) => {
@@ -289,38 +343,13 @@ def render_leg(page, base, work_id):
                          '-frames:v', '1', png], capture_output=True, timeout=180)
     assert r.returncode == 0 and os.path.isfile(png), 'frame de inspecao nao extraido'
     assert manifests, 'delivery-manifest.json ausente'
-    man = json.load(open(manifests[-1], encoding='utf-8'))
-
-    def _walk(o):
-        if isinstance(o, dict):
-            if isinstance(o.get('sha256'), str) and isinstance(o.get('path'), str):
-                yield o
-            for val in o.values():
-                yield from _walk(val)
-        elif isinstance(o, list):
-            for val in o:
-                yield from _walk(val)
-
-    checked = 0
-    for entry in _walk(man):
-        # Paths do manifesto sao relativos a raiz do checkout; outros
-        # resolvedores (dir do manifesto, dir do trabalho) sao fallback.
-        candidates = [os.path.join(ROOT, entry['path']),
-                      os.path.join(os.path.dirname(manifests[-1]), entry['path']),
-                      os.path.join(work_dir, entry['path'])]
-        cand = next((c for c in candidates if os.path.isfile(c)), None)
-        if cand is None:
-            base = os.path.basename(entry['path'].replace('\\', '/'))
-            for dirpath, _d, files in os.walk(work_dir):
-                if base in files:
-                    cand = os.path.join(dirpath, base)
-                    break
-        assert cand, f'artefato do manifesto nao localizado: {entry["path"]}'
-        h = hashlib.sha256(open(cand, 'rb').read()).hexdigest()
-        assert h.lower() == entry['sha256'].lower(), entry['path']
-        checked += 1
-    assert checked >= 1, 'nenhum hash do manifesto foi recomputado'
+    # Preserva as evidencias ANTES de qualquer verificacao/limpeza: a prova
+    # apaga os trabalhos criados no finally (HF-FIRST-04 perdeu assim o
+    # manifesto/narracao originais — nao repetir).
     shutil.copy2(manifests[-1], os.path.join(RUNS, 'advanced-delivery-manifest.json'))
+    for t in narrations:
+        shutil.copy2(t, os.path.join(RUNS, 'advanced-narration-' + os.path.basename(t)))
+    checked = verify_manifest_hashes(manifests[-1], work_dir, ROOT)
     note('render-manifesto', f'{checked} hash(es) recomputados e iguais; frame inspecionado em advanced-frame.png')
 
 
@@ -338,7 +367,7 @@ def responsive_leg(page):
     page.wait_for_timeout(600)
 
 
-def main(port):
+def main(port, render=True):
     base = f'http://127.0.0.1:{port}'
     httpd, studio = video_studio.make_server(ROOT, port)
     threading = __import__('threading')
@@ -355,7 +384,10 @@ def main(port):
             scene_id, _alt = editing_leg(page, base, 'hf04-advanced-ms')
             save_and_reopen(page, base, 'hf04-advanced-ms', scene_id)
             responsive_leg(page)
-            render_leg(page, base, 'hf04-advanced-ms')
+            if render:
+                render_leg(page, base, 'hf04-advanced-ms')
+            else:
+                note('render-pulado', '--no-render: nenhuma renderizacao executada nesta corrida (sem novo render real)')
 
             # Multimarca: mesmo workspace no Multitrack Hub, isolado.
             create_advanced_work(page, base, 'hf04-advanced-mth', 'HF04 Avancado Multitrack',
@@ -398,4 +430,7 @@ def main(port):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8979)
-    raise SystemExit(main(parser.parse_args().port))
+    parser.add_argument('--no-render', action='store_true',
+                        help='pula a perna de renderizacao (nenhum render real nesta corrida)')
+    args = parser.parse_args()
+    raise SystemExit(main(args.port, render=not args.no_render))
