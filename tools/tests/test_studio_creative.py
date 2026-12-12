@@ -891,6 +891,10 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(stamps, {res['pairId']})
 
     def test_27_pair_accept_recovers_legacy_partial(self):
+        # HF-FIRST-04F (finding P1): parcial legado NAO e completado
+        # automaticamente — briefing coincidente nao prova ausencia de
+        # edicoes posteriores nas cenas. O aceite nomeia o conflito e
+        # preserva briefing aplicado E edicao manual posterior.
         studio = self._studio()
         wid = f'creative-legacy-{os.getpid()}'
         self._create(studio, wid)
@@ -898,23 +902,33 @@ class CreativeTest(unittest.TestCase):
         # Simula o crash do fluxo antigo: so o briefing foi incorporado.
         studio_planning.accept_suggestion(studio, wid, {
             'suggestionId': res['briefingSuggestionId']})
-        mid = studio_planning.build_planning_overview(studio, wid)
-        self.assertEqual(mid['planning']['briefing'].get('objective'),
-                         res['proposal']['objective'])
-        self.assertFalse(mid['planning']['creative'].get('videoScenes'))
-        done = studio_creative.accept_pair(studio, wid, {
-            'briefingSuggestionId': res['briefingSuggestionId'],
-            'creativeSuggestionId': res['creativeSuggestionId']})
-        self.assertTrue(done['applied'])
-        self.assertTrue(done.get('recoveredFromPartial'))
+        # Operador edita a cena depois do crash (save_planning direto).
+        studio_planning.save_planning(studio, wid, {'creative': {
+            'hookOptions': [{'id': 'hook-1', 'text': 'Hook manual', 'angle': 'dor'}],
+            'selectedHookId': 'hook-1',
+            'scriptSummary': 'Roteiro manual pos-crash.',
+            'videoScenes': [
+                {'id': 'cena-manual', 'objective': 'Abertura', 'narrativeFunction': 'hook',
+                 'durationMs': 3000, 'titleOverlay': 'Manual', 'caption': 'Edicao manual pos-crash',
+                 'narration': 'Naracao manual.', 'requiredMediaDescriptor': 'Capa de teste',
+                 'motionIntent': 'none'},
+            ],
+            'carouselCards': [],
+        }})
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.accept_pair(studio, wid, {
+                'briefingSuggestionId': res['briefingSuggestionId'],
+                'creativeSuggestionId': res['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_PAIR_PARTIAL_LEGACY')
         after = studio_planning.build_planning_overview(studio, wid)
         self.assertEqual(after['planning']['briefing'].get('objective'),
                          res['proposal']['objective'])
-        self.assertTrue(after['planning']['creative']['videoScenes'])
+        scenes = after['planning']['creative']['videoScenes']
+        self.assertEqual(len(scenes), 1)
+        self.assertEqual(scenes[0].get('caption'), 'Edicao manual pos-crash')
         hist = after['planning']['suggestionHistory']
-        stamps = {r.get('pairAppliedPairId') for r in hist
-                  if r.get('suggestionId') in (res['briefingSuggestionId'], res['creativeSuggestionId'])}
-        self.assertEqual(stamps, {res['pairId']})
+        ids = {r.get('suggestionId') for r in hist}
+        self.assertIn(res['creativeSuggestionId'], ids)
 
 
 if __name__ == '__main__':

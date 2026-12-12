@@ -702,24 +702,21 @@ def accept_pair(studio, work_id, body):
         if brec.get('pairAppliedPairId') == pair_id and crec.get('pairAppliedPairId') == pair_id:
             return {'applied': True, 'alreadyApplied': True,
                     'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
-        # Recuperacao de parcial legado (crash entre gravacoes do fluxo
-        # antigo): briefing do par ja refletido, roteiro nao. Completa so o
-        # roteiro, em gravacao unica, carimbando os dois registros.
+        # Parcial legado (crash entre gravacoes do fluxo antigo): o briefing
+        # do par ja esta aplicado, mas NAO completamos o roteiro aqui.
+        # Briefing coincidente nao prova que as cenas nao foram editadas
+        # depois do crash; aplicar allowOutdated sobrescreveria edicoes do
+        # operador (finding P1 da revisao HF-FIRST-04F). Conflito nomeado:
+        # briefing e edicoes ficam preservados e o operador regenera ou
+        # aceita o roteiro revisando conscientemente no planejamento.
         if _pair_legacy_partial(overview['planning'], brec, crec):
-            try:
-                studio_planning.accept_suggestions_atomic(
-                    studio, work_id,
-                    [{'suggestionId': creative_id, 'allowOutdated': True}],
-                    stamp_pair_id=pair_id,
-                    stamp_suggestion_ids=(briefing_id, creative_id))
-            except OSError as exc:
-                raise CreativeError(
-                    'CREATIVE_PERSIST_FAILED',
-                    f'Nao foi possivel concluir o roteiro do par: {exc} '
-                    'O estado atual foi preservado; tente novamente.',
-                    subject='creativeSuggestionId', http_status=500)
-            return {'applied': True, 'recoveredFromPartial': True,
-                    'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
+            raise CreativeError(
+                'CREATIVE_PAIR_PARTIAL_LEGACY',
+                'O briefing desta proposta ja foi incorporado (estado parcial de '
+                'versao anterior a gravacao atomica), mas o roteiro nao. As cenas '
+                'atuais foram preservadas sem alteracao; revise o planejamento e '
+                'gere uma nova proposta ou incorpore o roteiro conscientemente.',
+                subject='creativeSuggestionId', http_status=409)
         expected = body.get('expectedContextFingerprint')
         if expected is not None and expected != current_fp:
             raise CreativeError('CREATIVE_CONFLICT',
@@ -752,8 +749,10 @@ def _pair_legacy_partial(planning, brec, crec):
     """True quando o briefing do par ja esta aplicado e o roteiro nao.
 
     Estado possivel apenas no fluxo antigo de duas gravacoes (crash entre
-    elas). Compara os campos do briefing da sugestao com o documento atual
-    e as cenas atuais com as cenas da sugestao criativa.
+    elas). Usado somente para NOMEAR o conflito (o aceite nao completa o
+    roteiro automaticamente — ver accept_pair). Compara os campos do
+    briefing da sugestao com o documento atual e as cenas atuais com as
+    cenas da sugestao criativa.
     """
     bsug = brec.get('suggestion') or {}
     csug = crec.get('suggestion') or {}

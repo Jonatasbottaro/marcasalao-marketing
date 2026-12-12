@@ -245,6 +245,10 @@
       renderAdvancedMode();
     };
     const queuePreview = () => {
+      // Sincroniza o editor de Videos (cards/timeline) com o mesmo draft:
+      // sem isto, abrir Videos mostrava valores antigos e uma edicao la
+      // podia sobrescrever as do painel avancado (finding P2 HF-FIRST-04F).
+      if (typeof renderScenes === 'function') renderScenes();
       if (typeof schedulePreviewStatusRefresh === 'function') schedulePreviewStatusRefresh();
     };
 
@@ -359,6 +363,7 @@
       if (!stillMine()) return;
       scene.narration = narrationInput.value;
       renderLayers(scene);
+      queuePreview();
     });
     box.append(field('Narração (TXT separado)', narrationInput));
   }
@@ -448,7 +453,10 @@
 
   function bind() {
     $('btn-advanced-save')?.addEventListener('click', () => { saveAdvancedWork().catch(() => {}); });
-    $('btn-advanced-open-video')?.addEventListener('click', () => goToMode('video', 'sec-scenes'));
+    $('btn-advanced-open-video')?.addEventListener('click', () => {
+      if (typeof renderScenes === 'function') renderScenes();
+      goToMode('video', 'sec-scenes');
+    });
     $('btn-advanced-open-review')?.addEventListener('click', () => goToMode('review', null));
     const planning = $('mode-planning');
     if (planning && window.MutationObserver) {
