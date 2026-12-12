@@ -13,6 +13,28 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-04 — Modo avançado formal em PR Draft (12/12/2026)
+
+Relatório: [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md)
+e inventário [HF-FIRST-04-INVENTARIO.md](../hyperframes-criativo/HF-FIRST-04-INVENTARIO.md).
+
+- **Workspace avançado** (`sec-advanced`): identificação do modo, cenas por ID
+  estável, timeline proporcional do draft real, propriedades suportadas
+  (duração/função/movimento/mídia/títulos/narração), camadas derivadas e
+  estado honesto de preview — tudo sobre os editores/fila existentes.
+- **Integridade durável do aceite:** par do Criativo IA agora em **gravação
+  única atômica** com replay idempotente e recuperação de parcial legado.
+- **Homologação audiovisual autorizada executada:** render local do trabalho
+  editado no avançado (1080×1920, 12,5 s, 1 vídeo/0 áudio, narração editada
+  no TXT, frame inspecionado; hashes do manifesto com ressalva documentada).
+- Gates: platform 1131+7skip · smoke 532+1skip · fast 601+1skip (HEAD 04F) ·
+  jornadas guiada/criativo/Astryx/avançada verdes.
+- **04F:** findings P1/P2 do Codex corrigidos (parcial legado sem overwrite;
+  sincronia do editor). **Merge bloqueado:** evidência audiovisual da 04 sem
+  manifesto/hash conferível (limpeza da prova apagou `deliveries/`) —
+  parecer NO-GO de integridade daquela entrega; nova renderização depende de
+  autorização específica. Prova endurecida com preservação + negativas.
+
 ## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
 
 Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).

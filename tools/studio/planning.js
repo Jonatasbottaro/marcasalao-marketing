@@ -189,6 +189,7 @@
     renderPlanningPanel();
     renderMotionPlanningSuggestions();
     if (typeof window.renderGuidedMode === 'function') window.renderGuidedMode();
+    if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
   }
 
   async function loadPlanningOverview() {

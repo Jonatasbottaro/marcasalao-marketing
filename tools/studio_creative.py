@@ -682,11 +682,6 @@ def accept_pair(studio, work_id, body):
     with studio_review._STATE_LOCK:
         overview = studio_planning.build_planning_overview(studio, work_id)
         current_fp = overview['fingerprints']['contextFingerprint']
-        expected = body.get('expectedContextFingerprint')
-        if expected is not None and expected != current_fp:
-            raise CreativeError('CREATIVE_CONFLICT',
-                                'O trabalho mudou desde que a proposta foi gerada. Recarregue e revise antes de aceitar.',
-                                subject='expectedContextFingerprint', http_status=409)
         hist = overview['planning']['suggestionHistory']
         brec = next((r for r in hist if r.get('suggestionId') == briefing_id), None)
         crec = next((r for r in hist if r.get('suggestionId') == creative_id), None)
@@ -701,25 +696,87 @@ def accept_pair(studio, work_id, body):
             raise CreativeError('CREATIVE_PAIR_MISMATCH',
                                 'As sugestoes informadas nao formam um par de proposta deste trabalho.',
                                 subject='suggestionId', http_status=409)
+        pair_id = mb.get('pairId')
+        # Replay idempotente: o par ja foi incorporado e carimbado na MESMA
+        # gravacao atomica (HF-FIRST-04A); repetir a operacao nao reaplica.
+        if brec.get('pairAppliedPairId') == pair_id and crec.get('pairAppliedPairId') == pair_id:
+            return {'applied': True, 'alreadyApplied': True,
+                    'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
+        # Parcial legado (crash entre gravacoes do fluxo antigo): o briefing
+        # do par ja esta aplicado, mas NAO completamos o roteiro aqui.
+        # Briefing coincidente nao prova que as cenas nao foram editadas
+        # depois do crash; aplicar allowOutdated sobrescreveria edicoes do
+        # operador (finding P1 da revisao HF-FIRST-04F). Conflito nomeado:
+        # briefing e edicoes ficam preservados e o operador regenera ou
+        # aceita o roteiro revisando conscientemente no planejamento.
+        # So e legado se os fingerprints-base NAO conferem com o atual: par
+        # fresco (base == atual) com briefing igual ao vigente e cenas
+        # editadas via update/regenerate e um aceite normal, nao um parcial.
+        _bases_match = (brec.get('baseContextFingerprint') == current_fp
+                        and crec.get('baseContextFingerprint') == current_fp)
+        if not _bases_match and _pair_legacy_partial(overview['planning'], brec, crec):
+            raise CreativeError(
+                'CREATIVE_PAIR_PARTIAL_LEGACY',
+                'O briefing desta proposta ja foi incorporado (estado parcial de '
+                'versao anterior a gravacao atomica), mas o roteiro nao. As cenas '
+                'atuais foram preservadas sem alteracao; revise o planejamento e '
+                'gere uma nova proposta ou incorpore o roteiro conscientemente.',
+                subject='creativeSuggestionId', http_status=409)
+        expected = body.get('expectedContextFingerprint')
+        if expected is not None and expected != current_fp:
+            raise CreativeError('CREATIVE_CONFLICT',
+                                'O trabalho mudou desde que a proposta foi gerada. Recarregue e revise antes de aceitar.',
+                                subject='expectedContextFingerprint', http_status=409)
         if brec.get('baseContextFingerprint') != current_fp or crec.get('baseContextFingerprint') != current_fp:
             raise CreativeError('CREATIVE_CONFLICT',
                                 'O trabalho mudou desde que a proposta foi gerada (edicao manual ou outro aceite). '
                                 'Os registros atuais foram preservados; gere uma nova proposta.',
                                 subject='expectedContextFingerprint', http_status=409)
-        studio_planning.accept_suggestion(studio, work_id, {
-            'suggestionId': briefing_id, 'expectedContextFingerprint': current_fp})
-        fp2 = studio_planning.build_planning_overview(studio, work_id)['fingerprints']['contextFingerprint']
+        # Gravacao UNICA do planning_doc (temp+fsync+replace): crash antes
+        # dela preserva integralmente o documento anterior; nao ha parcial.
         try:
-            studio_planning.accept_suggestion(studio, work_id, {
-                'suggestionId': creative_id, 'expectedContextFingerprint': fp2,
-                'allowOutdated': True})
-        except Exception as exc:
+            studio_planning.accept_suggestions_atomic(
+                studio, work_id,
+                [{'suggestionId': briefing_id, 'expectedContextFingerprint': current_fp},
+                 {'suggestionId': creative_id, 'allowOutdated': True}],
+                stamp_pair_id=pair_id,
+                stamp_suggestion_ids=(briefing_id, creative_id))
+        except OSError as exc:
             raise CreativeError(
-                'CREATIVE_PAIR_PARTIAL',
-                f'O briefing foi incorporado, mas o roteiro nao: {exc} '
-                'O briefing aceito permanece no trabalho e o roteiro pode ser aceito pela caixa de sugestoes.',
-                subject='creativeSuggestionId', http_status=422)
+                'CREATIVE_PERSIST_FAILED',
+                f'Nao foi possivel persistir o aceite do par: {exc} '
+                'Nenhuma alteracao foi persistida; tente novamente.',
+                subject='suggestionId', http_status=500)
     return {'applied': True, 'briefingSuggestionId': briefing_id, 'creativeSuggestionId': creative_id}
+
+
+def _pair_legacy_partial(planning, brec, crec):
+    """True quando o briefing do par ja esta aplicado e o roteiro nao.
+
+    Estado possivel apenas no fluxo antigo de duas gravacoes (crash entre
+    elas). Usado somente para NOMEAR o conflito (o aceite nao completa o
+    roteiro automaticamente — ver accept_pair). Compara os campos do
+    briefing da sugestao com o documento atual e as cenas atuais com as
+    cenas da sugestao criativa.
+    """
+    bsug = brec.get('suggestion') or {}
+    csug = crec.get('suggestion') or {}
+    briefing = planning.get('briefing') or {}
+    ext = planning.get('briefingExtended') or {}
+    fields = ('objective', 'audience', 'coreMessage', 'supportEvidence', 'cta')
+    if not all((briefing.get(f) or '') == (bsug.get(f) or '') for f in fields):
+        return False
+    if (ext.get('product') or '') != (bsug.get('product') or ''):
+        return False
+    if (ext.get('tone') or '') != (bsug.get('tone') or ''):
+        return False
+    cur_scenes = ((planning.get('creative') or {}).get('videoScenes') or [])
+    sug_scenes = csug.get('videoScenes') or []
+    if [s.get('id') for s in cur_scenes] == [s.get('id') for s in sug_scenes] and all(
+            (c.get('caption') or '') == (s.get('caption') or '')
+            for c, s in zip(cur_scenes, sug_scenes)):
+        return False  # roteiro tambem ja aplicado; fingerprint diverge por outro motivo
+    return True
 
 
 def _proposal_profile(body):

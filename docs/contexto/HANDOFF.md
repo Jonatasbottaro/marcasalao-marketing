@@ -1,5 +1,24 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-04 — Modo avançado em PR Draft (12/12/2026)
+
+- **PR Draft** da HF-FIRST-04 sobre a `main` `c3b96910` (ver relatório
+  [HF-FIRST-04](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md));
+  merge não autorizado/executado nesta missão.
+- **Workspace avançado** reaproveita draft/preview/fila existentes; duração
+  bloqueada com preset vinculado; seleção de cenas por ID estável.
+- **Aceite do par durável:** gravação única + replay idempotente + recuperação
+  de parcial legado (antes: duas gravações, parcial em crash).
+- **Render avançado homologado** localmente (1 produção sintética autorizada);
+  regeneração real do Criativo IA segue pendente de autorização de chamadas.
+- **04F:** PR #67 segue **sem merge** — hashes da entrega da 04 não conferíveis
+  (manifesto apagado pela limpeza da prova; ver §Z reavaliada). Prova
+  endurecida (preservação + negativas + `--no-render`). Para integrá-la:
+  autorizar **uma** nova renderização sintética do modo avançado e recomputar
+  os hashes; findings P1/P2 do Codex já corrigidos.
+- **Próxima frente:** revisão/merge da PR Draft pelo titular; depois
+  HF-FIRST-05 (navegação unificada dos três modos).
+
 ## HF-FIRST-03G — fechamento e integração (11/12/2026)
 
 - **PR #66 mergeada** (`4e0bd4f2` sobre `86a330fa`; HEAD da PR
