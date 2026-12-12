@@ -13,10 +13,9 @@ permanecem como registro da rodada em que foram escritas.
 
 Relatório: [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md).
 
-1. **PR #67 (HF-FIRST-04)** aguarda decisão do titular: merge bloqueado pela
-   ressalva audiovisual da 04F (hashes sem manifesto); autorizar uma nova
-   renderização sintética endurecida para recomputar e então integrar.
-   Branch e worktree `hf04` preservadas.
+1. **PR #67 (HF-FIRST-04)** integrada após a nova homologação audiovisual da
+   04F.1 (hashes 2/2 conferidos). Branch e worktree `hf04` preservadas;
+   SHA do merge registrado na entrega.
 2. **HF-FIRST-05** — navegação unificada guiado/Criativo IA/avançado sobre os
    painéis existentes (`sec-guided`, `sec-creative`, `sec-advanced`).
 3. **Regeneração real do Criativo IA** segue pendente de autorização

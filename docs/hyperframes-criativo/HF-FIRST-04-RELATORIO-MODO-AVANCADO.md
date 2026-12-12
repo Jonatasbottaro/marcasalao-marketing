@@ -222,6 +222,20 @@ ausente/divergente/zero/escape, 6 testes negativos determinísticos e flag
 específica para **uma nova** renderização sintética do modo avançado nessas
 condições endurecidas (não executada na 04F por falta dessa autorização).
 
+**Nova homologação HF-FIRST-04F.1 (evidência independente, bem-sucedida):**
+autorizada pelo titular, uma nova renderização sintética local foi executada
+com a prova endurecida, preservando manifesto, narração, MP4 e frame em
+`.workspace/logs/hf04-advanced/runs/` **antes** de qualquer limpeza (com
+backup hashado da evidência original da 04 intacto). Resultado: item
+`item-c367ab5174`, attempt `att-53b80f246897`, modalidade HyperFrames;
+hashes do manifesto **2 esperados / 2 verificados / 2 coincidentes /
+0 ausentes / 0 divergentes** (vídeo `e3960b5d…`, narração `2b58900e…`);
+sha256 do manifesto preservado confere com o registro da fila
+(`f6a865ae…`); ffprobe h264 1080×1920@30, 12,5 s, 1 vídeo/0 áudio; narração
+editada presente no TXT. O registro histórico da falha de preservação da
+primeira entrega permanece acima — esta homologação é uma produção nova e
+independente, não uma reescrita retroativa.
+
 ## AA. Commits e arquivos
 
 1. `63d1c2c0` integridade durável do aceite (planning/creative/testes).
@@ -278,9 +292,9 @@ worktrees `hf02`/`hf03` preservadas; nenhum arquivo do projeto fora da raiz.
 - Integridade: **GO** (aceite durável corrigido e testado)
 - Segurança: **GO COM RESSALVAS** (nenhuma chamada externa; regeneração real pendente de autorização)
 - Navegador: **GO** (guiado/criativo/Astryx/avançado verdes; 1 flake de timing na guiada)
-- Audiovisual: **NO-GO para comprovação de integridade da entrega da 04**
-  (manifesto/artefatos originais ausentes após limpeza da prova; hashes não
-  conferidos — ver §Z reavaliada na 04F; nova renderização depende de
-  autorização específica)
+- Audiovisual: **GO** pela nova homologação independente da 04F.1 (hashes
+  2/2 conferidos, manifesto íntegro vs. fila, ffprobe limpo) — mantido o
+  registro de que a integridade da entrega original da 04 não pôde ser
+  comprovada retroativamente (§Z)
 - Compatibilidade: **GO** (legados abrem como advanced; guiado/criativo sem regressão)
 - Integração Git: **GO PARA REVISÃO** (PR Draft; merge não autorizado nesta missão)

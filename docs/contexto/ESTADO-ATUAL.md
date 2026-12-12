@@ -34,6 +34,11 @@ e inventário [HF-FIRST-04-INVENTARIO.md](../hyperframes-criativo/HF-FIRST-04-IN
   manifesto/hash conferível (limpeza da prova apagou `deliveries/`) —
   parecer NO-GO de integridade daquela entrega; nova renderização depende de
   autorização específica. Prova endurecida com preservação + negativas.
+- **04F.1:** nova homologação audiovisual bem-sucedida (autorizada): hashes
+  **2/2 conferidos** (vídeo+narração), manifesto confere com a fila
+  (`f6a865ae…`), ffprobe limpo, evidência original da 04 preservada intacta
+  em backup local. Parecer audiovisual **GO** pela nova produção independente;
+  registro histórico da falha de preservação mantido no relatório.
 
 ## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
 
