@@ -709,7 +709,12 @@ def accept_pair(studio, work_id, body):
         # operador (finding P1 da revisao HF-FIRST-04F). Conflito nomeado:
         # briefing e edicoes ficam preservados e o operador regenera ou
         # aceita o roteiro revisando conscientemente no planejamento.
-        if _pair_legacy_partial(overview['planning'], brec, crec):
+        # So e legado se os fingerprints-base NAO conferem com o atual: par
+        # fresco (base == atual) com briefing igual ao vigente e cenas
+        # editadas via update/regenerate e um aceite normal, nao um parcial.
+        _bases_match = (brec.get('baseContextFingerprint') == current_fp
+                        and crec.get('baseContextFingerprint') == current_fp)
+        if not _bases_match and _pair_legacy_partial(overview['planning'], brec, crec):
             raise CreativeError(
                 'CREATIVE_PAIR_PARTIAL_LEGACY',
                 'O briefing desta proposta ja foi incorporado (estado parcial de '

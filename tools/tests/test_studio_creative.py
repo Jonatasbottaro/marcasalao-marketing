@@ -931,5 +931,33 @@ class CreativeTest(unittest.TestCase):
         self.assertIn(res['creativeSuggestionId'], ids)
 
 
+    def test_28_fresh_pair_same_briefing_is_not_legacy_partial(self):
+        # Finding Codex 04F: par fresco reestagiado com briefing igual ao
+        # vigente (ex.: so a legenda mudou) tem bases == fingerprint atual e
+        # deve aceitar pelo caminho atomico, nao virar PARTIAL_LEGACY.
+        studio = self._studio()
+        wid = f'creative-fresh-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': res['briefingSuggestionId'],
+            'creativeSuggestionId': res['creativeSuggestionId']})
+        overview = studio_planning.build_planning_overview(studio, wid)
+        current_fp = overview['fingerprints']['contextFingerprint']
+        edited = json.loads(json.dumps(res['proposal']))
+        edited['scenes'][0]['caption'] = 'Legenda so mudou'
+        upd = studio_creative.update_proposal(studio, wid, {
+            'proposal': edited, 'creativeSuggestionId': res['creativeSuggestionId'],
+            'expectedContextFingerprint': current_fp})
+        done = studio_creative.accept_pair(studio, wid, {
+            'briefingSuggestionId': upd['briefingSuggestionId'],
+            'creativeSuggestionId': upd['creativeSuggestionId'],
+            'expectedContextFingerprint': current_fp})
+        self.assertTrue(done['applied'])
+        after = studio_planning.build_planning_overview(studio, wid)
+        captions = {s.get('caption') for s in after['planning']['creative']['videoScenes']}
+        self.assertIn('Legenda so mudou', captions)
+
+
 if __name__ == '__main__':
     unittest.main()

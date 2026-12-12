@@ -464,6 +464,24 @@
         if (!planning.hidden) window.renderAdvancedMode();
       }).observe(planning, { attributes: true, attributeFilter: ['hidden'] });
     }
+    // Ao entrar no editor de Videos, reconstruir os cards a partir do draft
+    // atual (que o painel avancado pode ter editado) — nunca mostrar valores
+    // obsoletos que sobrescreveriam as edicoes ao salvar.
+    const videoMode = $('mode-video');
+    if (videoMode && window.MutationObserver) {
+      new MutationObserver(() => {
+        if (!videoMode.hidden && typeof renderScenes === 'function') renderScenes();
+      }).observe(videoMode, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    // O estado do preview muda assincronamente (badge do editor de Videos);
+    // o cartao avancado escuta essa mudanca em vez de ficar com o snapshot.
+    const previewBadge = $('v-preview-render-badge');
+    if (previewBadge && window.MutationObserver) {
+      new MutationObserver(() => {
+        const section = $('sec-advanced');
+        if (section && !section.hidden) renderPreview();
+      }).observe(previewBadge, { childList: true, characterData: true, subtree: true });
+    }
     window.renderAdvancedMode();
   }
 

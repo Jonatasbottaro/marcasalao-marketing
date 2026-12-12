@@ -178,9 +178,10 @@ declarada.
 ## X. Testes e skips (HEAD de código `b467789c`)
 
 - Platform: **1131 pass / 7 skip** (typecheck limpo).
-- Smoke (HEAD final 04F): **531 pass / 1 skip**; Fast (HEAD final 04F):
-  **600 pass / 1 skip** (inclui o novo módulo `test_studio_advanced_proof`,
-  6 testes; contagem de módulos do runner atualizada 39→40/35→36).
+- Smoke (HEAD final 04F): **532 pass / 1 skip**; Fast (HEAD final 04F):
+  **601 pass / 1 skip** (inclui o novo módulo `test_studio_advanced_proof`,
+  6 testes, e o teste 28 dopar fresco; contagem de módulos do runner
+  atualizada 39→40/35→36).
   Medições intermediárias na worktree nova registraram 523/592 com 3 skips —
   os 2 extras eram o runtime HyperFrames ainda não instalado ali; após
   `npm ci` do renderer, o módulo roda 10 pass + 1 skip de symlink

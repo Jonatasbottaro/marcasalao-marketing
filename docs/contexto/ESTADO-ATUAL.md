@@ -27,7 +27,7 @@ e inventário [HF-FIRST-04-INVENTARIO.md](../hyperframes-criativo/HF-FIRST-04-IN
 - **Homologação audiovisual autorizada executada:** render local do trabalho
   editado no avançado (1080×1920, 12,5 s, 1 vídeo/0 áudio, narração editada
   no TXT, frame inspecionado; hashes do manifesto com ressalva documentada).
-- Gates: platform 1131+7skip · smoke 531+1skip · fast 600+1skip (HEAD 04F) ·
+- Gates: platform 1131+7skip · smoke 532+1skip · fast 601+1skip (HEAD 04F) ·
   jornadas guiada/criativo/Astryx/avançada verdes.
 - **04F:** findings P1/P2 do Codex corrigidos (parcial legado sem overwrite;
   sincronia do editor). **Merge bloqueado:** evidência audiovisual da 04 sem
