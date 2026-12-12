@@ -7,11 +7,14 @@ Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hype
 
 ## Estado em 12/12/2026 (HF-FIRST-04)
 
-Modo **avançado formalizado** em PR Draft: workspace sobre os editores
-existentes (cenas/timeline por ID estável, propriedades suportadas, preview
-com estado honesto, camadas derivadas), aceite do par criativo com
-integridade durável (gravação única + replay) e homologação audiovisual
-local autorizada a partir de trabalho editado no modo. Ver
+Modo **avançado formalizado** e integrado pela PR #67 (merge `52ddfe16`):
+workspace sobre os editores existentes (cenas/timeline por ID estável,
+propriedades suportadas, preview com estado honesto, camadas derivadas),
+aceite do par criativo com integridade durável (gravação única + replay) e
+homologação audiovisual local autorizada a partir de trabalho editado no
+modo — com hashes 2/2 conferidos na nova homologação da 04F.1 (a integridade
+da entrega original da 04 não pôde ser comprovada retroativamente; registro
+mantido). Ver
 [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md).
 Próxima frente: **HF-FIRST-05** (integração dos três modos).
 

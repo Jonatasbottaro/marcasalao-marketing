@@ -13,9 +13,9 @@
   regeneração real do Criativo IA segue pendente de autorização de chamadas.
 - **04F/04F.1:** findings P1/P2 do Codex corrigidos; nova homologação
   audiovisual autorizada e **aprovada** (hashes 2/2, manifesto × fila,
-  ffprobe limpo; evidência original em backup local). Merge condicionado da
-  PR #67 executado após CI verde no HEAD exato — SHA registrado na conversa
-  de entrega e no commit de docs pós-merge na `main`.
+  ffprobe limpo; evidência original em backup local). **PR #67 mergeada**
+  (`52ddfe16`, HEAD `722d06e3` com CI verde). Branch e worktree `hf04`
+  preservadas.
 - **Próxima frente:** revisão/merge da PR Draft pelo titular; depois
   HF-FIRST-05 (navegação unificada dos três modos).
 

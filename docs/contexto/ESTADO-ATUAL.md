@@ -39,6 +39,9 @@ e inventário [HF-FIRST-04-INVENTARIO.md](../hyperframes-criativo/HF-FIRST-04-IN
   (`f6a865ae…`), ffprobe limpo, evidência original da 04 preservada intacta
   em backup local. Parecer audiovisual **GO** pela nova produção independente;
   registro histórico da falha de preservação mantido no relatório.
+  **Merge da PR #67 executado** (`52ddfe16` sobre `c3b96910`, SHA pinado
+  `722d06e3`, CI verde no exato); pós-merge local verde (readiness/doctor/
+  smoke/guiado/IA-stub/avançado sem render).
 
 ## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
 
