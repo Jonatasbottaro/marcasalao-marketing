@@ -31,7 +31,9 @@ CALL_HISTORY_LIMIT = 200
 GEMINI_VIDEO_DEFAULT_MODEL = 'gemini-omni-1.2-flash'
 PROVIDERS = {
     'local-llm': {'capabilities': ['text'], 'label': 'Modelo local de texto (OpenAI-compativel)'},
-    'google-gemini': {'capabilities': ['image', 'video'], 'label': 'Google Gemini (imagem e video)'},
+    # HF-FIRST-03F: Gemini tambem atende texto via API compativel com OpenAI
+    # (/v1beta/openai/chat/completions) — endpoint explicito na conexao.
+    'google-gemini': {'capabilities': ['text', 'image', 'video'], 'label': 'Google Gemini (texto, imagem e video)'},
 }
 KEBAB_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 ENV_VAR_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')

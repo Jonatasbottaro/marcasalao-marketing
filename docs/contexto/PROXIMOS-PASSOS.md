@@ -9,6 +9,42 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-03G — Fila após o fechamento (11/12/2026)
+
+Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
+
+1. **PR #66 integrada** (ver SHA/CI na entrega); branch preservada.
+2. **Conexão Gemini na `main`:** reconfigurar pela aba Conexões a partir do
+   checkout principal quando for usar o modo real lá (não copiar stores);
+   revogar/substituir a chave temporária após a homologação.
+3. **HF-FIRST-04** — formalizar o modo avançado (mapeamento na §Z do
+   relatório da 03G); depois HF-FIRST-05/06 conforme o roadmap.
+
+## HF-FIRST-03F — Fila após a homologação real (11/12/2026)
+
+Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).
+
+1. **Revisão e merge da PR #66** — Draft atualizada com gates verdes;
+   merge depende de autorização específica do titular.
+2. **Regeneração real do gancho + Multitrack real** — 2 chamadas quando
+   houver nova autorização (capacidades já provadas com stub determinístico).
+3. **HF-FIRST-04** — formalizar o modo avançado; depois HF-FIRST-05
+   (integração dos três modos) e HF-FIRST-06 (primeira campanha).
+4. Reuse proof (§32) e skips de symlink seguem ambientais/fora de escopo.
+
+## HF-FIRST-03 — Fila após o Criativo IA implementado (11/12/2026)
+
+Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+
+1. **Revisão e merge da PR da HF-FIRST-03** (Draft; merge não autorizado
+   nesta missão).
+2. **Homologação com provedor real** — só com autorização específica de
+   chamadas (roteiro curto na §U do relatório; dados sintéticos).
+3. **HF-FIRST-04** — formalizar o modo avançado; depois HF-FIRST-05
+   (integração dos três modos) e HF-FIRST-06 (primeira campanha).
+4. Reuse proof (§32) e skips de symlink seguem como estavam (ambientais/fora
+   de escopo), sem importar campanha R4/R4.1.
+
 ## HF-FIRST-02 — Fila após a homologação (11/12/2026)
 
 Relatório: [HF-FIRST-02-RELATORIO-HOMOLOGACAO.md](../hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md).

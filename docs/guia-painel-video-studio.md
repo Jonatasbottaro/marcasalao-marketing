@@ -68,6 +68,19 @@ O painel mostra "Ambiente pronto ✓" quando o FFmpeg local e as dependências e
 | Só quero testar o fluxo | Simulador (marcado como simulado) |
 | Arte oficial de marca no ComfyUI | Fluxo ComfyUI + `marcasalao_media_guard.py` |
 
+### Modo Criativo IA (planejamento)
+
+Com uma **Conexão de texto** selecionada para o projeto (aba Conexões) ou o
+legado `STUDIO_LLM_*` habilitado, trabalhos podem nascer no modo
+**Criativo IA**: no Planejamento, a seção “Criativo IA” pede em linguagem
+natural *o que você deseja produzir?*, monta o contexto autorizado da marca
+e gera uma **proposta estagiada** (briefing + roteiro/cenas validados) para
+você revisar e aceitar — nada é aplicado, renderizado ou publicado sem o seu
+aceite, e o preset sugerido continua sendo escolha manual em Modelos
+comerciais. Sem modelo configurado, a opção fica desabilitada com o motivo e
+o modo guiado segue funcionando sem IA. Detalhes e limites:
+[HF-FIRST-03](hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+
 ## O que se repete em outro computador
 
 O **conteúdo versionado** (código e documentação) alinha por Git. Já o **ambiente local não sincroniza** —

@@ -80,7 +80,13 @@ def _env_override_defaults():
             cfg['temperature'] = float(raw_temp.strip())
         except ValueError:
             pass
+    raw_effort = os.environ.get('STUDIO_LLM_REASONING_EFFORT')
+    if raw_effort and raw_effort.strip():
+        cfg['reasoningEffort'] = raw_effort.strip()
     return cfg
+
+
+MAX_RESPONSE_BYTES = 2_000_000
 
 
 def validate_endpoint_url(url):
@@ -92,6 +98,10 @@ def validate_endpoint_url(url):
     parsed = urlparse(cleaned)
     if parsed.scheme not in ('http', 'https') or not parsed.hostname:
         raise ValueError('endpoint do modelo local deve usar http:// ou https:// com host valido (ex.: http://127.0.0.1:11434/v1/chat/completions)')
+    if parsed.username or parsed.password:
+        # Credencial embutida na URL vaza em logs/erros; segredos pertencem ao
+        # cofre das Conexoes (campo apiKey interno do adaptador).
+        raise ValueError('endpoint do modelo local nao pode embutir credenciais na URL; use o cofre de Conexoes')
     return cleaned
 
 
@@ -116,10 +126,19 @@ def normalize_llm_config(raw, fallback=None):
         raise ValueError('temperature do modelo local deve ser numerica')
     if temperature < 0.0 or temperature > 1.5:
         raise ValueError('temperature do modelo local deve ficar entre 0.0 e 1.5')
+    reasoning_effort = raw.get('reasoningEffort', base.get('reasoningEffort'))
+    if reasoning_effort is not None:
+        reasoning_effort = str(reasoning_effort).strip().lower() or None
+        if reasoning_effort is not None and reasoning_effort not in REASONING_EFFORTS:
+            raise ValueError('reasoningEffort deve ser um de: ' + ', '.join(REASONING_EFFORTS))
     api_key = raw.get('apiKey', base.get('apiKey'))
     if api_key is not None and not isinstance(api_key, str):
         raise ValueError('apiKey do modelo local deve ser texto')
-    return {
+    if isinstance(api_key, str):
+        # Colar uma chave nao pode introduzir espacos/quebras (Authorization
+        # Keys AQ. e chaves padrao nao contem whitespace valido).
+        api_key = ''.join(api_key.split())
+    cfg = {
         'schemaVersion': 1,
         'enabled': enabled,
         'endpoint': endpoint,
@@ -128,6 +147,9 @@ def normalize_llm_config(raw, fallback=None):
         'temperature': round(temperature, 3),
         'apiKey': (api_key or '').strip() or None,
     }
+    if reasoning_effort:
+        cfg['reasoningEffort'] = reasoning_effort
+    return cfg
 
 
 def llm_config_path(studio):
@@ -155,6 +177,27 @@ def save_llm_config(studio, payload):
     target = llm_config_path(studio)
     studio_review.atomic_write_json(target, normalized)
     return normalized
+
+
+REASONING_EFFORTS = ('minimal', 'low', 'medium', 'high', 'xhigh', 'none')
+
+
+class _GuardedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Redirecionamento para outro host e recusado; no mesmo host, as
+    credenciais nao sao reenviadas. Evita vazar a chave do provedor
+    configurado para um destino escolhido pela resposta do servidor."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is None:
+            return None
+        if (urlparse(newurl).scheme, urlparse(newurl).netloc) != (urlparse(req.full_url).scheme, urlparse(req.full_url).netloc):
+            raise LLMAdapterError(
+                'LLM_REDIRECT_BLOCKED',
+                'O provedor respondeu com redirecionamento para outro host; recusado por seguranca.')
+        new.remove_header('Authorization')
+        new.remove_header('x-goog-api-key')
+        return new
 
 
 def extract_json_object_from_text(raw_text):
@@ -210,19 +253,35 @@ class TextModelAdapter:
             'temperature': float(self.config['temperature']),
             'stream': False,
         }
+        # Opt-in explicito (config): provedores compativeis OpenAI aceitam
+        # reasoning_effort; omitido por padrao para nao quebrar provedores locais.
+        if self.config.get('reasoningEffort'):
+            body['reasoning_effort'] = self.config['reasoningEffort']
         encoded = json.dumps(body, ensure_ascii=False).encode('utf-8')
         headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
         if self.config.get('apiKey'):
             headers['Authorization'] = f'Bearer {self.config["apiKey"]}'
+            # Authorization Keys do Gemini (prefixo AQ.) sao aceitas nos dois
+            # esquemas documentados; no host oficial enviamos tambem o header
+            # nativo, sem vazar a chave para endpoints de terceiros.
+            if (urlparse(endpoint).hostname or '').endswith('generativelanguage.googleapis.com'):
+                headers['x-goog-api-key'] = self.config['apiKey']
         req = urllib.request.Request(
             endpoint,
             data=encoded,
             headers=headers,
             method='POST',
         )
+        opener = urllib.request.build_opener(_GuardedRedirectHandler())
         try:
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                raw_bytes = resp.read()
+            with opener.open(req, timeout=timeout_sec) as resp:
+                raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw_bytes) > MAX_RESPONSE_BYTES:
+                    raise LLMAdapterError(
+                        'LLM_RESPONSE_TOO_LARGE',
+                        f'Resposta do modelo excede o limite de {MAX_RESPONSE_BYTES} bytes na etapa "{stage}". '
+                        'Reduza o contexto ou ajuste a proposta.',
+                    )
         except urllib.error.HTTPError as exc:
             err_body = ''
             try:

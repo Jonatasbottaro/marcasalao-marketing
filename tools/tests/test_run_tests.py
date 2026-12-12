@@ -496,8 +496,11 @@ class SmokePartitionTest(unittest.TestCase):
         # HF-FIRST-01B (10/12/2026): test_studio_guided_mode entrou leve (cria Studio
         # em disco com catalogo stubado, sem render nem servidor), entao
         # fast 37->38 e smoke 33->34.
-        self.assertEqual(len(self.partition["fast"]), 38, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 34, "smoke deve ter 34 modulos")
+        # HF-FIRST-03 (11/12/2026): test_studio_creative entrou leve (adaptador
+        # stubado, sem chamada externa nem render), entao fast 38->39 e
+        # smoke 34->35.
+        self.assertEqual(len(self.partition["fast"]), 39, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 35, "smoke deve ter 35 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

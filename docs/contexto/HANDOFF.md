@@ -1,5 +1,61 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-03G — fechamento e integração (11/12/2026)
+
+- **PR #66:** ver relatório
+  [HF-FIRST-03G](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md)
+  e a conversa de entrega (HEAD, checks e merge).
+- **Conexão Gemini (`gemini-3.8-flash`)** vive no store **da worktree hf03**
+  (metadados + referência ao cofre do Windows). Para usar o Criativo IA real
+  no checkout principal, **refaça o cadastro pela aba Conexões** a partir
+  daquela raiz — não copie arquivos de credencial entre stores. A chave
+  temporária deve ser substituída/revogada pelo titular após a homologação.
+- **Aceite atômico sob lock;** regeneração real do gancho foi barrada pelo
+  guardrail (claim proibida) sem tocar o trabalho homologado.
+- **Próxima frente:** HF-FIRST-04 (modo avançado formal) — mapeamento na §Z
+  do relatório da 03G.
+
+## HF-FIRST-03F — Criativo IA homologado com provedor real (11/12/2026)
+
+- **Branch/PR:** `feat/hf-first-03-criativo-ia` (worktree `hf03`), **PR #66
+  Draft atualizada**; sem merge. Relatório:
+  [HF-FIRST-03F](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).
+- **Conexão real:** “Gemini — Criativo IA” (`gemini-3.8-flash`) no cofre do
+  Windows, selecionada para `marca-salao-social` e `multitrack-hub-social`
+  no store da **worktree hf03** (não copiada para main/hf02). Nunca a chave.
+- **Chamadas (3/3):** 503 transitório → proposta inválida por enum livre
+  (prompt reforçado) → **proposta válida aceita** (1350/788/3947 tokens,
+  100,6 s). Regeneração real do gancho e Multitrack real **não** executadas
+  (orçamento realocado pelo titular; capacidades provadas com stub).
+- **Render:** proposta real aceita → aplicar aos editores → fila HyperFrames
+  `item-89286b84bc` completed (1080×1920@30, 25,0 s, vídeo 1/áudio 0),
+  narração/manifesto conferidos, reabertura estável. Trabalho real
+  `hf03-real-ms` permanece no store da hf03 para inspeção; evidência em
+  `.workspace/logs/hf03-real/`.
+- **Aceite duplo seguro:** endpoint atômico do par sob lock com `pairId` e
+  fingerprint pré-conferidos; edição de proposta e regeneração parcial
+  reestagiam sem apagar o histórico.
+- **Próxima ação segura:** revisar a PR #66; merge só com nova autorização.
+  HF-FIRST-04 (modo avançado) é a próxima frente sugerida.
+
+## HF-FIRST-03 — Criativo IA implementado em branch (11/12/2026)
+
+- **Branch** `feat/hf-first-03-criativo-ia` (worktree `.workspace/worktrees/hf03`)
+  sobre `main` @ `86a330fa`. PR Draft na entrega; **sem merge**.
+- **Como funciona:** com Conexão de texto selecionada para o projeto (ou
+  legado `STUDIO_LLM_*` habilitado), o modo `ai-creative` fica escolhível na
+  criação e a seção “Criativo IA” aparece no Planejamento: ideia livre →
+  contexto autorizado montado pelo servidor → proposta validada
+  deterministicamente → estagiada como sugestões briefing+creative →
+  aceite humano no fluxo existente. Preset sugerido é só sugestão navegável.
+- **Comprovado (mock):** jornada em navegador nas duas marcas + erro
+  controlado; unitários `test_studio_creative` (12) no runner (smoke 508/
+  fast 577); guiado sem regressão. **Provedor real não chamado nem
+  homologado** — roteiro na §U do relatório
+  [HF-FIRST-03](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+- **Próxima ação segura:** revisar a PR; homologar provedor real só com
+  autorização específica de chamadas.
+
 ## HF-FIRST-02F — integração em curso (11/12/2026)
 
 - **PR #64 MERGE CONCLUÍDO** (`main` @ `2e4c9fdc`). Branch funcional

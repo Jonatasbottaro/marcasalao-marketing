@@ -85,6 +85,15 @@ export function WorksAndProjectsTab() {
   const [workProject, setWorkProject] = useState('');
   const [workTemplate, setWorkTemplate] = useState('marca-salao');
   const [workMode, setWorkMode] = useState('guided');
+  const [creativeReady, setCreativeReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const qs = workProject ? ('?project=' + encodeURIComponent(workProject)) : '';
+    apiGet('/api/creative/status' + qs)
+      .then((data) => { if (alive) setCreativeReady(Boolean(data.available)); })
+      .catch(() => { if (alive) setCreativeReady(false); });
+    return () => { alive = false; };
+  }, [workProject]);
   const [createWorkBusy, setCreateWorkBusy] = useState(false);
   const [createWorkError, setCreateWorkError] = useState('');
 
@@ -625,7 +634,11 @@ export function WorksAndProjectsTab() {
                 >
                   <option value="guided">Guiado (passo a passo)</option>
                   <option value="advanced">Avançado (Studio completo)</option>
-                  <option value="ai-creative" disabled>Criativo IA (indisponível sem STUDIO_LLM_* nesta estação)</option>
+                  <option value="ai-creative" disabled={!creativeReady}>
+                    {creativeReady
+                      ? 'Criativo IA (proposta assistida)'
+                      : 'Criativo IA (indisponível sem modelo configurado)'}
+                  </option>
                 </select>
               </label>
             </div>

@@ -5,6 +5,27 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 11/12/2026 (HF-FIRST-03G)
+
+Fechamento do Criativo IA: aceite atômico do par, edição/regeneração
+parcial, hardening de transporte (redirect cross-origin, chaves `AQ.`) e
+homologação real com Gemini — proposta real aceita e renderizada na 03F,
+Multitrack real válida e regeneração real barrada pelo guardrail nesta
+missão (ver
+[HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md)).
+Próxima frente: **HF-FIRST-04** (modo avançado formal).
+
+## Estado em 11/12/2026 (HF-FIRST-03)
+
+Modo **Criativo IA** implementado **em branch** (ver
+[HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md)):
+proposta estruturada estagiada com validação determinística e aceite humano,
+reaproveitando `llm_adapter`/Conexões/sugestões do planejamento; provedor
+simulado homologado em navegador nas duas marcas, provedor real **não**
+chamado. Roadmap: **HF-FIRST-04** modo avançado formal, **HF-FIRST-05**
+integração dos três modos, **HF-FIRST-06** primeira campanha (aprovação
+comercial do titular).
+
 ## Estado em 11/12/2026 (HF-FIRST-02)
 
 Homologação funcional e audiovisual concluída **em branch** (ver

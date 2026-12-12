@@ -13,6 +13,72 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-03G — fechamento do Criativo IA e integração da PR #66 (11/12/2026)
+
+Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
+
+- **Aceite atômico:** par briefing+creative incorporado sob um único lock
+  com `pairId` e fingerprint pré-conferidos; falha na 2ª incorporação vira
+  `CREATIVE_PAIR_PARTIAL` nomeado (briefing preservado, roteiro recuperável).
+- **Transporte:** redirect cross-origin recusado sem contatar o destino;
+  credenciais removidas em redirect same-host; `reasoning_effort` opt-in
+  para provedores thinking; chave normalizada sem whitespace.
+- **Reais (2 chamadas, orçamento da missão):** regeneração do gancho
+  **rejeitada pelo guardrail** (claim proibida “whatsapp” — nada aplicado,
+  proposta original preservada); Multitrack Hub **válida** (87,8 s, tokens
+  1073/866/2475, zero vazamento Marca Salão, sem preset allowlisted).
+- **Render da 03F preservado** (código audiovisual inalterado); gates finais
+  e merge da PR #66 registrados na conversa de entrega.
+
+## HF-FIRST-03F — Criativo IA finalizado com provedor real (11/12/2026)
+
+Relatório: [HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md](../hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md).
+Branch `feat/hf-first-03-criativo-ia`, PR **#66 Draft** atualizada; sem merge.
+
+- **Aceite seguro:** par briefing+creative incorporado por
+  `POST /api/works/creative/accept` sob um único lock, com `pairId` mútuo e
+  fingerprint conferido antes de aplicar (edição concorrente → conflito sem
+  escrita; outro trabalho → not-found; replay → conflito).
+- **Editor + regeneração parcial:** proposta editável campo/cena com
+  revalidação no servidor e reestagiamento (histórico preservado);
+  regeneração de gancho/CTA/narração/caption por campo; storyboard temporal
+  proporcional na UI.
+- **Transporte:** secret sem whitespace, recusa de credencial na URL, teto
+  de resposta de 2 MB, `x-goog-api-key` só no host oficial ao lado do Bearer.
+- **Provedor real (Gemini `gemini-3.8-flash`, conexão no cofre):** 3 chamadas
+  no total — 503 transitório do modelo, 1 proposta rejeitada por enum livre
+  (prompt reforçado), **1 proposta válida aceita** (tokens 1350/788/3947,
+  100,6 s). Regeneração real e Multitrack real fora do orçamento realocado.
+- **Render originado da proposta real:** item `item-89286b84bc` completed —
+  H.264 1080×1920@30 25,0 s, **1 stream de vídeo / 0 de áudio**, narração e
+  manifesto conferidos, reabertura sem novo render.
+- **Gates:** smoke 516 (515+1), fast 585 (584+1), platform 1131+7 skip de
+  symlink; guiado/Astryx sem regressão.
+
+## HF-FIRST-03 — Criativo IA implementado em branch (11/12/2026)
+
+Relatório: [HF-FIRST-03-RELATORIO-CRIATIVO-IA.md](../hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md).
+Branch `feat/hf-first-03-criativo-ia` sobre a `main` pós-#65 (`86a330fa`),
+worktree `.workspace/worktrees/hf03`, **não integrada** (PR Draft na entrega).
+
+- **Reuso:** `llm_adapter` + Conexões (seleção por projeto) + fluxo de
+  sugestões estaginadas do planejamento; proposta vira duas
+  `PlanningSuggestion` (briefing+creative) validadas pela platform e aceitas
+  pelo humano no fluxo existente. Sem segundo Studio/motor/fila/provedor.
+- **Disponibilidade:** estado real sem chamada externa (Conexão →
+  LEGADO `STUDIO_LLM_*` → disabled/invalid); gate `ai-creative` aceita
+  Conexão além do env. Guiado/avançado intactos sem IA.
+- **Contexto:** camadas marca/catálogo/trabalho/mídia/solicitação como dado
+  delimitado, limites explícitos (instrução ≤2000, contexto ≤14000), hash e
+  versão registrados no estagio (sem prompt bruto nem segredos).
+- **Validação:** preset/perfil/mídia só do catálogo autorizado, duração
+  autoral do preset exigida, `forbiddenClaims` do tenant rejeitam, campos
+  fechados. Aceite do par com `allowOutdated` explícito na 2ª incorporação.
+- **Evidência:** jornada em navegador (stub `/v1/chat/completions` local,
+  zero chamada externa) nas duas marcas + erro JSON preservando a ideia;
+  suítes smoke 508/fast 577 verdes. **Provedor real NÃO homologado**: roteiro
+  curto na §U do relatório, aguardando autorização específica.
+
 ## HF-FIRST-02F — revisão e integração das PRs #64/#65 (11/12/2026)
 
 Relatório: [HF-FIRST-02F-RELATORIO-INTEGRACAO.md](../hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md).
