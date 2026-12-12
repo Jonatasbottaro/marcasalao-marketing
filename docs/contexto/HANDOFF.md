@@ -11,6 +11,11 @@
   de parcial legado (antes: duas gravações, parcial em crash).
 - **Render avançado homologado** localmente (1 produção sintética autorizada);
   regeneração real do Criativo IA segue pendente de autorização de chamadas.
+- **04F:** PR #67 segue **sem merge** — hashes da entrega da 04 não conferíveis
+  (manifesto apagado pela limpeza da prova; ver §Z reavaliada). Prova
+  endurecida (preservação + negativas + `--no-render`). Para integrá-la:
+  autorizar **uma** nova renderização sintética do modo avançado e recomputar
+  os hashes; findings P1/P2 do Codex já corrigidos.
 - **Próxima frente:** revisão/merge da PR Draft pelo titular; depois
   HF-FIRST-05 (navegação unificada dos três modos).
 

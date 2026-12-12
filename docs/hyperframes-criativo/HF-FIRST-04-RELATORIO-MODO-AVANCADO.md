@@ -48,11 +48,15 @@ nova tentativa. Correção proporcional (sem banco novo): a mutação foi extra�
 de `accept_suggestion` sem mudança de comportamento e o aceite múltiplo grava
 o documento **uma única vez** (`temp+fsync+os.replace`), carimbando
 `pairAppliedPairId` na mesma escrita. Replay do aceite é idempotente
-(`alreadyApplied`), parcial legado do fluxo antigo é completado de forma
-recuperável (`recoveredFromPartial`) e falha de disco vira
-`CREATIVE_PERSIST_FAILED` com o documento anterior intacto. Testes 19
-(injeção de falha), 26 (replay) e 27 (legado) verdes; suítes criativo+guiado
-36/36. Commit independente `63d1c2c0`.
+(`alreadyApplied`) e falha de disco vira `CREATIVE_PERSIST_FAILED` com o
+documento anterior intacto. **Correção HF-FIRST-04F (finding P1 do Codex):**
+a recuperação automática de parcial legado foi removida — briefing
+coincidente não prova ausência de edições posteriores nas cenas; o estado
+legado agora vira conflito nomeado `CREATIVE_PAIR_PARTIAL_LEGACY` (409) que
+preserva briefing aplicado **e** edições manuais posteriores. Testes 19
+(injeção de falha), 26 (replay) e 27 (legado preserva edição) verdes; suítes
+criativo+guiado+prova-avançada 42/42. Commit independente `63d1c2c0` +
+correção na 04F.
 
 ## G. Estrutura do modo avançado
 
@@ -174,12 +178,14 @@ declarada.
 ## X. Testes e skips (HEAD de código `b467789c`)
 
 - Platform: **1131 pass / 7 skip** (typecheck limpo).
-- Smoke (HEAD final): **525 pass / 1 skip**; Fast (HEAD final): **594 pass /
-  1 skip**. Medição intermediária na worktree nova registrou 523/592 com
-  3 skips — os 2 extras eram o runtime HyperFrames ainda não instalado ali;
-  após `npm ci` do renderer, o módulo roda 10 pass + 1 skip de symlink
+- Smoke (HEAD final 04F): **531 pass / 1 skip**; Fast (HEAD final 04F):
+  **600 pass / 1 skip** (inclui o novo módulo `test_studio_advanced_proof`,
+  6 testes; contagem de módulos do runner atualizada 39→40/35→36).
+  Medições intermediárias na worktree nova registraram 523/592 com 3 skips —
+  os 2 extras eram o runtime HyperFrames ainda não instalado ali; após
+  `npm ci` do renderer, o módulo roda 10 pass + 1 skip de symlink
   (ambiental, mesma baseline da 03G). Skips **não** contam como aprovação.
-- Criativo IA + guiado (unitários): 36/36.
+- Criativo IA + guiado + prova avançada (unitários): 42/42.
 - Jornadas de navegador: guiada ✔ (1 flake de timing de clique na 1ª corrida,
   verde na reexecução), Criativo IA stub ✔, Astryx ✔, **avançada ✔**.
 
@@ -195,11 +201,25 @@ Prova avançada com capturas do workspace em
 sintética local a partir do trabalho efetivamente editado no modo avançado —
 MP4 h264 **1080×1920, 12,5 s, 1 faixa de vídeo / 0 de áudio** (ffprobe),
 narração editada presente no TXT, frame extraído e inspecionado, manifesto de
-entrega presente. Ressalva registrada: na execução local, a recomputação de
-hashes do manifesto encontrou 0 entradas por resolução de caminho relativo;
-a lógica foi corrigida na prova (resolução pela raiz do checkout) e validada
-offline contra o manifesto preservado da 03F (2 hashes conferem) — rerun da
-prova com a lógica nova exigiria nova renderização, não executada.
+entrega presente na execução.
+
+**Reavaliação HF-FIRST-04F — NO-GO para a comprovação de integridade
+daquela entrega:** ao recuperar as evidências, constatou-se que o manifesto
+e a narração originais estavam **ausentes** — a limpeza da própria prova
+(`finally` com `rmtree` do trabalho criado) apagou o diretório
+`deliveries/` após o run, preservando apenas a cópia do MP4
+(`advanced-evidence.mp4`, 511.979 bytes, sha256 recomputado sobre a cópia) e
+os registros da fila (item/attempt completed, `delivery_manifest_sha256`
+`756ab78a…` no SQLite). Nenhum hash esperado dos artefatos sobreviveu em
+nenhum registro, portanto **zero hashes puderam ser conferidos contra
+expectativa** — validação offline anterior usou o manifesto da 03F e não
+substitui a evidência da 04 (registrado aqui para não repetir o erro). A
+prova foi endurecida na 04F: preservação de manifesto/narração em RUNS antes
+da limpeza, verificação confinada à raiz com falha explícita para
+ausente/divergente/zero/escape, 6 testes negativos determinísticos e flag
+`--no-render`. **Ação necessária para encerrar a ressalva:** autorização
+específica para **uma nova** renderização sintética do modo avançado nessas
+condições endurecidas (não executada na 04F por falta dessa autorização).
 
 ## AA. Commits e arquivos
 
@@ -257,6 +277,9 @@ worktrees `hf02`/`hf03` preservadas; nenhum arquivo do projeto fora da raiz.
 - Integridade: **GO** (aceite durável corrigido e testado)
 - Segurança: **GO COM RESSALVAS** (nenhuma chamada externa; regeneração real pendente de autorização)
 - Navegador: **GO** (guiado/criativo/Astryx/avançado verdes; 1 flake de timing na guiada)
-- Audiovisual: **GO COM RESSALVAS** (render real homologado; hashes do manifesto com ressalva da §Z)
+- Audiovisual: **NO-GO para comprovação de integridade da entrega da 04**
+  (manifesto/artefatos originais ausentes após limpeza da prova; hashes não
+  conferidos — ver §Z reavaliada na 04F; nova renderização depende de
+  autorização específica)
 - Compatibilidade: **GO** (legados abrem como advanced; guiado/criativo sem regressão)
 - Integração Git: **GO PARA REVISÃO** (PR Draft; merge não autorizado nesta missão)
