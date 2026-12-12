@@ -27,8 +27,13 @@ Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FI
   **rejeitada pelo guardrail** (claim proibida “whatsapp” — nada aplicado,
   proposta original preservada); Multitrack Hub **válida** (87,8 s, tokens
   1073/866/2475, zero vazamento Marca Salão, sem preset allowlisted).
-- **Render da 03F preservado** (código audiovisual inalterado); gates finais
-  e merge da PR #66 registrados na conversa de entrega.
+- **Render da 03F preservado** (código audiovisual inalterado).
+- **Merge executado:** PR #66 mergeada (`4e0bd4f2`) com CI verde no SHA
+  exato `ca847adf` (rerun aprovou o único job com flake de infraestrutura);
+  pós-merge na `main` verde (readiness/doctor/smoke/guiado/IA-stub).
+  Revisões do Codex com findings P2 foram corrigidas e revalidadas; as
+  tentativas sobre o SHA final falharam por infraestrutura do bot sem
+  findings emitidos (compensação: revisão integral local + jornada).
 
 ## HF-FIRST-03F — Criativo IA finalizado com provedor real (11/12/2026)
 

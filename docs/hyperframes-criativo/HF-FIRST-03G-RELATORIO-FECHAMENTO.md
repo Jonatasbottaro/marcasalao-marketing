@@ -119,11 +119,27 @@ em vez do reestagiamento — corrigida para esperar a resposta 200.
 
 ## W/X/Y. Reviews, PR #66, merge
 
-PR #66 sem reviews/threads até a revisão (ausência não é aprovação); o
-parecer apoia-se no diff revisado + gates locais + checks de CI no SHA exato.
-Merge executado somente com os critérios da missão satisfeitos e a
-autorização expressa do titular; SHA resultante, CI pós-merge e validação
-na `main` registrados na conversa de entrega. Branch e worktree preservadas.
+PR #66 **mergeada** pelo método merge, com SHA pinado:
+merge commit `4e0bd4f23e4b13c8700a52d50b48c3fc09156130` sobre a base
+`86a330fa`. CI do SHA exato da PR (`ca847adf`) verde por nome de job
+(6 success + CodeRabbit skipped); uma falha inicial do job
+`windows-latest · Astryx Studio Frontend` foi flake de infraestrutura
+(`ERR_CONNECTION_REFUSED` transitório em `/api/readiness` na Etapa 9 da
+prova, com todas as etapas funcionais concluídas) — rerun do job falho
+terminou **success** sem mudança de código. Revisão do Codex: a última
+revisão concluída (sobre `6cb62106`) teve 1 finding P2 (edição durante
+operação em voo), corrigido em `ca847adf` e revalidado pela jornada
+completa; as tentativas de revisão sobre `ca847adf` falharam por
+infraestrutura do bot (status `failed`, nenhum finding emitido contra o
+código final) — a compensação foi revisão integral local do delta de
+29 linhas + jornada de navegador completa + gates. Ausência de review do
+bot não foi tratada como aprovação. Validação pós-merge na `main`
+(`4e0bd4f2`): readiness, doctor, smoke (523+1 skip), jornada guiada e
+jornada do Criativo IA com stub (incl. render e concorrência) verdes; CI
+pós-merge do merge commit acompanhado até a conclusão e registrado na
+conversa de entrega. Branch `feat/hf-first-03-criativo-ia` e worktree
+`hf03` preservadas, sem force-push, sem deleção e sem auto-merge de
+qualquer outra PR. Varredura de segredos no diff final: zero hits.
 
 ## Z. Handoff para HF-FIRST-04 (modo avançado formal)
 

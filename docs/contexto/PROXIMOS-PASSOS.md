@@ -13,7 +13,7 @@ permanecem como registro da rodada em que foram escritas.
 
 Relatório: [HF-FIRST-03G-RELATORIO-FECHAMENTO.md](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
 
-1. **PR #66 integrada** (ver SHA/CI na entrega); branch preservada.
+1. **PR #66 integrada** (merge `4e0bd4f2`); branch e worktree preservadas.
 2. **Conexão Gemini na `main`:** reconfigurar pela aba Conexões a partir do
    checkout principal quando for usar o modo real lá (não copiar stores);
    revogar/substituir a chave temporária após a homologação.

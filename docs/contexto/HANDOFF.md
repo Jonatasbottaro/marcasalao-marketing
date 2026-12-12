@@ -2,9 +2,10 @@
 
 ## HF-FIRST-03G — fechamento e integração (11/12/2026)
 
-- **PR #66:** ver relatório
-  [HF-FIRST-03G](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md)
-  e a conversa de entrega (HEAD, checks e merge).
+- **PR #66 mergeada** (`4e0bd4f2` sobre `86a330fa`; HEAD da PR
+  `ca847adf` com CI verde): ver relatório
+  [HF-FIRST-03G](../hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md).
+  Branch e worktree `hf03` preservadas.
 - **Conexão Gemini (`gemini-3.8-flash`)** vive no store **da worktree hf03**
   (metadados + referência ao cofre do Windows). Para usar o Criativo IA real
   no checkout principal, **refaça o cadastro pela aba Conexões** a partir
