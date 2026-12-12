@@ -11,8 +11,39 @@
   let proposalWorkId = null;
   let proposalDirty = false;
   let generating = false;
+  // Concorrencia assincrona (HF-FIRST-03G): cada operacao de proposta recebe
+  // um token monotonico e uma chave estavel de origem (id do trabalho +
+  // projeto/tenant). Resposta com token superado ou origem diferente e
+  // descartada SEM tocar a UI atual — o par ja estagiado no servidor
+  // permanece no historico daquele trabalho (sem perda de dados).
+  let opSeq = 0;
+  let statusSeq = 0;
+  let proposalBusyToken = 0;
+
+  function activeWork() {
+    return (typeof currentWork !== 'undefined' && currentWork) ? currentWork : null;
+  }
+
+  function originKeyOf(work) {
+    if (!work) return '';
+    // Tenant estavel vem do proprio trabalho (tenantId), NAO do <select> do
+    // cabecalho: ele e sincronizado de forma assincrona apos abrir o trabalho
+    // e mudaria no meio de uma operacao legitima.
+    return [work.id || '', work.project || '', work.tenantId || ''].join('|');
+  }
+
+  function beginProposalOp() {
+    proposalBusyToken = ++opSeq;
+    return opSeq;
+  }
+
+  function isCurrentProposalOp(token, originKey) {
+    const work = activeWork();
+    return token === opSeq && Boolean(work) && originKeyOf(work) === originKey;
+  }
 
   function clearProposalState() {
+    opSeq += 1; // invalida qualquer operacao em voo da proposta anterior
     lastProposal = null;
     lastIds = null;
     proposalWorkId = null;
@@ -69,9 +100,13 @@
     const statusEl = $('creative-status');
     const btn = $('btn-creative-generate');
     const section = $('sec-creative');
+    // Sequencia propria: trocas rapidas A→B→A nao deixam a disponibilidade
+    // de um trabalho vazar para outro (a protecao e por ID, nao pelo titulo).
+    const myStatus = ++statusSeq;
+    const originKey = originKeyOf(activeWork());
     // Proposta estagiada pertence ao trabalho que a gerou: trocar de
     // trabalho limpa o estado visivel (o servidor tambem vincula por ID).
-    const widNow = (typeof currentWork !== 'undefined' && currentWork) ? currentWork.id : null;
+    const widNow = activeWork() ? activeWork().id : null;
     if (lastProposal && widNow !== proposalWorkId) clearProposalState();
     let data;
     try {
@@ -82,11 +117,15 @@
         : (proj ? ('?project=' + encodeURIComponent(proj)) : '');
       data = await apiJson('/api/creative/status' + qs);
     } catch (err) {
+      if (myStatus !== statusSeq) return undefined;
       if (statusEl) statusEl.textContent = 'Não foi possível verificar a disponibilidade da IA.';
       if (btn) btn.disabled = true;
       setModeOptionEnabled(false);
       return;
     }
+    if (myStatus !== statusSeq || originKeyOf(activeWork()) !== originKey) return undefined;
+    const widAfter = activeWork() ? activeWork().id : null;
+    if (lastProposal && widAfter !== proposalWorkId) clearProposalState();
     const available = Boolean(data.available);
     setModeOptionEnabled(available);
     if (section) section.hidden = !(typeof currentWork !== 'undefined' && currentWork &&
@@ -316,66 +355,81 @@
 
   async function saveEditProposal(retried) {
     if (!currentWork || !lastProposal) return;
+    if (proposalBusyToken && !retried) return; // uma operacao de proposta por vez
     if (!proposalBelongsToCurrentWork()) {
       clearProposalState();
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
       return;
     }
     const originId = currentWork.id;
+    const originKey = originKeyOf(currentWork);
+    const token = beginProposalOp();
     showError('');
     setAcceptEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/update-proposal', {
         method: 'POST',
         body: JSON.stringify({
-          workId: currentWork.id, proposal: collectProposal(),
+          workId: originId, proposal: collectProposal(),
           creativeSuggestionId: lastIds ? lastIds.creative : undefined,
           expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      // Resposta obsoleta (troca de trabalho/tenant ou operacao mais nova,
+      // mesmo voltando ao mesmo trabalho): descarta sem tocar a UI atual.
+      if (!isCurrentProposalOp(token, originKey)) return;
       renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
+      if (!isCurrentProposalOp(token, originKey)) return;
       if (!retried && /conflit|409|fingerprint|desatualiz/i.test(err.message + ' ' + (err.code || ''))) {
         // O fingerprint mudou com o reestagiamento anterior: recarrega o
         // planejamento e tenta uma unica vez com a versao atual.
+        proposalBusyToken = 0;
         document.getElementById('p-btn-refresh')?.click();
         await new Promise((r) => setTimeout(r, 900));
         return saveEditProposal(true);
       }
       showError('Edição inválida: ' + err.message + ' A última proposta válida foi preservada.');
       setAcceptEnabled(!proposalDirty);
+    } finally {
+      if (proposalBusyToken === token) proposalBusyToken = 0;
     }
   }
 
   async function regenerate(fieldName, sceneIndex) {
     if (!currentWork || !lastProposal) return;
+    if (proposalBusyToken) return; // uma operacao de proposta por vez
     if (!proposalBelongsToCurrentWork()) {
       clearProposalState();
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
       return;
     }
     const originId = currentWork.id;
+    const originKey = originKeyOf(currentWork);
+    const token = beginProposalOp();
     showError('');
     setAcceptEnabled(false);
     try {
       const res = await apiJson('/api/works/creative/regenerate-field', {
         method: 'POST',
         body: JSON.stringify({
-          workId: currentWork.id, proposal: collectProposal(), field: fieldName,
+          workId: originId, proposal: collectProposal(), field: fieldName,
           sceneIndex: sceneIndex,
           creativeSuggestionId: lastIds ? lastIds.creative : undefined,
           expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      if (!isCurrentProposalOp(token, originKey)) return; // obsoleta: descarta sem tocar a UI
       renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
       refreshStatus();
     } catch (err) {
+      if (!isCurrentProposalOp(token, originKey)) return;
       showError('Não foi possível regenerar: ' + err.message + ' A proposta atual foi preservada.');
       setAcceptEnabled(!proposalDirty);
+    } finally {
+      if (proposalBusyToken === token) proposalBusyToken = 0;
     }
   }
 
@@ -397,6 +451,8 @@
     generating = true;
     showError('');
     const originId = currentWork.id;
+    const originKey = originKeyOf(currentWork);
+    const token = beginProposalOp();
     const stopElapsed = startElapsed('Gerando proposta');
     const btn = $('btn-creative-generate');
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando proposta…'; }
@@ -405,17 +461,22 @@
       const res = await apiJson('/api/works/creative/propose', {
         method: 'POST',
         body: JSON.stringify({
-          workId: currentWork.id, instruction: instruction.trim(),
+          workId: originId, instruction: instruction.trim(),
           profileId: profileId, expectedContextFingerprint: fingerprintNow(),
         }),
       });
-      if (!currentWork || currentWork.id !== originId) { clearProposalState(); return; }
+      // Troca rapida de trabalho/tenant durante a geracao (inclusive volta
+      // ao mesmo trabalho apos sair): a resposta e descartada; o par ja
+      // estagiado no servidor fica no historico do trabalho de origem.
+      if (!isCurrentProposalOp(token, originKey)) return;
       renderProposal(res, originId);
       document.getElementById('p-btn-refresh')?.click();
     } catch (err) {
+      if (!isCurrentProposalOp(token, originKey)) return;
       showError('Não foi possível gerar a proposta: ' + err.message +
         ' Sua ideia foi preservada acima; ajuste e tente novamente.');
     } finally {
+      if (proposalBusyToken === token) proposalBusyToken = 0;
       stopElapsed();
       generating = false;
       if (btn) { btn.disabled = false; btn.textContent = 'Gerar proposta criativa'; }
@@ -425,6 +486,7 @@
 
   async function acceptPair() {
     if (!lastIds || !currentWork) return;
+    if (proposalBusyToken) return; // uma operacao de proposta por vez
     if (proposalDirty) {
       showError('Salve a edição da proposta antes de aceitar — o aceite incorpora os valores salvos/estagiados, não os digitados ainda não salvos.');
       return;
@@ -434,18 +496,22 @@
       showError('A proposta exibida era de outro trabalho e foi descartada. Gere uma nova proposta neste trabalho.');
       return;
     }
+    const originId = currentWork.id;
+    const originKey = originKeyOf(currentWork);
+    const token = beginProposalOp();
     const btn = $('btn-creative-accept');
     if (btn) btn.disabled = true;
     try {
       await apiJson('/api/works/creative/accept', {
         method: 'POST',
         body: JSON.stringify({
-          workId: currentWork.id,
+          workId: originId,
           briefingSuggestionId: lastIds.briefing,
           creativeSuggestionId: lastIds.creative,
           expectedContextFingerprint: fingerprintNow(),
         }),
       });
+      if (!isCurrentProposalOp(token, originKey)) return; // aceite feito no servidor; UI atual nao e tocada
       document.getElementById('p-btn-refresh')?.click();
       showError('');
       const box = $('creative-proposal');
@@ -457,9 +523,12 @@
       }
       if (typeof renderGuidedMode === 'function') renderGuidedMode();
     } catch (err) {
+      if (!isCurrentProposalOp(token, originKey)) return;
       showError('Não foi possível incorporar a proposta: ' + err.message +
         ' Se o briefing já foi incorporado, aceite o roteiro restante pela caixa de sugestões do Planejamento.');
       if (btn) btn.disabled = false;
+    } finally {
+      if (proposalBusyToken === token) proposalBusyToken = 0;
     }
   }
 

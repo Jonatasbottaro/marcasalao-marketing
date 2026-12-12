@@ -95,6 +95,28 @@ antes de aplicar; falha simulada na 2ª incorporação produz
 caixa de sugestões) — risco residual documentado: crash entre as duas
 gravações deixa o par parcialmente aplicado, recuperável por regeneração.
 
+## Concorrência assíncrona (verificação específica pré-merge)
+
+Auditoria pedida sobre troca rápida de trabalhos, respostas fora de ordem,
+operações concorrentes no mesmo trabalho, títulos idênticos e troca de
+tenant durante uma operação. A proteção usa identificadores estáveis —
+`id` do trabalho + projeto + `tenantId` do próprio trabalho capturados no
+início da operação, além de token monotônico por operação (o observador do
+título ativo é apenas um gatilho de UX; a decisão nunca depende dele).
+Resposta obsoleta é descartada sem tocar a UI atual; o par já estagiado no
+servidor permanece no histórico do trabalho de origem (sem perda de dados).
+Salvamento/edição/regeneração/aceite são serializados no cliente (uma
+operação de proposta por vez) e o servidor mantém lock + fingerprint +
+vínculo `pairId`. Lacuna encontrada e corrigida: `saveEditProposal`/
+`regenerate` não tinham trava de operação em voo nem token. Provas:
+testes 23 (títulos idênticos vinculam por ID, inclusive no aceite cruzado),
+24 (duas edições concorrentes no mesmo trabalho sem corrupção, pares
+íntegros no histórico) e 25 (contexto preso à origem/tenant capturado);
+perna de navegador da jornada do Criativo IA com troca A→B→A rápida,
+títulos idênticos, troca de tenant e conferência de preservação no
+servidor. A sincronização da prova aguardava o valor já digitado no input
+em vez do reestagiamento — corrigida para esperar a resposta 200.
+
 ## W/X/Y. Reviews, PR #66, merge
 
 PR #66 sem reviews/threads até a revisão (ausência não é aprovação); o

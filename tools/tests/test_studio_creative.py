@@ -769,5 +769,94 @@ class CreativeTest(unittest.TestCase):
         self.assertEqual(upd['proposal']['presetId'], 'pc-saas-product-showcase')
 
 
+    # -- HF-FIRST-03G: concorrencia assincrona (vinculo por ID, nao por titulo)
+
+    def test_23_same_title_works_still_bind_suggestion_by_id(self):
+        studio = self._studio()
+        wid_a = f'creative-sametitle-a-{os.getpid()}'
+        wid_b = f'creative-sametitle-b-{os.getpid()}'
+        self._create(studio, wid_a, name='Titulo Igual')
+        self._create(studio, wid_b, name='Titulo Igual')
+        res_a = self._propose_valid(studio, wid_a)
+        edited = json.loads(json.dumps(res_a['proposal']))
+        # Titulos identicos nao confundem o vinculo: o par de A nao entra em B.
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.update_proposal(studio, wid_b, {
+                'proposal': edited, 'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.accept_pair(studio, wid_b, {
+                'briefingSuggestionId': res_a['briefingSuggestionId'],
+                'creativeSuggestionId': res_a['creativeSuggestionId']})
+        self.assertEqual(cm.exception.code, 'CREATIVE_SUGGESTION_NOT_FOUND')
+        # Sem perda de dados: o par de A segue estagiado no historico de A.
+        hist = studio_planning.build_planning_overview(
+            studio, wid_a)['planning']['suggestionHistory']
+        ids = {r.get('suggestionId') for r in hist}
+        self.assertIn(res_a['creativeSuggestionId'], ids)
+        self.assertIn(res_a['briefingSuggestionId'], ids)
+
+    def test_24_concurrent_updates_same_work_no_corruption(self):
+        import threading
+
+        studio = self._studio()
+        wid = f'creative-conc-{os.getpid()}'
+        self._create(studio, wid)
+        res = self._propose_valid(studio, wid)
+        barrier = threading.Barrier(2)
+        results, errors = [], []
+
+        def worker(hook):
+            edited = json.loads(json.dumps(res['proposal']))
+            edited['hook'] = hook
+            barrier.wait(timeout=30)
+            try:
+                results.append(studio_creative.update_proposal(studio, wid, {
+                    'proposal': edited,
+                    'creativeSuggestionId': res['creativeSuggestionId']}))
+            except Exception as exc:  # conflito limpo e aceitavel; corrupcao nao
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(f'Gancho concorrente {i}',))
+                   for i in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=180)
+        self.assertTrue(results, f'ao menos uma edicao deve estagiar: {errors}')
+        for err in errors:
+            self.assertTrue(
+                isinstance(err, studio_creative.CreativeError)
+                or type(err).__name__ == 'ReviewVersionConflictError',
+                f'erro inesperado na concorrencia: {err!r}')
+        overview = studio_planning.build_planning_overview(studio, wid)
+        hist_ids = {r.get('suggestionId') for r in overview['planning']['suggestionHistory']}
+        for ok in results:
+            self.assertIn(ok['creativeSuggestionId'], hist_ids)
+            self.assertIn(ok['briefingSuggestionId'], hist_ids)
+            self.assertEqual(ok['pairId'], studio_creative._pair_meta(
+                next(r for r in overview['planning']['suggestionHistory']
+                     if r.get('suggestionId') == ok['creativeSuggestionId'])).get('pairId'))
+
+    def test_25_operation_context_bound_to_origin_tenant(self):
+        studio = self._studio()
+        wid_ms = f'creative-origin-ms-{os.getpid()}'
+        wid_mth = f'creative-origin-mth-{os.getpid()}'
+        self._create(studio, wid_ms, tenant='marca-salao')
+        self._create(studio, wid_mth, tenant='multitrack-hub', template='multitrack-hub')
+        # Contexto capturado no inicio da operacao (tenant Marca Salao)...
+        ctx_origin = self._ctx(studio, wid_ms)
+        # ...troca de tenant durante a operacao constroi outro contexto...
+        ctx_switched = self._ctx(studio, wid_mth)
+        self.assertEqual(ctx_origin['meta']['tenantId'], 'marca-salao')
+        self.assertNotEqual(ctx_origin['meta']['tenantId'], ctx_switched['meta']['tenantId'])
+        # ...mas a proposta valida contra a ORIGEM, nao contra o tenant atual.
+        prop = studio_creative.validate_proposal(_proposal(), ctx_origin)
+        self.assertEqual(prop['presetId'], 'pc-saas-product-showcase')
+        with self.assertRaises(studio_creative.CreativeError) as cm:
+            studio_creative.validate_proposal(_proposal(), ctx_switched)
+        self.assertEqual(cm.exception.code, 'CREATIVE_PRESET_NOT_ALLOWED')
+
+
 if __name__ == '__main__':
     unittest.main()

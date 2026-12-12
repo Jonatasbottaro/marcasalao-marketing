@@ -200,9 +200,14 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
             return b && b.disabled;
         }""", timeout=15000)
         note('ms-edicao-sujo', 'aceite travado com edicao nao salva')
-        page.click('#btn-creative-save-edit')
+        # Espera o reestagiamento concluir de fato (200), nao so o valor ja
+        # digitado no input: com a trava de operacao unica, clicar regenerar
+        # durante o salvamento em voo e um no-op correto.
+        with page.expect_response(lambda r: '/api/works/creative/update-proposal' in r.url and r.status == 200, timeout=60000):
+            page.click('#btn-creative-save-edit')
         page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
-            document.getElementById('creative-f-hook').value === 'Gancho editado manualmente'""", timeout=30000)
+            document.getElementById('creative-f-hook').value === 'Gancho editado manualmente' &&
+            (() => { const b = document.getElementById('btn-creative-accept'); return b && !b.disabled; })()""", timeout=30000)
         note('ms-edicao', 'gancho editado reestagiado e preservado no formulario')
         page.click('#btn-creative-regen-hook')
         page.wait_for_function("""() => document.getElementById('creative-f-hook') &&
@@ -387,6 +392,75 @@ def render_leg(page, base, work_id):
     note('render-manifesto', f'{checked} hash(es) recomputados e iguais')
 
 
+def concurrency_leg(page, base):
+    """HF-FIRST-03G: troca rapida A→B→A com titulos identicos + tenant.
+
+    A proposta de A2 (mesmo titulo do trabalho MS) nao pode aparecer em B
+    nem ser perdida: o vinculo e por ID estavel, nao pelo titulo ativo.
+    """
+    create_ai_work(page, base, 'hf03-creative-ms2', 'HF03 Criativo Marca Salao',
+                   'marca-salao', 'marca-salao')
+    page.fill('#creative-instruction', 'Video de troca rapida entre trabalhos')
+    page.click('#btn-creative-generate')
+    page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
+    pair = page.evaluate("""async (wid) => {
+        const d = await fetch('/api/works/planning?id=' + encodeURIComponent(wid)).then(r => r.json());
+        const hist = (d.planning && d.planning.suggestionHistory) || [];
+        const creatives = hist.filter(r => r.stage === 'creative' && r.creativeProposal && r.creativeProposal.pairId);
+        return creatives.length ? creatives[creatives.length - 1].suggestionId : null;
+    }""", 'hf03-creative-ms2')
+    assert pair, 'par estagiado de A2 nao encontrado no servidor'
+    note('conc-a2-gerada', f'proposta de A2 estagiada ({pair})')
+
+    def open_and_planning(wid):
+        page.evaluate("(id) => { if (typeof openWork === 'function') openWork(id); }", wid)
+        page.wait_for_function("""() => {
+            const o = document.getElementById('p-b-objective');
+            return o && o.value.length > 0;
+        }""", timeout=60000)
+        page.click('#mode-planning-btn')
+        page.wait_for_selector('#mode-planning', state='visible', timeout=30000)
+
+    def proposal_cleared():
+        return page.evaluate("""() => {
+            const box = document.getElementById('creative-proposal');
+            return !box || box.hidden || !box.innerHTML.trim();
+        }""")
+
+    # A2 -> MS (titulos identicos): proposta visivel e limpa por ID.
+    open_and_planning('hf03-creative-ms')
+    page.wait_for_function("""() => {
+        const box = document.getElementById('creative-proposal');
+        return !box || box.hidden || !box.innerHTML.trim();
+    }""", timeout=20000)
+    assert proposal_cleared(), 'proposta de A2 vazou para o trabalho de titulo identico'
+    note('conc-titulo-igual', 'troca para titulo identico limpa a proposta por ID do trabalho')
+
+    # A -> B -> A rapido: nada da proposta antiga re-renderiza por engano.
+    page.evaluate("""(ids) => { if (typeof openWork === 'function') ids.forEach(id => openWork(id)); }""",
+                  ['hf03-creative-ms2', 'hf03-creative-ms', 'hf03-creative-ms2'])
+    page.wait_for_timeout(2500)
+    assert proposal_cleared(), 'resposta obsoleta re-renderizou apos A→B→A'
+    note('conc-aba', 'troca rapida A-B-A nao re-renderiza proposta obsoleta')
+
+    # Sem perda de dados: par de A2 continua no historico do servidor.
+    still = page.evaluate("""async (wid) => {
+        const d = await fetch('/api/works/planning?id=' + encodeURIComponent(wid)).then(r => r.json());
+        const hist = (d.planning && d.planning.suggestionHistory) || [];
+        return hist.some(r => r.suggestionId === %s);
+    }""" % json.dumps(pair), 'hf03-creative-ms2')
+    assert still, 'par estagiado de A2 foi perdido apos as trocas'
+    note('conc-sem-perda', 'par de A2 preservado no servidor apos descartes no cliente')
+
+    # Troca de tenant durante a sessao: nenhuma proposta MS renderiza no outro tenant.
+    page.select_option('#studio-tenant-select', 'multitrack-hub')
+    page.wait_for_timeout(2000)
+    assert proposal_cleared(), 'proposta vazou na troca de tenant'
+    page.select_option('#studio-tenant-select', 'marca-salao')
+    page.wait_for_timeout(1500)
+    note('conc-tenant', 'troca de tenant nao exibe proposta do tenant anterior')
+
+
 def main(port):
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
@@ -423,6 +497,8 @@ def main(port):
             assert len(_StubHandler.seen) > before
             note('erro-controlado', 'erro visivel, instrucao preservada: ' +
                  page.locator('#creative-error').inner_text()[:160])
+
+            concurrency_leg(page, base)
 
             create_ai_work(page, base, 'hf03-creative-mth', 'HF03 Criativo Multitrack',
                            'multitrack-hub', 'multitrack-hub')
