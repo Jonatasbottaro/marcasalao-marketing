@@ -215,6 +215,11 @@ hr.preview-sep { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; 
 .guided-step { margin: 8px 0; }
 .guided-step button { margin-left: 6px; }
 .guided-step button:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
+.advanced-grid { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(260px, 1.4fr); gap: 14px; align-items: start; }
+.advanced-scene-btn { display: flex; flex-direction: column; gap: 2px; width: 100%; margin: 0 0 6px; text-align: left; }
+.advanced-scene-btn.active-scene { border-color: var(--accent); background: rgba(79,140,255,.16); }
+.advanced-seg.active { border-color: var(--accent); background: rgba(79,140,255,.22); color: var(--ink); }
+@media (max-width: 900px) { .advanced-grid { grid-template-columns: 1fr; } }
 .creative-timeline { display: flex; gap: 4px; margin: 10px 0; }
 .creative-timeline-seg { background: #2a3348; border: 1px solid #46536e; border-radius: 6px; min-width: 44px; padding: 6px 4px; text-align: center; font-size: 11px; overflow: hidden; }
 #sec-creative button:focus-visible, #sec-creative input:focus-visible, #sec-creative select:focus-visible, #sec-creative textarea:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }

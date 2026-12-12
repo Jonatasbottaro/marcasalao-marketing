@@ -504,6 +504,38 @@
       <p id="guided-note" class="muted"></p>
     </section>
 
+    <section id="sec-advanced" hidden>
+      <h2>Modo avançado — composição, timeline e propriedades</h2>
+      <p class="muted" id="advanced-summary">Workspace sobre os editores existentes (Vídeos/Planejamento/Revisão/Fila): nenhuma persistência, preview ou exportação paralelos.</p>
+      <p id="advanced-preset-note" class="muted"></p>
+      <div id="advanced-error" class="alert-box err" hidden></div>
+      <div class="advanced-grid">
+        <div>
+          <h3>Cenas</h3>
+          <div id="advanced-scenes"></div>
+        </div>
+        <div>
+          <h3>Preview</h3>
+          <div id="advanced-preview"></div>
+        </div>
+        <div>
+          <h3>Propriedades da cena</h3>
+          <div id="advanced-props"></div>
+        </div>
+      </div>
+      <h3>Timeline</h3>
+      <div id="advanced-timeline" class="assembly-timeline" aria-label="Timeline do modo avançado"></div>
+      <p id="advanced-total" class="muted"></p>
+      <h3>Camadas da cena selecionada</h3>
+      <ul id="advanced-layers" class="preset-list"></ul>
+      <div class="row" style="margin-top: 10px;">
+        <button id="btn-advanced-save" type="button">Salvar trabalho</button>
+        <button id="btn-advanced-open-video" type="button" class="secondary">Abrir editor de Vídeos</button>
+        <button id="btn-advanced-open-review" type="button" class="secondary">Validar na Revisão &amp; Entrega</button>
+      </div>
+      <p class="muted">As propriedades editadas vivem no rascunho do editor de Vídeos (VideoRequest): salvar o trabalho persiste; exportar usa a Fila de Produção existente, com congelamento e VIDEO CLEAN. A narração é roteiro TXT externo — nunca faixa de áudio.</p>
+    </section>
+
     <section>
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -1098,6 +1130,7 @@
   <script src="/static/presets.js"></script>
   <script src="/static/guided.js"></script>
   <script src="/static/creative.js"></script>
+  <script src="/static/advanced.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>
