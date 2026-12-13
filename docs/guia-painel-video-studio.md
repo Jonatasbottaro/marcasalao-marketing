@@ -184,3 +184,18 @@ para proteger — a restauração de arquivos alterados não foi exercitada a pa
 - O aviso de `MAX_PATH` é específico de Windows. Em Linux/macOS a advisory declara que o limite de 260
   caracteres não se aplica e que o comportamento em Windows não foi verificado a partir dali.
 
+## Operação diária — os três modos (HF-FIRST-05F, 13/12/2026)
+
+1. **Iniciar/verificar:** `python tools/video_studio.py --check --json` (ready) e
+   `python tools/workspace_doctor.py --check --json` (ok). Abrir o painel pelo comando habitual da estação; endereço local na saída do servidor.
+2. **Criar trabalho:** aba Trabalhos & Projetos → marca/tenant no cabeçalho →
+   projeto → nome/id → modo inicial (Guiado, Criativo IA ou Avançado) → Criar.
+3. **Guiado:** siga o painel passo a passo no Planejamento (briefing → formato/preset → cenas → preview → validar → exportar). Cada etapa usa as seções reais do Studio.
+4. **Criativo IA:** Planejamento → seção Criativo IA (requer Conexão de texto selecionada para o projeto na aba Conexões, ou `STUDIO_LLM_*` na estação): descreva a ideia → Gerar proposta → revise/edite → regenerações são por campo (gancho, CTA, narração/legenda de cena) → **Aceitar** só incorpora; nada é aplicado/renderizado sem o aceite. Edição não salva trava o aceite (salve a edição antes).
+5. **Avançado:** Planejamento → workspace avançado: selecione a cena na lista/timeline (ID estável), edite duração (bloqueada com preset vinculado), função, movimento, mídia, título, legenda e narração; confira camadas e o estado do preview (atual/desatualizado/indisponível — preview desatualizado precisa ser regenerado em Vídeos).
+6. **Trocar de modo:** barra “Modo de produção” no topo do Planejamento. A troca salva os drafts do editor e muda só o modo; o **planejamento não salvo bloqueia a troca** com aviso (salve as Etapas 1/2 antes). Proposta estagiada não aceita permanece no histórico ao sair e voltar ao Criativo IA no mesmo trabalho.
+7. **Salvar/reabrir:** “Salvar trabalho” persiste drafts; o Planejamento salva pelas Etapas 1/2. Recarregar a página mantém modo, briefing, cenas e preset.
+8. **Validar/exportar:** Revisão & Entrega mostra erros/avisos; exportar usa a **Fila de Produção** (snapshot congelado por destino). Acompanhe o item até `completed`; em falha, leia a mensagem do item — o snapshot enviado não muda se você editar depois.
+9. **Onde ficam os resultados:** `deliveries/` do trabalho (manifesto `delivery-manifest.json`, MP4, narração `.txt` separado). Conferência rápida: ffprobe deve mostrar **1 stream de vídeo, 0 de áudio** (VIDEO CLEAN); a narração é o TXT ao lado do MP4 (sem SRT por padrão).
+10. **Erros comuns:** “modo indisponível” = configure a Conexão/env de IA; “conflito” = o trabalho mudou desde a geração — atualize o planejamento e gere de novo; preview “da versão anterior” = gere a prévia outra vez em Vídeos; Multitrack Hub ainda não renderiza por HyperFrames (tenant sem `frame.md` — usa o pipeline legado até decisão do titular).
+

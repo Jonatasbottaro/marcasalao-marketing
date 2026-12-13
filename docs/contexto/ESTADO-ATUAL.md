@@ -13,6 +13,24 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-05F — Homologação operacional definitiva (13/12/2026)
+
+Relatórios: [HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md)
+e [HF-FIRST-05F-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05F-MATRIZ-DE-ACEITE.md)
+(cobertura comprovada **54/63 = 85,7%**; nenhum FAIL de funcionalidade).
+
+- **Planejamento pendente protegido:** trocar de modo com edições de
+  planejamento não salvas é bloqueado com instrução explícita (sem perda
+  silenciosa nem save implícito).
+- **Regeneração real PASS** na 1ª chamada autorizada (só o gancho mudou,
+  aceite na cópia isolada; original intacto). Desvio de processo registrado:
+  7 chamadas extras das jornadas integradas via precedência da Conexão
+  restaurada no store local — seleções removidas, nenhuma após a limpeza.
+- **Renders:** R1 Marca Salão PASS integral (hashes 2/2, manifesto×fila);
+  R2 Multitrack HyperFrames **BLOCKED** (tenant sem `frame.md`, por contrato);
+  entregáveis legados conferidos 2/2. Orçamento: 2/3 renders, 1 reserva livre.
+- PR da missão aberta para revisão/merge condicionados (ver relatório).
+
 ## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
 
 Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
