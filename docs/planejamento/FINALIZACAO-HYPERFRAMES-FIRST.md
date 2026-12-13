@@ -9,7 +9,8 @@ Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hype
 
 Os três modos estão **integrados no mesmo trabalho** (`productionMode` +
 barra de troca no Planejamento, salvamento parcial validado no servidor,
-painéis existentes preservados). Ver
+painéis existentes preservados), integrados pela PR #68 (merge `beb57f26`).
+Ver
 [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
 Próxima frente: revisão/merge da PR Draft e, depois, primeira campanha
 (HF-FIRST-06).

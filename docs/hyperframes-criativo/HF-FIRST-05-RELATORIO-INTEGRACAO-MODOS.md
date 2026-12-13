@@ -69,9 +69,22 @@ Criativo IA desabilitado com explicação quando indisponível para o projeto.
 
 ## Pendências herdadas
 
-- Regeneração parcial **real** do Criativo IA aguarda autorização específica
-  de chamadas (fluxo provado com stub; guardrail barrou o texto na 03G).
+- Regeneração parcial **real** do Criativo IA: 1 chamada autorizada executada
+  sobre `hf03-real-ms` (gancho) — provedor respondeu **HTTP 503 UNAVAILABLE**
+  (“high demand”, temporário); chamada registrada como falha no histórico de
+  Conexões, nada estagiado e o trabalho idêntico ao snapshot pré-chamada.
+  Sem retry/fallback, conforme autorizado. A pendência segue aberta para
+  nova tentativa quando houver nova autorização (fluxo provado com stub).
 - Nenhuma renderização nova foi executada nesta missão.
+
+## Integração
+
+PR #68 mergeada (`beb57f26`, SHA pinado `f1100145`, CI verde no exato).
+O bot do Codex não concluiu a revisão deste SHA por **limite de uso da cota
+de revisões** (nenhum finding emitido; compensação: revisão integral local +
+gates/jornadas verdes). Pós-merge local verde: readiness/doctor, smoke
+534+1skip, guiada, Criativo IA (stub), avançada sem render e integração de
+modos.
 
 ## Commits
 

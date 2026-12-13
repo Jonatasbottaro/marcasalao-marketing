@@ -13,10 +13,11 @@ permanecem como registro da rodada em que foram escritas.
 
 Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
 
-1. **PR Draft da HF-FIRST-05** aguarda revisão/merge pelo titular.
-2. **Regeneração real do Criativo IA**: autorizar 1 chamada de regeneração de
-   gancho sobre trabalho de teste para encerrar a pendência da 03G (fluxo já
-   provado com stub; guardrail determinístico permanece).
+1. **PR #68 (HF-FIRST-05)** integrada (`beb57f26`). Branch e worktree `hf05`
+   preservadas.
+2. **Regeneração real do Criativo IA**: 1 chamada autorizada retornou HTTP 503
+   do provedor (registrada, sem retry). Nova tentativa depende de nova
+   autorização de chamada; fluxo segue provado com stub.
 3. Depois: primeira campanha real (HF-FIRST-06 do roadmap, aprovação
    comercial do titular).
 

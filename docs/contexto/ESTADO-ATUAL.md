@@ -25,7 +25,10 @@ Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/
 - Prova de navegador do ciclo completo (stub, sem render/chamadas externas)
   verde nas duas marcas; gates: platform 1131+7skip · smoke 534+1skip ·
   fast 603+1skip · jornadas guiada/criativo/Astryx/avançada verdes.
-- PR Draft aberta; merge não executado nesta missão.
+- **PR #68 mergeada** (`beb57f26`, HEAD `f1100145` com CI verde; Codex sem
+  conclusão por cota de revisões esgotada — nenhum finding). Pós-merge local
+  verde. **Regeneração real:** a única chamada autorizada retornou HTTP 503
+  do provedor (sem retry); trabalho real preservado, pendência segue aberta.
 
 ## HF-FIRST-04 — Modo avançado formal em PR Draft (12/12/2026)
 
