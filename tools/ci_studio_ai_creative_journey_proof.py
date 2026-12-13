@@ -462,15 +462,26 @@ def concurrency_leg(page, base):
 
 
 def main(port):
+    # HF-FIRST-05G: isolamento por construcao — stores temporarios exclusivos
+    # (inexistentes = vazios), politica stub-only e orcamento externo zero.
+    # Uma Conexao salva ou config legada da estacao NAO pode desviar a prova
+    # para um provedor real (incidente F04).
+    _iso_tmpdir = os.path.join(ROOT, '.workspace', 'tmp', f'ai-proof-{os.getpid()}')
+    os.makedirs(_iso_tmpdir, exist_ok=True)
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
-    env_keys = ('STUDIO_LLM_ENABLED', 'STUDIO_LLM_ENDPOINT', 'STUDIO_LLM_MODEL', 'STUDIO_LLM_TIMEOUT_SEC')
+    env_keys = ('STUDIO_LLM_ENABLED', 'STUDIO_LLM_ENDPOINT', 'STUDIO_LLM_MODEL', 'STUDIO_LLM_TIMEOUT_SEC',
+                'STUDIO_CONNECTIONS_FILE', 'STUDIO_LLM_CONFIG_FILE', 'STUDIO_AI_POLICY', 'STUDIO_AI_BUDGET_CALLS')
     saved_env = {k: os.environ.get(k) for k in env_keys}
     os.environ['STUDIO_LLM_ENABLED'] = '1'
     os.environ['STUDIO_LLM_ENDPOINT'] = f'http://127.0.0.1:{stub_port}/v1/chat/completions'
     os.environ['STUDIO_LLM_MODEL'] = 'stub-creative-1'
     os.environ['STUDIO_LLM_TIMEOUT_SEC'] = '30'
+    os.environ['STUDIO_CONNECTIONS_FILE'] = os.path.join(_iso_tmpdir, 'connections.json')
+    os.environ['STUDIO_LLM_CONFIG_FILE'] = os.path.join(_iso_tmpdir, 'llm-config.json')
+    os.environ['STUDIO_AI_POLICY'] = 'stub-only'
+    os.environ['STUDIO_AI_BUDGET_CALLS'] = '0'
     base = f'http://127.0.0.1:{port}'
     httpd, studio = video_studio.make_server(ROOT, port)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -528,6 +539,7 @@ def main(port):
         except OSError:
             pass
         stub.shutdown()
+        shutil.rmtree(_iso_tmpdir, ignore_errors=True)
         for wid in created:
             shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
 

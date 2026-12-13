@@ -84,6 +84,7 @@ FAST_MODULES = (
     "test_srt_validate",
     "test_static_cards",
     "test_studio_advanced_proof",
+    "test_studio_ai_policy",
     "test_studio_astryx_frontend",
     "test_studio_connections",
     "test_studio_creative",
