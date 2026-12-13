@@ -9,6 +9,16 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-05F — Fila após a homologação operacional (13/12/2026)
+
+Relatório: [HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md).
+
+1. **PR da HF-FIRST-05F**: revisão/merge condicionados pelo titular.
+2. **Decisão do titular:** authorizar `frame.md` do tenant Multitrack Hub
+   (destrava HyperFrames na segunda marca) antes de campanha nas duas marcas.
+3. **HF-FIRST-06** (primeira campanha) com aprovação comercial do titular;
+   regeneração real adicional só com nova autorização de chamadas.
+
 ## HF-FIRST-05 — Fila após a integração (12/12/2026)
 
 Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).

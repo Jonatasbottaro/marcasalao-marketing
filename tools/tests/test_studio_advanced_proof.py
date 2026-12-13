@@ -108,5 +108,20 @@ class AdvancedManifestVerificationTest(unittest.TestCase):
             os.remove(outside)
 
 
+class IntegratedProofPathTest(unittest.TestCase):
+    def test_archives_dir_resolved_inside_principal_root(self):
+        mod = _load_proof()
+        # Carrega tambem o modulo integrado (mesmos stubs de playwright/video_studio).
+        path = os.path.join(TOOLS, 'ci_studio_integrated_render_journey_proof.py')
+        spec = importlib.util.spec_from_file_location('integrated_proof_under_test', path)
+        integrated = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(integrated)
+        main_root = integrated.principal_root(integrated.ROOT)
+        arch = os.path.realpath(integrated.ARCH)
+        self.assertEqual(os.path.commonpath([arch, os.path.realpath(main_root)]),
+                         os.path.realpath(main_root))
+        self.assertTrue(arch.endswith(os.path.join('.workspace', 'logs', 'hf05f', 'evidence')), arch)
+
+
 if __name__ == '__main__':
     unittest.main()

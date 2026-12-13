@@ -1,5 +1,19 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-05F — Homologação operacional (13/12/2026)
+
+- Ver [relatório 05F](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md)
+  e a matriz (85,7% comprovado; sem FAIL de produto).
+- **Planejamento pendente bloqueia a troca de modo** (salvar antes; sem
+  save implícito). Guia operacional do titular em
+  `guia-painel-video-studio.md` (§ Operação diária).
+- **Regeneração real aprovada** na cópia isolada (1 chamada); original
+  `hf03-real-ms` intocado. Desvio de orçamento das jornadas (7 chamadas via
+  Conexão restaurada) registrado no relatório — seleções já removidas do
+  store hf05f; atenção redobrada ao restaurar metadados em stores de prova.
+- **Multitrack HyperFrames bloqueado** por falta de `frame.md` no tenant —
+  decisão do titular antes da HF-FIRST-06 nas duas marcas.
+
 ## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
 
 - **Troca de modo no mesmo trabalho** (barra no Planejamento): salva o draft

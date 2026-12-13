@@ -5,6 +5,16 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 13/12/2026 (HF-FIRST-05F)
+
+Homologação operacional definitiva em PR: seis transições provadas nas duas
+marcas, planejamento sem perda silenciosa, regeneração real aprovada,
+R1 integral com hashes 2/2 e R2 HyperFrames bloqueado apenas pela ausência
+de `frame.md` no tenant Multitrack (decisão do titular). Cobertura comprovada
+da matriz: **85,7%**, sem FAIL de funcionalidade. Ver
+[HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md).
+Próxima frente: decisões do titular e HF-FIRST-06.
+
 ## Estado em 12/12/2026 (HF-FIRST-05)
 
 Os três modos estão **integrados no mesmo trabalho** (`productionMode` +
