@@ -186,8 +186,7 @@ para proteger — a restauração de arquivos alterados não foi exercitada a pa
 
 ## Operação diária — os três modos (HF-FIRST-05F, 13/12/2026)
 
-1. **Iniciar/verificar:** `python tools/video_studio.py --check --json` (ready) e
-   `python tools/workspace_doctor.py --check --json` (ok). Abrir o painel pelo comando habitual da estação; endereço local na saída do servidor.
+1. **Iniciar/verificar:** clique duas vezes em `INICIAR-MARCA-SALAO.cmd` na raiz do projeto (resolve Python, diagnostica, sobe só em 127.0.0.1:8765, aguarda a saúde e abre o navegador; segunda abertura detecta a instância ativa; Ctrl+C na janela encerra só o Studio iniciado por ele). Verificação manual equivalente: `python tools/video_studio.py --check --json` (ready) e `python tools/workspace_doctor.py --check --json` (ok).
 2. **Criar trabalho:** aba Trabalhos & Projetos → marca/tenant no cabeçalho →
    projeto → nome/id → modo inicial (Guiado, Criativo IA ou Avançado) → Criar.
 3. **Guiado:** siga o painel passo a passo no Planejamento (briefing → formato/preset → cenas → preview → validar → exportar). Cada etapa usa as seções reais do Studio.

@@ -863,7 +863,12 @@ def _normalize_renderer_config(value, default=DEFAULT_RENDERER_ADAPTER):
 
 
 def tenant_hyperframes_ready(root, tenant_id):
-    """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails)."""
+    """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails).
+
+    HF-FIRST-05G: existir nao basta — o frame.md precisa ter conteudo minimo
+    e os JSONs precisam parsear como objeto; arquivo vazio/invalido continua
+    nao-pronto (nunca True artificial por mera presenca).
+    """
     tid = str(tenant_id or '').strip()
     if not tid:
         return False, 'nenhum tenant selecionado'
@@ -875,6 +880,20 @@ def tenant_hyperframes_ready(root, tenant_id):
             f'tenant {tid} nao esta preparado para HyperFrames: '
             f'faltam {", ".join(missing)}'
         )
+    frame_path = render_local.fs_path(os.path.join(base, 'frame.md'))
+    try:
+        if os.path.getsize(frame_path) < 200:
+            return False, f'tenant {tid} nao esta preparado para HyperFrames: frame.md vazio ou insuficiente'
+    except OSError:
+        return False, f'tenant {tid} nao esta preparado para HyperFrames: frame.md ilegivel'
+    for name in ('brand-kit.json', 'guardrails.json'):
+        try:
+            with open(render_local.fs_path(os.path.join(base, name)), 'r', encoding='utf-8') as handle:
+                doc = json.load(handle)
+            if not isinstance(doc, dict):
+                raise ValueError('documento nao e objeto JSON')
+        except (OSError, ValueError):
+            return False, f'tenant {tid} nao esta preparado para HyperFrames: {name} invalido'
     return True, None
 
 
@@ -2219,6 +2238,20 @@ class Studio:
             raise ValueError(f'trabalho nao encontrado: {work_id}')
         with open(fs(work_abs), 'r', encoding='utf-8') as handle:
             work = json.load(handle)
+        # HF-FIRST-05G Checkpoint H: versao otimista opcional. Clientes que
+        # enviam baseUpdatedAt (saveWork do Studio) recebem conflito 409 se
+        # outra sessao salvou depois da carga — nunca sobrescrita silenciosa.
+        # Chamadas sem a base (compatibilidade) seguem como antes.
+        base_updated = body.get('baseUpdatedAt')
+        base_version = body.get('baseVersion')
+        version_conflict = (
+            (base_updated and str(base_updated) != str(work.get('updatedAt') or ''))
+            or (base_version is not None
+                and str(base_version) != str(work.get('workVersion', 0))))
+        if version_conflict:
+            raise studio_review.ReviewVersionConflictError(
+                'Conflito de versão: o trabalho foi salvo por outra sessão depois que você o abriu. '
+                'Recarregue o trabalho para ver a versão atual e tente novamente — nada foi sobrescrito.')
         wpaths = studio_review.merged_work_paths(self, work_id, work)
         work['paths'] = wpaths
 
@@ -2275,6 +2308,13 @@ class Studio:
             atomic_write_json(self.confine_workspace(wpaths['motionPlan']), mplan)
 
         work['updatedAt'] = now_iso()
+        # Contador monotônico de salvamentos: a guarda otimista nao depende
+        # da resolucao em segundos do updatedAt (dois saves no mesmo segundo
+        # continuam distinguiveis pela versao).
+        try:
+            work['workVersion'] = int(work.get('workVersion', 0)) + 1
+        except (TypeError, ValueError):
+            work['workVersion'] = 1
         atomic_write_json(work_abs, work)
         return {'work': work}
 

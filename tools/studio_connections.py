@@ -224,6 +224,16 @@ def get_credential_store():
 # ---------------------------------------------------------------------------
 
 def connections_path(studio):
+    # Override exclusivo por construcao para testes/provas: arquivo de
+    # metadados isolado (nunca o store real do titular). Fora da raiz = erro.
+    override = (os.environ.get('STUDIO_CONNECTIONS_FILE') or '').strip()
+    if override:
+        candidate = override if os.path.isabs(override) else os.path.join(studio.root, override)
+        candidate = os.path.realpath(candidate)
+        root = os.path.realpath(studio.root)
+        if os.path.commonpath([candidate, root]) != root:
+            raise ValueError('STUDIO_CONNECTIONS_FILE fora da raiz do projeto')
+        return candidate
     return studio.confine_workspace('.workspace/studio/connections.json')
 
 
@@ -538,6 +548,7 @@ def _normalize_provider_info(raw):
 # ---------------------------------------------------------------------------
 
 def _http_get_json(url, headers, timeout):
+    llm_adapter.enforce_ai_policy(url)
     req = urllib.request.Request(url, headers=headers, method='GET')
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode('utf-8'))
@@ -614,6 +625,8 @@ def test_connection(studio, body):
         if status == 'ok':
             message = f'Servidor respondeu com {len(names)} modelo(s); conexao utilizavel.' if names \
                 else 'Servidor respondeu ao diagnostico de disponibilidade.'
+    except llm_adapter.LLMAdapterError as exc:
+        status, code, message = 'error', exc.code, str(exc)
     except ConnectionError_ as exc:
         status, code, message = 'error', exc.code, exc.message
     except urllib.error.HTTPError as exc:
@@ -649,6 +662,7 @@ def build_connections_overview(studio):
     gemini_cfg = image_adapters.gemini_config_from_env()
     return {
         'schemaVersion': CONNECTIONS_SCHEMA_VERSION,
+        'aiPolicy': llm_adapter.ai_policy_status(),
         'storeBackend': store.backend,
         'connections': [_public_connection(c, store) for c in doc['connections']],
         'selections': doc['selections'],

@@ -1,5 +1,15 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-05G — Finalização técnica (13/12/2026)
+
+- Ver [relatório 05G](../hyperframes-criativo/HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md)
+  e a matriz 2.0 (95,9%). Início diário: `INICIAR-MARCA-SALAO.cmd` na raiz.
+- **IA:** política stub-only/orçamento zero nas suítes e provas (fail-closed
+  no transporte); uso normal preservado sem as variáveis. Nunca restaurar
+  seleções de Conexão em store de prova — usar arquivos temporários por env.
+- **Multitrack:** HyperFrames homologado (R1 hashes 2/2); evidência em
+  `.workspace/logs/hf05f/evidence/`. Branch/worktree `hf05g` preservadas.
+
 ## HF-FIRST-05F — Homologação operacional (13/12/2026)
 
 - Ver [relatório 05F](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md)

@@ -401,53 +401,25 @@ def leg_r2(page, base):
 
 
 def _isolate_saved_connections(root):
-    """Remove seleções de Conexões E a config legada durante a prova.
-
-    `studio_creative.resolve_config` prioriza a Conexão selecionada do
-    projeto sobre o legado por ambiente, e `load_llm_config` le a config
-    legada salva com o ambiente apenas como fallback — sem isolar os dois,
-    uma estação configurada faria chamadas reais em vez do stub (P1 05F).
-    Retorna os bytes originais para restore no finally.
-    """
-    saved = {}
-    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-    if os.path.isfile(path):
-        raw = open(path, 'rb').read()
-        saved['connections'] = raw
-        try:
-            doc = json.loads(raw.decode('utf-8'))
-        except Exception:
-            doc = None
-        if doc and doc.get('selections'):
-            doc['selections'] = {}
-            with open(path, 'w', encoding='utf-8') as fh:
-                json.dump(doc, fh, ensure_ascii=False, indent=1)
-    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
-    if os.path.isfile(legacy):
-        saved['legacy'] = open(legacy, 'rb').read()
-        os.replace(legacy, legacy + '.proof-bak')
-    return saved
-
-
-def _restore_saved_connections(root, saved):
-    if not saved:
-        return
-    if saved.get('connections') is not None:
-        path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-        with open(path, 'wb') as fh:
-            fh.write(saved['connections'])
-    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
-    if saved.get('legacy') is not None:
-        with open(legacy, 'wb') as fh:
-            fh.write(saved['legacy'])
-        if os.path.isfile(legacy + '.proof-bak'):
-            os.remove(legacy + '.proof-bak')
-    elif os.path.isfile(legacy + '.proof-bak'):
-        os.replace(legacy + '.proof-bak', legacy)
+    """Isolamento por construcao (HF-FIRST-05G): o servidor da prova usa
+    arquivos de conexoes/config LOCALIZADOS num diretorio temporario da
+    propria execucao (inexistentes = documento vazio), politica stub-only e
+    orcamento externo zero. O store real do titular nunca e aberto para
+    escrita nem lido como configuracao desta prova. Retorna (conn_path,
+    legacy_path) para limpeza posterior."""
+    tmpdir = os.path.join(root, '.workspace', 'tmp', f'integrated-proof-{os.getpid()}')
+    os.makedirs(tmpdir, exist_ok=True)
+    conn_path = os.path.join(tmpdir, 'connections.json')
+    legacy_path = os.path.join(tmpdir, 'llm-config.json')
+    os.environ['STUDIO_CONNECTIONS_FILE'] = conn_path
+    os.environ['STUDIO_LLM_CONFIG_FILE'] = legacy_path
+    os.environ['STUDIO_AI_POLICY'] = 'stub-only'
+    os.environ['STUDIO_AI_BUDGET_CALLS'] = '0'
+    return conn_path, legacy_path, tmpdir
 
 
 def main(port):
-    _saved_conn_raw = _isolate_saved_connections(ROOT)
+    _iso_tmpdir = _isolate_saved_connections(ROOT)[2]
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
@@ -469,7 +441,7 @@ def main(port):
         assert '127.0.0.1' in (_cfg.get('endpoint') or ''), (
             f'endpoint efetivo nao e o stub local: {_cfg.get("endpoint")!r}')
     except Exception:
-        _restore_saved_connections(ROOT, _saved_conn_raw)
+        shutil.rmtree(_iso_tmpdir, ignore_errors=True)
         stub.shutdown()
         raise
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -502,7 +474,9 @@ def main(port):
         except OSError:
             pass
         stub.shutdown()
-        _restore_saved_connections(ROOT, _saved_conn_raw)
+        shutil.rmtree(_iso_tmpdir, ignore_errors=True)
+        for k in ('STUDIO_CONNECTIONS_FILE', 'STUDIO_LLM_CONFIG_FILE', 'STUDIO_AI_POLICY', 'STUDIO_AI_BUDGET_CALLS'):
+            os.environ.pop(k, None)
         for wid in created:
             shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
 

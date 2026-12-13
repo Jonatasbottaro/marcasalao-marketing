@@ -326,8 +326,13 @@
         body: JSON.stringify({ workId: originId, productionMode: target }),
       });
       if (!activeWork() || originKeyOf(activeWork()) !== originKey) return;
-      if (data && data.work) activeWork().productionMode = data.work.productionMode || target;
-      else activeWork().productionMode = target;
+      if (data && data.work) {
+        activeWork().productionMode = data.work.productionMode || target;
+        // A base de versao tambem muda no salvamento parcial: sem isto, a
+        // PROXIMA troca enviaria baseUpdatedAt defasada e colidiria consigo.
+        if (data.work.updatedAt) activeWork().updatedAt = data.work.updatedAt;
+        if (data.work.workVersion !== undefined) activeWork().workVersion = data.work.workVersion;
+      } else activeWork().productionMode = target;
       document.dispatchEvent(new CustomEvent('studio:production-mode-changed', {
         detail: { workId: originId, mode: target },
       }));
