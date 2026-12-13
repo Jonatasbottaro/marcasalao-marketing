@@ -138,6 +138,49 @@
     const creative = p.creative || {};
     if (count('#p-cards-list [data-card-index]') !== (creative.carouselCards || []).length) return true;
     if (count('#p-motion-suggestions-list [data-ms-index]') !== (creative.motionSuggestions || []).length) return true;
+    // Perguntas/claims/hooks/cards: valores completos contra o persistido.
+    const pick = (row, sel, expected) => {
+      const elx = row.querySelector(sel);
+      return elx && elx.value !== expected;
+    };
+    for (const row of document.querySelectorAll('#p-questions-list [data-q-index]')) {
+      const q = (p.questions || [])[Number(row.getAttribute('data-q-index'))];
+      if (!q) return true;
+      if (pick(row, '.p-q-dim', q.dimension || '')) return true;
+      if (pick(row, '.p-q-text', q.question || '')) return true;
+      if (pick(row, '.p-q-answer', q.answer || '')) return true;
+    }
+    for (const row of document.querySelectorAll('#p-claims-list [data-c-index]')) {
+      const c = (p.claims || [])[Number(row.getAttribute('data-c-index'))];
+      if (!c) return true;
+      if (pick(row, '.p-claim-statement', c.statement || '')) return true;
+      if (pick(row, '.p-claim-warning', c.warning || '')) return true;
+      if (pick(row, '.p-claim-status', c.status || '')) return true;
+      if (pick(row, '.p-claim-evidence-media', c.evidenceMediaId || '')) return true;
+      const conf = row.querySelector('.p-claim-requires-conf');
+      if (conf && conf.checked !== Boolean(c.requiresConfirmation)) return true;
+    }
+    const hooks = creative.hookOptions || [];
+    if (count('#p-hooks-list [data-h-index]') !== hooks.length) return true;
+    for (const row of document.querySelectorAll('#p-hooks-list [data-h-index]')) {
+      const h = hooks[Number(row.getAttribute('data-h-index'))];
+      if (!h) return true;
+      if (pick(row, '.p-hook-text', h.text || '')) return true;
+      if (pick(row, '.p-hook-angle', h.angle || '')) return true;
+      const radio = row.querySelector('.p-hook-radio');
+      const shouldCheck = (creative.selectedHookId || '') === (h.id || radio?.value || '');
+      if (radio && radio.checked !== shouldCheck) return true;
+    }
+    for (const row of document.querySelectorAll('#p-cards-list [data-card-index]')) {
+      const c = (creative.carouselCards || [])[Number(row.getAttribute('data-card-index'))];
+      if (!c) return true;
+      if (pick(row, '.p-card-id', c.id || '')) return true;
+      if (pick(row, '.p-card-role', c.role || 'content')) return true;
+      if (pick(row, '.p-card-title', c.title || '')) return true;
+      if (pick(row, '.p-card-body', c.body || '')) return true;
+      if (pick(row, '.p-card-desc', c.requiredMediaDescriptor || '')) return true;
+      if (pick(row, '.p-card-media', c.mediaId || '')) return true;
+    }
     const copies = creative.channelCopies || {};
     for (const card of document.querySelectorAll('#p-channels-list [data-p-channel-id]')) {
       const pid = card.getAttribute('data-p-channel-id');
@@ -230,33 +273,35 @@
     if (!work || switching) return;
     const current = work.productionMode || 'advanced';
     if (target === current) return;
-    if (creativeBusy()) {
-      showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
-      return;
-    }
-    refreshBaseline();
-    let pending;
-    try {
-      pending = eventDirty || await planningPendingFresh(work.id);
-    } catch (err) {
-      showError('Não foi possível conferir o planejamento salvo antes de trocar de modo: ' + err.message +
-        ' Nada foi trocado; tente novamente.');
-      return;
-    }
-    if (!activeWork() || originKeyOf(activeWork()) !== originKeyOf(work)) return;
-    if (pending) {
-      showError('Há alterações no Planejamento ainda não salvas. Salve o planejamento ' +
-        '(Salvar Etapa 1/2 ou Salvar planejamento) antes de trocar de modo — ' +
-        'a troca não descarta nada, mas recarregar ou trocar de trabalho perderia essas edições. Nada foi trocado.');
-      renderPendingHint();
-      return;
-    }
     const originId = work.id;
     const originKey = originKeyOf(work);
+    // Lock adquirido ANTES de qualquer await: cliques em dois botoes de modo
+    // nao podem passar juntos pela guarda (finding P2 da revisao 05F).
     switching = true;
     showError('');
     renderModeButtons(work);
     try {
+      if (creativeBusy()) {
+        showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
+        return;
+      }
+      refreshBaseline();
+      let pending;
+      try {
+        pending = eventDirty || await planningPendingFresh(work.id);
+      } catch (err) {
+        showError('Não foi possível conferir o planejamento salvo antes de trocar de modo: ' + err.message +
+          ' Nada foi trocado; tente novamente.');
+        return;
+      }
+      if (!activeWork() || originKeyOf(activeWork()) !== originKey) return;
+      if (pending) {
+        showError('Há alterações no Planejamento ainda não salvas. Salve o planejamento ' +
+          '(Salvar Etapa 1/2 ou Salvar planejamento) antes de trocar de modo — ' +
+          'a troca não descarta nada, mas recarregar ou trocar de trabalho perderia essas edições. Nada foi trocado.');
+        renderPendingHint();
+        return;
+      }
       // 1) Persiste o estado atual pelos fluxos existentes (drafts do editor).
       if (typeof saveWork === 'function') await saveWork(true);
       if (!activeWork() || originKeyOf(activeWork()) !== originKey) return; // trocou de trabalho no meio: nao toca no novo
