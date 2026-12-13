@@ -7,11 +7,12 @@ Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hype
 
 ## Estado em 13/12/2026 (HF-FIRST-05F)
 
-Homologação operacional definitiva em PR: seis transições provadas nas duas
-marcas, planejamento sem perda silenciosa, regeneração real aprovada,
-R1 integral com hashes 2/2 e R2 HyperFrames bloqueado apenas pela ausência
-de `frame.md` no tenant Multitrack (decisão do titular). Cobertura comprovada
-da matriz: **85,7%**, sem FAIL de funcionalidade. Ver
+Homologação operacional definitiva integrada pela PR #69 (merge `8e53933e`):
+seis transições provadas nas duas marcas, planejamento sem perda silenciosa,
+regeneração real aprovada, R1 integral com hashes 2/2 e R2 HyperFrames
+bloqueado apenas pela ausência de `frame.md` no tenant Multitrack (decisão
+do titular). Cobertura comprovada da matriz: **85,7%**, sem FAIL de
+funcionalidade. Ver
 [HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md).
 Próxima frente: decisões do titular e HF-FIRST-06.
 

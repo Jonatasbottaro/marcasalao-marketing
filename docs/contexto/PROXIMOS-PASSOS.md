@@ -13,7 +13,8 @@ permanecem como registro da rodada em que foram escritas.
 
 Relatório: [HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md).
 
-1. **PR da HF-FIRST-05F**: revisão/merge condicionados pelo titular.
+1. **PR #69 (HF-FIRST-05F)** integrada (`8e53933e`); branch e worktree
+   `hf05f` preservadas.
 2. **Decisão do titular:** authorizar `frame.md` do tenant Multitrack Hub
    (destrava HyperFrames na segunda marca) antes de campanha nas duas marcas.
 3. **HF-FIRST-06** (primeira campanha) com aprovação comercial do titular;

@@ -5,7 +5,8 @@
 - Ver [relatório 05F](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md)
   e a matriz (85,7% comprovado; sem FAIL de produto).
 - **Planejamento pendente bloqueia a troca de modo** (salvar antes; sem
-  save implícito). Guia operacional do titular em
+  save implícito). **PR #69 mergeada (`8e53933e`)**; branch/worktree `hf05f`
+  preservadas. Guia operacional do titular em
   `guia-painel-video-studio.md` (§ Operação diária).
 - **Regeneração real aprovada** na cópia isolada (1 chamada); original
   `hf03-real-ms` intocado. Desvio de orçamento das jornadas (7 chamadas via

@@ -29,7 +29,9 @@ e [HF-FIRST-05F-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05F-MATRIZ
 - **Renders:** R1 Marca Salão PASS integral (hashes 2/2, manifesto×fila);
   R2 Multitrack HyperFrames **BLOCKED** (tenant sem `frame.md`, por contrato);
   entregáveis legados conferidos 2/2. Orçamento: 2/3 renders, 1 reserva livre.
-- PR da missão aberta para revisão/merge condicionados (ver relatório).
+- **PR #69 mergeada** (`8e53933e`, HEAD `20a490c5` com CI verde; Codex sem
+  findings novos no HEAD final — threads antigas mitigadas no código).
+  Pós-merge local verde (readiness/doctor/smoke/guiado/IA-stub/avançado/modos).
 
 ## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
 
