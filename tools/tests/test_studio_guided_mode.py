@@ -184,5 +184,34 @@ class GuidedModeTest(unittest.TestCase):
         self.assertEqual(studio.open_work(w_adv['work']['id'])['work']['productionMode'], 'advanced')
 
 
+    def test_07_troca_parcial_de_modo_preserva_draft(self):
+        # HF-FIRST-05: salvar so o productionMode nao toca nos drafts.
+        studio = self._studio()
+        wid = f'guiado-switch-{os.getpid()}'
+        opened = self._create(studio, wid, productionMode='guided')
+        vreq = dict(opened['videoRequest'])
+        vreq['scenes'] = [{
+            'id': 'cena-1', 'durationMs': 4000, 'mediaId': '', 'caption': 'Legenda integrada',
+            'narration': 'Naracao integrada.', 'narrativeFunction': 'hook', 'motionIntent': 'none',
+        }]
+        studio.save_work({'workId': wid, 'videoRequest': vreq})
+        studio.save_work({'workId': wid, 'productionMode': 'advanced'})
+        reopened = studio.open_work(wid)
+        self.assertEqual(reopened['work']['productionMode'], 'advanced')
+        scenes = reopened['videoRequest']['scenes']
+        self.assertEqual(scenes[0]['caption'], 'Legenda integrada')
+        self.assertEqual(scenes[0]['id'], 'cena-1')
+
+    def test_08_troca_para_ai_creative_sem_llm_e_rejeitada(self):
+        studio = self._studio()
+        wid = f'guiado-switch-ia-{os.getpid()}'
+        self._create(studio, wid, productionMode='guided')
+        with mock.patch.object(llm_adapter, '_env_override_defaults',
+                               return_value={'enabled': False, 'endpoint': ''}):
+            with self.assertRaises(ValueError):
+                studio.save_work({'workId': wid, 'productionMode': 'ai-creative'})
+        self.assertEqual(studio.open_work(wid)['work']['productionMode'], 'guided')
+
+
 if __name__ == '__main__':
     unittest.main()

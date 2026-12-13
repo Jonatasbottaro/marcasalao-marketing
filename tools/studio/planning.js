@@ -190,6 +190,7 @@
     renderMotionPlanningSuggestions();
     if (typeof window.renderGuidedMode === 'function') window.renderGuidedMode();
     if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
+    if (typeof window.renderModeSwitch === 'function') window.renderModeSwitch();
   }
 
   async function loadPlanningOverview() {
