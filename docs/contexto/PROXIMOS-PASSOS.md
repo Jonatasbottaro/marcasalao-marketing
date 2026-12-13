@@ -9,6 +9,17 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-05 — Fila após a integração (12/12/2026)
+
+Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
+
+1. **PR Draft da HF-FIRST-05** aguarda revisão/merge pelo titular.
+2. **Regeneração real do Criativo IA**: autorizar 1 chamada de regeneração de
+   gancho sobre trabalho de teste para encerrar a pendência da 03G (fluxo já
+   provado com stub; guardrail determinístico permanece).
+3. Depois: primeira campanha real (HF-FIRST-06 do roadmap, aprovação
+   comercial do titular).
+
 ## HF-FIRST-04 — Fila após o modo avançado (12/12/2026)
 
 Relatório: [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md).

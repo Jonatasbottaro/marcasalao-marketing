@@ -1,5 +1,15 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
+
+- **Troca de modo no mesmo trabalho** (barra no Planejamento): salva o draft
+  e muda só `productionMode` (parcial no servidor, com gate de IA). Ver
+  [HF-FIRST-05](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
+- Prova cruzada guiado⇄avançado⇄Criativo IA (stub) verde; PR Draft sem merge
+  nesta missão. Branch/worktree `hf05` preservadas.
+- Pendência herdada: regeneração **real** do Criativo IA aguarda autorização
+  de chamadas (1 chamada seria suficiente para encerrar).
+
 ## HF-FIRST-04 — Modo avançado em PR Draft (12/12/2026)
 
 - **PR Draft** da HF-FIRST-04 sobre a `main` `c3b96910` (ver relatório

@@ -13,6 +13,20 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
+
+Relatório: [HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md](../hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md).
+
+- **Barra de modo** no Planejamento: um mesmo trabalho transita entre guiado,
+  Criativo IA e avançado salvando o draft atual e trocando só o
+  `productionMode` (servidor valida, inclusive o gate de IA). Briefing,
+  cenas, preset e histórico são preservados; proposta estagiada permanece no
+  histórico e edição não salva do Criativo IA nunca é aplicada pela troca.
+- Prova de navegador do ciclo completo (stub, sem render/chamadas externas)
+  verde nas duas marcas; gates: platform 1131+7skip · smoke 534+1skip ·
+  fast 603+1skip · jornadas guiada/criativo/Astryx/avançada verdes.
+- PR Draft aberta; merge não executado nesta missão.
+
 ## HF-FIRST-04 — Modo avançado formal em PR Draft (12/12/2026)
 
 Relatório: [HF-FIRST-04-RELATORIO-MODO-AVANCADO.md](../hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md)
