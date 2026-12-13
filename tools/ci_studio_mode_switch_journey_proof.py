@@ -379,8 +379,11 @@ def main(port):
             create_work(page, base, 'hf05-modes-mth', 'HF05 Tres Modos MTH', 'multitrack-hub', 'multitrack-hub', 'advanced')
             page.click('#mode-planning-btn')
             page.wait_for_selector('#sec-mode-switch', state='visible', timeout=30000)
-            switch_mode(page, 'guided')
-            switch_mode(page, 'ai-creative')
+            switch_mode(page, 'guided')      # MTH-T05 avancado->guiado
+            switch_mode(page, 'advanced')    # MTH-T02 guiado->avancado
+            switch_mode(page, 'ai-creative') # MTH-T06 avancado->criativo
+            switch_mode(page, 'guided')      # MTH-T03 criativo->guiado
+            switch_mode(page, 'ai-creative') # MTH-T01 guiado->criativo
             with page.expect_response(lambda r: '/api/works/planning?' in r.url and r.status == 200, timeout=30000):
                 page.click('#p-btn-refresh')
             page.wait_for_timeout(800)

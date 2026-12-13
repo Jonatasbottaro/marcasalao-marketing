@@ -213,5 +213,26 @@ class GuidedModeTest(unittest.TestCase):
         self.assertEqual(studio.open_work(wid)['work']['productionMode'], 'guided')
 
 
+    def test_09_save_com_base_desatualizada_conflita(self):
+        # HF-FIRST-05G Checkpoint H: salvamento com baseUpdatedAt defasada
+        # nao sobrescreve a versao mais nova de outra sessao.
+        import studio_review
+
+        studio = self._studio()
+        wid = f'guiado-versao-{os.getpid()}'
+        opened = self._create(studio, wid, productionMode='guided')
+        base_at = opened['work']['updatedAt']
+        studio.save_work({'workId': wid, 'name': 'Gravado pela sessao A',
+                          'baseUpdatedAt': base_at})
+        with self.assertRaises(studio_review.ReviewVersionConflictError):
+            studio.save_work({'workId': wid, 'name': 'Gravado pela sessao B',
+                              'baseUpdatedAt': base_at})
+        self.assertEqual(studio.open_work(wid)['work']['name'], 'Gravado pela sessao A')
+        fresh = studio.open_work(wid)['work']['updatedAt']
+        studio.save_work({'workId': wid, 'name': 'Gravado pela sessao B',
+                          'baseUpdatedAt': fresh})
+        self.assertEqual(studio.open_work(wid)['work']['name'], 'Gravado pela sessao B')
+
+
 if __name__ == '__main__':
     unittest.main()

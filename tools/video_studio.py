@@ -2238,6 +2238,15 @@ class Studio:
             raise ValueError(f'trabalho nao encontrado: {work_id}')
         with open(fs(work_abs), 'r', encoding='utf-8') as handle:
             work = json.load(handle)
+        # HF-FIRST-05G Checkpoint H: versao otimista opcional. Clientes que
+        # enviam baseUpdatedAt (saveWork do Studio) recebem conflito 409 se
+        # outra sessao salvou depois da carga — nunca sobrescrita silenciosa.
+        # Chamadas sem a base (compatibilidade) seguem como antes.
+        base_updated = body.get('baseUpdatedAt')
+        if base_updated and str(base_updated) != str(work.get('updatedAt') or ''):
+            raise studio_review.ReviewVersionConflictError(
+                'Conflito de versão: o trabalho foi salvo por outra sessão depois que você o abriu. '
+                'Recarregue o trabalho para ver a versão atual e tente novamente — nada foi sobrescrito.')
         wpaths = studio_review.merged_work_paths(self, work_id, work)
         work['paths'] = wpaths
 

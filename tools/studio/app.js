@@ -628,6 +628,9 @@ async function saveWork(silent = false) {
     motionPlan: mplan,
     captionsMode,
     renderer,
+    // Versao otimista (HF-FIRST-05G): outra sessao salvando depois da nossa
+    // carga faz o servidor responder 409 em vez de sobrescrever em silencio.
+    ...(currentWork.updatedAt ? { baseUpdatedAt: currentWork.updatedAt } : {}),
   };
   const data = await post('/api/works/save', payload);
   currentWork = data.work;
