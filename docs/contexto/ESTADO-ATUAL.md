@@ -49,6 +49,10 @@ e [HF-FIRST-05F-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05F-MATRIZ
 - **PR #69 mergeada** (`8e53933e`, HEAD `20a490c5` com CI verde; Codex sem
   findings novos no HEAD final — threads antigas mitigadas no código).
   Pós-merge local verde (readiness/doctor/smoke/guiado/IA-stub/avançado/modos).
+- **PR #70 (HF-FIRST-05G) mergeada** (`1e841678`): política/budget de IA,
+  `frame.md` do Multitrack homologado, concorrência entre sessões e launcher
+  Windows. Pós-merge verde; a jornada de IA foi ajustada à guarda de versão
+  otimista (recarrega a base antes de salvar).
 
 ## HF-FIRST-05 — Integração dos três modos em PR Draft (12/12/2026)
 

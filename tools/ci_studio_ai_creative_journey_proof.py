@@ -241,7 +241,13 @@ def journey(page, base, work_id, slug, instruction, expect_concept_part):
     if slug == 'ms':
         render_leg(page, base, work_id)
     # Persistencia: recarrega, reabre e confere modo + objetivo + estagiamento preservado.
-    page.evaluate("""(id) => { if (typeof saveWork === 'function') saveWork(false); }""", work_id)
+    # A perna de render aplicou o planejamento via API (servidor salvou e a
+    # versao do trabalho avancou): recarregar a base antes de salvar, senao a
+    # guarda de versao otimista responde 409 corretamente.
+    page.evaluate("""async (id) => {
+        if (typeof openWork === 'function') await openWork(id);
+        if (typeof saveWork === 'function') await saveWork(false);
+    }""", work_id)
     page.wait_for_timeout(1200)
     page.reload(wait_until='load')
     page.wait_for_function('() => !!window.StudioBridge', timeout=30000)
