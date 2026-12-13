@@ -49,6 +49,7 @@ MAIN_ROOT = principal_root(ROOT)
 if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 
+import llm_adapter  # noqa: E402
 import render_local as _rl  # noqa: E402
 import studio_creative  # noqa: E402
 import video_studio  # noqa: E402
@@ -400,33 +401,49 @@ def leg_r2(page, base):
 
 
 def _isolate_saved_connections(root):
-    """Remove seleções de Conexões durante a prova (restore no finally).
+    """Remove seleções de Conexões E a config legada durante a prova.
 
     `studio_creative.resolve_config` prioriza a Conexão selecionada do
-    projeto sobre o legado por ambiente — sem isto, uma estação com Conexão
-    real configurada faria chamadas reais em vez do stub (finding P1 05F).
+    projeto sobre o legado por ambiente, e `load_llm_config` le a config
+    legada salva com o ambiente apenas como fallback — sem isolar os dois,
+    uma estação configurada faria chamadas reais em vez do stub (P1 05F).
+    Retorna os bytes originais para restore no finally.
     """
+    saved = {}
     path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-    if not os.path.isfile(path):
-        return None
-    raw = open(path, 'rb').read()
-    try:
-        doc = json.loads(raw.decode('utf-8'))
-    except Exception:
-        return raw
-    if doc.get('selections'):
-        doc['selections'] = {}
-        with open(path, 'w', encoding='utf-8') as fh:
-            json.dump(doc, fh, ensure_ascii=False, indent=1)
-    return raw
+    if os.path.isfile(path):
+        raw = open(path, 'rb').read()
+        saved['connections'] = raw
+        try:
+            doc = json.loads(raw.decode('utf-8'))
+        except Exception:
+            doc = None
+        if doc and doc.get('selections'):
+            doc['selections'] = {}
+            with open(path, 'w', encoding='utf-8') as fh:
+                json.dump(doc, fh, ensure_ascii=False, indent=1)
+    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
+    if os.path.isfile(legacy):
+        saved['legacy'] = open(legacy, 'rb').read()
+        os.replace(legacy, legacy + '.proof-bak')
+    return saved
 
 
-def _restore_saved_connections(root, raw):
-    if not raw:
+def _restore_saved_connections(root, saved):
+    if not saved:
         return
-    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-    with open(path, 'wb') as fh:
-        fh.write(raw)
+    if saved.get('connections') is not None:
+        path = os.path.join(root, '.workspace', 'studio', 'connections.json')
+        with open(path, 'wb') as fh:
+            fh.write(saved['connections'])
+    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
+    if saved.get('legacy') is not None:
+        with open(legacy, 'wb') as fh:
+            fh.write(saved['legacy'])
+        if os.path.isfile(legacy + '.proof-bak'):
+            os.remove(legacy + '.proof-bak')
+    elif os.path.isfile(legacy + '.proof-bak'):
+        os.replace(legacy + '.proof-bak', legacy)
 
 
 def main(port):
@@ -448,6 +465,9 @@ def main(port):
             _avail = studio_creative.availability(studio, project=_proj)
             assert _avail['source'] != 'connection', (
                 f'isolamento falhou: { _proj} resolveria para Conexao salva ({_avail})')
+        _cfg = llm_adapter.load_llm_config(studio)
+        assert '127.0.0.1' in (_cfg.get('endpoint') or ''), (
+            f'endpoint efetivo nao e o stub local: {_cfg.get("endpoint")!r}')
     except Exception:
         _restore_saved_connections(ROOT, _saved_conn_raw)
         stub.shutdown()

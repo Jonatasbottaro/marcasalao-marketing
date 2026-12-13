@@ -96,7 +96,7 @@
       ['p-b-evidence', b.supportEvidence || ''],
       ['p-b-cta', b.cta || ''],
       ['p-b-hook', b.hook || ''],
-      ['p-b-script', b.scriptSummary || ''],
+      ['p-b-script', (p.creative && p.creative.scriptSummary) || b.scriptSummary || ''],
       ['p-b-product', ext.product || ''],
       ['p-b-tone', ext.tone || ''],
     ];
