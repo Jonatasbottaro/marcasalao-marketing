@@ -124,7 +124,13 @@
       if (dur && Number(dur.value) !== Number(s.durationMs || 0)) return true;
       if (title && title.value !== (s.titleOverlay || '')) return true;
       if (narr && narr.value !== (s.narration || '')) return true;
-      if (media && (media.value || '') !== (s.mediaId || '')) return true;
+      if (media) {
+        // Baseline hidratada: midia salva fora do catalogo renderiza vazia
+        // de proposito; comparar com '' nesse caso, nao com o id salvo.
+        const expectedMedia = [...media.options].some((o) => o.value === (s.mediaId || ''))
+          ? (s.mediaId || '') : '';
+        if ((media.value || '') !== expectedMedia) return true;
+      }
       if (idEl && idEl.value !== (s.id || '')) return true;
       if (nf && nf.value !== (s.narrativeFunction || '')) return true;
       if (motion && motion.value !== (s.motionIntent || 'none')) return true;
@@ -179,8 +185,17 @@
       if (pick(row, '.p-card-title', c.title || '')) return true;
       if (pick(row, '.p-card-body', c.body || '')) return true;
       if (pick(row, '.p-card-desc', c.requiredMediaDescriptor || '')) return true;
-      if (pick(row, '.p-card-media', c.mediaId || '')) return true;
+      const cardMedia = row.querySelector('.p-card-media');
+      if (cardMedia) {
+        const expectedMedia = [...cardMedia.options].some((o) => o.value === (c.mediaId || ''))
+          ? (c.mediaId || '') : '';
+        if ((cardMedia.value || '') !== expectedMedia) return true;
+      }
     }
+    const checkedProfiles = [...document.querySelectorAll('.p-profile-check:checked')].map((el) => el.value);
+    const persistedProfiles = (p.briefingExtended || {}).recommendedProfiles || [];
+    if (checkedProfiles.length !== persistedProfiles.length ||
+        checkedProfiles.some((v) => !persistedProfiles.includes(v))) return true;
     const copies = creative.channelCopies || {};
     for (const card of document.querySelectorAll('#p-channels-list [data-p-channel-id]')) {
       const pid = card.getAttribute('data-p-channel-id');

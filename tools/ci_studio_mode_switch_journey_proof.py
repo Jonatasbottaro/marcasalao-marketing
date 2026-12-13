@@ -166,9 +166,11 @@ def create_work(page, base, work_id, name, tenant, template, mode):
     page.select_option('#work-mode', mode)
     page.fill('#work-name', name)
     page.fill('#work-id', work_id)
-    created.append(work_id)
     page.click('#btn-create-work')
+    # Registro de limpeza somente apos a criacao confirmada (nunca apagar
+    # trabalho preexistente se o servidor rejeitar o ID ocupado).
     page.wait_for_selector('#mode-video', state='visible', timeout=60000)
+    created.append(work_id)
     work = http_open(base, work_id).get('work') or {}
     assert work.get('productionMode') == mode, work.get('productionMode')
     note('criar', f'{work_id} criado em modo {mode} (tenant {tenant})')
