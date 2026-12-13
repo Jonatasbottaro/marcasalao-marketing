@@ -19,6 +19,12 @@
   let switching = false;
   let creativeAvailable = null;
   let availSeq = 0;
+  // Dirty por evento para campos do Planejamento fora da comparacao direta
+  // (perguntas, claims, hooks, cards, canais): qualquer input/change/clique
+  // nas secoes de planejamento (exceto esta barra e o Criativo IA) marca
+  // pendencia ate o fingerprint do servidor mudar (load/save de overview).
+  let eventDirty = false;
+  let lastSeenFingerprint = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -110,17 +116,45 @@
       const narr = row.querySelector('.p-scene-narration');
       const media = row.querySelector('.p-scene-media');
       const idEl = row.querySelector('.p-scene-id');
+      const nf = row.querySelector('.p-scene-nf');
+      const motion = row.querySelector('.p-scene-motion');
+      const obj = row.querySelector('.p-scene-objective');
+      const desc = row.querySelector('.p-scene-desc');
       if (cap && cap.value !== (s.caption || '')) return true;
       if (dur && Number(dur.value) !== Number(s.durationMs || 0)) return true;
       if (title && title.value !== (s.titleOverlay || '')) return true;
       if (narr && narr.value !== (s.narration || '')) return true;
       if (media && (media.value || '') !== (s.mediaId || '')) return true;
       if (idEl && idEl.value !== (s.id || '')) return true;
+      if (nf && nf.value !== (s.narrativeFunction || '')) return true;
+      if (motion && motion.value !== (s.motionIntent || 'none')) return true;
+      if (obj && obj.value !== (s.objective || '')) return true;
+      if (desc && desc.value !== (s.requiredMediaDescriptor || '')) return true;
     }
     return false;
   }
 
+  let lastOverviewRef = null;
+
+  function refreshBaseline() {
+    const ov = window.planningOverview;
+    if (!ov) return;
+    const fp = ov.fingerprints ? ov.fingerprints.contextFingerprint : null;
+    // Novo objeto de overview = carga/salvamento vindo do servidor: o DOM foi
+    // re-renderizado a partir do persistido, entao o dirty por evento zera.
+    if (ov !== lastOverviewRef) {
+      lastOverviewRef = ov;
+      lastSeenFingerprint = fp;
+      eventDirty = false;
+    } else if (fp && fp !== lastSeenFingerprint) {
+      lastSeenFingerprint = fp;
+      eventDirty = false;
+    }
+  }
+
   function planningPending() {
+    refreshBaseline();
+    if (eventDirty) return true;
     const ov = window.planningOverview;
     return pendingAgainst(ov && ov.planning);
   }
@@ -184,9 +218,10 @@
       showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
       return;
     }
+    refreshBaseline();
     let pending;
     try {
-      pending = await planningPendingFresh(work.id);
+      pending = eventDirty || await planningPendingFresh(work.id);
     } catch (err) {
       showError('Não foi possível conferir o planejamento salvo antes de trocar de modo: ' + err.message +
         ' Nada foi trocado; tente novamente.');
@@ -244,8 +279,18 @@
     });
     const planning = $('mode-planning');
     if (planning) {
-      planning.addEventListener('input', () => renderPendingHint());
-      planning.addEventListener('change', () => renderPendingHint());
+      const markDirty = (ev) => {
+        const t = ev.target;
+        // Apenas edicoes dos editores do Planejamento contam como pendentes:
+        // o painel avancado edita o DRAFT (salvo pela propria troca) e o
+        // guiado e somente-leitura de estado.
+        if (t && (t.closest('#sec-mode-switch') || t.closest('#sec-creative') ||
+                  t.closest('#sec-advanced') || t.closest('#sec-guided'))) return;
+        eventDirty = true;
+        renderPendingHint();
+      };
+      planning.addEventListener('input', markDirty);
+      planning.addEventListener('change', markDirty);
     }
     if (planning && window.MutationObserver) {
       new MutationObserver(() => {
