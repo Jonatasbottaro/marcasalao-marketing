@@ -863,7 +863,12 @@ def _normalize_renderer_config(value, default=DEFAULT_RENDERER_ADAPTER):
 
 
 def tenant_hyperframes_ready(root, tenant_id):
-    """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails)."""
+    """Prontidao do tenant para o motor HyperFrames (frame.md + brand-kit + guardrails).
+
+    HF-FIRST-05G: existir nao basta — o frame.md precisa ter conteudo minimo
+    e os JSONs precisam parsear como objeto; arquivo vazio/invalido continua
+    nao-pronto (nunca True artificial por mera presenca).
+    """
     tid = str(tenant_id or '').strip()
     if not tid:
         return False, 'nenhum tenant selecionado'
@@ -875,6 +880,20 @@ def tenant_hyperframes_ready(root, tenant_id):
             f'tenant {tid} nao esta preparado para HyperFrames: '
             f'faltam {", ".join(missing)}'
         )
+    frame_path = render_local.fs_path(os.path.join(base, 'frame.md'))
+    try:
+        if os.path.getsize(frame_path) < 200:
+            return False, f'tenant {tid} nao esta preparado para HyperFrames: frame.md vazio ou insuficiente'
+    except OSError:
+        return False, f'tenant {tid} nao esta preparado para HyperFrames: frame.md ilegivel'
+    for name in ('brand-kit.json', 'guardrails.json'):
+        try:
+            with open(render_local.fs_path(os.path.join(base, name)), 'r', encoding='utf-8') as handle:
+                doc = json.load(handle)
+            if not isinstance(doc, dict):
+                raise ValueError('documento nao e objeto JSON')
+        except (OSError, ValueError):
+            return False, f'tenant {tid} nao esta preparado para HyperFrames: {name} invalido'
     return True, None
 
 

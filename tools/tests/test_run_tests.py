@@ -505,8 +505,10 @@ class SmokePartitionTest(unittest.TestCase):
         # HF-FIRST-05G (13/12/2026): test_studio_ai_policy entrou leve
         # (transporte falso/local, sem chamadas reais), entao fast 40->41
         # e smoke 36->37.
-        self.assertEqual(len(self.partition["fast"]), 41, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 37, "smoke deve ter 37 modulos")
+        # HF-FIRST-05G (13/12/2026): test_tenant_hyperframes_ready entrou
+        # leve (fixtures locais de tenant), entao fast 41->42 e smoke 37->38.
+        self.assertEqual(len(self.partition["fast"]), 42, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 38, "smoke deve ter 38 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

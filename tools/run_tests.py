@@ -96,6 +96,7 @@ FAST_MODULES = (
     "test_studio_readiness",
     "test_studio_ui_sync",
     "test_tenant_contracts",
+    "test_tenant_hyperframes_ready",
     "test_utm_report_importer",
     "test_utm_simulator",
     "test_workspace_doctor",
