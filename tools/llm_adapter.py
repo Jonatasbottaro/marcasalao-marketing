@@ -12,6 +12,7 @@ import json
 import os
 import re
 import socket
+import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlparse
@@ -88,6 +89,169 @@ def _env_override_defaults():
 
 MAX_RESPONSE_BYTES = 2_000_000
 
+# ---------------------------------------------------------------------------
+# Politica central de chamadas externas de IA (HF-FIRST-05G, Checkpoint B)
+#
+# Ponto unico de controle no transporte: toda geracao de texto passa por
+# TextModelAdapter.request_stage_json e todo diagnostico de Conexoes passa
+# por studio_connections._http_get_json, ambos chamando enforce_ai_policy()
+# ANTES de transmitir. Sem a variavel STUDIO_AI_POLICY, o comportamento
+# normal de operacao e preservado ('external'). Testes/provas definem
+# 'stub-only' (so loopback) e/ou STUDIO_AI_BUDGET_CALLS=0: uma Conexao salva
+# ou config legada com endpoint externo e BLOQUEADA antes da transmissao,
+# sem que o segredo ou a existencia da chave configurem autorizacao.
+# O orcamento conta apenas chamadas externas (loopback nao consome); a
+# reserva e atomica (lockfile) e persistente (arquivo), e requisicoes com
+# erro tambem contam (reserva antes do envio, contabilizacao conservadora).
+# ---------------------------------------------------------------------------
+
+AI_POLICIES = ('external', 'offline', 'stub-only')
+
+
+def ai_policy():
+    raw = (os.environ.get('STUDIO_AI_POLICY') or '').strip().lower()
+    if not raw:
+        return 'external'
+    return raw if raw in AI_POLICIES else 'invalid'
+
+
+def _is_loopback_url(url):
+    host = (urlparse(url).hostname or '').lower()
+    return host in ('localhost', '::1') or host.startswith('127.')
+
+
+def _ai_budget_limit():
+    raw = (os.environ.get('STUDIO_AI_BUDGET_CALLS') or '').strip()
+    if not raw:
+        return None
+    try:
+        value = int(raw)
+    except ValueError:
+        raise LLMAdapterError(
+            'AI_POLICY_UNAVAILABLE',
+            'STUDIO_AI_BUDGET_CALLS invalido (esperado inteiro >= 0); chamadas externas bloqueadas por seguranca.')
+    if value < 0:
+        raise LLMAdapterError(
+            'AI_POLICY_UNAVAILABLE',
+            'STUDIO_AI_BUDGET_CALLS invalido (esperado inteiro >= 0); chamadas externas bloqueadas por seguranca.')
+    return value
+
+
+def ai_budget_file():
+    raw = (os.environ.get('STUDIO_AI_BUDGET_FILE') or '').strip()
+    return raw or None
+
+
+def _budget_state_read(path):
+    try:
+        with open(path, 'r', encoding='utf-8') as handle:
+            doc = json.load(handle)
+        used = int(doc.get('used', 0))
+        return used if used >= 0 else None
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def _reserve_ai_budget():
+    """Reserva atomica de 1 unidade antes da transmissao (falha = nao envia)."""
+    limit = _ai_budget_limit()
+    if limit is None:
+        return
+    path = ai_budget_file() or os.path.join('.workspace', 'studio', 'ai-budget.json')
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    lock_path = path + '.lock'
+    fd = None
+    deadline = time.monotonic() + 10.0
+    while fd is None:
+        try:
+            fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(lock_path) > 30:
+                    os.remove(lock_path)
+                    continue
+            except OSError:
+                pass
+            if time.monotonic() > deadline:
+                raise LLMAdapterError(
+                    'AI_POLICY_UNAVAILABLE',
+                    'Nao foi possivel reservar o orcamento de IA (lock ocupado); nenhuma chamada foi enviada.')
+            time.sleep(0.05)
+    try:
+        used = _budget_state_read(path)
+        if used is None:
+            if os.path.isfile(path):
+                raise LLMAdapterError(
+                    'AI_POLICY_UNAVAILABLE',
+                    'Registro de orcamento de IA ilegivel; chamadas externas bloqueadas por seguranca.')
+            used = 0
+        if used >= limit:
+            raise LLMAdapterError(
+                'AI_BUDGET_EXHAUSTED',
+                f'Orcamento de chamadas externas de IA esgotado ({used}/{limit}); nenhuma chamada foi enviada. '
+                'Aumente STUDIO_AI_BUDGET_CALLS somente com autorizacao expressa ou use o stub local.')
+        tmp = f'{path}.tmp-{os.getpid()}'
+        with open(tmp, 'w', encoding='utf-8') as handle:
+            json.dump({'used': used + 1, 'limit': limit}, handle, ensure_ascii=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    except LLMAdapterError:
+        raise
+    except OSError as exc:
+        raise LLMAdapterError(
+            'AI_POLICY_UNAVAILABLE',
+            f'Nao foi possivel persistir a reserva do orcamento de IA ({exc}); nenhuma chamada foi enviada.')
+    finally:
+        if fd is not None:
+            os.close(fd)
+            try:
+                os.remove(lock_path)
+            except OSError:
+                pass
+
+
+def enforce_ai_policy(endpoint):
+    """Bloqueia chamadas externas conforme a politica antes de transmitir."""
+    policy = ai_policy()
+    if policy == 'invalid':
+        raise LLMAdapterError(
+            'AI_POLICY_UNAVAILABLE',
+            'STUDIO_AI_POLICY invalido (use external, offline ou stub-only); chamadas bloqueadas por seguranca.')
+    if policy == 'offline':
+        raise LLMAdapterError(
+            'AI_OFFLINE_MODE',
+            'Modo offline: chamadas a provedores de IA estao bloqueadas nesta execucao. '
+            'O trabalho foi preservado; use o modo Manual/Copiar e importar ou o stub local.')
+    if _is_loopback_url(endpoint):
+        return
+    if policy == 'stub-only':
+        raise LLMAdapterError(
+            'AI_EXTERNAL_CALL_BLOCKED',
+            'Politica stub-only: chamada externa a provedor de IA bloqueada antes do envio '
+            '(endpoint nao-loopback). Em testes, use somente o stub local.')
+    _reserve_ai_budget()
+
+
+def ai_policy_status():
+    limit = None
+    try:
+        limit = _ai_budget_limit()
+    except LLMAdapterError:
+        limit = 'invalid'
+    used = None
+    budget_file = ai_budget_file()
+    if budget_file and os.path.isfile(budget_file):
+        used = _budget_state_read(budget_file)
+    return {
+        'policy': ai_policy(),
+        'budgetCallsLimit': limit,
+        'budgetCallsUsed': used,
+        'budgetFileConfigured': bool(budget_file),
+        'externalCallsAllowed': ai_policy() == 'external',
+    }
+
 
 def validate_endpoint_url(url):
     if not isinstance(url, str) or not url.strip():
@@ -153,6 +317,16 @@ def normalize_llm_config(raw, fallback=None):
 
 
 def llm_config_path(studio):
+    # Override exclusivo por construcao para testes/provas (isolamento do
+    # store real); fora da raiz do studio = erro, nunca fallback silencioso.
+    override = (os.environ.get('STUDIO_LLM_CONFIG_FILE') or '').strip()
+    if override:
+        candidate = override if os.path.isabs(override) else os.path.join(studio.root, override)
+        candidate = os.path.realpath(candidate)
+        root = os.path.realpath(studio.root)
+        if os.path.commonpath([candidate, root]) != root:
+            raise ValueError('STUDIO_LLM_CONFIG_FILE fora da raiz do projeto')
+        return candidate
     return studio.confine_workspace('.workspace/studio/llm-config.json')
 
 
@@ -243,6 +417,7 @@ class TextModelAdapter:
                 'Adaptador de modelo local esta desligado. Ative-o na aba Planejamento ou use o modo Manual / Copiar e importar.',
             )
         endpoint = validate_endpoint_url(self.config['endpoint'])
+        enforce_ai_policy(endpoint)
         timeout_sec = float(self.config['timeoutSec'])
         body = {
             'model': self.config['model'],

@@ -189,48 +189,21 @@ def switch_mode(page, target):
 
 
 def _isolate_saved_connections(root):
-    """Remove seleções de Conexões e a config legada durante a prova:
-    ambas têm precedência sobre o stub por ambiente (restore no finally)."""
-    saved = {}
-    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-    if os.path.isfile(path):
-        raw = open(path, 'rb').read()
-        saved['connections'] = raw
-        try:
-            doc = json.loads(raw.decode('utf-8'))
-        except Exception:
-            doc = None
-        if doc and doc.get('selections'):
-            doc['selections'] = {}
-            with open(path, 'w', encoding='utf-8') as fh:
-                json.dump(doc, fh, ensure_ascii=False, indent=1)
-    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
-    if os.path.isfile(legacy):
-        saved['legacy'] = open(legacy, 'rb').read()
-        os.replace(legacy, legacy + '.proof-bak')
-    return saved
-
-
-def _restore_saved_connections(root, saved):
-    if not saved:
-        return
-    if saved.get('connections') is not None:
-        path = os.path.join(root, '.workspace', 'studio', 'connections.json')
-        with open(path, 'wb') as fh:
-            fh.write(saved['connections'])
-    legacy = os.path.join(root, '.workspace', 'studio', 'llm-config.json')
-    if saved.get('legacy') is not None:
-        with open(legacy, 'wb') as fh:
-            fh.write(saved['legacy'])
-        if os.path.isfile(legacy + '.proof-bak'):
-            os.remove(legacy + '.proof-bak')
-    elif os.path.isfile(legacy + '.proof-bak'):
-        os.replace(legacy + '.proof-bak', legacy)
+    """Isolamento por construção: stores temporários exclusivos desta prova
+    (inexistentes = vazios), política stub-only e orçamento externo zero.
+    O store real do titular nunca é tocado (restore desnecessário)."""
+    tmpdir = os.path.join(root, '.workspace', 'tmp', f'modes-proof-{os.getpid()}')
+    os.makedirs(tmpdir, exist_ok=True)
+    os.environ['STUDIO_CONNECTIONS_FILE'] = os.path.join(tmpdir, 'connections.json')
+    os.environ['STUDIO_LLM_CONFIG_FILE'] = os.path.join(tmpdir, 'llm-config.json')
+    os.environ['STUDIO_AI_POLICY'] = 'stub-only'
+    os.environ['STUDIO_AI_BUDGET_CALLS'] = '0'
+    return tmpdir
 
 
 def main(port):
     global OBJECTIVE
-    _saved_conn_raw = _isolate_saved_connections(ROOT)
+    _iso_tmpdir = _isolate_saved_connections(ROOT)
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
@@ -251,7 +224,7 @@ def main(port):
         assert '127.0.0.1' in (_cfg.get('endpoint') or ''), (
             f'endpoint efetivo nao e o stub local: {_cfg.get("endpoint")!r}')
     except Exception:
-        _restore_saved_connections(ROOT, _saved_conn_raw)
+        shutil.rmtree(_iso_tmpdir, ignore_errors=True)
         stub.shutdown()
         raise
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -444,7 +417,9 @@ def main(port):
         except OSError:
             pass
         stub.shutdown()
-        _restore_saved_connections(ROOT, _saved_conn_raw)
+        shutil.rmtree(_iso_tmpdir, ignore_errors=True)
+        for k in ('STUDIO_CONNECTIONS_FILE', 'STUDIO_LLM_CONFIG_FILE', 'STUDIO_AI_POLICY', 'STUDIO_AI_BUDGET_CALLS'):
+            os.environ.pop(k, None)
         for wid in created:
             shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
 
