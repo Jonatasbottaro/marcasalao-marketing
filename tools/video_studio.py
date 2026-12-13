@@ -2243,7 +2243,12 @@ class Studio:
         # outra sessao salvou depois da carga — nunca sobrescrita silenciosa.
         # Chamadas sem a base (compatibilidade) seguem como antes.
         base_updated = body.get('baseUpdatedAt')
-        if base_updated and str(base_updated) != str(work.get('updatedAt') or ''):
+        base_version = body.get('baseVersion')
+        version_conflict = (
+            (base_updated and str(base_updated) != str(work.get('updatedAt') or ''))
+            or (base_version is not None
+                and str(base_version) != str(work.get('workVersion', 0))))
+        if version_conflict:
             raise studio_review.ReviewVersionConflictError(
                 'Conflito de versão: o trabalho foi salvo por outra sessão depois que você o abriu. '
                 'Recarregue o trabalho para ver a versão atual e tente novamente — nada foi sobrescrito.')
@@ -2303,6 +2308,13 @@ class Studio:
             atomic_write_json(self.confine_workspace(wpaths['motionPlan']), mplan)
 
         work['updatedAt'] = now_iso()
+        # Contador monotônico de salvamentos: a guarda otimista nao depende
+        # da resolucao em segundos do updatedAt (dois saves no mesmo segundo
+        # continuam distinguiveis pela versao).
+        try:
+            work['workVersion'] = int(work.get('workVersion', 0)) + 1
+        except (TypeError, ValueError):
+            work['workVersion'] = 1
         atomic_write_json(work_abs, work)
         return {'work': work}
 

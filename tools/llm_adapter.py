@@ -166,7 +166,9 @@ def _reserve_ai_budget():
     while fd is None:
         try:
             fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
+        except (FileExistsError, PermissionError):
+            # Windows: abrir lock existente pode dar PermissionError (sharing
+            # violation) em vez de FileExistsError — ambos sao contencao.
             try:
                 if time.time() - os.path.getmtime(lock_path) > 30:
                     os.remove(lock_path)

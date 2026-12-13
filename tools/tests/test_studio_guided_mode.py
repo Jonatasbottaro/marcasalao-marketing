@@ -222,15 +222,18 @@ class GuidedModeTest(unittest.TestCase):
         wid = f'guiado-versao-{os.getpid()}'
         opened = self._create(studio, wid, productionMode='guided')
         base_at = opened['work']['updatedAt']
+        base_version = opened['work'].get('workVersion', 0)
         studio.save_work({'workId': wid, 'name': 'Gravado pela sessao A',
-                          'baseUpdatedAt': base_at})
+                          'baseUpdatedAt': base_at, 'baseVersion': base_version})
         with self.assertRaises(studio_review.ReviewVersionConflictError):
             studio.save_work({'workId': wid, 'name': 'Gravado pela sessao B',
-                              'baseUpdatedAt': base_at})
+                              'baseUpdatedAt': base_at, 'baseVersion': base_version})
         self.assertEqual(studio.open_work(wid)['work']['name'], 'Gravado pela sessao A')
-        fresh = studio.open_work(wid)['work']['updatedAt']
+        fresh = studio.open_work(wid)['work']
+        self.assertGreater(fresh.get('workVersion', 0), base_version)
         studio.save_work({'workId': wid, 'name': 'Gravado pela sessao B',
-                          'baseUpdatedAt': fresh})
+                          'baseUpdatedAt': fresh['updatedAt'],
+                          'baseVersion': fresh.get('workVersion', 0)})
         self.assertEqual(studio.open_work(wid)['work']['name'], 'Gravado pela sessao B')
 
 
