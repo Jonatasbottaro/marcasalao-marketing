@@ -201,7 +201,7 @@ def _isolate_saved_connections(root):
     return tmpdir
 
 
-def main(port):
+def main(port, browser_name='chromium'):
     global OBJECTIVE
     _iso_tmpdir = _isolate_saved_connections(ROOT)
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
@@ -230,7 +230,7 @@ def main(port):
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox'])
+            browser = getattr(pw, browser_name).launch(args=['--disable-gpu', '--no-sandbox'])
             page = browser.new_page(viewport={'width': 1500, 'height': 1000})
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
@@ -430,4 +430,6 @@ def main(port):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=9021)
-    raise SystemExit(main(parser.parse_args().port))
+    parser.add_argument('--browser', choices=('chromium', 'firefox', 'webkit'), default='chromium')
+    args = parser.parse_args()
+    raise SystemExit(main(args.port, args.browser))
