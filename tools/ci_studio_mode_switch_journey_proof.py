@@ -69,6 +69,44 @@ class _StubHandler(BaseHTTPRequestHandler):
             body = json.loads(raw)
         except ValueError:
             body = {}
+        user_prompt = ''
+        for m in body.get('messages') or []:
+            if m.get('role') == 'user':
+                user_prompt = str(m.get('content') or '')
+        if 'Multitrack' in user_prompt:
+            prop = {
+                'concept': 'Rateios do hub sem planilha paralela',
+                'objective': 'Apresentar a area de rateios do Multitrack Hub',
+                'audience': 'Gestores de operacoes multimarca',
+                'tone': 'Direto e operacional',
+                'coreMessage': 'Rateio claro, sem retrabalho',
+                'hook': 'Seu rateio ainda vive em planilhas?',
+                'profileId': 'instagram-reels-video',
+                'presetId': None,
+                'scenes': [
+                    {'narrativeFunction': 'hook', 'durationMs': 4000,
+                     'caption': 'Seu rateio ainda vive em planilhas?',
+                     'narration': 'Seu rateio ainda vive em planilhas?'},
+                    {'narrativeFunction': 'explanation', 'durationMs': 6000,
+                     'caption': 'A area de rateios do hub', 'narration': 'A area de rateios do hub.'},
+                    {'narrativeFunction': 'cta', 'durationMs': 4000,
+                     'caption': 'Conheça o Multitrack Hub', 'narration': 'Conheça o Multitrack Hub.'},
+                ],
+                'cta': 'Conheça o Multitrack Hub',
+                'captionPost': {'title': 'Rateios no hub',
+                                'postText': 'Rateio claro, sem retrabalho.',
+                                'hashtags': '#MultitrackHub'},
+            }
+            payload = {'model': body.get('model') or 'stub-1',
+                       'choices': [{'message': {'content': json.dumps(prop, ensure_ascii=False)}}],
+                       'usage': {'prompt_tokens': 10, 'completion_tokens': 10, 'total_tokens': 20}}
+            data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         prop = {
             'concept': 'Agenda inteligente para profissionais de beleza',
             'objective': 'Converter profissionais para o agendamento online',
@@ -144,6 +182,7 @@ def switch_mode(page, target):
 
 
 def main(port):
+    global OBJECTIVE
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
@@ -174,6 +213,32 @@ def main(port):
             page.click('#p-btn-save-stage1')
             page.wait_for_timeout(1500)
             note('guiado-briefing', 'briefing salvo no modo guiado')
+
+            # Checkpoint E: edicao do planejamento NAO salva bloqueia a troca
+            # (sem salvamento implicito); apos salvar, a troca prossegue.
+            page.fill('#p-b-objective', OBJECTIVE + ' pendente')
+            page.wait_for_timeout(500)
+            page.locator('#btn-mode-advanced').scroll_into_view_if_needed(timeout=15000)
+            page.click('#btn-mode-advanced')
+            page.wait_for_timeout(1200)
+            blocked = page.evaluate("""() => {
+                const e = document.getElementById('mode-switch-error');
+                const h = document.getElementById('mode-switch-pending');
+                return {erro: e && !e.hidden ? e.innerText : '', pendenteVisivel: h ? !h.hidden : null};
+            }""")
+            assert 'não salvas' in blocked['erro'], blocked
+            assert blocked['pendenteVisivel'] is True, blocked
+            assert http_open(base, 'hf05-modes-ms')['work']['productionMode'] == 'guided'
+            note('planejamento-pendente', 'troca bloqueada com planejamento nao salvo; modo preservado')
+            page.click('#p-btn-save-stage1')
+            page.wait_for_timeout(1800)
+            saved_obj = page.evaluate("""async (id) => {
+                const d = await fetch('/api/works/planning?id=' + encodeURIComponent(id)).then(r => r.json());
+                return (((d.planning || {}).briefing) || {}).objective || '';
+            }""", 'hf05-modes-ms')
+            assert saved_obj == OBJECTIVE + ' pendente', saved_obj
+            OBJECTIVE = OBJECTIVE + ' pendente'
+            note('planejamento-salvo', 'salvamento explicito persistiu; troca liberada')
 
             switch_mode(page, 'advanced')
             assert page.locator('#sec-guided').is_hidden()
@@ -233,6 +298,22 @@ def main(port):
             assert volta['acceptDisabled'] is True, volta
             note('volta-criativo', 'mesmo trabalho: proposta e edicao nao salva preservadas; aceite segue travado')
 
+            # T03: Criativo IA -> Guiado (briefing preservado, sem aplicar dirty)
+            switch_mode(page, 'guided')
+            assert page.input_value('#p-b-objective') == OBJECTIVE
+            after_t03 = page.evaluate("""async (id) => {
+                const d = await fetch('/api/works/planning?id=' + encodeURIComponent(id)).then(r => r.json());
+                return (((d.planning || {}).briefing) || {}).objective || '';
+            }""", 'hf05-modes-ms')
+            assert after_t03 == OBJECTIVE, after_t03
+            note('t03-criativo-guiado', 'direcao Criativo IA -> Guiado preserva o briefing salvo')
+
+            # Estabilidade: alternancias repetidas guiado<->avancado sem erro
+            for _i in range(2):
+                switch_mode(page, 'advanced')
+                switch_mode(page, 'guided')
+            note('estabilidade-loop', '4 alternancias rapidas concluidas sem erro de modo')
+
             # Estado final: avancado + reload + persistencia
             switch_mode(page, 'advanced')
             page.reload(wait_until='load')
@@ -249,13 +330,35 @@ def main(port):
             assert fscene.get('caption') == CAPTION_MARKER, fscene
             note('reabertura', 'modo advanced, briefing e cena editada persistidos apos reload')
 
-            # MTH: isolamento entre marcas na troca de modos
+            # Responsividade: barra de modos utilizavel a 390px
+            page.set_viewport_size({'width': 390, 'height': 800})
+            page.wait_for_timeout(900)
+            btn390 = page.locator('#btn-mode-guided')
+            btn390.scroll_into_view_if_needed(timeout=15000)
+            assert btn390.is_visible()
+            sw390 = page.evaluate("() => ({iw: window.innerWidth, sw: document.documentElement.scrollWidth})")
+            note('responsivo-390', f'barra de modos visivel a 390px (iw={sw390["iw"]} sw={sw390["sw"]})')
+            page.set_viewport_size({'width': 1500, 'height': 1000})
+            page.wait_for_timeout(600)
+
+            # MTH: isolamento entre marcas + direcoes T01/T04 na segunda marca
             create_work(page, base, 'hf05-modes-mth', 'HF05 Tres Modos MTH', 'multitrack-hub', 'multitrack-hub', 'advanced')
             page.click('#mode-planning-btn')
             page.wait_for_selector('#sec-mode-switch', state='visible', timeout=30000)
             switch_mode(page, 'guided')
+            switch_mode(page, 'ai-creative')
+            with page.expect_response(lambda r: '/api/works/planning?' in r.url and r.status == 200, timeout=30000):
+                page.click('#p-btn-refresh')
+            page.wait_for_timeout(800)
+            page.fill('#creative-instruction', 'Video curto do Multitrack Hub para equipes de bandas.')
+            page.click('#btn-creative-generate')
+            page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
+            mth_hook = page.input_value('#creative-f-hook')
+            assert 'rateio' in mth_hook.lower(), mth_hook
+            switch_mode(page, 'advanced')
+            note('mth-criativo', 'direcoes Guiado->Criativo IA e Criativo IA->Avancado tambem no Multitrack (stub)')
             mth = http_open(base, 'hf05-modes-mth').get('work') or {}
-            assert mth.get('productionMode') == 'guided' and mth.get('tenantId') == 'multitrack-hub', mth
+            assert mth.get('productionMode') == 'advanced' and mth.get('tenantId') == 'multitrack-hub', mth
             ms = http_open(base, 'hf05-modes-ms').get('work') or {}
             assert ms.get('productionMode') == 'advanced', ms.get('productionMode')
             note('isolamento', 'troca no MTH nao alterou o trabalho Marca Salao')

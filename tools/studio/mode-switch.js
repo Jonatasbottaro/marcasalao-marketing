@@ -18,6 +18,7 @@
 
   let switching = false;
   let creativeAvailable = null;
+  let availSeq = 0;
 
   function $(id) { return document.getElementById(id); }
 
@@ -56,12 +57,70 @@
   }
 
   async function refreshCreativeAvailability(work) {
+    const seq = ++availSeq;
     try {
       const data = await apiJson('/api/creative/status?workId=' + encodeURIComponent(work.id));
+      if (seq !== availSeq) return;
       creativeAvailable = Boolean(data.available);
     } catch (err) {
+      if (seq !== availSeq) return;
       creativeAvailable = false;
     }
+  }
+
+  // Checkpoint E (HF-FIRST-05F): o Planejamento tem salvamento proprio
+  // (Etapas 1/2) e NAO e persistido pelo saveWork da troca de modo. Edicoes
+  // no DOM do planejamento que nao foram salvas seriam perdidas ao recarregar
+  // ou trocar de trabalho — a troca e bloqueada com instrucao explicita em
+  // vez de salvar implicitamente (semantica aprovada preservada).
+  function planningPending() {
+    const ov = window.planningOverview;
+    if (!ov || !ov.planning) return false;
+    const p = ov.planning;
+    const val = (id) => { const el = $(id); return el ? (el.value || '') : null; };
+    const b = p.briefing || {};
+    const ext = p.briefingExtended || {};
+    const scalars = [
+      ['p-idea-text', p.ideaText || ''],
+      ['p-b-objective', b.objective || ''],
+      ['p-b-audience', b.audience || ''],
+      ['p-b-core', b.coreMessage || ''],
+      ['p-b-evidence', b.supportEvidence || ''],
+      ['p-b-cta', b.cta || ''],
+      ['p-b-hook', b.hook || ''],
+      ['p-b-script', b.scriptSummary || ''],
+      ['p-b-product', ext.product || ''],
+      ['p-b-tone', ext.tone || ''],
+    ];
+    for (const [id, expected] of scalars) {
+      const v = val(id);
+      if (v !== null && v !== expected) return true;
+    }
+    const scenes = (p.creative && p.creative.videoScenes) || [];
+    const rows = document.querySelectorAll('#p-scenes-list [data-s-index]');
+    if (rows.length !== scenes.length) return true;
+    for (const row of rows) {
+      const s = scenes[Number(row.getAttribute('data-s-index'))];
+      if (!s) return true;
+      const cap = row.querySelector('.p-scene-caption');
+      const dur = row.querySelector('.p-scene-duration');
+      const title = row.querySelector('.p-scene-title');
+      const narr = row.querySelector('.p-scene-narration');
+      const media = row.querySelector('.p-scene-media');
+      const idEl = row.querySelector('.p-scene-id');
+      if (cap && cap.value !== (s.caption || '')) return true;
+      if (dur && Number(dur.value) !== Number(s.durationMs || 0)) return true;
+      if (title && title.value !== (s.titleOverlay || '')) return true;
+      if (narr && narr.value !== (s.narration || '')) return true;
+      if (media && (media.value || '') !== (s.mediaId || '')) return true;
+      if (idEl && idEl.value !== (s.id || '')) return true;
+    }
+    return false;
+  }
+
+  function renderPendingHint() {
+    const hint = $('mode-switch-pending');
+    if (hint) hint.hidden = !planningPending();
   }
 
   function renderModeButtons(work) {
@@ -95,6 +154,7 @@
       return;
     }
     section.hidden = false;
+    renderPendingHint();
     renderModeButtons(work);
     refreshCreativeAvailability(work).then(() => {
       if (activeWork() && originKeyOf(activeWork()) === originKeyOf(work)) {
@@ -110,6 +170,13 @@
     if (target === current) return;
     if (creativeBusy()) {
       showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
+      return;
+    }
+    if (planningPending()) {
+      showError('Há alterações no Planejamento ainda não salvas. Salve o planejamento ' +
+        '(Salvar Etapa 1/2 ou Salvar planejamento) antes de trocar de modo — ' +
+        'a troca não descarta nada, mas recarregar ou trocar de trabalho perderia essas edições. Nada foi trocado.');
+      renderPendingHint();
       return;
     }
     const originId = work.id;
@@ -155,6 +222,10 @@
       });
     });
     const planning = $('mode-planning');
+    if (planning) {
+      planning.addEventListener('input', () => renderPendingHint());
+      planning.addEventListener('change', () => renderPendingHint());
+    }
     if (planning && window.MutationObserver) {
       new MutationObserver(() => {
         if (!planning.hidden) window.renderModeSwitch();
