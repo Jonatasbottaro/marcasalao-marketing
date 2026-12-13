@@ -474,6 +474,18 @@
 
   <!-- ================= Planejamento ================= -->
   <div id="mode-planning" hidden>
+    <section id="sec-mode-switch" hidden>
+      <h2>Modo de produção</h2>
+      <p class="muted" id="mode-switch-current">—</p>
+      <div class="row">
+        <button id="btn-mode-guided" type="button" data-target-mode="guided">Guiado</button>
+        <button id="btn-mode-ai-creative" type="button" data-target-mode="ai-creative">Criativo IA</button>
+        <button id="btn-mode-advanced" type="button" data-target-mode="advanced">Avançado</button>
+      </div>
+      <div id="mode-switch-error" class="alert-box err" hidden></div>
+      <p class="muted">Trocar de modo salva o trabalho atual (drafts e planejamento) e muda apenas o modo de produção: briefing, cenas, preset e histórico são preservados. Proposta criativa não aceita continua estagiada no histórico do trabalho; edição não salva do Criativo IA não é aplicada ao trocar.</p>
+    </section>
+
     <section id="sec-creative" hidden>
       <h2>Criativo IA — proposta criativa</h2>
       <p class="muted" id="creative-status">Verificando disponibilidade da IA nesta estação…</p>
@@ -1131,6 +1143,7 @@
   <script src="/static/guided.js"></script>
   <script src="/static/creative.js"></script>
   <script src="/static/advanced.js"></script>
+  <script src="/static/mode-switch.js"></script>
   <!-- ASTRYX_FRONTEND_ASSETS -->
 </body>
 </html>

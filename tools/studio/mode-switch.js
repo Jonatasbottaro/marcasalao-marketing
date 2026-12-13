@@ -1,0 +1,168 @@
+// Integracao dos modos (HF-FIRST-05): troca de productionMode no mesmo trabalho.
+//
+// Um unico modelo de trabalho, tres experiencias: trocar de modo salva o
+// draft atual pelo fluxo existente (saveWork) e muda SOMENTE o campo
+// productionMode via salvamento parcial (/api/works/save), que o servidor
+// valida (inclusive o gate do Criativo IA). Briefing, cenas, preset,
+// historico de sugestoes e drafts nao sao convertidos nem perdidos.
+// A protecao usa a chave estavel de origem (id|projeto|tenantId): resposta
+// pos-troca so e aplicada se o trabalho ativo ainda e o mesmo da origem.
+(function () {
+  'use strict';
+
+  const MODE_LABELS = {
+    guided: 'Guiado',
+    'ai-creative': 'Criativo IA',
+    advanced: 'Avançado',
+  };
+
+  let switching = false;
+  let creativeAvailable = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function activeWork() {
+    return (typeof currentWork !== 'undefined' && currentWork) ? currentWork : null;
+  }
+
+  function originKeyOf(work) {
+    if (!work) return '';
+    return [work.id || '', work.project || '', work.tenantId || ''].join('|');
+  }
+
+  function showError(message) {
+    const box = $('mode-switch-error');
+    if (!box) return;
+    box.hidden = !message;
+    box.textContent = message || '';
+  }
+
+  async function apiJson(path, options) {
+    const res = await fetch(path, Object.assign(
+      { headers: { 'Content-Type': 'application/json' } }, options || {}));
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.message || data.error || ('HTTP ' + res.status));
+      err.code = data.code || null;
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function creativeBusy() {
+    const btn = $('btn-creative-generate');
+    return Boolean(btn && /Gerando/i.test(btn.textContent || ''));
+  }
+
+  async function refreshCreativeAvailability(work) {
+    try {
+      const data = await apiJson('/api/creative/status?workId=' + encodeURIComponent(work.id));
+      creativeAvailable = Boolean(data.available);
+    } catch (err) {
+      creativeAvailable = false;
+    }
+  }
+
+  function renderModeButtons(work) {
+    const current = work.productionMode || 'advanced';
+    const info = $('mode-switch-current');
+    if (info) {
+      info.textContent = 'Trabalho ' + (work.name || work.id) + ' · modo atual: ' +
+        (MODE_LABELS[current] || current) + ' (' + current + ')' +
+        (current === 'ai-creative' && creativeAvailable === false
+          ? ' — o Criativo IA não está disponível nesta estação para este projeto; os demais modos seguem funcionais.'
+          : '');
+    }
+    document.querySelectorAll('#sec-mode-switch [data-target-mode]').forEach((btn) => {
+      const target = btn.getAttribute('data-target-mode');
+      const isCurrent = target === current;
+      btn.disabled = switching || isCurrent ||
+        (target === 'ai-creative' && creativeAvailable === false);
+      btn.textContent = (MODE_LABELS[target] || target) + (isCurrent ? ' (atual)' : '');
+      btn.title = target === 'ai-creative' && creativeAvailable === false
+        ? 'Criativo IA indisponível: configure uma Conexão de texto para o projeto (aba Conexões) ou STUDIO_LLM_* nesta estação.'
+        : '';
+    });
+  }
+
+  window.renderModeSwitch = function renderModeSwitch() {
+    const section = $('sec-mode-switch');
+    if (!section) return;
+    const work = activeWork();
+    if (!work) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    renderModeButtons(work);
+    refreshCreativeAvailability(work).then(() => {
+      if (activeWork() && originKeyOf(activeWork()) === originKeyOf(work)) {
+        renderModeButtons(activeWork());
+      }
+    }).catch(() => {});
+  };
+
+  async function switchProductionMode(target) {
+    const work = activeWork();
+    if (!work || switching) return;
+    const current = work.productionMode || 'advanced';
+    if (target === current) return;
+    if (creativeBusy()) {
+      showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
+      return;
+    }
+    const originId = work.id;
+    const originKey = originKeyOf(work);
+    switching = true;
+    showError('');
+    renderModeButtons(work);
+    try {
+      // 1) Persiste o estado atual pelos fluxos existentes (drafts do editor).
+      if (typeof saveWork === 'function') await saveWork(true);
+      if (!activeWork() || originKeyOf(activeWork()) !== originKey) return; // trocou de trabalho no meio: nao toca no novo
+      // 2) Troca somente o productionMode (servidor valida inclusive o gate IA).
+      const data = await apiJson('/api/works/save', {
+        method: 'POST',
+        body: JSON.stringify({ workId: originId, productionMode: target }),
+      });
+      if (!activeWork() || originKeyOf(activeWork()) !== originKey) return;
+      if (data && data.work) activeWork().productionMode = data.work.productionMode || target;
+      else activeWork().productionMode = target;
+      document.dispatchEvent(new CustomEvent('studio:production-mode-changed', {
+        detail: { workId: originId, mode: target },
+      }));
+      if (typeof window.renderGuidedMode === 'function') window.renderGuidedMode();
+      if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
+      if (typeof window.renderModeSwitch === 'function') window.renderModeSwitch();
+      if (typeof renderActiveWorkBar === 'function') renderActiveWorkBar();
+    } catch (err) {
+      if (activeWork() && originKeyOf(activeWork()) === originKey) {
+        showError('Não foi possível trocar para ' + (MODE_LABELS[target] || target) + ': ' + err.message +
+          ' O modo atual foi preservado.');
+      }
+    } finally {
+      switching = false;
+      const now = activeWork();
+      if (now) renderModeButtons(now);
+    }
+  }
+
+  function bind() {
+    document.querySelectorAll('#sec-mode-switch [data-target-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchProductionMode(btn.getAttribute('data-target-mode')).catch(() => {});
+      });
+    });
+    const planning = $('mode-planning');
+    if (planning && window.MutationObserver) {
+      new MutationObserver(() => {
+        if (!planning.hidden) window.renderModeSwitch();
+      }).observe(planning, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    window.renderModeSwitch();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();

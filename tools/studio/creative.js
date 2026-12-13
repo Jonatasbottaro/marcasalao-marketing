@@ -592,6 +592,10 @@
     refreshStatus();
   }
 
+  // HF-FIRST-05: a troca de modo (mode-switch.js) muda productionMode no
+  // mesmo trabalho; a secao criativa precisa reavaliar visibilidade.
+  document.addEventListener('studio:production-mode-changed', () => { refreshStatus(); });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
