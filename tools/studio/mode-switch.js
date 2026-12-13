@@ -131,6 +131,22 @@
       if (obj && obj.value !== (s.objective || '')) return true;
       if (desc && desc.value !== (s.requiredMediaDescriptor || '')) return true;
     }
+    // Listas estruturais do planejamento (contagens DOM x persistido):
+    const count = (sel) => document.querySelectorAll(sel).length;
+    if (count('#p-questions-list [data-q-index]') !== (p.questions || []).length) return true;
+    if (count('#p-claims-list [data-c-index]') !== (p.claims || []).length) return true;
+    const creative = p.creative || {};
+    if (count('#p-cards-list [data-card-index]') !== (creative.carouselCards || []).length) return true;
+    if (count('#p-motion-suggestions-list [data-ms-index]') !== (creative.motionSuggestions || []).length) return true;
+    const copies = creative.channelCopies || {};
+    for (const card of document.querySelectorAll('#p-channels-list [data-p-channel-id]')) {
+      const pid = card.getAttribute('data-p-channel-id');
+      const entry = copies[pid] || {};
+      for (const f of card.querySelectorAll('[data-pch-field]')) {
+        const key = f.getAttribute('data-pch-field');
+        if (f.value !== (entry[key] || '')) return true;
+      }
+    }
     return false;
   }
 
@@ -281,11 +297,11 @@
     if (planning) {
       const markDirty = (ev) => {
         const t = ev.target;
-        // Apenas edicoes dos editores do Planejamento contam como pendentes:
-        // o painel avancado edita o DRAFT (salvo pela propria troca) e o
-        // guiado e somente-leitura de estado.
-        if (t && (t.closest('#sec-mode-switch') || t.closest('#sec-creative') ||
-                  t.closest('#sec-advanced') || t.closest('#sec-guided'))) return;
+        // Apenas edicoes das Etapas 1/2 do Planejamento contam como pendentes:
+        // modos de preenchimento, checkboxes de aplicacao (Etapa 3), painel
+        // avancado (edita o DRAFT, salvo pela propria troca), guiado
+        // (somente leitura) e Criativo IA sao transientes ou de outro fluxo.
+        if (!t || !(t.closest('#p-stage1-section') || t.closest('#p-stage2-section'))) return;
         eventDirty = true;
         renderPendingHint();
       };

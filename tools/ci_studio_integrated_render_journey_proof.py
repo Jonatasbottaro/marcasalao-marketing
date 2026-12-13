@@ -439,12 +439,17 @@ def main(port):
     os.environ['STUDIO_LLM_MODEL'] = 'stub-integrated-1'
     os.environ['STUDIO_LLM_TIMEOUT_SEC'] = '30'
     base = f'http://127.0.0.1:{port}'
-    httpd, studio = video_studio.make_server(ROOT, port)
-    for _proj in ('platform/examples/projects/marca-salao-social.project.json',
-                  'platform/examples/projects/multitrack-hub-social.project.json'):
-        _avail = studio_creative.availability(studio, project=_proj)
-        assert _avail['source'] != 'connection', (
-            f'isolamento falhou: { _proj} resolveria para Conexao salva ({_avail})') 
+    try:
+        httpd, studio = video_studio.make_server(ROOT, port)
+        for _proj in ('platform/examples/projects/marca-salao-social.project.json',
+                      'platform/examples/projects/multitrack-hub-social.project.json'):
+            _avail = studio_creative.availability(studio, project=_proj)
+            assert _avail['source'] != 'connection', (
+                f'isolamento falhou: { _proj} resolveria para Conexao salva ({_avail})')
+    except Exception:
+        _restore_saved_connections(ROOT, _saved_conn_raw)
+        stub.shutdown()
+        raise
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as pw:

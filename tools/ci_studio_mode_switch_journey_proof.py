@@ -25,6 +25,7 @@ TOOLS = os.path.join(ROOT, 'tools')
 if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 
+import studio_creative  # noqa: E402
 import video_studio  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -223,7 +224,16 @@ def main(port):
     os.environ['STUDIO_LLM_MODEL'] = 'stub-modes-1'
     os.environ['STUDIO_LLM_TIMEOUT_SEC'] = '30'
     base = f'http://127.0.0.1:{port}'
-    httpd, studio = video_studio.make_server(ROOT, port)
+    try:
+        httpd, studio = video_studio.make_server(ROOT, port)
+        _avail = studio_creative.availability(
+            studio, project='platform/examples/projects/marca-salao-social.project.json')
+        assert _avail['source'] != 'connection', (
+            f'isolamento falhou: projeto resolveria para Conexao salva ({_avail})')
+    except Exception:
+        _restore_saved_connections(ROOT, _saved_conn_raw)
+        stub.shutdown()
+        raise
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as pw:
