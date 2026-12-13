@@ -73,10 +73,12 @@
   // no DOM do planejamento que nao foram salvas seriam perdidas ao recarregar
   // ou trocar de trabalho — a troca e bloqueada com instrucao explicita em
   // vez de salvar implicitamente (semantica aprovada preservada).
-  function planningPending() {
-    const ov = window.planningOverview;
-    if (!ov || !ov.planning) return false;
-    const p = ov.planning;
+  // A comparacao e contra o planejamento PERSISTIDO buscado do servidor na
+  // hora da troca: window.planningOverview e mutavel localmente
+  // (syncPlanningFromDOM copia o DOM para ele antes de salvar), logo nao
+  // serve como baseline confiavel (finding P2 da revisao 05F).
+  function pendingAgainst(p) {
+    if (!p) return false;
     const val = (id) => { const el = $(id); return el ? (el.value || '') : null; };
     const b = p.briefing || {};
     const ext = p.briefingExtended || {};
@@ -116,6 +118,16 @@
       if (idEl && idEl.value !== (s.id || '')) return true;
     }
     return false;
+  }
+
+  function planningPending() {
+    const ov = window.planningOverview;
+    return pendingAgainst(ov && ov.planning);
+  }
+
+  async function planningPendingFresh(workId) {
+    const data = await apiJson('/api/works/planning?id=' + encodeURIComponent(workId));
+    return pendingAgainst(data && data.planning);
   }
 
   function renderPendingHint() {
@@ -172,7 +184,16 @@
       showError('Aguarde a geração da proposta criativa concluir antes de trocar de modo — nada foi trocado.');
       return;
     }
-    if (planningPending()) {
+    let pending;
+    try {
+      pending = await planningPendingFresh(work.id);
+    } catch (err) {
+      showError('Não foi possível conferir o planejamento salvo antes de trocar de modo: ' + err.message +
+        ' Nada foi trocado; tente novamente.');
+      return;
+    }
+    if (!activeWork() || originKeyOf(activeWork()) !== originKeyOf(work)) return;
+    if (pending) {
       showError('Há alterações no Planejamento ainda não salvas. Salve o planejamento ' +
         '(Salvar Etapa 1/2 ou Salvar planejamento) antes de trocar de modo — ' +
         'a troca não descarta nada, mas recarregar ou trocar de trabalho perderia essas edições. Nada foi trocado.');

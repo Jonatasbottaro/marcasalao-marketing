@@ -28,8 +28,24 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
-MAIN_ROOT = os.path.realpath(os.path.join(ROOT, '..', '..', '..'))
 TOOLS = os.path.join(ROOT, 'tools')
+
+
+def principal_root(start):
+    """Raiz do checkout principal via --git-common-dir (correta em checkout
+    normal e em worktree, sem assumir profundidade de diretorio)."""
+    git = shutil.which('git') or 'git'
+    try:
+        common = _subprocess.run([git, '-C', start, 'rev-parse', '--git-common-dir'],
+                                  capture_output=True, text=True, timeout=60, check=True).stdout.strip()
+        common_path = common if os.path.isabs(common) else os.path.join(start, common)
+        main = os.path.dirname(os.path.realpath(common_path))
+        return main if os.path.isdir(main) else start
+    except Exception:
+        return start
+
+
+MAIN_ROOT = principal_root(ROOT)
 if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 
@@ -38,7 +54,9 @@ import video_studio  # noqa: E402
 from ci_studio_advanced_journey_proof import verify_manifest_hashes  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-ARCH = os.path.join(MAIN_ROOT, '.workspace', 'archives', 'hf05f')
+ARCH = os.path.join(MAIN_ROOT, '.workspace', 'logs', 'hf05f', 'evidence')
+assert os.path.commonpath([os.path.realpath(ARCH), os.path.realpath(MAIN_ROOT)]) == os.path.realpath(MAIN_ROOT), \
+    f'evidence fora da raiz autorizada: {ARCH}'
 report = []
 created = []
 
@@ -55,10 +73,13 @@ def http_open(base, wid):
 
 
 class _StubHandler(BaseHTTPRequestHandler):
+    seen = 0
+
     def log_message(self, *a):
         pass
 
     def do_POST(self):
+        type(self).seen += 1
         length = int(self.headers.get('Content-Length') or 0)
         raw = self.rfile.read(length).decode('utf-8', 'replace')
         try:
@@ -293,6 +314,7 @@ def leg_r1(page, base):
         # Corrida conhecida do refreshStatus: reativar o Planejamento reavalia a secao.
         page.click('#mode-planning-btn')
         page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
+    assert _StubHandler.seen >= 1, 'stub nao foi acionado: provedor real pode ter sido usado (isolamento falhou)'
     with page.expect_response(lambda r: '/api/works/creative/accept' in r.url and r.status == 200, timeout=60000):
         page.click('#btn-creative-accept')
     page.wait_for_timeout(1200)
@@ -374,7 +396,38 @@ def leg_r2(page, base):
                                  forbidden=('Marca Salão', 'agendamento'))
 
 
+def _isolate_saved_connections(root):
+    """Remove seleções de Conexões durante a prova (restore no finally).
+
+    `studio_creative.resolve_config` prioriza a Conexão selecionada do
+    projeto sobre o legado por ambiente — sem isto, uma estação com Conexão
+    real configurada faria chamadas reais em vez do stub (finding P1 05F).
+    """
+    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
+    if not os.path.isfile(path):
+        return None
+    raw = open(path, 'rb').read()
+    try:
+        doc = json.loads(raw.decode('utf-8'))
+    except Exception:
+        return raw
+    if doc.get('selections'):
+        doc['selections'] = {}
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=1)
+    return raw
+
+
+def _restore_saved_connections(root, raw):
+    if not raw:
+        return
+    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
+    with open(path, 'wb') as fh:
+        fh.write(raw)
+
+
 def main(port):
+    _saved_conn_raw = _isolate_saved_connections(ROOT)
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
@@ -416,6 +469,7 @@ def main(port):
         except OSError:
             pass
         stub.shutdown()
+        _restore_saved_connections(ROOT, _saved_conn_raw)
         for wid in created:
             shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
 

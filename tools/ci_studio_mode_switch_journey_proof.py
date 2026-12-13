@@ -59,10 +59,13 @@ def http_open(base, work_id):
 
 
 class _StubHandler(BaseHTTPRequestHandler):
+    seen = 0
+
     def log_message(self, *a):
         pass
 
     def do_POST(self):
+        type(self).seen += 1
         length = int(self.headers.get('Content-Length') or 0)
         raw = self.rfile.read(length).decode('utf-8', 'replace')
         try:
@@ -181,8 +184,35 @@ def switch_mode(page, target):
     note('troca', f'modo ativo apos troca: {page.locator("#mode-switch-current").inner_text()[:120]}')
 
 
+def _isolate_saved_connections(root):
+    """Remove seleções de Conexões durante a prova (restore no finally):
+    a Conexão selecionada tem precedência sobre o stub por ambiente."""
+    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
+    if not os.path.isfile(path):
+        return None
+    raw = open(path, 'rb').read()
+    try:
+        doc = json.loads(raw.decode('utf-8'))
+    except Exception:
+        return raw
+    if doc.get('selections'):
+        doc['selections'] = {}
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=1)
+    return raw
+
+
+def _restore_saved_connections(root, raw):
+    if not raw:
+        return
+    path = os.path.join(root, '.workspace', 'studio', 'connections.json')
+    with open(path, 'wb') as fh:
+        fh.write(raw)
+
+
 def main(port):
     global OBJECTIVE
+    _saved_conn_raw = _isolate_saved_connections(ROOT)
     stub = ThreadingHTTPServer(('127.0.0.1', 0), _StubHandler)
     stub_port = stub.server_address[1]
     threading.Thread(target=stub.serve_forever, daemon=True).start()
@@ -268,6 +298,7 @@ def main(port):
             page.fill('#creative-instruction', 'Video vertical apresentando o agendamento online.')
             page.click('#btn-creative-generate')
             page.wait_for_selector('#creative-proposal', state='visible', timeout=60000)
+            assert _StubHandler.seen >= 1, 'stub nao foi acionado: provedor real pode ter sido usado (isolamento falhou)'
             page.fill('#creative-f-hook', 'Hook nao salvo HF05')
             page.wait_for_function("""() => {
                 const b = document.getElementById('btn-creative-accept');
@@ -383,6 +414,7 @@ def main(port):
         except OSError:
             pass
         stub.shutdown()
+        _restore_saved_connections(ROOT, _saved_conn_raw)
         for wid in created:
             shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
 
