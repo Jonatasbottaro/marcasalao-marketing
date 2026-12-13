@@ -13,6 +13,23 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-05G — Finalização técnica definitiva (13/12/2026)
+
+Relatórios: [HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md](../hyperframes-criativo/HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md)
+e [HF-FIRST-05G-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05G-MATRIZ-DE-ACEITE.md)
+(cobertura **94/98 = 95,9%**; sem FAIL de funcionalidade).
+
+- **Política central de IA:** `external|offline|stub-only` + orçamento
+  atômico persistente no transporte; testes/provas com orçamento zero e
+  stores temporários exclusivos — **zero chamadas reais** na missão.
+- **Multitrack HyperFrames:** `frame.md` do tenant criado dos tokens reais;
+  prontidão validada por conteúdo; R1 homologada (hashes 2/2, manifesto×fila).
+- **12/12 transições**, concorrência entre sessões com guarda de versão
+  otimista, Firefox/WebKit automatizados, baseline de desempenho medida e
+  launcher Windows (`INICIAR-MARCA-SALAO.cmd`) validado ponta a ponta.
+- Pendência histórica B06.3 (7 chamadas extras da 05F) permanece registrada
+  como FAIL de processo na matriz — não apagada.
+
 ## HF-FIRST-05F — Homologação operacional definitiva (13/12/2026)
 
 Relatórios: [HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md)
