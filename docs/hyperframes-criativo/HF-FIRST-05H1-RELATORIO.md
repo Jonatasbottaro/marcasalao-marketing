@@ -127,3 +127,10 @@ Firefox e WebKit (R01–R11, C, P, V) no código final, `node --check`,
 `git diff --check` e secret scan limpos. Zero chamadas reais de IA, zero
 renders, candidatos A/B preservados. Permanece NOT RUN: zoom (B49.2),
 dispositivo físico (B30.4), aceite real (B06.2) e B24.3.
+
+**Integração:** PR #72 mesclada em 14/12/2026 (merge commit `c95f5394` sobre
+`9610a16c`, CI 10/10 no SHA exato com um rerun Astryx por flake de
+infraestrutura), após revisão pré-merge e correções 05H.1R aprovadas nesta
+missão de fechamento. Pós-merge na `main`: readiness `ready=true`, doctor
+0 erros, dirigidos verdes, candidatos A/B íntegros; projeto pronto para a
+avaliação humana dos vídeos A/B (nenhuma campanha iniciada).

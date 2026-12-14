@@ -4,9 +4,9 @@
 
 - **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
   [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
-  Base `main` `ef5b6237` (PR #71 integrada); trabalho da 05H.1 na branch
-  `fix/hf-first-05h1-recovery-visual` (worktree `.workspace/worktrees/hf05h1`),
-  **sem merge** — revisão e integração são decisão do titular.
+  **PR #72 integrada** (merge `c95f5394`); branch/worktree
+  `fix/hf-first-05h1-recovery-visual` preservadas. Próxima etapa possível:
+  avaliação humana dos candidatos A/B do lab (sem campanha iniciada).
 - **Recuperação de rascunho:** registros locais por trabalho **e por aba**
   (`<trabalho>:<tabId>`); a oferta compara conteúdo com o persistido (inclusive
   mesma base) e, se o servidor avançou, o salvamento bate na guarda otimista

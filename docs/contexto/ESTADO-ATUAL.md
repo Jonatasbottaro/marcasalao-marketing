@@ -28,8 +28,8 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   do doctor. Zero chamadas reais de IA; lab 06A com candidatas A/B
   renderizadas (hashes 2/2) e C planejada, evidências **locais não
   versionadas** em `.workspace/creative-lab/hf06a/`.
-- **HF-FIRST-05H.1** (branch `fix/hf-first-05h1-recovery-visual`, PR em
-  preparação, **sem merge**): corrige a recuperação de rascunho (oferta por
+- **HF-FIRST-05H.1 integrada pela PR #72** (merge `c95f5394`, base funcional
+  `9610a16c`): corrige a recuperação de rascunho (oferta por
   conteúdo, registros por aba, conflito de servidor explícito), adiciona a
   tela de comparação de candidatas no Studio e homologa em navegador
   (Chromium/Firefox/WebKit) recuperação R01–R11, comparação, pré-render e
