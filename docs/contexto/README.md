@@ -2,6 +2,20 @@
 
 Este diretório é o ponto de entrada para continuar o trabalho entre computadores, Codex e outros agentes. O objetivo é recuperar fatos do repositório sem depender de uma conversa anterior.
 
+## Estado vigente (fonte principal — ler primeiro)
+
+Verificado em 14/12/2026 (`main` `ef5b6237`, PR #71 integrada):
+
+| Assunto | Fonte de verdade |
+|---|---|
+| Estado atual do projeto / SHA de referência | **Topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (seções abaixo são histórico preservado) |
+| Como retomar agora | **Topo vigente de [HANDOFF.md](HANDOFF.md)** |
+| Próxima ação | **Topo vigente de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** |
+| Missão mais recente | [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md) (revisão/provas) sobre [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md) + [HF-FIRST-06A-LABORATORIO-CRIATIVO.md](../hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md); aceite em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) |
+| Operação diária do Studio | [guia-painel-video-studio.md](../guia-painel-video-studio.md) (§ Operação profissional 05H/05H.1) |
+| Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B do lab) e `.workspace/logs/hf05h1/` (capturas/provas) — **locais por estação, não sincronizam**; hashes conferem nos registros ao lado dos arquivos |
+| Decisões ainda necessárias do titular | Revisão/merge da PR da HF-FIRST-05H.1; aprovação comercial para qualquer campanha (HF-FIRST-06); dispositivo físico para teste em aparelho real |
+
 ## Ordem de leitura
 
 0. [../README.md](../README.md): **ponto de entrada central** da documentação, com mapa do

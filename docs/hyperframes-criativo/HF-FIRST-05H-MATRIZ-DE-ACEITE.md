@@ -4,6 +4,9 @@ Preserva integralmente os 98 critérios da matriz 2.0 da HF-FIRST-05G (texto
 abaixo, com os estados então registrados) e adiciona B36–B54 desta missão.
 **B06.3 permanece FAIL histórico** (incidente F04 de consumo) — não apagado
 nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
+Atualização HF-FIRST-05H.1 (14/12/2026): somente B39.3, B43.2, B44.2 e B49.1
+reclassificados, com a evidência de navegador descrita no relatório da 05H.1;
+cobertura recalculada ao final.
 
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 
@@ -128,7 +131,7 @@ nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
 |---|---|---|
 | B39.1 | Rascunho não salvo fica só no navegador (localStorage), nunca aplicado automaticamente ao abrir versão mais nova | PASS |
 | B39.2 | Ações explícitas Recuperar / Manter atual / Descartar; salvamento com sucesso limpa o pendente | PASS |
-| B39.3 | Prova dedicada em navegador do aviso e das três ações | NOT RUN |
+| B39.3 | Prova dedicada em navegador do aviso e das três ações | PASS (05H.1: R01–R07 em Chromium/Firefox/WebKit) |
 
 ### B40 — Histórico de versões e restauração
 | ID | Critério | Estado |
@@ -153,13 +156,13 @@ nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
 | ID | Critério | Estado |
 |---|---|---|
 | B43.1 | Comparação somente leitura via API (`/api/works/compare`) com metadados, resumo de entrega e avaliação salva; `evaluationIsCommercialApproval=false` | PASS |
-| B43.2 | Tela dedicada de comparação dentro do Studio | NOT RUN |
+| B43.2 | Tela dedicada de comparação dentro do Studio | PASS (05H.1: aba “Comparar candidatas” + prova C) |
 
 ### B44 — Checklist pré-render consolidado
 | ID | Critério | Estado |
 |---|---|---|
 | B44.1 | Checklist APROVADO/ATENÇÃO/BLOQUEADO (marca/motor, cenas, duração, mídias, perfis, modo clean, duplicidade ativa) com destinos | PASS |
-| B44.2 | Prova dedicada em navegador do botão “Pré-render” | NOT RUN |
+| B44.2 | Prova dedicada em navegador do botão “Pré-render” | PASS (05H.1: prova P, incl. falha de API) |
 
 ### B45 — Desempenho e memória
 | ID | Critério | Estado |
@@ -189,7 +192,7 @@ nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
 ### B49 — Passagem visual Astryx
 | ID | Critério | Estado |
 |---|---|---|
-| B49.1 | Varredura visual 360–1920 px e estados de zoom nos modos do Studio | NOT RUN |
+| B49.1 | Varredura visual 360–1920 px e estados de zoom nos modos do Studio | PASS (05H.1 automatizado: 9 viewports × 3 navegadores, overflow 0; zoom do navegador não exercitado como eixo separado — dispositivo físico segue NOT RUN em B30.4) |
 
 ### B50 — Laboratório: candidata A (R1)
 | ID | Critério | Estado |
@@ -222,8 +225,8 @@ nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
 ## Cobertura
 
 - Herdados da 2.0 (98): PASS 94 · FAIL 1 (B06.3 histórico) · BLOCKED 0 · NOT RUN 3 (B06.2, B24.3, B30.4).
-- Novos desta missão (B36–B54, 43 critérios): PASS 39 · NOT RUN 4 (B39.3, B43.2, B44.2, B49.1).
-- **Total: 133 PASS / 141 critérios = 94,3%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 7). Os NOT RUN são provas de navegador/visual nomeadas — nunca contados como aprovação; o restante da cobertura histórica permanece conforme registrado na 2.0.
+- Novos desta missão (B36–B54, 43 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit).
+- **Total: 137 PASS / 141 critérios = 97,2%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 3: B06.2, B24.3, B30.4). NOT RUN nunca conta como aprovação; nenhum outro critério foi reclassificado.
 - Técnica (B01–B16 + B25–B29 + B34 = 69): 67/69 = **97,1%**.
 - Operacional (B17–B22 + B30–B33 = 22): 21/22 = **95,5%**.
 - Governança (B23 + B35 = 4): 4/4 = **100%** (com a ressalva de cota do revisor registrada em B23.2).

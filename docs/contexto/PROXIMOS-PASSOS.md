@@ -9,6 +9,18 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-05H.1 — Fila após a revisão e as provas finais (14/12/2026)
+
+Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
+
+1. **Revisão da PR da HF-FIRST-05H.1** pelo titular; merge só com autorização
+   expressa posterior (esta missão não mescla).
+2. **HF-FIRST-06 (primeira campanha):** depende de aprovação comercial do
+   titular — tema, marca(s) e verba; produção pelo fluxo homologado.
+   Candidatos A/B do lab são experimentos técnicos locais, não campanhas.
+3. Opcional: roteiro de teste em dispositivo físico (Android/iPhone) quando
+   houver aparelho disponível (B30.4 segue NOT RUN por ambiente).
+
 ## HF-FIRST-05G — Fila após a finalização técnica (13/12/2026)
 
 Relatório: [HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md](../hyperframes-criativo/HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md).

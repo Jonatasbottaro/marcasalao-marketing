@@ -206,4 +206,6 @@ para proteger — a restauração de arquivos alterados não foi exercitada a pa
 14. **Rascunho não salvo:** se a página fechar com alterações não salvas, ao reabrir aparecerá um aviso com **Recuperar / Manter atual / Descartar** — nada é aplicado sozinho; salvar limpa o aviso.
 15. **Versões:** botão “Versões” na barra do trabalho lista os snapshots de cada salvamento; “Restaurar como nova versão” nunca apaga o histórico.
 16. **Antes de renderizar:** botão “Pré-render” mostra o checklist APROVADO/ATENÇÃO/BLOQUEADO (mídias ausentes bloqueiam).
+17. **Recuperação (05H.1):** o rascunho não salvo é guardado por trabalho **e por aba**; o aviso aparece quando o conteúdo difere do salvo — inclusive na mesma versão. Se o servidor avançou, o aviso diz isso e salvar bate no conflito (409) em vez de sobrescrever. Registro corrompido aparece com recuperação desabilitada.
+18. **Comparar candidatas (05H.1):** aba “Comparar candidatas” — duas produções da mesma marca lado a lado (vídeo confinado ao workspace com hash do manifesto, metadados e narração). Marcar preferência é revisão interna, **não** aprovação comercial.
 
