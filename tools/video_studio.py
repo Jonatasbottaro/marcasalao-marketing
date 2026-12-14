@@ -2537,6 +2537,83 @@ class Studio:
         atomic_write_json(self.confine_workspace(paths['workFile']), work)
         return {'workId': work_id, 'evaluation': work['labEvaluation']}
 
+    def _latest_delivery_manifest(self, work):
+        paths = work.get('paths') or {}
+        roots = [paths.get('hyperframesDeliveryDir'), paths.get('videoDeliveryDir'), paths.get('motionDeliveryDir')]
+        found = []
+        for root_rel in roots:
+            if not root_rel:
+                continue
+            try:
+                root_abs = self.confine_workspace(root_rel)
+            except Exception:
+                continue
+            if not os.path.isdir(render_local.fs_path(root_abs)):
+                continue
+            for dirpath, _dirs, files in os.walk(render_local.fs_path(root_abs)):
+                if 'delivery-manifest.json' in files:
+                    found.append(os.path.join(dirpath, 'delivery-manifest.json'))
+        if not found:
+            return None, None
+        manifest_path = sorted(found, key=lambda p: os.path.getmtime(p))[-1]
+        try:
+            with open(render_local.fs_path(manifest_path), 'r', encoding='utf-8') as handle:
+                return manifest_path, json.load(handle)
+        except (OSError, ValueError):
+            return manifest_path, None
+
+    def compare_delivery_info(self, work):
+        """Metadados da entrega mais recente para a comparacao (HF-FIRST-05H.1).
+
+        Le apenas manifestos/artefatos confinados ao workspace; nunca aceita
+        caminho vindo do navegador."""
+        info = {'hasDelivery': False, 'manifestValid': False, 'profileId': None,
+                'width': None, 'height': None, 'duration': None, 'narration': None}
+        manifest_path, manifest = self._latest_delivery_manifest(work)
+        if manifest_path is None:
+            return info
+        if not isinstance(manifest, dict):
+            info['manifestFound'] = True
+            return info
+        info['manifestValid'] = True
+        artifacts = manifest.get('artifacts') or {}
+        video = artifacts.get('video') or {}
+        probe = video.get('ffprobe') or {}
+        info['profileId'] = manifest.get('profileId')
+        info['width'] = probe.get('width')
+        info['height'] = probe.get('height')
+        info['duration'] = probe.get('duration')
+        info['hasDelivery'] = bool(video.get('path'))
+        narration = artifacts.get('narration') or {}
+        if narration.get('path'):
+            try:
+                target = self.confine_workspace(narration['path'])
+                if os.path.isfile(render_local.fs_path(target)):
+                    with open(render_local.fs_path(target), 'r', encoding='utf-8', errors='replace') as handle:
+                        info['narration'] = handle.read(20000)
+            except Exception:
+                info['narration'] = None
+        return info
+
+    def verified_compare_video_path(self, work_id):
+        """Caminho do MP4 da entrega mais recente, confinado e com sha conferido."""
+        work = self.open_work_light(work_id)
+        manifest_path, manifest = self._latest_delivery_manifest(work)
+        if not isinstance(manifest, dict):
+            raise ValueError('entrega nao encontrada ou manifesto invalido para este trabalho')
+        video = (manifest.get('artifacts') or {}).get('video') or {}
+        if not video.get('path'):
+            raise ValueError('manifesto sem artefato de video')
+        target = self.confine_workspace(video['path'])
+        if not os.path.isfile(render_local.fs_path(target)):
+            raise ValueError('arquivo de video ausente')
+        expected = str(video.get('sha256') or '').lower()
+        if expected:
+            digest = hashlib.sha256(open(render_local.fs_path(target), 'rb').read()).hexdigest()
+            if digest != expected:
+                raise ValueError('sha256 do video diverge do manifesto')
+        return target
+
     def compare_works(self, work_ids):
         """Comparacao lado a lado (somente leitura) de candidatas/variantes."""
         by_id = {}
@@ -2565,9 +2642,12 @@ class Studio:
                 'summary': work.get('summary'),
                 'evaluation': work.get('labEvaluation') or {'preferred': False, 'scores': {}, 'notes': ''},
                 'versionCount': len(versions),
+                'delivery': self.compare_delivery_info(work),
             })
+        tenants = {c.get('tenantId') for c in candidates if c.get('found') and c.get('tenantId')}
         return {
             'candidates': candidates,
+            'crossTenant': len(tenants) > 1,
             'evaluationIsCommercialApproval': False,
         }
 
@@ -4118,6 +4198,13 @@ class StudioHandler(BaseHTTPRequestHandler):
             elif path == '/api/works/compare':
                 ids = [item for item in (query.get('ids', [''])[0] or '').split(',') if item.strip()]
                 self.send_json(200, {'ok': True, **studio.compare_works(ids)})
+            elif path == '/api/works/compare/video':
+                try:
+                    target = studio.verified_compare_video_path(query.get('workId', [''])[0])
+                except Exception as exc:
+                    self.send_error_json(404, str(exc))
+                    return
+                self.serve_file_ranges(target)
             elif path == '/api/queue':
                 self.send_json(200, {'ok': True, **studio.queue.list_queue(
                     status=query.get('status', [None])[0],

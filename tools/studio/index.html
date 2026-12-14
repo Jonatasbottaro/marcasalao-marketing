@@ -74,6 +74,7 @@
       <button id="mode-review-btn" class="mode-btn">Revisão &amp; Entrega</button>
       <button id="mode-queue-btn" class="mode-btn">Fila de Produção <span id="queue-nav-badge" class="badge muted" hidden>0</span></button>
       <button id="mode-connections-btn" class="mode-btn">Conexões</button>
+      <button id="mode-compare-btn" class="mode-btn">Comparar candidatas</button>
     </nav>
   </header>
 
@@ -1125,6 +1126,25 @@
           <tbody></tbody>
         </table>
       </div>
+    </section>
+  </div>
+
+  <!-- ================= Comparar candidatas (HF-FIRST-05H.1) ================= -->
+  <div id="mode-compare" hidden>
+    <section>
+      <h2>Comparar candidatas</h2>
+      <p class="muted">Duas produções da <strong>mesma marca</strong>, lado a lado: vídeo entregue, metadados e narração. A avaliação salva aqui é preferência interna de revisão — <strong>não é aprovação comercial nem autorização de publicação</strong>.</p>
+      <div class="row">
+        <label>Candidata A
+          <select id="compare-select-a"></select>
+        </label>
+        <label>Candidata B
+          <select id="compare-select-b"></select>
+        </label>
+        <button id="btn-compare-run" class="secondary">Comparar</button>
+      </div>
+      <div id="compare-feedback" class="muted"></div>
+      <div id="compare-results" class="compare-grid"></div>
     </section>
   </div>
 

@@ -118,6 +118,9 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual(len(compared['candidates']), 3)
         self.assertFalse(compared['candidates'][2]['found'])
         self.assertTrue(compared['candidates'][0]['evaluation']['preferred'])
+        self.assertIn('delivery', compared['candidates'][0])
+        self.assertFalse(compared['candidates'][0]['delivery']['hasDelivery'])
+        self.assertFalse(compared['crossTenant'])
 
     def test_preflight_check_clean_work(self):
         wid, _ = self._seed(f'ops-pre-{os.getpid()}', 'Preflight')
