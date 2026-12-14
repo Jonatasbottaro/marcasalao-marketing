@@ -948,6 +948,42 @@ class Studio:
     def check_readiness(self):
         return check_readiness(self.root)
 
+    def health_center(self):
+        """Centro de saude local (HF-FIRST-05H Fase N): agrega readiness,
+        HyperFrames, politica de IA, fila e inventario — sem sondas externas
+        e sem expor segredos."""
+        checks = []
+
+        def add(code, label, status, detail):
+            checks.append({'code': code, 'label': label, 'status': status, 'detail': detail})
+
+        readiness = self.check_readiness()
+        add('readiness', 'Prontidão do ambiente', 'ok' if readiness.get('ready') else 'erro',
+            'ambiente pronto' if readiness.get('ready') else 'requisitos obrigatórios ausentes (ver detalhes de prontidão)')
+        hf = self.hyperframes_readiness()
+        add('hyperframes', 'HyperFrames', 'ok' if hf.get('ok') else 'atencao',
+            f"versão {hf.get('version')} — {hf.get('reason') or 'pronto'}")
+        policy = llm_adapter.ai_policy_status()
+        limits_valid = (policy.get('persistentLimits') or {}).get('valid', True)
+        policy_ok = policy.get('policy') in ('external', 'offline', 'stub-only') and limits_valid
+        add('ai-policy', 'Política e limites de IA', 'ok' if policy_ok else 'erro',
+            f"política {policy.get('policy')}; orçamento ambiente {policy.get('budgetCallsLimit')}; "
+            f"uso hoje {(policy.get('persistentLimits') or {}).get('usageToday')}")
+        try:
+            queue_counts = self.queue.list_queue().get('counts') or {}
+            add('queue', 'Fila de produção', 'ok',
+                f"pendentes {queue_counts.get('queued', 0)} · executando {queue_counts.get('running', 0)} · concluídos {queue_counts.get('completed', 0)}")
+        except Exception as exc:
+            add('queue', 'Fila de produção', 'erro', str(exc))
+        try:
+            works = self.list_works()
+            add('works', 'Biblioteca de trabalhos', 'ok', f'{len(works)} trabalho(s) no workspace')
+        except Exception as exc:
+            add('works', 'Biblioteca de trabalhos', 'erro', str(exc))
+        overall = 'erro' if any(c['status'] == 'erro' for c in checks) else (
+            'atencao' if any(c['status'] == 'atencao' for c in checks) else 'ok')
+        return {'status': overall, 'checks': checks, 'readiness': readiness}
+
     # ---- contencao e seguranca ----
     def confine(self, rel_or_abs):
         if not isinstance(rel_or_abs, str) or not rel_or_abs:
@@ -4032,6 +4068,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.serve_static(path[len('/static/'):])
             elif path == '/api/readiness':
                 self.send_json(200, {'ok': True, 'readiness': studio.check_readiness()})
+            elif path == '/api/health-center':
+                self.send_json(200, {'ok': True, **studio.health_center()})
             elif path == '/api/tenants':
                 self.send_json(200, {
                     'ok': True,

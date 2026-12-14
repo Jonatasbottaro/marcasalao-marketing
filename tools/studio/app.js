@@ -731,6 +731,26 @@ async function showWorkPreflight() {
   }
 }
 
+async function showHealthCenter() {
+  const panel = $('#health-center-panel');
+  if (!panel) return;
+  panel.hidden = false;
+  panel.innerHTML = '';
+  const data = await api('/api/health-center');
+  panel.append(el('div', { class: 'row', style: 'justify-content: space-between;' }, [
+    el('strong', { text: `Saúde do ambiente — ${data.status}` }),
+    el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
+  ]));
+  panel.append(el('p', { class: 'muted', text: 'Verificações locais apenas; nenhuma sonda externa é feita e nenhum segredo é exibido.' }));
+  for (const check of data.checks || []) {
+    const row = el('div', {});
+    row.append(
+      el('span', { class: 'badge ' + (check.status === 'ok' ? 'ok' : check.status === 'erro' ? 'err' : 'warn'), text: check.status }),
+      document.createTextNode(` ${check.label}: ${check.detail}`));
+    panel.append(row);
+  }
+}
+
 async function saveWork(silent = false) {
   if (!currentWork) {
     if (!silent) toast('Crie ou abra um trabalho na aba Trabalhos & Projetos.');
@@ -3225,6 +3245,7 @@ async function init() {
   $('#btn-conn-new').addEventListener('click', () => openConnectionDialog(null).catch((e) => toast(e.message)));
   $('#btn-conn-select-save').addEventListener('click', () => saveConnectionSelection().catch((e) => toast(e.message)));
   $('#btn-conn-ai-limits-save').addEventListener('click', () => saveAiLimits().catch((e) => toast(e.message)));
+  $('#btn-health-center')?.addEventListener('click', () => showHealthCenter().catch((e) => toast(e.message)));
   $('#btn-work-versions')?.addEventListener('click', () => showWorkVersions().catch((e) => toast(e.message)));
   $('#btn-work-preflight')?.addEventListener('click', () => showWorkPreflight().catch((e) => toast(e.message)));
   $('#btn-pending-recover')?.addEventListener('click', recoverPendingDraft);

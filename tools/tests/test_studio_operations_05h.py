@@ -128,6 +128,12 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual(codes.get('captions'), 'APROVADO')
         self.assertIn(result['status'], ('APROVADO', 'ATENCAO'))
 
+    def test_health_center_local_only(self):
+        result = self.studio.health_center()
+        codes = {c['code'] for c in result['checks']}
+        self.assertTrue({'readiness', 'hyperframes', 'ai-policy', 'queue', 'works'} <= codes, codes)
+        self.assertIn(result['status'], ('ok', 'atencao', 'erro'))
+
     def test_preflight_missing_media_blocks(self):
         wid, _ = self._seed(f'ops-pre2-{os.getpid()}', 'Preflight Falho')
         work = self.studio.open_work_light(wid)
