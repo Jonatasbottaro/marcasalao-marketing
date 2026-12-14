@@ -198,3 +198,12 @@ para proteger — a restauração de arquivos alterados não foi exercitada a pa
 9. **Onde ficam os resultados:** `deliveries/` do trabalho (manifesto `delivery-manifest.json`, MP4, narração `.txt` separado). Conferência rápida: ffprobe deve mostrar **1 stream de vídeo, 0 de áudio** (VIDEO CLEAN); a narração é o TXT ao lado do MP4 (sem SRT por padrão).
 10. **Erros comuns:** “modo indisponível” = configure a Conexão/env de IA; “conflito” = o trabalho mudou desde a geração — atualize o planejamento e gere de novo; preview “da versão anterior” = gere a prévia outra vez em Vídeos; Multitrack Hub ainda não renderiza por HyperFrames (tenant sem `frame.md` — usa o pipeline legado até decisão do titular).
 
+## Operação profissional (HF-FIRST-05H, 14/12/2026)
+
+11. **Saúde do ambiente:** botão “Saúde do ambiente” no cabeçalho (ou `GET /api/health-center`) — agrega prontidão, HyperFrames, política/limites de IA, fila e trabalhos; só verificações locais, sem expor segredos.
+12. **Limites de IA:** aba Conexões → “Consumo e limites de IA”: por execução, por dia (America/Sao_Paulo), por mês (vazio = sem limite; `0` bloqueia). O mais restritivo entre a tela e o ambiente sempre vence; salvar preserva os contadores.
+13. **Fila sem duplicar:** confirmar duas vezes a mesma produção devolve o lote existente; chave usada com conteúdo diferente pede chave nova. Produção deliberadamente nova = nova confirmação (nova chave/`forceNew`).
+14. **Rascunho não salvo:** se a página fechar com alterações não salvas, ao reabrir aparecerá um aviso com **Recuperar / Manter atual / Descartar** — nada é aplicado sozinho; salvar limpa o aviso.
+15. **Versões:** botão “Versões” na barra do trabalho lista os snapshots de cada salvamento; “Restaurar como nova versão” nunca apaga o histórico.
+16. **Antes de renderizar:** botão “Pré-render” mostra o checklist APROVADO/ATENÇÃO/BLOQUEADO (mídias ausentes bloqueiam).
+

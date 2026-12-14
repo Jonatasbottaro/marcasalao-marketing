@@ -128,6 +128,22 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual(codes.get('captions'), 'APROVADO')
         self.assertIn(result['status'], ('APROVADO', 'ATENCAO'))
 
+    def test_concurrent_save_conflict_no_silent_overwrite(self):
+        wid, vreq = self._seed(f'ops-conc-{os.getpid()}', 'Concorrencia')
+        current = self.studio.open_work_light(wid)
+        base_version = current.get('workVersion', 0)
+        first = json.loads(json.dumps(vreq))
+        first['scenes'][0]['durationMs'] = 1800
+        self.studio.save_work({'workId': wid, 'videoRequest': first,
+                               'baseVersion': base_version, 'baseUpdatedAt': current.get('updatedAt')})
+        second = json.loads(json.dumps(vreq))
+        second['scenes'][0]['durationMs'] = 1900
+        with self.assertRaises(Exception):
+            self.studio.save_work({'workId': wid, 'videoRequest': second,
+                                   'baseVersion': base_version, 'baseUpdatedAt': current.get('updatedAt')})
+        reopened = self.studio.open_work(wid)
+        self.assertEqual(reopened['videoRequest']['scenes'][0]['durationMs'], 1800)
+
     def test_health_center_local_only(self):
         result = self.studio.health_center()
         codes = {c['code'] for c in result['checks']}
