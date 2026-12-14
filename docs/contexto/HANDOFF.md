@@ -1,5 +1,23 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-05H.1 — revisão documental e provas finais (14/12/2026)
+
+- **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
+  [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
+  Base `main` `ef5b6237` (PR #71 integrada); trabalho da 05H.1 na branch
+  `fix/hf-first-05h1-recovery-visual` (worktree `.workspace/worktrees/hf05h1`),
+  **sem merge** — revisão e integração são decisão do titular.
+- **Recuperação de rascunho:** registros locais por trabalho **e por aba**
+  (`<trabalho>:<tabId>`); a oferta compara conteúdo com o persistido (inclusive
+  mesma base) e, se o servidor avançou, o salvamento bate na guarda otimista
+  (409) em vez de sobrescrever. Prova permanente:
+  `tools/ci_studio_hf05h1_browser_proof.py` (R01–R07 × 3 navegadores).
+- **Comparação:** aba “Comparar candidatas” no Studio (mesma marca; vídeo
+  confinado com sha do manifesto; preferência interna ≠ aprovação comercial).
+- **Lab 06A:** evidências locais em `.workspace/creative-lab/hf06a/` (não
+  versionadas, por estação); candidato C segue só planejado. Nenhum render
+  nem chamada real de IA nas provas da 05H.1.
+
 ## HF-FIRST-05G — Finalização técnica (13/12/2026)
 
 - Ver [relatório 05G](../hyperframes-criativo/HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md)

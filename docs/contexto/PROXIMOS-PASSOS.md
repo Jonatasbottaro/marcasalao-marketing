@@ -1,13 +1,26 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da
-PR #63, 2026-12-09; reconferida por `git ls-remote origin` em 10/12/2026, fechamento da BK-002).
+Base deste índice: `origin/main` @ `ef5b62378690cb37613220ed5b3ef4c197281d58`
+(documentação pós-merge da PR #71 — HF-FIRST-05H+06A, 14/12/2026; a seção vigente é a
+HF-FIRST-05H.1R no topo. Base anterior: `b6b1110c…` merge da PR #63, 2026-12-09).
 Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
 e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
 A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodada anterior. A seção **I-016F** permanece válida como fila técnica da
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
+
+## HF-FIRST-05H.1 — Fila após a revisão e as provas finais (14/12/2026)
+
+Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
+
+1. **Revisão da PR da HF-FIRST-05H.1** pelo titular; merge só com autorização
+   expressa posterior (esta missão não mescla).
+2. **HF-FIRST-06 (primeira campanha):** depende de aprovação comercial do
+   titular — tema, marca(s) e verba; produção pelo fluxo homologado.
+   Candidatos A/B do lab são experimentos técnicos locais, não campanhas.
+3. Opcional: roteiro de teste em dispositivo físico (Android/iPhone) quando
+   houver aparelho disponível (B30.4 segue NOT RUN por ambiente).
 
 ## HF-FIRST-05G — Fila após a finalização técnica (13/12/2026)
 

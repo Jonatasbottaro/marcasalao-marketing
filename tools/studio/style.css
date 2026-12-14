@@ -224,3 +224,6 @@ hr.preview-sep { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; 
 .creative-timeline-seg { background: #2a3348; border: 1px solid #46536e; border-radius: 6px; min-width: 44px; padding: 6px 4px; text-align: center; font-size: 11px; overflow: hidden; }
 #sec-creative button:focus-visible, #sec-creative input:focus-visible, #sec-creative select:focus-visible, #sec-creative textarea:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
 @media (max-width: 640px) { .guided-step button { display: block; margin: 4px 0 0; } }
+
+/* HF-FIRST-05H.1 compare */
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}.compare-card video{width:100%;max-height:420px;background:#000}.compare-card textarea{width:100%;min-height:4.5rem}

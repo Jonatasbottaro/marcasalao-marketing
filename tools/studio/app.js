@@ -205,6 +205,8 @@ function setMode(mode) {
   $('#mode-review').hidden = mode !== 'review';
   $('#mode-queue').hidden = mode !== 'queue';
   $('#mode-connections').hidden = mode !== 'connections';
+  const compareEl = $('#mode-compare');
+  if (compareEl) compareEl.hidden = mode !== 'compare';
   $('#mode-home-btn').classList.toggle('active', mode === 'home');
   $('#mode-video-btn').classList.toggle('active', mode === 'video');
   $('#mode-carousel-btn').classList.toggle('active', mode === 'carousel');
@@ -212,6 +214,7 @@ function setMode(mode) {
   $('#mode-review-btn').classList.toggle('active', mode === 'review');
   $('#mode-queue-btn').classList.toggle('active', mode === 'queue');
   $('#mode-connections-btn').classList.toggle('active', mode === 'connections');
+  $('#mode-compare-btn')?.classList.toggle('active', mode === 'compare');
   if (mode === 'motion') {
     if (currentWork && !mStandaloneOverride) {
       syncDraftFields();
@@ -230,6 +233,9 @@ function setMode(mode) {
   }
   if (mode === 'connections') {
     loadConnections().catch((e) => toast(e.message));
+  }
+  if (mode === 'compare') {
+    loadCompareOptions().catch((e) => toast(e.message));
   }
 }
 
@@ -613,29 +619,146 @@ async function openWork(workId) {
   return data;
 }
 
-// ---- HF-FIRST-05H: recuperacao de rascunho pendente (local, nunca automatica) ----
+// ---- HF-FIRST-05H.1: recuperacao de rascunho pendente (local, nunca automatica) ----
+// O rascunho local guarda o snapshot de conteudo no momento da captura. A
+// oferta de recuperacao depende de o CONTEUDO diferir do persistido — inclusive
+// quando a versao-base e a mesma (o defeito da 05H escondia esse caso). Se o
+// servidor avancou desde a base do rascunho, o aviso diz isso e a recuperacao
+// restaura a base antiga no cliente para o salvamento bater na guarda otimista
+// (409) em vez de sobrescrever a versao nova em silencio. Registros sao por
+// trabalho E por aba escritora (`<trabalho>:<tabId>`, mais a chave legada da
+// 05H sem sufixo): uma aba nunca sobrescreve nem apaga o rascunho divergente de
+// outra; salvar remove apenas registros cujo snapshot e exatamente o persistido
+// (F-01R: edicao feita durante o salvamento gera snapshot novo e e preservada).
 const PENDING_DRAFT_PREFIX = 'ms-pending-draft:';
 let pendingCaptureTimer = null;
 let pendingCaptureHooked = false;
+let pendingOfferedRecord = null;
 
-function pendingDraftKey(workId) { return PENDING_DRAFT_PREFIX + workId; }
+function pendingTabId() {
+  try {
+    let id = sessionStorage.getItem('ms-pending-tab-id');
+    if (!id) {
+      id = 'tab-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem('ms-pending-tab-id', id);
+    }
+    return id;
+  } catch (_) {
+    return 'tab-sem-storage';
+  }
+}
 
-function stashPendingDraft() {
+function pendingDraftKey(workId, tabId) {
+  return PENDING_DRAFT_PREFIX + workId + ':' + (tabId || pendingTabId());
+}
+
+let pendingStorageError = false;
+
+function pendingKeysForWork(workId) {
+  const keys = [];
+  pendingStorageError = false;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      // Inclui a chave legada da 05H (sem sufixo de aba) para oferta segura:
+      // ela nunca e sobrescrita pela escrita da aba atual (chave distinta).
+      if (key && (key === PENDING_DRAFT_PREFIX + workId || key.startsWith(PENDING_DRAFT_PREFIX + workId + ':'))) keys.push(key);
+    }
+  } catch (_) { pendingStorageError = true; }
+  return keys;
+}
+
+function pendingSnapshotOf(record) {
+  if (!record) return null;
+  if (typeof record.snapshot === 'string' && record.snapshot) return record.snapshot;
+  try {
+    return workSnapshot(record.videoRequest, record.carouselRequest, record.motionPlan,
+      record.captionsMode || 'burned', record.renderer || null);
+  } catch (_) { return null; }
+}
+
+function readPendingDrafts(workId) {
+  const records = [];
+  let corrupted = false;
+  let corruptedReason = '';
+  try {
+    for (const key of pendingKeysForWork(workId)) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        if (!parsed || typeof parsed !== 'object' || !parsed.videoRequest || typeof parsed.videoRequest !== 'object') {
+          corrupted = true; corruptedReason = 'registro em formato inesperado';
+        } else {
+          records.push({ ...parsed, tabId: parsed.tabId || 'legacy-05h', _key: key });
+        }
+      } catch (_) {
+        corrupted = true; corruptedReason = 'registro inválido (JSON corrompido)';
+      }
+    }
+  } catch (_) {
+    corrupted = true; corruptedReason = 'localStorage indisponível neste navegador';
+  }
+  if (pendingStorageError) { corrupted = true; corruptedReason = 'localStorage indisponível neste navegador'; }
+  return { records, corrupted, corruptedReason };
+}
+
+function clearPendingDraftForSaved(savedSnapshot, workIdHint) {
+  // F-01 (05H.1R): so remove registros cujo SNAPSHOT e exatamente o persistido.
+  // Um registro reescrito durante o salvamento (edicao nova do usuario) tem
+  // snapshot diferente e e preservado; o mesmo vale para outras abas.
+  const workId = workIdHint || (currentWork && currentWork.id);
+  if (!workId) return;
+  for (const key of pendingKeysForWork(workId)) {
+    let remove = false;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      remove = pendingSnapshotOf(parsed) === savedSnapshot;
+    } catch (_) { remove = false; }
+    if (remove) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+  }
+}
+
+function discardOfferedPendingDraft(workId) {
+  // F-03 (05H.1R): remove somente a entrada oferecida ao usuario (por chave);
+  // registros de outras abas nao sao tocados. Sem oferta (aviso de corrupcao),
+  // remove apenas as chaves ilegiveis do trabalho.
+  if (pendingOfferedRecord && pendingOfferedRecord._key) {
+    try { localStorage.removeItem(pendingOfferedRecord._key); } catch (_) {}
+    pendingOfferedRecord = null;
+    return;
+  }
+  for (const key of pendingKeysForWork(workId)) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      if (!parsed || typeof parsed !== 'object' || !parsed.videoRequest) localStorage.removeItem(key);
+    } catch (_) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+  }
+  pendingOfferedRecord = null;
+}
+
+function stashPendingDraft(workIdHint) {
   if (!currentWork || !currentWork.id) return;
+  if (workIdHint && workIdHint !== currentWork.id) return; // captura agendada de outro trabalho
   try {
     syncDraftFields(); syncCFields();
     const captionsMode = ($('#work-captions-clean')?.checked) ? 'clean' : 'burned';
-    const snapshot = workSnapshot(draft, cdraft, mplan, captionsMode, rendererConfigFromControls());
+    const renderer = rendererConfigFromControls();
+    const snapshot = workSnapshot(draft, cdraft, mplan, captionsMode, renderer);
     if (snapshot === lastSavedWorkSnapshot) {
-      localStorage.removeItem(pendingDraftKey(currentWork.id));
+      clearPendingDraftForSaved(snapshot);
       return;
     }
     localStorage.setItem(pendingDraftKey(currentWork.id), JSON.stringify({
       workId: currentWork.id,
+      tabId: pendingTabId(),
       savedAt: new Date().toISOString(),
       baseUpdatedAt: currentWork.updatedAt || null,
       baseVersion: currentWork.workVersion == null ? null : currentWork.workVersion,
-      videoRequest: draft, carouselRequest: cdraft, motionPlan: mplan, captionsMode,
+      snapshot,
+      videoRequest: draft, carouselRequest: cdraft, motionPlan: mplan, captionsMode, renderer,
     }));
   } catch (_) { /* armazenamento local indisponivel nao bloqueia a edicao */ }
 }
@@ -644,42 +767,167 @@ function ensurePendingCapture() {
   if (pendingCaptureHooked) return;
   pendingCaptureHooked = true;
   const schedule = () => {
+    const hint = currentWork && currentWork.id;
     if (pendingCaptureTimer) clearTimeout(pendingCaptureTimer);
-    pendingCaptureTimer = setTimeout(stashPendingDraft, 700);
+    pendingCaptureTimer = setTimeout(() => stashPendingDraft(hint), 700);
   };
   document.addEventListener('input', schedule, true);
   document.addEventListener('change', schedule, true);
-}
-
-function readPendingDraft(workId) {
-  try {
-    const raw = localStorage.getItem(pendingDraftKey(workId));
-    return raw ? JSON.parse(raw) : null;
-  } catch (_) { return null; }
 }
 
 function maybeOfferPendingRecovery() {
   ensurePendingCapture();
   const banner = $('#pending-recovery-banner');
   if (!banner || !currentWork) return;
-  const pending = readPendingDraft(currentWork.id);
-  const baseMatches = pending && String(pending.baseVersion) === String(currentWork.workVersion == null ? '' : currentWork.workVersion);
-  if (!pending || baseMatches) { banner.hidden = true; return; }
-  $('#pending-recovery-text').textContent =
-    `Há alterações não salvas deste navegador (${pending.savedAt || 'sem horário'}), feitas sobre uma versão anterior à atual (v${currentWork.workVersion}). Elas não foram aplicadas automaticamente.`;
+  const recoverBtn = $('#btn-pending-recover');
+  const { records, corrupted, corruptedReason } = readPendingDrafts(currentWork.id);
+  const divergent = records.filter((r) => pendingSnapshotOf(r) !== lastSavedWorkSnapshot);
+  if (!divergent.length) {
+    pendingOfferedRecord = null;
+    if (corrupted) {
+      $('#pending-recovery-text').textContent =
+        `O registro local de alterações não salvas deste trabalho está corrompido (${corruptedReason || 'erro de leitura'}). O trabalho salvo no servidor foi preservado — descarte o registro local para limpar este aviso.`;
+      if (recoverBtn) recoverBtn.disabled = true;
+      banner.hidden = false;
+      return;
+    }
+    banner.hidden = true;
+    return;
+  }
+  const own = divergent.find((r) => r.tabId === pendingTabId());
+  const chosen = own || divergent.sort((x, y) => String(y.savedAt || '').localeCompare(String(x.savedAt || '')))[0];
+  pendingOfferedRecord = chosen;
+  if (recoverBtn) recoverBtn.disabled = false;
+  const serverAdvanced = chosen.baseVersion != null
+    && String(chosen.baseVersion) !== String(currentWork.workVersion == null ? '' : currentWork.workVersion);
+  $('#pending-recovery-text').textContent = serverAdvanced
+    ? `Há alterações não salvas deste navegador (${chosen.savedAt || 'sem horário'}) feitas sobre a versão v${chosen.baseVersion}, mas o servidor já está na v${currentWork.workVersion}. Elas não foram aplicadas automaticamente; recuperar mantém a proteção contra sobrescrita da versão atual.`
+    : `Há alterações não salvas deste navegador (${chosen.savedAt || 'sem horário'}) diferentes do trabalho salvo. Elas não foram aplicadas automaticamente.`;
   banner.hidden = false;
 }
 
 function recoverPendingDraft() {
-  const pending = currentWork && readPendingDraft(currentWork.id);
-  if (!pending) return;
+  const pending = pendingOfferedRecord
+    || (currentWork ? (readPendingDrafts(currentWork.id).records.find((r) => r.tabId === pendingTabId())
+      || readPendingDrafts(currentWork.id).records[0]) : null);
+  if (!pending || pending.corrupted) return;
+  if (pending.workId && currentWork && pending.workId !== currentWork.id) return;
   if (pending.videoRequest) draft = pending.videoRequest;
   if (pending.carouselRequest) cdraft = pending.carouselRequest;
   if (pending.motionPlan) mplan = pending.motionPlan;
+  const cleanToggle = $('#work-captions-clean');
+  if (cleanToggle && pending.captionsMode) cleanToggle.checked = pending.captionsMode === 'clean';
+  const rendererSelect = $('#work-renderer-select');
+  const adapter = pending.renderer && typeof pending.renderer === 'object'
+    ? pending.renderer.adapter
+    : (typeof pending.renderer === 'string' ? pending.renderer : null);
+  if (rendererSelect && adapter) rendererSelect.value = adapter;
+  const serverAdvanced = pending.baseVersion != null
+    && String(pending.baseVersion) !== String(currentWork.workVersion == null ? '' : currentWork.workVersion);
+  if (serverAdvanced) {
+    // Volta a base do rascunho: o proximo salvamento recebe 409 explicito em
+    // vez de sobrescrever a versao mais nova do servidor.
+    currentWork = { ...currentWork, workVersion: pending.baseVersion, updatedAt: pending.baseUpdatedAt || currentWork.updatedAt };
+  }
   renderAll(); renderCAll();
   if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
   $('#pending-recovery-banner').hidden = true;
-  toast('Alterações não salvas recuperadas na tela. Salve o trabalho para persistir — nada foi enviado ao servidor ainda.');
+  toast(serverAdvanced
+    ? 'Alterações não salvas recuperadas na tela sobre a versão antiga. O servidor avançou desde então — salvar agora pedirá confirmação de conflito em vez de sobrescrever.'
+    : 'Alterações não salvas recuperadas na tela. Salve o trabalho para persistir — nada foi enviado ao servidor ainda.');
+}
+
+// ---- HF-FIRST-05H.1: comparar candidatas (preferencia interna, nao aprovacao comercial) ----
+async function loadCompareOptions() {
+  const data = await api('/api/works');
+  const works = data.works || [];
+  for (const selectId of ['#compare-select-a', '#compare-select-b']) {
+    const select = $(selectId);
+    if (!select) continue;
+    const previous = select.value;
+    select.innerHTML = '';
+    for (const w of works) {
+      select.append(el('option', { value: w.id, text: `${w.name || w.id} (${w.id} · ${w.tenantId || '—'} · v${w.workVersion == null ? '?' : w.workVersion})` }));
+    }
+    if (previous && Array.from(select.options).some((o) => o.value === previous)) select.value = previous;
+  }
+  const first = $('#compare-select-a');
+  const second = $('#compare-select-b');
+  if (first && second && first.value === second.value && second.options.length > 1) second.selectedIndex = 1;
+}
+
+async function runCompare() {
+  const a = $('#compare-select-a')?.value;
+  const b = $('#compare-select-b')?.value;
+  const feedback = $('#compare-feedback');
+  const results = $('#compare-results');
+  if (!a || !b) { if (feedback) feedback.textContent = 'Selecione duas produções para comparar.'; return; }
+  if (a === b) { if (feedback) feedback.textContent = 'Selecione duas produções diferentes.'; return; }
+  const data = await api('/api/works/compare?ids=' + encodeURIComponent(a) + ',' + encodeURIComponent(b));
+  results.innerHTML = '';
+  if (data.tenantUnconfirmed) {
+    if (feedback) feedback.textContent = 'Comparação recusada: não foi possível confirmar a marca/tenant de uma das candidatas. Selecione produções com marca comprovada.';
+    return;
+  }
+  if (data.crossTenant || data.comparisonRefused) {
+    if (feedback) feedback.textContent = 'Comparação recusada: as candidatas são de marcas/tenants diferentes. Selecione duas produções da mesma marca.';
+    return;
+  }
+  if (feedback) feedback.textContent = 'Preferência interna de revisão — não é aprovação comercial nem autorização de publicação.';
+  for (const cand of data.candidates || []) {
+    const card = el('article', { class: 'compare-card' });
+    if (!cand.found) {
+      card.append(el('h3', { text: `Não encontrada: ${cand.workId}` }));
+      results.append(card);
+      continue;
+    }
+    const delivery = cand.delivery || {};
+    card.append(el('h3', { text: `${cand.name || cand.workId} (${cand.workId})` }));
+    card.append(el('p', { class: 'muted', text: `Marca: ${cand.tenantId || '—'} · versão v${cand.workVersion == null ? '?' : cand.workVersion} · atualizado: ${String(cand.updatedAt || '—').replace('T', ' ')} · motor: ${cand.renderer || '—'}` }));
+    if (delivery.videoReady && delivery.manifestValid) {
+      const video = el('video', { controls: '', muted: '', playsinline: '', src: '/api/works/compare/video?workId=' + encodeURIComponent(cand.workId) });
+      card.append(video);
+      card.append(el('p', { class: 'muted', text: `${delivery.width || '?'}×${delivery.height || '?'} · ${delivery.duration == null ? '?' : Number(delivery.duration).toFixed(1)}s · ${delivery.profileId || ''}` }));
+    } else if (delivery.artifactMissing) {
+      card.append(el('p', { text: 'Arquivo de vídeo ausente ou manifesto sem hash — entrega não reproduzível.' }));
+    } else if (delivery.manifestFound && !delivery.manifestValid) {
+      card.append(el('p', { text: 'Entrega encontrada, mas o manifesto está inválido — vídeo não exibido.' }));
+    } else {
+      card.append(el('p', { class: 'muted', text: 'Sem entrega renderizada para esta produção.' }));
+    }
+    card.append(el('h4', { text: 'Narração (TXT)' }));
+    card.append(el('pre', { text: delivery.narration || '—' }));
+    const evaluation = cand.evaluation || {};
+    const scores = evaluation.scores || {};
+    const scoreRow = el('div', { class: 'row' });
+    for (const key of ['legibilidade', 'movimento', 'marca', 'chamada']) {
+      const input = el('input', { type: 'number', min: '0', max: '5', step: '1', class: 'compare-score', 'data-key': key, value: scores[key] == null ? '' : String(scores[key]) });
+      scoreRow.append(el('label', { text: `${key} ` }, [input]));
+    }
+    card.append(scoreRow);
+    const notes = el('textarea', { class: 'compare-notes', placeholder: 'Notas da revisão interna' });
+    notes.value = evaluation.notes || '';
+    card.append(el('label', { text: 'Notas ' }, [notes]));
+    const preferred = el('input', { type: 'checkbox', class: 'compare-preferred' });
+    preferred.checked = !!evaluation.preferred;
+    card.append(el('label', {}, [preferred, document.createTextNode(' Preferência interna (não aprova publicação)')]));
+    card.append(el('button', {
+      class: 'secondary', text: 'Salvar avaliação',
+      onclick: async () => {
+        const readScores = {};
+        for (const input of card.querySelectorAll('.compare-score')) {
+          const raw = (input.value || '').trim();
+          readScores[input.dataset.key] = raw === '' ? null : Number(raw);
+        }
+        await post('/api/works/evaluation/save', {
+          workId: cand.workId,
+          evaluation: { preferred: preferred.checked, scores: readScores, notes: notes.value },
+        });
+        toast('Avaliação interna salva (não é aprovação comercial).');
+      },
+    }));
+    results.append(card);
+  }
 }
 
 async function showWorkVersions() {
@@ -722,6 +970,7 @@ async function showWorkPreflight() {
     el('strong', { text: `Checklist pré-render — ${data.status}` }),
     el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
   ]));
+  panel.append(el('p', { class: 'muted', text: 'Painel informativo: BLOQUEADO indica impedimento que a fila também valida no servidor antes de enfileirar; ATENÇÃO permite continuar com cuidado.' }));
   for (const item of data.items || []) {
     const row = el('div', {});
     row.append(
@@ -772,8 +1021,11 @@ async function saveWork(silent = false) {
     ...(currentWork.updatedAt ? { baseUpdatedAt: currentWork.updatedAt } : {}),
     ...(currentWork.workVersion !== undefined ? { baseVersion: currentWork.workVersion } : {}),
   };
+  const savingWorkId = payload.workId;
   const data = await post('/api/works/save', payload);
-  try { localStorage.removeItem(pendingDraftKey(currentWork.id)); } catch (_) {}
+  // F-01 (05H.1R): resposta atrasada de outro trabalho nao toca o estado atual.
+  if (!currentWork || currentWork.id !== savingWorkId) return data;
+  clearPendingDraftForSaved(workSnapshot(payload.videoRequest, payload.carouselRequest, payload.motionPlan, payload.captionsMode, payload.renderer), savingWorkId);
   currentWork = data.work;
   lastSavedWorkSnapshot = workSnapshot(draft, cdraft, mplan, captionsMode, renderer);
   if (!mStandaloneOverride) mreq = JSON.parse(JSON.stringify(draft));
@@ -3246,12 +3498,14 @@ async function init() {
   $('#btn-conn-select-save').addEventListener('click', () => saveConnectionSelection().catch((e) => toast(e.message)));
   $('#btn-conn-ai-limits-save').addEventListener('click', () => saveAiLimits().catch((e) => toast(e.message)));
   $('#btn-health-center')?.addEventListener('click', () => showHealthCenter().catch((e) => toast(e.message)));
+  $('#mode-compare-btn')?.addEventListener('click', () => setMode('compare'));
+  $('#btn-compare-run')?.addEventListener('click', () => runCompare().catch((e) => toast(e.message)));
   $('#btn-work-versions')?.addEventListener('click', () => showWorkVersions().catch((e) => toast(e.message)));
   $('#btn-work-preflight')?.addEventListener('click', () => showWorkPreflight().catch((e) => toast(e.message)));
   $('#btn-pending-recover')?.addEventListener('click', recoverPendingDraft);
   $('#btn-pending-keep')?.addEventListener('click', () => { const b = $('#pending-recovery-banner'); if (b) b.hidden = true; });
   $('#btn-pending-discard')?.addEventListener('click', () => {
-    if (currentWork) { try { localStorage.removeItem(pendingDraftKey(currentWork.id)); } catch (_) {} }
+    if (currentWork) discardOfferedPendingDraft(currentWork.id);
     const b = $('#pending-recovery-banner'); if (b) b.hidden = true;
     toast('Alterações não salvas descartadas deste navegador.');
   });

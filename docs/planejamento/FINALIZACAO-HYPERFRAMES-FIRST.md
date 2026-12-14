@@ -5,6 +5,19 @@
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)
 Os documentos desta direção — [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md), este plano e [INICIO-AQUI.md](../INICIO-AQUI.md) — entraram na `main` pela PR #61 com blob idêntico ao da branch de origem (conferido por `git rev-parse`, não por mensagem de merge). **Nenhum código de HF-FIRST-01 entrou na `main`**: `platform/src/preset-media-verify.ts` não existe na base de 09/12/2026 e `feat/hf-first-01-studio-functional` (`f60a960`) segue classificado como **PRESERVADO_BRANCH_REMOTA — não homologado**. A próxima missão de produto continua sendo HF-FIRST-01, Fase 1 (primeiro fluxo utilizável no Studio), sem retomada de automações.
 
+## Estado em 14/12/2026 (HF-FIRST-05H integrada + HF-FIRST-05H.1)
+
+Consolidação operacional integrada pela PR #71 (merge `2b447fde`):
+limites persistentes de IA, fila idempotente vinculada, recuperação de
+rascunho, versões, biblioteca, checklist pré-render, centro de saúde,
+launcher endurecido e laboratório criativo sintético 06A (A/B renderizadas
+com hashes 2/2; C planejada). A HF-FIRST-05H.1 corrige a recuperação de
+rascunho (conteúdo/aba), adiciona a tela de comparação de candidatas e
+homologa recuperação/comparação/pré-render/visual em Chromium, Firefox e
+WebKit — PR em preparação, **sem merge**; ver
+[HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
+Estado vigente completo: [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) (topo).
+
 ## Estado em 13/12/2026 (HF-FIRST-05G)
 
 Finalização técnica em PR: política central de IA com orçamento atômico

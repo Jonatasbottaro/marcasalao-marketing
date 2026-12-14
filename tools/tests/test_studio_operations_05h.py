@@ -118,6 +118,9 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual(len(compared['candidates']), 3)
         self.assertFalse(compared['candidates'][2]['found'])
         self.assertTrue(compared['candidates'][0]['evaluation']['preferred'])
+        self.assertIn('delivery', compared['candidates'][0])
+        self.assertFalse(compared['candidates'][0]['delivery']['hasDelivery'])
+        self.assertFalse(compared['crossTenant'])
 
     def test_preflight_check_clean_work(self):
         wid, _ = self._seed(f'ops-pre-{os.getpid()}', 'Preflight')
@@ -127,6 +130,94 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual(codes.get('media'), 'APROVADO')
         self.assertEqual(codes.get('captions'), 'APROVADO')
         self.assertIn(result['status'], ('APROVADO', 'ATENCAO'))
+
+    def _edit_work_json(self, wid, **changes):
+        import video_studio as _vs
+        paths = self.studio.work_paths(wid)
+        work_abs = self.studio.confine_workspace(paths['workFile'])
+        with open(work_abs, 'r', encoding='utf-8') as fh:
+            doc = json.load(fh)
+        original = json.loads(json.dumps(doc))
+        doc.update(changes)
+        _vs.atomic_write_json(work_abs, doc)
+        return original
+
+    def _restore_work_json(self, wid, original):
+        import video_studio as _vs
+        paths = self.studio.work_paths(wid)
+        _vs.atomic_write_json(self.studio.confine_workspace(paths['workFile']), original)
+
+    def test_compare_tenant_resolution_and_refusals(self):
+        wid_a, _ = self._seed(f'ops-tenant-a-{os.getpid()}', 'Tenant A')
+        wid_b, _ = self._seed(f'ops-tenant-b-{os.getpid()}', 'Tenant B')
+        # mesmo tenant valido: nao recusa
+        compared = self.studio.compare_works([wid_a, wid_b])
+        self.assertFalse(compared['comparisonRefused'])
+        # tenant diferente explicito: recusa sem revelar entrega/avaliacao
+        original_b = self._edit_work_json(wid_b, tenantId='multitrack-hub')
+        compared = self.studio.compare_works([wid_a, wid_b])
+        self.assertTrue(compared['crossTenant'])
+        self.assertTrue(compared['comparisonRefused'])
+        self.assertIsNone(compared['candidates'][1]['delivery']['narration'])
+        self._restore_work_json(wid_b, original_b)
+        # legado resolvivel pelo projeto (brandTheme): tenantId vazio resolve
+        original_b = self._edit_work_json(wid_b, tenantId='')
+        compared = self.studio.compare_works([wid_a, wid_b])
+        self.assertFalse(compared['tenantUnconfirmed'], compared)
+        self.assertFalse(compared['comparisonRefused'])
+        # legado sem resolucao segura: recusa por tenant nao confirmado
+        self._restore_work_json(wid_b, original_b)
+        original_b = self._edit_work_json(wid_b, tenantId='', project='nao-existe.project.json')
+        compared = self.studio.compare_works([wid_a, wid_b])
+        self.assertTrue(compared['tenantUnconfirmed'])
+        self.assertTrue(compared['comparisonRefused'])
+        self._restore_work_json(wid_b, original_b)
+        # tenant vazio no primeiro candidato tambem recusa
+        original_a = self._edit_work_json(wid_a, tenantId='', project='nao-existe.project.json')
+        compared = self.studio.compare_works([wid_a, wid_b])
+        self.assertTrue(compared['tenantUnconfirmed'])
+        self._restore_work_json(wid_a, original_a)
+
+    def test_compare_delivery_hash_required_and_missing_file(self):
+        wid, _ = self._seed(f'ops-deliv-{os.getpid()}', 'Entrega fixture')
+        import hashlib as _hl
+        work = self.studio.open_work_light(wid)
+        rel_dir = f".workspace/studio/works/{wid}/deliveries/hyperframes/instagram-reels-video"
+        dir_abs = self.studio.confine_workspace(rel_dir)
+        os.makedirs(dir_abs, exist_ok=True)
+        video_abs = os.path.join(dir_abs, 'fixture.mp4')
+        with open(video_abs, 'wb') as fh:
+            fh.write(b'fake-fixture-mp4')
+        video_rel = f'{rel_dir}/fixture.mp4'
+        manifest_path = os.path.join(dir_abs, 'delivery-manifest.json')
+
+        def _write_manifest(video_entry):
+            doc = {'profileId': 'instagram-reels-video',
+                   'artifacts': {'video': video_entry}}
+            with open(manifest_path, 'w', encoding='utf-8') as fh:
+                json.dump(doc, fh)
+
+        # sem sha256: nao reproduzivel e endpoint recusa
+        _write_manifest({'path': video_rel})
+        info = self.studio.compare_delivery_info(work)
+        self.assertTrue(info['hasDelivery'])
+        self.assertFalse(info['videoReady'])
+        with self.assertRaises(ValueError):
+            self.studio.verified_compare_video_path(wid)
+        # sha divergente: recusa
+        _write_manifest({'path': video_rel, 'sha256': '0' * 64})
+        with self.assertRaises(ValueError):
+            self.studio.verified_compare_video_path(wid)
+        # sha correto: serve o caminho confinado
+        _write_manifest({'path': video_rel, 'sha256': _hl.sha256(b'fake-fixture-mp4').hexdigest()})
+        self.assertEqual(self.studio.verified_compare_video_path(wid), video_abs)
+        # arquivo ausente: estado distinto
+        os.remove(video_abs)
+        info = self.studio.compare_delivery_info(work)
+        self.assertTrue(info['artifactMissing'])
+        self.assertFalse(info['hasDelivery'])
+        with self.assertRaises(ValueError):
+            self.studio.verified_compare_video_path(wid)
 
     def test_concurrent_save_conflict_no_silent_overwrite(self):
         wid, vreq = self._seed(f'ops-conc-{os.getpid()}', 'Concorrencia')

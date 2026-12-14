@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2`
-(merge da PR #63, 2026-12-09), reconferida por `git ls-remote origin` nesta estação em
-10/12/2026 (fechamento da BK-002). Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `ef5b62378690cb37613220ed5b3ef4c197281d58`
+(documentação pós-merge da PR #71 — HF-FIRST-05H+06A, 14/12/2026), reconferida por
+`git fetch origin` nesta estação na HF-FIRST-05H.1R. Bases anteriores deste cabeçalho:
+`b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63, 2026-12-09),
 `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57, 2026-12-05T23:52:14Z),
 `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56, 2026-12-05T20:58:58Z),
@@ -12,6 +13,31 @@ Base verificada deste cabeçalho: `origin/main` @ `b6b1110c82cc4fc2b43fb3e71e127
 `402670164d54a7fdf81e485aa26862ce9080d04f` (merge da PR #49, 2026-12-03). Seções abaixo disto
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
+
+## HF-FIRST-05H + 06A integradas e HF-FIRST-05H.1 em preparação (14/12/2026)
+
+Relatórios: [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md),
+[HF-FIRST-06A-LABORATORIO-CRIATIVO.md](../hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md),
+matriz 3.0 em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) e
+fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
+
+- **PR #71 integrada** (merge `2b447fde`, base funcional `7761a334`, docs pós-merge
+  `ef5b6237`): limites persistentes de IA, fila idempotente vinculada à chave,
+  recuperação de rascunho, versões/restauração, biblioteca, comparação (API),
+  checklist pré-render, centro de saúde, launcher endurecido e reconciliação
+  do doctor. Zero chamadas reais de IA; lab 06A com candidatas A/B
+  renderizadas (hashes 2/2) e C planejada, evidências **locais não
+  versionadas** em `.workspace/creative-lab/hf06a/`.
+- **HF-FIRST-05H.1** (branch `fix/hf-first-05h1-recovery-visual`, PR em
+  preparação, **sem merge**): corrige a recuperação de rascunho (oferta por
+  conteúdo, registros por aba, conflito de servidor explícito), adiciona a
+  tela de comparação de candidatas no Studio e homologa em navegador
+  (Chromium/Firefox/WebKit) recuperação R01–R11, comparação, pré-render e
+  varredura visual em 9 viewports. A revisão pré-merge (F-01–F-08) foi corrigida
+  na 05H.1R sobre a mesma PR. Matriz recalculada: **137/142 = 96,5%**
+  (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
+- Pendência do titular: revisar a PR da 05H.1; merge e campanha comercial
+  (HF-FIRST-06) dependem de autorização expressa.
 
 ## HF-FIRST-05G — Finalização técnica definitiva (13/12/2026)
 
