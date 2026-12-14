@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `ef5b62378690cb37613220ed5b3ef4c197281d58`
-(documentação pós-merge da PR #71 — HF-FIRST-05H+06A, 14/12/2026), reconferida por
-`git fetch origin` nesta estação na HF-FIRST-05H.1R. Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd`
+(documentação pós-merge da PR #72 — HF-FIRST-05H.1/05H.1R, 14/12/2026), reconferida por
+`git fetch origin` nesta estação na reconciliação 05H.1R-DOC. Bases anteriores deste cabeçalho:
+`ef5b62378690cb37613220ed5b3ef4c197281d58` (documentação pós-merge da PR #71, 14/12/2026),
 `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63, 2026-12-09),
 `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57, 2026-12-05T23:52:14Z),
@@ -14,7 +15,7 @@ Base verificada deste cabeçalho: `origin/main` @ `ef5b62378690cb37613220ed5b3ef
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
-## HF-FIRST-05H + 06A integradas e HF-FIRST-05H.1 em preparação (14/12/2026)
+## HF-FIRST-05H + 06A e HF-FIRST-05H.1 integradas (14/12/2026)
 
 Relatórios: [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md),
 [HF-FIRST-06A-LABORATORIO-CRIATIVO.md](../hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md),
@@ -36,8 +37,8 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   varredura visual em 9 viewports. A revisão pré-merge (F-01–F-08) foi corrigida
   na 05H.1R sobre a mesma PR. Matriz recalculada: **137/142 = 96,5%**
   (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
-- Pendência do titular: revisar a PR da 05H.1; merge e campanha comercial
-  (HF-FIRST-06) dependem de autorização expressa.
+- Próxima etapa: avaliação humana dos candidatos A/B do lab; campanha comercial
+  (HF-FIRST-06) depende de aprovação expressa do titular.
 
 ## HF-FIRST-05G — Finalização técnica definitiva (13/12/2026)
 

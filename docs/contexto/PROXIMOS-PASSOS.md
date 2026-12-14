@@ -1,8 +1,8 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `ef5b62378690cb37613220ed5b3ef4c197281d58`
-(documentação pós-merge da PR #71 — HF-FIRST-05H+06A, 14/12/2026; a seção vigente é a
-HF-FIRST-05H.1R no topo. Base anterior: `b6b1110c…` merge da PR #63, 2026-12-09).
+Base deste índice: `origin/main` @ `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd`
+(documentação pós-merge da PR #72 — HF-FIRST-05H.1/05H.1R, 14/12/2026; a seção vigente é a
+HF-FIRST-05H.1R no topo. Bases anteriores: `ef5b6237…` PR #71 e `b6b1110c…` PR #63).
 Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
 e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
@@ -14,8 +14,8 @@ permanecem como registro da rodada em que foram escritas.
 
 Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
 
-1. **Revisão da PR da HF-FIRST-05H.1** pelo titular; merge só com autorização
-   expressa posterior (esta missão não mescla).
+1. **PR #72 integrada** (merge `c95f5394`); branch/worktree preservadas.
+   Próxima etapa técnica possível: avaliação humana dos candidatos A/B do lab.
 2. **HF-FIRST-06 (primeira campanha):** depende de aprovação comercial do
    titular — tema, marca(s) e verba; produção pelo fluxo homologado.
    Candidatos A/B do lab são experimentos técnicos locais, não campanhas.
