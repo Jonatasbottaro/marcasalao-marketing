@@ -960,25 +960,16 @@ class StudioQueue:
         return {'works': works_out}
 
     # ---- Enfileiramento idempotente ----
-    def enqueue_batch(self, items, idempotency_key=None, label=None):
+    def enqueue_batch(self, items, idempotency_key=None, label=None, force_new=False):
+        # HF-FIRST-05H Fase E: a chave de idempotencia fica VINCULADA ao
+        # conteudo da operacao (impressao dos snapshots congelados: trabalho,
+        # modalidade, perfil e hash do snapshot, que por sua vez vincula a
+        # versao do trabalho). Reenvio identico devolve o lote existente;
+        # mesma chave com conteudo diferente e conflito explicito; producao
+        # deliberadamente nova usa chave nova e/ou force_new=True.
         if not isinstance(items, list) or not items:
             raise ValueError('selecione pelo menos uma peca para enfileirar')
         clean_key = idempotency_key.strip() if isinstance(idempotency_key, str) and idempotency_key.strip() else None
-
-        if clean_key:
-            with self._db_lock:
-                conn = self._connect()
-                try:
-                    existing = conn.execute(
-                        'SELECT batch_id FROM batches WHERE idempotency_key=?',
-                        (clean_key,),
-                    ).fetchone()
-                    if existing is not None:
-                        batch = self.get_batch(existing['batch_id'])
-                        batch['deduplicated'] = True
-                        return batch
-                finally:
-                    conn.close()
 
         prepared = []
         seen_tuples = set()
@@ -998,8 +989,25 @@ class StudioQueue:
         if not prepared:
             raise ValueError('nenhuma peca valida selecionada para o lote')
 
+        fingerprint = hashlib.sha256(json.dumps(
+            [[wid, mod, pid, snap_sha] for (wid, mod, pid, _out, _snap, snap_sha) in prepared],
+            ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()
+
+        def _stored_fingerprint(conn, batch_id_value):
+            row = conn.execute(
+                'SELECT summary_json FROM batches WHERE batch_id=?', (batch_id_value,)).fetchone()
+            if row is None or not row['summary_json']:
+                return None
+            try:
+                doc = json.loads(row['summary_json'])
+            except (ValueError, TypeError):
+                return None
+            return doc.get('operationFingerprint') if isinstance(doc, dict) else None
+
         batch_id = f'batch-{uuid.uuid4().hex[:10]}'
         now = now_iso()
+        deduplicated_id = None
+        deduplicated_by = None
 
         with self._db_lock:
             conn = self._connect()
@@ -1011,37 +1019,73 @@ class StudioQueue:
                         (clean_key,),
                     ).fetchone()
                     if existing is not None:
-                        conn.execute('ROLLBACK')
-                        batch = self.get_batch(existing['batch_id'])
-                        batch['deduplicated'] = True
-                        return batch
-
-                conn.execute('''
-                    INSERT INTO batches (batch_id, idempotency_key, label, created_at, updated_at, summary_json)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                ''', (batch_id, clean_key, label or f'Lote ({len(prepared)} pecas)', now, now, None))
-
-                for pos, (wid, mod, pid, out_dir, snap, snap_sha) in enumerate(prepared, start=1):
-                    item_id = f'item-{uuid.uuid4().hex[:10]}'
+                        stored = _stored_fingerprint(conn, existing['batch_id'])
+                        if stored is not None and stored != fingerprint:
+                            conn.execute('ROLLBACK')
+                            raise ValueError(
+                                'IDEMPOTENCY_KEY_CONFLICT: esta chave ja foi usada para outra operacao '
+                                '(trabalho/versao/parametros diferentes). Use uma nova chave para produzir '
+                                'conteudo diferente; nenhum lote duplicado foi criado.')
+                        deduplicated_id = existing['batch_id']
+                        deduplicated_by = 'idempotency-key'
+                if deduplicated_id is None and not force_new:
+                    # Reenvio identico (ex.: duplo clique/retry de rede) sem
+                    # chave reaproveitada: devolve o lote ativo de mesma
+                    # impressao em vez de enfileirar de novo.
+                    candidates = conn.execute('''
+                        SELECT b.batch_id, b.summary_json FROM batches b
+                        WHERE EXISTS (SELECT 1 FROM queue_items i
+                                      WHERE i.batch_id=b.batch_id AND i.status IN ('queued','running'))
+                        ORDER BY b.created_at ASC
+                    ''').fetchall()
+                    for cand in candidates:
+                        try:
+                            cand_doc = json.loads(cand['summary_json']) if cand['summary_json'] else {}
+                        except (ValueError, TypeError):
+                            continue
+                        if isinstance(cand_doc, dict) and cand_doc.get('operationFingerprint') == fingerprint:
+                            deduplicated_id = cand['batch_id']
+                            deduplicated_by = 'operation-fingerprint'
+                            break
+                if deduplicated_id is not None:
+                    conn.execute('ROLLBACK')
+                else:
                     conn.execute('''
-                        INSERT INTO queue_items (
-                            item_id, batch_id, position, work_id, modality, profile_id, output_dir,
-                            status, snapshot_json, snapshot_sha256, created_at, updated_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?)
-                    ''', (
-                        item_id, batch_id, pos, wid, mod, pid, out_dir,
-                        json.dumps(snap, ensure_ascii=False), snap_sha, now, now,
-                    ))
-                conn.execute('COMMIT')
+                        INSERT INTO batches (batch_id, idempotency_key, label, created_at, updated_at, summary_json)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                    ''', (batch_id, clean_key, label or f'Lote ({len(prepared)} pecas)', now, now,
+                          json.dumps({'operationFingerprint': fingerprint}, ensure_ascii=False)))
+
+                    for pos, (wid, mod, pid, out_dir, snap, snap_sha) in enumerate(prepared, start=1):
+                        item_id = f'item-{uuid.uuid4().hex[:10]}'
+                        conn.execute('''
+                            INSERT INTO queue_items (
+                                item_id, batch_id, position, work_id, modality, profile_id, output_dir,
+                                status, snapshot_json, snapshot_sha256, created_at, updated_at
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?, ?)
+                        ''', (
+                            item_id, batch_id, pos, wid, mod, pid, out_dir,
+                            json.dumps(snap, ensure_ascii=False), snap_sha, now, now,
+                        ))
+                    conn.execute('COMMIT')
             except Exception:
-                conn.execute('ROLLBACK')
+                try:
+                    conn.execute('ROLLBACK')
+                except Exception:
+                    pass
                 raise
             finally:
                 conn.close()
 
+        if deduplicated_id is not None:
+            batch = self.get_batch(deduplicated_id)
+            batch['deduplicated'] = True
+            batch['deduplicatedBy'] = deduplicated_by
+            return batch
         self._wake_event.set()
         batch = self.get_batch(batch_id)
         batch['deduplicated'] = False
+        batch['deduplicatedBy'] = None
         return batch
 
     # ---- Consultas e resumo ----
