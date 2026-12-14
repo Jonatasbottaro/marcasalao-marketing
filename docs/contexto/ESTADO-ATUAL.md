@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd`
-(documentação pós-merge da PR #72 — HF-FIRST-05H.1/05H.1R, 14/12/2026), reconferida por
-`git fetch origin` nesta estação na reconciliação 05H.1R-DOC. Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `e8924f6a9f47fea5d58a6e61789a1c21a07c9e2c`
+(merge da PR #73 — reconciliação documental pós-merge da PR #72, 14/12/2026), reconferida por
+`git fetch origin` nesta estação no fechamento da 05H.1R-DOC. Bases anteriores deste cabeçalho:
+`9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
 `ef5b62378690cb37613220ed5b3ef4c197281d58` (documentação pós-merge da PR #71, 14/12/2026),
 `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63, 2026-12-09),
 `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z),
