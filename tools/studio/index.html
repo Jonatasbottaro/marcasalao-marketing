@@ -13,10 +13,14 @@
         <h1>Video Studio</h1>
         <p class="sub">Projetos, trabalhos persistentes, vídeos (9:16), carrosséis (1:1) e motion — pipeline local sem áudio.</p>
       </div>
-      <div id="readiness-banner" class="readiness-pill muted">Verificando ambiente…</div>
+      <div>
+        <div id="readiness-banner" class="readiness-pill muted">Verificando ambiente…</div>
+        <button id="btn-health-center" class="secondary" title="Centro de saúde local (sem sondas externas)">Saúde do ambiente</button>
+      </div>
     </div>
 
     <div id="readiness-details" hidden></div>
+    <div id="health-center-panel" class="alert-box" hidden></div>
 
     <div id="active-work-bar" class="work-bar" hidden>
       <div>
@@ -45,8 +49,19 @@
         <span id="work-renderer-note" class="muted work-renderer-note"></span>
         <button id="btn-save-work" class="ok-btn">Salvar trabalho</button>
         <button id="btn-work-home" class="secondary">Trocar / Novo trabalho</button>
+        <button id="btn-work-versions" class="secondary" title="Histórico de versões salvas; restaurar cria uma nova versão">Versões</button>
+        <button id="btn-work-preflight" class="secondary" title="Checklist consolidado antes de renderizar">Pré-render</button>
       </div>
     </div>
+    <div id="pending-recovery-banner" class="alert-box warn" hidden>
+      <div id="pending-recovery-text"></div>
+      <div class="row-actions">
+        <button id="btn-pending-recover" class="secondary">Recuperar alterações não salvas</button>
+        <button id="btn-pending-keep" class="secondary">Manter trabalho atual</button>
+        <button id="btn-pending-discard" class="warn-btn">Descartar alterações não salvas</button>
+      </div>
+    </div>
+    <div id="work-versions-panel" class="alert-box" hidden></div>
 
     <nav id="mode-nav">
       <button id="mode-home-btn" class="mode-btn active">Trabalhos &amp; Projetos</button>
@@ -1080,6 +1095,24 @@
         <button id="btn-conn-select-save">Salvar seleção</button>
       </div>
       <p id="conn-selection-feedback" class="muted"></p>
+    </section>
+    <section>
+      <h2>Consumo e limites de IA</h2>
+      <p id="conn-ai-policy-status" class="muted"></p>
+      <div class="row">
+        <label>Limite por execução
+          <input id="conn-ai-limit-execution" type="number" min="0" step="1" placeholder="sem limite">
+        </label>
+        <label>Limite por dia (America/Sao_Paulo)
+          <input id="conn-ai-limit-daily" type="number" min="0" step="1" placeholder="sem limite">
+        </label>
+        <label>Limite por mês
+          <input id="conn-ai-limit-monthly" type="number" min="0" step="1" placeholder="sem limite">
+        </label>
+        <button id="btn-conn-ai-limits-save" class="secondary">Salvar limites</button>
+      </div>
+      <p class="muted">Vazio = sem limite naquele escopo; <code>0</code> bloqueia. O limite mais restritivo entre esta tela e as variáveis de ambiente/teste sempre vence — salvar aqui nunca amplia uma restrição do ambiente. Os contadores do dia/mês são preservados ao salvar. Chamadas ao stub local (loopback) não consomem estes limites.</p>
+      <p id="conn-ai-limits-feedback" class="muted"></p>
     </section>
     <section>
       <h2>Histórico de chamadas</h2>

@@ -62,6 +62,7 @@ import delivery_package
 import delivery_verify
 import image_adapters
 import llm_adapter
+import studio_ai_limits
 import studio_media
 import studio_planning
 import studio_presets
@@ -947,6 +948,42 @@ class Studio:
     def check_readiness(self):
         return check_readiness(self.root)
 
+    def health_center(self):
+        """Centro de saude local (HF-FIRST-05H Fase N): agrega readiness,
+        HyperFrames, politica de IA, fila e inventario — sem sondas externas
+        e sem expor segredos."""
+        checks = []
+
+        def add(code, label, status, detail):
+            checks.append({'code': code, 'label': label, 'status': status, 'detail': detail})
+
+        readiness = self.check_readiness()
+        add('readiness', 'Prontidão do ambiente', 'ok' if readiness.get('ready') else 'erro',
+            'ambiente pronto' if readiness.get('ready') else 'requisitos obrigatórios ausentes (ver detalhes de prontidão)')
+        hf = self.hyperframes_readiness()
+        add('hyperframes', 'HyperFrames', 'ok' if hf.get('ok') else 'atencao',
+            f"versão {hf.get('version')} — {hf.get('reason') or 'pronto'}")
+        policy = llm_adapter.ai_policy_status()
+        limits_valid = (policy.get('persistentLimits') or {}).get('valid', True)
+        policy_ok = policy.get('policy') in ('external', 'offline', 'stub-only') and limits_valid
+        add('ai-policy', 'Política e limites de IA', 'ok' if policy_ok else 'erro',
+            f"política {policy.get('policy')}; orçamento ambiente {policy.get('budgetCallsLimit')}; "
+            f"uso hoje {(policy.get('persistentLimits') or {}).get('usageToday')}")
+        try:
+            queue_counts = self.queue.list_queue().get('counts') or {}
+            add('queue', 'Fila de produção', 'ok',
+                f"pendentes {queue_counts.get('queued', 0)} · executando {queue_counts.get('running', 0)} · concluídos {queue_counts.get('completed', 0)}")
+        except Exception as exc:
+            add('queue', 'Fila de produção', 'erro', str(exc))
+        try:
+            works = self.list_works()
+            add('works', 'Biblioteca de trabalhos', 'ok', f'{len(works)} trabalho(s) no workspace')
+        except Exception as exc:
+            add('works', 'Biblioteca de trabalhos', 'erro', str(exc))
+        overall = 'erro' if any(c['status'] == 'erro' for c in checks) else (
+            'atencao' if any(c['status'] == 'atencao' for c in checks) else 'ok')
+        return {'status': overall, 'checks': checks, 'readiness': readiness}
+
     # ---- contencao e seguranca ----
     def confine(self, rel_or_abs):
         if not isinstance(rel_or_abs, str) or not rel_or_abs:
@@ -1768,7 +1805,8 @@ class Studio:
             'hyperframesLastStatus': (h.get('lastExportStatus') or {}).get('status'),
         }
 
-    def list_works(self):
+    def list_works(self, filters=None):
+        filters = filters if isinstance(filters, dict) else {}
         works = []
         if not os.path.isdir(self.works_dir):
             return works
@@ -1793,6 +1831,23 @@ class Studio:
             )
             works.append(work)
         works.sort(key=lambda w: w.get('updatedAt', ''), reverse=True)
+        # Biblioteca de producoes (HF-FIRST-05H Fase J): filtros opcionais por
+        # texto (nome/id/projeto), marca, modo de producao e motor.
+        query_text = str(filters.get('q') or '').strip().lower()
+        if query_text:
+            works = [w for w in works if query_text in ' '.join([
+                str(w.get('name') or ''), str(w.get('id') or ''),
+                str(w.get('project') or ''), str(w.get('projectId') or ''),
+            ]).lower()]
+        tenant_filter = str(filters.get('tenantId') or '').strip()
+        if tenant_filter:
+            works = [w for w in works if str(w.get('tenantId') or '') == tenant_filter]
+        mode_filter = str(filters.get('productionMode') or '').strip()
+        if mode_filter:
+            works = [w for w in works if str(w.get('productionMode') or '') == mode_filter]
+        renderer_filter = str(filters.get('renderer') or '').strip()
+        if renderer_filter:
+            works = [w for w in works if str((w.get('renderer') or {}).get('adapter') or '') == renderer_filter]
         return works
 
     def _load_json(self, rel_path):
@@ -2253,6 +2308,9 @@ class Studio:
                 'Conflito de versão: o trabalho foi salvo por outra sessão depois que você o abriu. '
                 'Recarregue o trabalho para ver a versão atual e tente novamente — nada foi sobrescrito.')
         wpaths = studio_review.merged_work_paths(self, work_id, work)
+        # HF-FIRST-05H Fase H: snapshot da versao anterior antes de qualquer
+        # escrita, para restauracao posterior como nova versao.
+        self._snapshot_work_version(work_id, work, wpaths)
         work['paths'] = wpaths
 
         if isinstance(body.get('name'), str) and body['name'].strip():
@@ -2317,6 +2375,274 @@ class Studio:
             work['workVersion'] = 1
         atomic_write_json(work_abs, work)
         return {'work': work}
+
+    # ---- historico de versoes do trabalho (HF-FIRST-05H Fase H) ----
+    @staticmethod
+    def _sanitize_version_doc(value):
+        if isinstance(value, dict):
+            out = {}
+            for key, item in value.items():
+                lowered = str(key).lower()
+                if any(token in lowered for token in ('secret', 'token', 'credential', 'password', 'apikey', 'api_key')):
+                    continue
+                out[key] = Studio._sanitize_version_doc(item)
+            return out
+        if isinstance(value, list):
+            return [Studio._sanitize_version_doc(item) for item in value]
+        return value
+
+    def _versions_dir(self, work_id):
+        paths = self.work_paths(work_id)
+        return self.confine_workspace(os.path.join(paths['workDir'], 'versions'))
+
+    def _snapshot_work_version(self, work_id, work, wpaths):
+        try:
+            version = int(work.get('workVersion', 0))
+        except (TypeError, ValueError):
+            version = 0
+        versions_dir = self._versions_dir(work_id)
+        target = os.path.join(versions_dir, f'v{version}.json')
+        if os.path.isfile(render_local.fs_path(target)):
+            return
+
+        def _read(rel_key):
+            try:
+                return self._load_json(wpaths[rel_key])
+            except Exception:
+                return None
+
+        doc = {
+            'version': version,
+            'capturedAt': now_iso(),
+            'work': self._sanitize_version_doc(work),
+            'videoRequest': _read('videoDraft'),
+            'carouselRequest': _read('carouselDraft'),
+            'motionPlan': _read('motionPlan'),
+        }
+        atomic_write_json(target, doc)
+        # Retencao: mantem as 50 versoes mais recentes.
+        try:
+            files = []
+            for name in os.listdir(render_local.fs_path(versions_dir)):
+                if name.startswith('v') and name.endswith('.json'):
+                    try:
+                        files.append((int(name[1:-5]), name))
+                    except ValueError:
+                        continue
+            files.sort()
+            for _ver, name in files[:-50]:
+                try:
+                    os.remove(os.path.join(render_local.fs_path(versions_dir), name))
+                except OSError:
+                    pass
+        except OSError:
+            pass
+
+    def list_work_versions(self, work_id):
+        work_id = (work_id or '').strip()
+        if not work_id:
+            raise ValueError('informe workId')
+        # valida existencia do trabalho
+        self.open_work_light(work_id)
+        versions_dir = self._versions_dir(work_id)
+        out = []
+        if os.path.isdir(render_local.fs_path(versions_dir)):
+            for name in os.listdir(render_local.fs_path(versions_dir)):
+                if not (name.startswith('v') and name.endswith('.json')):
+                    continue
+                try:
+                    with open(os.path.join(render_local.fs_path(versions_dir), name), 'r', encoding='utf-8') as handle:
+                        doc = json.load(handle)
+                except (OSError, ValueError):
+                    continue
+                work_doc = doc.get('work') or {}
+                out.append({
+                    'version': doc.get('version'),
+                    'capturedAt': doc.get('capturedAt'),
+                    'name': work_doc.get('name'),
+                    'updatedAt': work_doc.get('updatedAt'),
+                    'productionMode': _production_mode_of(work_doc),
+                })
+        out.sort(key=lambda item: item.get('version') or 0, reverse=True)
+        return {'workId': work_id, 'versions': out}
+
+    def open_work_light(self, work_id):
+        paths = self.work_paths(work_id)
+        work_abs = self.confine_workspace(paths['workFile'])
+        if not os.path.isfile(render_local.fs_path(work_abs)):
+            raise ValueError(f'trabalho nao encontrado: {work_id}')
+        with open(render_local.fs_path(work_abs), 'r', encoding='utf-8') as handle:
+            return json.load(handle)
+
+    def restore_work_version(self, body):
+        """Restaura uma versao historica como NOVA versao (nunca sobrescreve o historico)."""
+        if not isinstance(body, dict):
+            raise ValueError('payload de restauracao invalido')
+        work_id = (body.get('workId') or '').strip()
+        try:
+            version = int(body.get('version'))
+        except (TypeError, ValueError):
+            raise ValueError('informe version (inteiro)')
+        versions_dir = self._versions_dir(work_id)
+        target = os.path.join(versions_dir, f'v{version}.json')
+        if not os.path.isfile(render_local.fs_path(target)):
+            raise ValueError(f'versao historica nao encontrada: v{version}')
+        with open(render_local.fs_path(target), 'r', encoding='utf-8') as handle:
+            snapshot = json.load(handle)
+        current = self.open_work_light(work_id)
+        payload = {
+            'workId': work_id,
+            'baseVersion': current.get('workVersion', 0),
+            'baseUpdatedAt': current.get('updatedAt'),
+        }
+        snap_work = snapshot.get('work') or {}
+        if isinstance(snapshot.get('videoRequest'), dict):
+            payload['videoRequest'] = snapshot['videoRequest']
+        if isinstance(snapshot.get('carouselRequest'), dict):
+            payload['carouselRequest'] = snapshot['carouselRequest']
+        if isinstance(snapshot.get('motionPlan'), dict):
+            payload['motionPlan'] = snapshot['motionPlan']
+        if snap_work.get('productionMode'):
+            payload['productionMode'] = snap_work['productionMode']
+        if snap_work.get('captionsMode'):
+            payload['captionsMode'] = snap_work['captionsMode']
+        result = self.save_work(payload)
+        result['restoredFromVersion'] = version
+        return result
+
+    def save_work_evaluation(self, body):
+        """Avaliacao local de comparacao (HF-FIRST-05H). Nao e aprovacao comercial."""
+        if not isinstance(body, dict):
+            raise ValueError('payload de avaliacao invalido')
+        work_id = (body.get('workId') or '').strip()
+        work = self.open_work_light(work_id)
+        evaluation = body.get('evaluation') if isinstance(body.get('evaluation'), dict) else {}
+        scores = {}
+        raw_scores = evaluation.get('scores') if isinstance(evaluation.get('scores'), dict) else {}
+        for key in ('legibilidade', 'movimento', 'marca', 'chamada'):
+            value = raw_scores.get(key)
+            if value is None:
+                scores[key] = None
+            elif isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 5:
+                scores[key] = value
+            else:
+                raise ValueError(f'nota invalida em {key}: esperado inteiro 0..5 ou null')
+        work['labEvaluation'] = {
+            'preferred': bool(evaluation.get('preferred')),
+            'scores': scores,
+            'notes': str(evaluation.get('notes') or '')[:2000],
+            'updatedAt': now_iso(),
+        }
+        paths = self.work_paths(work_id)
+        atomic_write_json(self.confine_workspace(paths['workFile']), work)
+        return {'workId': work_id, 'evaluation': work['labEvaluation']}
+
+    def compare_works(self, work_ids):
+        """Comparacao lado a lado (somente leitura) de candidatas/variantes."""
+        by_id = {}
+        for work in self.list_works():
+            by_id[str(work.get('id'))] = work
+        candidates = []
+        for wid in work_ids or []:
+            work = by_id.get(str(wid))
+            if work is None:
+                candidates.append({'workId': wid, 'found': False})
+                continue
+            try:
+                versions = self.list_work_versions(str(wid))['versions']
+            except Exception:
+                versions = []
+            candidates.append({
+                'workId': wid,
+                'found': True,
+                'name': work.get('name'),
+                'tenantId': work.get('tenantId'),
+                'productionMode': work.get('productionMode'),
+                'renderer': (work.get('renderer') or {}).get('adapter'),
+                'updatedAt': work.get('updatedAt'),
+                'workVersion': work.get('workVersion'),
+                'origin': self._sanitize_version_doc(work.get('origin')),
+                'summary': work.get('summary'),
+                'evaluation': work.get('labEvaluation') or {'preferred': False, 'scores': {}, 'notes': ''},
+                'versionCount': len(versions),
+            })
+        return {
+            'candidates': candidates,
+            'evaluationIsCommercialApproval': False,
+        }
+
+    def preflight_check(self, work_id):
+        """Checklist consolidado pre-render (HF-FIRST-05H Fase L)."""
+        work_id = (work_id or '').strip()
+        work = self.open_work_light(work_id)
+        items = []
+
+        def add(code, label, status, detail, target=None):
+            items.append({'code': code, 'label': label, 'status': status, 'detail': detail, 'target': target})
+
+        tenant_id = work.get('tenantId') or self._resolve_tenant_id(work_id=work_id)
+        add('work-exists', 'Trabalho existe', 'APROVADO', f'{work_id} (versão {work.get("workVersion", 0)})', '#active-work-bar')
+        renderer = work.get('renderer') if isinstance(work.get('renderer'), dict) else {}
+        if renderer.get('adapter') == 'hyperframes':
+            ready, reason = tenant_hyperframes_ready(self.root, tenant_id)
+            add('hyperframes-ready', 'Motor HyperFrames pronto para a marca', 'APROVADO' if ready else 'BLOQUEADO',
+                reason or 'pronto', '#readiness-details')
+        opened = None
+        try:
+            opened = self.open_work(work_id)
+        except Exception as exc:
+            add('work-open', 'Trabalho abre com rascunhos válidos', 'BLOQUEADO', str(exc), '#active-work-bar')
+        if opened is not None:
+            vreq = opened.get('videoRequest') or {}
+            scenes = vreq.get('scenes') or []
+            add('scenes', 'Cenas do vídeo', 'APROVADO' if scenes else 'BLOQUEADO',
+                f'{len(scenes)} cena(s)', '#mode-video')
+            total_ms = sum(int(sc.get('durationMs') or 0) for sc in scenes if isinstance(sc, dict))
+            add('duration', 'Duração planejada', 'APROVADO' if total_ms > 0 else 'ATENCAO',
+                f'{total_ms} ms', '#mode-video')
+            media = vreq.get('media') or []
+            missing = []
+            for entry in media:
+                rel = entry.get('path') if isinstance(entry, dict) else None
+                if not rel:
+                    continue
+                try:
+                    exists = os.path.isfile(render_local.fs_path(self.confine(rel)))
+                except Exception:
+                    exists = False
+                if not exists:
+                    missing.append(str(rel))
+            if not media:
+                add('media', 'Mídias referenciadas', 'ATENCAO', 'nenhuma mídia no rascunho', '#mode-media')
+            elif missing:
+                add('media', 'Mídias referenciadas', 'BLOQUEADO', f'ausentes: {", ".join(missing[:5])}', '#mode-media')
+            else:
+                add('media', 'Mídias referenciadas', 'APROVADO', f'{len(media)} arquivo(s) presentes', '#mode-media')
+            profiles = vreq.get('profiles') or []
+            add('profiles', 'Perfis de saída', 'APROVADO' if profiles else 'BLOQUEADO',
+                ', '.join(str(p) for p in profiles) or 'nenhum perfil', '#mode-video')
+        mode = work.get('captionsMode') or 'burned'
+        if mode == 'clean':
+            add('captions', 'Modo VIDEO CLEAN', 'APROVADO', 'sem legenda queimada/SRT; narração TXT separada', '#active-work-bar')
+        else:
+            add('captions', 'Modo de legendas', 'ATENCAO', 'modo legado (queimadas+SRT); novos vídeos usam VIDEO CLEAN', '#active-work-bar')
+        try:
+            queued = self.queue.list_queue(work_id=work_id)
+            active = [it for it in queued.get('items', []) if it.get('status') in ('queued', 'running')]
+            if active:
+                add('queue-duplicate', 'Produção ativa duplicada', 'ATENCAO',
+                    f'{len(active)} item(ns) já enfileirado(s) para este trabalho', '#mode-queue')
+            else:
+                add('queue-duplicate', 'Produção ativa duplicada', 'APROVADO', 'nenhum item ativo para este trabalho', '#mode-queue')
+        except Exception:
+            pass
+        if any(item['status'] == 'BLOQUEADO' for item in items):
+            overall = 'BLOQUEADO'
+        elif any(item['status'] == 'ATENCAO' for item in items):
+            overall = 'ATENCAO'
+        else:
+            overall = 'APROVADO'
+        return {'workId': work_id, 'status': overall, 'items': items}
 
     # ---- motor HyperFrames (MKT-VIDEO-003 / HF-001 F7) ----
     def save_work_renderer(self, body):
@@ -2427,6 +2753,15 @@ class Studio:
 
     def test_connection(self, body):
         return studio_connections.test_connection(self, body)
+
+    def get_ai_limits(self):
+        return {'aiLimits': studio_ai_limits.public_status(), 'aiPolicy': llm_adapter.ai_policy_status()}
+
+    def save_ai_limits(self, body):
+        # Limites salvos pela interface nunca ampliam a politica de ambiente:
+        # a aplicacao combina os dois no transporte (mais restritivo vence).
+        raw = (body or {}).get('limits') if isinstance(body, dict) else None
+        return {'aiLimits': studio_ai_limits.save_limits(raw)}
 
     # ---- modelos reutilizaveis e variacoes ----
     def get_templates(self, project=None):
@@ -3733,6 +4068,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.serve_static(path[len('/static/'):])
             elif path == '/api/readiness':
                 self.send_json(200, {'ok': True, 'readiness': studio.check_readiness()})
+            elif path == '/api/health-center':
+                self.send_json(200, {'ok': True, **studio.health_center()})
             elif path == '/api/tenants':
                 self.send_json(200, {
                     'ok': True,
@@ -3753,11 +4090,18 @@ class StudioHandler(BaseHTTPRequestHandler):
             elif path == '/api/examples':
                 self.send_json(200, {'ok': True, 'examples': studio.list_examples()})
             elif path == '/api/works':
-                self.send_json(200, {'ok': True, 'works': studio.list_works()})
+                self.send_json(200, {'ok': True, 'works': studio.list_works({
+                    'q': query.get('q', [None])[0],
+                    'tenantId': query.get('tenantId', [None])[0],
+                    'productionMode': query.get('productionMode', [None])[0],
+                    'renderer': query.get('renderer', [None])[0],
+                })})
             elif path == '/api/templates':
                 self.send_json(200, {'ok': True, **studio.get_templates(query.get('project', [None])[0])})
             elif path == '/api/connections':
                 self.send_json(200, {'ok': True, **studio.get_connections()})
+            elif path == '/api/connections/ai-limits':
+                self.send_json(200, {'ok': True, **studio.get_ai_limits()})
             elif path == '/api/templates/get':
                 self.send_json(200, {'ok': True, **studio.get_template(query.get('id', [''])[0])})
             elif path == '/api/presets':
@@ -3767,6 +4111,13 @@ class StudioHandler(BaseHTTPRequestHandler):
                     query.get('id', [''])[0], query.get('version', [None])[0])})
             elif path == '/api/works/preset':
                 self.send_json(200, {'ok': True, **studio.get_work_preset(query.get('workId', [''])[0])})
+            elif path == '/api/works/versions':
+                self.send_json(200, {'ok': True, **studio.list_work_versions(query.get('workId', [''])[0])})
+            elif path == '/api/works/preflight-check':
+                self.send_json(200, {'ok': True, **studio.preflight_check(query.get('workId', [''])[0])})
+            elif path == '/api/works/compare':
+                ids = [item for item in (query.get('ids', [''])[0] or '').split(',') if item.strip()]
+                self.send_json(200, {'ok': True, **studio.compare_works(ids)})
             elif path == '/api/queue':
                 self.send_json(200, {'ok': True, **studio.queue.list_queue(
                     status=query.get('status', [None])[0],
@@ -3998,8 +4349,16 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {'ok': True, **studio.select_connection(body)})
             elif path == '/api/connections/test':
                 self.send_json(200, {'ok': True, **studio.test_connection(body)})
+            elif path == '/api/connections/ai-limits':
+                self.send_json(200, {'ok': True, **studio.get_ai_limits()})
+            elif path == '/api/connections/ai-limits/save':
+                self.send_json(200, {'ok': True, **studio.save_ai_limits(body)})
             elif path == '/api/works/duplicate':
                 self.send_json(200, {'ok': True, **studio.duplicate_work(body)})
+            elif path == '/api/works/versions/restore':
+                self.send_json(200, {'ok': True, **studio.restore_work_version(body)})
+            elif path == '/api/works/evaluation/save':
+                self.send_json(200, {'ok': True, **studio.save_work_evaluation(body)})
             elif path == '/api/templates/plan':
                 self.send_json(200, {'ok': True, **studio.plan_template_variations(body)})
             elif path == '/api/templates/create':
@@ -4124,6 +4483,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     body.get('items') or [],
                     idempotency_key=body.get('idempotencyKey'),
                     label=body.get('label'),
+                    force_new=bool(body.get('forceNew')),
                 )
                 self.send_json(200, {'ok': True, 'batch': batch})
             elif path == '/api/queue/cancel':

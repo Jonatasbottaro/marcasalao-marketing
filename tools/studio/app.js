@@ -577,6 +577,7 @@ function applyOpenedWork(data) {
   if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
   if (typeof window.renderModeSwitch === 'function') window.renderModeSwitch();
   loadWorks().catch(() => {});
+  maybeOfferPendingRecovery();
 }
 
 async function createWork() {
@@ -612,6 +613,144 @@ async function openWork(workId) {
   return data;
 }
 
+// ---- HF-FIRST-05H: recuperacao de rascunho pendente (local, nunca automatica) ----
+const PENDING_DRAFT_PREFIX = 'ms-pending-draft:';
+let pendingCaptureTimer = null;
+let pendingCaptureHooked = false;
+
+function pendingDraftKey(workId) { return PENDING_DRAFT_PREFIX + workId; }
+
+function stashPendingDraft() {
+  if (!currentWork || !currentWork.id) return;
+  try {
+    syncDraftFields(); syncCFields();
+    const captionsMode = ($('#work-captions-clean')?.checked) ? 'clean' : 'burned';
+    const snapshot = workSnapshot(draft, cdraft, mplan, captionsMode, rendererConfigFromControls());
+    if (snapshot === lastSavedWorkSnapshot) {
+      localStorage.removeItem(pendingDraftKey(currentWork.id));
+      return;
+    }
+    localStorage.setItem(pendingDraftKey(currentWork.id), JSON.stringify({
+      workId: currentWork.id,
+      savedAt: new Date().toISOString(),
+      baseUpdatedAt: currentWork.updatedAt || null,
+      baseVersion: currentWork.workVersion == null ? null : currentWork.workVersion,
+      videoRequest: draft, carouselRequest: cdraft, motionPlan: mplan, captionsMode,
+    }));
+  } catch (_) { /* armazenamento local indisponivel nao bloqueia a edicao */ }
+}
+
+function ensurePendingCapture() {
+  if (pendingCaptureHooked) return;
+  pendingCaptureHooked = true;
+  const schedule = () => {
+    if (pendingCaptureTimer) clearTimeout(pendingCaptureTimer);
+    pendingCaptureTimer = setTimeout(stashPendingDraft, 700);
+  };
+  document.addEventListener('input', schedule, true);
+  document.addEventListener('change', schedule, true);
+}
+
+function readPendingDraft(workId) {
+  try {
+    const raw = localStorage.getItem(pendingDraftKey(workId));
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) { return null; }
+}
+
+function maybeOfferPendingRecovery() {
+  ensurePendingCapture();
+  const banner = $('#pending-recovery-banner');
+  if (!banner || !currentWork) return;
+  const pending = readPendingDraft(currentWork.id);
+  const baseMatches = pending && String(pending.baseVersion) === String(currentWork.workVersion == null ? '' : currentWork.workVersion);
+  if (!pending || baseMatches) { banner.hidden = true; return; }
+  $('#pending-recovery-text').textContent =
+    `Há alterações não salvas deste navegador (${pending.savedAt || 'sem horário'}), feitas sobre uma versão anterior à atual (v${currentWork.workVersion}). Elas não foram aplicadas automaticamente.`;
+  banner.hidden = false;
+}
+
+function recoverPendingDraft() {
+  const pending = currentWork && readPendingDraft(currentWork.id);
+  if (!pending) return;
+  if (pending.videoRequest) draft = pending.videoRequest;
+  if (pending.carouselRequest) cdraft = pending.carouselRequest;
+  if (pending.motionPlan) mplan = pending.motionPlan;
+  renderAll(); renderCAll();
+  if (typeof window.renderAdvancedMode === 'function') window.renderAdvancedMode();
+  $('#pending-recovery-banner').hidden = true;
+  toast('Alterações não salvas recuperadas na tela. Salve o trabalho para persistir — nada foi enviado ao servidor ainda.');
+}
+
+async function showWorkVersions() {
+  const panel = $('#work-versions-panel');
+  if (!currentWork || !panel) return;
+  panel.hidden = false;
+  panel.innerHTML = '';
+  const data = await api('/api/works/versions?workId=' + encodeURIComponent(currentWork.id));
+  panel.append(el('div', { class: 'row', style: 'justify-content: space-between;' }, [
+    el('strong', { text: `Versões salvas — ${currentWork.id} (atual: v${currentWork.workVersion})` }),
+    el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
+  ]));
+  if (!(data.versions || []).length) {
+    panel.append(el('p', { class: 'muted', text: 'Nenhuma versão anterior registrada ainda. A próxima salvamento cria um snapshot da versão atual.' }));
+    return;
+  }
+  for (const v of data.versions) {
+    panel.append(el('div', { class: 'row' }, [
+      el('span', { text: `v${v.version} — ${String(v.capturedAt || '').replace('T', ' ')} — ${v.name || ''}` }),
+      el('button', {
+        class: 'secondary', text: 'Restaurar como nova versão',
+        onclick: async () => {
+          await post('/api/works/versions/restore', { workId: currentWork.id, version: v.version });
+          panel.hidden = true;
+          await openWork(currentWork.id);
+          toast(`Versão ${v.version} restaurada como nova versão.`);
+        },
+      }),
+    ]));
+  }
+}
+
+async function showWorkPreflight() {
+  const panel = $('#work-versions-panel');
+  if (!currentWork || !panel) return;
+  panel.hidden = false;
+  panel.innerHTML = '';
+  const data = await api('/api/works/preflight-check?workId=' + encodeURIComponent(currentWork.id));
+  panel.append(el('div', { class: 'row', style: 'justify-content: space-between;' }, [
+    el('strong', { text: `Checklist pré-render — ${data.status}` }),
+    el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
+  ]));
+  for (const item of data.items || []) {
+    const row = el('div', {});
+    row.append(
+      el('span', { class: 'badge ' + (item.status === 'APROVADO' ? 'ok' : item.status === 'BLOQUEADO' ? 'err' : 'warn'), text: item.status }),
+      document.createTextNode(` ${item.label}: ${item.detail}`));
+    panel.append(row);
+  }
+}
+
+async function showHealthCenter() {
+  const panel = $('#health-center-panel');
+  if (!panel) return;
+  panel.hidden = false;
+  panel.innerHTML = '';
+  const data = await api('/api/health-center');
+  panel.append(el('div', { class: 'row', style: 'justify-content: space-between;' }, [
+    el('strong', { text: `Saúde do ambiente — ${data.status}` }),
+    el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
+  ]));
+  panel.append(el('p', { class: 'muted', text: 'Verificações locais apenas; nenhuma sonda externa é feita e nenhum segredo é exibido.' }));
+  for (const check of data.checks || []) {
+    const row = el('div', {});
+    row.append(
+      el('span', { class: 'badge ' + (check.status === 'ok' ? 'ok' : check.status === 'erro' ? 'err' : 'warn'), text: check.status }),
+      document.createTextNode(` ${check.label}: ${check.detail}`));
+    panel.append(row);
+  }
+}
+
 async function saveWork(silent = false) {
   if (!currentWork) {
     if (!silent) toast('Crie ou abra um trabalho na aba Trabalhos & Projetos.');
@@ -634,6 +773,7 @@ async function saveWork(silent = false) {
     ...(currentWork.workVersion !== undefined ? { baseVersion: currentWork.workVersion } : {}),
   };
   const data = await post('/api/works/save', payload);
+  try { localStorage.removeItem(pendingDraftKey(currentWork.id)); } catch (_) {}
   currentWork = data.work;
   lastSavedWorkSnapshot = workSnapshot(draft, cdraft, mplan, captionsMode, renderer);
   if (!mStandaloneOverride) mreq = JSON.parse(JSON.stringify(draft));
@@ -3104,6 +3244,17 @@ async function init() {
   $('#mode-connections-btn').addEventListener('click', () => setMode('connections'));
   $('#btn-conn-new').addEventListener('click', () => openConnectionDialog(null).catch((e) => toast(e.message)));
   $('#btn-conn-select-save').addEventListener('click', () => saveConnectionSelection().catch((e) => toast(e.message)));
+  $('#btn-conn-ai-limits-save').addEventListener('click', () => saveAiLimits().catch((e) => toast(e.message)));
+  $('#btn-health-center')?.addEventListener('click', () => showHealthCenter().catch((e) => toast(e.message)));
+  $('#btn-work-versions')?.addEventListener('click', () => showWorkVersions().catch((e) => toast(e.message)));
+  $('#btn-work-preflight')?.addEventListener('click', () => showWorkPreflight().catch((e) => toast(e.message)));
+  $('#btn-pending-recover')?.addEventListener('click', recoverPendingDraft);
+  $('#btn-pending-keep')?.addEventListener('click', () => { const b = $('#pending-recovery-banner'); if (b) b.hidden = true; });
+  $('#btn-pending-discard')?.addEventListener('click', () => {
+    if (currentWork) { try { localStorage.removeItem(pendingDraftKey(currentWork.id)); } catch (_) {} }
+    const b = $('#pending-recovery-banner'); if (b) b.hidden = true;
+    toast('Alterações não salvas descartadas deste navegador.');
+  });
   $('#conn-project-select').addEventListener('change', () => fillConnectionSelection().catch((e) => toast(e.message)));
   $('#btn-r-refresh').addEventListener('click', () => loadReviewOverview().catch((e) => toast(e.message)));
   $('#btn-r-save-editorial').addEventListener('click', () => saveEditorialSheet().catch((e) => toast(e.message)));
@@ -4639,6 +4790,7 @@ async function loadConnections() {
     projSel.append(el('option', { value: p.path || p.id, text: `${p.name || p.id} (${p.sourceLabel || p.source || 'projeto'})` }));
   }
   if (previous && Array.from(projSel.options).some((o) => o.value === previous)) projSel.value = previous;
+  fillAiLimitsPanel(data);
   await fillConnectionSelection();
 
   const hbody = $('#conn-history-table tbody');
@@ -4669,6 +4821,49 @@ async function loadConnections() {
       el('td', { class: 'muted', text: usageText || '—' }),
     ]));
   }
+}
+
+function fillAiLimitsPanel(data) {
+  const policy = (data && data.aiPolicy) || {};
+  const limits = policy.persistentLimits || {};
+  const status = $('#conn-ai-policy-status');
+  if (status) {
+    const envPart = policy.budgetCallsLimit == null
+      ? 'sem orçamento por ambiente'
+      : `orçamento por ambiente ${policy.budgetCallsUsed == null ? '?' : policy.budgetCallsUsed}/${policy.budgetCallsLimit}`;
+    status.textContent = limits.valid === false
+      ? `Limites persistentes inválidos: ${limits.error || ''} Chamadas externas estão bloqueadas por segurança.`
+      : `Política: ${policy.policy || 'external'} · ${envPart} · uso hoje ${limits.usageToday == null ? '?' : limits.usageToday} · uso no mês ${limits.usageThisMonth == null ? '?' : limits.usageThisMonth}.`;
+  }
+  const setVal = (id, value) => { const node = $(id); if (node) node.value = value == null ? '' : String(value); };
+  const current = limits.limits || {};
+  setVal('#conn-ai-limit-execution', current.perExecution);
+  setVal('#conn-ai-limit-daily', current.daily);
+  setVal('#conn-ai-limit-monthly', current.monthly);
+}
+
+async function saveAiLimits() {
+  const read = (id) => {
+    const raw = ($(id).value || '').trim();
+    if (raw === '') return null;
+    const num = Number(raw);
+    if (!Number.isInteger(num) || num < 0) throw new Error(`limite inválido em ${id}: esperado inteiro >= 0 ou vazio`);
+    return num;
+  };
+  const previous = (connectionsCache && connectionsCache.aiPolicy && connectionsCache.aiPolicy.persistentLimits || {}).limits || {};
+  const res = await post('/api/connections/ai-limits/save', {
+    limits: {
+      perExecution: read('#conn-ai-limit-execution'),
+      daily: read('#conn-ai-limit-daily'),
+      monthly: read('#conn-ai-limit-monthly'),
+      perWork: previous.perWork || {},
+      perBrand: previous.perBrand || {},
+    },
+  });
+  const fb = $('#conn-ai-limits-feedback');
+  if (fb) fb.textContent = `Limites salvos. Uso hoje: ${(res.aiLimits || {}).usageToday}; uso no mês: ${(res.aiLimits || {}).usageThisMonth}.`;
+  toast('Limites de IA salvos.');
+  await loadConnections();
 }
 
 async function fillConnectionSelection() {

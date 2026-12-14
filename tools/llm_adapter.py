@@ -17,6 +17,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
+import studio_ai_limits
 import studio_review
 
 DEFAULT_LLM_CONFIG = {
@@ -214,8 +215,15 @@ def _reserve_ai_budget():
                 pass
 
 
-def enforce_ai_policy(endpoint):
-    """Bloqueia chamadas externas conforme a politica antes de transmitir."""
+def enforce_ai_policy(endpoint, context=None):
+    """Bloqueia chamadas externas conforme a politica antes de transmitir.
+
+    HF-FIRST-05H: apos a politica/orcamento de ambiente (05G), aplica tambem
+    os limites persistentes salvos pela interface (studio_ai_limits). O mais
+    restritivo vence: limite da interface nunca amplia a politica de
+    ambiente/teste. `context` opcional {'executionId','workId','brandId'}
+    identifica os escopos por execucao/trabalho/marca.
+    """
     policy = ai_policy()
     if policy == 'invalid':
         raise LLMAdapterError(
@@ -234,6 +242,10 @@ def enforce_ai_policy(endpoint):
             'Politica stub-only: chamada externa a provedor de IA bloqueada antes do envio '
             '(endpoint nao-loopback). Em testes, use somente o stub local.')
     _reserve_ai_budget()
+    try:
+        studio_ai_limits.reserve(context)
+    except studio_ai_limits.AiLimitError as exc:
+        raise LLMAdapterError(exc.code, exc.message) from exc
 
 
 def ai_policy_status():
@@ -252,6 +264,7 @@ def ai_policy_status():
         'budgetCallsUsed': used,
         'budgetFileConfigured': bool(budget_file),
         'externalCallsAllowed': ai_policy() == 'external',
+        'persistentLimits': studio_ai_limits.public_status(),
     }
 
 

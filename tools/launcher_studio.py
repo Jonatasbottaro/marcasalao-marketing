@@ -9,7 +9,7 @@ Comportamento:
 - senao inicia `video_studio.py --port 8765` como filho, aguarda a saude,
   abre o navegador padrao e serve ate Ctrl+C (encerra somente o filho);
 - diagnostico pre-check (--check --json) pausa com orientacao em caso de
-  requisito obrigatorio ausente; logs sanitizados em .workspace/logs/hf05g/.
+  requisito obrigatorio ausente; logs em .workspace/logs/launcher/ (rotacao de 2 MB).
 Nao instala dependencias, nao inicia IA/renders/automacoes, nao expoe a rede
 alem de 127.0.0.1.
 """
@@ -34,7 +34,11 @@ def probe(timeout=2.0):
             body = resp.read().decode('utf-8', 'replace')
         data = json.loads(body)
         nested = data.get('readiness') if isinstance(data.get('readiness'), dict) else {}
-        return 'ready' if (data.get('ready') is True or nested.get('ready') is True) else 'other'
+        if data.get('ready') is True or nested.get('ready') is True:
+            return 'ready'
+        # Servidor com formato do Studio, mas requisitos pendentes: nao e
+        # "outro servico" — o painel deve abrir para mostrar o que falta.
+        return 'studio-not-ready' if nested else 'other'
     except urllib.error.HTTPError:
         return 'other'
     except Exception:
@@ -54,6 +58,11 @@ def main():
     state = probe()
     if state == 'ready':
         print(f'Studio ja ativo em {BASE} — abrindo o navegador.')
+        webbrowser.open(BASE)
+        return 0
+    if state == 'studio-not-ready':
+        print('O Video Studio ja responde, mas requisitos estao pendentes.')
+        print('Abrindo o painel para exibir os detalhes de prontidao; nenhum processo foi encerrado.')
         webbrowser.open(BASE)
         return 0
     if state == 'other':
@@ -84,14 +93,23 @@ def main():
         print((check.stdout or check.stderr or '')[:1500])
         print('Guia completo: docs/guia-painel-video-studio.md (Runbook de ambiente).')
         return 4
-    logs_dir = os.path.join(root, '.workspace', 'logs', 'hf05g')
+    logs_dir = os.path.join(root, '.workspace', 'logs', 'launcher')
     os.makedirs(logs_dir, exist_ok=True)
     log_path = os.path.join(logs_dir, 'launcher.log')
+    # Rotacao simples para o log diario nao crescer sem limite.
+    try:
+        if os.path.isfile(log_path) and os.path.getsize(log_path) > 2_000_000:
+            os.replace(log_path, log_path + '.1')
+    except OSError:
+        pass
     env = dict(os.environ)
     tmpdir = os.path.join(root, '.workspace', 'tmp', 'launcher-temp')
     os.makedirs(tmpdir, exist_ok=True)
-    env.setdefault('TEMP', tmpdir)
-    env.setdefault('TMP', tmpdir)
+    # Somente no ambiente do processo filho: TEMP/TMP dentro da raiz, mesmo
+    # que a estacao tenha TEMP externo configurado. Nada global e alterado.
+    env['TEMP'] = tmpdir
+    env['TMP'] = tmpdir
+    env['TMPDIR'] = tmpdir
     print(f'Iniciando o Studio em {BASE} (log: {log_path})...')
     print('Para encerrar, volte a esta janela e pressione Ctrl+C.')
     with open(log_path, 'a', encoding='utf-8') as log:
