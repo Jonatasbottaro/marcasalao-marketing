@@ -401,11 +401,11 @@ fechamento. Nenhum teste de fumaça, render ou CI foi executado.
 
 ## 18. Adendo — HF-FIRST-05H/06A integradas e HF-FIRST-05H.1 (14/12/2026)
 
-Entrada canônica do estado vigente: topo de `docs/contexto/ESTADO-ATUAL.md` (base `ef5b6237` via PR #71).
+Entrada canônica do estado vigente: topo de `docs/contexto/ESTADO-ATUAL.md` (base `9cc023a1` via PR #72; bases anteriores `ef5b6237` PR #71).
 | Caminho | Finalidade | Categoria | Situação | Observação |
 | --- | --- | --- | --- | --- |
 | `docs/hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md` | Consolidação operacional (limites de IA, fila, versões, saúde, launcher, doctor) | propria | vigente | integrada pela PR #71 (merge `2b447fde`) |
 | `docs/hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md` | Laboratório sintético A/B/C | propria | vigente | evidências brutas locais em `.workspace/creative-lab/hf06a/` (não versionadas) |
-| `docs/hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md` | Matriz 3.0 (141 critérios) | propria | vigente | atualizada na 05H.1 só onde houve evidência nova |
-| `docs/hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md` | Revisão documental, correção da recuperação, provas de navegador/visuais | propria | vigente na branch | PR em preparação, sem merge |
+| `docs/hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md` | Matriz 3.0 (142 critérios após B49.2 na 05H.1R) | propria | vigente | atualizada na 05H.1/05H.1R só onde houve evidência nova |
+| `docs/hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md` | Revisão documental, correção da recuperação, provas de navegador/visuais | propria | vigente | integrada pela PR #72 (merge `c95f5394`); adendo 05H.1R no próprio relatório |
 | `docs/contexto/{README,ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Ponto central de continuidade | propria | vigente | topo vigente atualizado; histórico preservado |

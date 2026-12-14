@@ -11,7 +11,7 @@
   (`<trabalho>:<tabId>`); a oferta compara conteúdo com o persistido (inclusive
   mesma base) e, se o servidor avançou, o salvamento bate na guarda otimista
   (409) em vez de sobrescrever. Prova permanente:
-  `tools/ci_studio_hf05h1_browser_proof.py` (R01–R07 × 3 navegadores).
+  `tools/ci_studio_hf05h1_browser_proof.py` (R01–R11 × 3 navegadores, após a 05H.1R).
 - **Comparação:** aba “Comparar candidatas” no Studio (mesma marca; vídeo
   confinado com sha do manifesto; preferência interna ≠ aprovação comercial).
 - **Lab 06A:** evidências locais em `.workspace/creative-lab/hf06a/` (não
