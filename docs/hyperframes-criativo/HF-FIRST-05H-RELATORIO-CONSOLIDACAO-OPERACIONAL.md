@@ -34,9 +34,9 @@ Worktree: `.workspace/worktrees/hf05h` · **Zero chamadas reais de IA** ·
 - **Fila (Fase E):** `enqueue_batch` vincula a chave à impressão dos snapshots
   congelados (trabalho/modalidade/perfil/hash da versão). Mesmo conteúdo →
   lote existente; mesma chave com conteúdo diferente →
-  `IDEMPOTENCY_KEY_CONFLICT`; reenvio idêntico sem chave deduplica pelo
-  fingerprint enquanto houver item ativo; produção nova explícita usa chave
-  nova/`forceNew`. É o contrato que o duplo clique/retry já exercitava no
+  `IDEMPOTENCY_KEY_CONFLICT`; sem reuso da mesma chave, novo enqueue segue
+  produção deliberada distinta (contrato C09/test_08). É o contrato que o
+  duplo clique/retry já exercitava no
   cliente (`lastEnqueueAttempt`), agora garantido no servidor.
 - **Concorrência (Fase F):** prova existente C01/C03/C05/C09 repetida em
   Chromium; novo teste dirigido de conflito otimista `baseVersion`.

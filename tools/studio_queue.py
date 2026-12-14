@@ -1028,25 +1028,12 @@ class StudioQueue:
                                 'conteudo diferente; nenhum lote duplicado foi criado.')
                         deduplicated_id = existing['batch_id']
                         deduplicated_by = 'idempotency-key'
-                if deduplicated_id is None and not force_new:
-                    # Reenvio identico (ex.: duplo clique/retry de rede) sem
-                    # chave reaproveitada: devolve o lote ativo de mesma
-                    # impressao em vez de enfileirar de novo.
-                    candidates = conn.execute('''
-                        SELECT b.batch_id, b.summary_json FROM batches b
-                        WHERE EXISTS (SELECT 1 FROM queue_items i
-                                      WHERE i.batch_id=b.batch_id AND i.status IN ('queued','running'))
-                        ORDER BY b.created_at ASC
-                    ''').fetchall()
-                    for cand in candidates:
-                        try:
-                            cand_doc = json.loads(cand['summary_json']) if cand['summary_json'] else {}
-                        except (ValueError, TypeError):
-                            continue
-                        if isinstance(cand_doc, dict) and cand_doc.get('operationFingerprint') == fingerprint:
-                            deduplicated_id = cand['batch_id']
-                            deduplicated_by = 'operation-fingerprint'
-                            break
+                # Sem a MESMA chave, um novo enqueue e uma producao deliberada
+                # e cria item distinto (contrato C09/test_08 da fila): o retry
+                # de rede/duplo clique e deduplicado no cliente reusando a
+                # mesma chave por tentativa, e o servidor garante o vinculo
+                # chave<->conteudo acima. Deduplicar so pela impressao aqui
+                # suprimiria producoes legitimas repetidas do mesmo trabalho.
                 if deduplicated_id is not None:
                     conn.execute('ROLLBACK')
                 else:

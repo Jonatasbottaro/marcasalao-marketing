@@ -113,7 +113,7 @@ nem reclassificado. Skips/NOT RUN nunca contam como aprovação.
 |---|---|---|
 | B37.1 | Chave vinculada à impressão do snapshot (trabalho/modalidade/perfil/hash da versão); reenvio idêntico devolve o lote existente | PASS |
 | B37.2 | Mesma chave com conteúdo diferente → `IDEMPOTENCY_KEY_CONFLICT`, sem criar duplicado | PASS |
-| B37.3 | Reenvio idêntico sem chave devolve o lote ativo de mesma impressão; produção deliberadamente nova usa chave nova/`forceNew` | PASS |
+| B37.3 | Sem reuso da mesma chave, novo enqueue é produção deliberada distinta (contrato C09/test_08); retry/duplo clique reusa a chave da tentativa no cliente e o servidor garante chave↔conteúdo | PASS |
 | B37.4 | Concorrência (6 threads, mesma operação) cria um único lote; compatibilidade com a suíte existente da fila | PASS |
 
 ### B38 — Concorrência de sessões (extensão)

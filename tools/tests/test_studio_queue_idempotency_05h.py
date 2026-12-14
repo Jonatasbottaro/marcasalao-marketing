@@ -73,13 +73,15 @@ class QueueIdempotency05HTest(unittest.TestCase):
         self.assertIn('IDEMPOTENCY_KEY_CONFLICT', str(cm.exception))
         self.assertEqual(self._batch_count(), 1)
 
-    def test_no_key_identical_resubmit_deduplicates_while_active(self):
+    def test_no_key_resubmit_is_deliberate_distinct_batch(self):
+        # Contrato existente da fila (C09/test_08): sem reuso da mesma chave,
+        # novo enqueue do mesmo trabalho e producao deliberada distinta.
+        # O retry de rede/duplo clique reusa a chave da tentativa no cliente.
         b1 = self.queue.enqueue_batch(self._items())
         b2 = self.queue.enqueue_batch(self._items())
-        self.assertTrue(b2['deduplicated'])
-        self.assertEqual(b2['deduplicatedBy'], 'operation-fingerprint')
-        self.assertEqual(b1['batchId'], b2['batchId'])
-        self.assertEqual(self._batch_count(), 1)
+        self.assertFalse(b2['deduplicated'])
+        self.assertNotEqual(b1['batchId'], b2['batchId'])
+        self.assertEqual(self._batch_count(), 2)
 
     def test_force_new_allows_deliberate_new_production(self):
         b1 = self.queue.enqueue_batch(self._items(), idempotency_key='op-3')
@@ -88,11 +90,11 @@ class QueueIdempotency05HTest(unittest.TestCase):
         self.assertNotEqual(b1['batchId'], b2['batchId'])
         self.assertEqual(self._batch_count(), 2)
 
-    def test_new_key_same_content_deduplicates_by_fingerprint(self):
+    def test_new_key_same_content_is_distinct_batch(self):
         b1 = self.queue.enqueue_batch(self._items(), idempotency_key='op-5')
         b2 = self.queue.enqueue_batch(self._items(), idempotency_key='op-6')
-        self.assertTrue(b2['deduplicated'])
-        self.assertEqual(b1['batchId'], b2['batchId'])
+        self.assertFalse(b2['deduplicated'])
+        self.assertNotEqual(b1['batchId'], b2['batchId'])
 
     def test_concurrent_same_operation_single_batch(self):
         results = []
