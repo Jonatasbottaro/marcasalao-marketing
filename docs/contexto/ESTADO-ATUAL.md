@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
 Base verificada deste cabeçalho: `origin/main` @ `ef5b62378690cb37613220ed5b3ef4c197281d58`
-(merge da PR #63, 2026-12-09), reconferida por `git ls-remote origin` nesta estação em
-10/12/2026 (fechamento da BK-002). Bases anteriores deste cabeçalho:
+(documentação pós-merge da PR #71 — HF-FIRST-05H+06A, 14/12/2026), reconferida por
+`git fetch origin` nesta estação na HF-FIRST-05H.1R. Bases anteriores deste cabeçalho:
+`b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63, 2026-12-09),
 `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61, 2026-12-09T03:50:59Z),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57, 2026-12-05T23:52:14Z),
 `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56, 2026-12-05T20:58:58Z),
@@ -31,9 +32,10 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   preparação, **sem merge**): corrige a recuperação de rascunho (oferta por
   conteúdo, registros por aba, conflito de servidor explícito), adiciona a
   tela de comparação de candidatas no Studio e homologa em navegador
-  (Chromium/Firefox/WebKit) recuperação R01–R07, comparação, pré-render e
-  varredura visual em 9 viewports. Matriz recalculada: **137/141 = 97,2%**
-  (FAIL 1 histórico B06.3; NOT RUN 3: aceite real, B24.3, dispositivo físico).
+  (Chromium/Firefox/WebKit) recuperação R01–R11, comparação, pré-render e
+  varredura visual em 9 viewports. A revisão pré-merge (F-01–F-08) foi corrigida
+  na 05H.1R sobre a mesma PR. Matriz recalculada: **137/142 = 96,5%**
+  (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
 - Pendência do titular: revisar a PR da 05H.1; merge e campanha comercial
   (HF-FIRST-06) dependem de autorização expressa.
 

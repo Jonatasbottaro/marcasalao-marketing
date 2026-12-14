@@ -90,9 +90,10 @@ Chromium, Firefox e WebKit, servidor local com fila parada:
 
 B39.3, B43.2, B44.2 e B49.1 passam de NOT RUN a PASS **com a evidência acima**
 (B49.1 = automatizado nos 3 navegadores/9 viewports; físico continua em
-B30.4). Novo total: **137 PASS / 141 (97,2%)** · FAIL 1 histórico (B06.3) ·
-NOT RUN 3 (B06.2 aceite real, B24.3, B30.4 dispositivo físico). Nenhum outro
-critério foi reclassificado.
+B30.4). Na 05H.1R, B49.1 foi dividido: a varredura por viewport permanece PASS
+e o zoom virou **B49.2 NOT RUN**. Novo total: **137 PASS / 142 (96,5%)** ·
+FAIL 1 histórico (B06.3) · NOT RUN 4 (B06.2, B24.3, B30.4, B49.2). Nenhum
+outro critério foi reclassificado.
 
 ## 6. Limitações e próxima ação
 
@@ -103,3 +104,26 @@ critério foi reclassificado.
   chamadas reais (matriz 3.0).
 - **Próxima ação do titular:** revisar esta PR; o merge depende de
   autorização expressa posterior (nenhum merge foi feito nesta missão).
+
+## 7. Adendo 05H.1R — correções dos findings da revisão pré-merge
+
+A revisão integral da PR encontrou F-01–F-08 (parecer GO COM RESSALVAS, sem
+P0/P1). Correções sobre a mesma branch, PR mantida em Draft, **sem merge**:
+
+| Finding | Correção | Prova |
+|---|---|---|
+| F-01 salvamento apagava rascunho mais novo | Limpeza só por igualdade de snapshot; resposta tardia de outro trabalho não toca o estado atual | R08 (edição durante salvamento preservada; 409 determinístico mantém rascunho) |
+| F-02 tenant ausente aceito na comparação | Tenant autoritativo (gravado validado ou `brandTheme` do projeto, sem fallback de sessão); ausente/divergente recusa no backend sem revelar entrega/narração/avaliação; UI distingue as mensagens | Unitários novos de tenant + perna C (cross-tenant continua recusado) |
+| F-03 descarte amplo | Descarte remove só a entrada oferecida (por chave); corrompidas só sem oferta | R10 |
+| F-04 hash/arquivo | `sha256` obrigatório conferido antes de servir; arquivo ausente/hash ausente têm estados próprios (`videoReady`/`artifactMissing`) | Unitário novo de manifesto |
+| F-05 zoom na matriz | B49 dividido (viewport PASS × zoom B49.2 NOT RUN); totais recalculados | Matriz §Cobertura |
+| F-06 clareza do pré-render | Painel declara o caráter informativo; fila revalida no servidor (cenas/perfil/projeto/mídia) | Perna P + leitura de `_build_frozen_snapshot` via enqueue |
+| F-07 cabeçalho documental | Base/data corrigidas em ESTADO-ATUAL e PROXIMOS-PASSOS | Diff documental |
+| F-08 legado/storage | Chave legada da 05H incluída na oferta (sem sobrescrita); storage indisponível sinalizado no aviso | R09/R11 |
+
+Provas 05H.1R: suítes dirigidas (operations com os casos novos, ai_limits,
+queue_finalization test_08), prova de navegador completa em Chromium,
+Firefox e WebKit (R01–R11, C, P, V) no código final, `node --check`,
+`git diff --check` e secret scan limpos. Zero chamadas reais de IA, zero
+renders, candidatos A/B preservados. Permanece NOT RUN: zoom (B49.2),
+dispositivo físico (B30.4), aceite real (B06.2) e B24.3.

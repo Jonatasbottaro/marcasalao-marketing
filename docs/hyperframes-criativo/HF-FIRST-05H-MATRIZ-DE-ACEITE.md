@@ -192,7 +192,8 @@ cobertura recalculada ao final.
 ### B49 — Passagem visual Astryx
 | ID | Critério | Estado |
 |---|---|---|
-| B49.1 | Varredura visual 360–1920 px e estados de zoom nos modos do Studio | PASS (05H.1 automatizado: 9 viewports × 3 navegadores, overflow 0; zoom do navegador não exercitado como eixo separado — dispositivo físico segue NOT RUN em B30.4) |
+| B49.1 | Varredura visual por viewport (360–1920 px) nos modos do Studio | PASS (05H.1 automatizado: 9 viewports × 3 navegadores, overflow 0) |
+| B49.2 | Estados de zoom do navegador (100–200%) nos modos do Studio | NOT RUN (05H.1R: zoom não exercitado como eixo separado; emulação de viewport não conta como zoom) |
 
 ### B50 — Laboratório: candidata A (R1)
 | ID | Critério | Estado |
@@ -225,8 +226,8 @@ cobertura recalculada ao final.
 ## Cobertura
 
 - Herdados da 2.0 (98): PASS 94 · FAIL 1 (B06.3 histórico) · BLOCKED 0 · NOT RUN 3 (B06.2, B24.3, B30.4).
-- Novos desta missão (B36–B54, 43 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit).
-- **Total: 137 PASS / 141 critérios = 97,2%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 3: B06.2, B24.3, B30.4). NOT RUN nunca conta como aprovação; nenhum outro critério foi reclassificado.
+- Novos desta missão (B36–B54 + B49.2, 44 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit) · NOT RUN 1 (B49.2 zoom, separado na 05H.1R).
+- **Total: 137 PASS / 142 critérios = 96,5%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 4: B06.2, B24.3, B30.4, B49.2). NOT RUN nunca conta como aprovação; nenhum outro critério foi reclassificado.
 - Técnica (B01–B16 + B25–B29 + B34 = 69): 67/69 = **97,1%**.
 - Operacional (B17–B22 + B30–B33 = 22): 21/22 = **95,5%**.
 - Governança (B23 + B35 = 4): 4/4 = **100%** (com a ressalva de cota do revisor registrada em B23.2).
