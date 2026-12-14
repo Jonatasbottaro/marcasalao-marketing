@@ -91,3 +91,12 @@ Worktree: `.workspace/worktrees/hf05h` · **Zero chamadas reais de IA** ·
 4. O limite “por execução” só acumula quando o chamador informa
    `executionId`; sem contexto, o escopo é a chamada isolada (documentado no
    módulo).
+
+## Merge
+
+Mesclado pelo PR #71 (merge commit `2b447fde` sobre a base funcional
+`7761a334`), com CI 8/8 verde no SHA exato após duas correções de integração:
+classificação dos testes novos no runner e deduplicação da fila restrita à
+mesma chave (contrato C09/test_08). Pós-merge: `main` em fast-forward,
+prontidão `ready=true` e testes dirigidos novos verdes no checkout principal.
+Branches e worktrees anteriores preservados; nenhuma evidência apagada.
