@@ -626,9 +626,10 @@ async function openWork(workId) {
 // servidor avancou desde a base do rascunho, o aviso diz isso e a recuperacao
 // restaura a base antiga no cliente para o salvamento bater na guarda otimista
 // (409) em vez de sobrescrever a versao nova em silencio. Registros sao por
-// trabalho E por aba escritora (`<trabalho>:<tabId>`): uma aba nunca sobrescreve
-// nem apaga o rascunho divergente de outra; salvar remove apenas o registro da
-// propria aba e qualquer registro cujo conteudo foi exatamente o persistido.
+// trabalho E por aba escritora (`<trabalho>:<tabId>`, mais a chave legada da
+// 05H sem sufixo): uma aba nunca sobrescreve nem apaga o rascunho divergente de
+// outra; salvar remove apenas registros cujo snapshot e exatamente o persistido
+// (F-01R: edicao feita durante o salvamento gera snapshot novo e e preservada).
 const PENDING_DRAFT_PREFIX = 'ms-pending-draft:';
 let pendingCaptureTimer = null;
 let pendingCaptureHooked = false;
@@ -651,14 +652,19 @@ function pendingDraftKey(workId, tabId) {
   return PENDING_DRAFT_PREFIX + workId + ':' + (tabId || pendingTabId());
 }
 
+let pendingStorageError = false;
+
 function pendingKeysForWork(workId) {
   const keys = [];
+  pendingStorageError = false;
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith(PENDING_DRAFT_PREFIX + workId + ':')) keys.push(key);
+      // Inclui a chave legada da 05H (sem sufixo de aba) para oferta segura:
+      // ela nunca e sobrescrita pela escrita da aba atual (chave distinta).
+      if (key && (key === PENDING_DRAFT_PREFIX + workId || key.startsWith(PENDING_DRAFT_PREFIX + workId + ':'))) keys.push(key);
     }
-  } catch (_) { /* leitura indisponivel */ }
+  } catch (_) { pendingStorageError = true; }
   return keys;
 }
 
@@ -682,7 +688,7 @@ function readPendingDrafts(workId) {
         if (!parsed || typeof parsed !== 'object' || !parsed.videoRequest || typeof parsed.videoRequest !== 'object') {
           corrupted = true; corruptedReason = 'registro em formato inesperado';
         } else {
-          records.push({ ...parsed, _key: key });
+          records.push({ ...parsed, tabId: parsed.tabId || 'legacy-05h', _key: key });
         }
       } catch (_) {
         corrupted = true; corruptedReason = 'registro inválido (JSON corrompido)';
@@ -691,28 +697,44 @@ function readPendingDrafts(workId) {
   } catch (_) {
     corrupted = true; corruptedReason = 'localStorage indisponível neste navegador';
   }
+  if (pendingStorageError) { corrupted = true; corruptedReason = 'localStorage indisponível neste navegador'; }
   return { records, corrupted, corruptedReason };
 }
 
-function clearPendingDraftForSaved(savedSnapshot) {
-  if (!currentWork) return;
-  for (const key of pendingKeysForWork(currentWork.id)) {
-    let remove = key === pendingDraftKey(currentWork.id);
-    if (!remove) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key));
-        remove = pendingSnapshotOf(parsed) === savedSnapshot;
-      } catch (_) { remove = false; }
-    }
+function clearPendingDraftForSaved(savedSnapshot, workIdHint) {
+  // F-01 (05H.1R): so remove registros cujo SNAPSHOT e exatamente o persistido.
+  // Um registro reescrito durante o salvamento (edicao nova do usuario) tem
+  // snapshot diferente e e preservado; o mesmo vale para outras abas.
+  const workId = workIdHint || (currentWork && currentWork.id);
+  if (!workId) return;
+  for (const key of pendingKeysForWork(workId)) {
+    let remove = false;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      remove = pendingSnapshotOf(parsed) === savedSnapshot;
+    } catch (_) { remove = false; }
     if (remove) {
       try { localStorage.removeItem(key); } catch (_) {}
     }
   }
 }
 
-function discardAllPendingDrafts(workId) {
+function discardOfferedPendingDraft(workId) {
+  // F-03 (05H.1R): remove somente a entrada oferecida ao usuario (por chave);
+  // registros de outras abas nao sao tocados. Sem oferta (aviso de corrupcao),
+  // remove apenas as chaves ilegiveis do trabalho.
+  if (pendingOfferedRecord && pendingOfferedRecord._key) {
+    try { localStorage.removeItem(pendingOfferedRecord._key); } catch (_) {}
+    pendingOfferedRecord = null;
+    return;
+  }
   for (const key of pendingKeysForWork(workId)) {
-    try { localStorage.removeItem(key); } catch (_) {}
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      if (!parsed || typeof parsed !== 'object' || !parsed.videoRequest) localStorage.removeItem(key);
+    } catch (_) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
   }
   pendingOfferedRecord = null;
 }
@@ -789,6 +811,7 @@ function recoverPendingDraft() {
     || (currentWork ? (readPendingDrafts(currentWork.id).records.find((r) => r.tabId === pendingTabId())
       || readPendingDrafts(currentWork.id).records[0]) : null);
   if (!pending || pending.corrupted) return;
+  if (pending.workId && currentWork && pending.workId !== currentWork.id) return;
   if (pending.videoRequest) draft = pending.videoRequest;
   if (pending.carouselRequest) cdraft = pending.carouselRequest;
   if (pending.motionPlan) mplan = pending.motionPlan;
@@ -842,7 +865,11 @@ async function runCompare() {
   if (a === b) { if (feedback) feedback.textContent = 'Selecione duas produções diferentes.'; return; }
   const data = await api('/api/works/compare?ids=' + encodeURIComponent(a) + ',' + encodeURIComponent(b));
   results.innerHTML = '';
-  if (data.crossTenant) {
+  if (data.tenantUnconfirmed) {
+    if (feedback) feedback.textContent = 'Comparação recusada: não foi possível confirmar a marca/tenant de uma das candidatas. Selecione produções com marca comprovada.';
+    return;
+  }
+  if (data.crossTenant || data.comparisonRefused) {
     if (feedback) feedback.textContent = 'Comparação recusada: as candidatas são de marcas/tenants diferentes. Selecione duas produções da mesma marca.';
     return;
   }
@@ -857,10 +884,12 @@ async function runCompare() {
     const delivery = cand.delivery || {};
     card.append(el('h3', { text: `${cand.name || cand.workId} (${cand.workId})` }));
     card.append(el('p', { class: 'muted', text: `Marca: ${cand.tenantId || '—'} · versão v${cand.workVersion == null ? '?' : cand.workVersion} · atualizado: ${String(cand.updatedAt || '—').replace('T', ' ')} · motor: ${cand.renderer || '—'}` }));
-    if (delivery.hasDelivery && delivery.manifestValid) {
+    if (delivery.videoReady && delivery.manifestValid) {
       const video = el('video', { controls: '', muted: '', playsinline: '', src: '/api/works/compare/video?workId=' + encodeURIComponent(cand.workId) });
       card.append(video);
       card.append(el('p', { class: 'muted', text: `${delivery.width || '?'}×${delivery.height || '?'} · ${delivery.duration == null ? '?' : Number(delivery.duration).toFixed(1)}s · ${delivery.profileId || ''}` }));
+    } else if (delivery.artifactMissing) {
+      card.append(el('p', { text: 'Arquivo de vídeo ausente ou manifesto sem hash — entrega não reproduzível.' }));
     } else if (delivery.manifestFound && !delivery.manifestValid) {
       card.append(el('p', { text: 'Entrega encontrada, mas o manifesto está inválido — vídeo não exibido.' }));
     } else {
@@ -941,6 +970,7 @@ async function showWorkPreflight() {
     el('strong', { text: `Checklist pré-render — ${data.status}` }),
     el('button', { class: 'secondary', text: 'Fechar', onclick: () => { panel.hidden = true; } }),
   ]));
+  panel.append(el('p', { class: 'muted', text: 'Painel informativo: BLOQUEADO indica impedimento que a fila também valida no servidor antes de enfileirar; ATENÇÃO permite continuar com cuidado.' }));
   for (const item of data.items || []) {
     const row = el('div', {});
     row.append(
@@ -991,8 +1021,11 @@ async function saveWork(silent = false) {
     ...(currentWork.updatedAt ? { baseUpdatedAt: currentWork.updatedAt } : {}),
     ...(currentWork.workVersion !== undefined ? { baseVersion: currentWork.workVersion } : {}),
   };
+  const savingWorkId = payload.workId;
   const data = await post('/api/works/save', payload);
-  clearPendingDraftForSaved(workSnapshot(payload.videoRequest, payload.carouselRequest, payload.motionPlan, payload.captionsMode, payload.renderer));
+  // F-01 (05H.1R): resposta atrasada de outro trabalho nao toca o estado atual.
+  if (!currentWork || currentWork.id !== savingWorkId) return data;
+  clearPendingDraftForSaved(workSnapshot(payload.videoRequest, payload.carouselRequest, payload.motionPlan, payload.captionsMode, payload.renderer), savingWorkId);
   currentWork = data.work;
   lastSavedWorkSnapshot = workSnapshot(draft, cdraft, mplan, captionsMode, renderer);
   if (!mStandaloneOverride) mreq = JSON.parse(JSON.stringify(draft));
@@ -3472,7 +3505,7 @@ async function init() {
   $('#btn-pending-recover')?.addEventListener('click', recoverPendingDraft);
   $('#btn-pending-keep')?.addEventListener('click', () => { const b = $('#pending-recovery-banner'); if (b) b.hidden = true; });
   $('#btn-pending-discard')?.addEventListener('click', () => {
-    if (currentWork) discardAllPendingDrafts(currentWork.id);
+    if (currentWork) discardOfferedPendingDraft(currentWork.id);
     const b = $('#pending-recovery-banner'); if (b) b.hidden = true;
     toast('Alterações não salvas descartadas deste navegador.');
   });

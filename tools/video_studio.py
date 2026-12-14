@@ -2562,13 +2562,28 @@ class Studio:
         except (OSError, ValueError):
             return manifest_path, None
 
+    def _compare_tenant_of(self, work):
+        """Tenant autoritativo para comparacao (HF-FIRST-05H.1R F-02).
+
+        Usa apenas o tenantId gravado no trabalho (validado) ou o brandTheme
+        do projeto referenciado — nunca o tenant ativo da sessao/default,
+        que nao provam a marca do candidato legado."""
+        candidate = str(work.get('tenantId') or '').strip()
+        if candidate:
+            try:
+                self._tenant_dir(candidate)
+                return candidate
+            except Exception:
+                return None
+        return self._tenant_from_project(work.get('project'))
+
     def compare_delivery_info(self, work):
         """Metadados da entrega mais recente para a comparacao (HF-FIRST-05H.1).
 
         Le apenas manifestos/artefatos confinados ao workspace; nunca aceita
         caminho vindo do navegador."""
-        info = {'hasDelivery': False, 'manifestValid': False, 'profileId': None,
-                'width': None, 'height': None, 'duration': None, 'narration': None}
+        info = {'hasDelivery': False, 'manifestValid': False, 'videoReady': False, 'artifactMissing': False,
+                'profileId': None, 'width': None, 'height': None, 'duration': None, 'narration': None}
         manifest_path, manifest = self._latest_delivery_manifest(work)
         if manifest_path is None:
             return info
@@ -2583,7 +2598,19 @@ class Studio:
         info['width'] = probe.get('width')
         info['height'] = probe.get('height')
         info['duration'] = probe.get('duration')
-        info['hasDelivery'] = bool(video.get('path'))
+        # F-04: reproduzivel apenas com path confinado, sha presente e arquivo existente.
+        info['videoReady'] = False
+        info['artifactMissing'] = False
+        if video.get('path'):
+            try:
+                target = self.confine_workspace(video['path'])
+                if os.path.isfile(render_local.fs_path(target)):
+                    info['hasDelivery'] = True
+                    info['videoReady'] = bool(str(video.get('sha256') or '').strip())
+                else:
+                    info['artifactMissing'] = True
+            except Exception:
+                info['artifactMissing'] = True
         narration = artifacts.get('narration') or {}
         if narration.get('path'):
             try:
@@ -2607,11 +2634,12 @@ class Studio:
         target = self.confine_workspace(video['path'])
         if not os.path.isfile(render_local.fs_path(target)):
             raise ValueError('arquivo de video ausente')
-        expected = str(video.get('sha256') or '').lower()
-        if expected:
-            digest = hashlib.sha256(open(render_local.fs_path(target), 'rb').read()).hexdigest()
-            if digest != expected:
-                raise ValueError('sha256 do video diverge do manifesto')
+        expected = str(video.get('sha256') or '').strip().lower()
+        if not expected:
+            raise ValueError('manifesto sem sha256 do video (entrega incompleta)')
+        digest = hashlib.sha256(open(render_local.fs_path(target), 'rb').read()).hexdigest()
+        if digest != expected:
+            raise ValueError('sha256 do video diverge do manifesto')
         return target
 
     def compare_works(self, work_ids):
@@ -2633,7 +2661,7 @@ class Studio:
                 'workId': wid,
                 'found': True,
                 'name': work.get('name'),
-                'tenantId': work.get('tenantId'),
+                'tenantId': self._compare_tenant_of(work),
                 'productionMode': work.get('productionMode'),
                 'renderer': (work.get('renderer') or {}).get('adapter'),
                 'updatedAt': work.get('updatedAt'),
@@ -2644,10 +2672,24 @@ class Studio:
                 'versionCount': len(versions),
                 'delivery': self.compare_delivery_info(work),
             })
-        tenants = {c.get('tenantId') for c in candidates if c.get('found') and c.get('tenantId')}
+        found = [c for c in candidates if c.get('found')]
+        tenants = {c.get('tenantId') for c in found if c.get('tenantId')}
+        cross_tenant = len(tenants) > 1
+        tenant_unconfirmed = any(not c.get('tenantId') for c in found)
+        refused = cross_tenant or tenant_unconfirmed
+        if refused:
+            # Nao revelar entrega/narracao/avaliacao do candidato recusado alem do necessario.
+            for cand in found:
+                cand['delivery'] = {'hasDelivery': False, 'manifestValid': False, 'videoReady': False,
+                                    'artifactMissing': False, 'profileId': None, 'width': None,
+                                    'height': None, 'duration': None, 'narration': None, 'refused': True}
+                cand['evaluation'] = {'preferred': False, 'scores': {}, 'notes': ''}
+                cand['summary'] = None
         return {
             'candidates': candidates,
-            'crossTenant': len(tenants) > 1,
+            'crossTenant': cross_tenant,
+            'tenantUnconfirmed': tenant_unconfirmed,
+            'comparisonRefused': refused,
             'evaluationIsCommercialApproval': False,
         }
 

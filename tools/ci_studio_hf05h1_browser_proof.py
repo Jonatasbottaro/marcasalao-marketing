@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -32,6 +33,10 @@ def principal_root(start):
         main = os.path.dirname(os.path.realpath(common_path))
         return main if os.path.isdir(main) else start
     except Exception:
+        # Fallback sem git no PATH: layout <MAIN>/.workspace/worktrees/<wt>
+        candidate = os.path.realpath(os.path.join(start, '..', '..', '..'))
+        if os.path.isdir(os.path.join(candidate, '.workspace', 'worktrees')):
+            return candidate
         return start
 
 
@@ -354,6 +359,121 @@ def main(port, browser_name, legs):
                 note('R06', 'registro corrompido avisado com recuperacao desabilitada; trabalho salvo preservado')
                 ctx.close()
 
+                # R08 (F-01R): edicao durante salvamento nao e apagada pela resposta; 409 preserva rascunho
+                ctx4 = browser.new_context(viewport={'width': 1500, 'height': 1000})
+                p8 = ctx4.new_page(); watch(p8, 'R08')
+                open_work(p8, base, WID_A); goto_advanced(p8)
+                edit_caption(p8, 'Primeira edicao R08'); p8.wait_for_timeout(1200)
+
+                def _delay_save(route):
+                    time.sleep(6.0)
+                    route.continue_()
+
+                p8.route('**/api/works/save', _delay_save)
+                p8.click('#btn-advanced-save')
+                p8.wait_for_timeout(400)
+                sid8 = scene_id_of(p8)
+                p8.locator(f'#advanced-timeline [data-scene-id="{sid8}"]').first.click()
+                p8.wait_for_selector('#advanced-f-caption', state='visible', timeout=30000)
+                p8.evaluate("""(text) => {
+                    const input = document.getElementById('advanced-f-caption');
+                    input.focus();
+                    input.value = text;
+                    input.dispatchEvent(new InputEvent('input', { bubbles: true }));
+                }""", 'Edicao durante salvamento R08')
+                p8.wait_for_timeout(300)
+                # Deterministico: a captura da edicao precisa existir ANTES da resposta do salvamento.
+                for _ in range(20):
+                    caps_now = [(r.get('videoRequest') or {}).get('scenes', [{}])[0].get('caption')
+                                for r in pending_records(p8, WID_A)]
+                    if 'Edicao durante salvamento R08' in caps_now:
+                        break
+                    p8.wait_for_timeout(500)
+                p8.wait_for_timeout(6500)
+                p8.unroute('**/api/works/save')
+                recs8 = pending_records(p8, WID_A)
+                caps8 = [(r.get('videoRequest') or {}).get('scenes', [{}])[0].get('caption') for r in recs8]
+                assert 'Edicao durante salvamento R08' in caps8, f'R08 salvamento apagou edicao posterior: {caps8}'
+                assert server_caption(base, p8, WID_A)['caption'] == 'Primeira edicao R08'
+                # 409 deterministico: servidor avanca; saveWork com base antiga recebe conflito e o rascunho permanece
+                edit_caption(p8, 'Rascunho apos conflito R08')
+                p8.wait_for_timeout(1400)
+                bump = p8.evaluate("""async (id) => {
+                    const d = await fetch('/api/works/open?id=' + encodeURIComponent(id)).then(r => r.json());
+                    const vr = d.videoRequest; vr.scenes[0].caption = 'Versao concorrente R08';
+                    const r = await fetch('/api/works/save', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({workId: id, videoRequest: vr, baseVersion: d.work.workVersion, baseUpdatedAt: d.work.updatedAt})});
+                    return r.status;
+                }""", WID_A)
+                assert bump == 200, bump
+                save_err = p8.evaluate("""async () => {
+                    try { await saveWork(true); return ''; } catch (e) { return e.message || String(e); }
+                }""")
+                assert 'Conflito' in save_err, save_err
+                assert server_caption(base, p8, WID_A)['caption'] == 'Versao concorrente R08'
+                recs8 = pending_records(p8, WID_A)
+                assert recs8, 'R08 409 apagou o rascunho local'
+                note('R08', 'edicao durante salvamento preservada apos sucesso; 409 mantem rascunho local')
+
+                # R09 (F-08R): registro legado da 05H (sem sufixo de aba)
+                open_work(p8, base, WID_B); goto_advanced(p8)
+                p8.evaluate("""(id) => {
+                    const vr = JSON.parse(JSON.stringify(draft));
+                    vr.scenes[0].caption = 'Rascunho legado R09';
+                    const rec = {workId: id, savedAt: new Date().toISOString(),
+                        baseVersion: currentWork.workVersion, baseUpdatedAt: currentWork.updatedAt,
+                        videoRequest: vr, carouselRequest: cdraft, motionPlan: mplan,
+                        captionsMode: (($('#work-captions-clean')||{}).checked ? 'clean' : 'burned'),
+                        renderer: rendererConfigFromControls()};
+                    rec.snapshot = workSnapshot(rec.videoRequest, rec.carouselRequest, rec.motionPlan, rec.captionsMode, rec.renderer);
+                    localStorage.setItem('ms-pending-draft:' + id, JSON.stringify(rec));
+                }""", WID_B)
+                reload_and_open(p8, base, WID_B); goto_advanced(p8)
+                st = banner_state(p8)
+                assert not st['hidden'], f'R09 legado nao oferecido: {st}'
+                p8.click('#btn-pending-recover')
+                p8.wait_for_timeout(500)
+                assert p8.evaluate("() => (draft.scenes || [])[0]?.caption || ''") == 'Rascunho legado R09'
+                assert p8.evaluate("(id) => localStorage.getItem('ms-pending-draft:' + id)", WID_B), 'R09 escrita nova sobrescreveu o legado'
+                note('R09', 'registro legado oferecido sem sobrescrita pela escrita da aba')
+
+                # R10 (F-03R): descartarremove somente a propria entrada oferecida
+                p9 = ctx4.new_page(); watch(p9, 'R10')
+                open_work(p8, base, WID_B); goto_advanced(p8)
+                edit_caption(p8, 'Propria R10'); p8.wait_for_timeout(1400)
+                own_tabs = {r.get('tabId') for r in pending_records(p8, WID_B)}
+                open_work(p9, base, WID_B); goto_advanced(p9)
+                edit_caption(p9, 'Alheia R10'); p9.wait_for_timeout(1400)
+                all_tabs = {r.get('tabId') for r in pending_records(p8, WID_B)}
+                assert len(all_tabs) >= 2, all_tabs
+                reload_and_open(p8, base, WID_B)
+                st = banner_state(p8)
+                assert not st['hidden'], st
+                p8.click('#btn-pending-discard')
+                p8.wait_for_timeout(600)
+                remaining = {r.get('tabId') for r in pending_records(p8, WID_B)}
+                assert own_tabs & (all_tabs - remaining) and remaining, f'R10 descarte atingiu outra aba: own={own_tabs} all={all_tabs} remaining={remaining}'
+                note('R10', 'descarte removeu so a entrada oferecida; a divergente da outra aba permanece')
+                ctx4.close()
+
+                # R11 (F-08R): localStorage indisponivel e sinalizado, trabalho abre
+                ctx5 = browser.new_context(viewport={'width': 1500, 'height': 1000})
+                p11 = ctx5.new_page(); watch(p11, 'R11')
+                open_work(p11, base, WID_B)
+                p11.wait_for_timeout(600)
+                p11.evaluate("""() => {
+                    const desc = Object.getOwnPropertyDescriptor(window, 'localStorage');
+                    Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage bloqueado (teste)'); } });
+                    try { maybeOfferPendingRecovery(); } finally {
+                        delete window.localStorage;
+                        if (desc) Object.defineProperty(window, 'localStorage', desc);
+                    }
+                }""")
+                st = banner_state(p11)
+                assert not st['hidden'] and 'indisponível' in st['text'], f'R11 {st}'
+                note('R11', 'storage indisponivel avisado sem bloquear a abertura do trabalho')
+                ctx5.close()
+
             if 'C' in legs:
                 ctx = browser.new_context(viewport={'width': 1500, 'height': 1000})
                 page = ctx.new_page(); watch(page, 'C')
@@ -455,8 +575,8 @@ def main(port, browser_name, legs):
                 report.append({'passo': 'V-metricas', 'resultado': metrics})
 
             browser.close()
-            # ERR_FAILED e esperado: a perna P aborta a rota de proposito.
-            errors = [e for e in errors if 'ERR_FAILED' not in e]
+            # ERR_FAILED (perna P) e 409 (perna R08) sao esperados: provocados de proposito.
+            errors = [e for e in errors if 'ERR_FAILED' not in e and 'status of 409' not in e]
             assert not errors, errors[:5]
             note('console', 'sem pageerror/erro de console nas pernas executadas')
         os.makedirs(RUNS, exist_ok=True)
