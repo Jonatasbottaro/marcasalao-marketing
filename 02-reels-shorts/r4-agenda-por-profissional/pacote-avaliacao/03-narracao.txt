@@ -1,0 +1,24 @@
+# Roteiro de narracao — r4-agenda-por-profissional-001 (perfil instagram-reels-video)
+# Video: 1080x1920 — duracao total 25s — 30fps — 9:16
+# Modo VIDEO CLEAN (MKT-VIDEO-002): este texto NAO esta queimado no video e nao ha SRT
+# por padrao. O MP4 e entregue sem faixa de audio (-an); a locucao e gerada em
+# ferramenta externa pelo titular.
+# Origem: gerado pelo adaptador HyperFrames (renderers/hyperframes/adapter/compose.mjs,
+# funcao narrationText) a partir de pedido-r4-agenda-por-profissional.video-request.json.
+# Copia versionada desta entrega em 04-legendas/ (a copia de execucao fica no workdir
+# .workspace/tmp/hf001/..., que nao e sincronizado entre estacoes).
+
+[0.0s - 5.0s] r4-c1-hook
+Você sabe quantos atendimentos cada profissional do seu salão tem nesta semana?
+
+[5.0s - 11.0s] r4-c2-filtro-profissional
+No Marca Salão, a agenda abre com o período, o profissional e o status. Aqui está a semana de 23 a 29 de novembro no ambiente de demonstração, com o profissional Mariana Silva selecionado.
+
+[11.0s - 16.0s] r4-c3-recortes
+Você pode buscar um cliente, filtrar por profissional ou por status — a listagem reage a cada recorte.
+
+[16.0s - 20.0s] r4-c4-cartoes
+Cada atendimento registra horário e serviço: das nove às doze e trinta, mechas e iluminação, confirmado; das dezesseis e trinta às dezenove, coloração completa, concluído.
+
+[20.0s - 25.0s] r4-c5-cta
+Conheça o Marca Salão em marcasalao.com.br.

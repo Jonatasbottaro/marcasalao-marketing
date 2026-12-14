@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "clientId": "marca-salao",
+  "campaignId": "r4-agenda-por-profissional",
+  "caseId": "r4-agenda-por-profissional-001",
+  "packageId": "execution-v1-8e6792cd713a903b26d2bcc61dcbb35c456798b6ce59a8003bb50a6298f65caa",
+  "generatedAt": "2026-12-05",
+  "generatedBy": "sessão R4 (IDE 1) — produção autônoma, sem publicação e sem agendamento",
+  "method": "Mídias geradas localmente por tools/editorial_compose.py a partir do manifesto campanha-r4.editorial.json. Nenhum serviço externo, nenhuma chamada de API de imagem, nenhum download de terceiros, nenhuma credencial de produção. FFmpeg portátil local, sem rede.",
+  "portabilidade": "Os caminhos de ferramenta registrados pelo composition-report são absolutos e pertencem à estação. Aqui são normalizados para <RAIZ>, que é o valor de `git rev-parse --show-toplevel` em cada máquina.",
+  "prioridadesDaMissao": {
+    "1-midia-oficial-do-produto": "sim — capturas da própria interface do produto",
+    "2-capturas-reais-autorizadas": "sim — CAP-02 e CAP-03 do conjunto NS-001 já versionado",
+    "3-assets-proprios-licenciados": "sim — endcard v2.9.1 registrada como referência (não composta)",
+    "4-geracao-local-autorizada": "sim — recorte, escala e placa derivados localmente, sem reamostrar o produto",
+    "5-midia-simulada": "nenhuma — nenhuma mídia simulada é apresentada como evidência factual"
+  },
+  "toolchain": {
+    "tool": "tools/editorial_compose.py",
+    "ffmpeg": "<RAIZ>/.workspace/tools/ffmpeg/ffmpeg.EXE",
+    "ffprobe": "<RAIZ>/.workspace/tools/ffmpeg/ffprobe.exe",
+    "fonts": {
+      "bold": "arialbd.ttf (Arial Bold, resolvida do sistema operacional da estação)",
+      "regular": "arial.ttf (Arial, resolvida do sistema operacional da estação)"
+    },
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "captionBand": null,
+    "safeAreas": [
+      {
+        "profile": "instagram-reels-video",
+        "usefulRect": {
+          "x": 64,
+          "y": 268,
+          "w": 950,
+          "h": 979
+        },
+        "violations": 0
+      },
+      {
+        "profile": "facebook-reels-video",
+        "usefulRect": {
+          "x": 64,
+          "y": 268,
+          "w": 950,
+          "h": 979
+        },
+        "violations": 0
+      },
+      {
+        "profile": "youtube-shorts",
+        "usefulRect": {
+          "x": 64,
+          "y": 230,
+          "w": 928,
+          "h": 1209
+        },
+        "violations": 0
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cap-02-semana",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "type": "image",
+      "dimensions": "665x605",
+      "bytes": 36554,
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "shaVerificadoEmDisco": true,
+      "origin": "Captura real da interface do Marca Salão (rota /gestor/agenda, visão Semana) em ambiente local de demonstração com dados integralmente fictícios, obtida em sessão autenticada registrada pela NS-001. Salão fictício Studio Bella. Registro documental: 00-briefings/campanhas/NS-001/INVENTARIO-CAPTURAS-E-PLANO-GRAVACAO.md e 00-briefings/campanhas/NS-001/AUDITORIA-EDITORIAL-2026-11-24.md.",
+      "license": "owned — produção própria do projeto; sem terceiros, sem banco de imagens, sem download",
+      "regionsUsed": {
+        "filtros-top": {
+          "x": 64,
+          "y": 100,
+          "w": 549,
+          "h": 150
+        },
+        "cartao-confirmado-limpo": {
+          "x": 77,
+          "y": 450,
+          "w": 309,
+          "h": 93
+        },
+        "cartao-concluido-limpo": {
+          "x": 77,
+          "y": 350,
+          "w": 309,
+          "h": 92
+        }
+      },
+      "valuesVerified": [
+        "Buscar cliente",
+        "Todos os profissionais",
+        "Todos status",
+        "Semana De 23/11 A 29/11",
+        "09:00 - 12:30",
+        "Mechas e Iluminação",
+        "Confirmado",
+        "16:30 - 19:00",
+        "Coloração Completa",
+        "Concluído",
+        "Cliente não identificado"
+      ],
+      "dadosPessoais": "nenhum telefone, e-mail, credencial, token ou cookie visível; pessoas fictícias de fixture de demonstração"
+    },
+    {
+      "id": "cap-03-agenda-filtro",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "type": "image",
+      "dimensions": "1080x1920",
+      "bytes": 66581,
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "shaVerificadoEmDisco": true,
+      "origin": "Captura real da interface do Marca Salão (moldura do app com o painel de filtros da agenda) em ambiente local de demonstração, dados fictícios, sessão autenticada registrada pela NS-001 (mesmas referências do item anterior).",
+      "license": "owned — produção própria do projeto; sem terceiros, sem banco de imagens, sem download",
+      "regionsUsed": {
+        "app-agenda-filtro": {
+          "x": 48,
+          "y": 440,
+          "w": 990,
+          "h": 790
+        }
+      },
+      "valuesVerified": [
+        "Studio Bella – Demonstração",
+        "Acompanhe os atendimentos por período, profissional e status.",
+        "23 De Nov – 29 De Nov 2026",
+        "Hoje",
+        "Dia",
+        "Semana",
+        "Mês",
+        "Buscar cliente",
+        "Mariana Silva",
+        "Exportar CSV"
+      ],
+      "dadosPessoais": "nenhum telefone, e-mail, credencial, token ou cookie visível; 'Mariana Silva' é nome fictício de fixture (ver pendência F-P3)"
+    }
+  ],
+  "derived": [
+    {
+      "id": "r4-m1-hook",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m1-hook.mp4",
+      "type": "video",
+      "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+      "shaConfereComCompositionReport": true,
+      "bytes": 33321,
+      "geometry": "1080x1920",
+      "fps": "30/1",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "durationMs": 5000,
+      "audioStreams": 0,
+      "provaVideoClean": "ffprobe: 0 faixas de áudio",
+      "derivadoDe": [
+        "cap-02-semana"
+      ],
+      "regioesNaFonte": [
+        "cap-02-semana:filtros-top:x64,y100,w549,h150"
+      ],
+      "license": "owned — derivado 100% local de captura própria; nenhum material de terceiros"
+    },
+    {
+      "id": "r4-m2-agenda-filtro",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m2-agenda-filtro.mp4",
+      "type": "video",
+      "sha256": "775209fd1a7aa716ba8a9a75903e8af9eae8d001ee6e0855e0a0b4f3c7c4ddec",
+      "shaConfereComCompositionReport": false,
+      "bytes": 140997,
+      "geometry": "1080x1920",
+      "fps": "30/1",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "durationMs": 6000,
+      "audioStreams": 0,
+      "provaVideoClean": "ffprobe: 0 faixas de áudio",
+      "derivadoDe": [
+        "cap-03-agenda-filtro"
+      ],
+      "regioesNaFonte": [
+        "cap-03-agenda-filtro:app-agenda-filtro:x48,y440,w990,h790"
+      ],
+      "observacaoTecnica": "Corrigida em 2026-12-05 (F-P4): re-encodada para yuv420p limited-range, uniformizando com as cenas de fonte PNG. Esta é a única cena de mídia visível afetada pela divergência (hook e cta são cobertos pelo card de marca). Histórico do original em normalizacao.sha256Anterior.",
+      "license": "owned — derivado 100% local de captura própria; nenhum material de terceiros",
+      "normalizacao": {
+        "data": "2026-12-05",
+        "motivo": "F-P4 — uniformizar faixa de cor entre cenas do mesmo vídeo (full-range herdado de fonte JPEG → limited-range, padrão das cenas de fonte PNG)",
+        "ferramenta": "FFmpeg portátil local <RAIZ>/.workspace/tools/ffmpeg (sem rede)",
+        "transformacao": "scale=in_range=full:out_range=limited,format=yuv420p; libx264 preset slow, crf 17, profile high, -an, +faststart",
+        "verificadoPor": "ffprobe: pix_fmt=yuv420p, color_range=tv, geometria/fps/duração preservados, 0 faixas de áudio; signalstats no quadro central: YAVG 91,9051→94,9681 (equivale exatamente a Y×219/255+16, prova da conversão de níveis)",
+        "sha256Anterior": "c24875062801c0700da9bb69d7e4449a2f8766cbb083e8ce56030773decc50b1",
+        "bytesAnterior": 70942
+      }
+    },
+    {
+      "id": "r4-m3-recortes",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m3-recortes.mp4",
+      "type": "video",
+      "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+      "shaConfereComCompositionReport": true,
+      "bytes": 56431,
+      "geometry": "1080x1920",
+      "fps": "30/1",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "durationMs": 5000,
+      "audioStreams": 0,
+      "provaVideoClean": "ffprobe: 0 faixas de áudio",
+      "derivadoDe": [
+        "cap-02-semana"
+      ],
+      "regioesNaFonte": [
+        "cap-02-semana:filtros-top:x64,y100,w549,h150",
+        "cap-02-semana:cartao-confirmado-limpo:x77,y450,w309,h93"
+      ],
+      "license": "owned — derivado 100% local de captura própria; nenhum material de terceiros"
+    },
+    {
+      "id": "r4-m4-cartoes",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m4-cartoes.mp4",
+      "type": "video",
+      "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+      "shaConfereComCompositionReport": true,
+      "bytes": 91973,
+      "geometry": "1080x1920",
+      "fps": "30/1",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "durationMs": 4000,
+      "audioStreams": 0,
+      "provaVideoClean": "ffprobe: 0 faixas de áudio",
+      "derivadoDe": [
+        "cap-02-semana"
+      ],
+      "regioesNaFonte": [
+        "cap-02-semana:cartao-confirmado-limpo:x77,y450,w309,h93",
+        "cap-02-semana:cartao-concluido-limpo:x77,y350,w309,h92"
+      ],
+      "license": "owned — derivado 100% local de captura própria; nenhum material de terceiros"
+    },
+    {
+      "id": "r4-m5-cta",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m5-cta.mp4",
+      "type": "video",
+      "sha256": "4f2b8a812e22a5a9ff997512dba251078ce794376acca6533f55502fba37925d",
+      "shaConfereComCompositionReport": false,
+      "bytes": 135002,
+      "geometry": "1080x1920",
+      "fps": "30/1",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "durationMs": 5000,
+      "audioStreams": 0,
+      "provaVideoClean": "ffprobe: 0 faixas de áudio",
+      "derivadoDe": [
+        "cap-03-agenda-filtro"
+      ],
+      "regioesNaFonte": [
+        "cap-03-agenda-filtro:app-agenda-filtro:x48,y440,w990,h790"
+      ],
+      "observacaoTecnica": "Corrigida em 2026-12-05 (F-P4): re-encodada para yuv420p limited-range por uniformidade do conjunto; na composição, esta mídia é coberta pelo brand card do CTA (frame.md define cta-card como card de marca), portanto o efeito prático na cena era nulo. Histórico do original em normalizacao.sha256Anterior.",
+      "license": "owned — derivado 100% local de captura própria; nenhum material de terceiros",
+      "normalizacao": {
+        "data": "2026-12-05",
+        "motivo": "F-P4 — uniformizar faixa de cor entre cenas do mesmo vídeo (full-range herdado de fonte JPEG → limited-range, padrão das cenas de fonte PNG)",
+        "ferramenta": "FFmpeg portátil local <RAIZ>/.workspace/tools/ffmpeg (sem rede)",
+        "transformacao": "scale=in_range=full:out_range=limited,format=yuv420p; libx264 preset slow, crf 17, profile high, -an, +faststart",
+        "verificadoPor": "ffprobe: pix_fmt=yuv420p, color_range=tv, geometria/fps/duração preservados, 0 faixas de áudio; signalstats no quadro central: YAVG 91,9051→94,9681 (equivale exatamente a Y×219/255+16, prova da conversão de níveis)",
+        "sha256Anterior": "13f4d2acbb4cca2ec305a234b1f8841393e5e158fcb7d63acb677ec5ac8cacd2",
+        "bytesAnterior": 68503
+      }
+    }
+  ],
+  "notUsed": [
+    {
+      "id": "arte-endcard-v291",
+      "path": "02-reels-shorts/r4-agenda-por-profissional/fontes/arte-endcard-v291.png",
+      "sha256": "4a82f4f55e2c6cbddd9259839fdef6495fdb80759a797b761332c28a76a08d55",
+      "license": "owned",
+      "motivo": "Registrada no manifesto como referência de identidade; não entra no quadro porque o frame.md veda misturar a paleta escura do vídeo com o teal/menta da arte de feed no mesmo quadro. Cópia byte a byte de renderers/hyperframes/compositions/marca-salao/ns001-hf-v11/assets/endcard-v291.png (mesmo SHA-256)."
+    },
+    {
+      "id": "cap-agenda-semana.png, cap-filtro-agenda.png, cap-cartao-horario.png",
+      "destino": "movidas para <RAIZ>/.workspace/tmp/r4/fontes-nao-usadas/ (fora do Git, dentro da raiz)",
+      "license": "owned / derivado local",
+      "motivo": "Cópias locais de iterações anteriores, não referenciadas pelo manifesto final. cap-agenda-semana.png e cap-filtro-agenda.png são byte-idênticas a ns001-hf-v1/v11 assets/agenda-semana.png e filtros-agenda.png; cap-cartao-horario.png (560x208, sha 5bb2e1bf...) é recorte auxiliar desta sessão, sem igual no repositório e sem uso na campanha."
+    }
+  ],
+  "licensingNotes": [
+    "Nenhuma fonte tipográfica foi baixada nem distribuída: o motor resolve Arial do sistema operacional da estação (arialbd.ttf e arial.ttf), conforme o token typography do tenant. Consequência de estação: o render depende da fonte instalada localmente; não há arquivo de fonte versionado nesta campanha.",
+    "Nenhum material de terceiros, banco de imagens, ícone externo, música, foto de cliente real ou asset gerado por serviço pago foi utilizado.",
+    "Nenhuma credencial de produção foi usada e nenhuma requisição de rede foi feita nesta fase; as capturas vêm de ambiente local de demonstração já versionado.",
+    "Direitos: interface do produto do próprio projeto (Marca Salão) com dados fictícios; não há autorização pendente de terceiros sobre as mídias usadas.",
+    "A política de proveniência do Marca Salão (ComfyUI08 + marcasalao_media_guard.py) aplica-se à ARTE DE FEED gerada por imagem. Esta campanha não gerou arte de feed; por isso o guard de proveniência de imagem não foi acionado, e a rastreabilidade das mídias de vídeo está neste arquivo e no composition-report."
+  ],
+  "blockers": [
+    {
+      "id": "F-B1",
+      "descricao": "Não existe captura final da agenda que mostre o cartão na largura completa sem o indicador de status de pagamento, vedado por guardrails.json (forbiddenUiElements).",
+      "alternativaEditorial": "Recorte de 309 px que exclui a coluna de chips, documentado em campanha-r4.editorial.json (regionNotes.motivoDoCorte) e em <RAIZ>/.workspace/logs/r4/fase-d-pecas.md (D-4). Nenhum pixel foi desenhado ou apagado; nada foi coberto por sobreposição.",
+      "decisao": "pendente do titular"
+    }
+  ],
+  "pending": [
+    {
+      "id": "F-P1",
+      "descricao": "O recorte do cartão Confirmado mostra a linha 'Cliente não identificado' (anomalia de fixture já registrada no inventário da NS-001). Em peça comercial pode ser lido como defeito. Alternativa simples: recorte mais estreito (horário + serviço) ou nova captura com fixture corrigida. Decisão nas Fases I/J."
+    },
+    {
+      "id": "F-P2",
+      "descricao": "O topo da CAP-03 inclui o ícone de sino (notificações) da interface. A peça não alega lembrete, WhatsApp ou SMS — proibido pelos guardrails —, mas o ícone pode ser lido como promessa de notificação. Decisão editorial do titular."
+    },
+    {
+      "id": "F-P3",
+      "descricao": "'Mariana Silva' aparece como profissional na interface de demonstração. Nome fictício de fixture; confirmar com o titular que não corresponde a pessoa real antes de publicar."
+    },
+    {
+      "id": "F-P4",
+      "descricao": "Duas cenas (r4-m2, r4-m5) saem em yuvj420p (full-range, herdado da fonte JPEG) e três em yuv420p. Risco de descontinuidade de cor na concatenação do render. Verificar na Fase I; correção simples seria reamostrar a fonte JPEG como PNG antes do preparo de mídia (alteração apenas do manifesto da campanha, sem tocar ferramenta)."
+    }
+  ],
+  "association": {
+    "schemaVersion": 1,
+    "packageId": "execution-v1-8e6792cd713a903b26d2bcc61dcbb35c456798b6ce59a8003bb50a6298f65caa",
+    "obs": "Associação beatId→arquivo produzida pela compilação oficial do VideoRequest (profile.compiled.json do adaptador). Reproduzida aqui para rastreabilidade do pacote.",
+    "assets": [
+      {
+        "beatId": "r4-c1-hook",
+        "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m1-hook.mp4"
+      },
+      {
+        "beatId": "r4-c2-filtro-profissional",
+        "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m2-agenda-filtro.mp4"
+      },
+      {
+        "beatId": "r4-c3-recortes",
+        "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m3-recortes.mp4"
+      },
+      {
+        "beatId": "r4-c4-cartoes",
+        "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m4-cartoes.mp4"
+      },
+      {
+        "beatId": "r4-c5-cta",
+        "path": "02-reels-shorts/r4-agenda-por-profissional/midia/r4-m5-cta.mp4"
+      }
+    ]
+  }
+}

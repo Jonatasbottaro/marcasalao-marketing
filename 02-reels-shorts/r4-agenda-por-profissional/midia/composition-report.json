@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "clientId": "marca-salao",
+  "campaignId": "r4-agenda-por-profissional",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "captionBand": null,
+  "fonts": {
+    "bold": "C:\\WINDOWS\\Fonts\\arialbd.ttf",
+    "regular": "C:\\WINDOWS\\Fonts\\arial.ttf"
+  },
+  "ffmpeg": "C:\\Users\\Usuario\\Documents\\GitHub\\marcasalao-marketing\\.workspace\\tools\\ffmpeg\\ffmpeg.EXE",
+  "scenes": [
+    {
+      "sceneId": "r4-m1-hook",
+      "component": "product-proof",
+      "media": "02-reels-shorts/r4-agenda-por-profissional/midia\\r4-m1-hook.mp4",
+      "mediaType": "video",
+      "durationMs": 5000,
+      "sha256": "971a59a13a23e034e220315ec7f483020facc819538ae87a85a2c5c3c7f795b1",
+      "bytes": 33321,
+      "layout": [
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 554,
+          "w": 900,
+          "h": 252,
+          "critical": true,
+          "window": [
+            0.0,
+            5.0
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "kind": "proof",
+          "evidenceId": "cap-02-semana",
+          "region": "filtros-top",
+          "source": {
+            "x": 64,
+            "y": 100,
+            "w": 549,
+            "h": 150
+          },
+          "scaled": {
+            "w": 900,
+            "h": 246
+          },
+          "aspectDeviation": 0.00039984006397441056
+        }
+      ],
+      "provenance": [
+        {
+          "part": "product-proof",
+          "window": [
+            0.0,
+            5.0
+          ],
+          "evidenceId": "cap-02-semana",
+          "region": "filtros-top",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "sceneId": "r4-m2-agenda-filtro",
+      "component": "product-proof",
+      "media": "02-reels-shorts/r4-agenda-por-profissional/midia\\r4-m2-agenda-filtro.mp4",
+      "mediaType": "video",
+      "durationMs": 6000,
+      "sha256": "c24875062801c0700da9bb69d7e4449a2f8766cbb083e8ce56030773decc50b1",
+      "bytes": 70942,
+      "layout": [
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 394,
+          "w": 900,
+          "h": 724,
+          "critical": true,
+          "window": [
+            0.0,
+            6.0
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "kind": "proof",
+          "evidenceId": "cap-03-agenda-filtro",
+          "region": "app-agenda-filtro",
+          "source": {
+            "x": 48,
+            "y": 440,
+            "w": 990,
+            "h": 790
+          },
+          "scaled": {
+            "w": 900,
+            "h": 718
+          },
+          "aspectDeviation": 0.00025322866548487747
+        }
+      ],
+      "provenance": [
+        {
+          "part": "product-proof",
+          "window": [
+            0.0,
+            6.0
+          ],
+          "evidenceId": "cap-03-agenda-filtro",
+          "region": "app-agenda-filtro",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "sceneId": "r4-m3-recortes",
+      "component": "product-proof",
+      "media": "02-reels-shorts/r4-agenda-por-profissional/midia\\r4-m3-recortes.mp4",
+      "mediaType": "video",
+      "durationMs": 5000,
+      "sha256": "f1b87b8544be9b3760a6c109dc4a8dac83d2d1ef53dbb0b3895f8e214fa8cd8e",
+      "bytes": 56431,
+      "layout": [
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 424,
+          "w": 900,
+          "h": 252,
+          "critical": true,
+          "window": [
+            0.0,
+            5.0
+          ]
+        },
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 754,
+          "w": 900,
+          "h": 276,
+          "critical": true,
+          "window": [
+            0.6,
+            5.0
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "kind": "proof",
+          "evidenceId": "cap-02-semana",
+          "region": "filtros-top",
+          "source": {
+            "x": 64,
+            "y": 100,
+            "w": 549,
+            "h": 150
+          },
+          "scaled": {
+            "w": 900,
+            "h": 246
+          },
+          "aspectDeviation": 0.00039984006397441056
+        },
+        {
+          "kind": "proof",
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-confirmado-limpo",
+          "source": {
+            "x": 77,
+            "y": 450,
+            "w": 309,
+            "h": 93
+          },
+          "scaled": {
+            "w": 900,
+            "h": 270
+          },
+          "aspectDeviation": 0.0032362459546925538
+        }
+      ],
+      "provenance": [
+        {
+          "part": "product-proof",
+          "window": [
+            0.0,
+            5.0
+          ],
+          "evidenceId": "cap-02-semana",
+          "region": "filtros-top",
+          "highlights": []
+        },
+        {
+          "part": "product-proof",
+          "window": [
+            0.6,
+            5.0
+          ],
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-confirmado-limpo",
+          "highlights": []
+        }
+      ]
+    },
+    {
+      "sceneId": "r4-m4-cartoes",
+      "component": "status-sequence",
+      "media": "02-reels-shorts/r4-agenda-por-profissional/midia\\r4-m4-cartoes.mp4",
+      "mediaType": "video",
+      "durationMs": 4000,
+      "sha256": "24811b0558558c6ce1188a68f0a5278950135d345694d22dd741a497b0807107",
+      "bytes": 91973,
+      "layout": [
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 416,
+          "w": 900,
+          "h": 274,
+          "critical": true,
+          "window": [
+            0.0,
+            2.0
+          ]
+        },
+        {
+          "kind": "highlight-status",
+          "x": 168,
+          "y": 820,
+          "w": 744,
+          "h": 144,
+          "critical": true,
+          "window": [
+            0.0,
+            2.0
+          ],
+          "text": "Confirmado"
+        },
+        {
+          "kind": "highlight-line",
+          "x": 106,
+          "y": 1010,
+          "w": 868,
+          "h": 48,
+          "critical": true,
+          "window": [
+            0.0,
+            2.0
+          ],
+          "text": "09:00 - 12:30 · Mechas e Iluminação"
+        },
+        {
+          "kind": "microcopy",
+          "x": 347,
+          "y": 1130,
+          "w": 386,
+          "h": 31,
+          "critical": false,
+          "window": [
+            0.0,
+            2.0
+          ],
+          "text": "Ambiente de demonstração"
+        },
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 416,
+          "w": 900,
+          "h": 272,
+          "critical": true,
+          "window": [
+            2.0,
+            4.0
+          ]
+        },
+        {
+          "kind": "highlight-status",
+          "x": 205,
+          "y": 820,
+          "w": 669,
+          "h": 144,
+          "critical": true,
+          "window": [
+            2.0,
+            4.0
+          ],
+          "text": "Concluído"
+        },
+        {
+          "kind": "highlight-line",
+          "x": 118,
+          "y": 1010,
+          "w": 843,
+          "h": 48,
+          "critical": true,
+          "window": [
+            2.0,
+            4.0
+          ],
+          "text": "16:30 - 19:00 · Coloração Completa"
+        },
+        {
+          "kind": "microcopy",
+          "x": 347,
+          "y": 1130,
+          "w": 386,
+          "h": 31,
+          "critical": false,
+          "window": [
+            2.0,
+            4.0
+          ],
+          "text": "Ambiente de demonstração"
+        }
+      ],
+      "geometry": [
+        {
+          "kind": "proof",
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-confirmado-limpo",
+          "source": {
+            "x": 77,
+            "y": 450,
+            "w": 309,
+            "h": 93
+          },
+          "scaled": {
+            "w": 900,
+            "h": 270
+          },
+          "aspectDeviation": 0.0032362459546925538
+        },
+        {
+          "kind": "proof",
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-concluido-limpo",
+          "source": {
+            "x": 77,
+            "y": 350,
+            "w": 309,
+            "h": 92
+          },
+          "scaled": {
+            "w": 900,
+            "h": 268
+          },
+          "aspectDeviation": 0.00014490653528470942
+        }
+      ],
+      "provenance": [
+        {
+          "state": "Confirmado",
+          "window": [
+            0.0,
+            2.0
+          ],
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-confirmado-limpo",
+          "values": {
+            "status": "Confirmado",
+            "time": "09:00 - 12:30",
+            "service": "Mechas e Iluminação"
+          }
+        },
+        {
+          "state": "Concluído",
+          "window": [
+            2.0,
+            4.0
+          ],
+          "evidenceId": "cap-02-semana",
+          "region": "cartao-concluido-limpo",
+          "values": {
+            "status": "Concluído",
+            "time": "16:30 - 19:00",
+            "service": "Coloração Completa"
+          }
+        }
+      ]
+    },
+    {
+      "sceneId": "r4-m5-cta",
+      "component": "product-proof",
+      "media": "02-reels-shorts/r4-agenda-por-profissional/midia\\r4-m5-cta.mp4",
+      "mediaType": "video",
+      "durationMs": 5000,
+      "sha256": "13f4d2acbb4cca2ec305a234b1f8841393e5e158fcb7d63acb677ec5ac8cacd2",
+      "bytes": 68503,
+      "layout": [
+        {
+          "kind": "proof",
+          "x": 90,
+          "y": 394,
+          "w": 900,
+          "h": 724,
+          "critical": true,
+          "window": [
+            0.0,
+            5.0
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "kind": "proof",
+          "evidenceId": "cap-03-agenda-filtro",
+          "region": "app-agenda-filtro",
+          "source": {
+            "x": 48,
+            "y": 440,
+            "w": 990,
+            "h": 790
+          },
+          "scaled": {
+            "w": 900,
+            "h": 718
+          },
+          "aspectDeviation": 0.00025322866548487747
+        }
+      ],
+      "provenance": [
+        {
+          "part": "product-proof",
+          "window": [
+            0.0,
+            5.0
+          ],
+          "evidenceId": "cap-03-agenda-filtro",
+          "region": "app-agenda-filtro",
+          "highlights": []
+        }
+      ]
+    }
+  ],
+  "safeAreas": [
+    {
+      "profile": "instagram-reels-video",
+      "usefulRect": {
+        "x": 64,
+        "y": 268,
+        "w": 950,
+        "h": 979
+      },
+      "violations": []
+    },
+    {
+      "profile": "facebook-reels-video",
+      "usefulRect": {
+        "x": 64,
+        "y": 268,
+        "w": 950,
+        "h": 979
+      },
+      "violations": []
+    },
+    {
+      "profile": "youtube-shorts",
+      "usefulRect": {
+        "x": 64,
+        "y": 230,
+        "w": 928,
+        "h": 1209
+      },
+      "violations": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cap-03-agenda-filtro",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-03-v24-filtro.jpg",
+      "sha256": "455505b4d993a786bf80d74b4dcec033b317427a09b129ef1610c13798f0fc7a",
+      "regions": {
+        "app-agenda-filtro": {
+          "x": 48,
+          "y": 440,
+          "w": 990,
+          "h": 790
+        }
+      },
+      "values": [
+        "Studio Bella – Demonstração",
+        "Acompanhe os atendimentos por período, profissional e status.",
+        "23 De Nov – 29 De Nov 2026",
+        "Hoje",
+        "Dia",
+        "Semana",
+        "Mês",
+        "Buscar cliente",
+        "Mariana Silva",
+        "Exportar CSV"
+      ]
+    },
+    {
+      "id": "cap-02-semana",
+      "path": "02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/fontes/CAP-02-inapp-semana-scroll.png",
+      "sha256": "52424a3d2de459b4dddd1c9c25fbfa556feb9fa9f09fba8c1927ef2d5913f44c",
+      "regions": {
+        "filtros-top": {
+          "x": 64,
+          "y": 100,
+          "w": 549,
+          "h": 150
+        },
+        "cartao-confirmado-limpo": {
+          "x": 77,
+          "y": 450,
+          "w": 309,
+          "h": 93
+        },
+        "cartao-concluido-limpo": {
+          "x": 77,
+          "y": 350,
+          "w": 309,
+          "h": 92
+        }
+      },
+      "values": [
+        "Buscar cliente",
+        "Todos os profissionais",
+        "Todos status",
+        "Semana De 23/11 A 29/11",
+        "09:00 - 12:30",
+        "Mechas e Iluminação",
+        "Confirmado",
+        "16:30 - 19:00",
+        "Coloração Completa",
+        "Concluído",
+        "Cliente não identificado"
+      ]
+    }
+  ]
+}
