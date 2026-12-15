@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `e8924f6a9f47fea5d58a6e61789a1c21a07c9e2c`
-(merge da PR #73 — reconciliação documental pós-merge da PR #72, 14/12/2026), reconferida por
-`git fetch origin` nesta estação no fechamento da 05H.1R-DOC. Bases anteriores deste cabeçalho:
+Base verificada deste cabeçalho: `origin/main` @ `09fda641a3ea40136587d7f60814c2954ff9da77`
+(merge da PR #75 — HF-FIRST-06B, 15/12/2026), reconferida por `git fetch origin` nesta estação.
+Bases anteriores deste cabeçalho: `e8924f6a…` (merge da PR #73, 14/12/2026),
 `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
 `ef5b62378690cb37613220ed5b3ef4c197281d58` (documentação pós-merge da PR #71, 14/12/2026),
 `b6b1110c82cc4fc2b43fb3e71e127b6e08afc7d2` (merge da PR #63, 2026-12-09),
@@ -40,7 +40,8 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
 - Próxima etapa: avaliação humana dos candidatos A/B do lab; campanha comercial
   (HF-FIRST-06) depende de aprovação expressa do titular.
-- **HF-FIRST-06B** (diagnóstico 06A.1 + candidata C): ver
+- **HF-FIRST-06B** (diagnóstico 06A.1 + candidata C, **integrada pela PR #75**,
+  merge `09fda641`): ver
   [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md).
   A/B eram quase iguais por desenho (duplicação + só textos); fundo listrado é
   fixture sintética do exemplo; acentos faltavam na autoria, não no pipeline
