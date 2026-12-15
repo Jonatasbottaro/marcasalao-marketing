@@ -181,7 +181,7 @@ class TenantContractsTest(unittest.TestCase):
                 # HF-FIRST-02: preset pc-saas-product-showcase revisado (narracao
                 # adicionada), allowlisted com autorizacao expressa do titular
                 # para a homologacao tecnica do render sintetico.
-                "d0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5",
+                "8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080",
             ],
         )
 
