@@ -276,9 +276,11 @@ ${headline}${subline}      </div>`
 
 /**
  * Timeline GSAP seekable: entrada suave dos textos (fade + slide no no interno,
- * nunca autoAlpha/visibility no .clip), zoom lento na midia quando pedido e
- * fade-out apenas no ultimo beat (transitionOut: fade do BeatPlan). No modo
- * still o fade-out e desligado — o quadro capturado fica no estado final.
+ * nunca autoAlpha/visibility no .clip), zoom lento na midia quando pedido,
+ * fade-out curto ao fim de cada beat nao-final sobreposto a entrada do proximo
+ * (sem quadro so com fundo/cabecalho na virada) e fade-out do ultimo beat
+ * (transitionOut: fade do BeatPlan). No modo still o fade-out do ultimo beat
+ * e desligado — o quadro capturado fica no estado final.
  */
 function timelineScript(beats, staged, geometry, narratives, { still }) {
     const lines = []
@@ -291,12 +293,23 @@ function timelineScript(beats, staged, geometry, narratives, { still }) {
         const barWidth = px(geometry.width, treatment.barWidth)
         const hasText = Boolean(beat.title || beat.caption)
         if (hasText) {
-            lines.push(`  tl.fromTo("#${id}-bar", { opacity: 0, width: "0px" }, { opacity: 1, width: "${barWidth}px", duration: 0.35, ease: "power2.out" }, ${start});`)
+            // HF-FIRST-06D: sobreposicao de transicao — a entrada comeca 0.25s
+            // antes da virada (o beat anterior sai no mesmo intervalo) para nao
+            // haver quadro so com fundo/cabecalho na virada; na abertura o
+            // primeiro quadro ja nasce parcialmente visivel (from opacity 0.35).
+            const overlap = index === 0 ? 0 : 0.25;
+            const begin = Math.max(0, start - overlap);
+            const fromOpacity = index === 0 ? 0.35 : 0;
+            lines.push(`  tl.fromTo("#${id}-bar", { opacity: ${fromOpacity}, width: "0px" }, { opacity: 1, width: "${barWidth}px", duration: 0.35, ease: "power2.out" }, ${begin});`)
             if (beat.title) {
-                lines.push(`  tl.fromTo("#${id}-headline", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${start + 0.08});`)
+                lines.push(`  tl.fromTo("#${id}-headline", { opacity: ${fromOpacity}, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${begin + 0.08});`)
             }
             if (beat.caption) {
-                lines.push(`  tl.fromTo("#${id}-subline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${start + 0.18});`)
+                lines.push(`  tl.fromTo("#${id}-subline", { opacity: ${fromOpacity}, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${begin + 0.18});`)
+            }
+            if (index < total - 1) {
+                const fadeBegin = Math.max(begin + 0.6, start + duration - 0.25);
+                lines.push(`  tl.to("#${id}-bar, #${id}-headline, #${id}-subline", { opacity: 0, duration: 0.25, ease: "power2.in" }, ${fadeBegin});`)
             }
             if (index === total - 1 && !still) {
                 const fadeAt = Math.max(start + 0.6, start + duration - 0.5)
