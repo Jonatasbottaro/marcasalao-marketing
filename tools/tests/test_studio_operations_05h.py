@@ -219,6 +219,57 @@ class Operations05HTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.studio.verified_compare_video_path(wid)
 
+    def test_preflight_warns_on_synthetic_fixture_media(self):
+        wid, _ = self._seed(f'ops-synth-{os.getpid()}', 'Midia sintetica')
+        result = self.studio.preflight_check(wid)
+        codes = {item['code']: item['status'] for item in result['items']}
+        # a midia do exemplo nasce synthetic-demo: deve gerar ATENCAO, nao bloqueio silencioso
+        self.assertEqual(codes.get('media-synthetic'), 'ATENCAO')
+
+    def test_accented_texts_persist_snapshot_and_preview(self):
+        # Trabalho direto do template (midias PNG validas da ponte), sem o
+        # clipe falso do _seed — a ponte rejeita MP4 invalido (COMPILE_FAILED).
+        wid = f'ops-accent-{os.getpid()}'
+        self.work_ids.append(wid)
+        shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
+        created = self.studio.create_work({
+            'id': wid, 'name': 'Acentuacao',
+            'project': 'platform/examples/projects/marca-salao-social.project.json',
+            'template': 'marca-salao', 'productionMode': 'advanced'})
+        vreq2 = json.loads(json.dumps(created['videoRequest']))
+        vreq2['title'] = 'Marca Salão — Demonstração'
+        scene = vreq2['scenes'][0]
+        scene['title'] = 'Marca Salão'
+        scene['caption'] = 'Conheça a Demonstração'
+        scene['narration'] = 'Você organiza a Descrição e o Agendamento com atenção.'
+        self.studio.save_work_renderer({'workId': wid, 'renderer': 'hyperframes'})
+        self.studio.save_work({'workId': wid, 'videoRequest': vreq2, 'captionsMode': 'clean'})
+        opened = self.studio.open_work(wid)
+        saved_scene = opened['videoRequest']['scenes'][0]
+        self.assertEqual(saved_scene['title'], 'Marca Salão')
+        self.assertEqual(saved_scene['caption'], 'Conheça a Demonstração')
+        self.assertIn('Você', saved_scene['narration'])
+        # snapshot congelado da fila preserva os acentos
+        snapshot, _sha = self.studio.queue._build_frozen_snapshot(wid, 'video', 'instagram-reels-video')
+        snap_text = json.dumps(snapshot, ensure_ascii=False)
+        self.assertIn('Salão', snap_text)
+        self.assertIn('Demonstração', snap_text)
+        # composicao gerada pela ponte (skip-render) preserva os acentos
+        preview = self.studio.hyperframes_preview({'workId': wid})
+        self.assertEqual(preview['returncode'], 0, f"stderr={preview.get('stderr')!r} verdict={preview.get('verdict')!r}")
+        workdir = (preview.get('verdict') or {}).get('workdir') or ''
+        found = []
+        for dirpath, _dirs, files in os.walk(workdir):
+            for fname in files:
+                if fname.lower().endswith(('.html', '.json', '.txt', '.js')):
+                    try:
+                        txt = open(os.path.join(dirpath, fname), encoding='utf-8', errors='replace').read()
+                    except OSError:
+                        continue
+                    if 'Salão' in txt or 'Demonstração' in txt:
+                        found.append(fname)
+        self.assertTrue(found, f'acentos nao encontrados na composicao: {preview.get("verdict")}')
+
     def test_concurrent_save_conflict_no_silent_overwrite(self):
         wid, vreq = self._seed(f'ops-conc-{os.getpid()}', 'Concorrencia')
         current = self.studio.open_work_light(wid)
