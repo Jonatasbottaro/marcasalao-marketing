@@ -2740,6 +2740,19 @@ class Studio:
                 add('media', 'Mídias referenciadas', 'BLOQUEADO', f'ausentes: {", ".join(missing[:5])}', '#mode-media')
             else:
                 add('media', 'Mídias referenciadas', 'APROVADO', f'{len(media)} arquivo(s) presentes', '#mode-media')
+            # HF-FIRST-06A.1: fixture sintetica usada como "demonstracao" sem
+            # identificacao confunde o usuaria — avisar (nao bloquear: artefato
+            # abstrato pode ser escolha criativa valida quando identificado).
+            synthetic_ids = [
+                str(entry.get('id')) for entry in media
+                if isinstance(entry, dict) and (
+                    'synthetic' in str(entry.get('origin') or '').lower()
+                    or 'demo' in str(entry.get('origin') or '').lower()
+                    or str(entry.get('id') or '') in ('tela-demo', 'tela-abertura'))
+            ]
+            if synthetic_ids:
+                add('media-synthetic', 'Mídia sintética/ilustrativa', 'ATENCAO',
+                    f"fixture(s) de demonstracao: {', '.join(synthetic_ids)} — identifique como ilustrativa na peca ou substitua por midia do produto", '#mode-media')
             profiles = vreq.get('profiles') or []
             add('profiles', 'Perfis de saída', 'APROVADO' if profiles else 'BLOQUEADO',
                 ', '.join(str(p) for p in profiles) or 'nenhum perfil', '#mode-video')

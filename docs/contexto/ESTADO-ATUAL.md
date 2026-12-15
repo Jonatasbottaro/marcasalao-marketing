@@ -40,6 +40,13 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
 - Próxima etapa: avaliação humana dos candidatos A/B do lab; campanha comercial
   (HF-FIRST-06) depende de aprovação expressa do titular.
+- **HF-FIRST-06B** (diagnóstico 06A.1 + candidata C): ver
+  [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md).
+  A/B eram quase iguais por desenho (duplicação + só textos); fundo listrado é
+  fixture sintética do exemplo; acentos faltavam na autoria, não no pipeline
+  (regressões adicionadas). Candidata C renderizada (1/3 do orçamento, hashes
+  2/2, VIDEO CLEAN) na galeria local ao lado de A/B — pronta para avaliação
+  humana, sem aprovação comercial.
 
 ## HF-FIRST-05G — Finalização técnica definitiva (13/12/2026)
 
