@@ -270,6 +270,32 @@ class Operations05HTest(unittest.TestCase):
                         found.append(fname)
         self.assertTrue(found, f'acentos nao encontrados na composicao: {preview.get("verdict")}')
 
+    def test_brand_lockup_accented_in_tenant_sources(self):
+        # HF-FIRST-06C OBS-04: a fonte do lockup e o tenant (frame.md/brand-kit);
+        # as composicoes do preset nao podem voltar a grafia sem acento.
+        for rel in ('tenants/marca-salao/frame.md', 'tenants/marca-salao/brand-kit.json'):
+            txt = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+            self.assertIn('MARCA SALÃO', txt, rel)
+            self.assertNotIn('MARCA SALAO', txt, rel)
+        import glob as _glob
+        for path in _glob.glob(os.path.join(
+                ROOT, 'renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/compositions/*.html')):
+            txt = open(path, encoding='utf-8').read()
+            self.assertNotIn('MARCA SALAO', txt, path)
+
+    def test_agenda_hd_variants_native_resolution(self):
+        # HF-FIRST-06C OBS-01/02: agenda 1080x1920 nativa (sem upscale 2x da 540).
+        import struct as _struct
+        import make_agenda_hd
+        out = os.path.join(self.tmp_root, 'agenda-solucao.png')
+        make_agenda_hd.write_agenda_hd_png(out, 'solucao')
+        with open(out, 'rb') as fh:
+            header = fh.read(33)
+        self.assertEqual(header[:8], b'\x89PNG\r\n\x1a\n')
+        width, height = _struct.unpack('>II', header[16:24])
+        self.assertEqual((width, height), (1080, 1920))
+        self.assertGreater(os.path.getsize(out), 20000)
+
     def test_concurrent_save_conflict_no_silent_overwrite(self):
         wid, vreq = self._seed(f'ops-conc-{os.getpid()}', 'Concorrencia')
         current = self.studio.open_work_light(wid)

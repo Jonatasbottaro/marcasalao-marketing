@@ -43,7 +43,7 @@ spacing:
 components:
   headerOverlay:
     enabled: true
-    label: "MARCA SALAO"
+    label: "MARCA SALÃO"
     badge: "AGENDAMENTO ONLINE"
     bg: "#0E121C"
     text: "#F5F7FA"
@@ -118,7 +118,7 @@ espelhada em `AGENTS.md` e `WORKFLOW.md`:
 - **Variantes locais:** `youtube-video-horizontal` 16:9 `1920x1080`; carrossel 1:1
   `1080x1080` e 4:5 `1080x1350`. A geometria vem do perfil resolvido; o layout acompanha.
 - **Camadas (fundo → frente):** captura real do produto (mídia) → **headerOverlay**
-  (`MARCA SALAO` + badge `AGENDAMENTO ONLINE`) → badge/headline/subline da cena → **textos
+  (`MARCA SALÃO` + badge `AGENDAMENTO ONLINE`) → badge/headline/subline da cena → **textos
   gráficos editoriais** (títulos/chips/CTA). **Não há camada de legenda narrativa queimada
   no modo clean.** Recorte local com enquadramento por cena/destino (`framingByProfile`),
   movimento `none|slow-zoom`, transições `cut`/`fade` (fade só no último beat).

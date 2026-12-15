@@ -200,7 +200,7 @@ def compose_post(root: str, brand: dict, out_path: str, staging: str) -> None:
     render_local.write_bytes(_fs(bg_path), carousel_layout.encode_png(w, h, bg))
 
     ass = ct.build_ass(w, h, _post_styles(brand), [
-        {"style": "Brand", "text": "MARCA SALAO | AGENDAMENTO ONLINE"},
+        {"style": "Brand", "text": "MARCA SALÃO | AGENDAMENTO ONLINE"},
         {"style": "Title", "text": "Sua agenda, mais organizada."},
         {"style": "Sub", "text": "Visualize horarios e acompanhe os atendimentos em um so lugar."},
         {"style": "Cta", "text": "Conheca o Marca Salao"},
@@ -253,7 +253,7 @@ def compose_carousel(root: str, brand: dict, out_dir: str, staging: str) -> list
             {"style": "Badge", "text": badge},
             {"style": "Title", "text": title},
             {"style": "Body", "text": caption},
-            {"style": "Foot", "text": "MARCA SALAO - marcasalao.com.br"},
+            {"style": "Foot", "text": "MARCA SALÃO - marcasalao.com.br"},
         ]
         if cid == "04-cta":
             events.append({"style": "Cta", "text": "Conheca o Marca Salao"})

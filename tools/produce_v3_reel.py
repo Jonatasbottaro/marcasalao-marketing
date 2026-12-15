@@ -97,7 +97,7 @@ def _scene_image(root: str, scene: dict, brand: dict, out_png: str, staging: str
     bg = p3._brand_background(W, H, brand)
     bg_path = os.path.join(staging, f".{scene['id']}-bg.png")
     render_local.write_bytes(p3._fs(bg_path), carousel_layout.encode_png(W, H, bg))
-    events = [{"style": "Brand", "text": "MARCA SALAO | AGENDAMENTO ONLINE"}]
+    events = [{"style": "Brand", "text": "MARCA SALÃO | AGENDAMENTO ONLINE"}]
     if scene["capture"]:
         events.append({"style": "Caption", "text": scene["caption"]})
     elif scene["id"] == "04-cta":
