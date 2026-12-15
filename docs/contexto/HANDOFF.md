@@ -6,7 +6,7 @@
   [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
   **PR #72 integrada** (merge `c95f5394`); branch/worktree
   `fix/hf-first-05h1-recovery-visual` preservadas. Próxima etapa possível:
-  avaliação humana dos candidatos A/B do lab (sem campanha iniciada).
+  avaliação humana dos candidatos A/B/C/D do lab (sem campanha iniciada).
 - **HF-FIRST-06B:** diagnóstico A/B e candidata C sintética distintos em
   `.workspace/creative-lab/hf06b/candidate-c/` (galeria única em
   `.workspace/creative-lab/hf06a/index.html`); relatório em

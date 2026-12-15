@@ -410,7 +410,7 @@ test('I.3: os projetos com pin de linha reproduzem o hash registrado em qualquer
     // #58/#59 e nao integra esta branch; o pin dela permanece na branch de
     // origem. Aqui so o template de preset generico e pinado.
     const pins: Record<string, { hash: string; files: number }> = {
-        'pc-saas-product-showcase': { hash: 'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5', files: 20 },
+        'pc-saas-product-showcase': { hash: '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080', files: 20 },
     }
     for (const [name, expected] of Object.entries(pins)) {
         const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, name))
@@ -464,13 +464,13 @@ test('I.4: a allowlist do tenant inclui o hash revisado do preset (HF-FIRST-02)'
         'cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888',
         '05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1',
         '58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7',
-        'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5',
+        '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080',
     ])
     // HF-FIRST-02 (autorizacao expressa do titular para o render sintetico):
     // a composicao ganhou narration-pt-br.txt (hash novo) e entrou na
     // allowlist para a homologacao tecnica; o escopo segue internal-draft.
     assert.ok(
-        guardrails.hyperframes.nativeProjectSha256Allowlist.includes('d0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5'),
+        guardrails.hyperframes.nativeProjectSha256Allowlist.includes('8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080'),
         'hash revisado do preset pc-saas-product-showcase deve estar allowlisted',
     )
 })

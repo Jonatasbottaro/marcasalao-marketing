@@ -7,7 +7,7 @@
   "generatedAt": "2026-12-06",
   "tool": "ffmpeg 9.1-essentials portátil da estação (.workspace/tools/ffmpeg), PNG determinístico por lavfi color + drawbox (sem seed, sem ruído, sem tempo)",
   "method": "PLACEHOLDER AUTORAL: nenhuma captura de campanha anterior foi copiada para este pacote. Os três PNG abaixo são fundos neutros gerados por filtro, servindo apenas de fallback declarado nos bindings data-var-src. A mídia real de cada campanha entra na instanciação (PresetInstance.media) pelos slots definidos na preset.",
-  "identity": "Paleta canônica de vídeo do tenant marca-salao (tenants/marca-salao/frame.md): bg #121620, surface #222C40, primary #F5C107, secondary #4F8CFF, accent #28B463, texto #F5F7FA/#B4C0D2, headerBg #0E121C. Cabeçalho fixo 'MARCA SALAO' + selo 'AGENDAMENTO ONLINE' conforme components.headerOverlay.",
+  "identity": "Paleta canônica de vídeo do tenant marca-salao (tenants/marca-salao/frame.md): bg #121620, surface #222C40, primary #F5C107, secondary #4F8CFF, accent #28B463, texto #F5F7FA/#B4C0D2, headerBg #0E121C. Cabeçalho fixo 'MARCA SALÃO' + selo 'AGENDAMENTO ONLINE' conforme components.headerOverlay.",
   "typography": "Arimo (OFL 1.1) vendorizada como 'Marca Salão Sans', cópia byte a byte do pacote r41-candidato-c — desvio declarado do tenant (frame.md diz Arial), herdado da referência aprovada.",
   "reference": "Estrutura de host e gramática de motion tomados como referência de renderers/hyperframes/compositions/marca-salao/r41-candidato-c (candidato C, §3.4/§3.5 da missao R4.2). Nenhuma string de texto, nenhum asset e nenhum id daquela campanha foi copiado: o template é neutro (§11, G.4).",
   "generated": [

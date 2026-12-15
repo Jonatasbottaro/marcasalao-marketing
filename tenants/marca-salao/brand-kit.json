@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "tenantId": "marca-salao",
   "brandName": "Marca Salão",
-  "displayTitle": "MARCA SALAO",
+  "displayTitle": "MARCA SALÃO",
   "monogram": "MS",
   "domain": "marcasalao.com.br",
   "url": "https://marcasalao.com.br",
@@ -37,7 +37,7 @@
   },
   "headerOverlay": {
     "enabled": true,
-    "label": "MARCA SALAO",
+    "label": "MARCA SALÃO",
     "badgeText": "AGENDAMENTO ONLINE",
     "bgColor": "#0E121C",
     "textColor": "#F5F7FA",

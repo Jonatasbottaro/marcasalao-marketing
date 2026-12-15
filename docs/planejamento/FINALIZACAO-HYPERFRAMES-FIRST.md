@@ -19,6 +19,14 @@ WebKit; ver
 [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
 Estado vigente completo: [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) (topo).
 
+## Estado em 15/12/2026 (HF-FIRST-06C)
+
+Refinamento visual sobre a candidata C: agenda HD 1080×1920 por estado
+(problema/solução/benefício), lockup `MARCA SALÃO` corrigido na fonte e
+candidata D sintética renderizada para avaliação humana — ver
+[HF-FIRST-06C-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06C-RELATORIO.md).
+Sem campanha aprovada.
+
 ## Estado em 14/12/2026 (HF-FIRST-06B)
 
 Diagnóstico 06A.1: A/B quase iguais por desenho (duplicação + textos),

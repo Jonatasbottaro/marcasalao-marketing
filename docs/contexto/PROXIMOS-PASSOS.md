@@ -15,9 +15,10 @@ permanecem como registro da rodada em que foram escritas.
 Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
 
 1. **PR #72 integrada** (merge `c95f5394`); branch/worktree preservadas.
-   Próxima etapa: avaliação humana dos candidatos A/B/C do lab (galeria local
+   Próxima etapa: avaliação humana dos candidatos A/B/C/D do lab (galeria local
    em `.workspace/creative-lab/hf06a/index.html`); ver
-   [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md).
+   [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) e
+   [HF-FIRST-06C-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06C-RELATORIO.md).
 2. **HF-FIRST-06 (primeira campanha):** depende de aprovação comercial do
    titular — tema, marca(s) e verba; produção pelo fluxo homologado.
    Candidatos A/B do lab são experimentos técnicos locais, não campanhas.

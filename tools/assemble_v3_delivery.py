@@ -33,7 +33,7 @@ TENANT = os.path.join("tenants", "marca-salao", "guardrails.json")
 
 # Textos que aparecem nas imagens/composicoes (auditoria de claims dos criativos).
 ON_IMAGE_TEXTS = [
-    "MARCA SALAO | AGENDAMENTO ONLINE",
+    "MARCA SALÃO | AGENDAMENTO ONLINE",
     "Sua agenda, mais organizada.",
     "Visualize horarios e acompanhe os atendimentos em um so lugar.",
     "Conheca o Marca Salao",
@@ -48,7 +48,7 @@ ON_IMAGE_TEXTS = [
     "Visualize e atualize os status do dia.",
     "CONHECA | 4/4",
     "Explore uma maneira mais pratica de organizar a agenda.",
-    "MARCA SALAO - marcasalao.com.br",
+    "MARCA SALÃO - marcasalao.com.br",
     "Sua agenda, em um so lugar.",
     "Visualize os atendimentos e acompanhe o dia em uma so tela.",
     "Dia, semana e mes.",

@@ -45,7 +45,7 @@ const REAL_VERSION = '1.0.0'
 const REAL_DEFINITION_PATH = `${PRESET_CATALOG_DIRECTORY}/${REAL_ID}/${REAL_VERSION}.json`
 const REAL_TENANT = 'marca-salao'
 const REAL_PROJECT = `renderers/hyperframes/compositions/${REAL_TENANT}/${REAL_ID}`
-const REAL_CONTENT_SHA = 'd0f3e2868a6fffbf1d03550b8c509d4e01e9af10347078ba93f73440f9889df5'
+const REAL_CONTENT_SHA = '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080'
 
 /** Nomes listados em 14.1 como expansao futura: nao podem aparecer no catalogo de hoje. */
 const FUTURE_NAMES = [
