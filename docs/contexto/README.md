@@ -4,7 +4,7 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 
 ## Estado vigente (fonte principal — ler primeiro)
 
-Verificado em 15/12/2026 (`main` `09fda641` merge da PR #75; PRs #71/#72/#73 integradas):
+Verificado em 15/12/2026 (`main` `4986ae1b` merge da PR #76; PRs #71/#72/#73/#75 integradas):
 
 | Assunto | Fonte de verdade |
 |---|---|
