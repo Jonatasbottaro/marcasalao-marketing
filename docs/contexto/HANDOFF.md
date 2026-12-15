@@ -7,6 +7,11 @@
   **PR #72 integrada** (merge `c95f5394`); branch/worktree
   `fix/hf-first-05h1-recovery-visual` preservadas. Próxima etapa possível:
   avaliação humana dos candidatos A/B do lab (sem campanha iniciada).
+- **HF-FIRST-06B:** diagnóstico A/B e candidata C sintética distintos em
+  `.workspace/creative-lab/hf06b/candidate-c/` (galeria única em
+  `.workspace/creative-lab/hf06a/index.html`); relatório em
+  [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md).
+  Pré-render agora alerta mídia sintética (ATENÇÃO, sem bloquear).
 - **Recuperação de rascunho:** registros locais por trabalho **e por aba**
   (`<trabalho>:<tabId>`); a oferta compara conteúdo com o persistido (inclusive
   mesma base) e, se o servidor avançou, o salvamento bate na guarda otimista

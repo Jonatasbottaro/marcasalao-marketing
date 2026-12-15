@@ -19,6 +19,15 @@ WebKit; ver
 [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
 Estado vigente completo: [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) (topo).
 
+## Estado em 14/12/2026 (HF-FIRST-06B)
+
+Diagnóstico 06A.1: A/B quase iguais por desenho (duplicação + textos),
+fundo listrado = fixture sintética do exemplo, acentos ausentes na autoria
+(não no pipeline). Candidata C sintética distinta renderizada e preservada
+localmente para avaliação humana — ver
+[HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md).
+Sem campanha aprovada.
+
 ## Estado em 13/12/2026 (HF-FIRST-05G)
 
 Finalização técnica em PR: política central de IA com orçamento atômico

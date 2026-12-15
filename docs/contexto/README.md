@@ -11,10 +11,10 @@ Verificado em 14/12/2026 (`main` `e8924f6a` merge da PR #73; PRs #71/#72 integra
 | Estado atual do projeto / SHA de referência | **Topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (seções abaixo são histórico preservado) |
 | Como retomar agora | **Topo vigente de [HANDOFF.md](HANDOFF.md)** |
 | Próxima ação | **Topo vigente de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** |
-| Missão mais recente | [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md) (revisão/provas) sobre [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md) + [HF-FIRST-06A-LABORATORIO-CRIATIVO.md](../hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md); aceite em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) |
+| Missão mais recente | [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) (diagnóstico A/B + candidata C) sobre [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md), [HF-FIRST-06A-LABORATORIO-CRIATIVO.md](../hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md) e a matriz em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) |
 | Operação diária do Studio | [guia-painel-video-studio.md](../guia-painel-video-studio.md) (§ Operação profissional 05H/05H.1) |
 | Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B do lab) e `.workspace/logs/hf05h1/` (capturas/provas) — **locais por estação, não sincronizam**; hashes conferem nos registros ao lado dos arquivos |
-| Decisões ainda necessárias do titular | Avaliação humana dos candidatos A/B do lab (sem campanha iniciada); aprovação comercial para qualquer campanha (HF-FIRST-06); dispositivo físico para teste em aparelho real |
+| Decisões ainda necessárias do titular | Avaliação humana dos candidatos A/B/C do lab (sem campanha iniciada); aprovação comercial para qualquer campanha (HF-FIRST-06); dispositivo físico para teste em aparelho real |
 
 ## Ordem de leitura
 
