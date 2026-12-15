@@ -288,7 +288,12 @@ class Operations05HTest(unittest.TestCase):
         import struct as _struct
         import make_agenda_hd
         out = os.path.join(self.tmp_root, 'agenda-solucao.png')
-        make_agenda_hd.write_agenda_hd_png(out, 'solucao')
+        try:
+            make_agenda_hd.write_agenda_hd_png(out, 'solucao')
+        except RuntimeError as exc:
+            if 'drawtext' in str(exc):
+                self.skipTest(f'ffmpeg do ambiente sem drawtext: {exc}')
+            raise
         with open(out, 'rb') as fh:
             header = fh.read(33)
         self.assertEqual(header[:8], b'\x89PNG\r\n\x1a\n')

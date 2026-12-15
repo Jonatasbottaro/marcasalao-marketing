@@ -119,6 +119,9 @@ def write_agenda_hd_png(path, variant):
     ffmpeg = shutil.which('ffmpeg')
     if not ffmpeg:
         raise RuntimeError('ffmpeg nao encontrado no PATH; gere a agenda HD com FFmpeg disponivel')
+    filters = subprocess.run([ffmpeg, '-hide_banner', '-filters'], capture_output=True, text=True, timeout=60)
+    if ' drawtext ' not in f'\n{filters.stdout}\n' and ' drawtext\t' not in filters.stdout:
+        raise RuntimeError('drawtext indisponivel neste ffmpeg (sem libfreetype); agenda HD requer build com drawtext')
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     filt = build_filter(variant)
     cmd = [ffmpeg, '-y', '-v', 'error', '-f', 'lavfi', '-i', filt, '-frames:v', '1', path]
