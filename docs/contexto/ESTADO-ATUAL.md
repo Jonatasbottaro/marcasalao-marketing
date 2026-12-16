@@ -54,6 +54,9 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   varredura visual em 9 viewports. A revisão pré-merge (F-01–F-08) foi corrigida
   na 05H.1R sobre a mesma PR. Matriz recalculada: **137/142 = 96,5%**
   (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
+  *Atualização 16/12/2026:* o zoom B49.2 saiu de NOT RUN para **BLOCKED** com causa
+  medida — ver a seção 05H.1R no topo deste arquivo. A contagem de NOT RUN cai para 3
+  e a cobertura permanece 137/142.
 - Próxima etapa: avaliação humana dos candidatos A/B/C/D do lab; campanha comercial
   (HF-FIRST-06) depende de aprovação expressa do titular.
 - **HF-FIRST-06C:** ver [HF-FIRST-06C-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06C-RELATORIO.md).

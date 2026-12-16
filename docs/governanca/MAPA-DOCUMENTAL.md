@@ -408,4 +408,5 @@ Entrada canônica do estado vigente: topo de `docs/contexto/ESTADO-ATUAL.md` (ba
 | `docs/hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md` | Laboratório sintético A/B/C | propria | vigente | evidências brutas locais em `.workspace/creative-lab/hf06a/` (não versionadas) |
 | `docs/hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md` | Matriz 3.0 (142 critérios após B49.2 na 05H.1R) | propria | vigente | atualizada na 05H.1/05H.1R só onde houve evidência nova |
 | `docs/hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md` | Revisão documental, correção da recuperação, provas de navegador/visuais | propria | vigente | integrada pela PR #72 (merge `c95f5394`); adendo 05H.1R no próprio relatório |
+| `docs/hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md` | B49.2 zoom real: mecanismos medidos e bloqueio de ambiente | propria | vigente | branch `fix/hf-first-05h1r-zoom-proof`; gate `tools/ci_studio_hf05h1_zoom_proof.py` |
 | `docs/contexto/{README,ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Ponto central de continuidade | propria | vigente | topo vigente atualizado; histórico preservado |

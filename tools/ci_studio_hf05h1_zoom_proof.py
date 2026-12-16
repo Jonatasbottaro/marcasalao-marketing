@@ -147,9 +147,12 @@ def zoom_applied(before, after, factor):
 
 # ---------------------------------------------------------------- mecanismos
 
-def try_chromium_accelerator(pw, url, factors):
-    """Ctrl+Plus real na janela headed, medido a cada passo."""
-    result = {'mecanismo': 'chromium Ctrl+Plus (SendInput)', 'aplicado': False}
+def try_chromium_accelerator(pw, url, factors, sweep=False):
+    """Ctrl+Plus real na janela headed, medido a cada passo.
+
+    Com sweep=True, varre os modos do Studio em cada estado de zoom confirmado.
+    """
+    result = {'mecanismo': 'chromium Ctrl+Plus (SendInput)', 'aplicado': False, 'passos': []}
     if not os.path.isfile(CHROME):
         result['motivo'] = f'chrome ausente: {CHROME}'
         return result
@@ -180,7 +183,6 @@ def try_chromium_accelerator(pw, url, factors):
         result['foco'] = force_foreground(hwnd) if hwnd else {'erro': 'hwnd ausente'}
         before = measure(page)
         result['antes'] = before
-        steps = []
         for factor in factors:
             ret = send_input(VK_CONTROL)
             send_input(VK_OEM_PLUS)
@@ -188,11 +190,13 @@ def try_chromium_accelerator(pw, url, factors):
             send_input(VK_CONTROL, KEYEVENTF_KEYUP)
             page.wait_for_timeout(700)
             after = measure(page)
-            steps.append({'zoom': factor, 'sendInput': ret, 'depois': after,
-                          'aplicado': zoom_applied(before, after, factor)})
+            step = {'zoom': factor, 'sendInput': ret, 'depois': after,
+                    'aplicado': zoom_applied(before, after, factor)}
+            if sweep and step['aplicado']:
+                step['modos'] = sweep_modes(page, 'chromium', factor)
+            result['passos'].append(step)
             before = after
-        result['passos'] = steps
-        result['aplicado'] = any(s['aplicado'] for s in steps)
+        result['aplicado'] = bool(result['passos']) and all(s['aplicado'] for s in result['passos'])
         if not result['aplicado']:
             result['motivo'] = ('SendInput retornou 0 e o zoom nao mudou: injecao de entrada do '
                                 'sistema bloqueada nesta sessao')
@@ -209,22 +213,32 @@ def try_chromium_accelerator(pw, url, factors):
     return result
 
 
+def _measure_with_args(pw, url, extra):
+    b = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox', '--window-size=1440,900'] + extra)
+    try:
+        ctx = b.new_context(viewport=None)
+        page = ctx.new_page()
+        page.goto(url, wait_until='load')
+        page.wait_for_timeout(500)
+        return measure(page)
+    finally:
+        b.close()
+
+
 def try_chromium_dsf(pw, url, factors):
     """--force-device-scale-factor: escala de dispositivo, nao zoom de pagina."""
-    result = {'mecanismo': 'chromium --force-device-scale-factor', 'aplicado': False}
+    result = {'mecanismo': 'chromium --force-device-scale-factor', 'aplicado': False, 'passos': []}
     try:
-        b = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox', '--window-size=1440,900'])
-        try:
-            ctx = b.new_context(viewport=None)
-            page = ctx.new_page()
-            page.goto(url, wait_until='load')
-            page.wait_for_timeout(500)
-            result['antes'] = measure(page)
-            result['depois'] = measure(page)
-        finally:
-            b.close()
-        result['motivo'] = ('Playwright fixa as metricas do dispositivo por CDP; o fator de escala '
-                            'nao altera dpr nem viewport CSS')
+        baseline = _measure_with_args(pw, url, [])
+        result['antes'] = baseline
+        for factor in factors:
+            after = _measure_with_args(pw, url, [f'--force-device-scale-factor={factor}'])
+            result['passos'].append({'zoom': factor, 'depois': after,
+                                     'aplicado': zoom_applied(baseline, after, factor)})
+        result['aplicado'] = bool(result['passos']) and all(s['aplicado'] for s in result['passos'])
+        if not result['aplicado']:
+            result['motivo'] = ('sob Playwright o dpr nao muda (metricas fixadas por CDP); fora do '
+                                'Playwright o dpr muda mas o layout nao reflui')
     except Exception as exc:
         result['motivo'] = f'{type(exc).__name__}: {str(exc)[:200]}'
     return result
@@ -234,7 +248,7 @@ def try_firefox_dppx(pw, url, factors):
     """layout.css.devPixelsPerPx: zoom completo nativo do Firefox."""
     result = {'mecanismo': 'firefox layout.css.devPixelsPerPx', 'aplicado': False}
     try:
-        b = pw.firefox.launch(firefox_user_prefs={'layout.css.devPixelsPerPx': '1.5'})
+        b = pw.firefox.launch(firefox_user_prefs={'layout.css.devPixelsPerPx': '1.5'}, timeout=45000)
         try:
             ctx = b.new_context(viewport=None)
             page = ctx.new_page()
@@ -252,7 +266,7 @@ def try_firefox_dppx(pw, url, factors):
 
 # ---------------------------------------------------------------- varredura
 
-def sweep_modes(page, base, browser_name, factor):
+def sweep_modes(page, browser_name, factor):
     shots = []
     for name in MODES:
         try:
@@ -301,7 +315,7 @@ def main(port, factors):
 
         with sync_playwright() as pw:
             attempts = [
-                try_chromium_accelerator(pw, base + '/', factors),
+                try_chromium_accelerator(pw, base + '/', factors, sweep=True),
                 try_chromium_dsf(pw, base + '/', factors),
                 try_firefox_dppx(pw, base + '/', factors),
             ]
@@ -318,19 +332,15 @@ def main(port, factors):
             else:
                 os.makedirs(VISUAL, exist_ok=True)
                 metrics = {}
-                for factor in factors:
-                    ctx = pw.chromium.launch_persistent_context(
-                        os.path.join(MAIN_ROOT, '.workspace', 'tmp', f'zoom-ctx-{int(factor * 100)}'),
-                        headless=False,
-                        args=['--disable-gpu', '--no-sandbox', '--window-size=1440,900'])
-                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
-                    page.goto(base + '/', wait_until='load')
-                    page.wait_for_function('() => !!window.StudioBridge', timeout=30000)
-                    page.wait_for_timeout(1200)
-                    metrics[f'{int(factor * 100)}%'] = sweep_modes(page, base, 'chromium', factor)
-                    ctx.close()
-                status = 'PASS' if all(v['overflowPx'] <= 0 for v in metrics.values()) else 'FAIL'
-                note('B49.2', f'{status}: overflows={ {k: v["overflowPx"] for k, v in metrics.items()} }')
+                for step in applied[0]['passos']:
+                    if step.get('modos'):
+                        metrics[f'{int(step["zoom"] * 100)}%'] = step['modos']
+                if not metrics:
+                    note('B49.2', 'BLOCKED: zoom aplicado sem varredura de modos registrada')
+                    status = 'BLOCKED'
+                else:
+                    status = 'PASS' if all(v['overflowPx'] <= 0 for v in metrics.values()) else 'FAIL'
+                    note('B49.2', f'{status}: overflows={ {k: v["overflowPx"] for k, v in metrics.items()} }')
     finally:
         try:
             studio.close()
