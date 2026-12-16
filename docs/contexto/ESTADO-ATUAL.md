@@ -27,6 +27,14 @@ sem push, sem PR e sem merge nesta etapa.
   não reflui o layout, a preferência `per_host_zoom_levels` é ignorada e o
   Firefox não inicia nesta estação. Nenhuma emulação de viewport foi usada como
   substituto.
+- **Revisão de 16/12/2026 (segunda rodada):** F1–F9 confirmados corrigidos e dez
+  defeitos novos (F10–F19) corrigidos no mesmo escopo — varredura por modo com
+  overflow medido em cada um, erros de modo reprovando o agregado, diretório de
+  captura criado antes das tentativas, Firefox medido de verdade, importação
+  condicional a Windows, contrato de exit codes 0/1/2/3, `reset_report`, porta
+  CDP livre, gravação garantida em `ERROR` e bloco `meta` no payload.
+- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 26 testes
+  sem navegador; classificado leve em `run_tests.py` (fast 45, smoke 41).
 - **Gate permanente:** `tools/ci_studio_hf05h1_zoom_proof.py` — só prossegue com
   zoom medido; sem zoom aplicável grava `BLOCKED` e sai com código 2.
 - **Cobertura inalterada: 137 PASS / 142 = 96,5%** (FAIL 1 histórico, BLOCKED 1:

@@ -13,6 +13,12 @@ com causa medida — nenhum mecanismo de zoom real de navegador é aplicável ne
 estação. A cobertura não muda (137/142): BLOCKED não conta como aprovação.
 Ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md).
 
+Revisão de 16/12/2026 (segunda rodada): o gate passou a ter contrato de exit
+codes 0/1/2/3 (PASS/FAIL/BLOCKED/ERROR), varredura por modo com overflow medido
+em cada um, e 26 testes próprios em
+`tools/tests/test_studio_zoom_proof_05h1r.py`. B49.2 **permanece BLOCKED**:
+nenhum estado de zoom foi comprovado, então nada é promovido a PASS.
+
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 
 | ID | Antes (05F) | Agora | Evidência |

@@ -57,6 +57,46 @@ exit=2
 [B49.2] BLOCKED: nenhum mecanismo de zoom real aplicavel nesta estacao
 ```
 
+## Revisão profunda de 16/12/2026 (segunda rodada)
+
+Revisão integral dos três commits e do gate. F1–F9 confirmados corrigidos; dez
+defeitos novos encontrados e corrigidos no mesmo escopo.
+
+| ID | Gravidade | Achado | Correção |
+|---|---|---|---|
+| F10 | P1 | `sweep_modes` capturava erro por modo e o agregado só olhava `overflowPx`: modo quebrado virava PASS | erros por modo entram na agregação e reprovam |
+| F11 | P1 | overflow medido uma única vez, após o último modo, não por modo | medição por modo, com `max` agregado |
+| F12 | P1 | `VISUAL` só era criado depois das tentativas: toda captura da varredura falhava | diretório criado antes das tentativas |
+| F13 | P1 | `try_firefox_dppx` media a mesma página duas vezes e declarava "não iniciou" mesmo se iniciasse | baseline sem preferência + cada fator com ela, avaliado por medição |
+| F14 | P1 | módulo importava `ctypes.WinDLL('user32')` no topo: quebrava em Linux (CI ubuntu) | carga condicional a `sys.platform == 'win32'` |
+| F15 | P2 | FAIL e BLOCKED saíam ambos com código 2 | contrato 0/1/2/3 (PASS/FAIL/BLOCKED/ERROR) |
+| F16 | P2 | `report` global acumulava entre execuções no mesmo processo | `reset_report()` por execução |
+| F17 | P2 | porta CDP fixa 9451 colidia em execuções paralelas | `free_port()` |
+| F18 | P2 | exceção antes da agregação deixava o resultado sem arquivo | `ERROR` gravado sempre, com `try/finally` |
+| F19 | P2 | payload sem horário, versão de navegador nem mecanismo por estado | bloco `meta` com início/fim, navegadores e raiz |
+
+Além disso, o retry do acelerador passou a cobrir `connect_over_cdp` e
+`CDP nao respondeu`, não apenas `TargetClosedError`.
+
+### Testes do gate
+
+`tools/tests/test_studio_zoom_proof_05h1r.py` — 26 testes, nenhum navegador
+iniciado, mecanismos substituídos por dublês. Cobre baseline neutra, dpr sem
+reflow, viewport sem dpr, baseline diferente de 1440, nível ausente, varredura
+omitida, varredura repetida em 100%, erro de modo, overflow positivo e ausente,
+exit codes, isolamento de caminhos, `SendInput` indisponível, retry e Firefox
+sem início. Classificado como leve em `run_tests.py` (fast 45, smoke 41).
+
+### Execução desta rodada
+
+```
+exit=2 · status BLOCKED
+[mecanismo] Ctrl+Plus (SendInput): SendInput retornou 0 — entrada do sistema bloqueada
+[mecanismo] --force-device-scale-factor: sob Playwright o dpr nao muda (CDP)
+[mecanismo] firefox devPixelsPerPx: Firefox nao inicia nesta estacao
+navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
+```
+
 ## O que destrava B49.2
 
 1. Sessão desktop interativa com injeção de entrada permitida (o `SendInput`
