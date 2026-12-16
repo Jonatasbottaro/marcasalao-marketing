@@ -104,7 +104,7 @@ navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 | Gate dirigido | `python -m unittest tools.tests.test_studio_zoom_proof_05h1r` | 26 testes, OK |
 | Contrato de faixas | `python -m unittest tools.tests.test_run_tests` | 47 testes, OK |
 | Smoke | `python tools/run_tests.py --smoke --json` | exit 0 · 599 testes · 596 passed · 0 failed · 0 errors · 3 skipped · 41 módulos |
-| Fast | `python tools/run_tests.py --fast --json` | em execução no fechamento deste registro |
+| Fast | `python tools/run_tests.py --fast --json` | exit 0 · 668 testes · 665 passed · 0 failed · 0 errors · 3 skipped · 45 módulos · 956,8 s |
 
 `platform/dist` não existe na worktree; o build foi copiado do checkout principal
 (artefato ignorado por `platform/.gitignore`, fora do Git) para que as suítes
