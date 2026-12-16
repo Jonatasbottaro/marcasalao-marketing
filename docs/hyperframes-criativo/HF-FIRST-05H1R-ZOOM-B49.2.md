@@ -97,6 +97,20 @@ exit=2 · status BLOCKED
 navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 ```
 
+### Suítes executadas nesta árvore
+
+| Suíte | Comando | Resultado |
+|---|---|---|
+| Gate dirigido | `python -m unittest tools.tests.test_studio_zoom_proof_05h1r` | 26 testes, OK |
+| Contrato de faixas | `python -m unittest tools.tests.test_run_tests` | 47 testes, OK |
+| Smoke | `python tools/run_tests.py --smoke --json` | exit 0 · 599 testes · 596 passed · 0 failed · 0 errors · 3 skipped · 41 módulos |
+| Fast | `python tools/run_tests.py --fast --json` | em execução no fechamento deste registro |
+
+`platform/dist` não existe na worktree; o build foi copiado do checkout principal
+(artefato ignorado por `platform/.gitignore`, fora do Git) para que as suítes
+pudessem exercitar o Studio. Sem essa cópia, 42 erros de ambiente aparecem em
+`create_project` — não são regressão deste diff.
+
 ## O que destrava B49.2
 
 1. Sessão desktop interativa com injeção de entrada permitida (o `SendInput`
