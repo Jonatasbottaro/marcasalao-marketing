@@ -301,6 +301,38 @@ class Operations05HTest(unittest.TestCase):
         self.assertEqual((width, height), (1080, 1920))
         self.assertGreater(os.path.getsize(out), 20000)
 
+    def test_timeline_overlap_no_header_only_frame_at_boundaries(self):
+        # HF-FIRST-06D: a entrada do beat seguinte comeca antes da virada e a
+        # abertura nasce parcialmente visivel — nada de quadro so cabecalho.
+        import re as _re
+        wid = f'ops-timeline-{os.getpid()}'
+        self.work_ids.append(wid)
+        shutil.rmtree(os.path.join(ROOT, '.workspace', 'studio', 'works', wid), ignore_errors=True)
+        self.studio.create_work({
+            'id': wid, 'name': 'Timeline',
+            'project': 'platform/examples/projects/marca-salao-social.project.json',
+            'template': 'marca-salao', 'productionMode': 'advanced'})
+        self.studio.save_work_renderer({'workId': wid, 'renderer': 'hyperframes'})
+        preview = self.studio.hyperframes_preview({'workId': wid})
+        self.assertEqual(preview['returncode'], 0, preview.get('verdict'))
+        workdir = (preview.get('verdict') or {}).get('workdir') or ''
+        index_html = ''
+        for dirpath, _dirs, files in os.walk(workdir):
+            if 'index.html' in files:
+                index_html = open(os.path.join(dirpath, 'index.html'), encoding='utf-8', errors='replace').read()
+                break
+        self.assertTrue(index_html, 'index.html da composicao nao encontrado')
+        # abertura: primeir headline nao nasce de opacity 0
+        first = _re.search(r'#text-[\w-]+-headline", \{\s*opacity:\s*([0-9.]+)', index_html)
+        self.assertIsNotNone(first, index_html[:400])
+        self.assertGreater(float(first.group(1)), 0)
+        # viradas: headline de beat posterior comeca antes do seu start (4s/10s no template)
+        positions = [float(x) for x in _re.findall(r'#text-[\w-]+-headline".*?,\s*([0-9.]+)\);', index_html)]
+        self.assertGreaterEqual(len(positions), 2, index_html[:800])
+        self.assertLess(positions[1], 4.0, f'entrada do 2o beat nao sobrepoe a virada: {positions}')
+        if len(positions) > 2:
+            self.assertLess(positions[2], 10.0, f'entrada do 3o beat nao sobrepoe a virada: {positions}')
+
     def test_concurrent_save_conflict_no_silent_overwrite(self):
         wid, vreq = self._seed(f'ops-conc-{os.getpid()}', 'Concorrencia')
         current = self.studio.open_work_light(wid)
