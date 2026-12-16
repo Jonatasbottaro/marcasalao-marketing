@@ -53,4 +53,9 @@ revisão humana do titular. Nenhuma aprovação comercial.
 - Regressão permanente `test_timeline_overlap_no_header_only_frame_at_boundaries`
   (abertura não nasce de opacity 0; entradas sobrepõem as viradas) sobre a preview da ponte.
 - Suíte operations completa, `node --check`, `git diff --check`, secret scan.
-- CI da PR no SHA final (registrar no corpo da PR após a rodada).
+- **CI da PR #77 no SHA de código `ec5f86ea` (15/12/2026): 6/6 `success`** —
+  `ubuntu-latest · HyperFrames 0.9.103` (run `49590932934`),
+  `windows-latest · HyperFrames 0.9.103` (run `49590932934`),
+  `ubuntu-latest · render real` e `windows-latest · render real`
+  (runs `49590932758` e `49590870974`). Resultado lido na API de check-runs,
+  não inferido do relatório de testes local.
