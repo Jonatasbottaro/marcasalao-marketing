@@ -108,6 +108,18 @@ navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 | Smoke | `python tools/run_tests.py --smoke --json` | exit 0 · 599 testes · 596 passed · 0 failed · 0 errors · 3 skipped · 41 módulos |
 | Fast | `python tools/run_tests.py --fast --json` | exit 0 · 668 testes · 665 passed · 0 failed · 0 errors · 3 skipped · 45 módulos · 956,8 s |
 
+### CI no SHA exato
+
+`3cbd7b0a3b76459be3c82324701af0a233a8ce97` (head da branch no push):
+
+| Check | Estado |
+|---|---|
+| `ubuntu-latest · render real` | completed · **success** |
+| `windows-latest · render real` | completed · **success** |
+
+O check ubuntu é o que prova o F20: antes da correção o módulo não importava em
+Linux. Nenhum check falhou e nenhum foi reexecutado.
+
 `platform/dist` não existe na worktree; o build foi copiado do checkout principal
 (artefato ignorado por `platform/.gitignore`, fora do Git) para que as suítes
 pudessem exercitar o Studio. Sem essa cópia, 42 erros de ambiente aparecem em
