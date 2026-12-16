@@ -74,18 +74,20 @@ defeitos novos encontrados e corrigidos no mesmo escopo.
 | F17 | P2 | porta CDP fixa 9451 colidia em execuções paralelas | `free_port()` |
 | F18 | P2 | exceção antes da agregação deixava o resultado sem arquivo | `ERROR` gravado sempre, com `try/finally` |
 | F19 | P2 | payload sem horário, versão de navegador nem mecanismo por estado | bloco `meta` com início/fim, navegadores e raiz |
+| F20 | P1 | `from ctypes import wintypes` e as structs no topo: `wintypes` usa `_type_ = "v"`, que levanta `ValueError` fora do Windows — o módulo não importava em Linux, e o CI roda `ubuntu-latest` | import e structs sob guarda `sys.platform == 'win32'`, com fallback `None`; teste que simula Linux em subprocesso |
 
 Além disso, o retry do acelerador passou a cobrir `connect_over_cdp` e
 `CDP nao respondeu`, não apenas `TargetClosedError`.
 
 ### Testes do gate
 
-`tools/tests/test_studio_zoom_proof_05h1r.py` — 26 testes, nenhum navegador
+`tools/tests/test_studio_zoom_proof_05h1r.py` — 28 testes, nenhum navegador
 iniciado, mecanismos substituídos por dublês. Cobre baseline neutra, dpr sem
 reflow, viewport sem dpr, baseline diferente de 1440, nível ausente, varredura
 omitida, varredura repetida em 100%, erro de modo, overflow positivo e ausente,
-exit codes, isolamento de caminhos, `SendInput` indisponível, retry e Firefox
-sem início. Classificado como leve em `run_tests.py` (fast 45, smoke 41).
+exit codes, isolamento de caminhos, `SendInput` indisponível, retry, Firefox
+sem início e importação fora do Windows. Classificado como leve em
+`run_tests.py` (fast 45, smoke 41).
 
 ### Execução desta rodada
 
@@ -101,7 +103,7 @@ navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 
 | Suíte | Comando | Resultado |
 |---|---|---|
-| Gate dirigido | `python -m unittest tools.tests.test_studio_zoom_proof_05h1r` | 26 testes, OK |
+| Gate dirigido | `python -m unittest tools.tests.test_studio_zoom_proof_05h1r` | 28 testes, OK |
 | Contrato de faixas | `python -m unittest tools.tests.test_run_tests` | 47 testes, OK |
 | Smoke | `python tools/run_tests.py --smoke --json` | exit 0 · 599 testes · 596 passed · 0 failed · 0 errors · 3 skipped · 41 módulos |
 | Fast | `python tools/run_tests.py --fast --json` | exit 0 · 668 testes · 665 passed · 0 failed · 0 errors · 3 skipped · 45 módulos · 956,8 s |

@@ -33,7 +33,7 @@ sem push, sem PR e sem merge nesta etapa.
   captura criado antes das tentativas, Firefox medido de verdade, importação
   condicional a Windows, contrato de exit codes 0/1/2/3, `reset_report`, porta
   CDP livre, gravação garantida em `ERROR` e bloco `meta` no payload.
-- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 26 testes
+- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 28 testes
   sem navegador; classificado leve em `run_tests.py` (fast 45, smoke 41).
 - **Gate permanente:** `tools/ci_studio_hf05h1_zoom_proof.py` — só prossegue com
   zoom medido; sem zoom aplicável grava `BLOCKED` e sai com código 2.
