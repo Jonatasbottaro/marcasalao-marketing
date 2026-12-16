@@ -39,7 +39,7 @@ if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 
 BROWSERS = os.path.join(ROOT, '.workspace', 'tools', 'pw-browsers')
-os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', BROWSERS)
+# Worktrees nao tem pw-browsers proprio: o Chrome vem da raiz principal quando existir.
 CHROME = os.path.join(BROWSERS, 'chromium-1259', 'chrome-win64', 'chrome.exe')
 
 MODES = ('home', 'connections', 'compare', 'health')
@@ -62,6 +62,12 @@ def principal_root(start):
 
 
 MAIN_ROOT = principal_root(ROOT)
+if not os.path.isfile(CHROME):
+    _main_chrome = os.path.join(MAIN_ROOT, '.workspace', 'tools', 'pw-browsers', 'chromium-1259', 'chrome-win64', 'chrome.exe')
+    if os.path.isfile(_main_chrome):
+        CHROME = _main_chrome
+        BROWSERS = os.path.dirname(os.path.dirname(CHROME))
+os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', BROWSERS)
 RUNS = os.path.join(MAIN_ROOT, '.workspace', 'logs', 'hf05h1')
 VISUAL = os.path.join(RUNS, 'visual-zoom')
 

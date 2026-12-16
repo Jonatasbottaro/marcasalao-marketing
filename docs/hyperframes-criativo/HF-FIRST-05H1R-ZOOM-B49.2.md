@@ -147,3 +147,19 @@ contornada por conta própria.
 - Worktree: `.workspace/worktrees/hf05h1zoom` (branch `fix/hf-first-05h1r-zoom-proof`).
 - Evidências brutas das sondas: `.workspace/tmp/hf05h1zoom/` (local, descartável).
 - Sem push, sem PR, sem merge nesta etapa.
+
+## Retomada e reconciliação (16/12/2026, sessão seguinte)
+
+- A branch foi criada antes da integração da PR #77; a main avançou para
+  `ad0afd96` (merge `32db50d0` + docs). A branch de zoom foi reconciliada com
+  essa main por **merge normal** (conflito único em `ESTADO-ATUAL.md`,
+  resolvido preservando o aviso de zoom BLOCKED e a etapa A–E da main).
+  O diff resultante volta a conter somente a frente de zoom (9 arquivos).
+- Correção de caminho: o acelerador resolvia o Chrome sob a worktree
+  (`<wt>/.workspace/tools/pw-browsers`), inexistente em worktrees; agora cai
+  para o Chrome da raiz principal. Sem isso, o mecanismo nem era tentado.
+- Prova real reexecutada nesta sessão (Chromium via CDP/`SendInput`):
+  `SendInput` retornou **0** e o zoom não mudou; DSF sob Playwright não altera
+  dpr/viewport; Firefox pref não altera ambos. **B49.2 permanece BLOCKED**
+  (exit 2), com a mesma causa medida da rodada anterior.
+- Gate dirigido + contrato de faixas: 75 testes OK nesta árvore reconciliada.
