@@ -88,6 +88,12 @@ Chromium, Firefox e WebKit, servidor local com fila parada:
 
 ## 5. Matriz atualizada
 
+> **Adendo 16/12/2026 (05H.1R zoom):** B49.2 saiu de NOT RUN para **BLOCKED** com
+> causa medida — nenhum mecanismo de zoom real de navegador é aplicável nesta
+> estação. A cobertura não muda (137/142); NOT RUN cai para 3. Ver
+> [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md). O texto abaixo
+> permanece como registro da rodada de 14/12/2026.
+
 B39.3, B43.2, B44.2 e B49.1 passam de NOT RUN a PASS **com a evidência acima**
 (B49.1 = automatizado nos 3 navegadores/9 viewports; físico continua em
 B30.4). Na 05H.1R, B49.1 foi dividido: a varredura por viewport permanece PASS

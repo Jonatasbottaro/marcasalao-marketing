@@ -8,6 +8,17 @@ Atualização HF-FIRST-05H.1 (14/12/2026): somente B39.3, B43.2, B44.2 e B49.1
 reclassificados, com a evidência de navegador descrita no relatório da 05H.1;
 cobertura recalculada ao final.
 
+Atualização HF-FIRST-05H.1R zoom (16/12/2026): B49.2 passa de NOT RUN a **BLOCKED**
+com causa medida — nenhum mecanismo de zoom real de navegador é aplicável nesta
+estação. A cobertura não muda (137/142): BLOCKED não conta como aprovação.
+Ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md).
+
+Revisão de 16/12/2026 (segunda rodada): o gate passou a ter contrato de exit
+codes 0/1/2/3 (PASS/FAIL/BLOCKED/ERROR), varredura por modo com overflow medido
+em cada um, e 26 testes próprios em
+`tools/tests/test_studio_zoom_proof_05h1r.py`. B49.2 **permanece BLOCKED**:
+nenhum estado de zoom foi comprovado, então nada é promovido a PASS.
+
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 
 | ID | Antes (05F) | Agora | Evidência |
@@ -193,7 +204,7 @@ cobertura recalculada ao final.
 | ID | Critério | Estado |
 |---|---|---|
 | B49.1 | Varredura visual por viewport (360–1920 px) nos modos do Studio | PASS (05H.1 automatizado: 9 viewports × 3 navegadores, overflow 0) |
-| B49.2 | Estados de zoom do navegador (100–200%) nos modos do Studio | NOT RUN (05H.1R: zoom não exercitado como eixo separado; emulação de viewport não conta como zoom) |
+| B49.2 | Estados de zoom do navegador (100–200%) nos modos do Studio | BLOCKED (05H.1R zoom: nenhum mecanismo de zoom real aplicável nesta estação — `SendInput` retorna 0, DSF não reflui layout, Firefox não inicia; ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md)) |
 
 ### B50 — Laboratório: candidata A (R1)
 | ID | Critério | Estado |
@@ -226,8 +237,8 @@ cobertura recalculada ao final.
 ## Cobertura
 
 - Herdados da 2.0 (98): PASS 94 · FAIL 1 (B06.3 histórico) · BLOCKED 0 · NOT RUN 3 (B06.2, B24.3, B30.4).
-- Novos desta missão (B36–B54 + B49.2, 44 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit) · NOT RUN 1 (B49.2 zoom, separado na 05H.1R).
-- **Total: 137 PASS / 142 critérios = 96,5%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 4: B06.2, B24.3, B30.4, B49.2). NOT RUN nunca conta como aprovação; nenhum outro critério foi reclassificado.
+- Novos desta missão (B36–B54 + B49.2, 44 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit) · BLOCKED 1 (B49.2 zoom: bloqueio de ambiente medido, não defeito de produto).
+- **Total: 137 PASS / 142 critérios = 96,5%** (FAIL 1 histórico, BLOCKED 1: B49.2, NOT RUN 3: B06.2, B24.3, B30.4). NOT RUN e BLOCKED nunca contam como aprovação; nenhum outro critério foi reclassificado.
 - Técnica (B01–B16 + B25–B29 + B34 = 69): 67/69 = **97,1%**.
 - Operacional (B17–B22 + B30–B33 = 22): 21/22 = **95,5%**.
 - Governança (B23 + B35 = 4): 4/4 = **100%** (com a ressalva de cota do revisor registrada em B23.2).
