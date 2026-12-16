@@ -16,6 +16,22 @@ Bases anteriores deste cabeçalho: `09fda641…` (merge da PR #75, 15/12/2026), 
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-05H.1R — B49.2 zoom real BLOCKED (16/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
+Branch `fix/hf-first-05h1r-zoom-proof` (worktree `.workspace/worktrees/hf05h1zoom`),
+sem push, sem PR e sem merge nesta etapa.
+
+- **B49.2 passa de NOT RUN a BLOCKED** com causa medida: `SendInput` retorna 0
+  (injeção de entrada bloqueada), `--force-device-scale-factor` muda o dpr mas
+  não reflui o layout, a preferência `per_host_zoom_levels` é ignorada e o
+  Firefox não inicia nesta estação. Nenhuma emulação de viewport foi usada como
+  substituto.
+- **Gate permanente:** `tools/ci_studio_hf05h1_zoom_proof.py` — só prossegue com
+  zoom medido; sem zoom aplicável grava `BLOCKED` e sai com código 2.
+- **Cobertura inalterada: 137 PASS / 142 = 96,5%** (FAIL 1 histórico, BLOCKED 1:
+  B49.2, NOT RUN 3: B06.2, B24.3, B30.4). BLOCKED não conta como aprovação.
+
 ## HF-FIRST-05H + 06A e HF-FIRST-05H.1 integradas (14/12/2026)
 
 Relatórios: [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md),
