@@ -110,7 +110,8 @@ navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 
 ### CI no SHA exato
 
-`3cbd7b0a3b76459be3c82324701af0a233a8ce97` (head da branch no push):
+`3cbd7b0a3b76459be3c82324701af0a233a8ce97` e
+`9b3b1fb1689eff8da09c8753639307d209567997` (head da branch):
 
 | Check | Estado |
 |---|---|
@@ -118,7 +119,9 @@ navegadores: chromium 160.0.8195.19 · webkit 27.2 · firefox indisponivel
 | `windows-latest · render real` | completed · **success** |
 
 O check ubuntu é o que prova o F20: antes da correção o módulo não importava em
-Linux. Nenhum check falhou e nenhum foi reexecutado.
+Linux. Nenhum check falhou e nenhum foi reexecutado. O workflow
+`Validar render local de prova` (run 49737330001) levou ~53 min no
+`9b3b1fb1`; o commit seguinte altera apenas documentação, com código idêntico.
 
 `platform/dist` não existe na worktree; o build foi copiado do checkout principal
 (artefato ignorado por `platform/.gitignore`, fora do Git) para que as suítes
