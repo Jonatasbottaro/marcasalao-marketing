@@ -147,7 +147,7 @@ def zoom_applied(before, after, factor):
 
 # ---------------------------------------------------------------- mecanismos
 
-def try_chromium_accelerator(pw, url, factors, sweep=False):
+def _accelerator_once(pw, url, factors, sweep=False):
     """Ctrl+Plus real na janela headed, medido a cada passo.
 
     Com sweep=True, varre os modos do Studio em cada estado de zoom confirmado.
@@ -211,6 +211,20 @@ def try_chromium_accelerator(pw, url, factors, sweep=False):
             proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
     return result
+
+
+def try_chromium_accelerator(pw, url, factors, sweep=False):
+    """Tenta o acelerador ate 2 vezes: a janela pode fechar antes do CDP conectar."""
+    last = None
+    for _ in range(2):
+        result = _accelerator_once(pw, url, factors, sweep)
+        if result['aplicado'] or 'TargetClosedError' not in str(result.get('motivo', '')):
+            return result
+        last = result
+        time.sleep(2)
+    last['motivo'] = ('janela do Chrome fechou antes da conexao CDP em 2 tentativas; '
+                      'entrada do sistema nao pode ser avaliada')
+    return last
 
 
 def _measure_with_args(pw, url, extra):
