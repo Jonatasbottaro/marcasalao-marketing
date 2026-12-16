@@ -156,6 +156,45 @@ class IsolamentoTest(unittest.TestCase):
         self.assertNotIn('AppData', fonte)
 
 
+class ImportacaoTest(unittest.TestCase):
+    """F14: o modulo precisa importar fora do Windows (CI roda ubuntu-latest)."""
+
+    def test_import_nao_depende_de_wintypes_no_topo(self):
+        with open(gate.__file__, encoding='utf-8') as fh:
+            fonte = fh.read()
+        topo = fonte.split('# ---------------------------------------------------------------- SendInput')[0]
+        self.assertNotIn('from ctypes import wintypes', topo)
+        self.assertNotIn('WinDLL', topo)
+
+    def test_simula_plataforma_nao_windows(self):
+        import importlib
+        import subprocess
+        codigo = (
+            "import sys, types\n"
+            "sys.modules['ctypes'] = types.ModuleType('ctypes')\n"
+            "sys.modules['ctypes'].Structure = object\n"
+            "sys.modules['ctypes'].Union = object\n"
+            "sys.modules['ctypes'].POINTER = lambda *a: None\n"
+            "sys.modules['ctypes'].c_ulong = int\n"
+            "sys.modules['ctypes'].byref = lambda *a: None\n"
+            "sys.modules['ctypes'].sizeof = lambda *a: 0\n"
+            "sys.modules['ctypes'].WinDLL = None\n"
+            "sys.modules['ctypes'].WINFUNCTYPE = None\n"
+            "sys.platform = 'linux'\n"
+            "import importlib.util\n"
+            f"spec = importlib.util.spec_from_file_location('gate_linux', {gate.__file__!r})\n"
+            "m = importlib.util.module_from_spec(spec)\n"
+            "spec.loader.exec_module(m)\n"
+            "assert m.send_input(0x11) == 0\n"
+            "assert m.find_hwnd(1) is None\n"
+            "assert m.force_foreground(None)['match'] is False\n"
+            "print('ok')\n"
+        )
+        r = subprocess.run([sys.executable, '-c', codigo], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertIn('ok', r.stdout)
+
+
 class MecanismoTest(unittest.TestCase):
     """A/E: mecanismo nao aplicado e falhas de encerramento."""
 

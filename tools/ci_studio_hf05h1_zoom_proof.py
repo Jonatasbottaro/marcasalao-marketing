@@ -32,8 +32,6 @@ import threading
 import time
 import urllib.request
 
-from ctypes import wintypes
-
 ROOT = os.path.realpath(os.environ.get('ZOOM_PROOF_ROOT')
                         or os.path.join(os.path.dirname(__file__), '..'))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -98,34 +96,44 @@ def browser_version(pw, name):
 
 
 # ---------------------------------------------------------------- SendInput
+#
+# Tudo abaixo depende da API Win32. Em Linux/macOS o modulo precisa importar
+# normalmente (o CI roda ubuntu-latest): ctypes.wintypes usa _type_ = "v", que
+# levanta ValueError fora do Windows, e WinDLL/WINFUNCTYPE nao existem.
 
+wintypes = None
 user32 = kernel32 = None
 if sys.platform == 'win32':
     try:
+        from ctypes import wintypes  # noqa: F401
         user32 = ctypes.WinDLL('user32', use_last_error=True)
         kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
-    except OSError:
+    except (OSError, ValueError, AttributeError):
+        wintypes = None
         user32 = kernel32 = None
+
 VK_CONTROL = 0x11
 VK_OEM_PLUS = 0xBB
 KEYEVENTF_KEYUP = 0x0002
 INPUT_KEYBOARD = 1
 
 
-class KEYBDINPUT(ctypes.Structure):
-    _fields_ = [('wVk', wintypes.WORD), ('wScan', wintypes.WORD), ('dwFlags', wintypes.DWORD),
-                ('time', wintypes.DWORD), ('dwExtraInfo', ctypes.POINTER(ctypes.c_ulong))]
+if wintypes is not None:
+    class KEYBDINPUT(ctypes.Structure):
+        _fields_ = [('wVk', wintypes.WORD), ('wScan', wintypes.WORD), ('dwFlags', wintypes.DWORD),
+                    ('time', wintypes.DWORD), ('dwExtraInfo', ctypes.POINTER(ctypes.c_ulong))]
 
-
-class INPUT(ctypes.Structure):
-    class _U(ctypes.Union):
-        _fields_ = [('ki', KEYBDINPUT)]
-    _anonymous_ = ('u',)
-    _fields_ = [('type', wintypes.DWORD), ('u', _U)]
+    class INPUT(ctypes.Structure):
+        class _U(ctypes.Union):
+            _fields_ = [('ki', KEYBDINPUT)]
+        _anonymous_ = ('u',)
+        _fields_ = [('type', wintypes.DWORD), ('u', _U)]
+else:
+    KEYBDINPUT = INPUT = None
 
 
 def send_input(vk, flags=0):
-    if user32 is None:
+    if user32 is None or INPUT is None:
         return 0
     inp = INPUT(type=INPUT_KEYBOARD)
     inp.ki = KEYBDINPUT(wVk=vk, wScan=0, dwFlags=flags, time=0, dwExtraInfo=None)
@@ -134,7 +142,7 @@ def send_input(vk, flags=0):
 
 def find_hwnd(pid):
     found = []
-    if user32 is None:
+    if user32 is None or wintypes is None:
         return None
 
     @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
