@@ -29,14 +29,22 @@ sem merge nesta etapa.
   não reflui o layout, a preferência `per_host_zoom_levels` é ignorada e o
   Firefox não inicia nesta estação. Nenhuma emulação de viewport foi usada como
   substituto.
-- **Revisão de 16/12/2026 (segunda rodada):** F1–F9 confirmados corrigidos e dez
-  defeitos novos (F10–F19) corrigidos no mesmo escopo — varredura por modo com
+- **Revisão de 16/12/2026 (segunda rodada):** F1–F9 confirmados corrigidos e onze
+  defeitos novos (F10–F20) corrigidos no mesmo escopo — varredura por modo com
   overflow medido em cada um, erros de modo reprovando o agregado, diretório de
   captura criado antes das tentativas, Firefox medido de verdade, importação
   condicional a Windows, contrato de exit codes 0/1/2/3, `reset_report`, porta
   CDP livre, gravação garantida em `ERROR` e bloco `meta` no payload.
-- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 28 testes
-  sem navegador; classificado leve em `run_tests.py` (fast 45, smoke 41).
+- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 40 testes
+  sem navegador (28 na segunda rodada + 12 na revisão independente da PR #78);
+  classificado leve em `run_tests.py` (fast 45, smoke 41).
+- **Revisão independente da PR #78 (16/12/2026):** corrigidos F21–F27 — 100%
+  como estado neutro varrido (antes o gate nunca podia aplicar mecanismo algum),
+  `PLAYWRIGHT_BROWSERS_PATH` apontando para `pw-browsers`, `SendInput` não
+  enviado sem foco confirmado (evita atingir janela do titular), DSF
+  explicitamente inelegível para PASS, falha de importação/servidor como ERROR
+  (exit 3) com JSON, dppx do Firefox relativo à baseline. Prova real reexecutada:
+  Chromium e Firefox iniciam; `SendInput` retorna 0; **B49.2 segue BLOCKED**.
 - **Gate permanente:** `tools/ci_studio_hf05h1_zoom_proof.py` — só prossegue com
   zoom medido; sem zoom aplicável grava `BLOCKED` e sai com código 2.
 - **Cobertura inalterada: 137 PASS / 142 = 96,5%** (FAIL 1 histórico, BLOCKED 1:

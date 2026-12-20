@@ -59,8 +59,8 @@ exit=2
 
 ## Revisão profunda de 16/12/2026 (segunda rodada)
 
-Revisão integral dos três commits e do gate. F1–F9 confirmados corrigidos; dez
-defeitos novos encontrados e corrigidos no mesmo escopo.
+Revisão integral dos três commits e do gate. F1–F9 confirmados corrigidos; onze
+defeitos novos encontrados e corrigidos no mesmo escopo (F10–F20).
 
 | ID | Gravidade | Achado | Correção |
 |---|---|---|---|
@@ -163,3 +163,56 @@ contornada por conta própria.
   dpr/viewport; Firefox pref não altera ambos. **B49.2 permanece BLOCKED**
   (exit 2), com a mesma causa medida da rodada anterior.
 - Gate dirigido + contrato de faixas: 75 testes OK nesta árvore reconciliada.
+
+## Revisão independente da PR #78 (16/12/2026)
+
+Revisão integral do diff (`origin/main..HEAD`, 9 arquivos) e dos consumidores
+do gate. A frente de zoom não remove nem altera a HF-FIRST-06D: relatório,
+`tools/ci_studio_creative_lab_06d.py`, ponte `compose.mjs` e regressões da
+PR #77 seguem idênticos à main. Sete defeitos procedentes foram corrigidos
+nesta branch (F21–F27), todos com teste de regressão:
+
+| ID | Gravidade | Achado | Correção |
+|---|---|---|---|
+| F21 | P1 | O estado **100%** era tratado como "zoom aplicado" (`zoom_applied` exige viewport encolhendo) e `aplicado = all(passos)`. Como 100% faz parte de todos os mecanismos, **nenhum mecanismo podia ser aplicado** e o gate ficava BLOCKED para sempre, mesmo onde o zoom funcionasse. O acelerador ainda pressionava 1× por nível e comparava contra o passo anterior (zoom é absoluto, não multiplicativo). | `neutral_ok`/`state_established`: 100% é estado neutro confirmado (sem encolhimento) e é varrido; acima disso exige dpr×fator e viewport encolhendo. `establish_zoom` faz Ctrl+0 antes de cada nível e Ctrl+Plus até a medição bater contra a baseline. Agregação cobra 100% varrido + 125–200% aplicados. |
+| F22 | P2 | O fallback do Chrome em worktrees gravava `PLAYWRIGHT_BROWSERS_PATH` como `.../chromium-1259` em vez de `.../pw-browsers`; sem a variável externa, Playwright não encontrava Chromium/Firefox e o motivo virava "Firefox não inicia" (falso). | `BROWSERS` passa a ser a pasta que contém `chromium-1259/`. Prova real sem `PLAYWRIGHT_BROWSERS_PATH` externo: Chromium **160.0.8195.19**, Firefox **162.0** e WebKit 27.2 iniciam. |
+| F23 | P2 | Sem foco confirmado no Chrome (`hwnd` ausente ou `match:false`), o `SendInput` era enviado mesmo assim e podia atingir a janela ativa do titular (ex.: Ctrl+Plus no editor/navegador). | `focus_ready`: sem `match:true` a entrada não é enviada; o motivo é gravado e o processo/perfil temporários são encerrados no `finally`. |
+| F24 | P2 | `--force-device-scale-factor` podia, em tese, satisfazer `zoom_applied` se dpr e largura mudassem juntos, virando mecanismo aplicado — DSF não é zoom de página. | DSF fica apenas como diagnóstico (`elegivel:false`, `aplicado:false`); teste simula DSF perfeito (dpr e viewport mudando) e exige que o gate continue sem PASS. |
+| F25 | P2 | `from playwright...`/`import video_studio` ocorriam antes do `try`: ausência virava exit 1 (FAIL) sem JSON, em vez de exit 3 (ERROR). | Importações movidas para dentro do `try`; teste com importação bloqueada e com `make_server` falhando exige exit 3 e `zoom-proof.json` com `status: ERROR`. |
+| F26 | P3 | A matriz dizia "26 testes próprios" enquanto o relatório e a suíte já tinham 28. | Atualizada para o número real (40 após esta revisão). |
+| F27 | P2 | Firefox usava `layout.css.devPixelsPerPx = fator` absoluto; em tela HiDPI (dpr padrão > 1) o alvo ficava errado. | `dppx_for = baseline.dpr × fator`; 100% usa o próprio dpr da baseline. |
+
+### Prova real após as correções (mesma estação, sem `PLAYWRIGHT_BROWSERS_PATH` externo)
+
+```
+exit=2 · status BLOCKED
+[mecanismo] chromium Ctrl+Plus (SendInput): aplicado=False — SendInput retornou 0
+[mecanismo] chromium --force-device-scale-factor: aplicado=False — escala de dispositivo (UI) nao e zoom de pagina
+[mecanismo] firefox layout.css.devPixelsPerPx: aplicado=False — a preferencia nao alterou dpr e viewport CSS juntos
+[B49.2] BLOCKED: nenhum mecanismo de zoom real aplicavel nesta estacao
+```
+
+Medições gravadas em `.workspace/logs/hf05h1/zoom-proof.json`: Chromium com
+foco confirmado (`match:true`) e `SendInput` retornando **0** em todos os
+acionamentos; DSF sob Playwright com dpr ≈ 1.0 e largura 1280 fixa; Firefox
+inicia e mantém dpr 1 / largura 1280 em 100–200%. **B49.2 permanece BLOCKED**
+(exit 2); nenhum estado de zoom real foi comprovado nesta estação.
+
+### Testes desta revisão
+
+- `tools/tests/test_studio_zoom_proof_05h1r.py`: **40 testes** (28 + 12):
+  estado neutro 100%, 125% com 2 acionamentos, `SendInput` bloqueado encerra
+  cedo, 100% neutro varrido + 125–200% aplicados pode passar (dublê), 100%
+  sem varredura não passa, DSF nunca concorre a PASS, foco não confirmado não
+  envia entrada, `BROWSERS` termina em `pw-browsers`, falha de importação e de
+  servidor saem ERROR (3) com JSON.
+- `tools/tests/test_run_tests.py`: 47 testes OK (fast 45, smoke 41 módulos).
+- Smoke: 613 testes · 610 passed · 0 failed · 0 errors · 3 skipped (41 módulos).
+- Fast: 682 testes · 679 passed · 0 failed · 0 errors · 3 skipped (45 módulos, 822,5 s).
+- `workspace_doctor.py --check`: OK (85 avisos preexistentes de mídia/arquivo
+  não rastreado; 0 erros).
+- Primeira rodada do smoke nesta revisão: 1 erro **ambiental** causado por
+  `STUDIO_AI_POLICY=stub-only` imposto por engano no comando (o teste
+  `test_17c_key_formats_and_google_headers` valida chave/headers de Google e
+  bloqueia endpoint externo); reexecutado sem a variável, passa isolado e na
+  suíte completa. Não é defeito do código da branch.

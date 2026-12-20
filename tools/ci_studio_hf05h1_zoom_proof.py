@@ -63,10 +63,12 @@ def principal_root(start):
 
 MAIN_ROOT = principal_root(ROOT)
 if not os.path.isfile(CHROME):
-    _main_chrome = os.path.join(MAIN_ROOT, '.workspace', 'tools', 'pw-browsers', 'chromium-1259', 'chrome-win64', 'chrome.exe')
+    _main_browsers = os.path.join(MAIN_ROOT, '.workspace', 'tools', 'pw-browsers')
+    _main_chrome = os.path.join(_main_browsers, 'chromium-1259', 'chrome-win64', 'chrome.exe')
     if os.path.isfile(_main_chrome):
         CHROME = _main_chrome
-        BROWSERS = os.path.dirname(os.path.dirname(CHROME))
+        # PLAYWRIGHT_BROWSERS_PATH e o diretorio que CONTEM chromium-1259/.
+        BROWSERS = _main_browsers
 os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', BROWSERS)
 RUNS = os.path.join(MAIN_ROOT, '.workspace', 'logs', 'hf05h1')
 VISUAL = os.path.join(RUNS, 'visual-zoom')
@@ -119,6 +121,7 @@ if sys.platform == 'win32':
         user32 = kernel32 = None
 
 VK_CONTROL = 0x11
+VK_0 = 0x30
 VK_OEM_PLUS = 0xBB
 KEYEVENTF_KEYUP = 0x0002
 INPUT_KEYBOARD = 1
@@ -199,12 +202,60 @@ def zoom_applied(before, after, factor):
     return dpr_ok and width_ok
 
 
+def neutral_ok(before, after):
+    """100% e estado neutro: nada muda. Nao e "zoom aplicado"."""
+    return (abs(after['dpr'] - before['dpr']) < 0.02
+            and after['innerWidth'] >= before['innerWidth'] * 0.98)
+
+
+def state_established(baseline, after, factor):
+    """Estado exigido: 100% neutro confirmado; acima disso, zoom real medido.
+
+    Tratar 100% como "zoom aplicado" era impossivel por definicao e mantinha o
+    gate permanentemente BLOCKED mesmo numa estacao onde o zoom funcionasse.
+    """
+    if factor <= 1.0:
+        return neutral_ok(baseline, after)
+    return zoom_applied(baseline, after, factor)
+
+
+def focus_ready(foco):
+    """Sem foco confirmado na janela do Chrome, nao enviar entrada do sistema."""
+    return bool(foco and foco.get('match'))
+
+
+def establish_zoom(send_reset, send_in, measure_fn, baseline, factor, wait, max_presses=10):
+    """Leva o navegador ao estado `factor` e confirma por medicao.
+
+    Ctrl+0 antes de cada nivel (100% absoluto) e Ctrl+Plus ate o dpr bater no
+    alvo. Niveis de zoom sao absolutos, nao incrementos multiplicativos: por
+    isso a comparacao e contra a baseline, nao contra o passo anterior.
+    """
+    ret = send_reset()
+    wait()
+    after = measure_fn()
+    if factor <= 1.0:
+        return after, 0, neutral_ok(baseline, after), ret
+    for presses in range(1, max_presses + 1):
+        ret = send_in()
+        wait()
+        after = measure_fn()
+        if zoom_applied(baseline, after, factor):
+            return after, presses, True, ret
+        if ret == 0:
+            # SendInput bloqueado: repetir acionamentos nao muda nada.
+            return after, presses, False, 0
+    return after, max_presses, False, ret
+
+
 # ---------------------------------------------------------------- mecanismos
 
 def _accelerator_once(pw, url, factors, sweep=False):
     """Ctrl+Plus real na janela headed, medido a cada passo.
 
-    Com sweep=True, varre os modos do Studio em cada estado de zoom confirmado.
+    O nivel e absoluto: Ctrl+0 antes de cada estado e Ctrl+Plus ate a medicao
+    bater no alvo. 100% e estado neutro confirmado, nao "zoom aplicado".
+    Com sweep=True, varre os modos do Studio em cada estado confirmado.
     """
     result = {'mecanismo': 'chromium Ctrl+Plus (SendInput)', 'aplicado': False, 'passos': []}
     if not os.path.isfile(CHROME):
@@ -213,11 +264,13 @@ def _accelerator_once(pw, url, factors, sweep=False):
     profile = os.path.join(MAIN_ROOT, '.workspace', 'tmp', f'zoom-proof-{os.getpid()}')
     shutil.rmtree(profile, ignore_errors=True)
     cdp_port = free_port()
-    proc = subprocess.Popen([CHROME, f'--user-data-dir={profile}', f'--remote-debugging-port={cdp_port}',
-                             '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
-                             '--window-size=1440,900', '--window-position=40,40', url],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = None
+    browser = None
     try:
+        proc = subprocess.Popen([CHROME, f'--user-data-dir={profile}', f'--remote-debugging-port={cdp_port}',
+                                 '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+                                 '--window-size=1440,900', '--window-position=40,40', url],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         end = time.time() + 40
         while time.time() < end:
             try:
@@ -234,35 +287,62 @@ def _accelerator_once(pw, url, factors, sweep=False):
         page.goto(url, wait_until='load')
         page.wait_for_timeout(1200)
         hwnd = find_hwnd(proc.pid)
-        result['foco'] = force_foreground(hwnd) if hwnd else {'erro': 'hwnd ausente'}
-        before = measure(page)
-        result['antes'] = before
-        for factor in factors:
+        foco = force_foreground(hwnd) if hwnd else {'erro': 'hwnd ausente'}
+        result['foco'] = foco
+        if not focus_ready(foco):
+            # Sem foco confirmado, SendInput iria para a janela ativa do titular.
+            result['motivo'] = ('janela do Chrome sem foco confirmado; SendInput nao enviado '
+                                'para nao afetar outra janela')
+            return result
+
+        def send_reset():
+            ret = send_input(VK_CONTROL)
+            send_input(VK_0)
+            send_input(VK_0, KEYEVENTF_KEYUP)
+            send_input(VK_CONTROL, KEYEVENTF_KEYUP)
+            return ret
+
+        def send_in():
             ret = send_input(VK_CONTROL)
             send_input(VK_OEM_PLUS)
             send_input(VK_OEM_PLUS, KEYEVENTF_KEYUP)
             send_input(VK_CONTROL, KEYEVENTF_KEYUP)
-            page.wait_for_timeout(700)
-            after = measure(page)
-            step = {'zoom': factor, 'sendInput': ret, 'depois': after,
-                    'aplicado': zoom_applied(before, after, factor)}
-            if sweep and step['aplicado']:
+            return ret
+
+        baseline = measure(page)
+        result['antes'] = baseline
+        for factor in factors:
+            after, presses, ok, ret = establish_zoom(
+                send_reset, send_in, lambda: measure(page), baseline, factor,
+                lambda: page.wait_for_timeout(700))
+            step = {'zoom': factor, 'presses': presses, 'sendInput': ret,
+                    'depois': after, 'aplicado': ok}
+            if sweep and ok:
                 step['modos'] = sweep_modes(page, 'chromium', factor)
             result['passos'].append(step)
-            before = after
-        result['aplicado'] = bool(result['passos']) and all(s['aplicado'] for s in result['passos'])
+        # Basta um nivel >100% confirmado para o mecanismo "funcionar"; a
+        # agregacao cobra todos os niveis e a varredura de cada um.
+        result['aplicado'] = any(s['aplicado'] for s in result['passos'] if s['zoom'] > 1.0)
         if not result['aplicado']:
-            result['motivo'] = ('SendInput retornou 0 e o zoom nao mudou: injecao de entrada do '
-                                'sistema bloqueada nesta sessao')
-        browser.close()
+            if result['passos'] and all(s.get('sendInput') == 0 for s in result['passos']):
+                result['motivo'] = ('SendInput retornou 0 e o zoom nao mudou: injecao de entrada do '
+                                    'sistema bloqueada nesta sessao')
+            else:
+                result['motivo'] = 'zoom nao mudou apos os acionamentos medidos'
     except Exception as exc:
         result['motivo'] = f'{type(exc).__name__}: {str(exc)[:200]}'
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=15)
-        except Exception:
-            proc.kill()
+        if browser is not None:
+            try:
+                browser.close()
+            except Exception:
+                pass
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=15)
+            except Exception:
+                proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
     return result
 
@@ -298,33 +378,47 @@ def _measure_with_args(pw, url, extra):
 
 
 def try_chromium_dsf(pw, url, factors):
-    """--force-device-scale-factor: escala de dispositivo, nao zoom de pagina."""
-    result = {'mecanismo': 'chromium --force-device-scale-factor', 'aplicado': False, 'passos': []}
+    """--force-device-scale-factor: escala de dispositivo, NAO zoom de pagina.
+
+    Fica como diagnostico e nunca concorre a PASS, mesmo que dpr e viewport
+    mudem juntos: o criterio B49.2 e zoom de pagina, nao escala de UI.
+    """
+    result = {'mecanismo': 'chromium --force-device-scale-factor', 'aplicado': False,
+              'elegivel': False, 'passos': []}
     try:
         baseline = _measure_with_args(pw, url, [])
         result['antes'] = baseline
         for factor in factors:
+            if factor <= 1.0:
+                continue
             after = _measure_with_args(pw, url, [f'--force-device-scale-factor={factor}'])
             result['passos'].append({'zoom': factor, 'depois': after,
-                                     'aplicado': zoom_applied(baseline, after, factor)})
-        result['aplicado'] = bool(result['passos']) and all(s['aplicado'] for s in result['passos'])
-        if not result['aplicado']:
-            result['motivo'] = ('sob Playwright o dpr nao muda (metricas fixadas por CDP); fora do '
-                                'Playwright o dpr muda mas o layout nao reflui')
+                                     'medidoComoZoom': zoom_applied(baseline, after, factor)})
+        result['motivo'] = ('escala de dispositivo (UI) nao e zoom de pagina; '
+                            'nao concorre a PASS')
     except Exception as exc:
         result['motivo'] = f'{type(exc).__name__}: {str(exc)[:200]}'
     return result
 
 
-def try_firefox_dppx(pw, url, factors):
+def dppx_for(baseline_dpr, factor):
+    """dppx absoluto que corresponde a `factor` relativo ao dpr da baseline.
+
+    layout.css.devPixelsPerPx e absoluto: usar o fator cru falha em tela
+    HiDPI, onde o dpr padrao ja e maior que 1.
+    """
+    return round(baseline_dpr * factor, 4)
+
+
+def try_firefox_dppx(pw, url, factors, sweep=False):
     """layout.css.devPixelsPerPx: zoom completo nativo do Firefox.
 
-    Mede baseline sem a preferencia e cada fator com ela; so declara aplicado
-    quando a medicao confirma. Se o Firefox nao iniciar, registra o motivo real.
+    Mede a baseline sem a preferencia e cada estado com ela; so declara o
+    estado quando a medicao confirma. 100% e o proprio dpr da baseline.
     """
     result = {'mecanismo': 'firefox layout.css.devPixelsPerPx', 'aplicado': False, 'passos': []}
 
-    def measure_with(pref):
+    def visit(pref, factor=None, do_sweep=False):
         kwargs = {'timeout': 45000}
         if pref is not None:
             kwargs['firefox_user_prefs'] = {'layout.css.devPixelsPerPx': str(pref)}
@@ -334,18 +428,25 @@ def try_firefox_dppx(pw, url, factors):
             page = ctx.new_page()
             page.goto(url, wait_until='load')
             page.wait_for_timeout(600)
-            return measure(page)
+            after = measure(page)
+            modos = None
+            if do_sweep and state_established(result['antes'], after, factor):
+                modos = sweep_modes(page, 'firefox', factor)
+            return after, modos
         finally:
             b.close()
 
     try:
-        baseline = measure_with(None)
-        result['antes'] = baseline
+        result['antes'], _ = visit(None)
         for factor in factors:
-            after = measure_with(factor)
-            result['passos'].append({'zoom': factor, 'depois': after,
-                                     'aplicado': zoom_applied(baseline, after, factor)})
-        result['aplicado'] = bool(result['passos']) and all(s['aplicado'] for s in result['passos'])
+            pref = dppx_for(result['antes']['dpr'], factor)
+            after, modos = visit(pref, factor, sweep)
+            step = {'zoom': factor, 'dppx': pref, 'depois': after,
+                    'aplicado': state_established(result['antes'], after, factor)}
+            if modos is not None:
+                step['modos'] = modos
+            result['passos'].append(step)
+        result['aplicado'] = any(s['aplicado'] for s in result['passos'] if s['zoom'] > 1.0)
         if not result['aplicado']:
             result['motivo'] = 'a preferencia nao alterou dpr e viewport CSS juntos'
     except Exception as exc:
@@ -422,9 +523,6 @@ def aggregate_status(attempts, factors):
 
 
 def main(port, factors):
-    from playwright.sync_api import sync_playwright
-    import video_studio
-
     reset_report()
     os.makedirs(RUNS, exist_ok=True)
     os.makedirs(VISUAL, exist_ok=True)
@@ -436,6 +534,10 @@ def main(port, factors):
             'navegadores': {}}
     httpd = studio = None
     try:
+        # Importacao dentro do try: ausencia de Playwright/Studio vira ERROR
+        # (codigo 3) com JSON gravado, nunca FAIL (1) sem evidencia.
+        from playwright.sync_api import sync_playwright
+        import video_studio
         httpd, studio = video_studio.make_server(ROOT, port, auto_start_queue=False)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         try:
@@ -460,7 +562,7 @@ def main(port, factors):
             attempts = [
                 try_chromium_accelerator(pw, base + '/', factors, sweep=True),
                 try_chromium_dsf(pw, base + '/', factors),
-                try_firefox_dppx(pw, base + '/', factors),
+                try_firefox_dppx(pw, base + '/', factors, sweep=True),
             ]
             for attempt in attempts:
                 note('mecanismo', f"{attempt['mecanismo']}: aplicado={attempt['aplicado']} "

@@ -5,8 +5,12 @@ controlados. A prova real de zoom continua em
 tools/ci_studio_hf05h1_zoom_proof.py, executada separadamente.
 """
 
+import builtins
+import json
 import os
 import sys
+import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -121,6 +125,19 @@ class AgregacaoTest(unittest.TestCase):
         status, _, _ = gate.aggregate_status([ruim, bom], FATORES)
         self.assertEqual(status, 'FAIL')
 
+    def test_100_neutro_varrido_e_125_a_200_aplicados_pode_passar(self):
+        passos = [passo(1.0, modo())] + [passo(f, modo()) for f in FATORES if f > 1.0]
+        status, metrics, _ = gate.aggregate_status([mecanismo(passos)], FATORES)
+        self.assertEqual(status, 'PASS')
+        self.assertIn('100%', metrics)
+        self.assertEqual(len(metrics), len(FATORES))
+
+    def test_100_sem_varredura_nao_e_pass(self):
+        passos = [passo(f, modo()) for f in FATORES if f > 1.0]
+        status, _, detail = gate.aggregate_status([mecanismo(passos)], FATORES)
+        self.assertEqual(status, 'BLOCKED')
+        self.assertIn('100%', detail)
+
 
 class ExitCodeTest(unittest.TestCase):
     """F: exit code coerente com cada estado."""
@@ -193,6 +210,183 @@ class ImportacaoTest(unittest.TestCase):
         r = subprocess.run([sys.executable, '-c', codigo], capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stderr[-800:])
         self.assertIn('ok', r.stdout)
+
+
+class EstadoNeutroTest(unittest.TestCase):
+    """G: 100% e estado neutro confirmado, nao "zoom aplicado"."""
+
+    def test_100_neutro_nao_conta_como_zoom(self):
+        base = {'dpr': 1.0, 'innerWidth': 1440}
+        self.assertTrue(gate.neutral_ok(base, dict(base)))
+        self.assertTrue(gate.state_established(base, dict(base), 1.0))
+        self.assertFalse(gate.state_established(base, {'dpr': 1.25, 'innerWidth': 1152}, 1.0))
+
+    def test_125_exige_dpr_e_viewport_juntos(self):
+        base = {'dpr': 1.0, 'innerWidth': 1440}
+        self.assertTrue(gate.state_established(base, {'dpr': 1.25, 'innerWidth': 1152}, 1.25))
+        self.assertFalse(gate.state_established(base, {'dpr': 1.0, 'innerWidth': 1152}, 1.25))
+        self.assertFalse(gate.state_established(base, {'dpr': 1.25, 'innerWidth': 1440}, 1.25))
+
+    def test_125_pressiona_duas_vezes_e_mede_contra_a_baseline(self):
+        niveis = [1.1, 1.25, 1.5, 1.75, 2.0]
+        estado = {'n': 0}
+        base = {'dpr': 1.0, 'innerWidth': 1440}
+
+        def reset():
+            estado['n'] = 0
+            return 1
+
+        def zoom_in():
+            estado['n'] = min(estado['n'] + 1, len(niveis))
+            return 1
+
+        def medir():
+            nivel = 1.0 if estado['n'] == 0 else niveis[estado['n'] - 1]
+            return {'dpr': nivel, 'innerWidth': 1440 / nivel}
+
+        after, presses, ok, _ = gate.establish_zoom(reset, zoom_in, medir, base, 1.25, lambda: None)
+        self.assertTrue(ok)
+        self.assertEqual(presses, 2)
+        self.assertAlmostEqual(after['dpr'], 1.25)
+
+    def test_send_input_bloqueado_nao_estabelece_estado(self):
+        base = {'dpr': 1.0, 'innerWidth': 1440}
+        after, presses, ok, ret = gate.establish_zoom(
+            lambda: 0, lambda: 0, lambda: dict(base), base, 1.25, lambda: None)
+        self.assertFalse(ok)
+        self.assertEqual(presses, 1)
+        self.assertEqual(ret, 0)
+        self.assertEqual(after, base)
+
+    def test_100_sem_mudanca_estabelece_neutro_sem_pressionar(self):
+        base = {'dpr': 1.0, 'innerWidth': 1440}
+        after, presses, ok, _ = gate.establish_zoom(
+            lambda: 1, lambda: 1, lambda: dict(base), base, 1.0, lambda: None)
+        self.assertTrue(ok)
+        self.assertEqual(presses, 0)
+
+
+class DsfNaoEZoomTest(unittest.TestCase):
+    """H: DSF nao pode virar PASS mesmo mudando dpr e viewport juntos."""
+
+    def test_dsf_nunca_concorre_a_pass(self):
+        class Page:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def goto(self, *args, **kwargs):
+                pass
+
+            def wait_for_timeout(self, *args, **kwargs):
+                pass
+
+            def evaluate(self, *args, **kwargs):
+                return self.metrics
+
+        class Ctx:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def new_page(self):
+                return Page(self.metrics)
+
+        class Browser:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def new_context(self, viewport=None):
+                return Ctx(self.metrics)
+
+            def close(self):
+                pass
+
+        class Chromium:
+            @staticmethod
+            def launch(args=None):
+                factor = 1.0
+                for arg in args or []:
+                    if arg.startswith('--force-device-scale-factor='):
+                        factor = float(arg.split('=', 1)[1])
+                return Browser({'dpr': factor, 'innerWidth': 1440 / factor,
+                                'innerHeight': 900 / factor, 'docClientW': 1440 / factor})
+
+        class PW:
+            chromium = Chromium()
+
+        resultado = gate.try_chromium_dsf(PW, 'http://x/', FATORES)
+        self.assertFalse(resultado['aplicado'])
+        self.assertTrue(resultado['passos'])
+        self.assertTrue(any(p['medidoComoZoom'] for p in resultado['passos']))
+
+
+class FocoSeguroTest(unittest.TestCase):
+    """I: sem foco confirmado, nao injetar entrada na janela ativa do titular."""
+
+    def test_foco_nao_confirmado_nao_envia_entrada(self):
+        self.assertFalse(gate.focus_ready(None))
+        self.assertFalse(gate.focus_ready({'erro': 'hwnd ausente'}))
+        self.assertFalse(gate.focus_ready({'match': False}))
+        self.assertTrue(gate.focus_ready({'match': True}))
+
+
+class CaminhoBrowsersTest(unittest.TestCase):
+    """J: PLAYWRIGHT_BROWSERS_PATH aponta para o diretorio que contem os builds."""
+
+    def test_browsers_termina_em_pw_browsers(self):
+        self.assertEqual(os.path.basename(os.path.normpath(gate.BROWSERS)), 'pw-browsers')
+
+
+class MainErrorTest(unittest.TestCase):
+    """K: falha de importacao/servidor vira ERROR (3), com JSON gravado."""
+
+    def _tmp(self):
+        base = os.path.join(gate.MAIN_ROOT, '.workspace', 'tmp')
+        os.makedirs(base, exist_ok=True)
+        return tempfile.TemporaryDirectory(dir=base)
+
+    def test_falha_de_importacao_sai_error(self):
+        with self._tmp() as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            try:
+                real_import = builtins.__import__
+
+                def fake_import(name, *args, **kwargs):
+                    if name == 'playwright' or name.startswith('playwright.'):
+                        raise ImportError('playwright ausente')
+                    return real_import(name, *args, **kwargs)
+
+                with mock.patch('builtins.__import__', side_effect=fake_import):
+                    code = gate.main(1, [1.0])
+                self.assertEqual(code, gate.EXIT['ERROR'])
+                with open(os.path.join(tmp, 'zoom-proof.json'), encoding='utf-8') as fh:
+                    payload = json.load(fh)
+                self.assertEqual(payload['status'], 'ERROR')
+                self.assertEqual(payload['exit'], gate.EXIT['ERROR'])
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+    def test_falha_do_servidor_sai_error(self):
+        with self._tmp() as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            fake_vs = types.ModuleType('video_studio')
+
+            def boom(*args, **kwargs):
+                raise RuntimeError('servidor nao subiu')
+
+            fake_vs.make_server = boom
+            fake_pw = types.ModuleType('playwright')
+            fake_sync = types.ModuleType('playwright.sync_api')
+            fake_sync.sync_playwright = lambda: None
+            try:
+                with mock.patch.dict(sys.modules, {'video_studio': fake_vs,
+                                                   'playwright': fake_pw,
+                                                   'playwright.sync_api': fake_sync}):
+                    code = gate.main(1, [1.0])
+                self.assertEqual(code, gate.EXIT['ERROR'])
+            finally:
+                gate.RUNS, gate.VISUAL = old
 
 
 class MecanismoTest(unittest.TestCase):

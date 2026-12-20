@@ -15,9 +15,17 @@ Ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md).
 
 Revisão de 16/12/2026 (segunda rodada): o gate passou a ter contrato de exit
 codes 0/1/2/3 (PASS/FAIL/BLOCKED/ERROR), varredura por modo com overflow medido
-em cada um, e 26 testes próprios em
-`tools/tests/test_studio_zoom_proof_05h1r.py`. B49.2 **permanece BLOCKED**:
-nenhum estado de zoom foi comprovado, então nada é promovido a PASS.
+em cada um, e testes próprios em `tools/tests/test_studio_zoom_proof_05h1r.py`.
+B49.2 **permanece BLOCKED**: nenhum estado de zoom foi comprovado, então nada é
+promovido a PASS.
+
+Revisão independente da PR #78 (16/12/2026): corrigido o tratamento do estado
+100% (estado neutro confirmado e varrido, não "zoom aplicado"), o caminho de
+`PLAYWRIGHT_BROWSERS_PATH` em worktrees, o envio de `SendInput` sem foco
+confirmado, a inelegibilidade explícita do DSF, o exit 3 em falha de importação
+e o dppx relativo à baseline no Firefox. A suíte do gate passa a **40 testes**.
+A prova real nesta estação continua **BLOCKED** (exit 2): `SendInput` retorna 0,
+DSF não é zoom de página e o Firefox inicia mas ignora a preferência de zoom.
 
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 
