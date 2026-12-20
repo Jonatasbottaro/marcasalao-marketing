@@ -23,9 +23,17 @@ Revisão independente da PR #78 (16/12/2026): corrigido o tratamento do estado
 100% (estado neutro confirmado e varrido, não "zoom aplicado"), o caminho de
 `PLAYWRIGHT_BROWSERS_PATH` em worktrees, o envio de `SendInput` sem foco
 confirmado, a inelegibilidade explícita do DSF, o exit 3 em falha de importação
-e o dppx relativo à baseline no Firefox. A suíte do gate passa a **40 testes**.
+e o dppx relativo à baseline no Firefox. A suíte do gate passa a **48 testes**.
 A prova real nesta estação continua **BLOCKED** (exit 2): `SendInput` retorna 0,
 DSF não é zoom de página e o Firefox inicia mas ignora a preferência de zoom.
+
+Revisão final (16/12/2026): `layout.css.devPixelsPerPx` passou a **diagnóstico**.
+A documentação do Firefox separa escala de DPI (pref, afeta chrome e conteúdo)
+de zoom de página (`ZoomManager.setZoomForBrowser`); a preferência não demonstra
+o zoom exigido por B49.2 e, nesta estação, sequer altera dpr/viewport. O
+agregado ignora mecanismo com `elegivel: false` mesmo se ele se declarar
+aplicado, e a suíte passou a cobrir o caminho positivo completo (PASS com exit 0
+por dublês) e resultado antigo de execução interrompida.
 
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 

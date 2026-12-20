@@ -35,9 +35,17 @@ sem merge nesta etapa.
   captura criado antes das tentativas, Firefox medido de verdade, importação
   condicional a Windows, contrato de exit codes 0/1/2/3, `reset_report`, porta
   CDP livre, gravação garantida em `ERROR` e bloco `meta` no payload.
-- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 40 testes
-  sem navegador (28 na segunda rodada + 12 na revisão independente da PR #78);
-  classificado leve em `run_tests.py` (fast 45, smoke 41).
+- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 48 testes
+  sem navegador (28 na segunda rodada + 12 na revisão independente da PR #78 + 8
+  na revisão final); classificado leve em `run_tests.py` (fast 45, smoke 41).
+- **Revisão final da PR #78 (16/12/2026):** `layout.css.devPixelsPerPx` rebaixado
+  a diagnóstico — a documentação do Firefox o classifica como escala de DPI
+  global, não zoom de página, e a preferência não demonstrou equivalência ao
+  critério B49.2 (nesta estação nem altera dpr/viewport). O agregado passou a
+  ignorar estruturalmente mecanismo `elegivel: false`; resultado anterior é
+  apagado antes de medir (execução interrompida não deixa PASS antigo); testes
+  cobrem o caminho positivo completo (PASS/exit 0 por dublês), resultado antigo,
+  foco perdido e falha ao gravar a evidência. **B49.2 segue BLOCKED.**
 - **Revisão independente da PR #78 (16/12/2026):** corrigidos F21–F27 — 100%
   como estado neutro varrido (antes o gate nunca podia aplicar mecanismo algum),
   `PLAYWRIGHT_BROWSERS_PATH` apontando para `pw-browsers`, `SendInput` não

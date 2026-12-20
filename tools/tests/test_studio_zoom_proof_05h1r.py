@@ -328,6 +328,17 @@ class FocoSeguroTest(unittest.TestCase):
         self.assertFalse(gate.focus_ready({'match': False}))
         self.assertTrue(gate.focus_ready({'match': True}))
 
+    def test_foreground_matches_exige_a_janela_alvo(self):
+        class U:
+            def GetForegroundWindow(self):
+                return 77
+
+        with mock.patch.object(gate, 'user32', U()):
+            self.assertTrue(gate.foreground_matches(77))
+            self.assertFalse(gate.foreground_matches(88))
+        with mock.patch.object(gate, 'user32', None):
+            self.assertFalse(gate.foreground_matches(77))
+
 
 class CaminhoBrowsersTest(unittest.TestCase):
     """J: PLAYWRIGHT_BROWSERS_PATH aponta para o diretorio que contem os builds."""
@@ -463,6 +474,244 @@ class MecanismoTest(unittest.TestCase):
         resultado = gate.try_firefox_dppx(PW, 'http://x/', FATORES)
         self.assertFalse(resultado['aplicado'])
         self.assertIn('Firefox nao inicia', resultado['motivo'])
+
+
+class FirefoxNaoEZoomTest(unittest.TestCase):
+    """devPixelsPerPx e escala de DPI, nao zoom de pagina: nunca concorre a PASS."""
+
+    def test_preferencia_perfeita_ainda_nao_e_pass(self):
+        class Page:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def goto(self, *args, **kwargs):
+                pass
+
+            def wait_for_timeout(self, *args, **kwargs):
+                pass
+
+            def evaluate(self, *args, **kwargs):
+                return self.metrics
+
+        class Ctx:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def new_page(self):
+                return Page(self.metrics)
+
+        class Browser:
+            def __init__(self, metrics):
+                self.metrics = metrics
+
+            def new_context(self, viewport=None):
+                return Ctx(self.metrics)
+
+            def close(self):
+                pass
+
+        class Firefox:
+            @staticmethod
+            def launch(**kwargs):
+                prefs = kwargs.get('firefox_user_prefs') or {}
+                pref = float(prefs.get('layout.css.devPixelsPerPx', 1.0))
+                return Browser({'dpr': pref, 'innerWidth': 1440 / pref,
+                                'innerHeight': 900 / pref, 'docClientW': 1440 / pref})
+
+        class PW:
+            firefox = Firefox()
+
+        resultado = gate.try_firefox_dppx(PW, 'http://x/', FATORES)
+        self.assertFalse(resultado['aplicado'])
+        self.assertFalse(resultado['elegivel'])
+        self.assertTrue(any(p['medidoComoZoom'] for p in resultado['passos'] if p['zoom'] > 1.0))
+        self.assertIn('escala de DPI', resultado['motivo'])
+        status, _, _ = gate.aggregate_status([resultado], FATORES)
+        self.assertNotEqual(status, 'PASS')
+
+
+class ElegibilidadeTest(unittest.TestCase):
+    """Mecanismo inelegivel nao concorre a PASS nem declarando-se aplicado."""
+
+    def test_mecanismo_inelegivel_e_ignorado_mesmo_aplicado(self):
+        passos = [passo(f, modo()) for f in FATORES]
+        ruim = {'mecanismo': 'escala', 'aplicado': True, 'elegivel': False, 'passos': passos}
+        status, metrics, _ = gate.aggregate_status([ruim], FATORES)
+        self.assertEqual(status, 'BLOCKED')
+        self.assertEqual(metrics, {})
+
+
+class MainPassTest(unittest.TestCase):
+    """Caminho positivo controlado: sequencia valida completa -> PASS e exit 0."""
+
+    def test_sequencia_valida_completa_sai_pass(self):
+        base = os.path.join(gate.MAIN_ROOT, '.workspace', 'tmp')
+        os.makedirs(base, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            passos = [passo(1.0, modo())] + [passo(f, modo()) for f in FATORES if f > 1.0]
+            acelerador = {'mecanismo': 'chromium Ctrl+Plus (SendInput)',
+                          'aplicado': True, 'passos': passos}
+            dsf = {'mecanismo': 'chromium --force-device-scale-factor',
+                   'aplicado': False, 'elegivel': False, 'passos': []}
+            ff = {'mecanismo': 'firefox layout.css.devPixelsPerPx',
+                  'aplicado': False, 'elegivel': False, 'passos': []}
+
+            class Navegador:
+                version = '0.0-teste'
+
+                def close(self):
+                    pass
+
+            class Tipo:
+                @staticmethod
+                def launch(args=None, **kwargs):
+                    return Navegador()
+
+            class PW:
+                chromium = Tipo()
+                firefox = Tipo()
+                webkit = Tipo()
+
+            class Sync:
+                def __enter__(self):
+                    return PW()
+
+                def __exit__(self, *args):
+                    return False
+
+            class Httpd:
+                def serve_forever(self):
+                    return None
+
+                def shutdown(self):
+                    pass
+
+                def server_close(self):
+                    pass
+
+            class Studio:
+                def create_project(self, *args, **kwargs):
+                    return None
+
+                def create_work(self, *args, **kwargs):
+                    return None
+
+                def close(self):
+                    pass
+
+            fake_vs = types.ModuleType('video_studio')
+            fake_vs.make_server = lambda *a, **k: (Httpd(), Studio())
+            fake_pw = types.ModuleType('playwright')
+            fake_sync = types.ModuleType('playwright.sync_api')
+            fake_sync.sync_playwright = lambda: Sync()
+            try:
+                with mock.patch.dict(sys.modules, {'video_studio': fake_vs,
+                                                   'playwright': fake_pw,
+                                                   'playwright.sync_api': fake_sync}), \
+                        mock.patch.object(gate, 'try_chromium_accelerator', return_value=acelerador), \
+                        mock.patch.object(gate, 'try_chromium_dsf', return_value=dsf), \
+                        mock.patch.object(gate, 'try_firefox_dppx', return_value=ff), \
+                        mock.patch.object(gate.shutil, 'rmtree'):
+                    code = gate.main(1, FATORES)
+                self.assertEqual(code, gate.EXIT['PASS'])
+                with open(os.path.join(tmp, 'zoom-proof.json'), encoding='utf-8') as fh:
+                    payload = json.load(fh)
+                self.assertEqual(payload['status'], 'PASS')
+                self.assertEqual(payload['exit'], 0)
+                self.assertEqual(len(payload['metricas']), len(FATORES))
+                self.assertTrue(payload['meta']['runId'])
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+
+class ResultadoAntigoTest(unittest.TestCase):
+    """Resultado de execucao anterior nao sobrevive como se fosse o atual."""
+
+    def _tmp(self):
+        base = os.path.join(gate.MAIN_ROOT, '.workspace', 'tmp')
+        os.makedirs(base, exist_ok=True)
+        return tempfile.TemporaryDirectory(dir=base)
+
+    def test_resultado_anterior_e_removido_antes_de_medir(self):
+        with self._tmp() as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            try:
+                caminho = os.path.join(tmp, 'zoom-proof.json')
+                with open(caminho, 'w', encoding='utf-8') as fh:
+                    json.dump({'status': 'PASS', 'exit': 0}, fh)
+                gate.clear_previous_result()
+                self.assertFalse(os.path.exists(caminho))
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+    def test_diretorio_de_saida_invalido_sai_error(self):
+        with self._tmp() as tmp:
+            bloqueio = os.path.join(tmp, 'arquivo')
+            with open(bloqueio, 'w', encoding='utf-8') as fh:
+                fh.write('x')
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = os.path.join(bloqueio, 'sub'), os.path.join(bloqueio, 'vis')
+            try:
+                code = gate.main(1, [1.0])
+                self.assertEqual(code, gate.EXIT['ERROR'])
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+    def test_execucao_interrompida_nao_deixa_pass_antigo(self):
+        with self._tmp() as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            try:
+                caminho = os.path.join(tmp, 'zoom-proof.json')
+                with open(caminho, 'w', encoding='utf-8') as fh:
+                    json.dump({'status': 'PASS', 'exit': 0}, fh)
+                fake_vs = types.ModuleType('video_studio')
+
+                def boom(*args, **kwargs):
+                    raise KeyboardInterrupt()
+
+                fake_vs.make_server = boom
+                fake_pw = types.ModuleType('playwright')
+                fake_sync = types.ModuleType('playwright.sync_api')
+                fake_sync.sync_playwright = lambda: None
+                with mock.patch.dict(sys.modules, {'video_studio': fake_vs,
+                                                   'playwright': fake_pw,
+                                                   'playwright.sync_api': fake_sync}):
+                    with self.assertRaises(KeyboardInterrupt):
+                        gate.main(1, [1.0])
+                self.assertFalse(os.path.exists(caminho))
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+
+class EvidenciaTest(unittest.TestCase):
+    """Falha ao gravar a evidencia vira ERROR (3), nunca PASS/FAIL silencioso."""
+
+    def test_falha_ao_gravar_resultado_sai_error(self):
+        base = os.path.join(gate.MAIN_ROOT, '.workspace', 'tmp')
+        os.makedirs(base, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as tmp:
+            # Um diretorio com o nome do arquivo faz open(..., 'w') falhar (OSError).
+            os.makedirs(os.path.join(tmp, 'zoom-proof.json'))
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            real_import = builtins.__import__
+
+            def fake_import(name, *args, **kwargs):
+                if name == 'playwright' or name.startswith('playwright.'):
+                    raise ImportError('playwright ausente')
+                return real_import(name, *args, **kwargs)
+
+            try:
+                with mock.patch('builtins.__import__', side_effect=fake_import):
+                    code = gate.main(1, [1.0])
+                self.assertEqual(code, gate.EXIT['ERROR'])
+                self.assertTrue(os.path.isdir(os.path.join(tmp, 'zoom-proof.json')))
+            finally:
+                gate.RUNS, gate.VISUAL = old
 
 
 if __name__ == '__main__':

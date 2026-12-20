@@ -216,3 +216,107 @@ inicia e mantém dpr 1 / largura 1280 em 100–200%. **B49.2 permanece BLOCKED**
   `test_17c_key_formats_and_google_headers` valida chave/headers de Google e
   bloqueia endpoint externo); reexecutado sem a variável, passa isolado e na
   suíte completa. Não é defeito do código da branch.
+
+## Revisão final da PR #78 (16/12/2026)
+
+Revalidação de F21–F27 no diff, investigação da hipótese Firefox e correção de
+novos achados. Orçamento local desta rodada: **0 chamadas reais de IA** e **0
+renders reais**; nenhum deploy ou publicação. A PR #78 permanece **Draft**, sem
+merge.
+
+### Firefox: `layout.css.devPixelsPerPx` é escala de DPI, não zoom de página
+
+A hipótese era usar a preferência como mecanismo alternativo de zoom. A
+documentação do Firefox separa os dois eixos: **DPI / scaling** (a preferência
+`layout.css.devPixelsPerPx`, que afeta chrome e conteúdo) e **full-page zoom**
+(aplicado pelo `ZoomManager.setZoomForBrowser` ao documento de conteúdo); o
+suporte da Mozilla chama a preferência de "global zoom". Sonda controlada em
+`.workspace/tmp/hf05h1zoom-final/ff_probe.py`:
+
+| Configuração | `screen.width` | `devicePixelRatio` | `innerWidth` | caixa 50vw |
+|---|---|---|---|---|
+| baseline | 1366 | 1 | 1280 | 640 |
+| pref `devPixelsPerPx=1.5` | **911** | **1** | **1280** | **640** |
+| `device_scale_factor=1.5` | 1366 | **1.5** | 1280 | 640 |
+
+A preferência muda a escala reportada da tela, mas **não** muda dpr nem viewport
+CSS — não há reflow, que é o efeito que B49.2 exige. O `device_scale_factor` do
+Playwright muda dpr sem reflow. Nenhum dos dois demonstra zoom de página; a
+equivalência não foi comprovada e o critério não foi afrouxado. Por isso o
+mecanismo Firefox passou a **diagnóstico** (`elegivel: false`), com
+`medidoComoZoom` por nível apenas para registro, e o agregado ignora
+estruturalmente mecanismo inelegível.
+
+### Novos achados corrigidos (F28–F31)
+
+| ID | Gravidade | Achado | Correção |
+|---|---|---|---|
+| F28 | P2 | `layout.css.devPixelsPerPx` podia declarar `aplicado=True` e concorrer a PASS se dpr e viewport mudassem juntos, embora seja escala de DPI global. | Mecanismo vira diagnóstico (`elegivel:False`, `aplicado:False`); `aggregate_status` exige `elegivel` e o `sweep` do Firefox foi removido. Teste com preferência "perfeita" (dpr+viewport mudando) exige que o gate continue sem PASS. |
+| F29 | P2 | Entre a confirmação de foco e o `SendInput` outra janela podia assumir o primeiro plano; a entrada ia para a janela ativa do titular. | `foreground_matches(hwnd)` é rechecado antes de cada rajada (reset e Ctrl+Plus); ao perder o foco a entrada é interrompida e o motivo registrado. Teste cobre a rechecagem e o motivo. |
+| F30 | P2 | Resultado de execução anterior (inclusive PASS) sobrevivia no caminho oficial se o processo fosse interrompido antes de regravar. | `clear_previous_result()` no início de `main`; `meta.runId` identifica a execução. Três testes: remoção antes de medir, execução interrompida sem PASS antigo e `runId` no payload. |
+| F31 | P2 | Falha ao preparar o diretório de saída levantava exceção e saía com exit 1 (FAIL), sem JSON, em vez de ERROR (3). | `os.makedirs` dentro de `try`, com mensagem e retorno `EXIT['ERROR']`; teste com diretório inválido e teste de falha ao gravar a evidência. |
+
+### Caminho positivo e negativos
+
+- **Positivo controlado:** `MainPassTest` executa `main()` com dublês de
+  Playwright/servidor e um acelerador que aplica 100% neutro varrido + 125–200%,
+  exigindo `PASS` e exit 0 — prova de que a lógica consegue passar quando o zoom
+  real existe; **não** é prova de zoom nesta estação.
+- **Negativos cobertos:** apenas dpr; apenas viewport; 100% sem varredura; DSF
+  perfeito; preferência Firefox perfeita; mecanismo inelegível declarando-se
+  aplicado; `SendInput` retornando 0; foco não confirmado; foco perdido entre a
+  confirmação e o envio; resultado antigo reutilizado; execução interrompida;
+  diretório de saída inválido; falha ao gravar a evidência; falha de importação
+  e de servidor (ERROR 3 com JSON).
+
+### Prova real desta rodada
+
+```
+exit=2 · status BLOCKED · runId 20261220T161335-18132
+[mecanismo] chromium Ctrl+Plus (SendInput): aplicado=False — foco saiu da janela do Chrome antes do envio; entrada interrompida para nao afetar outra janela
+[mecanismo] chromium --force-device-scale-factor: aplicado=False — escala de dispositivo (UI) nao e zoom de pagina; nao concorre a PASS
+[mecanismo] firefox layout.css.devPixelsPerPx: aplicado=False — a preferencia nao alterou dpr e viewport CSS juntos
+[B49.2] BLOCKED: nenhum mecanismo de zoom real aplicavel nesta estacao
+```
+
+Chromium iniciou com foco confirmado (`match:true`), mas o `SendInput` retornou
+**0** em 100–200% (a janela perdeu o primeiro plano durante a prova e a entrada
+foi interrompida pela F29). Firefox 162.0 inicia com dpr 1 e `innerWidth` 1280
+em todos os níveis; `screen.width` varia (1366→683) sem reflow. Evidência bruta
+em `.workspace/logs/hf05h1/zoom-proof.json` e
+`.workspace/logs/hf05h1zoom-final/prova-real-exato.log`. **B49.2 permanece
+BLOCKED**; nenhum PASS foi declarado.
+
+### Suítes desta rodada
+
+- `tools/tests/test_studio_zoom_proof_05h1r.py`: **48 testes** (40 + 8).
+- `tools/tests/test_run_tests.py`: 47 testes OK (fast 45, smoke 41 módulos).
+- Smoke: **621 testes · 618 passed · 0 failed · 0 errors · 3 skipped ·
+  41 módulos** (264,6 s, exit 0).
+- Fast: **690 testes · 687 passed · 0 failed · 0 errors · 3 skipped ·
+  45 módulos** (811,2 s, exit 0).
+- `workspace_doctor.py --check`: OK (0 erros, 84 avisos preexistentes de
+  mídia/arquivo não rastreado).
+- `git diff --check` limpo; secret scan do diff sem segredos.
+
+### Contabilidade local × CI
+
+- **Local:** 0 chamadas reais de IA; 0 renders reais; 2 provas de navegador
+  (exit 2/BLOCKED, sem render) e 1 sonda de DPI.
+- **CI:** no SHA `c1810b4a` correram 3 runs — HyperFrames (`50652823909`, 2
+  jobs) e `Validar render local de prova` (`50652824184` em PR e `50652820452`
+  em push, 4 jobs), 6 jobs `success`. Esses jobs executam **renders sintéticos
+  reais** por efeito do push; os workflows não usam `secrets.` e
+  `campaign_proof.py` não tem referência de rede/API (cofre e Interactions API
+  simulados). O conteúdo interno dos logs do CI não é legível pela API pública:
+  chamadas de IA dentro do CI ficam **não verificadas**, não "zero".
+
+### Limitações
+
+- B49.2 continua **BLOCKED** por ambiente: `SendInput` retorna 0 nesta sessão,
+  DSF e a preferência do Firefox não são zoom de página. Desbloqueio exige
+  sessão interativa com `SendInput` permitido, Firefox aplicando zoom de página
+  de verdade, ou decisão expressa do titular sobre métrica equivalente.
+- Reviews formais da PR #78: 0 registradas — ausência não é aprovação.
+- CI no novo SHA desta rodada só pode ser observado depois do push; o SHA
+  `c1810b4a` acima é o anterior.

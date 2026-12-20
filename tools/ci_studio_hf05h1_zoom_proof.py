@@ -6,10 +6,10 @@ prossegue se a medicao confirmar que o zoom foi realmente aplicado
 (devicePixelRatio e viewport CSS mudam juntos). Se nenhum mecanismo aplicar,
 o resultado e BLOCKED com a causa medida -- nunca PASS.
 
-Mecanismos tentados:
-  chromium  acelerador Ctrl+Plus via SendInput do Windows (janela headed)
-  chromium  --force-device-scale-factor no lancamento
-  firefox   layout.css.devPixelsPerPx (zoom completo do Firefox)
+Mecanismos tentados (so o acelerador do usuario concorre a PASS):
+  chromium  acelerador Ctrl+Plus via SendInput do Windows (janela headed)  elegivel
+  chromium  --force-device-scale-factor no lancamento                     diagnostico
+  firefox   layout.css.devPixelsPerPx (escala de DPI, nao zoom de pagina) diagnostico
 
 Uso:
   python tools/ci_studio_hf05h1_zoom_proof.py [--port 9122] [--zooms 100,125,150,175,200]
@@ -72,6 +72,18 @@ if not os.path.isfile(CHROME):
 os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', BROWSERS)
 RUNS = os.path.join(MAIN_ROOT, '.workspace', 'logs', 'hf05h1')
 VISUAL = os.path.join(RUNS, 'visual-zoom')
+
+
+def clear_previous_result():
+    """Remove o resultado anterior antes de medir.
+
+    Uma execucao interrompida (processo morto) nao pode deixar um PASS antigo
+    no caminho oficial e ser confundida com o estado atual.
+    """
+    try:
+        os.remove(os.path.join(RUNS, 'zoom-proof.json'))
+    except OSError:
+        pass
 
 
 def note(step, detail):
@@ -191,7 +203,8 @@ def measure(page):
         dpr: window.devicePixelRatio,
         innerWidth: window.innerWidth,
         innerHeight: window.innerHeight,
-        docClientW: document.documentElement.clientWidth
+        docClientW: document.documentElement.clientWidth,
+        screenW: window.screen.width
     })""")
 
 
@@ -222,6 +235,13 @@ def state_established(baseline, after, factor):
 def focus_ready(foco):
     """Sem foco confirmado na janela do Chrome, nao enviar entrada do sistema."""
     return bool(foco and foco.get('match'))
+
+
+def foreground_matches(hwnd):
+    """A janela alvo ainda esta em primeiro plano? Rechecado antes de cada rajada."""
+    if user32 is None or not hwnd:
+        return False
+    return user32.GetForegroundWindow() == hwnd
 
 
 def establish_zoom(send_reset, send_in, measure_fn, baseline, factor, wait, max_presses=10):
@@ -295,7 +315,19 @@ def _accelerator_once(pw, url, factors, sweep=False):
                                 'para nao afetar outra janela')
             return result
 
+        foco_perdido = {'sim': False}
+
+        def ainda_focado():
+            # Entre a confirmacao inicial e o envio, outra janela pode assumir o
+            # foco; rechecar antes de cada rajada reduz a janela de corrida.
+            if foreground_matches(hwnd):
+                return True
+            foco_perdido['sim'] = True
+            return False
+
         def send_reset():
+            if not ainda_focado():
+                return 0
             ret = send_input(VK_CONTROL)
             send_input(VK_0)
             send_input(VK_0, KEYEVENTF_KEYUP)
@@ -303,6 +335,8 @@ def _accelerator_once(pw, url, factors, sweep=False):
             return ret
 
         def send_in():
+            if not ainda_focado():
+                return 0
             ret = send_input(VK_CONTROL)
             send_input(VK_OEM_PLUS)
             send_input(VK_OEM_PLUS, KEYEVENTF_KEYUP)
@@ -324,7 +358,10 @@ def _accelerator_once(pw, url, factors, sweep=False):
         # agregacao cobra todos os niveis e a varredura de cada um.
         result['aplicado'] = any(s['aplicado'] for s in result['passos'] if s['zoom'] > 1.0)
         if not result['aplicado']:
-            if result['passos'] and all(s.get('sendInput') == 0 for s in result['passos']):
+            if foco_perdido['sim']:
+                result['motivo'] = ('foco saiu da janela do Chrome antes do envio; entrada '
+                                    'interrompida para nao afetar outra janela')
+            elif result['passos'] and all(s.get('sendInput') == 0 for s in result['passos']):
                 result['motivo'] = ('SendInput retornou 0 e o zoom nao mudou: injecao de entrada do '
                                     'sistema bloqueada nesta sessao')
             else:
@@ -410,15 +447,20 @@ def dppx_for(baseline_dpr, factor):
     return round(baseline_dpr * factor, 4)
 
 
-def try_firefox_dppx(pw, url, factors, sweep=False):
-    """layout.css.devPixelsPerPx: zoom completo nativo do Firefox.
+def try_firefox_dppx(pw, url, factors):
+    """layout.css.devPixelsPerPx: escala de DPI global, NAO zoom de pagina.
 
-    Mede a baseline sem a preferencia e cada estado com ela; so declara o
-    estado quando a medicao confirma. 100% e o proprio dpr da baseline.
+    A documentacao do Firefox separa os dois eixos: `layout.css.devPixelsPerPx`
+    e a escala de DPI (afeta chrome e conteudo) e o zoom de pagina do usuario e
+    aplicado pelo ZoomManager ao documento de conteudo. Medir dpr+viewport com
+    essa preferencia nao demonstra o zoom de pagina exigido por B49.2, entao o
+    mecanismo fica apenas como diagnostico e nunca concorre a PASS. Mede a
+    baseline sem a preferencia e cada nivel com ela; 100% usa o dpr da baseline.
     """
-    result = {'mecanismo': 'firefox layout.css.devPixelsPerPx', 'aplicado': False, 'passos': []}
+    result = {'mecanismo': 'firefox layout.css.devPixelsPerPx', 'aplicado': False,
+              'elegivel': False, 'passos': []}
 
-    def visit(pref, factor=None, do_sweep=False):
+    def visit(pref):
         kwargs = {'timeout': 45000}
         if pref is not None:
             kwargs['firefox_user_prefs'] = {'layout.css.devPixelsPerPx': str(pref)}
@@ -428,27 +470,23 @@ def try_firefox_dppx(pw, url, factors, sweep=False):
             page = ctx.new_page()
             page.goto(url, wait_until='load')
             page.wait_for_timeout(600)
-            after = measure(page)
-            modos = None
-            if do_sweep and state_established(result['antes'], after, factor):
-                modos = sweep_modes(page, 'firefox', factor)
-            return after, modos
+            return measure(page)
         finally:
             b.close()
 
     try:
-        result['antes'], _ = visit(None)
+        result['antes'] = visit(None)
         for factor in factors:
             pref = dppx_for(result['antes']['dpr'], factor)
-            after, modos = visit(pref, factor, sweep)
-            step = {'zoom': factor, 'dppx': pref, 'depois': after,
-                    'aplicado': state_established(result['antes'], after, factor)}
-            if modos is not None:
-                step['modos'] = modos
-            result['passos'].append(step)
-        result['aplicado'] = any(s['aplicado'] for s in result['passos'] if s['zoom'] > 1.0)
-        if not result['aplicado']:
-            result['motivo'] = 'a preferencia nao alterou dpr e viewport CSS juntos'
+            after = visit(pref)
+            result['passos'].append({
+                'zoom': factor, 'dppx': pref, 'depois': after,
+                'medidoComoZoom': state_established(result['antes'], after, factor)})
+        aplicou = any(s['medidoComoZoom'] for s in result['passos'] if s['zoom'] > 1.0)
+        result['motivo'] = (
+            'a preferencia alterou dpr e viewport, mas e escala de DPI (global), '
+            'nao zoom de pagina; nao concorre a PASS' if aplicou
+            else 'a preferencia nao alterou dpr e viewport CSS juntos')
     except Exception as exc:
         result['motivo'] = f'Firefox nao inicia nesta estacao: {type(exc).__name__}: {str(exc)[:160]}'
     return result
@@ -504,7 +542,7 @@ def aggregate_status(attempts, factors):
     PASS exige: mecanismo aplicado, TODOS os niveis exigidos varridos, nenhum
     modo com erro e overflow 0 em todos. Qualquer ausencia rebaixa o resultado.
     """
-    applied = [a for a in attempts if a.get('aplicado')]
+    applied = [a for a in attempts if a.get('aplicado') and a.get('elegivel', True)]
     if not applied:
         return 'BLOCKED', {}, 'nenhum mecanismo de zoom real aplicavel nesta estacao'
     metrics = {}
@@ -524,12 +562,19 @@ def aggregate_status(attempts, factors):
 
 def main(port, factors):
     reset_report()
-    os.makedirs(RUNS, exist_ok=True)
-    os.makedirs(VISUAL, exist_ok=True)
+    clear_previous_result()
+    try:
+        os.makedirs(RUNS, exist_ok=True)
+        os.makedirs(VISUAL, exist_ok=True)
+    except OSError as exc:
+        # Sem diretorio de saida nao ha JSON; ainda assim e ERROR (3), nunca FAIL.
+        print(f'[erro] nao foi possivel preparar a saida: {exc}', flush=True)
+        return EXIT['ERROR']
     base = f'http://127.0.0.1:{port}'
     status = 'ERROR'
     metrics = {}
     meta = {'inicio': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'porta': port,
+            'runId': f'{time.strftime("%Y%m%dT%H%M%S")}-{os.getpid()}',
             'zooms': factors, 'modos': list(MODES), 'raiz': ROOT, 'main_root': MAIN_ROOT,
             'navegadores': {}}
     httpd = studio = None
@@ -562,14 +607,14 @@ def main(port, factors):
             attempts = [
                 try_chromium_accelerator(pw, base + '/', factors, sweep=True),
                 try_chromium_dsf(pw, base + '/', factors),
-                try_firefox_dppx(pw, base + '/', factors, sweep=True),
+                try_firefox_dppx(pw, base + '/', factors),
             ]
             for attempt in attempts:
                 note('mecanismo', f"{attempt['mecanismo']}: aplicado={attempt['aplicado']} "
                                   f"motivo={attempt.get('motivo', '-')}")
             report.append({'passo': 'mecanismos', 'resultado': attempts})
 
-            applied = [a for a in attempts if a['aplicado']]
+            applied = [a for a in attempts if a['aplicado'] and a.get('elegivel', True)]
             status, metrics, detail = aggregate_status(attempts, factors)
             note('B49.2', f'{status}: {detail}')
             if status == 'PASS' and not applied:
