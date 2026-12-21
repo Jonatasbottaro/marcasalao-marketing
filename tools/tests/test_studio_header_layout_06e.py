@@ -54,6 +54,14 @@ class StudioHeaderLayout06ETest(unittest.TestCase):
         self.assertNotRegex(body, r'flex:\s*1\s+1\s+220px')
         self.assertRegex(body, r'flex:\s*0\s+1\s+220px')
 
+    def test_hidden_vence_display_da_barra_e_do_badge(self):
+        bar = _rule(self.css, '.work-bar[hidden]')
+        self.assertIsNotNone(bar)
+        self.assertIn('display: none', bar)
+        badge = _rule(self.css, '.badge[hidden]')
+        self.assertIsNotNone(badge)
+        self.assertIn('display: none', badge)
+
     def test_marcacao_da_barra_existe(self):
         for marker in ('id="active-work-bar"', 'class="work-renderer-toggle"',
                        'id="work-renderer-select"', 'id="work-native-project-wrap"'):

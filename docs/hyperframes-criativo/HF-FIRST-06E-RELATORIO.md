@@ -20,6 +20,7 @@ operacional real foi encontrado e corrigido (F35); a jornada completa passa.
 | Biblioteca de mídias | upload de PNG sintético (96×96) criou `synthetic-06e` com 1 versão; segundo upload na mesma mídia criou a 2ª versão (`1 → 2`) sem duplicar a mídia (total manteve 6) |
 | Vídeo | 3 cenas do template, 3 botões na timeline (`#v-assembly-timeline`), seção de preview presente |
 | Salvar/recarregar/reabrir | trabalho presente na lista após reload (5 trabalhos) |
+| Elementos `hidden` (home sem trabalho) | 2 vazamentos encontrados (`#active-work-bar`, `#queue-nav-badge`) → 0 após correção |
 | Console/página/rede | 0 `pageerror`, 0 erro de console, 0 resposta HTTP ≥ 400 |
 
 ## F35 (P1 de apresentação operacional) — barra de trabalho ativo inflada
@@ -41,7 +42,22 @@ O `flex: 1 1 220px` de `.renderer-select` era então aplicado no eixo principal
 - `.work-native-project-toggle`: `flex-direction: row` + `flex-wrap: wrap`;
 - `.renderer-select`: `flex: 0 1 220px` (largura base 220 px, sem esticar).
 
-**Regressão:** `tools/tests/test_studio_header_layout_06e.py` (5 testes
+## F36 (P2) — `hidden` sobrescrito por CSS: barra e badge visíveis sem trabalho
+
+**Sintoma:** na home sem trabalho aberto, `#active-work-bar` (com "Nenhum
+trabalho aberto" e botões) e `#queue-nav-badge` ("0") continuavam visíveis
+mesmo com `hidden` definido pelo JS (`renderActiveWorkBar`,
+`updateQueueNavBadge`). Auditoria de todo `[hidden]` visível em 1440×900
+retornou exatamente esses 2 elementos.
+
+**Causa:** regras de autor `.work-bar { display:flex }` e `.badge { display:inline-block }`
+vencem o `display:none` do user-agent para `[hidden]`.
+
+**Correção (`tools/studio/style.css`):** `.work-bar[hidden] { display: none; }`
+e `.badge[hidden] { display: none; }`. Auditoria repetida: `[]` (zero
+vazamentos).
+
+**Regressão:** `tools/tests/test_studio_header_layout_06e.py` (6 testes
 estáticos de contrato CSS/marcacao; rodam sem navegador, inclusive no CI Linux).
 Suíte combinada com `test_studio_astryx_frontend.py`: 9 testes OK. Contrato do
 runner (`test_studio_readiness.py`, `test_studio_operations_05h.py`) somado ao

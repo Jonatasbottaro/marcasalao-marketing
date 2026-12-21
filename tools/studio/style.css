@@ -48,6 +48,10 @@ legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
 .readiness-pill.err { border-color: rgba(248,81,73,.4); background: rgba(248,81,73,.12); color: var(--err); }
 #readiness-details { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #14171d; font-size: 13px; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .work-bar { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #14171d; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+/* O atributo hidden precisa vencer o display:flex/inline-block abaixo: sem
+   isto a barra "Nenhum trabalho aberto" e o badge "0" da fila ficavam visiveis. */
+.work-bar[hidden] { display: none; }
+.badge[hidden] { display: none; }
 .work-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
 /* flex-direction row explicito: o seletor global `label` e column e, sem isto,
    o flex-basis 220px de .renderer-select virava ALTURA de 220px (barra de

@@ -30,13 +30,17 @@ zero chamadas reais de IA, sem publicação/deploy.
   `.work-native-project-toggle` agora declaram `flex-direction: row`;
   `.renderer-select` usa `flex: 0 1 220px`. Medido: barra 266→140 px, select
   220×220→220×23 px, conteúdo do modo Vídeos 251 px mais acima.
+- **F36 (corrigido):** `.work-bar` e `.badge` sobrescreviam o atributo `hidden`;
+  sem trabalho aberto a barra "Nenhum trabalho aberto" e o badge "0" da fila
+  apareciam. Regras `.work-bar[hidden]`/`.badge[hidden] { display: none; }`;
+  auditoria de `[hidden]` visível: 2 → 0.
 - **Jornada real (Chromium 1440×900):** criar trabalho guiado Marca Salão pela
   UI → Etapa 1 do planejamento persistida e relida → upload de PNG sintético
   (1ª versão) e nova versão da mesma mídia (1→2, sem duplicar) → 3 cenas e
   timeline com 3 botões → salvar, recarregar e reabrir pela lista; 0 erro de
   console, 0 `pageerror`, 0 HTTP ≥ 400.
 - **Teste de regressão:** `tools/tests/test_studio_header_layout_06e.py`
-  (estático, roda no CI Linux). Evidência local em
+  (6 testes estáticos, rodam no CI Linux). Evidência local em
   `.workspace/logs/hf-night-consolidation/`.
 
 ## HF-FIRST-05H + 06A e HF-FIRST-05H.1 integradas (14/12/2026)
