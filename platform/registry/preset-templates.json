@@ -20,8 +20,8 @@
       "tenant": "marca-salao",
       "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2",
       "engineVersion": "0.9.103",
-      "contentSha256": "c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a",
-      "rawSha256": "c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a",
+      "contentSha256": "3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72",
+      "rawSha256": "3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72",
       "files": 24,
       "registeredIn": "dadd54cc68bbe31b279943f46a3a7336ea1e4c67",
       "evidence": "HF-FIRST-06F.3 preset MS SaaS Showcase V2"
