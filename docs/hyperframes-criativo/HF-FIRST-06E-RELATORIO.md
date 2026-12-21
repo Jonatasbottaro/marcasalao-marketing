@@ -1,8 +1,10 @@
 # HF-FIRST-06E — Jornada operacional do Video Studio (21/12/2026)
 
-Base: `origin/main` @ `ad0afd96df9dd0366f1147f29e2cc724783a0974` (documentação
+Base original: `origin/main` @ `ad0afd96df9dd0366f1147f29e2cc724783a0974` (documentação
 pós-merge da PR #77 — HF-FIRST-06D). Branch: `feat/hf-first-06e-studio-operational`
-(worktree `.workspace/worktrees/hf06e`). **Zero renders**, **zero chamadas reais
+(worktree `.workspace/worktrees/hf06e`), **reconciliada por merge normal com a main
+pós-PR #78** (`0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`, merge da branch
+`1f5ab76acdf8439b2977ec8270930ae6ca09f453`). **Zero renders**, **zero chamadas reais
 de IA**, nenhuma publicação, agendamento ou deploy.
 
 ## Resultado
@@ -59,9 +61,14 @@ vazamentos).
 
 **Regressão:** `tools/tests/test_studio_header_layout_06e.py` (6 testes
 estáticos de contrato CSS/marcacao; rodam sem navegador, inclusive no CI Linux).
-Suíte combinada com `test_studio_astryx_frontend.py`: 9 testes OK. Contrato do
+Classificado como leve em `tools/run_tests.py` (`fast` 45→46; `smoke` 41→42) com
+expectativas atualizadas em `tools/tests/test_run_tests.py`. Suíte combinada com
+`test_studio_astryx_frontend.py`: 9 testes OK. Contrato do
 runner (`test_studio_readiness.py`, `test_studio_operations_05h.py`) somado ao
 tema: **38 testes OK em 157,8 s** (log `.workspace/logs/hf-night-consolidation/06e-tests.log`).
+Pós-merge com a main (`0f8fe0ac`): `test_run_tests` + `test_studio_header_layout_06e`
++ `test_studio_astryx_frontend` + `test_studio_zoom_proof_05h1r` = **114 testes OK**
+(log `.workspace/logs/hf-night-consolidation/06e-tests-posmerge.log`).
 
 **Evidência real:** `.workspace/logs/hf-night-consolidation/journey06e.json`,
 capturas em `.workspace/logs/hf-night-consolidation/journey06e/` e medição
@@ -70,8 +77,10 @@ comparativa em `.workspace/logs/hf-night-consolidation/measure-antes-depois.json
 ## Escopo desta entrega
 
 - Não altera o contrato de modos, a política VIDEO CLEAN, a fila nem o backend.
-- Não toca a PR #78 (`fix/hf-first-05h1r-zoom-proof`); branch e worktree desta
-  rodada são independentes, criados a partir de `origin/main`.
+- A PR #78 (`fix/hf-first-05h1r-zoom-proof`) foi integrada à parte em `0f8fe0ac`;
+  esta branch/worktree nasceu de `origin/main` antes desse merge e foi reconciliada
+  por merge normal (`1f5ab76a`), preservando as duas frentes nos topos de
+  `ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md`.
 - Permanece pendente, para a continuidade desta missão: revisão de biblioteca de
   mídias em lote, edição de timeline/preview quadro a quadro, 06F (Criativo IA),
   candidatas F/G, formatos e testes prolongados (ver `PROXIMOS-PASSOS.md`).
