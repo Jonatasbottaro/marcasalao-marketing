@@ -45,7 +45,8 @@ sem merge nesta etapa.
   ignorar estruturalmente mecanismo `elegivel: false`; resultado anterior é
   apagado antes de medir (execução interrompida não deixa PASS antigo); testes
   cobrem o caminho positivo completo (PASS/exit 0 por dublês), resultado antigo,
-  foco perdido e falha ao gravar a evidência. **B49.2 segue BLOCKED.**
+  foco perdido e falha ao gravar a evidência. Commit `862f9023` fechou com CI
+  6/6 success. **B49.2 segue BLOCKED.**
 - **Revisão independente da PR #78 (16/12/2026):** corrigidos F21–F27 — 100%
   como estado neutro varrido (antes o gate nunca podia aplicar mecanismo algum),
   `PLAYWRIGHT_BROWSERS_PATH` apontando para `pw-browsers`, `SendInput` não

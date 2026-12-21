@@ -318,5 +318,7 @@ BLOCKED**; nenhum PASS foi declarado.
   sessão interativa com `SendInput` permitido, Firefox aplicando zoom de página
   de verdade, ou decisão expressa do titular sobre métrica equivalente.
 - Reviews formais da PR #78: 0 registradas — ausência não é aprovação.
-- CI no novo SHA desta rodada só pode ser observado depois do push; o SHA
-  `c1810b4a` acima é o anterior.
+- CI no SHA `862f9023`: **6/6 completed/success** (HyperFrames ubuntu/windows e
+  render real ubuntu ×2/windows ×2), sem check falhado ou reexecutado. O
+  conteúdo interno dos logs do CI não é legível pela API pública; chamadas de IA
+  dentro dos jobs ficam não verificadas.
