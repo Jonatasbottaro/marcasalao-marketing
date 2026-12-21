@@ -1,7 +1,7 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
-(merge da PR #78 — HF-FIRST-05H.1R B49.2 PASS, 21/12/2026; a seção vigente é a
+Base deste índice: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
+(merge da PR #79 — HF-FIRST-06E barra de trabalho ativa F35/F36, 21/12/2026; a seção vigente é a
 HF-FIRST-06E no topo. Bases anteriores: `ad0afd96…` PR #77, `9cc023a1…` PR #72, `ef5b6237…` PR #71 e `b6b1110c…` PR #63).
 Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
@@ -9,6 +9,14 @@ e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
 A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodada anterior. A seção **I-016F** permanece válida como fila técnica da
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
+
+## HF-FIRST-06F.4 — Produção audiovisual (concluída, na branch de feitura) (21/12/2026)
+
+- **Concluído:** candidatas F (R2, 23s/7 cenas/9:16, preset V2) e G (R3, 13s/4 cenas/9:16, preset V2 Compact) renderizadas e validadas (VIDEO CLEAN, ffprobe OK).
+- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, registrado e validado via CLI do catálogo.
+- **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` e `.workspace/creative-lab/hf06f/comparison/index.html`.
+- **Orçamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes.
+- **PR #80 aberta como Draft** — aguardando revisão do titular. Não fazer merge.
 
 ## HF-FIRST-06E — após a correção F35 (21/12/2026)
 

@@ -1,7 +1,7 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
-(merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS, 21/12/2026), reconferida por `git fetch origin` nesta estação.
+Base verificada deste cabeçalho: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
+(merge da PR #79 — HF-FIRST-06E, barra de trabalho ativa F35/F36, 21/12/2026), reconferida por `git fetch origin` nesta estação.
 Bases anteriores deste cabeçalho: `ad0afd96…` (documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
 `09fda641…` (merge da PR #75, 15/12/2026), `e8924f6a…` (merge da PR #73, 14/12/2026),
 `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
@@ -42,6 +42,21 @@ zero chamadas reais de IA, sem publicação/deploy.
 - **Teste de regressão:** `tools/tests/test_studio_header_layout_06e.py`
   (6 testes estáticos, rodam no CI Linux). Evidência local em
   `.workspace/logs/hf-night-consolidation/`.
+
+## HF-FIRST-06F.4 — Produção audiovisual e homologação do Showcase V2 (21/12/2026)
+
+Relatório: PR #80 (Draft), branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`), commits `0459f258` + `6cad7bb2` + `e245a08d` + `2bf02e7d` + `51968a06` + `ae44bc21`.
+
+Zero chamadas reais de IA. Zero geração externa de imagem. Zero publicação/deploy.
+Orçamento de render: 3/5 usados (R1 falhou na verificação, R2 produziu F, R3 produziu G), 2 restantes (R4, R5).
+
+- **Candidata F (06F.4B):** `hf06f-cand-f-ms`, preset `pc-saas-product-showcase-v2`, 7 cenas / 23.0s / 9:16 (1080x1920), H.264, 1 vídeo / 0 áudio, duração 23s. Narrativa: gancho → problema → transformação → demonstração → destaque → benefício → encerramento. Artefatos em `.workspace/tmp/hf03a-cand-f/output/`.
+- **Candidata G (06F.4C):** `hf06f-cand-g-ms`, preset `pc-saas-product-showcase-v2-compact` (variante criada), 4 cenas / 13.0s / 9:16 (1080x1920), H.264, 1 vídeo / 0 áudio, duração 13s. Narrativa: impacto → demonstração rápida → benefício → CTA. Estruturalmente distinta de F (menos cenas, duração menor, foco em impacto). Artefatos em `.workspace/tmp/hf03a-cand-g/output/`.
+- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, 4 cenas / 13s, registrado em `platform/registry/preset-templates.json` (contentSha256 `37b3921c...`, 18 arquivos) e allowlist do tenant atualizada. Validado pelo CLI do catálogo de presets.
+- **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` (inclui F e G) e `.workspace/creative-lab/hf06f/comparison/index.html` (comparação E × F × G).
+- **Comparação:** `.workspace/logs/hf-master-03a/creative-comparison.json`.
+
+Ambas as candidatas estão em modo VIDEO CLEAN (sem faixa de áudio, sem legenda queimada, narração TXT separada). Não são campanhas aprovadas.
 
 ## HF-FIRST-05H.1R — B49.2 zoom real PASS e PR #78 integrada (21/12/2026)
 

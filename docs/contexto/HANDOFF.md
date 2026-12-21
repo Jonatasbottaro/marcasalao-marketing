@@ -1,5 +1,16 @@
 # Handoff: retomar o projeto
 
+## hf-master-03a — PROMPT MASTER 03A (21/12/2026) — estado vigente
+
+- **Base:** `main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67` (merge da PR #79 - HF-FIRST-06E, barra de trabalho ativa F35/F36).
+- **PR #80 (Draft):** `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`, commit `ae44bc21`) — preset V2 + V2 Compact + candidatas F/G.
+- **Candidata F:** renderizada (R2), 23s/7 cenas/9:16, MP4 em `.workspace/tmp/hf03a-cand-f/output/video-instagram-reels-video.mp4`.
+- **Candidata G:** renderizada (R3), 13s/4 cenas/9:16, MP4 em `.workspace/tmp/hf03a-cand-g/output/video-instagram-reels-video.mp4`.
+- **Orçamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes (R4, R5).
+- **Próxima ação:** retomar em `.workspace/logs/hf-master-03a/execution-state.json`; atualizar docs finais, revisar PR #80, aguardar decisão do titular sobre merge.
+
+---
+
 ## HF-FIRST-05H.1R — B49.2 PASS e PR #78 integrada (21/12/2026)
 
 - **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
