@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `32db50d0703c45ff8d8b4e0e4cf35ce9f18a337f`
-(merge da PR #77 — HF-FIRST-06D, 16/12/2026), reconferida por `git fetch origin` nesta estação.
-Bases anteriores deste cabeçalho: `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
+Base verificada deste cabeçalho: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
+(merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS, 21/12/2026), reconferida por `git fetch origin` nesta estação.
+Bases anteriores deste cabeçalho: `ad0afd96…` (documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
 `09fda641…` (merge da PR #75, 15/12/2026), `e8924f6a…` (merge da PR #73, 14/12/2026),
 `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
 `ef5b62378690cb37613220ed5b3ef4c197281d58` (documentação pós-merge da PR #71, 14/12/2026),
@@ -43,6 +43,70 @@ zero chamadas reais de IA, sem publicação/deploy.
   (6 testes estáticos, rodam no CI Linux). Evidência local em
   `.workspace/logs/hf-night-consolidation/`.
 
+## HF-FIRST-05H.1R — B49.2 zoom real PASS e PR #78 integrada (21/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
+Branch `fix/hf-first-05h1r-zoom-proof` (worktree `.workspace/worktrees/hf05h1zoom`),
+PR #78 **mergeada** (merge `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`, 21/12/2026, CI 6/6 success no SHA final `112ff584`); branch/worktree preservadas.
+
+- **B49.2 passa de BLOCKED a PASS** com zoom de página real: `chrome.tabs.setZoom`
+  via extensão temporária mínima em `tools/zoom-ext/` (MV3, permissão só `tabs`,
+  host `http://127.0.0.1/*`, sem `content_scripts`, sem rede) em perfil isolado
+  sob `.workspace/tmp`. Prova: 100/125/150/175/200% × 4 modos do Studio, overflow
+  0; dpr 1→1,25→1,5→1,75→2 e `innerWidth` 1280→1024→853→731→640 (reflow real).
+  Escopo: **Chromium** 160.0.8195.19; Firefox 162.0 e WebKit 27.2 não expõem zoom
+  de página ao gate e permanecem sem prova de zoom (o critério não exige
+  multi-navegador). `SendInput` segue inaplicável nesta sessão; DSF e
+  `layout.css.devPixelsPerPx` seguem diagnóstico.
+- **Correções F32–F34:** mecanismo elegível independente de `SendInput` (F32);
+  preservação por execução em `.workspace/logs/hf05h1/runs/<runId>/` sem manter
+  o canônico de uma execução anterior (F33); testes da extensão, do manifesto
+  mínimo e do arquivo por execução (F34) — **57 testes** no gate.
+- **Cobertura: 138 PASS / 142 = 97,2%** (FAIL 1 histórico B06.3, BLOCKED 0,
+  NOT RUN 3: B06.2, B24.3, B30.4). Nenhum outro critério foi reclassificado.
+
+## HF-FIRST-05H.1R — B49.2 zoom real BLOCKED (16/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
+Branch `fix/hf-first-05h1r-zoom-proof` (worktree `.workspace/worktrees/hf05h1zoom`),
+reconciliada com a main pós-PR #77 (`ad0afd96`) por merge normal; PR em Draft
+sem merge nesta etapa.
+
+- **B49.2 passa de NOT RUN a BLOCKED** com causa medida: `SendInput` retorna 0
+  (injeção de entrada bloqueada), `--force-device-scale-factor` muda o dpr mas
+  não reflui o layout, a preferência `per_host_zoom_levels` é ignorada e o
+  Firefox não inicia nesta estação. Nenhuma emulação de viewport foi usada como
+  substituto.
+- **Revisão de 16/12/2026 (segunda rodada):** F1–F9 confirmados corrigidos e onze
+  defeitos novos (F10–F20) corrigidos no mesmo escopo — varredura por modo com
+  overflow medido em cada um, erros de modo reprovando o agregado, diretório de
+  captura criado antes das tentativas, Firefox medido de verdade, importação
+  condicional a Windows, contrato de exit codes 0/1/2/3, `reset_report`, porta
+  CDP livre, gravação garantida em `ERROR` e bloco `meta` no payload.
+- **Testes do gate:** `tools/tests/test_studio_zoom_proof_05h1r.py`, 48 testes
+  sem navegador (28 na segunda rodada + 12 na revisão independente da PR #78 + 8
+  na revisão final); classificado leve em `run_tests.py` (fast 45, smoke 41).
+- **Revisão final da PR #78 (16/12/2026):** `layout.css.devPixelsPerPx` rebaixado
+  a diagnóstico — a documentação do Firefox o classifica como escala de DPI
+  global, não zoom de página, e a preferência não demonstrou equivalência ao
+  critério B49.2 (nesta estação nem altera dpr/viewport). O agregado passou a
+  ignorar estruturalmente mecanismo `elegivel: false`; resultado anterior é
+  apagado antes de medir (execução interrompida não deixa PASS antigo); testes
+  cobrem o caminho positivo completo (PASS/exit 0 por dublês), resultado antigo,
+  foco perdido e falha ao gravar a evidência. Commit `862f9023` fechou com CI
+  6/6 success. **B49.2 segue BLOCKED.**
+- **Revisão independente da PR #78 (16/12/2026):** corrigidos F21–F27 — 100%
+  como estado neutro varrido (antes o gate nunca podia aplicar mecanismo algum),
+  `PLAYWRIGHT_BROWSERS_PATH` apontando para `pw-browsers`, `SendInput` não
+  enviado sem foco confirmado (evita atingir janela do titular), DSF
+  explicitamente inelegível para PASS, falha de importação/servidor como ERROR
+  (exit 3) com JSON, dppx do Firefox relativo à baseline. Prova real reexecutada:
+  Chromium e Firefox iniciam; `SendInput` retorna 0; **B49.2 segue BLOCKED**.
+- **Gate permanente:** `tools/ci_studio_hf05h1_zoom_proof.py` — só prossegue com
+  zoom medido; sem zoom aplicável grava `BLOCKED` e sai com código 2.
+- **Cobertura inalterada: 137 PASS / 142 = 96,5%** (FAIL 1 histórico, BLOCKED 1:
+  B49.2, NOT RUN 3: B06.2, B24.3, B30.4). BLOCKED não conta como aprovação.
+
 ## HF-FIRST-05H + 06A e HF-FIRST-05H.1 integradas (14/12/2026)
 
 Relatórios: [HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md](../hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md),
@@ -64,7 +128,9 @@ fechamento da revisão em [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/H
   (Chromium/Firefox/WebKit) recuperação R01–R11, comparação, pré-render e
   varredura visual em 9 viewports. A revisão pré-merge (F-01–F-08) foi corrigida
   na 05H.1R sobre a mesma PR. Matriz recalculada: **137/142 = 96,5%**
-  (FAIL 1 histórico B06.3; NOT RUN 4: aceite real, B24.3, dispositivo físico, zoom B49.2).
+  (FAIL 1 histórico B06.3; BLOCKED 1: zoom B49.2; NOT RUN 3: aceite real, B24.3, dispositivo físico).
+  *Atualização 16/12/2026:* o zoom B49.2 saiu de NOT RUN para **BLOCKED** com causa
+  medida — ver a seção 05H.1R no topo deste arquivo. A cobertura permanece 137/142.
 - Próxima etapa: avaliação humana dos candidatos A/B/C/D/E do lab; campanha comercial
   (HF-FIRST-06) depende de aprovação expressa do titular.
 - **HF-FIRST-06D integrada pela PR #77** (merge commit `32db50d0`, 16/12/2026,

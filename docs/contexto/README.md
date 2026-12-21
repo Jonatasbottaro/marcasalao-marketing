@@ -4,16 +4,16 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 
 ## Estado vigente (fonte principal — ler primeiro)
 
-Verificado em 16/12/2026 (`main` `32db50d0` merge da PR #77 — HF-FIRST-06D; PRs #71/#72/#73/#75/#76/#77 integradas):
+Verificado em 21/12/2026 (`main` `0f8fe0ac` merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS; PRs #71/#72/#73/#75/#76/#77/#78 integradas):
 
 | Assunto | Fonte de verdade |
 |---|---|
 | Estado atual do projeto / SHA de referência | **Topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (seções abaixo são histórico preservado) |
 | Como retomar agora | **Topo vigente de [HANDOFF.md](HANDOFF.md)** |
 | Próxima ação | **Topo vigente de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** |
-| Missão mais recente | [HF-FIRST-06D-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06D-RELATORIO.md) (transições da ponte + candidata E) sobre [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) e a matriz em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) |
+| Missão mais recente | [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md) (jornada operacional do Studio; PR Draft #79) sobre [HF-FIRST-06D-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06D-RELATORIO.md) (transições da ponte + candidata E), [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md) (B49.2 = PASS, PR #78 integrada), [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) e a matriz em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) |
 | Operação diária do Studio | [guia-painel-video-studio.md](../guia-painel-video-studio.md) (§ Operação profissional 05H/05H.1) |
-| Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B do lab), `.workspace/creative-lab/hf06b/` (candidata C), `.workspace/creative-lab/hf06d/` (candidata E) e `.workspace/logs/hf05h1/` (capturas/provas) — **locais por estação, não sincronizam**; hashes conferem nos registros ao lado dos arquivos |
+| Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B do lab), `.workspace/creative-lab/hf06b/` (candidata C), `.workspace/creative-lab/hf06d/` (candidata E), `.workspace/logs/hf05h1/` (zoom B49.2) e `.workspace/logs/hf-night-consolidation/` (jornada 06E) — **locais por estação, não sincronizam**; hashes conferem nos registros ao lado dos arquivos |
 | Decisões ainda necessárias do titular | Avaliação humana dos candidatos A/B/C/D/E do lab (sem campanha iniciada); aprovação comercial para qualquer campanha (HF-FIRST-06); dispositivo físico para teste em aparelho real |
 
 ## Ordem de leitura

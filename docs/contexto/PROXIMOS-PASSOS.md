@@ -1,8 +1,8 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd`
-(documentação pós-merge da PR #72 — HF-FIRST-05H.1/05H.1R, 14/12/2026; a seção vigente é a
-HF-FIRST-05H.1R no topo. Bases anteriores: `ef5b6237…` PR #71 e `b6b1110c…` PR #63).
+Base deste índice: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
+(merge da PR #78 — HF-FIRST-05H.1R B49.2 PASS, 21/12/2026; a seção vigente é a
+HF-FIRST-06E no topo. Bases anteriores: `ad0afd96…` PR #77, `9cc023a1…` PR #72, `ef5b6237…` PR #71 e `b6b1110c…` PR #63).
 Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
 e `8cfaea8a3c7bec60d6b60ff2f4e7a398cdbbe466` (merge da PR #56).
@@ -18,14 +18,30 @@ Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-REL
    e select do motor 220×220→220×23 px; testes em
    `tools/tests/test_studio_header_layout_06e.py`.
 2. **Esta branch (`feat/hf-first-06e-studio-operational`):** aguarda revisão e
-   merge da PR Draft. Não inclui a PR #78 (zoom B49.2), que segue sua própria
-   integração condicional.
+   merge da PR Draft #79, reconciliada com a main pós-PR #78 (`0f8fe0ac`).
 3. **Próximas frentes da missão:** revisão de mídias em lote, timeline/preview
    quadro a quadro, Criativo IA com stubs (06F), candidatas F/G, formatos e
    testes prolongados — em branches derivadas da main já integrada, sem
    misturar com esta PR.
 4. **Humano:** teste em dispositivo físico e decisões sobre itens NOT RUN da
    matriz (B06.2, B24.3, B30.4).
+
+## HF-FIRST-05H.1R — após B49.2 PASS (21/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md) · matriz: [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md).
+
+1. **PR #78 integrada** (merge `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee` sobre
+   `ad0afd96`; SHA final revisado `112ff584` com CI 6/6 success); branch/worktree
+   preservadas. Base do topo de `ESTADO-ATUAL.md`, `HANDOFF.md` e deste índice
+   alinhada ao SHA do merge.
+2. **Itens executáveis da matriz:** B06.2/B24.3/B30.4 continuam NOT RUN
+   (dependem de decisão/ambiente do titular); B06.3 é FAIL histórico preservado.
+3. **Próxima frente técnica:** jornada operacional do Video Studio (HF-FIRST-06E),
+   auditoria de formatos/mídias e evolução criativa HyperFrames (06F/06G), em
+   branches e PRs Draft próprias.
+4. **Humanos:** avaliação das candidatas A–E na galeria local
+   `.workspace/creative-lab/hf06a/index.html` e teste em dispositivo físico.
+
 
 ## HF-FIRST-05H.1 — Fila após a revisão e as provas finais (14/12/2026)
 

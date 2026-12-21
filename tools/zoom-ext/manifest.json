@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Marca Salao zoom proof (temporario)",
+  "version": "1.0.0",
+  "description": "Extensao minima usada apenas pelo gate B49.2 para aplicar zoom de pagina via chrome.tabs.setZoom em perfil isolado. Nao instalar no navegador pessoal.",
+  "permissions": ["tabs"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "sw.js" }
+}
