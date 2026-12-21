@@ -10,23 +10,15 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
-
 ## HF-FIRST-06F.4 — Produção audiovisual (concluída, na branch de feitura) (21/12/2026)
 
 - **Concluído:** candidatas F (R2, 23s/7 cenas/9:16, preset V2) e G (R3, 13s/4 cenas/9:16, preset V2 Compact) renderizadas e validadas (VIDEO CLEAN, ffprobe OK).
-- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, registrado e validado via CLI do catalogo.
+- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, registrado e validado via CLI do catálogo.
 - **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` e `.workspace/creative-lab/hf06f/comparison/index.html`.
-- **Orcamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes.
-- **PR #80 aberta como Draft** — aguardando revisão do titular. Nao fazer merge.
+- **Orçamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes.
+- **PR #80 aberta como Draft** — aguardando revisão do titular. Não fazer merge.
 
 ## HF-FIRST-06E — após a correção F35 (21/12/2026)
-
-## HF-FIRST-06F.3 - Preset comercial MS SaaS Showcase V2 (concluido, na branch de feitura) (21/12/2026)
-
-- **Concluido:** preset `pc-saas-product-showcase-v2` v1.0.0, contrato R4.2 validado pelo CLI do catalogo, registrado em `platform/registry/preset-templates.json` (contentSha256 `c7c020a0...`, 24 arquivos) e allowlist do tenant `tenants/marca-salao/guardrails.json` atualizada.
-- Commit `0459f258` na branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`); **PR #80 aberta como Draft**.
-- Proximo: produzir candidatos F (R1) e G (R2) (06F.4) e a auditoria de formatos (06G).
-
 
 Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
 

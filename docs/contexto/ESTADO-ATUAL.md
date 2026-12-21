@@ -43,38 +43,20 @@ zero chamadas reais de IA, sem publicação/deploy.
   (6 testes estáticos, rodam no CI Linux). Evidência local em
   `.workspace/logs/hf-night-consolidation/`.
 
-
-## HF-FIRST-06F.3 - Preset comercial MS SaaS Showcase V2 (21/12/2026)
-
-Relatorio: PR #80 (Draft), branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`), commit `0459f258`.
-Zero renders, zero chamadas reais de IA, sem publicacao/deploy.
-
-- **Novo preset `pc-saas-product-showcase-v2` v1.0.0** (contrato R4.2): composicao nativa HyperFrames de 7 cenas / 23s / 9:16 (1080x1920).
-- **Agenda dinamica** em HTML/CSS/SVG nas cenas de problema e solucao.
-- **Metadados editoriais separados dos titulos exibidos**: nome/descricao do catalogo nao vazam para os titulos de cena (vêm so dos parametros da instancia).
-- **CTA configuravel** (parametro `cta-encerramento`).
-- **Motion deterministico** GSAP (timeline pausada, seek-safe, transicoes sobrepostas da 06D).
-- **VIDEO CLEAN**: narracao TXT separada (`narration-pt-br.txt`), sem faixa de audio, sem legenda queimada.
-- **Identidade marca-salao**: paleta, tipografia e lockup MARCA SALAO.
-- Validado pelo CLI do catalogo de presets (contrato R4.2): PASS, teto 90s, perfis homologados (facebook-reels-video r2, instagram-reels-video r2).
-- Integridade registrada em `platform/registry/preset-templates.json` (contentSha256 `c7c020a0...`, 24 arquivos) e allowlist do tenant em `tenants/marca-salao/guardrails.json`.
-- Preset v1 (`pc-saas-product-showcase`) preservado; correcoes da 06D preservadas.
-
-
 ## HF-FIRST-06F.4 — Produção audiovisual e homologação do Showcase V2 (21/12/2026)
 
-Relatorio: PR #80 (Draft), branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`), commits `0459f258` + `6cad7bb2` + `e245a08d` + `2bf02e7d`.
+Relatório: PR #80 (Draft), branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`), commits `0459f258` + `6cad7bb2` + `e245a08d` + `2bf02e7d` + `51968a06` + `ae44bc21`.
 
-Zero chamadas reais de IA. Zero geracao externa de imagem. Zero publicaçao/deploy.
-Orcamento de render: 3/5 usados (R1 falhou na verificacao, R2 produziu F, R3 produziu G).
+Zero chamadas reais de IA. Zero geração externa de imagem. Zero publicação/deploy.
+Orçamento de render: 3/5 usados (R1 falhou na verificação, R2 produziu F, R3 produziu G), 2 restantes (R4, R5).
 
 - **Candidata F (06F.4B):** `hf06f-cand-f-ms`, preset `pc-saas-product-showcase-v2`, 7 cenas / 23.0s / 9:16 (1080x1920), H.264, 1 vídeo / 0 áudio, duração 23s. Narrativa: gancho → problema → transformação → demonstração → destaque → benefício → encerramento. Artefatos em `.workspace/tmp/hf03a-cand-f/output/`.
 - **Candidata G (06F.4C):** `hf06f-cand-g-ms`, preset `pc-saas-product-showcase-v2-compact` (variante criada), 4 cenas / 13.0s / 9:16 (1080x1920), H.264, 1 vídeo / 0 áudio, duração 13s. Narrativa: impacto → demonstração rápida → benefício → CTA. Estruturalmente distinta de F (menos cenas, duração menor, foco em impacto). Artefatos em `.workspace/tmp/hf03a-cand-g/output/`.
-- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, 4 cenas / 13s, registrado em `platform/registry/preset-templates.json` (contentSha256 `37b3921c...`, 18 arquivos) e allowlist do tenant atualizada. Validado pelo CLI do catalogo de presets.
-- **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` (inclui F e G) e `.workspace/creative-lab/hf06f/comparison/index.html` (comparacao E × F × G).
-- **Comparacao:** `.workspace/logs/hf-master-03a/creative-comparison.json`.
+- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, 4 cenas / 13s, registrado em `platform/registry/preset-templates.json` (contentSha256 `37b3921c...`, 18 arquivos) e allowlist do tenant atualizada. Validado pelo CLI do catálogo de presets.
+- **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` (inclui F e G) e `.workspace/creative-lab/hf06f/comparison/index.html` (comparação E × F × G).
+- **Comparação:** `.workspace/logs/hf-master-03a/creative-comparison.json`.
 
-Ambas as candidatas estao em modo VIDEO CLEAN (sem faixa de audio, sem legenda queimada, narracao TXT separada). Nao sao campanhas aprovadas.
+Ambas as candidatas estão em modo VIDEO CLEAN (sem faixa de áudio, sem legenda queimada, narração TXT separada). Não são campanhas aprovadas.
 
 ## HF-FIRST-05H.1R — B49.2 zoom real PASS e PR #78 integrada (21/12/2026)
 
