@@ -92,6 +92,7 @@ FAST_MODULES = (
     "test_studio_creative",
     "test_studio_engine_consistency",
     "test_studio_guided_mode",
+    "test_studio_header_layout_06e",
     "test_studio_hyperframes_ui",
     "test_studio_mcp",
     "test_studio_preset_identity",

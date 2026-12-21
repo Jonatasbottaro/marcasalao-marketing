@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `ad0afd96df9dd0366f1147f29e2cc724783a0974`
-(documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), reconferida por `git fetch origin` nesta estação.
-Bases anteriores deste cabeçalho: `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
+Base verificada deste cabeçalho: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
+(merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS, 21/12/2026), reconferida por `git fetch origin` nesta estação.
+Bases anteriores deste cabeçalho: `ad0afd96…` (documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
 `09fda641…` (merge da PR #75, 15/12/2026), `e8924f6a…` (merge da PR #73, 14/12/2026),
 `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
 `ef5b62378690cb37613220ed5b3ef4c197281d58` (documentação pós-merge da PR #71, 14/12/2026),
@@ -17,11 +17,37 @@ Bases anteriores deste cabeçalho: `32db50d0…` (merge da PR #77, 16/12/2026), 
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
-## HF-FIRST-05H.1R — B49.2 zoom real PASS (21/12/2026)
+## HF-FIRST-06E — jornada operacional do Video Studio (21/12/2026)
+
+Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
+Branch `feat/hf-first-06e-studio-operational` (worktree `.workspace/worktrees/hf06e`),
+criada de `origin/main` @ `ad0afd96df9dd0366f1147f29e2cc724783a0974`. Zero renders,
+zero chamadas reais de IA, sem publicação/deploy.
+
+- **F35 (corrigido):** a barra `#active-work-bar` ficava com 266 px porque o
+  `flex: 1 1 220px` do select do motor era aplicado no eixo vertical (labels
+  herdavam `flex-direction: column`). `.work-renderer-toggle` e
+  `.work-native-project-toggle` agora declaram `flex-direction: row`;
+  `.renderer-select` usa `flex: 0 1 220px`. Medido: barra 266→140 px, select
+  386×220→220×23 px, conteúdo do modo Vídeos 251 px mais acima.
+- **F36 (corrigido):** `.work-bar` e `.badge` sobrescreviam o atributo `hidden`;
+  sem trabalho aberto a barra "Nenhum trabalho aberto" e o badge "0" da fila
+  apareciam. Regras `.work-bar[hidden]`/`.badge[hidden] { display: none; }`;
+  auditoria de `[hidden]` visível: 2 → 0.
+- **Jornada real (Chromium 1440×900):** criar trabalho guiado Marca Salão pela
+  UI → Etapa 1 do planejamento persistida e relida → upload de PNG sintético
+  (1ª versão) e nova versão da mesma mídia (1→2, sem duplicar) → 3 cenas e
+  timeline com 3 botões → salvar, recarregar e reabrir pela lista; 0 erro de
+  console, 0 `pageerror`, 0 HTTP ≥ 400.
+- **Teste de regressão:** `tools/tests/test_studio_header_layout_06e.py`
+  (6 testes estáticos, rodam no CI Linux). Evidência local em
+  `.workspace/logs/hf-night-consolidation/`.
+
+## HF-FIRST-05H.1R — B49.2 zoom real PASS e PR #78 integrada (21/12/2026)
 
 Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
 Branch `fix/hf-first-05h1r-zoom-proof` (worktree `.workspace/worktrees/hf05h1zoom`),
-PR #78 em Draft (sem merge até a integração condicional desta missão).
+PR #78 **mergeada** (merge `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`, 21/12/2026, CI 6/6 success no SHA final `112ff584`); branch/worktree preservadas.
 
 - **B49.2 passa de BLOCKED a PASS** com zoom de página real: `chrome.tabs.setZoom`
   via extensão temporária mínima em `tools/zoom-ext/` (MV3, permissão só `tabs`,

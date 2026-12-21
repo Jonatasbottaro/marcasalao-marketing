@@ -513,8 +513,11 @@ class SmokePartitionTest(unittest.TestCase):
         # HF-FIRST-05H.1R (16/12/2026): test_studio_zoom_proof_05h1r entrou leve
         # (agregacao e baseline puras, mecanismos stubados, sem navegador),
         # entao fast 44->45 e smoke 40->41.
-        self.assertEqual(len(self.partition["fast"]), 45, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 41, "smoke deve ter 41 modulos")
+        # HF-FIRST-06E (21/12/2026): test_studio_header_layout_06e entrou leve
+        # (contrato CSS/marcacao estatico, sem navegador), entao fast 45->46 e
+        # smoke 41->42.
+        self.assertEqual(len(self.partition["fast"]), 46, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 42, "smoke deve ter 42 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

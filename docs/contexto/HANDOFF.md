@@ -1,18 +1,28 @@
 # Handoff: retomar o projeto
 
-## HF-FIRST-05H.1R — B49.2 PASS e PR #78 (21/12/2026)
+## HF-FIRST-05H.1R — B49.2 PASS e PR #78 integrada (21/12/2026)
 
 - **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
   [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
-- **PR #78** (`fix/hf-first-05h1r-zoom-proof`, worktree
-  `.workspace/worktrees/hf05h1zoom`): B49.2 = PASS via `chrome.tabs.setZoom`
-  (extensão temporária `tools/zoom-ext/`, perfil isolado); suíte do gate com 57
-  testes. Matriz em **138 PASS / 142 = 97,2%**.
+- **PR #78 integrada** (merge `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee` sobre
+  `ad0afd96`; SHA final revisado `112ff584`, CI 6/6 success): B49.2 = PASS via
+  `chrome.tabs.setZoom` (extensão temporária `tools/zoom-ext/`, perfil isolado);
+  suíte do gate com 57 testes. Matriz em **138 PASS / 142 = 97,2%**.
+  Branch/worktree `fix/hf-first-05h1r-zoom-proof` / `hf05h1zoom` preservadas.
 - **Evidência:** `.workspace/logs/hf05h1/zoom-proof.json` (canônico da última
   execução) e cópias imutáveis em `.workspace/logs/hf05h1/runs/<runId>/`.
-- **Se a PR ainda estiver aberta:** revisar diff e check do SHA atual; após o
-  merge, atualizar `docs/contexto/README.md`, este handoff e a base do topo de
-  `ESTADO-ATUAL.md` com o SHA real do merge.
+
+## HF-FIRST-06E — jornada operacional (21/12/2026)
+
+- **Ler primeiro:** topo de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
+  [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
+- **PR Draft #79** da branch `feat/hf-first-06e-studio-operational` (worktree
+  `.workspace/worktrees/hf06e`, base reconciliada com `origin/main` @ `0f8fe0ac`): corrige a barra de trabalho
+  ativo inflada (F35: select de 220 px de altura por `label` column) e registra
+  a jornada operacional real (planejamento, mídia com 2 versões, timeline,
+  salvar/reabrir).
+- **Pendências desta frente:** revisão de formatos, Criativo IA com stubs
+  (06F), candidatas F/G, testes prolongados — ver [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md).
 
 ## HF-FIRST-05H.1 — revisão documental e provas finais (14/12/2026)
 

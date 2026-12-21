@@ -48,14 +48,21 @@ legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
 .readiness-pill.err { border-color: rgba(248,81,73,.4); background: rgba(248,81,73,.12); color: var(--err); }
 #readiness-details { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #14171d; font-size: 13px; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .work-bar { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #14171d; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+/* O atributo hidden precisa vencer o display:flex/inline-block abaixo: sem
+   isto a barra "Nenhum trabalho aberto" e o badge "0" da fila ficavam visiveis. */
+.work-bar[hidden] { display: none; }
+.badge[hidden] { display: none; }
 .work-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
-.work-renderer-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; min-width: 0; max-width: 100%; }
+/* flex-direction row explicito: o seletor global `label` e column e, sem isto,
+   o flex-basis 220px de .renderer-select virava ALTURA de 220px (barra de
+   trabalho ativo com 266px, conteudo empurrado para fora da dobra). */
+.work-renderer-toggle { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; min-width: 0; max-width: 100%; }
 /* Sem esta regra o rotulo ficava em coluna e o alvo de toque abaixo de 24px. */
 .work-clean-toggle { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; cursor: pointer; min-height: 24px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.renderer-select { font-size: 13px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: #1a1e26; color: var(--ink); min-width: 0; max-width: 100%; flex: 1 1 220px; }
+.renderer-select { font-size: 13px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: #1a1e26; color: var(--ink); min-width: 0; max-width: 100%; flex: 0 1 220px; }
 .work-renderer-note { font-size: 12px; }
 .work-renderer-note.warn { color: #f6d37e; }
-.work-native-project-toggle { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.work-native-project-toggle { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; }
 .work-native-project-toggle[hidden] { display: none; }
 .native-project-input { width: min(380px, 34vw); min-width: 220px; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: #1a1e26; color: var(--ink); }
 .alert-box { padding: 10px 12px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--line); font-size: 14px; }
