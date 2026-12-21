@@ -10,6 +10,23 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-06E — após a correção F35 (21/12/2026)
+
+Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
+
+1. **F35 corrigido e provado em navegador:** barra de trabalho ativo 266→140 px
+   e select do motor 220×220→220×23 px; testes em
+   `tools/tests/test_studio_header_layout_06e.py`.
+2. **Esta branch (`feat/hf-first-06e-studio-operational`):** aguarda revisão e
+   merge da PR Draft. Não inclui a PR #78 (zoom B49.2), que segue sua própria
+   integração condicional.
+3. **Próximas frentes da missão:** revisão de mídias em lote, timeline/preview
+   quadro a quadro, Criativo IA com stubs (06F), candidatas F/G, formatos e
+   testes prolongados — em branches derivadas da main já integrada, sem
+   misturar com esta PR.
+4. **Humano:** teste em dispositivo físico e decisões sobre itens NOT RUN da
+   matriz (B06.2, B24.3, B30.4).
+
 ## HF-FIRST-05H.1 — Fila após a revisão e as provas finais (14/12/2026)
 
 Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).

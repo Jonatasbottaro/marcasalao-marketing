@@ -1,5 +1,17 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-06E — jornada operacional (21/12/2026)
+
+- **Ler primeiro:** topo de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
+  [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
+- **PR Draft** da branch `feat/hf-first-06e-studio-operational` (worktree
+  `.workspace/worktrees/hf06e`, base `ad0afd96`): corrige a barra de trabalho
+  ativo inflada (F35: select de 220 px de altura por `label` column) e registra
+  a jornada operacional real (planejamento, mídia com 2 versões, timeline,
+  salvar/reabrir).
+- **Pendências desta frente:** revisão de formatos, Criativo IA com stubs
+  (06F), candidatas F/G, testes prolongados — ver [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md).
+
 ## HF-FIRST-05H.1 — revisão documental e provas finais (14/12/2026)
 
 - **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
