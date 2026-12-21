@@ -10,6 +10,21 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+## HF-FIRST-05H.1R — após B49.2 PASS (21/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md) · matriz: [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md) (138/142 = 97,2%).
+
+1. **PR #78:** integração condicional (Draft → checks → merge normal). Após o
+   merge, alinhar a base do topo de `ESTADO-ATUAL.md`, `README.md` e este índice
+   ao SHA real do merge.
+2. **Itens executáveis da matriz:** B06.2/B24.3/B30.4 continuam NOT RUN
+   (dependem de decisão/ambiente do titular); B06.3 é FAIL histórico preservado.
+3. **Próxima frente técnica:** jornada operacional do Video Studio (HF-FIRST-06E),
+   auditoria de formatos/mídias e evolução criativa HyperFrames (06F/06G), em
+   branches e PRs Draft próprias, sem misturar com a PR #78.
+4. **Humanos:** avaliação das candidatas A–E na galeria local
+   `.workspace/creative-lab/hf06a/index.html` e teste em dispositivo físico.
+
 ## HF-FIRST-05H.1 — Fila após a revisão e as provas finais (14/12/2026)
 
 Relatório: [HF-FIRST-05H1-RELATORIO.md](../hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md).
