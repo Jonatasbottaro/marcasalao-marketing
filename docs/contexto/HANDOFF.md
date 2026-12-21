@@ -1,5 +1,19 @@
 # Handoff: retomar o projeto
 
+## HF-FIRST-05H.1R — B49.2 PASS e PR #78 (21/12/2026)
+
+- **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e
+  [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
+- **PR #78** (`fix/hf-first-05h1r-zoom-proof`, worktree
+  `.workspace/worktrees/hf05h1zoom`): B49.2 = PASS via `chrome.tabs.setZoom`
+  (extensão temporária `tools/zoom-ext/`, perfil isolado); suíte do gate com 57
+  testes. Matriz em **138 PASS / 142 = 97,2%**.
+- **Evidência:** `.workspace/logs/hf05h1/zoom-proof.json` (canônico da última
+  execução) e cópias imutáveis em `.workspace/logs/hf05h1/runs/<runId>/`.
+- **Se a PR ainda estiver aberta:** revisar diff e check do SHA atual; após o
+  merge, atualizar `docs/contexto/README.md`, este handoff e a base do topo de
+  `ESTADO-ATUAL.md` com o SHA real do merge.
+
 ## HF-FIRST-05H.1 — revisão documental e provas finais (14/12/2026)
 
 - **Ler primeiro:** topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e

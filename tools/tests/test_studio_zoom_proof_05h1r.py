@@ -553,6 +553,8 @@ class MainPassTest(unittest.TestCase):
             passos = [passo(1.0, modo())] + [passo(f, modo()) for f in FATORES if f > 1.0]
             acelerador = {'mecanismo': 'chromium Ctrl+Plus (SendInput)',
                           'aplicado': True, 'passos': passos}
+            extensao = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+                        'aplicado': False, 'elegivel': True, 'motivo': 'nao tentado'}
             dsf = {'mecanismo': 'chromium --force-device-scale-factor',
                    'aplicado': False, 'elegivel': False, 'passos': []}
             ff = {'mecanismo': 'firefox layout.css.devPixelsPerPx',
@@ -611,6 +613,7 @@ class MainPassTest(unittest.TestCase):
                                                    'playwright': fake_pw,
                                                    'playwright.sync_api': fake_sync}), \
                         mock.patch.object(gate, 'try_chromium_accelerator', return_value=acelerador), \
+                        mock.patch.object(gate, 'try_chromium_tabs_zoom', return_value=extensao), \
                         mock.patch.object(gate, 'try_chromium_dsf', return_value=dsf), \
                         mock.patch.object(gate, 'try_firefox_dppx', return_value=ff), \
                         mock.patch.object(gate.shutil, 'rmtree'):
@@ -622,6 +625,16 @@ class MainPassTest(unittest.TestCase):
                 self.assertEqual(payload['exit'], 0)
                 self.assertEqual(len(payload['metricas']), len(FATORES))
                 self.assertTrue(payload['meta']['runId'])
+                run_id = payload['meta']['runId']
+                copia = os.path.join(tmp, 'runs', run_id, 'zoom-proof.json')
+                self.assertTrue(os.path.isfile(copia))
+                with open(copia, encoding='utf-8') as fh:
+                    self.assertEqual(json.load(fh)['status'], 'PASS')
+                self.assertTrue(os.path.isdir(os.path.join(tmp, 'runs', run_id, 'visual-zoom')))
+                bloco = [p for p in payload['passos'] if p['passo'] == 'mecanismos'][0]
+                nomes = [a['mecanismo'] for a in bloco['resultado']]
+                self.assertIn('chromium chrome.tabs.setZoom (extensao de prova)', nomes)
+                self.assertEqual(len(nomes), 4)
             finally:
                 gate.RUNS, gate.VISUAL = old
 
@@ -644,6 +657,22 @@ class ResultadoAntigoTest(unittest.TestCase):
                     json.dump({'status': 'PASS', 'exit': 0}, fh)
                 gate.clear_previous_result()
                 self.assertFalse(os.path.exists(caminho))
+            finally:
+                gate.RUNS, gate.VISUAL = old
+
+    def test_limpar_canonico_preserva_arquivo_por_execucao(self):
+        with self._tmp() as tmp:
+            old = (gate.RUNS, gate.VISUAL)
+            gate.RUNS, gate.VISUAL = tmp, os.path.join(tmp, 'visual')
+            try:
+                antigo = os.path.join(tmp, 'runs', '20260101T000000-1', 'zoom-proof.json')
+                os.makedirs(os.path.dirname(antigo), exist_ok=True)
+                with open(antigo, 'w', encoding='utf-8') as fh:
+                    json.dump({'status': 'PASS', 'exit': 0}, fh)
+                with open(os.path.join(tmp, 'zoom-proof.json'), 'w', encoding='utf-8') as fh:
+                    json.dump({'status': 'PASS', 'exit': 0}, fh)
+                gate.clear_previous_result()
+                self.assertTrue(os.path.isfile(antigo))
             finally:
                 gate.RUNS, gate.VISUAL = old
 
@@ -712,6 +741,74 @@ class EvidenciaTest(unittest.TestCase):
                 self.assertTrue(os.path.isdir(os.path.join(tmp, 'zoom-proof.json')))
             finally:
                 gate.RUNS, gate.VISUAL = old
+
+
+class TabsZoomExtensaoTest(unittest.TestCase):
+    """chrome.tabs.setZoom: zoom de pagina real, sem depender de SendInput.
+
+    A extensao de prova e minima (permissao `tabs`, host 127.0.0.1) e vive em
+    tools/zoom-ext. Nenhum teste aqui abre navegador: o contexto e substituido.
+    """
+
+    def test_extensao_declarada_como_elegivel(self):
+        with mock.patch.object(gate, 'CHROME', os.path.join(gate.ROOT, 'nao-existe', 'chrome.exe')):
+            resultado = gate._tabs_zoom_once(None, 'http://127.0.0.1:1/', FATORES)
+        self.assertTrue(resultado['elegivel'])
+        self.assertFalse(resultado['aplicado'])
+
+    def test_sem_chrome_registra_motivo_sem_excecao(self):
+        with mock.patch.object(gate, 'CHROME', os.path.join(gate.ROOT, 'nao-existe', 'chrome.exe')):
+            resultado = gate._tabs_zoom_once(None, 'http://127.0.0.1:1/', FATORES)
+        self.assertFalse(resultado['aplicado'])
+        self.assertIn('chrome ausente', resultado['motivo'])
+
+    def test_sem_manifesto_registra_motivo_sem_excecao(self):
+        with mock.patch.object(gate, 'CHROME', sys.executable), \
+                mock.patch.object(gate, 'EXT', os.path.join(gate.ROOT, 'nao-existe')):
+            resultado = gate._tabs_zoom_once(None, 'http://127.0.0.1:1/', FATORES)
+        self.assertFalse(resultado['aplicado'])
+        self.assertIn('extensao de prova ausente', resultado['motivo'])
+
+    def test_manifesto_minimo_sem_coleta(self):
+        caminho = os.path.join(gate.EXT, 'manifest.json')
+        with open(caminho, encoding='utf-8') as fh:
+            manifesto = json.load(fh)
+        self.assertEqual(manifesto['manifest_version'], 3)
+        self.assertEqual(manifesto['permissions'], ['tabs'])
+        self.assertEqual(manifesto['host_permissions'], ['http://127.0.0.1/*'])
+        self.assertNotIn('content_scripts', manifesto)
+        self.assertTrue(os.path.isfile(os.path.join(gate.EXT, manifesto['background']['service_worker'])))
+
+    def test_zoom_aplicado_pela_extensao_pode_passar(self):
+        passos = [passo(1.0, modo())] + [passo(f, modo()) for f in FATORES if f > 1.0]
+        extensao = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+                    'aplicado': True, 'elegivel': True, 'passos': passos}
+        status, metrics, _ = gate.aggregate_status([extensao], FATORES)
+        self.assertEqual(status, 'PASS')
+        self.assertEqual(len(metrics), len(FATORES))
+
+    def test_extensao_nao_aplicada_nao_vira_pass(self):
+        extensao = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+                    'aplicado': False, 'elegivel': True, 'motivo': 'sem chrome'}
+        status, metrics, _ = gate.aggregate_status([extensao], FATORES)
+        self.assertEqual(status, 'BLOCKED')
+        self.assertEqual(metrics, {})
+
+    def test_retry_para_quando_a_extensao_aplica(self):
+        aplicado = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+                    'aplicado': True, 'elegivel': True, 'passos': []}
+        with mock.patch.object(gate, '_tabs_zoom_once', return_value=aplicado) as falso:
+            resultado = gate.try_chromium_tabs_zoom(None, 'http://127.0.0.1:1/', FATORES)
+        self.assertTrue(resultado['aplicado'])
+        self.assertEqual(falso.call_count, 1)
+
+    def test_retry_nao_repete_motivo_nao_recuperavel(self):
+        sem_chrome = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+                      'aplicado': False, 'elegivel': True, 'motivo': 'chrome ausente'}
+        with mock.patch.object(gate, '_tabs_zoom_once', return_value=sem_chrome) as falso:
+            resultado = gate.try_chromium_tabs_zoom(None, 'http://127.0.0.1:1/', FATORES)
+        self.assertFalse(resultado['aplicado'])
+        self.assertEqual(falso.call_count, 1)
 
 
 if __name__ == '__main__':

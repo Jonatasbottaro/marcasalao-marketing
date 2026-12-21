@@ -6,8 +6,9 @@ prossegue se a medicao confirmar que o zoom foi realmente aplicado
 (devicePixelRatio e viewport CSS mudam juntos). Se nenhum mecanismo aplicar,
 o resultado e BLOCKED com a causa medida -- nunca PASS.
 
-Mecanismos tentados (so o acelerador do usuario concorre a PASS):
+Mecanismos tentados (elegiveis concorrem a PASS):
   chromium  acelerador Ctrl+Plus via SendInput do Windows (janela headed)  elegivel
+  chromium  chrome.tabs.setZoom via extensao temporaria de prova           elegivel
   chromium  --force-device-scale-factor no lancamento                     diagnostico
   firefox   layout.css.devPixelsPerPx (escala de DPI, nao zoom de pagina) diagnostico
 
@@ -41,6 +42,7 @@ if TOOLS not in sys.path:
 BROWSERS = os.path.join(ROOT, '.workspace', 'tools', 'pw-browsers')
 # Worktrees nao tem pw-browsers proprio: o Chrome vem da raiz principal quando existir.
 CHROME = os.path.join(BROWSERS, 'chromium-1259', 'chrome-win64', 'chrome.exe')
+EXT = os.path.join(ROOT, 'tools', 'zoom-ext')
 
 MODES = ('home', 'connections', 'compare', 'health')
 report = []
@@ -78,7 +80,8 @@ def clear_previous_result():
     """Remove o resultado anterior antes de medir.
 
     Uma execucao interrompida (processo morto) nao pode deixar um PASS antigo
-    no caminho oficial e ser confundida com o estado atual.
+    no caminho oficial e ser confundida com o estado atual. O arquivo removido e
+    apenas o canonico: as copias por execucao (runs/<runId>/) sao preservadas.
     """
     try:
         os.remove(os.path.join(RUNS, 'zoom-proof.json'))
@@ -402,6 +405,98 @@ def try_chromium_accelerator(pw, url, factors, sweep=False):
     return last
 
 
+def _tabs_zoom_once(pw, url, factors, sweep=False):
+    """chrome.tabs.setZoom: zoom de pagina real do Chromium, medido por dpr+viewport.
+
+    Sobe o Chromium headed com uma extensao temporaria minima (MV3, permissao
+    "tabs", host 127.0.0.1) num perfil isolado sob .workspace. O service worker
+    e acessado pelo Playwright para chamar chrome.tabs.setZoom/getZoom na aba do
+    Studio. E o mesmo eixo do zoom de pagina do usuario (nao e CSS, DSF nem pref
+    de DPI): so conta se dpr e viewport CSS mudarem juntos na proporcao do nivel.
+    """
+    result = {'mecanismo': 'chromium chrome.tabs.setZoom (extensao de prova)',
+              'aplicado': False, 'elegivel': True, 'passos': []}
+    if not os.path.isfile(CHROME):
+        result['motivo'] = f'chrome ausente: {CHROME}'
+        return result
+    if not os.path.isfile(os.path.join(EXT, 'manifest.json')):
+        result['motivo'] = f'extensao de prova ausente: {EXT}'
+        return result
+    profile = os.path.join(MAIN_ROOT, '.workspace', 'tmp', f'zoom-ext-{os.getpid()}')
+    shutil.rmtree(profile, ignore_errors=True)
+    ctx = None
+    try:
+        ctx = pw.chromium.launch_persistent_context(
+            profile, executable_path=CHROME, headless=False, viewport=None,
+            args=[f'--disable-extensions-except={EXT}', f'--load-extension={EXT}',
+                  '--window-size=1440,900', '--no-first-run', '--no-default-browser-check'])
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        if not page.url.startswith(url.rstrip('/')):
+            page.goto(url, wait_until='load')
+        page.wait_for_timeout(600)
+        sw = None
+        for _ in range(60):
+            if ctx.service_workers:
+                sw = ctx.service_workers[0]
+                break
+            page.wait_for_timeout(250)
+        if sw is None:
+            result['motivo'] = 'service worker da extensao de prova nao iniciou'
+            return result
+        tabs = sw.evaluate("""async (prefix) => {
+            const t = await chrome.tabs.query({});
+            return t.filter(x => (x.url || '').startsWith(prefix)).map(x => ({id: x.id, url: x.url}));
+        }""", url.rstrip('/'))
+        if not tabs:
+            result['motivo'] = 'extensao nao encontrou a aba do Studio'
+            return result
+        tab_id = tabs[0]['id']
+        baseline = measure(page)
+        result['antes'] = baseline
+        for factor in factors:
+            applied_api = sw.evaluate("""async ([id, z]) => {
+                await chrome.tabs.setZoom(id, z);
+                return await chrome.tabs.getZoom(id);
+            }""", [tab_id, factor])
+            page.wait_for_timeout(700)
+            after = measure(page)
+            ok = state_established(baseline, after, factor)
+            step = {'zoom': factor, 'apiZoom': applied_api, 'depois': after, 'aplicado': ok}
+            if sweep and ok:
+                step['modos'] = sweep_modes(page, 'chromium-ext', factor)
+            result['passos'].append(step)
+        result['aplicado'] = any(s['aplicado'] for s in result['passos'] if s['zoom'] > 1.0)
+        if not result['aplicado']:
+            result['motivo'] = 'chrome.tabs.setZoom nao alterou dpr e viewport CSS juntos'
+        try:
+            sw.evaluate("async (id) => { await chrome.tabs.setZoom(id, 1.0); }", tab_id)
+        except Exception:
+            pass
+    except Exception as exc:
+        result['motivo'] = f'{type(exc).__name__}: {str(exc)[:200]}'
+    finally:
+        if ctx is not None:
+            try:
+                ctx.close()
+            except Exception:
+                pass
+        shutil.rmtree(profile, ignore_errors=True)
+    return result
+
+
+def try_chromium_tabs_zoom(pw, url, factors, sweep=False):
+    """Reexecuta uma vez se a janela/contexto fechar durante a medicao."""
+    last = None
+    for _ in range(2):
+        result = _tabs_zoom_once(pw, url, factors, sweep)
+        motivo = str(result.get('motivo', ''))
+        if result['aplicado'] or not any(m in motivo for m in RETRY_MOTIVOS):
+            return result
+        last = result
+        time.sleep(2)
+    return last
+
+
 def _measure_with_args(pw, url, extra):
     b = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox', '--window-size=1440,900'] + extra)
     try:
@@ -561,6 +656,7 @@ def aggregate_status(attempts, factors):
 
 
 def main(port, factors):
+    global VISUAL
     reset_report()
     clear_previous_result()
     try:
@@ -573,11 +669,22 @@ def main(port, factors):
     base = f'http://127.0.0.1:{port}'
     status = 'ERROR'
     metrics = {}
+    run_id = f'{time.strftime("%Y%m%dT%H%M%S")}-{os.getpid()}'
+    run_dir = os.path.join(RUNS, 'runs', run_id)
+    visual_anterior = VISUAL
     meta = {'inicio': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'porta': port,
-            'runId': f'{time.strftime("%Y%m%dT%H%M%S")}-{os.getpid()}',
+            'runId': run_id, 'runDir': run_dir,
             'zooms': factors, 'modos': list(MODES), 'raiz': ROOT, 'main_root': MAIN_ROOT,
             'navegadores': {}}
     httpd = studio = None
+    try:
+        # Cada execucao tem diretorio proprio: duas rodadas simultaneas nao
+        # apagam a evidencia uma da outra (o canonico e so a ultima).
+        os.makedirs(os.path.join(run_dir, 'visual-zoom'), exist_ok=True)
+    except OSError as exc:
+        print(f'[erro] nao foi possivel preparar o diretorio da execucao: {exc}', flush=True)
+        return EXIT['ERROR']
+    VISUAL = os.path.join(run_dir, 'visual-zoom')
     try:
         # Importacao dentro do try: ausencia de Playwright/Studio vira ERROR
         # (codigo 3) com JSON gravado, nunca FAIL (1) sem evidencia.
@@ -606,6 +713,7 @@ def main(port, factors):
                 meta['navegadores'][name] = browser_version(pw, name)
             attempts = [
                 try_chromium_accelerator(pw, base + '/', factors, sweep=True),
+                try_chromium_tabs_zoom(pw, base + '/', factors, sweep=True),
                 try_chromium_dsf(pw, base + '/', factors),
                 try_firefox_dppx(pw, base + '/', factors),
             ]
@@ -631,17 +739,24 @@ def main(port, factors):
                 httpd.server_close()
         except OSError:
             pass
+        VISUAL = visual_anterior
 
     meta['fim'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
     payload = {'criterio': 'B49.2', 'status': status, 'exit': EXIT[status],
                'zooms': factors, 'modos': list(MODES), 'metricas': metrics,
                'meta': meta, 'passos': report}
+    destino = os.path.join(RUNS, 'zoom-proof.json')
     try:
-        with open(os.path.join(RUNS, 'zoom-proof.json'), 'w', encoding='utf-8', newline='\n') as fh:
+        with open(destino, 'w', encoding='utf-8', newline='\n') as fh:
             json.dump(payload, fh, ensure_ascii=False, indent=2)
     except OSError as exc:
         print(f'[erro] nao foi possivel gravar o resultado: {exc}', flush=True)
         return EXIT['ERROR']
+    # Copia imutavel por execucao: a proxima rodada so substitui o canonico.
+    try:
+        shutil.copyfile(destino, os.path.join(run_dir, 'zoom-proof.json'))
+    except OSError as exc:
+        print(f'[aviso] copia por execucao nao gravada: {exc}', flush=True)
     print(f'B49.2 {status}', flush=True)
     return EXIT[status]
 

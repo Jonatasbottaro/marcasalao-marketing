@@ -17,6 +17,28 @@ Bases anteriores deste cabeçalho: `32db50d0…` (merge da PR #77, 16/12/2026), 
 são o estado vigente; seções anteriores permanecem como registro histórico da rodada em que
 foram escritas.
 
+## HF-FIRST-05H.1R — B49.2 zoom real PASS (21/12/2026)
+
+Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).
+Branch `fix/hf-first-05h1r-zoom-proof` (worktree `.workspace/worktrees/hf05h1zoom`),
+PR #78 em Draft (sem merge até a integração condicional desta missão).
+
+- **B49.2 passa de BLOCKED a PASS** com zoom de página real: `chrome.tabs.setZoom`
+  via extensão temporária mínima em `tools/zoom-ext/` (MV3, permissão só `tabs`,
+  host `http://127.0.0.1/*`, sem `content_scripts`, sem rede) em perfil isolado
+  sob `.workspace/tmp`. Prova: 100/125/150/175/200% × 4 modos do Studio, overflow
+  0; dpr 1→1,25→1,5→1,75→2 e `innerWidth` 1280→1024→853→731→640 (reflow real).
+  Escopo: **Chromium** 160.0.8195.19; Firefox 162.0 e WebKit 27.2 não expõem zoom
+  de página ao gate e permanecem sem prova de zoom (o critério não exige
+  multi-navegador). `SendInput` segue inaplicável nesta sessão; DSF e
+  `layout.css.devPixelsPerPx` seguem diagnóstico.
+- **Correções F32–F34:** mecanismo elegível independente de `SendInput` (F32);
+  preservação por execução em `.workspace/logs/hf05h1/runs/<runId>/` sem manter
+  o canônico de uma execução anterior (F33); testes da extensão, do manifesto
+  mínimo e do arquivo por execução (F34) — **57 testes** no gate.
+- **Cobertura: 138 PASS / 142 = 97,2%** (FAIL 1 histórico B06.3, BLOCKED 0,
+  NOT RUN 3: B06.2, B24.3, B30.4). Nenhum outro critério foi reclassificado.
+
 ## HF-FIRST-05H.1R — B49.2 zoom real BLOCKED (16/12/2026)
 
 Relatório: [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md).

@@ -4,7 +4,51 @@ Base: `origin/main` @ `1978852c` (merge da PR #76) · Branch:
 `fix/hf-first-05h1r-zoom-proof` · **zero renders** · **zero chamadas reais de IA** ·
 nenhuma publicação, agendamento ou deploy.
 
-## Resultado
+> ## Resultado vigente (21/12/2026) — B49.2 = **PASS** (Chromium, zoom de página real)
+>
+> A lacuna era de **mecanismo**: o gate só sabia acionar o zoom pelo acelerador
+> `Ctrl+Plus` via `SendInput`, que esta sessão bloqueia. O zoom de página do
+> Chromium também é controlável pela API oficial `chrome.tabs.setZoom`/`getZoom`
+> (MV3), então o gate passou a tentar um **quarto mecanismo elegível**: uma
+> extensão temporária mínima versionada em `tools/zoom-ext/` (`manifest_version: 3`,
+> permissão apenas `tabs`, host apenas `http://127.0.0.1/*`, sem `content_scripts`,
+> sem rede), carregada por `--load-extension` num perfil isolado sob
+> `.workspace/tmp/zoom-ext-<pid>` e descartada ao fim. O navegador pessoal do
+> titular não é tocado.
+>
+> Prova real (runId `20261221T000804-2488`, exit **0**):
+>
+> | Nível (API) | dpr | `innerWidth` | overflow nos 4 modos |
+> |---|---|---|---|
+> | 100% (1.0) | 1.0 | 1280 | 0 |
+> | 125% (1.25) | 1.25 | 1024 | 0 |
+> | 150% (1.5) | 1.5 | 853 | 0 |
+> | 175% (1.75) | 1.75 | 731 | 0 |
+> | 200% (2.0) | 2.0 | 640 | 0 |
+>
+> `dpr` e viewport CSS mudam juntos na proporção do nível (reflow real), atendendo
+> ao critério da 05H.1R. O `SendInput` continua inelegível nesta sessão (foco não
+> confirmado; entrada não enviada), o DSF e a preferência do Firefox continuam
+> apenas diagnóstico. **Escopo da aprovação:** zoom de página em **Chromium**
+> 160.0.8195.19 (o único motor com API de zoom de página disponível a este gate);
+> Firefox 162.0 e WebKit 27.2 não têm mecanismo de zoom de página exposto ao gate
+> e permanecem sem prova de zoom — o critério B49.2 não exige multi-navegador.
+>
+> Correções desta rodada (F32–F34): mecanismo via extensão (F32, P2 — a ausência
+> dele era o que mantinha B49.2 BLOCKED); preservação por execução (F33, P2 —
+> `runs/<runId>/zoom-proof.json` + `runs/<runId>/visual-zoom/` imutáveis, o
+> canônico `.workspace/logs/hf05h1/zoom-proof.json` continua sendo limpo antes de
+> medir, sem apagar a única cópia de uma execução anterior); testes da extensão e
+> do arquivo por execução (F34, P3 — suíte do gate passa de 48 para **57**).
+>
+> Evidência: `.workspace/logs/hf05h1/zoom-proof.json` e cópia em
+> `.workspace/logs/hf05h1/runs/20261221T000804-2488/zoom-proof.json`; log da
+> rodada em `.workspace/logs/hf-night-consolidation/gate-run2.log`.
+>
+> Matriz atualizada: **138 PASS / 142 = 97,2%** (FAIL 1 histórico B06.3; BLOCKED 0;
+> NOT RUN 3: B06.2, B24.3, B30.4). Nenhum outro critério foi reclassificado.
+
+## Resultado (16/12/2026 — histórico)
 
 **B49.2 = BLOCKED.** Nenhum mecanismo de zoom real de navegador é aplicável nesta
 estação. A cobertura da matriz **não muda**: 137 PASS / 142 (96,5%). BLOCKED não

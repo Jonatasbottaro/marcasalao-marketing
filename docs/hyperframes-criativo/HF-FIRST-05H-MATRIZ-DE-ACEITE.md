@@ -35,6 +35,12 @@ agregado ignora mecanismo com `elegivel: false` mesmo se ele se declarar
 aplicado, e a suíte passou a cobrir o caminho positivo completo (PASS com exit 0
 por dublês) e resultado antigo de execução interrompida.
 
+Atualização 21/12/2026: B49.2 = **PASS** com zoom de página real em Chromium via
+`chrome.tabs.setZoom` (extensão temporária mínima em `tools/zoom-ext/`, perfil
+isolado). 100–200% × 4 modos, overflow 0, dpr e viewport CSS mudando juntos.
+Suíte do gate: **57 testes**. Cobertura: **138 PASS / 142 = 97,2%** (FAIL 1
+histórico, BLOCKED 0, NOT RUN 3). Ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md).
+
 ## Estados atualizados dos critérios herdados (mudanças na 05G)
 
 | ID | Antes (05F) | Agora | Evidência |
@@ -220,7 +226,7 @@ por dublês) e resultado antigo de execução interrompida.
 | ID | Critério | Estado |
 |---|---|---|
 | B49.1 | Varredura visual por viewport (360–1920 px) nos modos do Studio | PASS (05H.1 automatizado: 9 viewports × 3 navegadores, overflow 0) |
-| B49.2 | Estados de zoom do navegador (100–200%) nos modos do Studio | BLOCKED (05H.1R zoom: nenhum mecanismo de zoom real aplicável nesta estação — `SendInput` retorna 0, DSF não reflui layout, Firefox não inicia; ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md)) |
+| B49.2 | Estados de zoom do navegador (100–200%) nos modos do Studio | PASS (21/12/2026: zoom de página real em Chromium 160.0.8195.19 via `chrome.tabs.setZoom` — extensão temporária `tools/zoom-ext/` em perfil isolado; 100–200% × 4 modos, overflow 0, dpr e viewport CSS mudando juntos; Firefox/WebKit sem mecanismo de zoom de página exposto ao gate, fora do escopo; ver [HF-FIRST-05H1R-ZOOM-B49.2.md](HF-FIRST-05H1R-ZOOM-B49.2.md)) |
 
 ### B50 — Laboratório: candidata A (R1)
 | ID | Critério | Estado |
@@ -254,7 +260,7 @@ por dublês) e resultado antigo de execução interrompida.
 
 - Herdados da 2.0 (98): PASS 94 · FAIL 1 (B06.3 histórico) · BLOCKED 0 · NOT RUN 3 (B06.2, B24.3, B30.4).
 - Novos desta missão (B36–B54 + B49.2, 44 critérios): PASS 43 (B39.3/B43.2/B44.2/B49.1 reclassificados **somente** com a evidência da HF-FIRST-05H.1: `ci_studio_hf05h1_browser_proof.py` em Chromium/Firefox/WebKit) · BLOCKED 1 (B49.2 zoom: bloqueio de ambiente medido, não defeito de produto).
-- **Total: 137 PASS / 142 critérios = 96,5%** (FAIL 1 histórico, BLOCKED 1: B49.2, NOT RUN 3: B06.2, B24.3, B30.4). NOT RUN e BLOCKED nunca contam como aprovação; nenhum outro critério foi reclassificado.
+- **Total: 138 PASS / 142 critérios = 97,2%** (FAIL 1 histórico, BLOCKED 0, NOT RUN 3: B06.2, B24.3, B30.4). NOT RUN e BLOCKED nunca contam como aprovação; nenhum outro critério foi reclassificado.
 - Técnica (B01–B16 + B25–B29 + B34 = 69): 67/69 = **97,1%**.
 - Operacional (B17–B22 + B30–B33 = 22): 21/22 = **95,5%**.
 - Governança (B23 + B35 = 4): 4/4 = **100%** (com a ressalva de cota do revisor registrada em B23.2).
