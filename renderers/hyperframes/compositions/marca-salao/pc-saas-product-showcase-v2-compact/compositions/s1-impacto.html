@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-compact-s1-impacto"
+  data-composition-duration="2.5"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 Compact - Cena s1-impacto</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-compact-s1-impacto" data-duration="2.5" data-fps="30">
+        <style>
+          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
+          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
+
+          .s1-kicker {{ position: absolute; left: 120px; top: 300px; color: #F5C107; font-size: 34px; font-weight: 700; letter-spacing: 0.06em; }}
+          .s1-titulo {{ position: absolute; left: 120px; top: 380px; font-size: 56px; font-weight: 700; line-height: 1.1; }}
+          .s1-horario {{ position: absolute; left: 120px; top: 500px; font-size: 30px; font-weight: 700; color: #4F8CFF; background: rgba(79,140,255,0.15); padding: 12px 24px; border-radius: 12px; }}
+
+        </style>
+        <header class="s-header" id="s1-impacto-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s1-impacto-stage" class="s-stage">
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-kicker">QUAL E O SEU PROXIMO ATENDIMENTO?</div>
+          <div class="s1-titulo" id="s1-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-titulo">Seu proximo cliente ja esta esperando.</div>
+          <div class="s1-horario" id="s1-horario" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-horario">10:30 - Coloração</div>
+</div>
+        <script>
+          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 2.5 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-compact-s1-impacto"] = tl; })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "duration": 4.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s3-agenda-solucao-titulo",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s3-agenda-solucao-svg",
+      "bySec": 1.7
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s3-agenda-solucao-header"
+    }
+  ]
+}

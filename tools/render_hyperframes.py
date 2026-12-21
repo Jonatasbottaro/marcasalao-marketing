@@ -213,6 +213,8 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
         cmd.extend(['--out', out_path])
     if args.skip_render:
         cmd.append('--skip-render')
+    if getattr(args, 'skip_check', False):
+        cmd.append('--skip-check')
 
     env['HF005_DIAG'] = diag_target or ''
 
@@ -410,6 +412,7 @@ def main(argv=None):
                         help='Projeto HyperFrames nativo; preserva HTML, assets e sidecars sem recompor')
     parser.add_argument('--out', default=None, help='MP4 de saida')
     parser.add_argument('--skip-render', action='store_true', help='Compoe e roda o check sem renderizar')
+    parser.add_argument('--skip-check', action='store_true', help='Pula a verificacao do HyperFrames (usa quando o navegador nao pode acessar rede externa)')
     parser.add_argument('--still', action='store_true',
                         help='Captura um quadro PNG (F10) em vez de renderizar MP4; exige --out *.png')
     parser.add_argument('--output-dir', default=None,

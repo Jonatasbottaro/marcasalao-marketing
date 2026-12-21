@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-saas-product-showcase-v2-compact",
+  "version": "1.0.0",
+  "name": "MS SaaS Showcase V2 Compact",
+  "category": "demonstracao-produto-saas",
+  "description": "Variante compacta do MS SaaS Showcase V2 para pecas curtas de impacto. Quatro cenas em 13 segundos (9:16, 1080x1920): impacto, demonstracao rapida, beneficio e encerramento. O nome e a descricao deste catalogo sao metadados editoriais, separados dos titulos exibidos. Todo o conteudo variavel entra por parametros e slots de midia; o projeto nativo HyperFrames permanece imutavel.",
+  "status": "experimental",
+  "compatibility": {
+    "renderer": "hyperframes",
+    "minEngineVersion": "0.9.103",
+    "outputProfiles": [
+      {
+        "profileId": "facebook-reels-video",
+        "revision": 2
+      },
+      {
+        "profileId": "instagram-reels-video",
+        "revision": 2
+      }
+    ],
+    "capabilities": [
+      "composition-variables",
+      "native-project-render",
+      "still-preview",
+      "strict-variables",
+      "variables-file"
+    ],
+    "duration": {
+      "minMs": 13000,
+      "maxMs": 13000
+    }
+  },
+  "composition": {
+    "tenant": "marca-salao",
+    "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact"
+  },
+  "scenes": [
+    {
+      "id": "s1-impacto",
+      "name": "Impacto",
+      "narrativeFunction": "hook",
+      "durationMs": 2500
+    },
+    {
+      "id": "s2-demo-rapida",
+      "name": "Demonstracao rapida",
+      "narrativeFunction": "demonstration",
+      "durationMs": 4000
+    },
+    {
+      "id": "s3-beneficio",
+      "name": "Beneficio",
+      "narrativeFunction": "proof",
+      "durationMs": 3500
+    },
+    {
+      "id": "s4-cta",
+      "name": "Encerramento",
+      "narrativeFunction": "cta",
+      "durationMs": 3000
+    }
+  ],
+  "parameters": [
+    {
+      "id": "impacto-kicker",
+      "label": "Kicker de impacto",
+      "type": "string",
+      "required": true,
+      "default": "QUAL E O SEU PROXIMO ATENDIMENTO?",
+      "maxLength": 40,
+      "errorMessage": "O kicker de impacto precisa de ate 40 caracteres.",
+      "scene": "s1-impacto",
+      "editable": true
+    },
+    {
+      "id": "impacto-titulo",
+      "label": "Titulo de impacto",
+      "type": "string",
+      "required": true,
+      "default": "Seu proximo cliente ja esta esperando.",
+      "maxLength": 40,
+      "errorMessage": "O titulo de impacto precisa de ate 40 caracteres.",
+      "scene": "s1-impacto",
+      "editable": true
+    },
+    {
+      "id": "impacto-horario",
+      "label": "Horario de destaque",
+      "type": "string",
+      "required": false,
+      "default": "10:30 - Coloração",
+      "maxLength": 30,
+      "errorMessage": "O horario de destaque precisa de ate 30 caracteres.",
+      "scene": "s1-impacto",
+      "editable": true
+    },
+    {
+      "id": "demo-titulo",
+      "label": "Titulo da demonstracao",
+      "type": "string",
+      "required": true,
+      "default": "Visualize sua agenda.",
+      "maxLength": 40,
+      "errorMessage": "O titulo da demonstracao precisa de ate 40 caracteres.",
+      "scene": "s2-demo-rapida",
+      "editable": true
+    },
+    {
+      "id": "demo-nota",
+      "label": "Nota da demonstracao",
+      "type": "string",
+      "required": false,
+      "default": "Tela ilustrativa, dados fictícios.",
+      "maxLength": 40,
+      "errorMessage": "A nota da demonstracao precisa de ate 40 caracteres.",
+      "scene": "s2-demo-rapida",
+      "editable": true
+    },
+    {
+      "id": "beneficio-titulo",
+      "label": "Titulo do beneficio",
+      "type": "string",
+      "required": true,
+      "default": "Organize seus horários em um só lugar.",
+      "maxLength": 40,
+      "errorMessage": "O titulo do beneficio precisa de ate 40 caracteres.",
+      "scene": "s3-beneficio",
+      "editable": true
+    },
+    {
+      "id": "beneficio-rotulo",
+      "label": "Rotulo do beneficio",
+      "type": "string",
+      "required": false,
+      "default": "Agenda unificada",
+      "maxLength": 30,
+      "errorMessage": "O rotulo do beneficio precisa de ate 30 caracteres.",
+      "scene": "s3-beneficio",
+      "editable": true
+    },
+    {
+      "id": "beneficio-valor",
+      "label": "Valor do beneficio",
+      "type": "string",
+      "required": false,
+      "default": "100% controle",
+      "maxLength": 30,
+      "errorMessage": "O valor do beneficio precisa de ate 30 caracteres.",
+      "scene": "s3-beneficio",
+      "editable": true
+    },
+    {
+      "id": "cta-encerramento",
+      "label": "Chamada do encerramento",
+      "type": "string",
+      "required": true,
+      "default": "Conheça o sistema",
+      "maxLength": 30,
+      "errorMessage": "A chamada do encerramento precisa de ate 30 caracteres.",
+      "scene": "s4-cta",
+      "editable": true
+    },
+    {
+      "id": "dominio",
+      "label": "Dominio",
+      "type": "string",
+      "required": false,
+      "default": "marcasalao.com.br",
+      "maxLength": 40,
+      "errorMessage": "O domínio precisa de ate 40 caracteres.",
+      "scene": "s4-cta",
+      "editable": true
+    }
+  ],
+  "mediaSlots": [
+    {
+      "id": "captura-principal",
+      "scene": "s2-demo-rapida",
+      "purpose": "Captura principal da demonstracao rapida.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": true,
+      "onMissing": "block",
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    },
+    {
+      "id": "selo-encerramento",
+      "scene": "s4-cta",
+      "purpose": "Selo quadrado do encerramento.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": false,
+      "onMissing": "authored-fallback",
+      "recommended": {
+        "width": 1080,
+        "height": 1080
+      },
+      "aspectRatio": "1:1",
+      "allowedOrigins": [
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    }
+  ]
+}

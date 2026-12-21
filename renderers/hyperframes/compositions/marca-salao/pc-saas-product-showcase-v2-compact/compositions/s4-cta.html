@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-compact-s4-cta"
+  data-composition-duration="3"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 Compact - Cena s4-cta</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-compact-s4-cta" data-duration="3" data-fps="30">
+        <style>
+          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
+          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
+
+          .s4-marca {{ position: absolute; left: 120px; top: 400px; font-size: 44px; font-weight: 700; letter-spacing: 0.04em; }}
+          .s4-cta {{ position: absolute; left: 120px; top: 500px; font-size: 36px; font-weight: 700; color: #F5C107; }}
+          .s4-dominio {{ position: absolute; left: 120px; top: 580px; font-size: 28px; color: #F5F7FA; }}
+
+        </style>
+        <header class="s-header" id="s4-cta-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s4-cta-stage" class="s-stage">
+          <div class="s4-marca" id="s4-marca" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="marca-exibicao">Marca Sal�o</div>
+          <div class="s4-cta" id="s4-cta" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="cta-encerramento">Conheça o sistema</div>
+          <div class="s4-dominio" id="s4-dominio" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="dominio">marcasalao.com.br</div>
+</div>
+        <script>
+          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 3 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-compact-s4-cta"] = tl; })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

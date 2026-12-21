@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "presetId": "pc-saas-product-showcase-v2-compact",
+  "presetVersion": "1.0.0",
+  "mission": "HF-FIRST-06F.4C - Candidata G - preset compacto derivado do Showcase V2",
+  "packageVersion": "pc-saas-product-showcase-v2-compact",
+  "identity": "Derivado do preset pc-saas-product-showcase-v2. Mesma paleta, tipografia e lockup do tenant marca-salao. Quatro cenas, 13 segundos.",
+  "motion": "GSAP timeline pausada, seek-safe, deterministico.",
+  "videoClean": {
+    "audioTrack": false,
+    "burnedCaptions": false,
+    "narrationSeparate": true
+  },
+  "source": "Derivado de pc-saas-product-showcase-v2 (HF-FIRST-06F.3)."
+}

@@ -1,0 +1,19 @@
+{
+  "duration": 3.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s2-agenda-problema-titulo",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s2-agenda-problema-svg",
+      "bySec": 1.7
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s2-agenda-problema-header"
+    }
+  ]
+}

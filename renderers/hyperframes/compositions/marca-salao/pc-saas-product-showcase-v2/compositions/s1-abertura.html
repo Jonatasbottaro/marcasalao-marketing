@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-s1-abertura"
+  data-composition-duration="3"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s1-abertura</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-s1-abertura" data-duration="3" data-fps="30">
+        <style>
+          #root {
+            position: absolute; inset: 0; overflow: hidden;
+            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+
+          .s1-kicker { position: absolute; left: 120px; top: 288px; color: var(--primary); font-size: 30px; font-weight: 700; letter-spacing: .14em; }
+          .s1-mask { overflow: hidden; padding-bottom: 6px; }
+          .s1-mask span { display: inline-block; font-size: 76px; line-height: 1.08; font-weight: 700; letter-spacing: -.03em; color: var(--text); }
+          .s1-line-a { position: absolute; left: 120px; top: 348px; }
+          .s1-line-b { position: absolute; left: 120px; top: 452px; }
+          .s1-line-c { position: absolute; left: 120px; top: 556px; }
+          .s1-hl { position: relative; display: inline-block; z-index: 0; color: var(--primary); }
+          .s1-hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 2px; background: var(--primary); transform: scaleX(var(--hf-highlight-scale, 0)); transform-origin: left center; }
+          .s1-bar { position: absolute; left: 120px; top: 700px; width: 220px; height: 10px; border-radius: 4px; background: var(--primary); transform: scaleX(0); transform-origin: left center; }
+          .s1-band { position: absolute; left: 60px; top: 760px; width: 960px; height: 540px; border: 1px solid rgba(181,192,210,.22); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+          .s1-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
+          .s1-note { position: absolute; left: 120px; top: 1360px; color: var(--faint); font-size: 28px; letter-spacing: .02em; }
+          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; --faint: #8E9DB4; }}
+
+        </style>
+        <header class="s-header" id="s1-abertura-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s1-abertura-stage" class="s-stage">
+
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="hook-categoria">ROTINA DA EQUIPE</div>
+          <div class="s1-mask s1-line-a" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-a" data-var-text="hook-titulo">Cada pessoa do time</span></div>
+          <div class="s1-mask s1-line-b" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-b"><span class="s1-hl" id="s1-hl" data-var-text="hook-destaque">com a semana em dia</span></span></div>
+          <div class="s1-mask s1-line-c" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-c" data-var-text="hook-subtitulo">Abra a visão do dia.</span></div>
+          <div class="s1-bar" id="s1-bar"></div>
+          <div class="s1-band" id="s1-band" aria-label="Faixa de abertura" data-layout-allow-safe-zone data-layout-allow-overflow>
+            <img id="s1-band-img" src="assets/captura-placeholder.png" data-var-src="midia-abertura" alt="Mídia de abertura" />
+          </div>
+          <div class="s1-note" id="s1-note" data-layout-allow-safe-zone>Ambiente de demonstração - dados fictícios</div>
+
+        </div>
+        <script>
+          (function () {
+            "use strict";
+            const tl = gsap.timeline({ paused: true });
+            tl.to({}, { duration: 3 });
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-s1-abertura"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "duration": 3.5,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s3-titulo",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s3-card",
+      "bySec": 1.4
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s3-beneficio-header"
+    }
+  ]
+}
