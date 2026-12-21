@@ -1,0 +1,41 @@
+{
+  "duration": 13.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s1-kicker",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s2-band",
+      "bySec": 3.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s3-card",
+      "bySec": 6.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s4-cta",
+      "bySec": 10.7
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s1-header"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s2-demo-rapida-header"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s3-beneficio-header"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s4-cta-header"
+    }
+  ]
+}

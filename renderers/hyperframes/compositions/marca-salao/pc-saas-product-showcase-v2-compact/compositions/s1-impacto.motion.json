@@ -1,0 +1,24 @@
+{
+  "duration": 2.5,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s1-kicker",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s1-titulo",
+      "bySec": 1.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s1-horario",
+      "bySec": 1.4
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s1-header"
+    }
+  ]
+}

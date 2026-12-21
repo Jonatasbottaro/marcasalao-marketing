@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="pc-saas-showcase-v2-compact-main-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121620;
+        font-family: "Marca Salão Sans", Arimo, sans-serif;
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="pc-saas-showcase-v2-compact-main"
+      data-start="0"
+      data-duration="13.0"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="pc-s1-impacto-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-compact-s1-impacto"
+        data-composition-src="compositions/s1-impacto.html"
+        data-start="0"
+        data-duration="2.5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s2-demo-rapida-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-compact-s2-demo-rapida"
+        data-composition-src="compositions/s2-demo-rapida.html"
+        data-start="2.5"
+        data-duration="4.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s3-beneficio-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-compact-s3-beneficio"
+        data-composition-src="compositions/s3-beneficio.html"
+        data-start="6.5"
+        data-duration="3.5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s4-cta-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-compact-s4-cta"
+        data-composition-src="compositions/s4-cta.html"
+        data-start="10"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 13.0 });
+      tl.seek(0);
+      window.__timelines["pc-saas-showcase-v2-compact-main"] = tl;
+    </script>
+  </body>
+</html>

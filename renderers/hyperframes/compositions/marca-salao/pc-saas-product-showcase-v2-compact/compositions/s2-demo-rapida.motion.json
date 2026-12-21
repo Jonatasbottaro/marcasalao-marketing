@@ -1,0 +1,19 @@
+{
+  "duration": 4.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s2-titulo",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s2-band",
+      "bySec": 1.7
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s2-demo-rapida-header"
+    }
+  ]
+}

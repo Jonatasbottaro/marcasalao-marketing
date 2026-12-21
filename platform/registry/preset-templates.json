@@ -25,6 +25,18 @@
       "files": 24,
       "registeredIn": "dadd54cc68bbe31b279943f46a3a7336ea1e4c67",
       "evidence": "HF-FIRST-06F.3 preset MS SaaS Showcase V2"
+    },
+    {
+      "presetId": "pc-saas-product-showcase-v2-compact",
+      "presetVersion": "1.0.0",
+      "tenant": "marca-salao",
+      "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact",
+      "engineVersion": "0.9.103",
+      "contentSha256": "37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637",
+      "rawSha256": "37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637",
+      "files": 18,
+      "registeredIn": "dadd54cc68bbe31b279943f46a3a7336ea1e4c67",
+      "evidence": "HF-FIRST-06F.4C preset MS SaaS Showcase V2 Compact"
     }
   ]
 }

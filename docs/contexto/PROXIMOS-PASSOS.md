@@ -10,6 +10,15 @@ A fila vigente é a **BK-002** abaixo; a BK-001 permanece como registro da rodad
 frente de homologação; onde ela contradisser esta, prevalece esta. As seções datadas anteriores
 permanecem como registro da rodada em que foram escritas.
 
+
+## HF-FIRST-06F.4 — Produção audiovisual (concluída, na branch de feitura) (21/12/2026)
+
+- **Concluído:** candidatas F (R2, 23s/7 cenas/9:16, preset V2) e G (R3, 13s/4 cenas/9:16, preset V2 Compact) renderizadas e validadas (VIDEO CLEAN, ffprobe OK).
+- **Variante de preset:** `pc-saas-product-showcase-v2-compact` v1.0.0, registrado e validado via CLI do catalogo.
+- **Galeria atualizada:** `.workspace/creative-lab/hf06a/index.html` e `.workspace/creative-lab/hf06f/comparison/index.html`.
+- **Orcamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes.
+- **PR #80 aberta como Draft** — aguardando revisão do titular. Nao fazer merge.
+
 ## HF-FIRST-06E — após a correção F35 (21/12/2026)
 
 ## HF-FIRST-06F.3 - Preset comercial MS SaaS Showcase V2 (concluido, na branch de feitura) (21/12/2026)
