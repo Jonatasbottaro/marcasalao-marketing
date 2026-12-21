@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-s5-recursos"
+  data-composition-duration="3"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s5-recursos</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-s5-recursos" data-duration="3" data-fps="30">
+        <style>
+          #root {
+            position: absolute; inset: 0; overflow: hidden;
+            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          
+          .s5-titulo { position: absolute; left: 120px; top: 330px; font-size: 40px; font-weight: 700; }
+          .s5-sub { position: absolute; left: 120px; top: 430px; font-size: 26px; color: var(--muted); max-width: 840px; line-height: 1.35; }
+          .s5-card { position: absolute; width: 440px; height: 300px; border: 1px solid rgba(181,192,210,.22); border-radius: 20px; background: var(--surface); overflow: hidden; }
+          .s5-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+          .s5-chip { position: absolute; left: 18px; bottom: 18px; background: {PRIMARY}; color: {BG}; font-weight: 700; font-size: 24px; padding: 8px 16px; border-radius: 8px; }
+          #s5-card-a {{ left: 60px; top: 560px; }}
+          #s5-card-b {{ left: 580px; top: 560px; }}
+          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; }}
+
+        </style>
+        <header class="s-header" id="s5-recursos-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s5-recursos-stage" class="s-stage">
+          
+          <div class="s5-titulo" id="s5-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="recursos-titulo">Dois pontos da tela</div>
+          <div class="s5-sub" id="s5-sub" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="recursos-texto">Mostre o fluxo sem esconder o detalhe.</div>
+          <div class="s5-card" id="s5-card-a" data-layout-allow-safe-zone data-layout-allow-overflow>
+            <img id="s5-img-a" src="assets/captura-placeholder.png" data-var-src="captura-recurso-a" alt="Recurso A" />
+            <div class="s5-chip" id="s5-rotulo-a" data-var-text="recurso-a-rotulo">Filtro rápido</div>
+          </div>
+          <div class="s5-card" id="s5-card-b" data-layout-allow-safe-zone data-layout-allow-overflow>
+            <img id="s5-img-b" src="assets/captura-placeholder-b.png" data-var-src="captura-recurso-b" alt="Recurso B" />
+            <div class="s5-chip" id="s5-rotulo-b" data-var-text="recurso-b-rotulo">Detalhe do card</div>
+          </div>
+
+        </div>
+        <script>
+          (function () {
+            "use strict";
+            const tl = gsap.timeline({ paused: true });
+            tl.to({}, { duration: 3 });
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-s5-recursos"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "duration": 3.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s7-marca",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s7-cta",
+      "bySec": 1.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s7-dominio",
+      "bySec": 1.4
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s7-header"
+    }
+  ]
+}

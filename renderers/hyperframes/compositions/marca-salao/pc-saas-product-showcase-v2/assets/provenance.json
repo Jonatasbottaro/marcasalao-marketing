@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "presetId": "pc-saas-product-showcase-v2",
+  "presetVersion": "1.0.0",
+  "mission": "HF-FIRST-06F.3 - MS SaaS Showcase V2 (preset comercial reutilizavel)",
+  "packageVersion": "pc-saas-product-showcase-v2",
+  "identity": "Paleta canonica do tenant marca-salao: bg #121620, surface #222C40, primary #F5C107, secondary #4F8CFF, texto #F5F7FA/#B4C0D2, headerBg #0E121C. Cabecalho fixo MARCA SALAO + selo AGENDAMENTO ONLINE.",
+  "typography": "Marca Salao Sans (Arimo, OFL 1.1) vendorizada.",
+  "motion": "GSAP timeline pausada, seek-safe, deterministico. Transicoes sobrepostas (entrada 0.25s antes da virada) conforme correcao 06D.",
+  "videoClean": {
+    "audioTrack": false,
+    "burnedCaptions": false,
+    "narrationSeparate": true
+  },
+  "agenda": "Componentes de agenda dinamica em HTML/CSS/SVG nas cenas s2 (problema) e s3 (solucao)."
+}

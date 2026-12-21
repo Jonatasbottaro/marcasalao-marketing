@@ -13,6 +13,18 @@
       "files": 20,
       "registeredIn": "a29bbf4b1f673e8a3820909a95374c54344f51f2",
       "evidence": "docs/planejamento/R42-FASE-I.md"
+    },
+    {
+      "presetId": "pc-saas-product-showcase-v2",
+      "presetVersion": "1.0.0",
+      "tenant": "marca-salao",
+      "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2",
+      "engineVersion": "0.9.103",
+      "contentSha256": "c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a",
+      "rawSha256": "c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a",
+      "files": 24,
+      "registeredIn": "dadd54cc68bbe31b279943f46a3a7336ea1e4c67",
+      "evidence": "HF-FIRST-06F.3 preset MS SaaS Showcase V2"
     }
   ]
 }

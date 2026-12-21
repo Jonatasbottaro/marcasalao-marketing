@@ -1,0 +1,24 @@
+{
+  "duration": 3.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#s6-titulo",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s6-card-a",
+      "bySec": 1.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#s6-card-b",
+      "bySec": 1.4
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#s6-header"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-s4-demonstracao"
+  data-composition-duration="4"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s4-demonstracao</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-s4-demonstracao" data-duration="4" data-fps="30">
+        <style>
+          #root {
+            position: absolute; inset: 0; overflow: hidden;
+            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          
+          .s4-titulo { position: absolute; left: 120px; top: 330px; font-size: 44px; font-weight: 700; line-height: 1.1; }
+          .s4-sub { position: absolute; left: 120px; top: 450px; font-size: 26px; color: var(--muted); max-width: 840px; line-height: 1.35; }
+          .s4-band { position: absolute; left: 60px; top: 620px; width: 960px; height: 540px; border: 1px solid rgba(181,192,210,.22); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+          .s4-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
+          .s4-note { position: absolute; left: 120px; top: 1240px; color: var(--faint); font-size: 28px; letter-spacing: .02em; }
+          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; --faint: #8E9DB4; }}
+
+        </style>
+        <header class="s-header" id="s4-demonstracao-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s4-demonstracao-stage" class="s-stage">
+          
+          <div class="s4-titulo" id="s4-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="demo-titulo">A rotina em uma tela</div>
+          <div class="s4-sub" id="s4-sub" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="demo-subtitulo">Filtre por período e veja o atendimento.</div>
+          <div class="s4-band" id="s4-band" data-layout-allow-safe-zone data-layout-allow-overflow>
+            <img id="s4-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura principal da demonstracao" />
+          </div>
+          <div class="s4-note" id="s4-note" data-layout-allow-safe-zone data-var-text="demo-texto">Ambiente de demonstração - dados fictícios</div>
+
+        </div>
+        <script>
+          (function () {
+            "use strict";
+            const tl = gsap.timeline({ paused: true });
+            tl.to({}, { duration: 4 });
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-s4-demonstracao"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

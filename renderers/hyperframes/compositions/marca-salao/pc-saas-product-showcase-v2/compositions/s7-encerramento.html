@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"
+  data-composition-id="pc-saas-showcase-v2-s7-encerramento"
+  data-composition-duration="3"
+  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+>
+  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s7-encerramento</title></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="pc-saas-showcase-v2-s7-encerramento" data-duration="3" data-fps="30">
+        <style>
+          #root {
+            position: absolute; inset: 0; overflow: hidden;
+            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
+          .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          
+          .s7-marca { position: absolute; left: 120px; top: 420px; font-size: 44px; font-weight: 700; letter-spacing: .04em; }
+          .s7-cta { position: absolute; left: 120px; top: 540px; font-size: 36px; font-weight: 700; color: {PRIMARY}; }
+          .s7-dominio { position: absolute; left: 120px; top: 620px; font-size: 28px; color: {TEXT}; }
+          .s7-selo { position: absolute; right: 60px; bottom: 120px; width: 220px; height: 220px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(181,192,210,.22); background: var(--surface); }
+          .s7-selo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+          .s7-apoio { position: absolute; left: 120px; top: 720px; color: var(--muted); font-size: 24px; }
+          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; }}
+
+        </style>
+        <header class="s-header" id="s7-encerramento-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-badge">AGENDAMENTO ONLINE</span>
+        </header>
+        <div id="s7-encerramento-stage" class="s-stage">
+          
+          <div class="s7-marca" id="s7-marca" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="marca-exibicao">Marca Sal�o</div>
+          <div class="s7-cta" id="s7-cta" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="cta-encerramento">Conheça o sistema</div>
+          <div class="s7-dominio" id="s7-dominio" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="dominio">marcasalao.com.br</div>
+          <div class="s7-selo" id="s7-selo" data-layout-allow-safe-zone data-layout-allow-overflow>
+            <img id="s7-selo-img" src="assets/selo-placeholder.png" data-var-src="selo-encerramento" alt="Selo de encerramento" />
+          </div>
+          <div class="s7-apoio" id="s7-apoio" data-layout-allow-safe-zone data-var-text="apoio-encerramento">Imagens de ambiente de demonstração</div>
+
+        </div>
+        <script>
+          (function () {
+            "use strict";
+            const tl = gsap.timeline({ paused: true });
+            tl.to({}, { duration: 3 });
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-s7-encerramento"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>

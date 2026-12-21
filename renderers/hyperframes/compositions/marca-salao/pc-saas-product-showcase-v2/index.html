@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" id="pc-saas-showcase-v2-main-composition">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Marca Salão Sans";
+        src: url("vendor/arimo-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121620;
+        font-family: "Marca Salão Sans", Arimo, sans-serif;
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="pc-saas-showcase-v2-main"
+      data-start="0"
+      data-duration="23.0"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="pc-s1-abertura-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s1-abertura"
+        data-composition-src="compositions/s1-abertura.html"
+        data-start="0"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s2-agenda-problema-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s2-agenda-problema"
+        data-composition-src="compositions/s2-agenda-problema.html"
+        data-start="3"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s3-agenda-solucao-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s3-agenda-solucao"
+        data-composition-src="compositions/s3-agenda-solucao.html"
+        data-start="6"
+        data-duration="4.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s4-demonstracao-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s4-demonstracao"
+        data-composition-src="compositions/s4-demonstracao.html"
+        data-start="10"
+        data-duration="4.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s5-recursos-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s5-recursos"
+        data-composition-src="compositions/s5-recursos.html"
+        data-start="14"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s6-valor-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s6-valor"
+        data-composition-src="compositions/s6-valor.html"
+        data-start="17"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div id="pc-s7-encerramento-slot" class="clip"
+        data-composition-id="pc-saas-showcase-v2-s7-encerramento"
+        data-composition-src="compositions/s7-encerramento.html"
+        data-start="20"
+        data-duration="3.0"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 23.0 });
+      tl.seek(0);
+      window.__timelines["pc-saas-showcase-v2-main"] = tl;
+    </script>
+  </body>
+</html>

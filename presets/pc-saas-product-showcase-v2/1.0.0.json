@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "id": "pc-saas-product-showcase-v2",
+  "version": "1.0.0",
+  "name": "MS SaaS Showcase V2",
+  "category": "demonstracao-produto-saas",
+  "description": "Familia de pecas verticais (9:16) que mostram o servico de agendamento do salao em sete batidas: abertura com categoria e titulo; agenda em dois estados (problema/solucao) desenhada em SVG dinamico; demonstracao com captura principal; dois recursos com rotulos; cena de valor; encerramento com CTA configuravel e dominio. O nome e a descricao deste catalogo sao metadados editoriais, separados dos titulos exibidos (que vêm so dos parametros da instancia). Todo o conteudo variavel entra por parametros e slots de midia; o projeto nativo HyperFrames permanece imutavel.",
+  "status": "experimental",
+  "compatibility": {
+    "renderer": "hyperframes",
+    "minEngineVersion": "0.9.103",
+    "outputProfiles": [
+      {
+        "profileId": "facebook-reels-video",
+        "revision": 2
+      },
+      {
+        "profileId": "instagram-reels-video",
+        "revision": 2
+      }
+    ],
+    "capabilities": [
+      "composition-variables",
+      "native-project-render",
+      "still-preview",
+      "strict-variables",
+      "variables-file"
+    ],
+    "duration": {
+      "minMs": 23000,
+      "maxMs": 23000
+    }
+  },
+  "composition": {
+    "tenant": "marca-salao",
+    "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2"
+  },
+  "scenes": [
+    {
+      "id": "s1-abertura",
+      "name": "Abertura",
+      "narrativeFunction": "hook",
+      "durationMs": 3000
+    },
+    {
+      "id": "s2-agenda-problema",
+      "name": "Agenda - problema",
+      "narrativeFunction": "problem",
+      "durationMs": 3000
+    },
+    {
+      "id": "s3-agenda-solucao",
+      "name": "Agenda - solucao",
+      "narrativeFunction": "demonstration",
+      "durationMs": 4000
+    },
+    {
+      "id": "s4-demonstracao",
+      "name": "Demonstracao",
+      "narrativeFunction": "demonstration",
+      "durationMs": 4000
+    },
+    {
+      "id": "s5-recursos",
+      "name": "Recursos",
+      "narrativeFunction": "explanation",
+      "durationMs": 3000
+    },
+    {
+      "id": "s6-valor",
+      "name": "Valor",
+      "narrativeFunction": "proof",
+      "durationMs": 3000
+    },
+    {
+      "id": "s7-encerramento",
+      "name": "Encerramento",
+      "narrativeFunction": "cta",
+      "durationMs": 3000
+    }
+  ],
+  "parameters": [
+    {
+      "id": "hook-categoria",
+      "label": "Categoria da abertura",
+      "type": "string",
+      "required": false,
+      "default": "ROTINA DA EQUIPE",
+      "maxLength": 26,
+      "errorMessage": "A categoria da abertura precisa de ate 26 caracteres em uma linha.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-titulo",
+      "label": "Titulo principal",
+      "type": "string",
+      "required": true,
+      "default": "Cada pessoa do time",
+      "maxLength": 20,
+      "errorMessage": "O titulo principal e uma linha de ate 20 caracteres.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-destaque",
+      "label": "Texto de destaque",
+      "type": "string",
+      "required": true,
+      "default": "com a semana em dia",
+      "maxLength": 20,
+      "errorMessage": "O texto de destaque cabe em ate 20 caracteres.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "hook-subtitulo",
+      "label": "Subtitulo",
+      "type": "string",
+      "required": false,
+      "default": "Abra a visao do dia.",
+      "maxLength": 22,
+      "errorMessage": "O subtitulo da abertura cabe em ate 22 caracteres.",
+      "scene": "s1-abertura",
+      "editable": true
+    },
+    {
+      "id": "demo-titulo",
+      "label": "Titulo da demonstracao",
+      "type": "string",
+      "required": true,
+      "default": "A rotina em uma tela",
+      "maxLength": 30,
+      "errorMessage": "O titulo da demonstracao precisa de ate 30 caracteres.",
+      "scene": "s4-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "demo-subtitulo",
+      "label": "Subtitulo da demonstracao",
+      "type": "string",
+      "required": false,
+      "default": "Filtre por periodo e veja o atendimento.",
+      "maxLength": 46,
+      "errorMessage": "O subtitulo da demonstracao cabe em ate 46 caracteres.",
+      "scene": "s4-demonstracao",
+      "editable": true
+    },
+    {
+      "id": "recursos-titulo",
+      "label": "Titulo dos recursos",
+      "type": "string",
+      "required": true,
+      "default": "Dois pontos da tela",
+      "maxLength": 30,
+      "errorMessage": "O titulo da cena de recursos precisa de ate 30 caracteres.",
+      "scene": "s5-recursos",
+      "editable": true
+    },
+    {
+      "id": "recurso-a-rotulo",
+      "label": "Rotulo do recurso A",
+      "type": "string",
+      "required": false,
+      "default": "Filtro rapido",
+      "maxLength": 18,
+      "errorMessage": "O rotulo do primeiro recurso cabe em ate 18 caracteres.",
+      "scene": "s5-recursos",
+      "editable": true
+    },
+    {
+      "id": "recurso-b-rotulo",
+      "label": "Rotulo do recurso B",
+      "type": "string",
+      "required": false,
+      "default": "Detalhe do card",
+      "maxLength": 18,
+      "errorMessage": "O rotulo do segundo recurso cabe em ate 18 caracteres.",
+      "scene": "s5-recursos",
+      "editable": true
+    },
+    {
+      "id": "beneficio-titulo",
+      "label": "Titulo do beneficio",
+      "type": "string",
+      "required": true,
+      "default": "O que muda no dia",
+      "maxLength": 30,
+      "errorMessage": "O titulo da cena de valor precisa de ate 30 caracteres.",
+      "scene": "s6-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-a-rotulo",
+      "label": "Rotulo do elemento A",
+      "type": "string",
+      "required": false,
+      "default": "Visao por pessoa",
+      "maxLength": 18,
+      "errorMessage": "O rotulo do primeiro card cabe em ate 18 caracteres.",
+      "scene": "s6-valor",
+      "editable": true
+    },
+    {
+      "id": "beneficio-a-valor",
+      "label": "Valor do elemento A",
+      "type": "string",
+      "required": false,
+      "default": "1 tela",
+      "maxLength": 16,
+      "errorMessage": "O destaque do primeiro card cabe em ate 16 caracteres.",
+      "scene": "s6-valor",
+      "editable": true
+    },
+    {
+      "id": "cta-encerramento",
+      "label": "Chamada do encerramento",
+      "type": "string",
+      "required": true,
+      "default": "Conheca o sistema",
+      "maxLength": 30,
+      "errorMessage": "A chamada do encerramento precisa de ate 30 caracteres.",
+      "scene": "s7-encerramento",
+      "editable": true
+    },
+    {
+      "id": "dominio",
+      "label": "Dominio",
+      "type": "string",
+      "required": false,
+      "default": "marcasalao.com.br",
+      "maxLength": 40,
+      "errorMessage": "O dominio cabe em ate 40 caracteres.",
+      "scene": "s7-encerramento",
+      "editable": true
+    }
+  ],
+  "mediaSlots": [
+    {
+      "id": "midia-abertura",
+      "scene": "s1-abertura",
+      "purpose": "Imagem de abertura exibida na faixa da abertura.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": false,
+      "onMissing": "authored-fallback",
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    },
+    {
+      "id": "captura-principal",
+      "scene": "s4-demonstracao",
+      "purpose": "Captura principal da demonstracao.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": true,
+      "onMissing": "block",
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    },
+    {
+      "id": "captura-recurso-a",
+      "scene": "s5-recursos",
+      "purpose": "Primeira imagem de recurso.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": true,
+      "onMissing": "block",
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    },
+    {
+      "id": "captura-recurso-b",
+      "scene": "s5-recursos",
+      "purpose": "Segunda imagem de recurso.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": true,
+      "onMissing": "block",
+      "recommended": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aspectRatio": "16:9",
+      "allowedOrigins": [
+        "screen-capture",
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    },
+    {
+      "id": "selo-encerramento",
+      "scene": "s7-encerramento",
+      "purpose": "Selo quadrado do encerramento.",
+      "acceptedTypes": [
+        "image"
+      ],
+      "required": false,
+      "onMissing": "authored-fallback",
+      "recommended": {
+        "width": 1080,
+        "height": 1080
+      },
+      "aspectRatio": "1:1",
+      "allowedOrigins": [
+        "tenant-asset-library"
+      ],
+      "crop": "authored"
+    }
+  ]
+}
