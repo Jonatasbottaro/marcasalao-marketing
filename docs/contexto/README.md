@@ -4,7 +4,7 @@ Este diretório é o ponto de entrada para continuar o trabalho entre computador
 
 ## Estado vigente (fonte principal — ler primeiro)
 
-Verificado em 21/12/2026 (`main` `0f8fe0ac` merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS; PRs #71/#72/#73/#75/#76/#77/#78 integradas):
+Verificado em 21/12/2026 (`main` `dadd54cc` merge da PR #79 — HF-FIRST-06E, barra de trabalho ativa F35/F36; PRs #71/#72/#73/#75/#76/#77/#78 integradas):
 
 | Assunto | Fonte de verdade |
 |---|---|

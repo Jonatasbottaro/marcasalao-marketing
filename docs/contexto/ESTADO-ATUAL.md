@@ -1,7 +1,7 @@
 # Estado atual do projeto
 
-Base verificada deste cabeçalho: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
-(merge da PR #78 — HF-FIRST-05H.1R, B49.2 PASS, 21/12/2026), reconferida por `git fetch origin` nesta estação.
+Base verificada deste cabeçalho: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
+(merge da PR #79 — HF-FIRST-06E, barra de trabalho ativa F35/F36, 21/12/2026), reconferida por `git fetch origin` nesta estação.
 Bases anteriores deste cabeçalho: `ad0afd96…` (documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),
 `09fda641…` (merge da PR #75, 15/12/2026), `e8924f6a…` (merge da PR #73, 14/12/2026),
 `9cc023a1e756b8abe4b45e3dd6fc5f3a5ba40bcd` (documentação pós-merge da PR #72, 14/12/2026),
@@ -42,6 +42,23 @@ zero chamadas reais de IA, sem publicação/deploy.
 - **Teste de regressão:** `tools/tests/test_studio_header_layout_06e.py`
   (6 testes estáticos, rodam no CI Linux). Evidência local em
   `.workspace/logs/hf-night-consolidation/`.
+
+
+## HF-FIRST-06F.3 - Preset comercial MS SaaS Showcase V2 (21/12/2026)
+
+Relatorio: PR #80 (Draft), branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`), commit `0459f258`.
+Zero renders, zero chamadas reais de IA, sem publicacao/deploy.
+
+- **Novo preset `pc-saas-product-showcase-v2` v1.0.0** (contrato R4.2): composicao nativa HyperFrames de 7 cenas / 23s / 9:16 (1080x1920).
+- **Agenda dinamica** em HTML/CSS/SVG nas cenas de problema e solucao.
+- **Metadados editoriais separados dos titulos exibidos**: nome/descricao do catalogo nao vazam para os titulos de cena (vêm so dos parametros da instancia).
+- **CTA configuravel** (parametro `cta-encerramento`).
+- **Motion deterministico** GSAP (timeline pausada, seek-safe, transicoes sobrepostas da 06D).
+- **VIDEO CLEAN**: narracao TXT separada (`narration-pt-br.txt`), sem faixa de audio, sem legenda queimada.
+- **Identidade marca-salao**: paleta, tipografia e lockup MARCA SALAO.
+- Validado pelo CLI do catalogo de presets (contrato R4.2): PASS, teto 90s, perfis homologados (facebook-reels-video r2, instagram-reels-video r2).
+- Integridade registrada em `platform/registry/preset-templates.json` (contentSha256 `c7c020a0...`, 24 arquivos) e allowlist do tenant em `tenants/marca-salao/guardrails.json`.
+- Preset v1 (`pc-saas-product-showcase`) preservado; correcoes da 06D preservadas.
 
 ## HF-FIRST-05H.1R — B49.2 zoom real PASS e PR #78 integrada (21/12/2026)
 

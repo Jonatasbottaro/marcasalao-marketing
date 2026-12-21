@@ -1,4 +1,16 @@
 # Handoff: retomar o projeto
+# Handoff: retomar o projeto
+
+## hf-master-02 — PROMPT MASTER 02 (21/12/2026) — estado vigente
+
+- **Base:** `main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67` (merge da PR #79 - HF-FIRST-06E, barra de trabalho ativa F35/F36).
+- **PR #79:** mesclada (commit normal `dadd54cc`), CI 6/6 verde, `main` alinhada via fast-forward.
+- **PR #80 (Draft):** `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`, commit `0459f258`) — preset comercial `pc-saas-product-showcase-v2` v1.0.0 (06F.3) concluido e validado; candidatos F/G e 06G/06H pendentes.
+- **Orcamento de render:** 0/5 usados (preservado). Zero publicacoes, zero deploys, zero chamadas reais de IA.
+- **Proxima acao:** retomar em `.workspace/logs/hf-master-02/execution-state.json`; produzir candidatos F/G, 06G, Criativo IA (stubs), 06H, docs e relatorio final Secao 27.
+
+---
+
 
 ## HF-FIRST-05H.1R — B49.2 PASS e PR #78 integrada (21/12/2026)
 

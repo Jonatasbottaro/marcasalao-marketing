@@ -1,7 +1,7 @@
 # Próximos passos
 
-Base deste índice: `origin/main` @ `0f8fe0ac16da687aeec6d7d169ccaf325b6b34ee`
-(merge da PR #78 — HF-FIRST-05H.1R B49.2 PASS, 21/12/2026; a seção vigente é a
+Base deste índice: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
+(merge da PR #79 — HF-FIRST-06E barra de trabalho ativa F35/F36, 21/12/2026; a seção vigente é a
 HF-FIRST-06E no topo. Bases anteriores: `ad0afd96…` PR #77, `9cc023a1…` PR #72, `ef5b6237…` PR #71 e `b6b1110c…` PR #63).
 Bases anteriores: `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61),
 `6568f5fea6ce06ee35d98abaf50d990f2cf5ce27` (merge da PR #57)
@@ -11,6 +11,13 @@ frente de homologação; onde ela contradisser esta, prevalece esta. As seções
 permanecem como registro da rodada em que foram escritas.
 
 ## HF-FIRST-06E — após a correção F35 (21/12/2026)
+
+## HF-FIRST-06F.3 - Preset comercial MS SaaS Showcase V2 (concluido, na branch de feitura) (21/12/2026)
+
+- **Concluido:** preset `pc-saas-product-showcase-v2` v1.0.0, contrato R4.2 validado pelo CLI do catalogo, registrado em `platform/registry/preset-templates.json` (contentSha256 `c7c020a0...`, 24 arquivos) e allowlist do tenant `tenants/marca-salao/guardrails.json` atualizada.
+- Commit `0459f258` na branch `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`); **PR #80 aberta como Draft**.
+- Proximo: produzir candidatos F (R1) e G (R2) (06F.4) e a auditoria de formatos (06G).
+
 
 Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
 
