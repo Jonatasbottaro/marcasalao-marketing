@@ -15,7 +15,7 @@ permanecem como registro da rodada em que foram escritas.
 Relatório: [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md).
 
 1. **F35 corrigido e provado em navegador:** barra de trabalho ativo 266→140 px
-   e select do motor 220×220→220×23 px; testes em
+   e select do motor 386×220→220×23 px; testes em
    `tools/tests/test_studio_header_layout_06e.py`.
 2. **Esta branch (`feat/hf-first-06e-studio-operational`):** aguarda revisão e
    merge da PR Draft #79, reconciliada com a main pós-PR #78 (`0f8fe0ac`).

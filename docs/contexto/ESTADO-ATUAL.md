@@ -29,7 +29,7 @@ zero chamadas reais de IA, sem publicação/deploy.
   herdavam `flex-direction: column`). `.work-renderer-toggle` e
   `.work-native-project-toggle` agora declaram `flex-direction: row`;
   `.renderer-select` usa `flex: 0 1 220px`. Medido: barra 266→140 px, select
-  220×220→220×23 px, conteúdo do modo Vídeos 251 px mais acima.
+  386×220→220×23 px, conteúdo do modo Vídeos 251 px mais acima.
 - **F36 (corrigido):** `.work-bar` e `.badge` sobrescreviam o atributo `hidden`;
   sem trabalho aberto a barra "Nenhum trabalho aberto" e o badge "0" da fila
   apareciam. Regras `.work-bar[hidden]`/`.badge[hidden] { display: none; }`;

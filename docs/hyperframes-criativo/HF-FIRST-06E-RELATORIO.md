@@ -17,7 +17,7 @@ operacional real foi encontrado e corrigido (F35); a jornada completa passa.
 | Etapa | Resultado medido |
 |---|---|
 | Criar trabalho guiado Marca Salão pela UI | OK (`jornada06e-c`, tenant `marca-salao`, projeto e template reais) |
-| Métrica da barra de trabalho ativo | barra **266 px → 140 px**; select **220×220 → 220×23**; `mode-video` subiu ~251 px (y 820 → 569) |
+| Métrica da barra de trabalho ativo | barra **266 px → 140 px**; select **386×220 → 220×23**; `mode-video` subiu ~251 px (y 820 → 569) |
 | Planejamento Etapa 1 | `ideaText` e `briefing.objective` salvos e relidos por `GET /api/works/planning` |
 | Biblioteca de mídias | upload de PNG sintético (96×96) criou `synthetic-06e` com 1 versão; segundo upload na mesma mídia criou a 2ª versão (`1 → 2`) sem duplicar a mídia (total manteve 6) |
 | Vídeo | 3 cenas do template, 3 botões na timeline (`#v-assembly-timeline`), seção de preview presente |
