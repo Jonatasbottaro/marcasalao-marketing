@@ -1,5 +1,5 @@
 /**
- * Expectativas independentes da auditoria AUD-01.2 / MS-CI-1003.
+ * Expectativas independentes da auditoria AUD-01.3 / MS-INTEGRITY-1004.
  *
  * Estes valores foram revisados a partir dos arquivos versionados, do registro de templates,
  * da allowlist do tenant e do historico Git. Nao sao derivados em runtime de nenhuma lista de
@@ -7,12 +7,12 @@
  *
  * Estado de integridade:
  *   - `verified`: arquivo real, registro e allowlist coincidem na estacao atual.
- *   - `blocked-stale-registry`: o registro ainda aponta o hash anterior a limpeza de whitespace
- *     (commit ae44bc21) e a allowlist nao contem o hash atual; trocar o hash exige decisao do
- *     titular. O estado fica registrado como BLOCKED, sem relaxar a conferencia.
+ *   - `blocked-stale-registry` nao integra mais o snapshot: a reconciliacao do V2 Compact
+ *     (ae44bc21, limpeza de whitespace sem mudanca semantica) foi decidida e registrada em
+ *     AUD-01.3, com o hash anterior preservado na allowlist como historico-compat.
  */
 
-export type PresetIntegrityAuditState = 'verified' | 'blocked-stale-registry'
+export type PresetIntegrityAuditState = 'verified'
 
 export interface ApprovedPresetExpectation {
     readonly presetId: string
@@ -32,8 +32,6 @@ export interface ApprovedPresetExpectation {
     readonly registeredIn: string
     readonly evidence: string
     readonly integrityState: PresetIntegrityAuditState
-    /** Hash real da arvore atual quando o registro diverge (caso BLOCKED). */
-    readonly observedContentSha256?: string
 }
 
 /**
@@ -91,20 +89,20 @@ export const APPROVED_INSTALLED_PRESETS: readonly ApprovedPresetExpectation[] = 
         parameterCount: 10,
         mediaSlotCount: 2,
         profileIds: ['facebook-reels-video', 'instagram-reels-video'],
-        contentSha256: '37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637',
-        rawSha256: '37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637',
+        contentSha256: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
+        rawSha256: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
         files: 18,
         registeredIn: 'dadd54cc68bbe31b279943f46a3a7336ea1e4c67',
         evidence: 'HF-FIRST-06F.4C preset MS SaaS Showcase V2 Compact',
-        integrityState: 'blocked-stale-registry',
-        observedContentSha256: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
+        integrityState: 'verified',
     },
 ]
 
 /**
  * Snapshot revisado da allowlist vigente em `tenants/marca-salao/guardrails.json`.
  * O teste de igualdade exata recusa qualquer hash nao autorizado, removido ou reordenado.
- * `blocked-*` registra pendencias de decisao do titular; nao significa autorizacao comercial.
+ * Hashes historicos permanecem com veredito proprio; `blocked-orphan-retain` registra
+ * pendencia de decisao do titular e nao significa autorizacao de conteudo novo.
  */
 export const TENANT_ALLOWLIST_AUDIT = [
     {
@@ -144,8 +142,13 @@ export const TENANT_ALLOWLIST_AUDIT = [
     },
     {
         hash: '37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637',
-        origin: 'pc-saas-product-showcase-v2-compact pre-ae44bc21 (defasado)',
-        verdict: 'blocked-stale-registry',
+        origin: 'pc-saas-product-showcase-v2-compact pre-ae44bc21 (hash historico)',
+        verdict: 'historical-compat',
+    },
+    {
+        hash: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
+        origin: 'pc-saas-product-showcase-v2-compact',
+        verdict: 'approved-current',
     },
 ] as const
 
