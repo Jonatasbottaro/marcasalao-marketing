@@ -10,8 +10,11 @@ continua em [AGENTS.md](../../AGENTS.md); esta política trata apenas de documen
 | --- | --- | --- |
 | Regras de operação, autorização, armazenamento | `AGENTS.md` | resumos em `README.md`, `WORKFLOW.md`, `CLAUDE.md`, templates |
 | Comportamento executável | código + schemas + testes do commit consultado | guias e READMEs técnicos |
-| Estado técnico consolidado | `docs/contexto/ESTADO-ATUAL.md` | `contexto_projeto*.md`, devlogs, aceites |
-| Prioridades e aceite | `docs/contexto/PROXIMOS-PASSOS.md` | checklists operacionais |
+| Retomada entre IDEs e estações | `docs/contexto/CONTINUIDADE-ENTRE-IDES.md` | `docs/INICIO-AQUI.md`, entradas de IDE (`CLAUDE.md`, etc.) |
+| Estado técnico consolidado | `docs/contexto/ESTADO-ATUAL.md` (topo vigente; abaixo do marcador é histórico) | `contexto_projeto*.md`, devlogs, aceites |
+| Prioridades e aceite | `docs/contexto/PROXIMOS-PASSOS.md` (topo vigente) | checklists operacionais |
+| Estados das missões | `docs/governanca/GESTAO-DE-MISSOES.md` | `docs/contexto/HANDOFF.md` e tops de contexto |
+| Inventário documental | `docs/governanca/MAPA-DOCUMENTAL.md` (inclui Apêndice A da AUD-01) | este documento |
 | Arquitetura da fábrica | `docs/arquitetura-fabrica.md` | `README.md` raiz, guia do titular |
 | Operação do Studio | `tools/produce/README.md` | `README.md` raiz |
 | Conteúdo editorial de campanha | documentos da própria campanha (`00-briefings/`, `02-hooks/`, `03-roteiros/`, `04-legendas/`) | nenhum resumo externo substitui o registro da campanha |
@@ -57,13 +60,19 @@ valor verificado, ou marca explicitamente a divergência como pendência.
    pendências, próxima ação segura).
 4. Conferir links relativos e contagens dos documentos tocados; conferir que nenhum caminho
    absoluto de máquina foi introduzido (usar `<RAIZ>` ou formulação estrutural).
-5. Não afirmar integração de PR/branch antes de verificá-la no Git (ancestralidade ou merge
+5. Rodar `python tools/validate_docs.py` (somente leitura) e `git diff --check`.
+6. Não afirmar integração de PR/branch antes de verificá-la no Git (ancestralidade ou merge
    observado); referência local de `origin/main` pode estar desatualizada.
-6. Cumprir o handoff de armazenamento de `AGENTS.md`, incluindo a confirmação textual de
+7. Cumprir o handoff de armazenamento de `AGENTS.md`, incluindo a confirmação textual de
    contenção em `<RAIZ>`.
 
 ## 5. Histórico, duplicação e aposentadoria
 
+- **Classificação oficial:** todo `.md` próprio versionado tem classe no Apêndice A do
+  [MAPA-DOCUMENTAL.md](MAPA-DOCUMENTAL.md): `CANONICO`, `COMPLEMENTAR`, `HISTORICO`,
+  `DESATUALIZADO`, `DUPLICADO`, `CONFLITANTE`, `REFERENCIA_TECNICA` ou
+  `PENDENTE_DE_REVISAO`. Documento duvidoso não é apagado nem declarado canônico por
+  suposição: fica marcado como pendência.
 - **Não apagar** documentos históricos. Marcar como histórico no cabeçalho, indicar período
   / branch / commit a que se referem e apontar para a fonte vigente.
 - Resultados históricos (contagens de testes, runs de CI, aceites) permanecem com sua data
@@ -80,13 +89,40 @@ valor verificado, ou marca explicitamente a divergência como pendência.
   manifests de entrega) só mudam pelo seu gerador; editar à mão cria divergência de hash.
 - Bundles de terceiros em `.agents/` não são reorganizados por tarefas de documentação.
 
-## 6. Verificação documental contínua (proposta, não implementada)
+## 6. Verificação documental contínua (validador local implementado na AUD-01)
 
-Proposta para decisão futura do titular: um gate de CI somente leitura que verifique links
-relativos dos documentos próprios, ausência de caminhos de máquina e de segredos, e
-coerência das contagens publicadas (tenants, campanhas, módulos por faixa, gates, domínios,
-lentes) contra o código. **Nenhum script ou workflow foi criado nesta consolidação.**
-Enquanto não existir, a verificação é manual, conforme a seção 4.
+A AUD-01 (22/12/2026) implementou o verificador **somente leitura**
+[`tools/validate_docs.py`](../../tools/validate_docs.py), executável por
+`python tools/validate_docs.py` (opcionalmente `--json`). Ele verifica:
+
+- links Markdown relativos de todos os documentos próprios versionados e referências
+  operacionais a arquivos com caminho (`caminho/arquivo`) nos documentos canônicos e pontos
+  de entrada, ignorando URLs externas, âncoras e bundles de terceiros (`.agents/`,
+  `node_modules/`); exemplos ilustrativos de guias complementares e páginas geradas ficam
+  fora dessa checagem de caminho, mas seus links Markdown continuam validados;
+- existência dos pontos de entrada obrigatórios (`AGENTS.md`, `CLAUDE.md`, `README.md`,
+  `WORKFLOW.md`, `docs/README.md`, `docs/contexto/{README,ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS,CONTINUIDADE-ENTRE-IDES}.md`,
+  `docs/governanca/{DOCUMENTACAO,MAPA-DOCUMENTAL,GESTAO-DE-MISSOES}.md`,
+  `docs/designs/{README,SITEMAP,GUIA-EGM}.md`);
+- integridade do inventário: toda seção numerada do mapa é única, todas as classes
+  obrigatórias aparecem e todo `.md` próprio versionado aparece exatamente uma vez no
+  Apêndice A com classe válida;
+- ausência de autorreferência e de ciclo no grafo fonte → derivado declarado na seção 1;
+- ausência de caminho absoluto de máquina nas zonas vivas dos pontos de entrada/estado
+  (`AGENTS.md` é isento por documentar exemplos históricos da própria regra) e de segredos
+  óbvios nos documentos vivos;
+- afirmações vivas conhecidas como superadas (por exemplo, PR #80 tratada como Draft, PR #79
+  como não mesclada, MASTER 03A marcada como ativa em zona vigente, `execution-state.json`
+  como ponto de retomada ou protocolo HF-004 antigo apresentado como atual). Zonas
+  históricas são isentas: seções abaixo do marcador `<!-- AUD-01: FIM-DO-ESTADO-VIGENTE -->`
+  e documentos classificados como `HISTORICO`/`DESATUALIZADO`/`CONFLITANTE`/`DUPLICADO` no
+  Apêndice A, e adendos datados preservados.
+
+O validador **não** faz parte de workflow de CI (decisão futura do titular), **não**
+reproduz/executa render, suíte audiovisual ou chamada externa, e **não** grava hashes
+próprios nem altera arquivos. A verificação de formatação (`git diff --check`) continua
+obrigatória. Contagens publicadas (tenants, campanhas, módulos, gates) continuam conferidas
+manualmente contra o código na base indicada, conforme a seção 4.
 
 ## 7. Estações e sincronização
 

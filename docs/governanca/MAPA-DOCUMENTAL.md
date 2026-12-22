@@ -5,6 +5,17 @@ Inventário da documentação versionada na base `main` @
 canônica relacionada e ação desta consolidação. Política de manutenção:
 [DOCUMENTACAO.md](DOCUMENTACAO.md). Entrada central: [../README.md](../README.md).
 
+> **Nota de cobertura AUD-01 (22/12/2026, base `fd9d228d341e0dafa9dfc53b024253245594cdee`).**
+> A varredura completa foi refeita na AUD-01 e está na **seção 19** e no **Apêndice A**: todos
+> os `.md` próprios versionados (360 herdados + 3 criados na AUD-01 = 363) recebem uma das
+> oito classes oficiais (`CANONICO`, `COMPLEMENTAR`, `HISTORICO`, `DESATUALIZADO`,
+> `DUPLICADO`, `CONFLITANTE`, `REFERENCIA_TECNICA`, `PENDENTE_DE_REVISAO`), com observação
+> quando há pendência, duplicidade ou conflito. As seções 1–18 e 18-A abaixo são o inventário
+> e os adendos históricos das rodadas anteriores (categorias antigas `propria/gerado/editorial`
+> preservadas como registro); não são inventário paralelo — o Apêndice A é a cobertura
+> completa. Nenhum arquivo foi movido ou apagado; bundles de terceiros (`.agents/`) e
+> artefatos locais não versionados (`.workspace/`) são tratados na seção 19.
+
 > **Nota de cobertura (01/12/2026, N-001).** O cabeçalho acima continua descrevendo a varredura de
 > 22/11/2026, que é o inventário original e não foi refeito por inteiro. A integração HyperFrames
 > (#36 `3235d838`, #37 `a9b49a43`, #38 `f07c1c9a`) e a operação N-001 acrescentaram documentos que
@@ -399,7 +410,10 @@ Reconstrução do ambiente (10/12/2026, após o fechamento): `python tools/video
 foram atualizados com a data da reconstrução, preservando o estado medido no momento do
 fechamento. Nenhum teste de fumaça, render ou CI foi executado.
 
-## 18. Adendo — HF-FIRST-05H/06A integradas e HF-FIRST-05H.1 (14/12/2026)
+## 18-A. Adendo — HF-FIRST-05H/06A integradas e HF-FIRST-05H.1 (14/12/2026)
+
+_(Numeração corrigida pela AUD-01: havia duas seções “## 18”; o conteúdo desta rodada foi
+preservado e a anterior continua em “## 18”.)_
 
 Entrada canônica do estado vigente: topo de `docs/contexto/ESTADO-ATUAL.md` (base `9cc023a1` via PR #72; bases anteriores `ef5b6237` PR #71).
 | Caminho | Finalidade | Categoria | Situação | Observação |
@@ -411,3 +425,465 @@ Entrada canônica do estado vigente: topo de `docs/contexto/ESTADO-ATUAL.md` (ba
 | `docs/hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md` | B49.2 zoom real: mecanismos medidos; PASS com `chrome.tabs.setZoom` em Chromium | propria | vigente | PR #78 integrada (merge `0f8fe0ac`); gate `tools/ci_studio_hf05h1_zoom_proof.py`; Firefox/WebKit sem prova de zoom |
 | `docs/hyperframes-criativo/HF-FIRST-06E-RELATORIO.md` | Jornada operacional do Video Studio: F35 (barra 266→140 px) e F36 (`hidden` 2→0) + prova de navegador | propria | vigente | PR Draft #79 (branch `feat/hf-first-06e-studio-operational`); evidência local em `.workspace/logs/hf-night-consolidation/` |
 | `docs/contexto/{README,ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS}.md` | Ponto central de continuidade | propria | vigente | topo vigente atualizado (base `0f8fe0ac`); histórico preservado |
+
+> **Nota AUD-01 (22/12/2026):** a linha da tabela acima que diz “PR Draft #79” é registro de
+> 14/12/2026; a PR #79 foi mesclada em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67` (21/12/2026).
+> Estado vigente no topo de [../contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md).
+
+
+## 19. Consolidação AUD-01 — inventário classificado (22/12/2026)
+
+**Missão:** `MS-DOC-1001 / AUD-01` (somente documental). **Base:** `main` @
+`fd9d228d341e0dafa9dfc53b024253245594cdee` (PR #80 mesclada) + 3 documentos criados nesta
+missão. **Escopo:** todos os `.md` próprios versionados, com classificação única; nenhum
+documento foi movido ou apagado. Política: [DOCUMENTACAO.md](DOCUMENTACAO.md); hub:
+[../README.md](../README.md); continuidade: [../contexto/CONTINUIDADE-ENTRE-IDES.md](../contexto/CONTINUIDADE-ENTRE-IDES.md);
+missões: [GESTAO-DE-MISSOES.md](GESTAO-DE-MISSOES.md).
+
+### 19.1 Classes oficiais
+
+| Classe | Qtd. | Definição |
+| --- | --- | --- |
+| `CANONICO` | 29 | Fonte de verdade vigente do assunto; prevalece sobre resumos. |
+| `COMPLEMENTAR` | 81 | Guia, template, registro editorial ou material de apoio que não contradiz a fonte canônica. |
+| `HISTORICO` | 197 | Registro datado de rodada/aceite/auditoria/decisão; preservado, não é estado vigente nem autorização. |
+| `DESATUALIZADO` | 2 | Descreve estado/plano superado; mantido no caminho com aviso e pendente de consolidação. |
+| `DUPLICADO` | 2 | Conteúdo idêntico a outro documento (hash SHA-256 igual); não é fonte independente. |
+| `CONFLITANTE` | 7 | Contradiz regra ou índice vigente; preservado sem edição, registrado como pendência. |
+| `REFERENCIA_TECNICA` | 37 | Documentação técnica de módulo/runtime/contrato, consumida por código ou operação. |
+| `PENDENTE_DE_REVISAO` | 8 | Não é possível decidir com segurança se está vigente, obsoleto ou conflitante sem revisão futura. |
+
+### 19.2 Contagem por classe (363 documentos próprios)
+
+| Classe | Documentos |
+| --- | --- |
+| `CANONICO` | 29 |
+| `COMPLEMENTAR` | 81 |
+| `HISTORICO` | 197 |
+| `DESATUALIZADO` | 2 |
+| `DUPLICADO` | 2 |
+| `CONFLITANTE` | 7 |
+| `REFERENCIA_TECNICA` | 37 |
+| `PENDENTE_DE_REVISAO` | 8 |
+| **Total** | **363** |
+
+Cobertura: 360 `.md` próprios já versionados em `fd9d228d` (inclui 19 devlogs versionados em
+`.workspace/devlogs/`; sem eles, 341) + 3 novos na AUD-01 (`CONTINUIDADE-ENTRE-IDES.md`,
+`GESTAO-DE-MISSOES.md`, `PROVA-RETOMADA-AUD-01.md`). Conferido pelo Apêndice A e por
+`python tools/validate_docs.py`.
+
+### 19.3 Decisões de consolidação
+
+- **Centralização por índice e classificação, sem movimentação física.** `docs/README.md` é
+  o hub oficial; fontes canônicas continuam nos caminhos atuais. Motivos: consumidores de
+  código dependem de caminhos (seção 4), links relativos e âncoras permanecem válidos, e
+  mover/apagar exigiria autorização própria. Caminhos antigos → novos: **nenhum**.
+- **Dependências de caminho preservadas** (seção 4): `contexto_projeto.md` →
+  `tools/devlog_sync.py`; `05-review-portal/README.md` (gerado); `docs/rastreio-utm.md` e
+  `docs/analytics-utm-playbook.md` (mensagens de ferramentas); `docs/planejamento/TEMPORAL-01-*.md`
+  (filtro de CI); `AGENTS.md`, `CLAUDE.md`, `docs/designs/{README,SITEMAP,GUIA-EGM}.md` →
+  `tools/verify_egm_install.py`; `templates/*/AGENTS.md|CLAUDE.md` (carregados por IDEs nos
+  templates). Nada disso foi movido ou editado para acomodar limpeza visual.
+- **Histórico preservado com fronteira explícita.** Nos três documentos de contexto,
+  `ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md`, a zona vigente termina no marcador
+  `AUD-01: FIM-DO-ESTADO-VIGENTE`; abaixo dele ficam as rodadas anteriores (incluindo a
+  antiga afirmação “PR #80 Draft”, agora histórica e superada pelo merge `fd9d228d`). Em
+  `docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md`, `PROMPT-RETOMADA-HF004.md` e
+  `docs/hyperframes-criativo/HANDOFF.md`, banners datados indicam o protocolo e o estado
+  vigentes. `docs/INICIO-AQUI.md` foi reconciliado (base `fd9d228d`, PR #79/#80 mescladas).
+- **Conflitos e duplicidades não foram corrigidos por reescrita.** Os quatro arquivos
+  `templates/story_reel_vertical/{AGENTS,CLAUDE}.md` e
+  `templates/youtube_horizontal/{AGENTS,CLAUDE}.md` têm SHA-256 idêntico entre si e mantêm
+  política pré-VIDEO CLEAN (legendas queimadas + SRT), conflitante com MKT-VIDEO-002: dois
+  ficam como `CONFLITANTE` e dois como `DUPLICADO`, sem edição (pendência P-07). Os cinco
+  `tenants/*/campaigns/README.md` são `CONFLITANTE` (índices incompletos). Os documentos
+  R4.2, o backlog criativo, `TEMPORAL-02` e o checklist de decisões ficam
+  `PENDENTE_DE_REVISAO`; `docs/hyperframes-criativo/README.md` e
+  `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` ficam `DESATUALIZADO`.
+- **Ausência de relatório próprio da HF-FIRST-06F:** não há arquivo dedicado em
+  `docs/hyperframes-criativo/`; o estado daquela frente está no topo de `ESTADO-ATUAL.md` e
+  no histórico da PR #80. Registrado como pendência P-08, sem inventar relatório.
+
+### 19.4 Terceiros, gerados e locais (fora do inventário de `.md` próprios)
+
+| Conjunto | Tratamento |
+| --- | --- |
+| `.agents/skills/**`, `.agents/plugins/egm/**`, `.agents/plugins/marketplace.json` | **Terceiros** (bundle EGM/upstream); não reorganizar, não contar como documentação própria. `AGENTS.md`/`CLAUDE.md` só referenciam. |
+| `node_modules/`, `platform/dist/`, `tools/studio/frontend/dist/`, caches `.hyperframes/` | Gerados/dependências não versionados; fora do inventário. |
+| `.workspace/logs/`, `.workspace/tmp/`, `.workspace/archives/`, `.workspace/worktrees/`, `.workspace/creative-lab/`, `.workspace/tools/`, `.workspace/clones/` | **Locais por estação**, ignorados pelo Git (exceto os 19 devlogs versionados de propósito em `.workspace/devlogs/`). Não sincronizam; o inventário registra os caminhos citados nos documentos e evidências, sem copiar segredos. |
+| `.workspace/archives/aud-01/20261222-0902/` | Backup local da AUD-01 (47 itens, `manifesto.json`, `SHA256SUMS.txt`, `verificacao.json`); originais não alterados. |
+| `.abacusai/` | Configuração local privada da estação (não versionada); excluída do backup e não inventariada; nenhum segredo copiado. |
+| Arquivos gerados de campanha/portal/calendário | Preservados nos caminhos; só mudam pelo gerador (`tools/publish_pack.py`, `tools/review_dashboard.py`, `tools/campaign_calendar.py`). |
+
+## Apêndice A — Inventário classificado completo (AUD-01)
+
+Todos os `.md` próprios versionados considerados na base `fd9d228d` mais os três criados na
+AUD-01 (363 linhas, uma por documento). A coluna **Classe** usa exclusivamente as oito
+classes da seção 19.1; a coluna **Observação** registra dependência de caminho, geração,
+conflito ou pendência quando aplicável.
+
+| Caminho | Classe | Observação |
+| --- | --- | --- |
+| `.github/PULL_REQUEST_TEMPLATE.md` | COMPLEMENTAR | Template do GitHub; preservado no caminho exigido pela plataforma. |
+| `.github/RELEASE_TEMPLATE.md` | COMPLEMENTAR | Template do GitHub; preservado no caminho exigido pela plataforma. |
+| `.workspace/devlogs/etapa5-agente1.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente1b.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente2.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente2b.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente3.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente4.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente5.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente6.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente7.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente8.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa5-agente9.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente1.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente2.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente3.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente4.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente5.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente6.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente7.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `.workspace/devlogs/etapa6-agente8.md` | HISTORICO | Devlog versionado de propósito (consolidação via tools/devlog_sync.py); exceção documentada. |
+| `00-briefings/README.md` | COMPLEMENTAR | Guia/template de briefing de campanha. |
+| `00-briefings/TEMPLATE-BRIEFING.md` | COMPLEMENTAR | Guia/template de briefing de campanha. |
+| `00-briefings/campanhas/NS-001/ADAPTACAO-CANAIS-E-UTM.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/AUDITORIA-EDITORIAL-2026-11-24.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/AUDITORIA-IDENTIDADE-VISUAL.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/INVENTARIO-CAPTURAS-E-PLANO-GRAVACAO.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/MATRIZ-VERACIDADE-COMERCIAL.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/NS-001-PACOTE-DE-APROVACAO-EDITORIAL.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/PLANO-CONTINUIDADE-PRODUCAO.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/PLANO-PRODUCAO-VIDEO-STUDIO.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/REGISTRO-APROVACAO-2026-11-24.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/VALIDACAO-EXECUCAO-2026-11-05.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/VALIDACAO-FUNCIONAL-AGENDA.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-001/briefing.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-002/NS-002-H02-variacao-carga-cognitiva.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `00-briefings/campanhas/NS-002/briefing.md` | HISTORICO | Briefing e registros editoriais datados de campanha; preservados no caminho. |
+| `01-insta-stories/EDITAR_CAPCUT.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `01-insta-stories/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `02-hooks/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `02-hooks/campanhas/NS-001/RECOMENDACAO-HOOK-2026-11-24.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `02-hooks/campanhas/NS-001/hooks.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `02-hooks/campanhas/NS-002/hooks.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `02-reels-shorts/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `02-reels-shorts/demo_link_agendamento/README.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/hf-piloto-001-organizacao-agenda/README.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/hf-piloto-001-organizacao-agenda/direcao-de-cenas.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/APROVEITAMENTO-NS-002.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/PILOTO-NS-001-REELS.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v1/INDICE-ENTREGA.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v2/INDICE-ENTREGA.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v21/README-v21.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v22/README-v22.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v23/README-v23.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v24/README-v24.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v25/README-v25.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v26/RELATORIO-FINAL.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/GUIA-REUTILIZACAO.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v27/RELATORIO-FINAL.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/editorial-v28/RELATORIO-FINAL.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/legenda-rascunho.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/prova-local/PROVA-LOCAL.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/RELATORIO.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns-001-reels-organizacao-agenda/resultado-03/handoff-publicacao-manual.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/ns002-piloto-01/README.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `02-reels-shorts/r002-agenda-ficticia/README.md` | HISTORICO | Registro/prova editorial datada de campanha ou piloto; não é campanha aprovada automaticamente. |
+| `03-roteiros/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `03-roteiros/campanhas/NS-001/roteiro-001.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `03-roteiros/campanhas/NS-001/storyboard-001.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `03-roteiros/campanhas/NS-002/roteiro-001.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `03-roteiros/campanhas/NS-002/stories-001.md` | HISTORICO | Hooks/roteiro/storyboard datados de campanha; histórico editorial. |
+| `03-youtube-pdf/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `04-legendas/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+| `04-legendas/calendario-editorial.md` | COMPLEMENTAR | Gerado por tools/campaign_calendar.py; não editar à mão. |
+| `04-legendas/instagram_captions.md` | COMPLEMENTAR | Legenda/roteiro editorial complementar; preservar referência publicada. |
+| `04-legendas/legendas_cards.md` | COMPLEMENTAR | Legenda/roteiro editorial complementar; preservar referência publicada. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-clinica-vital-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/clinica-vital/camp-saas-demo-clinica-vital-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/estudio-flow/camp-saas-demo-estudio-flow-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-marca-salao-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/marca-salao/camp-saas-demo-ns001-agenda-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-meu-salao-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/meu-salao/camp-saas-demo-meu-salao-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-multitrack-hub-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-completo-multitrack-001/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-rateios-002/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/facebook-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/instagram-reels.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/pacotes-publicacao/multitrack-hub/camp-shorts-stems-workflow-003/youtube-shorts.md` | COMPLEMENTAR | Pacote social gerado por publish_pack; autoPublish:false; não editar à mão. |
+| `04-legendas/roteiro_0802_cadastro_profissional.md` | COMPLEMENTAR | Legenda/roteiro editorial complementar; preservar referência publicada. |
+| `04-legendas/roteiro_demo_link_agendamento.md` | COMPLEMENTAR | Legenda/roteiro editorial complementar; preservar referência publicada. |
+| `04-legendas/roteiro_enviar_link.md` | COMPLEMENTAR | Legenda/roteiro editorial complementar; preservar referência publicada. |
+| `05-mensuracao/GUIA-MENSURACAO-NS001-NS002.md` | COMPLEMENTAR | Guia de mensuração/validação de destinos (ensaios fictícios declarados). |
+| `05-review-portal/README.md` | REFERENCIA_TECNICA | Gerado por tools/review_dashboard.py; não editar à mão; consumido por gates. |
+| `06-validacao-destinos/GUIA-VALIDACAO-DESTINOS-NS001-NS002.md` | COMPLEMENTAR | Guia de mensuração/validação de destinos (ensaios fictícios declarados). |
+| `AGENTS.md` | CANONICO | Contrato operacional; diretiva EGM e regras preservadas; verificado por tools/verify_egm_install.py (não mover). |
+| `CLAUDE.md` | CANONICO | Entrada resumida de IDE; aponta para AGENTS.md; verificado por tools/verify_egm_install.py (não mover). |
+| `README.md` | CANONICO | Apresentação curta do repositório; aponta para docs/README.md. |
+| `WORKFLOW.md` | CANONICO | Fluxo de marketing e política VIDEO CLEAN (MKT-VIDEO-002). |
+| `contexto_projeto.md` | HISTORICO | Devlog acumulativo; alvo padrão de tools/devlog_sync.py (não mover). |
+| `contexto_projeto_6.md` | HISTORICO | Snapshot v6 pós-Etapa 13.1; números da base `642f570`. |
+| `docs/ARQUIVAMENTO-DE-CAMPANHAS.md` | COMPLEMENTAR | Procedimento de arquivamento de campanhas. |
+| `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-01; aponta para o protocolo de continuidade. |
+| `docs/README.md` | CANONICO | Hub oficial da documentação (consolidado na AUD-01). |
+| `docs/analytics-utm-playbook.md` | CANONICO | Playbook de analytics/UTM; consumidor de código depende do caminho (não mover). |
+| `docs/arquitetura-fabrica.md` | CANONICO | Arquitetura da fábrica; contagens na base indicada e trechos históricos sinalizados. |
+| `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-CI-E-GOVERNANCA-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-CONTRATOS-E-SCHEMAS-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-PIPELINE-HYPERFRAMES-E-ONBOARDING-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-PROJETO-2026-11-22.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-QA-AUDIOVISUAL-E-RESILIENCIA-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/AUDITORIA-RESPONSIVIDADE-E-ACESSIBILIDADE-STUDIO-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/CONSOLIDACAO-DOCUMENTAL-2026-11-22.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/INVENTARIO-TERCEIROS-E-LICENCAS-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/JOB-PRESO-EM-RUNNING-I005-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/MIDIAS-ORFAS-E-GATES-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/NS-001-PRONTIDAO-COMERCIAL.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/PARECER-INTEGRACAO-PR-40-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/PIPELINE-OPERACIONAL-E-ALTERNATIVAS-NS-001-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/RELATORIO-FINAL-I-015-I-016-HOMOLOGACAO.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/RELATORIO-FINAL-N003-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/auditorias/RELATORIO-I-006-CONSOLIDACAO-2026-12-02.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
+| `docs/checklist-decisoes-titular.md` | PENDENTE_DE_REVISAO | Checklist datado (21/11/2026); conferir decisões ainda abertas antes de usar como estado. |
+| `docs/contexto/CONTINUIDADE-ENTRE-IDES.md` | CANONICO | Novo na AUD-01; protocolo obrigatório de retomada entre IDEs e estações. |
+| `docs/contexto/CONTINUIDADE-HF004-OUTRA-IDE.md` | HISTORICO | Handoff datado da HF-004 (28/11/2026); banner AUD-01; não é protocolo vigente. |
+| `docs/contexto/ESTADO-ATUAL.md` | CANONICO | Zona vigente AUD-01 antes do marcador; seções abaixo são histórico preservado. |
+| `docs/contexto/HANDOFF.md` | CANONICO | Zona vigente AUD-01 antes do marcador; seções abaixo são histórico preservado. |
+| `docs/contexto/PROMPT-RETOMADA-HF004.md` | HISTORICO | Prompt datado da HF-004; banner AUD-01; não é instrução de retomada. |
+| `docs/contexto/PROVA-RETOMADA-AUD-01.md` | COMPLEMENTAR | Novo na AUD-01; prova documental simulada em 22/12/2026 (não executada em outra IDE real). |
+| `docs/contexto/PROXIMOS-PASSOS.md` | CANONICO | Zona vigente AUD-01 antes do marcador; seções abaixo são histórico preservado. |
+| `docs/contexto/README.md` | CANONICO | Índice de contexto; topo vigente AUD-01. |
+| `docs/decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md` | CANONICO | Decisão vigente de marca, vídeo, plataforma ou direção do Studio. |
+| `docs/decisoes/MKT-PIPELINE-001-pipeline-criativo-modular.md` | HISTORICO | Decisão histórica; nota datada aponta para a fonte vigente (MKT-VIDEO-002/003 ou platform/README). |
+| `docs/decisoes/MKT-PLATFORM-001-plataforma-multiprojeto.md` | HISTORICO | Decisão histórica; nota datada aponta para a fonte vigente (MKT-VIDEO-002/003 ou platform/README). |
+| `docs/decisoes/MKT-VIDEO-001-producao-modular.md` | HISTORICO | Decisão histórica; nota datada aponta para a fonte vigente (MKT-VIDEO-002/003 ou platform/README). |
+| `docs/decisoes/MKT-VIDEO-002-video-clean-narracao-separada.md` | CANONICO | Decisão vigente de marca, vídeo, plataforma ou direção do Studio. |
+| `docs/decisoes/MKT-VIDEO-003-hyperframes-motor-principal.md` | CANONICO | Decisão vigente de marca, vídeo, plataforma ou direção do Studio. |
+| `docs/decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md` | CANONICO | Decisão vigente de marca, vídeo, plataforma ou direção do Studio. |
+| `docs/designs/GUIA-EGM.md` | CANONICO | Guia multi-harness do EGM; verificado por tools/verify_egm_install.py (não mover). |
+| `docs/designs/README.md` | CANONICO | Especificações aprovadas EGM; verificado por tools/verify_egm_install.py (não mover). |
+| `docs/designs/RODADA-NOTURNA-FLUXO-CAMPANHA-STUDIO.md` | CANONICO | Especificação aprovada do fluxo integrado de provas/Studio/ZIP/backup. |
+| `docs/designs/SITEMAP.md` | CANONICO | Índice de designs aprovados; verificado por tools/verify_egm_install.py (não mover). |
+| `docs/governanca/CI-E-PRS.md` | CANONICO | Mapa de CI, gates locais e PRs; nota AUD-01 sobre validador local; não executa CI. |
+| `docs/governanca/DOCUMENTACAO.md` | CANONICO | Política de manutenção documental; §6 validador local implementado na AUD-01. |
+| `docs/governanca/GESTAO-DE-MISSOES.md` | CANONICO | Novo na AUD-01; estados de missão, critérios e pendências (P-01 a P-09). |
+| `docs/governanca/MAPA-DOCUMENTAL.md` | CANONICO | Este inventário classificado (seção 19 e Apêndice A); histórico preservado. |
+| `docs/guia-finalizacao-externa-capcut-canva.md` | COMPLEMENTAR | Guia operacional de finalização externa. |
+| `docs/guia-novo-nicho.md` | COMPLEMENTAR | Onboarding manual de tenant; scaffolder existe com ressalvas. |
+| `docs/guia-operacional-titular.md` | CANONICO | Rotina diária/semanal do titular. |
+| `docs/guia-painel-video-studio.md` | CANONICO | Guia de operação do Video Studio. |
+| `docs/hermes/2026-10-18/BOT-MARCA-SALAO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-18/BOT-MULTITRACK-HUB.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-18/GUIA-COMPLETO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-18/PROMPT-PARA-COLAR-NO-HERMES.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-18/README.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/ARTES-E-GITHUB-AUTONOMOS.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/CORRECAO-LINKS-MARCA-SALAO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/CORRECAO-LINKS-MULTITRACK-HUB.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/POSTIZ-CONFIGURACAO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/PROMPT-BOT-MARCA-SALAO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-19/PROMPT-BOT-MULTITRACK-HUB.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/2026-10-22/PROMPT-BOT-MARCA-SALAO.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/hermes/README.md` | HISTORICO | Prompt/configuração datada Hermes/Postiz; regras vigentes em AGENTS.md. |
+| `docs/historico/2026-11-02-apresentacao-sistema-salao02.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-02-continuidade-merge-pr-2.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-02-continuidade-merge-pr-3.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-02-continuidade-merge-pr-4.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-12-alinhamento-entre-estacoes-checklist.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-12-governanca-armazenamento-limpeza-branches.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-14-biblioteca-midia-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-14-edicao-gravacoes-cortes-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-14-enquadramento-previa-montagem-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-14-exportacao-multiformato-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-15-clipes-api-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-15-conexoes-texto-imagem-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-15-entrada-mcp-planejamento-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-15-fila-producao-lote-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-15-modelos-variacoes-aceite.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-24-operacao-resultado-03-ns001.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-27-operacao-resultado-24.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-27-operacao-resultado-25.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/2026-11-27-operacao-resultado-26.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/historico/README.md` | HISTORICO | Aceite/registro de sessão; histórico preservado. |
+| `docs/homologacao/n004/NS001-HF-V11-PR-DRAFT.md` | HISTORICO | Registro datado de homologação; histórico. |
+| `docs/homologacao/n004/NS001-HF-V11-REVISAO-VISUAL.md` | HISTORICO | Registro datado de homologação; histórico. |
+| `docs/hyperframes-criativo/AVALIACAO-V3-V4.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/BACKLOG.md` | PENDENTE_DE_REVISAO | Backlog datado da frente criativa; conferir itens ainda abertos. |
+| `docs/hyperframes-criativo/DESIGN-SYSTEM-MOTION.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/DIRECAO-CRIATIVA.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/EVIDENCIAS.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/GUARDRAILS-VISUAIS.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/GUIA-DO-OPERADOR.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/HANDOFF.md` | HISTORICO | Handoff datado da HF-005.2; banner AUD-01. |
+| `docs/hyperframes-criativo/HF-005-4-RELATORIO-DESBLOQUEIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-005-5-PROPOSTA-PR.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-005-5-RELATORIO-CI-PRONTIDAO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-005-6-RELATORIO-RECUPERACAO-CI.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-005-9-RELATORIO-DIAGNOSTICO-CI.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-005-RELATORIO-HARDENING.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-02-RELATORIO-HOMOLOGACAO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-02F-RELATORIO-INTEGRACAO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-03-RELATORIO-CRIATIVO-IA.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-03F-RELATORIO-HOMOLOGACAO-REAL.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-03G-RELATORIO-FECHAMENTO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-04-INVENTARIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-04-RELATORIO-MODO-AVANCADO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05-RELATORIO-INTEGRACAO-MODOS.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05F-MATRIZ-DE-ACEITE.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05F-RELATORIO-HOMOLOGACAO-OPERACIONAL.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05G-MATRIZ-DE-ACEITE.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05G-RELATORIO-FINALIZACAO-TECNICA.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05H-RELATORIO-CONSOLIDACAO-OPERACIONAL.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05H1-RELATORIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-06A-LABORATORIO-CRIATIVO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-06B-RELATORIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-06C-RELATORIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-06D-RELATORIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/HF-FIRST-06E-RELATORIO.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/INVENTARIO-RECURSOS.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/PLANO-DE-TESTES.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/PROVENIENCIA-MIDIAS-REEL-V4.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/README.md` | DESATUALIZADO | Snapshot HF-005.2; nota AUD-01 no topo aponta o estado vigente; consolidação pendente (P-09). |
+| `docs/hyperframes-criativo/REGISTRY-E-COMPONENTES.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/RELATORIO-QUALIDADE-HF004-1.md` | HISTORICO | Relatório/matriz/evidência datada da frente HyperFrames; registro histórico (não é campanha aprovada). |
+| `docs/hyperframes-criativo/REVISAO-INDEPENDENTE-PENDENCIAS.md` | HISTORICO | Revisão independente datada da HF-004.2 (28/11/2026); o próprio texto preserva a análise como histórico e aponta o relatório HF-005 como canônico. |
+| `docs/hyperframes-criativo/SKILLS-E-COMPATIBILIDADE.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/STORYBOARD-REEL-V4.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/TEMPLATES.md` | REFERENCIA_TECNICA | Contrato/guia/design/referência técnica da frente criativa HyperFrames. |
+| `docs/hyperframes-criativo/skills-proprias/brand-visual-compliance/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/hyperframes-criativo/skills-proprias/campaign-factory/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/hyperframes-criativo/skills-proprias/creative-director/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/hyperframes-criativo/skills-proprias/motion-quality-reviewer/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/hyperframes-criativo/skills-proprias/registry-scout/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/hyperframes-criativo/skills-proprias/storyboard-motion-director/SKILL.md` | REFERENCIA_TECNICA | Skill documental própria da frente criativa (espelho/registro). |
+| `docs/migracao-hyperframes/ARQUITETURA-ALVO.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/ATUALIZACOES-E-ROLLBACK.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/CONTRATOS-E-ADAPTADORES.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/CRITERIOS-DE-ACEITE.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/CRONOLOGIA-OPERACOES.md` | HISTORICO | Relatório/cronologia/evidência datada da migração HyperFrames (HF-001/HF-006). |
+| `docs/migracao-hyperframes/DECISOES-E-CONFLITOS.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/EVIDENCIAS.md` | HISTORICO | Relatório/cronologia/evidência datada da migração HyperFrames (HF-001/HF-006). |
+| `docs/migracao-hyperframes/HF-006-HANDOFF.md` | HISTORICO | Relatório/cronologia/evidência datada da migração HyperFrames (HF-001/HF-006). |
+| `docs/migracao-hyperframes/HF-006-RELATORIO-CONSOLIDACAO.md` | HISTORICO | Relatório/cronologia/evidência datada da migração HyperFrames (HF-001/HF-006). |
+| `docs/migracao-hyperframes/INVENTARIO-DOCUMENTAL.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/INVENTARIO-FUNCIONAL.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/MATRIZ-DE-MIGRACAO.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/PLANO-DE-EXECUCAO.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/README.md` | COMPLEMENTAR | Entrada da documentação de migração HyperFrames (HF-001). |
+| `docs/migracao-hyperframes/RELATORIO-MASTER.md` | HISTORICO | Relatório/cronologia/evidência datada da migração HyperFrames (HF-001/HF-006). |
+| `docs/migracao-hyperframes/RUNBOOK-OPERACIONAL.md` | REFERENCIA_TECNICA | Arquitetura/contrato/runbook técnico da migração HyperFrames (HF-001). |
+| `docs/operacao/MKT-BACKUP-01/06-RELATORIO-SEGURANCA.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/07-COMMITS-E-PUSHES.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/08-PULL-REQUESTS-E-MERGES.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/09-RESULTADOS-TESTES.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/10-VERIFICACAO-RECUPERACAO.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/11-PENDENCIAS-FORMATACAO.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/12-RELATORIO-FINAL-MKT-BACKUP-01B.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/13-FECHAMENTO-BK002-DESTINO-2026-12-10.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/MKT-BACKUP-01/README.md` | HISTORICO | Dossiê datado MKT-BACKUP-01/01B; histórico sanitizado. |
+| `docs/operacao/RESTAURACAO-POS-FORMATACAO.md` | COMPLEMENTAR | Procedimento operacional de estação (restauração/runbook Windows); não autoriza execução. |
+| `docs/operacao/RUNBOOK-HYPERFRAMES-WINDOWS.md` | COMPLEMENTAR | Procedimento operacional de estação (restauração/runbook Windows); não autoriza execução. |
+| `docs/planejamento/FINALIZACAO-HYPERFRAMES-FIRST.md` | DESATUALIZADO | Plano com base antiga pinada; pendente de revisão na investigação HyperFrames futura (P-04/P-09). |
+| `docs/planejamento/R001-changelog.md` | HISTORICO | Changelog datado da revisão R001. |
+| `docs/planejamento/R001-formatos-sociais.md` | COMPLEMENTAR | Catálogo de formatos e regras; fonte de código em platform/src/output-profiles/rules.ts. |
+| `docs/planejamento/R42-CONTRATO-PRESET.md` | PENDENTE_DE_REVISAO | Documento R4.2 de presets; conferência de aderência pendente (P-09). |
+| `docs/planejamento/R42-DRIVER.md` | PENDENTE_DE_REVISAO | Documento R4.2 de presets; conferência de aderência pendente (P-09). |
+| `docs/planejamento/R42-FASE-I.md` | PENDENTE_DE_REVISAO | Documento R4.2 de presets; conferência de aderência pendente (P-09). |
+| `docs/planejamento/R42-FASE-J.md` | PENDENTE_DE_REVISAO | Documento R4.2 de presets; conferência de aderência pendente (P-09). |
+| `docs/planejamento/R42-FASE-N.md` | PENDENTE_DE_REVISAO | Documento R4.2 de presets; conferência de aderência pendente (P-09). |
+| `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` | COMPLEMENTAR | Especificação do piloto; caminho consumido por workflow CI (não mover). |
+| `docs/planejamento/TEMPORAL-02-validacao-de-composition.md` | PENDENTE_DE_REVISAO | PRD/proposta em revisão com fatias integradas; conferir estado atual. |
+| `docs/rastreio-utm.md` | CANONICO | Convenções UTM; referência textual consumida por tools/campaign_calendar.py (não mover). |
+| `marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/marcasalao/comfyui/HERMES-POSTIZ.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/marcasalao/comfyui/README.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/marcasalao/posts/2026-10-18-apresentacao-agendamento/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-18-como-funciona-agendamento/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-18-gestao-financeira/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-18-organizacao-agenda-equipe/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-19-escolha-servico-profissional-horario/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-20-antes-de-abrir-organize-o-dia/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-20-atendimento-comeca-com-escuta/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-20-portfolio-fiel-sem-filtros/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-22-cuidados-apos-atendimento-previa/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-22-feedback-que-vira-melhoria-bot/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-22-financeiro-quadrado-v4-aprovado/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-22-imprevistos-avise-com-clareza/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-24-fidelizacao-cliente-recorrente/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-25-servicos-sem-duvidas/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-30-orientacao-chegada-salao/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-10-31-conforto-tambem-e-cuidado/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/marcasalao/posts/2026-11-01-troca-profissional-combinado/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/comfyui/HERMES-POSTIZ-MULTITRACKHUB.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/multitrackhub/comfyui/POSTIZ-LIMPEZA-POS-PUBLICACAO.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/multitrackhub/comfyui/README.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/multitrackhub/identidade-visual/README.md` | COMPLEMENTAR | Runbook/guia de integração de marca (escopo e estação próprios). |
+| `marcas/multitrackhub/posts/2026-10-17-apresentacao/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-17-como-funcionam-rateios/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-19-prepare-seu-ensaio/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-20-ajuda-e-contato/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-20-busca-no-catalogo/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-22-nomes-claros-nas-pistas/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-23-assinatura-premium/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-25-controle-mixagem/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-30-previa-30-segundos/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-10-31-ensaie-as-transicoes/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `marcas/multitrackhub/posts/2026-11-01-bpm-tom/README.md` | HISTORICO | Registro histórico de publicação da marca. |
+| `memory/common/_rules/referencias-publicadas-recentes.md` | COMPLEMENTAR | Regra de referências publicadas recentes; complementa AGENTS.md. |
+| `orchestration/temporal/README.md` | REFERENCIA_TECNICA | README técnico do piloto TEMPORAL-01. |
+| `orchestration/temporal/docs/TEMPORAL-02-ELEPHANT-GOLDFISH.md` | REFERENCIA_TECNICA | Registro técnico do piloto Temporal/Elephant-Goldfish. |
+| `platform/README.md` | REFERENCIA_TECNICA | README técnico do núcleo TypeScript; fonte técnica do módulo. |
+| `renderers/hyperframes/README.md` | REFERENCIA_TECNICA | README técnico do runtime HyperFrames. |
+| `renderers/hyperframes/TEMPLATE.md` | REFERENCIA_TECNICA | Template técnico do runtime HyperFrames. |
+| `templates/CAMPAIGN_TEMPLATE.md` | COMPLEMENTAR | Template de campanha; regras vigentes em AGENTS.md/WORKFLOW.md. |
+| `templates/story_reel_vertical/AGENTS.md` | CONFLITANTE | Política pré-VIDEO CLEAN (“legendas queimadas + SRT”); conflita com MKT-VIDEO-002; não editado (P-07). |
+| `templates/story_reel_vertical/CLAUDE.md` | DUPLICADO | Hash SHA-256 idêntico ao AGENTS.md desta pasta e aos demais templates; também conflita com VIDEO CLEAN; não editado (P-07). |
+| `templates/youtube_horizontal/AGENTS.md` | CONFLITANTE | Política pré-VIDEO CLEAN (“legendas queimadas + SRT”); conflita com MKT-VIDEO-002; não editado (P-07). |
+| `templates/youtube_horizontal/CLAUDE.md` | DUPLICADO | Hash SHA-256 idêntico ao AGENTS.md desta pasta e aos demais templates; também conflita com VIDEO CLEAN; não editado (P-07). |
+| `tenants/clinica-vital/campaigns/README.md` | CONFLITANTE | Lista subconjunto das campanhas do tenant; índice incompleto/conflitante, pendência P-07; não editado. |
+| `tenants/estudio-flow/campaigns/README.md` | CONFLITANTE | Lista subconjunto das campanhas do tenant; índice incompleto/conflitante, pendência P-07; não editado. |
+| `tenants/marca-salao/campaigns/README.md` | CONFLITANTE | Lista subconjunto das campanhas do tenant; índice incompleto/conflitante, pendência P-07; não editado. |
+| `tenants/marca-salao/frame.md` | CANONICO | Design system de vídeo do tenant (frontmatter normativo). |
+| `tenants/meu-salao/campaigns/README.md` | CONFLITANTE | Lista subconjunto das campanhas do tenant; índice incompleto/conflitante, pendência P-07; não editado. |
+| `tenants/multitrack-hub/campaigns/README.md` | CONFLITANTE | Lista subconjunto das campanhas do tenant; índice incompleto/conflitante, pendência P-07; não editado. |
+| `tenants/multitrack-hub/frame.md` | CANONICO | Design system de vídeo do tenant (frontmatter normativo). |
+| `tools/produce/README.md` | REFERENCIA_TECNICA | Guia/contrato técnico do Video Studio; fonte técnica do módulo. |
+| `tools/produce/studio-delivery-verification.md` | REFERENCIA_TECNICA | Guia/contrato técnico do Video Studio; fonte técnica do módulo. |
+| `tools/produce/studio-preflight.md` | REFERENCIA_TECNICA | Guia/contrato técnico do Video Studio; fonte técnica do módulo. |
+| `tools/produce/studio-work-backup.md` | REFERENCIA_TECNICA | Guia/contrato técnico do Video Studio; fonte técnica do módulo. |
+| `tools/render/README.md` | REFERENCIA_TECNICA | README técnico do render local e determinismo. |
+| `videos_brutos/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |

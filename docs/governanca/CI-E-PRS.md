@@ -143,8 +143,10 @@ declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido pas
   `permissions:` explícito (`contents: read` + `actions: write`) e `timeout-minutes: 15`. O gatilho
   continua só em `release` e em `.mp4` rastreado — que o gate de higiene proíbe —, então o "não
   dispara em push" é **intencional**, não lacuna; ver seção 1.
-- Não há verificação documental automatizada no CI (proposta em
-  [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, pendente de decisão).
+- **Nota AUD-01 (22/12/2026):** existe o validador documental local somente leitura
+  `tools/validate_docs.py` ([DOCUMENTACAO.md](DOCUMENTACAO.md) §6), executado manualmente na
+  AUD-01; **não** há workflow de CI que o execute (integração futura depende de decisão do
+  titular).
 - `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
   `tools/devlog_sync.py`), exceção documentada à regra de que `.workspace/` não sincroniza;
   o restante de `.workspace/` é ignorado por `.git/info/exclude`, local por estação.
