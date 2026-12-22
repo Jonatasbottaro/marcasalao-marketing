@@ -9,25 +9,27 @@ retomada está em [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md).
 
 Verificado em 22/12/2026 (`main` @ `fd9d228d341e0dafa9dfc53b024253245594cdee`, merge da
 PR #80 — HF-FIRST-06F, 21/12/2026; PR #79 — HF-FIRST-06E mesclada antes em `dadd54cc…`;
-PRs #71/#72/#73/#75/#76/#77/#78/#79/#80 integradas):
+PRs #71/#72/#73/#75/#76/#77/#78/#79/#80 integradas; entrega documental na branch
+`docs/aud-01-documentation-governance` com **PR #82 Draft** não mesclada):
 
 | Assunto | Fonte de verdade |
 |---|---|
-| Estado atual do projeto / SHA de referência | **Topo vigente de [ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (o restante é histórico preservado) |
-| Como retomar agora | **Topo vigente de [HANDOFF.md](HANDOFF.md)** e [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md) |
-| Próxima ação | **Topo vigente de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** |
-| Estados das missões | [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md): MASTER 03A e 03A.1 encerradas; MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria concluída; AUD-01 missão documental atual; AUD-02 recomendada (não iniciada) |
+| Estado atual do projeto / SHA de referência | **[ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (arquivo vigente; histórico em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md)) |
+| Como retomar agora | **[HANDOFF.md](HANDOFF.md)** e [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md) (histórico em [HANDOFF-HISTORICO.md](HANDOFF-HISTORICO.md)) |
+| Próxima ação | **[PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** (histórico em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md)) |
+| Estados das missões | [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md): MASTER 03A e 03A.1 encerradas; MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria concluída; AUD-01 e AUD-01.1 auditoria concluída na branch/PR #82 Draft, integração pendente; AUD-02 recomendada (não iniciada) |
 | Relatórios recentes da frente HyperFrames | [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md), [HF-FIRST-06D-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06D-RELATORIO.md), [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md), [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) e matriz em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md); a HF-FIRST-06F (F/G e preset V2 Compact) está registrada no topo de `ESTADO-ATUAL.md` e na PR #80 mesclada, sem relatório dedicado na pasta |
 | Operação diária do Studio | [guia-painel-video-studio.md](../guia-painel-video-studio.md) (§ Operação profissional 05H/05H.1) |
 | Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B e galeria), `.workspace/creative-lab/hf06b/` (C), `.workspace/creative-lab/hf06d/` (E), `.workspace/logs/hf05h1/` (zoom B49.2), `.workspace/logs/hf-night-consolidation/` (06E), `.workspace/logs/hf-master-04/` (diagnóstico), `.workspace/tmp/hf-master-04/` e `.workspace/tmp/hf-master-04r/` (scripts), `.workspace/archives/aud-01/20261222-0902/` (backup AUD-01 com manifesto e SHA-256) — **locais por estação, não sincronizam** |
-| Pendências registradas na AUD-01 | HTMLs não consolidados (MASTER 04); ausência de F2/G2/H conforme auditoria anterior; defeitos audiovisuais conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees; auditoria de engenharia de contexto (memória/skills/MCP/`.ai-memory.toml`, candidata a AUD-02); conflitos de template e índices de campanha; ver [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4 |
+| Pendências registradas na AUD-01/AUD-01.1 | HTMLs não consolidados (MASTER 04); ausência de F2/G2/H conforme auditoria anterior; defeitos audiovisuais conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees; auditoria de engenharia de contexto (memória/skills/MCP/`.ai-memory.toml`, candidata a AUD-02); consolidação editorial de documentos históricos/planejamento e decisões do titular; conflitos de template e índices de campanha foram corrigidos (P-07); ver [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4 |
 | Decisões ainda necessárias do titular | Autorizar (ou não) a AUD-02 e qualquer continuação da frente MASTER 04/HyperFrames; avaliação humana dos candidatos do lab (sem campanha iniciada); aprovação comercial para qualquer campanha; dispositivo físico para teste em aparelho real |
 
-> O topo de `ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md` traz a zona vigente antes
-> do marcador `AUD-01: FIM-DO-ESTADO-VIGENTE`. O que vem depois é registro histórico das
-> rodadas anteriores: menções a PR #80 Draft, PR #79 Draft, MASTER 03A ativo ou
-> `execution-state.json` como ponto de retomada descrevem aquele momento e **não** o estado
-> atual.
+> `ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md` contêm somente a zona vigente. O
+> registro histórico das rodadas anteriores foi preservado sem reescrita em
+> `ESTADO-ATUAL-HISTORICO.md`, `HANDOFF-HISTORICO.md`, `PROXIMOS-PASSOS-HISTORICO.md` e
+> `MAPA-DOCUMENTAL-HISTORICO.md`: menções antigas a PRs em Draft, bases superadas, MASTER 03A
+> ativo ou `execution-state.json` como ponto de retomada pertencem àquele registro e **não**
+> ao estado atual.
 
 ## Ordem de leitura
 
@@ -36,7 +38,7 @@ PRs #71/#72/#73/#75/#76/#77/#78/#79/#80 integradas):
 1. [AGENTS.md](../../AGENTS.md): regras de operação, armazenamento, memória, dados e publicação.
 2. [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md): protocolo de retomada entre IDEs
    e estações (12 passos, precedência, execução, encerramento e troca de IDE).
-3. [ESTADO-ATUAL.md](ESTADO-ATUAL.md): topo vigente com referência, código integrado,
+3. [ESTADO-ATUAL.md](ESTADO-ATUAL.md): arquivo vigente com referência, código integrado,
    alterações locais/parciais e pendências.
 4. [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md): fila vigente e critérios de conclusão.
 5. [HANDOFF.md](HANDOFF.md): resumo da última entrega e próxima ação segura.
@@ -57,7 +59,7 @@ PRs #71/#72/#73/#75/#76/#77/#78/#79/#80 integradas):
 | Contrato e comportamento executável | Código, schemas e testes do commit consultado |
 | Conteúdo e estado editorial de uma campanha | Briefing, hooks, roteiro e registros de aprovação da própria campanha |
 | Resultado de teste ou CI | Execução identificada por commit, ambiente e link/log |
-| Estado técnico consolidado do projeto | Topo de ESTADO-ATUAL.md, reconferido no Git e no GitHub |
+| Estado técnico consolidado do projeto | ESTADO-ATUAL.md, reconferido no Git e no GitHub |
 | Estados das missões | [../governanca/GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) |
 | Inventário e situação de cada documento | [../governanca/MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) |
 | Regras de manutenção documental | [../governanca/DOCUMENTACAO.md](../governanca/DOCUMENTACAO.md) |
@@ -108,4 +110,5 @@ Essas decisões registram o contexto e o escopo da sua criação. Expressões hi
 - Atualize [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) quando o estado de uma missão mudar.
 - Relatórios de testes comprovam casos exercitados, não equivalência universal nem autorização editorial.
 - Credenciais, configurações privadas de dispositivo e transcrições completas não pertencem a este diretório.
-- Rode `python tools/validate_docs.py` e `git diff --check` antes de encerrar alteração documental.
+- Rode `python tools/validate_docs.py`, `python tools/tests/test_validate_docs.py` e
+  `git diff --check` antes de encerrar alteração documental.

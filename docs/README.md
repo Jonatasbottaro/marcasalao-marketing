@@ -5,15 +5,18 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 22/12/2026:** `main` @
+**Base verificada em 22/12/2026 (AUD-01.1):** `main` @
 `fd9d228d341e0dafa9dfc53b024253245594cdee` (merge da PR #80 — HF-FIRST-06F, 21/12/2026),
 conferida por `git fetch origin` nesta estação. A PR #79 (HF-FIRST-06E) foi mesclada antes,
-em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. Consolidação documental AUD-01 registrada em
-[contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (topo), [contexto/HANDOFF.md](contexto/HANDOFF.md)
-(topo), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) (topo) e
-[governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário classificado
-e o registro histórico das consolidações anteriores estão em
-[governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md).
+em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. A entrega documental AUD-01/AUD-01.1 está na
+branch `docs/aud-01-documentation-governance` com a **PR #82 (Draft)** aberta e **não
+mesclada**. Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
+[contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
+e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
+classificado vigente (367 documentos) está em
+[governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) (§19 e Apêndice A); o registro
+histórico das consolidações anteriores foi preservado em
+[governanca/MAPA-DOCUMENTAL-HISTORICO.md](governanca/MAPA-DOCUMENTAL-HISTORICO.md).
 
 ## 1. Ordem de leitura para retomar o trabalho
 
@@ -24,15 +27,15 @@ e o registro histórico das consolidações anteriores estão em
    encerramento e troca de IDE).
 3. [contexto/README.md](contexto/README.md) — fontes por assunto e ordem de leitura do
    contexto.
-4. [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) — topo vigente AUD-01: o que está
-   integrado na `main`, o que é local/parcial, pendências e evidências. Abaixo do marcador
-   `AUD-01: FIM-DO-ESTADO-VIGENTE` é histórico preservado.
+4. [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) — estado vigente (AUD-01.1): o que
+   está integrado na `main`, o que é local/parcial, pendências e evidências. O histórico das
+   rodadas anteriores está em [contexto/ESTADO-ATUAL-HISTORICO.md](contexto/ESTADO-ATUAL-HISTORICO.md).
 5. [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md) — estados das
-   missões: o que está encerrado, parcial, atual e apenas recomendado.
-6. [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) — topo vigente com a fila
-   atual; o restante é histórico preservado.
-7. [contexto/HANDOFF.md](contexto/HANDOFF.md) — topo vigente com a próxima ação segura;
-   handoff não é autorização.
+   missões: o que está encerrado, parcial, em auditoria concluída e apenas recomendado.
+6. [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) — fila vigente; o histórico
+   está em [contexto/PROXIMOS-PASSOS-HISTORICO.md](contexto/PROXIMOS-PASSOS-HISTORICO.md).
+7. [contexto/HANDOFF.md](contexto/HANDOFF.md) — próxima ação segura; histórico em
+   [contexto/HANDOFF-HISTORICO.md](contexto/HANDOFF-HISTORICO.md); handoff não é autorização.
 8. O guia canônico do assunto da tarefa (seção 3 abaixo).
 9. [WORKFLOW.md](../WORKFLOW.md) — fluxo editorial de marketing e política VIDEO CLEAN
    (MKT-VIDEO-002).
@@ -67,7 +70,7 @@ técnicas internas: contratos puros e piloto local, sem publicação e sem deplo
 | Regras de operação e autorização | [AGENTS.md](../AGENTS.md) | Prevalece sobre qualquer guia; IDEs carregam automaticamente |
 | Entrada resumida de IDE | [CLAUDE.md](../CLAUDE.md) | Espelho enxuto; em divergência prevalece `AGENTS.md` |
 | Fluxo de marketing e política VIDEO CLEAN | [WORKFLOW.md](../WORKFLOW.md) | Regra essencial; detalhes de produção nos guias abaixo |
-| Estado técnico / integração / pendências | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) | Único lugar para “o que está na main” (topo vigente) |
+| Estado técnico / integração / pendências | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) | Único lugar para “o que está na main” (zona vigente) |
 | Missões e seus estados | [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md) | Distingue encerrada, parcial local, verificação parcial, atual e recomendada |
 | Backlog e critérios de aceite | [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md) | Propostas nunca como implementação |
 | Handoff / retomada entre sessões | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
@@ -94,7 +97,7 @@ técnicas internas: contratos puros e piloto local, sem publicação e sem deplo
 | Direção HyperFrames First no Studio | [decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md](decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md) | Não reconstruir o que o motor oferece; não homologa código |
 | Migração HyperFrames (HF-001) | [migracao-hyperframes/README.md](migracao-hyperframes/README.md) | Arquitetura, contratos, runbook, rollback e evidências da migração |
 | Relatórios HyperFrames/HF-FIRST | [hyperframes-criativo/README.md](hyperframes-criativo/README.md) | Índice da pasta; relatórios datados (até HF-FIRST-06E) e handoffs; 06F está no topo de `ESTADO-ATUAL.md` (sem relatório dedicado) |
-| Estado recente HyperFrames/Studio | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (topo AUD-01) | 06D, 06E, 06F.4 (F/G), preset V2 Compact, PR #78/#79/#80 mescladas; histórico abaixo do marcador |
+| Estado recente HyperFrames/Studio | [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) (vigente AUD-01.1) | 06D, 06E, 06F.4 (F/G), preset V2 Compact, PR #78/#79/#80 mescladas; histórico em `ESTADO-ATUAL-HISTORICO.md` |
 | Planejamento R001, TEMPORAL e R4.2 | [planejamento/](planejamento/) | Especificações e propostas; R42-* pendem conferência de aderência |
 | Especificações aprovadas (EGM) | [designs/SITEMAP.md](designs/SITEMAP.md) | Bundle EGM em `.agents/plugins/egm/` (terceiros) |
 | Integrações Hermes/Postiz/ComfyUI | [hermes/README.md](hermes/README.md), [../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md](../marcas/marcasalao/comfyui/FLUXO-COMPLETO-MARCA-SALAO.md) | Escopo por marca e estação; guards fail-closed |
@@ -102,7 +105,7 @@ técnicas internas: contratos puros e piloto local, sem publicação e sem deplo
 | Aceites e sessões passadas | [historico/](historico/), [../contexto_projeto.md](../contexto_projeto.md), [../.workspace/devlogs/](../.workspace/devlogs/) | **Histórico**: não alterar resultados retroativamente |
 | Contratos por tenant | [../tenants/](../tenants/) + [../schemas/](../schemas/) | Contratos, não documentação genérica |
 | Templates de produção | [../templates/CAMPAIGN_TEMPLATE.md](../templates/CAMPAIGN_TEMPLATE.md) | Estrutura de entrega; regras em AGENTS/WORKFLOW |
-| Política de vídeo dos templates | [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) §5 | `templates/*/AGENTS.md|CLAUDE.md` conflitam com VIDEO CLEAN e estão registrados como pendência |
+| Política de vídeo dos templates | [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) §19.3 e Apêndice A | Templates alinhados ao VIDEO CLEAN na AUD-01.1 (MKT-VIDEO-002); `CLAUDE.md` convertido em ponte para o `AGENTS.md` da pasta |
 
 ## 4. Categorias de `docs/` (hub oficial)
 
@@ -153,10 +156,18 @@ Antes de entregar alteração documental, rodar:
 
 ```bash
 python tools/validate_docs.py
+python tools/tests/test_validate_docs.py
 git diff --check
 ```
 
-O validador é somente leitura e verifica links internos, arquivos referenciados, entradas
-obrigatórias, integridade do mapa, cadeia de leitura sem ciclo, missões encerradas fora do
-estado vigente e contradições conhecidas nas seções vivas. Documentos históricos e seções
-abaixo do marcador `AUD-01: FIM-DO-ESTADO-VIGENTE` são isentos das regras de estado vivo.
+O validador é somente leitura, aceita `--root <caminho>` e verifica links internos,
+arquivos referenciados, entradas obrigatórias, integridade do mapa (inclusive divergência
+entre inventário e arquivos reais), cadeia de leitura sem ciclo, caminhos de máquina e
+segredos em zonas vivas, coerência do registro de missões (missão não encerrada não pode
+aparecer como em execução) e ausência de `execution-state.json` usado como comando de
+retomada. Ele não depende de número de PR, SHA, data, ID de missão ou contagem fixos; os
+testes sintéticos em `tools/tests/test_validate_docs.py` cobrem mudança de PR/SHA/missão,
+novo documento, referência histórica legítima e divergências. Documentos históricos são
+isentos das regras de estado vivo; um marcador genérico opcional
+`<!-- FIM-DO-ESTADO-VIGENTE -->` corta a zona viva (o histórico atual já foi separado em
+`*-HISTORICO.md`).
