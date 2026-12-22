@@ -1,15 +1,16 @@
 # Continuidade entre IDEs e estações
 
-**Base desta versão:** `main` @ `fd9d228d341e0dafa9dfc53b024253245594cdee` (22/12/2026,
-consolidação AUD-01/AUD-01.1; entrega na branch `docs/aud-01-documentation-governance`,
-**PR #82 Draft** não mesclada). **Escopo:** protocolo operacional para qualquer IDE, agente ou estação
+**Base desta versão:** `main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee` (22/12/2026,
+integração controlada AUD-01.4; consolidação AUD-01/AUD-01.1; entrega na branch
+`docs/aud-01-documentation-governance`, **PR #82** (Draft) ainda não mesclada). **Escopo:**
+protocolo operacional para qualquer IDE, agente ou estação
 retomar trabalho neste repositório sem depender da memória da sessão anterior. Este documento
 organiza a retomada; **não** substitui [AGENTS.md](../../AGENTS.md), **não** altera o escopo
 autorizado pelo titular e **não** autoriza retomar missão encerrada nem iniciar a próxima.
 
-> Este protocolo foi criado na AUD-01 e refinado na AUD-01.1 para unificar a retomada entre
+> Este protocolo foi criado na AUD-01, refinado na AUD-01.1 e reconciliado na AUD-01.4 para unificar a retomada entre
 > Codex, Claude Code, OpenCode, Qoder, Antigravity e qualquer outra IDE. A prova documental
-> simulada (12 perguntas e cenários A/B/C) está em
+> simulada (12 perguntas e cenários A/B/C/D/E) está em
 > [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md); ela não substitui uma sessão real
 > em outra IDE.
 
@@ -147,7 +148,7 @@ Ao abrir o projeto em outra IDE, outra sessão ou outra máquina:
 
 O resultado esperado dessa troca é que duas IDEs diferentes, lendo apenas os documentos
 versionados e o Git, cheguem à mesma resposta para: projeto, raiz, fonte central, estado das
-PRs #79/#80 mescladas e da PR #82 Draft, missões encerradas, trabalho parcial, temporários,
+PRs #79/#80/#83 mescladas e da PR #82 Draft, missões encerradas, trabalho parcial, temporários,
 evidências, alterações locais preservadas, próxima auditoria recomendada, autorização e
-limites do agente. As simulações documentais A/B/C dessa troca estão em
+limites do agente. As simulações documentais A/B/C/D/E dessa troca estão em
 [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).

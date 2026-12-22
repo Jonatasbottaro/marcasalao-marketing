@@ -1,18 +1,20 @@
 # Próximos passos
 
-**Base verificada (AUD-01.1, 22/12/2026):** `main` e `origin/main` @
-`fd9d228d341e0dafa9dfc53b024253245594cdee` (merge da **PR #80** — HF-FIRST-06F,
-21/12/2026; PR #79 mesclada antes em `dadd54cc…`). A entrega documental está na branch
-`docs/aud-01-documentation-governance` com a **PR #82 (Draft)** aberta e não mesclada.
+**Base verificada (AUD-01.4, 22/12/2026):** `main` e `origin/main` @
+`4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da **PR #83** — contratos/integridade de
+presets; inclui PR #80 — HF-FIRST-06F, 21/12/2026; PR #79 mesclada antes em `dadd54cc…`).
+A entrega documental está na branch `docs/aud-01-documentation-governance` com a **PR #82**
+(Draft) aberta e ainda não mesclada.
 **Este arquivo contém só a fila vigente**; o histórico das rodadas anteriores foi preservado
 em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
 
-## Fila vigente após AUD-01.1 (22/12/2026)
+## Fila vigente após AUD-01.4 (22/12/2026)
 
-1. **Nenhuma missão está autorizada nem em execução.** AUD-01 e AUD-01.1 concluíram a
-   auditoria documental na branch/PR #82 Draft; a integração depende de revisão e decisão do
-   titular. MASTER 03A/03A.1 estão encerradas e não se retomam por registro histórico.
-   AUD-02 é apenas **recomendada**; não iniciar sem pedido explícito.
+1. **AUD-01.4 (MS-MERGE-1005) conduz a integração controlada.** A PR #83 já está integrada
+   na `main` (merge `4524f98a`); a branch da PR #82 foi atualizada com a main e está em
+   reconciliação documental. AUD-01, AUD-01.1, AUD-01.2 e AUD-01.3 têm auditoria concluída.
+   MASTER 03A/03A.1 estão encerradas e não se retomam por registro histórico. AUD-02 é
+   apenas **recomendada**; não iniciar sem pedido explícito.
 2. **Revisão humana da PR #82 (Draft):** conferir diff documental, validador e testes;
    decidir integração futura. Não fazer merge automático nem push na `main`.
 3. **AUD-02 (recomendada, não iniciada):** auditoria de engenharia de contexto — memória,

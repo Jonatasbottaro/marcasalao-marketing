@@ -5,15 +5,17 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 22/12/2026 (AUD-01.1):** `main` @
-`fd9d228d341e0dafa9dfc53b024253245594cdee` (merge da PR #80 — HF-FIRST-06F, 21/12/2026),
-conferida por `git fetch origin` nesta estação. A PR #79 (HF-FIRST-06E) foi mesclada antes,
-em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. A entrega documental AUD-01/AUD-01.1 está na
-branch `docs/aud-01-documentation-governance` com a **PR #82 (Draft)** aberta e **não
+**Base verificada em 22/12/2026 (AUD-01.4):** `main` @
+`4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da PR #83 — contratos/integridade de
+presets, AUD-01.2/AUD-01.3), que inclui o merge da PR #80 (HF-FIRST-06F) em
+`fd9d228d341e0dafa9dfc53b024253245594cdee`; conferida por `git fetch origin` nesta estação.
+A PR #79 (HF-FIRST-06E) foi mesclada antes, em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`.
+A entrega documental AUD-01/AUD-01.1/AUD-01.4 está na branch
+`docs/aud-01-documentation-governance` com a **PR #82** aberta (Draft) e ainda **não
 mesclada**. Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
-classificado vigente (367 documentos) está em
+classificado vigente (368 documentos) está em
 [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) (§19 e Apêndice A); o registro
 histórico das consolidações anteriores foi preservado em
 [governanca/MAPA-DOCUMENTAL-HISTORICO.md](governanca/MAPA-DOCUMENTAL-HISTORICO.md).

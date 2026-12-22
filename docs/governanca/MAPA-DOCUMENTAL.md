@@ -8,7 +8,7 @@ não mesclada). Política de manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). H
 [GESTAO-DE-MISSOES.md](GESTAO-DE-MISSOES.md).
 
 > **Escopo deste arquivo:** inventário vigente (seção 19 e Apêndice A) de todos os `.md`
-> próprios versionados — **367 documentos**. O inventário e os adendos históricos das
+> próprios versionados — **368 documentos**. O inventário e os adendos históricos das
 > rodadas anteriores (seções 1–18 e 18-A, base 22/11/2026 até 14/12/2026) foram preservados
 > sem reescrita em [MAPA-DOCUMENTAL-HISTORICO.md](MAPA-DOCUMENTAL-HISTORICO.md); não são
 > inventário paralelo nem estado vigente. Nenhum arquivo foi movido ou apagado na
@@ -34,10 +34,10 @@ nenhum documento foi movido ou apagado. Histórico dos mapas anteriores:
 | `DESATUALIZADO` | 2 | Descreve estado/plano superado; mantido no caminho com aviso e pendente de consolidação. |
 | `DUPLICADO` | 0 | Conteúdo idêntico a outro documento (hash SHA-256 igual); não é fonte independente. |
 | `CONFLITANTE` | 0 | Contradiz regra ou índice vigente; preservado sem edição, registrado como pendência. |
-| `REFERENCIA_TECNICA` | 37 | Documentação técnica de módulo/runtime/contrato, consumida por código ou operação. |
+| `REFERENCIA_TECNICA` | 38 | Documentação técnica de módulo/runtime/contrato, consumida por código ou operação. |
 | `PENDENTE_DE_REVISAO` | 8 | Não é possível decidir com segurança se está vigente, obsoleto ou conflitante sem revisão futura. |
 
-### 19.2 Contagem por classe (367 documentos próprios)
+### 19.2 Contagem por classe (368 documentos próprios)
 
 | Classe | Documentos |
 | --- | --- |
@@ -47,15 +47,16 @@ nenhum documento foi movido ou apagado. Histórico dos mapas anteriores:
 | `DESATUALIZADO` | 2 |
 | `DUPLICADO` | 0 |
 | `CONFLITANTE` | 0 |
-| `REFERENCIA_TECNICA` | 37 |
+| `REFERENCIA_TECNICA` | 38 |
 | `PENDENTE_DE_REVISAO` | 8 |
-| **Total** | **367** |
+| **Total** | **368** |
 
 Cobertura: 360 `.md` próprios herdados de `fd9d228d` (inclui 19 devlogs versionados em
 `.workspace/devlogs/`; sem eles, 341) + 3 criados na AUD-01 (`CONTINUIDADE-ENTRE-IDES.md`,
 `GESTAO-DE-MISSOES.md`, `PROVA-RETOMADA-AUD-01.md`) + 4 históricos extraídos na AUD-01.1
 (`ESTADO-ATUAL-HISTORICO.md`, `HANDOFF-HISTORICO.md`, `PROXIMOS-PASSOS-HISTORICO.md`,
-`MAPA-DOCUMENTAL-HISTORICO.md`) = **367**. Conferido pelo Apêndice A e por
+`MAPA-DOCUMENTAL-HISTORICO.md`) + 1 da AUD-01.3/PR #83 (`R42-PROPOSTA-GOVERNANCA-PRESETS.md`)
+= **368**. Conferido pelo Apêndice A e por
 `python tools/validate_docs.py` (que compara o inventário com os `.md` existentes).
 
 ### 19.3 Documentos problemáticos e destino (AUD-01.1)
@@ -133,7 +134,8 @@ tomada pela auditoria.
 ## Apêndice A — Inventário classificado completo (AUD-01.1)
 
 Todos os `.md` próprios versionados considerados na base `fd9d228d` mais os documentos
-criados na AUD-01 e os históricos extraídos na AUD-01.1 (**367 linhas**, uma por documento).
+criados na AUD-01, os históricos extraídos na AUD-01.1 e a proposta da AUD-01.3/PR #83
+(**368 linhas**, uma por documento).
 A coluna **Classe** usa exclusivamente as oito classes da seção 19.1; a coluna
 **Observação** registra dependência de caminho, geração, conflito, correção ou pendência
 quando aplicável.
@@ -272,7 +274,7 @@ quando aplicável.
 | `contexto_projeto_6.md` | HISTORICO | Snapshot v6 pós-Etapa 13.1; números da base `642f570`. |
 | `docs/ARQUIVAMENTO-DE-CAMPANHAS.md` | COMPLEMENTAR | Procedimento de arquivamento de campanhas. |
 | `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-01/AUD-01.1; aponta protocolo de continuidade, histórico separado e PR #82 Draft. |
-| `docs/README.md` | CANONICO | Hub oficial da documentação; alinhado na AUD-01.1 ao histórico separado, à PR #82 Draft e às contagens de 367 documentos. |
+| `docs/README.md` | CANONICO | Hub oficial da documentação; alinhado ao histórico separado e às contagens vigentes do mapa documental (reconciliado na AUD-01.4 com a PR #83 integrada). |
 | `docs/analytics-utm-playbook.md` | CANONICO | Playbook de analytics/UTM; consumidor de código depende do caminho (não mover). |
 | `docs/arquitetura-fabrica.md` | CANONICO | Arquitetura da fábrica; contagens na base indicada e trechos históricos sinalizados. |
 | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
@@ -445,6 +447,7 @@ quando aplicável.
 | `docs/planejamento/R42-FASE-I.md` | PENDENTE_DE_REVISAO | R4.2 Fase I; artefatos presentes na main (dd8197d7 ancestral), mas a branch feat/r42-presets-comerciais não foi integrada como um todo; aderência e decisão comercial pendentes (P-09/P-10). |
 | `docs/planejamento/R42-FASE-J.md` | PENDENTE_DE_REVISAO | R4.2 Fase J; artefatos presentes na main (30ae7f1f/dd8197d7 ancestrais), mas a branch feat/r42-presets-comerciais não foi integrada como um todo; aderência e decisão comercial pendentes (P-09/P-10). |
 | `docs/planejamento/R42-FASE-N.md` | PENDENTE_DE_REVISAO | R4.2 Fase N; artefatos N.1–N.3 presentes na main (af8fd7ce/e891f7be ancestrais), N.4/N.5 não reverificados; branch feat/r42-presets-comerciais não integrada como um todo; aderência e decisão comercial pendentes (P-09/P-10). |
+| `docs/planejamento/R42-PROPOSTA-GOVERNANCA-PRESETS.md` | REFERENCIA_TECNICA | R4.2 — proposta de governança para mudanças de presets (AUD-01.3/MS-INTEGRITY-1004); usa mecanismos existentes (registro descritivo, allowlist do tenant, expectativas independentes, testes e decisão explícita do titular), sem criar mecanismo paralelo; registra a reconciliação do V2 Compact, o órfão retido como pendência e os limites de `--skip-check`. |
 | `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` | COMPLEMENTAR | Especificação do piloto; caminho consumido por workflow CI (não mover). |
 | `docs/planejamento/TEMPORAL-02-validacao-de-composition.md` | PENDENTE_DE_REVISAO | PRD/proposta em revisão com fatias integradas; nota AUD-01.1 no topo; revisão pendente (P-09/P-10). |
 | `docs/rastreio-utm.md` | CANONICO | Convenções UTM; referência textual consumida por tools/campaign_calendar.py (não mover). |
