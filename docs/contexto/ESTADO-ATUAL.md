@@ -1,5 +1,71 @@
 # Estado atual do projeto
 
+**Base verificada deste cabeçalho (AUD-01, 22/12/2026):** `main` e `origin/main` @
+`fd9d228d341e0dafa9dfc53b024253245594cdee` — merge da **PR #80**
+(`feat/hf-first-06f-creative-hyperframes`, 21/12/2026 13:31:07 -03:00), conferido por
+`git fetch origin` nesta estação. A **PR #79** (`feat/hf-first-06e-studio-operational`) foi
+mesclada antes, em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. As PRs #79 e #80 **não** estão
+mais em Draft nem aguardando revisão. O restante abaixo do marcador
+`AUD-01: FIM-DO-ESTADO-VIGENTE` é registro histórico preservado; menções antigas a “PR #80
+Draft”, “base `dadd54cc`” ou “seção vigente” descrevem a rodada em que foram escritas.
+
+## AUD-01 — consolidação documental e estado vigente (22/12/2026)
+
+- **Missão atual:** `MS-DOC-1001 / AUD-01` — auditoria e governança documental, **somente
+  documental** (zero renders, zero chamadas reais de IA, zero alteração funcional/preset,
+  zero publicação/deploy/merge). Branch `docs/aud-01-documentation-governance`, worktree
+  `<RAIZ>/.workspace/worktrees/aud01-docs`; o checkout principal não foi alterado.
+- **Hub oficial:** [docs/README.md](../README.md). Protocolo de retomada:
+  [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md). Estados de missão:
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md). Inventário classificado:
+  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19 e Apêndice A.
+- **Já integrado na `main` (PR #80):** preset `pc-saas-product-showcase-v2` e variante
+  `pc-saas-product-showcase-v2-compact` v1.0.0 registrada em
+  `platform/registry/preset-templates.json`; candidatas **F** (R2, V2, 23 s / 7 cenas) e
+  **G** (R3, V2 Compact, 13 s / 4 cenas) produzidas em VIDEO CLEAN, sem áudio e sem legenda
+  narrativa queimada, com artefatos locais em `.workspace/tmp/hf03a-cand-f/output/` e
+  `.workspace/tmp/hf03a-cand-g/output/`. Não são campanhas aprovadas. A HF-FIRST-06F **não**
+  tem relatório dedicado em `docs/hyperframes-criativo/`; o registro é o histórico da PR #80
+  e a antiga seção 06F.4 abaixo.
+- **Estados das missões:** MASTER 03A — `ENCERRADA`; MASTER 03A.1 — `ENCERRADA`;
+  MASTER 04 — `PARCIAL_LOCAL`; MASTER 04-R — `VERIFICACAO_PARCIAL`; MASTER 04-R1 —
+  `AUDITORIA_CONCLUIDA`; AUD-01 — missão documental atual; AUD-02 — `RECOMENDADA`, **não
+  iniciada e sem autorização**. Detalhes e critérios em
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
+- **Trabalho local parcial preservado (não consolidado):**
+  - MASTER 04: 13 HTML modificados no checkout principal (4 cenas + `index.html` de
+    `pc-saas-product-showcase-v2-compact`; 7 cenas + `index.html` de
+    `pc-saas-product-showcase-v2`) e 11 HTML modificados no worktree `hf06f5`; 17 scripts e
+    evidências em `.workspace/tmp/hf-master-04/`; diagnóstico em
+    `.workspace/logs/hf-master-04/diagnostico_falhas.md`. Sem branch, commit, PR, render novo
+    ou relatório próprio.
+  - MASTER 04-R: três scripts em `.workspace/tmp/hf-master-04r/` (`verificar_videos.py`,
+    `verificar_videos_final.py`, `calcular_hashes.py`), sem homologação.
+  - Backup AUD-01 em `.workspace/archives/aud-01/20261222-0902/` (47 itens verificados,
+    `manifesto.json` SHA-256 `a5c70009f0725b0cf7476272c6ed61726a60ac4cc32705b98d899b6b05aececb`,
+    `SHA256SUMS.txt`, `verificacao.json`); originais não tocados. É artefato **local**, não
+    sincroniza por Git.
+- **Pendências registradas (não resolvidas na AUD-01):** HTMLs não consolidados do MASTER 04;
+  ausência de F2/G2/H conforme auditoria anterior (`MS-AUDIT-7429`); defeitos audiovisuais
+  conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees (17 worktrees
+  pré-existentes + `aud01-docs`, checkouts principal e `hf06f5` sujos); auditoria de
+  engenharia de contexto (memória, skills, MCP, `.ai-memory.toml`), candidata a AUD-02;
+  conflito de política em `templates/*/AGENTS.md|CLAUDE.md`; índices incompletos em
+  `tenants/*/campaigns/README.md`; ausência de relatório dedicado HF-FIRST-06F. Lista
+  completa em [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
+- **Validação da AUD-01:** `python tools/validate_docs.py` (somente leitura) e
+  `git diff --check`; sem suítes de render/audiovisual. A prova documental simulada de
+  retomada está em [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).
+
+<!-- AUD-01: FIM-DO-ESTADO-VIGENTE -->
+
+**Registro histórico preservado (abaixo).** As seções seguintes foram escritas nas rodadas
+anteriores (bases indicadas no topo antigo: `dadd54cc…` PR #79 e anteriores) e não descrevem
+necessariamente o estado atual. “PR #80 (Draft)”, “PR Draft #79” e “próxima ação em
+`execution-state.json`” valem apenas para aquelas datas.
+
+## Registro histórico — cabeçalho anterior (base `dadd54cc`, PR #79)
+
 Base verificada deste cabeçalho: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
 (merge da PR #79 — HF-FIRST-06E, barra de trabalho ativa F35/F36, 21/12/2026), reconferida por `git fetch origin` nesta estação.
 Bases anteriores deste cabeçalho: `ad0afd96…` (documentação pós-merge da PR #77 — HF-FIRST-06D, 16/12/2026), `32db50d0…` (merge da PR #77, 16/12/2026), `4986ae1b…` (merge da PR #76 — HF-FIRST-06C, 15/12/2026),

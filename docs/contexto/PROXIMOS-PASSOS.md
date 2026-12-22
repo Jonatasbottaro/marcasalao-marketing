@@ -1,5 +1,47 @@
 # Próximos passos
 
+**Base verificada do topo vigente (AUD-01, 22/12/2026):** `main` e `origin/main` @
+`fd9d228d341e0dafa9dfc53b024253245594cdee` (merge da **PR #80** — HF-FIRST-06F,
+21/12/2026; PR #79 mesclada antes em `dadd54cc…`). Tudo abaixo de
+`AUD-01: FIM-DO-ESTADO-VIGENTE` é registro histórico das rodadas anteriores; afirmações
+como “PR #80 aberta como Draft” ou “PR #79 Draft” valem apenas para aquelas datas.
+
+## AUD-01 — fila vigente após a consolidação documental (22/12/2026)
+
+1. **Nenhuma missão está autorizada.** AUD-02 é apenas **recomendada**; não iniciar sem
+   pedido explícito do titular. MASTER 03A/03A.1 estão encerradas e não se retomam por
+   registro histórico.
+2. **AUD-02 (recomendada, não iniciada):** auditoria de engenharia de contexto — memória,
+   skills, MCP e `.ai-memory.toml` (não alterados na AUD-01); incluir auditoria de worktrees
+   (17 pré-existentes + `aud01-docs`; principal e `hf06f5` sujos) e reconciliação das
+   pendências documentais listadas em [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
+3. **MASTER 04 — `PARCIAL_LOCAL`, não consolidado:** preservar e, só com autorização
+   explícita, decidir o destino dos 13 HTML no checkout principal e 11 no worktree
+   `hf06f5`, dos 17 scripts em `.workspace/tmp/hf-master-04/` e do diagnóstico em
+   `.workspace/logs/hf-master-04/diagnostico_falhas.md`. Backup AUD-01 disponível em
+   `.workspace/archives/aud-01/20261222-0902/` (local).
+4. **MASTER 04-R — `VERIFICACAO_PARCIAL`:** três scripts em
+   `.workspace/tmp/hf-master-04r/`; não há homologação. Ausência de F2/G2 (e H) conforme
+   auditoria anterior permanece pendência, assim como os defeitos audiovisuais conhecidos de
+   F/G. Não corrigir nesta frente documental.
+5. **Investigação HyperFrames futura:** não iniciada; escopo e decisão dependem do titular.
+   Não há relatório dedicado da HF-FIRST-06F em `docs/hyperframes-criativo/`.
+6. **Itens humanos preservados de rodadas anteriores:** avaliação das candidatas do lab
+   (A/B/C/D/E/F/G) sem campanha iniciada; teste em dispositivo físico; decisões sobre
+   B06.2/B24.3/B30.4 (NOT RUN) e B06.3 (FAIL histórico); aprovação comercial antes de
+   qualquer campanha. Nada disso autoriza produção, publicação ou agendamento.
+7. **Validação para qualquer entrega documental futura:** `python tools/validate_docs.py` e
+   `git diff --check`.
+
+<!-- AUD-01: FIM-DO-ESTADO-VIGENTE -->
+
+**Registro histórico preservado (abaixo).** As seções seguintes descrevem as rodadas até
+21/12/2026, com as bases então vigentes (`dadd54cc…` PR #79 e anteriores). A fila **BK-002**,
+a **I-016F** e as filas por rodada permanecem como registro; onde contradisserem o topo
+vigente, prevalece o topo.
+
+## Registro histórico — cabeçalho anterior (base `dadd54cc`, PR #79)
+
 Base deste índice: `origin/main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`
 (merge da PR #79 — HF-FIRST-06E barra de trabalho ativa F35/F36, 21/12/2026; a seção vigente é a
 HF-FIRST-06E no topo. Bases anteriores: `ad0afd96…` PR #77, `9cc023a1…` PR #72, `ef5b6237…` PR #71 e `b6b1110c…` PR #63).

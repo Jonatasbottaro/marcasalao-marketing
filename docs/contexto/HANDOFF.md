@@ -1,13 +1,58 @@
 # Handoff: retomar o projeto
 
-## hf-master-03a — PROMPT MASTER 03A (21/12/2026) — estado vigente
+## AUD-01 — handoff vigente (22/12/2026)
+
+- **Ler primeiro:** [docs/README.md](../README.md),
+  [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md), topo vigente de
+  [ESTADO-ATUAL.md](ESTADO-ATUAL.md) e [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md),
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) e
+  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19/Apêndice A.
+- **Base verificada:** `main` e `origin/main` @
+  `fd9d228d341e0dafa9dfc53b024253245594cdee` — **PR #80 mesclada** em 21/12/2026
+  (PR #79 mesclada antes em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`). Não há PR #80
+  aberta em Draft nem “aguardando revisão”.
+- **Entrega AUD-01:** consolidação documental na branch
+  `docs/aud-01-documentation-governance` (worktree `.workspace/worktrees/aud01-docs`):
+  hub [docs/README.md](../README.md), protocolo [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),
+  registro [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md), inventário
+  classificado [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md), validador
+  `tools/validate_docs.py` e prova [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).
+  Somente documentação: zero renders, zero IA externa, zero alteração funcional/preset,
+  zero merge/publicação/deploy.
+- **Estados:** MASTER 03A e 03A.1 `ENCERRADA`; MASTER 04 `PARCIAL_LOCAL`; MASTER 04-R
+  `VERIFICACAO_PARCIAL`; MASTER 04-R1 `AUDITORIA_CONCLUIDA`; AUD-01 missão atual;
+  AUD-02 `RECOMENDADA`, **não iniciada e sem autorização**.
+- **Trabalho local preservado:** HTMLs do MASTER 04 (13 no checkout principal, 11 no
+  worktree `hf06f5`), scripts em `.workspace/tmp/hf-master-04/` e
+  `.workspace/tmp/hf-master-04r/`, diagnóstico em `.workspace/logs/hf-master-04/` e backup
+  `.workspace/archives/aud-01/20261222-0902/` (manifesto e SHA-256). O checkout principal
+  está sujo de propósito e não foi alterado. `.workspace/` é local, não sincroniza.
+- **Pendências:** HTMLs não consolidados; ausência de F2/G2/H; defeitos audiovisuais
+  conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees; auditoria de
+  engenharia de contexto (memória/skills/MCP/`.ai-memory.toml`, candidata a AUD-02);
+  conflitos de template e índices de campanha; ausência de relatório dedicado 06F. Ver
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
+- **Próxima ação segura:** nenhuma missão está autorizada. Aguardar pedido explícito do
+  titular; para retomar, seguir os 12 passos de
+  [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md). **Não** retomar MASTER 03A por
+  `.workspace/logs/hf-master-03a/execution-state.json` (é registro operacional histórico) e
+  **não** iniciar AUD-02 sem autorização.
+
+<!-- AUD-01: FIM-DO-ESTADO-VIGENTE -->
+
+**Registro histórico preservado (abaixo).** Títulos como “estado vigente” referem-se à data
+da rodada indicada (máximo 21/12/2026, antes do merge da PR #80). Não são instrução atual.
+
+---
+
+## hf-master-03a — PROMPT MASTER 03A (21/12/2026) — registro histórico da rodada
 
 - **Base:** `main` @ `dadd54cc68bbe31b279943f46a3a7336ea1e4c67` (merge da PR #79 - HF-FIRST-06E, barra de trabalho ativa F35/F36).
 - **PR #80 (Draft):** `feat/hf-first-06f-creative-hyperframes` (worktree `.workspace/worktrees/hf06e2`, commit `ae44bc21`) — preset V2 + V2 Compact + candidatas F/G.
 - **Candidata F:** renderizada (R2), 23s/7 cenas/9:16, MP4 em `.workspace/tmp/hf03a-cand-f/output/video-instagram-reels-video.mp4`.
 - **Candidata G:** renderizada (R3), 13s/4 cenas/9:16, MP4 em `.workspace/tmp/hf03a-cand-g/output/video-instagram-reels-video.mp4`.
 - **Orçamento de render:** 3/5 usados (R1 falhou F, R2 sucesso F, R3 sucesso G), 2 restantes (R4, R5).
-- **Próxima ação:** retomar em `.workspace/logs/hf-master-03a/execution-state.json`; atualizar docs finais, revisar PR #80, aguardar decisão do titular sobre merge.
+- **Próxima ação (daquela rodada):** retomar em `.workspace/logs/hf-master-03a/execution-state.json`; atualizar docs finais, revisar PR #80, aguardar decisão do titular sobre merge. Superada: PR #80 mesclada em `fd9d228d`; MASTER 03A encerrada.
 
 ---
 
