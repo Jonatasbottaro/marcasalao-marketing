@@ -18,6 +18,24 @@ sys.path.insert(0, TOOLS_DIR)
 import render_local
 import tenant_validator
 
+# Snapshot independente da auditoria AUD-01.3 / MS-INTEGRITY-1004 para a allowlist
+# HyperFrames do tenant marca-salao. Cada linha fixa hash, origem e veredito;
+# o teste 05b exige igualdade exata, entao inclusao, remocao ou troca de hash
+# sem revisao falha. `blocked-orphan-retain` registra pendencia de decisao do titular;
+# o hash pre-ae44bc21 do Compact permanece como historico-compat, e o hash atual
+# reconciliado (d4bf9ad9) foi allowlisted por decisao registrada em AUD-01.3.
+MARCA_SALAO_NATIVE_PROJECT_ALLOWLIST_AUDIT = (
+    ("cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3", "reel-v4 (projecao de conteudo)", "historical-compat"),
+    ("cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888", "reel-v4 (blob LF commitado)", "historical-compat"),
+    ("05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1", "ns001-hf-v1", "historical-compat"),
+    ("58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7", "ns001-hf-v11", "historical-compat"),
+    ("8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080", "pc-saas-product-showcase", "approved-current"),
+    ("c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a", "pc-saas-product-showcase-v2 pre-e245a08d", "blocked-orphan-retain"),
+    ("3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72", "pc-saas-product-showcase-v2", "approved-current"),
+    ("37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637", "pc-saas-product-showcase-v2-compact pre-ae44bc21 (hash historico)", "historical-compat"),
+    ("d4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd", "pc-saas-product-showcase-v2-compact", "approved-current"),
+)
+
 
 class TenantContractsTest(unittest.TestCase):
     def _path(self, rel_path: str) -> str:
@@ -169,21 +187,13 @@ class TenantContractsTest(unittest.TestCase):
     def test_05b_hyperframes_native_project_policy_is_validated(self) -> None:
         guardrails = self._load_json("tenants/marca-salao/guardrails.json")
         self.assertEqual(tenant_validator.validate_guardrails_contract(guardrails, REPO_ROOT), [])
-        # O mesmo commit tem hash LF (blob/CI) e CRLF (checkout Windows).
-        self.assertEqual(
-            guardrails["hyperframes"]["nativeProjectSha256Allowlist"],
-            [
-                "cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3",
-                "cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888",
-                "05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1",
-                # HF-007: NS-001 HF v1.1 (vendor com regra -text, hash unico por estacao).
-                "58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7",
-                # HF-FIRST-02: preset pc-saas-product-showcase revisado (narracao
-                # adicionada), allowlisted com autorizacao expressa do titular
-                # para a homologacao tecnica do render sintetico.
-                "8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080",
-            ],
-        )
+        self.assertEqual(guardrails["hyperframes"]["nativeProjectScope"], "internal-draft")
+        expected_allowlist = [entry[0] for entry in MARCA_SALAO_NATIVE_PROJECT_ALLOWLIST_AUDIT]
+        # Igualdade exata: 9 hashes auditados, incluindo os historicos de
+        # reel-v4/ns001/Compact pre-ae44bc21, o hash atual do Compact
+        # reconciliado (d4bf9ad9) e o orfao c7c020a0 ainda retido. Nenhum hash
+        # novo entra nesta lista sem autorizacao expressa do titular.
+        self.assertEqual(guardrails["hyperframes"]["nativeProjectSha256Allowlist"], expected_allowlist)
 
         without_policy = copy.deepcopy(guardrails)
         del without_policy["hyperframes"]
