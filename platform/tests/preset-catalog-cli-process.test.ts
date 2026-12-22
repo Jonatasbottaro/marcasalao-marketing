@@ -24,6 +24,7 @@ import {
 } from '../src/preset-catalog.js'
 import { PRESET_INTEGRITY_SCHEMA_VERSION, PRESET_REGISTRY_KIND } from '../src/preset-integrity.js'
 import { moduleRoot } from './contract-harness.js'
+import { APPROVED_INSTALLED_PRESETS } from './preset-audit-expectations.js'
 
 const cliPath = path.join(moduleRoot, 'dist', 'src', 'preset-catalog-cli.js')
 const cliSourcePath = path.join(moduleRoot, 'src', 'preset-catalog-cli.ts')
@@ -142,8 +143,12 @@ test('exit 0: o catalogo do checkout real bate com a projecao em memoria', () =>
     assert.equal(result.stdout.split('\n').some((line) => line.includes('\r')), false, 'stdout nao pode conter CR')
 
     const catalog = JSON.parse(result.stdout) as PresetCatalog
-    assert.equal(catalog.summary.installedDefinitions, 1)
-    assert.equal(catalog.entries.length, 1)
+    assert.equal(catalog.summary.installedDefinitions, APPROVED_INSTALLED_PRESETS.length)
+    assert.equal(catalog.entries.length, APPROVED_INSTALLED_PRESETS.length)
+    assert.deepEqual(
+        catalog.entries.map((entry) => `${entry.presetId}@${entry.version}`),
+        APPROVED_INSTALLED_PRESETS.map((preset) => `${preset.presetId}@${preset.version}`),
+    )
     assert.equal(catalog.entries[0]?.presetId, REAL_ID)
 })
 
@@ -154,7 +159,9 @@ test('exit 0 sem --json: uma unica coluna de hash e os nove aspectos em texto', 
     const text = result.stdout
 
     assert.ok(text.includes('Catalogo de presets'), 'abre com a linha de resumo')
-    assert.ok(text.includes(`${REAL_ID}@1.0.0`), 'ecoa id e versao')
+    for (const preset of APPROVED_INSTALLED_PRESETS) {
+        assert.ok(text.includes(`${preset.presetId}@${preset.version}`), `ecoa id e versao de ${preset.presetId}`)
+    }
     assert.ok(text.includes('definicao:'), 'aponta o arquivo da definicao')
     assert.ok(text.includes('categoria:'), 'aspecto: categoria')
     assert.ok(text.includes('formatos:'), 'aspecto: formatos aceitos')
@@ -164,9 +171,12 @@ test('exit 0 sem --json: uma unica coluna de hash e os nove aspectos em texto', 
     assert.ok(text.includes('limitacoes:'), 'aspecto: limitacoes')
     assert.ok(text.includes('preview:'), 'aspecto: preview')
 
-    const hashLines = text.split('\n').filter((line) => line.includes(REAL_SHA))
-    assert.equal(hashLines.length, 1, `a saida humana mostra o hash uma unica vez, apareceu em ${hashLines.length} linhas`)
-    assert.ok(hashLines[0]?.includes('identidade'), 'a coluna humana e a identidade estavel, nao a derivacao local')
+    for (const preset of APPROVED_INSTALLED_PRESETS) {
+        const hashLines = text.split('\n').filter((line) => line.includes(preset.contentSha256))
+        assert.equal(hashLines.length, 1, `a saida humana mostra o hash de ${preset.presetId} uma unica vez, apareceu em ${hashLines.length} linhas`)
+        assert.ok(hashLines[0]?.includes('identidade'), 'a coluna humana e a identidade estavel, nao a derivacao local')
+    }
+    assert.equal(REAL_SHA, APPROVED_INSTALLED_PRESETS[0]?.contentSha256, 'a constante historica do teste continua sendo o hash do preset base')
     assert.ok(!text.includes('localDerivation'), 'derivacao local nao e coluna humana')
     assert.ok(!text.includes('motion typography') && !text.includes('product launch'), 'nenhum nome futuro na vitrine')
     assert.ok(text.includes('A biblioteca lista somente presets com definicao versionada'), 'fecha com a regra da secao 14.1')

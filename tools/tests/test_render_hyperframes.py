@@ -1,5 +1,8 @@
+import contextlib
+import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -176,6 +179,174 @@ class EnvShNativeTempTest(unittest.TestCase):
         payload = json.loads(result.stdout.strip().splitlines()[-1])
         self.assertRegex(payload['temp'], r'^[A-Za-z]:[\\/]')
         self.assertRegex(payload['tmpdir'], r'^[A-Za-z]:[\\/]')
+
+
+class SkipCheckPropagationTest(unittest.TestCase):
+    """AUD-01.3: --skip-check e opt-in explicito, nao ha fallback automatico.
+
+    Todos os subprocessos sao simulados; nenhum render, check ou navegador e
+    iniciado. O adaptador real so e lido como fonte para garantir que os
+    controles locais obrigatorios (guardrails, allowlist de hash nativo, guarda
+    de rede e rehash pos-render) continuam antes/depois do check.
+    """
+
+    def setUp(self):
+        tmp_base = os.path.join(REPO_ROOT, '.workspace', 'tmp')
+        os.makedirs(tmp_base, exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(prefix='hf-skip-check-test-', dir=tmp_base)
+        self.root = self.temp.name
+        os.makedirs(os.path.join(self.root, '.workspace', 'tmp'), exist_ok=True)
+        wrapper = os.path.join(self.root, 'renderers', 'hyperframes', 'scripts', 'hf-adapter.sh')
+        os.makedirs(os.path.dirname(wrapper), exist_ok=True)
+        with open(wrapper, 'w', encoding='utf-8') as handle:
+            handle.write('#!/usr/bin/env bash\n')
+        self.env = mock.patch.dict(os.environ, {}, clear=False)
+        self.env.start()
+        os.environ.pop('HF005_DIAG', None)
+        os.environ.pop('HYPERFRAMES_TASK', None)
+
+    def tearDown(self):
+        self.env.stop()
+        self.temp.cleanup()
+
+    def _main_argv(self, *extra):
+        return [
+            '--input', os.path.join(self.root, 'pedido.video-request.json'),
+            '--root', self.root,
+            '--tenant', 'marca-salao',
+            *extra,
+        ]
+
+    def _run_main(self, argv, adapter_result):
+        profile = {'profileId': 'facebook-reels-video', 'status': 'compiled'}
+        request = {'id': 'pedido-teste', 'project': 'manifest.json'}
+        with mock.patch.object(render_hyperframes, 'load_request', return_value=request), \
+             mock.patch.object(render_hyperframes, 'resolve_tenant', return_value='marca-salao'), \
+             mock.patch.object(
+                 render_hyperframes.produce_video, 'run_bridge_video_request',
+                 return_value={'ok': True, 'profiles': [profile]}), \
+             mock.patch.object(render_hyperframes, '_resolve_bash', return_value='bash'), \
+             mock.patch.object(render_hyperframes.subprocess, 'check_output', return_value=''), \
+             mock.patch.object(
+                 render_hyperframes.subprocess, 'run', return_value=adapter_result) as run_mock, \
+             contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = render_hyperframes.main(argv)
+        return rc, out.getvalue(), run_mock
+
+    def test_comportamento_padrao_omite_skip_check(self):
+        result = SimpleNamespace(returncode=0, stdout='{"ok":true}', stderr='')
+        rc, output, run_mock = self._run_main(self._main_argv(), result)
+        self.assertEqual(rc, 0, output)
+        self.assertEqual(run_mock.call_count, 1)
+        cmd = run_mock.call_args.args[0]
+        self.assertNotIn('--skip-check', cmd, 'sem flag explicita, o wrapper nunca envia --skip-check')
+        self.assertIn('--quality', cmd)
+        self.assertIn('draft', cmd)
+
+    def test_propagacao_explicita_envia_skip_check_uma_unica_vez(self):
+        result = SimpleNamespace(returncode=0, stdout='{"ok":true}', stderr='')
+        rc, output, run_mock = self._run_main(
+            self._main_argv('--skip-check', '--skip-render'), result)
+        self.assertEqual(rc, 0, output)
+        self.assertEqual(run_mock.call_count, 1)
+        cmd = run_mock.call_args.args[0]
+        self.assertEqual(cmd.count('--skip-check'), 1)
+        self.assertIn('--skip-render', cmd)
+
+    def test_falha_do_check_nao_aciona_skip_check_automaticamente(self):
+        failure = SimpleNamespace(
+            returncode=4,
+            stdout=json.dumps({
+                'ok': False,
+                'failureCode': 'HF_CHECK_FAILED',
+                'exitCode': 4,
+                'detail': '[hf-network-guard] bloqueado: accounts.google.com:443',
+            }),
+            stderr='',
+        )
+        rc, output, run_mock = self._run_main(self._main_argv(), failure)
+        self.assertEqual(rc, 1)
+        payload = json.loads(output)
+        self.assertEqual(payload['failureCode'], 'HF_CHECK_FAILED')
+        self.assertEqual(payload['adapterExitCode'], 4)
+        self.assertEqual(run_mock.call_count, 1, 'nao ha segunda tentativa automatica com --skip-check')
+        cmd = run_mock.call_args.args[0]
+        self.assertNotIn('--skip-check', cmd)
+
+    def test_erro_do_motor_com_skip_check_explicito_permanece_falha(self):
+        engine_failure = SimpleNamespace(
+            returncode=5,
+            stdout=json.dumps({
+                'ok': False,
+                'failureCode': 'HF_RENDER_FAILED',
+                'exitCode': 2,
+                'detail': 'render nativo falhou',
+            }),
+            stderr='engine stderr',
+        )
+        rc, output, run_mock = self._run_main(self._main_argv('--skip-check'), engine_failure)
+        self.assertEqual(rc, 1)
+        payload = json.loads(output)
+        self.assertEqual(payload['failureCode'], 'HF_RENDER_FAILED')
+        self.assertEqual(payload['adapterExitCode'], 5)
+        self.assertIn('engine stderr', payload['adapterStderr'])
+        self.assertEqual(run_mock.call_count, 1)
+        cmd = run_mock.call_args.args[0]
+        self.assertEqual(cmd.count('--skip-check'), 1, 'o erro do motor nao dispara outra tentativa')
+
+    def test_resposta_invalida_do_adaptador_nao_vira_sucesso(self):
+        invalid = SimpleNamespace(returncode=4, stdout='nao-e-json', stderr='falha')
+        rc, output, run_mock = self._run_main(self._main_argv(), invalid)
+        self.assertEqual(rc, 1)
+        payload = json.loads(output)
+        self.assertEqual(payload['failureCode'], 'ADAPTER_FAILED')
+        self.assertEqual(payload['adapterExitCode'], 4)
+        self.assertEqual(run_mock.call_count, 1)
+        self.assertNotIn('--skip-check', run_mock.call_args.args[0])
+
+    def test_skip_check_preserva_controles_locais_obrigatorios(self):
+        adapter_path = os.path.join(
+            REPO_ROOT, 'renderers', 'hyperframes', 'adapter', 'hf_adapter.mjs')
+        with open(adapter_path, encoding='utf-8') as handle:
+            adapter = handle.read()
+        wrapper_path = os.path.join(REPO_ROOT, 'tools', 'render_hyperframes.py')
+        with open(wrapper_path, encoding='utf-8') as handle:
+            wrapper = handle.read()
+
+        self.assertIn('skipCheck: false', adapter, 'skip-check e opt-in, nunca padrao')
+        self.assertNotIn('skipCheck: true', adapter)
+        # A guarda de rede so e dispensada quando check E render sao pulados;
+        # --skip-check sozinho em render/still continua exigindo preload e env restrita.
+        self.assertIn(
+            'if ((!args.skipCheck || !args.skipRender) && !existsSync(NETWORK_GUARD_PRELOAD))',
+            adapter,
+        )
+        self.assertIn(
+            'if ((!args.skipCheck || !args.skipRender) && !networkRestricted())',
+            adapter,
+        )
+        self.assertIn('validateGuardrails(tenant, profile.plan.beats)', adapter)
+        self.assertIn('if (composed.nativeProject && !validateNativeProjectHash(tenant, composed.projectHash))', adapter)
+        self.assertIn('if (!args.skipCheck) {', adapter)
+        self.assertIn("'check'", adapter)
+        self.assertIn('HF_CHECK_FAILED', adapter)
+        guardrails_pos = adapter.index('validateGuardrails(tenant, profile.plan.beats)')
+        allowlist_pos = adapter.index('validateNativeProjectHash(tenant, composed.projectHash)')
+        skip_check_pos = adapter.index('if (!args.skipCheck) {')
+        check_pos = adapter.index("runCommand(HF_CLI, ['check']")
+        self.assertLess(guardrails_pos, skip_check_pos, 'guardrails rodam mesmo com --skip-check')
+        self.assertLess(allowlist_pos, skip_check_pos, 'allowlist nativa roda mesmo com --skip-check')
+        self.assertLess(skip_check_pos, check_pos)
+        unchanged_calls = re.findall(
+            r'(?m)^\s*verifyNativeProjectUnchanged\(composed\)\s*$', adapter)
+        self.assertEqual(len(unchanged_calls), 3, 'skip-render, still e render revalidam o projeto nativo')
+
+        self.assertIn("parser.add_argument('--skip-check', action='store_true'", wrapper)
+        self.assertEqual(wrapper.count("cmd.append('--skip-check')"), 1)
+        self.assertEqual(wrapper.count("getattr(args, 'skip_check', False)"), 1)
+        export_block = wrapper[wrapper.index('def export_delivery'):wrapper.index('def main(')]
+        self.assertNotIn('--skip-check', export_block, 'helper de exportacao/entrega nao injeta skip-check')
+        self.assertNotIn('skip_check', export_block)
 
 
 if __name__ == '__main__':
