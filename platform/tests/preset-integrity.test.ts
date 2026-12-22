@@ -41,12 +41,19 @@ import {
 } from '../src/preset-integrity.js'
 import { PRESET_PINNED_ENGINE_VERSION, type PresetDefinition, type PresetInstance } from '../src/preset-contract.js'
 import { validatePresetDefinition } from '../src/validate-preset.js'
+import {
+    APPROVED_INSTALLED_PRESETS,
+    TENANT_ALLOWLIST_AUDIT,
+    TENANT_ALLOWLIST_SHA256,
+} from './preset-audit-expectations.js'
 
 const TEMP_ROOT = mkdtempSync(path.join(process.cwd(), 'dist', '.preset-integrity-tmp-'))
 const REPO_ROOT = path.resolve(process.cwd(), '..')
 const NATIVE_BASE = path.join(REPO_ROOT, 'renderers', 'hyperframes', 'compositions', 'marca-salao')
 const TENANT_GUARDRAILS = path.join(REPO_ROOT, 'tenants', 'marca-salao', 'guardrails.json')
 const REGISTRY_FILE = path.join(process.cwd(), 'registry', 'preset-templates.json')
+const VERIFIED_PRESETS = APPROVED_INSTALLED_PRESETS.filter((preset) => preset.integrityState === 'verified')
+const BLOCKED_PRESETS = APPROVED_INSTALLED_PRESETS.filter((preset) => preset.integrityState !== 'verified')
 
 after(() => {
     rmSync(TEMP_ROOT, { recursive: true, force: true })
@@ -405,29 +412,100 @@ test('I.3: symlink ou junction dentro do projeto nativo reprova a conferencia', 
 
 /* ------------------------------------------------------------------ arvoes reais da main */
 
-test('I.3: os projetos com pin de linha reproduzem o hash registrado em qualquer estacao', () => {
+test('I.3: os projetos verificados com pin de linha reproduzem o hash registrado em qualquer estacao', () => {
     // HF-FIRST-01A: a composicao r41-candidato-c e pacote de campanha das PRs
     // #58/#59 e nao integra esta branch; o pin dela permanece na branch de
-    // origem. Aqui so o template de preset generico e pinado.
-    const pins: Record<string, { hash: string; files: number }> = {
-        'pc-saas-product-showcase': { hash: '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080', files: 20 },
-    }
-    for (const [name, expected] of Object.entries(pins)) {
-        const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, name))
-        assert.ok(result.ok, `${name} recusado: ${result.ok ? '' : `${result.failureCode} ${result.message}`}`)
+    // origem. Aqui entram os templates do inventario aprovado cujo registro e
+    // allowlist conferem com o conteudo versionado (base e V2).
+    // O V2 3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72
+    // depende de HTML em LF e vendor/gsap.min.js em CRLF, fixados no .gitattributes.
+    assert.deepEqual(VERIFIED_PRESETS.map((preset) => preset.presetId), [
+        'pc-saas-product-showcase',
+        'pc-saas-product-showcase-v2',
+    ])
+    for (const expected of VERIFIED_PRESETS) {
+        const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, expected.presetId))
+        assert.ok(result.ok, `${expected.presetId} recusado: ${result.ok ? '' : `${result.failureCode} ${result.message}`}`)
         if (!result.ok) continue
-        assert.equal(result.value.files.length, expected.files, `${name} mudou de quantidade de arquivos`)
-        assert.equal(result.value.contentSha256, expected.hash, `${name}: digest de conteudo`)
-        assert.equal(result.value.rawSha256, expected.hash, `${name}: o checkout desta estacao deve bater com o conteudo (pin de linha)`)
+        assert.equal(result.value.files.length, expected.files, `${expected.presetId} mudou de quantidade de arquivos`)
+        assert.equal(result.value.contentSha256, expected.contentSha256, `${expected.presetId}: digest de conteudo`)
+        assert.equal(result.value.rawSha256, expected.rawSha256, `${expected.presetId}: o checkout desta estacao deve bater com o conteudo (pin de linha)`)
     }
 })
 
-test('I.3: projetos antigos sem pin de linha ainda caem na allowlist pela projecao de conteudo', () => {
+test('AUD-01.2 BLOCKED: o preset V2 Compact tem registro defasado e exige decisao do titular', () => {
+    const blocked = BLOCKED_PRESETS.find((preset) => preset.presetId === 'pc-saas-product-showcase-v2-compact')
+    assert.ok(blocked, 'o inventario auditado precisa identificar o Compact como bloqueado')
+    assert.equal(BLOCKED_PRESETS.length, 1, 'somente o Compact esta bloqueado neste snapshot')
+    if (!blocked) throw new Error('unreachable')
+
+    const registry = parsePresetTemplateRegistry(JSON.parse(readFileSync(REGISTRY_FILE, 'utf8')))
+    assert.ok(registry.ok)
+    if (!registry.ok) throw new Error('unreachable')
+    const registryEntry = registry.value.entries.find(
+        (entry) => entry.presetId === blocked.presetId && entry.presetVersion === blocked.version,
+    )
+    assert.ok(registryEntry, 'o registro ainda contem a entrada antiga do Compact')
+    if (!registryEntry) throw new Error('unreachable')
+
+    const real = hashNativeProjectDirectory(path.join(NATIVE_BASE, blocked.presetId))
+    assert.ok(real.ok, `Compact recusado na leitura: ${real.ok ? '' : `${real.failureCode} ${real.message}`}`)
+    if (!real.ok) throw new Error('unreachable')
+    assert.equal(real.value.files.length, blocked.files)
+    assert.equal(
+        real.value.contentSha256,
+        blocked.observedContentSha256,
+        'hash de conteudo atual do Compact (pos-ae44bc21); qualquer mudanca exige nova auditoria',
+    )
+    assert.equal(real.value.rawSha256, blocked.observedContentSha256, 'pins de linha tornam raw e conteudo iguais')
+
+    assert.equal(registryEntry.contentSha256, blocked.contentSha256, 'registro conserva o hash pre-ae44bc21')
+    assert.equal(registryEntry.rawSha256, blocked.rawSha256)
+    assert.notEqual(
+        real.value.contentSha256,
+        registryEntry.contentSha256,
+        'registro e allowlist estao defasados: decisao do titular pendente',
+    )
+
+    const guardrails = JSON.parse(readFileSync(TENANT_GUARDRAILS, 'utf8')) as {
+        hyperframes: { nativeProjectScope: string; nativeProjectSha256Allowlist: string[] }
+    }
+    const allowlist = guardrails.hyperframes.nativeProjectSha256Allowlist
+    assert.equal(allowlist.includes(blocked.contentSha256), true, 'hash antigo continua allowlisted ate decisao explicita')
+    assert.equal(allowlist.includes(real.value.contentSha256), false, 'o hash atual nao pode ser adicionado sem autorizacao registrada do titular')
+    assert.deepEqual(allowlist, TENANT_ALLOWLIST_SHA256, 'a allowlist permanece exatamente no snapshot auditado')
+
+    const definition = acceptedDefinition({
+        id: blocked.presetId,
+        composition: { tenant: 'marca-salao', project: blocked.project },
+    })
+    const manifest = manifestOf(real.value, {
+        definition,
+        instance: instanceWith({ presetId: blocked.presetId }),
+    })
+    assert.equal(manifest.template.contentSha256, real.value.contentSha256)
+    const conferida = verifyPresetInstanceManifest(manifest, {
+        registry: registry.value,
+        templateInventory: real.value,
+        tenantPolicy: { scope: guardrails.hyperframes.nativeProjectScope, allowlist },
+    })
+    assert.equal(
+        codeOf(conferida),
+        'PRESET_INTEGRITY_TEMPLATE_NOT_REGISTERED',
+        'o Compact atual nao confere contra o registro real; integracao fica BLOCKED',
+    )
+})
+
+test('I.3/I.4: projetos antigos sem pin de linha seguem aceitos pela projecao de conteudo', () => {
     const guardrails = JSON.parse(readFileSync(TENANT_GUARDRAILS, 'utf8')) as {
         hyperframes: { nativeProjectSha256Allowlist: string[] }
     }
     const allowlist = guardrails.hyperframes.nativeProjectSha256Allowlist
-    assert.equal(allowlist.length, 5, 'a allowlist do tenant e exatamente a aprovada pelo titular (sem o hash da campanha R4.1, que trilha nas PRs #58/#59)')
+    assert.deepEqual(
+        allowlist,
+        TENANT_ALLOWLIST_SHA256,
+        'a allowlist e exatamente o snapshot auditado, com hashes historicos e pendencias preservados',
+    )
     for (const name of ['ns001-hf-v1', 'ns001-hf-v11', 'reel-v4']) {
         const result = hashNativeProjectDirectory(path.join(NATIVE_BASE, name))
         assert.ok(result.ok, `${name} recusado: ${result.ok ? '' : result.message}`)
@@ -436,42 +514,54 @@ test('I.3: projetos antigos sem pin de linha ainda caem na allowlist pela projec
     }
 })
 
-test('I.1: o registro da Fase I carrega e a entrada bate com a arvore real do template', () => {
+test('I.1: o registro carrega exatamente o inventario aprovado e seus metadados', () => {
     const parsed = parsePresetTemplateRegistry(JSON.parse(readFileSync(REGISTRY_FILE, 'utf8')))
     assert.ok(parsed.ok, `registro recusado: ${parsed.ok ? '' : `${parsed.failureCode} ${parsed.message}`}`)
     if (!parsed.ok) throw new Error('unreachable')
-    assert.equal(parsed.value.entries.length, 1)
-    const entry = parsed.value.entries[0]
-    assert.ok(entry, 'o registro precisa ter a entrada da Fase I')
-    assert.equal(entry.presetId, 'pc-saas-product-showcase')
-    assert.equal(entry.engineVersion, PRESET_PINNED_ENGINE_VERSION)
-    const real = hashNativeProjectDirectory(path.join(NATIVE_BASE, 'pc-saas-product-showcase'))
-    assert.ok(real.ok)
-    if (!real.ok) throw new Error('unreachable')
-    assert.equal(entry.contentSha256, real.value.contentSha256)
-    assert.equal(entry.rawSha256, real.value.rawSha256, 'projeto pinado: o raw registrado vale em qualquer estacao')
-    assert.equal(entry.files, real.value.files.length)
-    assert.ok(real.ok && real.value.files.some((file) => file.path === 'index.html'))
+    assert.equal(parsed.value.entries.length, APPROVED_INSTALLED_PRESETS.length)
+    for (const [index, expected] of APPROVED_INSTALLED_PRESETS.entries()) {
+        const entry: PresetTemplateRegistry['entries'][number] | undefined = parsed.value.entries[index]
+        assert.ok(entry, `o registro precisa ter a entrada de ${expected.presetId}@${expected.version}`)
+        if (!entry) continue
+        assert.equal(entry.presetId, expected.presetId)
+        assert.equal(entry.presetVersion, expected.version)
+        assert.equal(entry.tenant, 'marca-salao')
+        assert.equal(entry.project, expected.project)
+        assert.equal(entry.engineVersion, PRESET_PINNED_ENGINE_VERSION)
+        assert.equal(entry.contentSha256, expected.contentSha256)
+        assert.equal(entry.rawSha256, expected.rawSha256)
+        assert.equal(entry.files, expected.files)
+        assert.equal(entry.registeredIn, expected.registeredIn)
+        assert.equal(entry.evidence, expected.evidence)
+    }
 })
 
-test('I.4: a allowlist do tenant inclui o hash revisado do preset (HF-FIRST-02)', () => {
+test('I.4: a allowlist do tenant coincide com o snapshot auditado e preserva os hashes autorizados', () => {
     const guardrails = JSON.parse(readFileSync(TENANT_GUARDRAILS, 'utf8')) as {
         hyperframes: { nativeProjectScope: string; nativeProjectSha256Allowlist: string[] }
     }
     assert.equal(guardrails.hyperframes.nativeProjectScope, 'internal-draft')
-    assert.deepEqual(guardrails.hyperframes.nativeProjectSha256Allowlist, [
-        'cc36aeabec03529aac63dc7f51c62d7a438eed58287f2f60e7ac31d7768fc9c3',
-        'cd733af07f33d3ca25749b2cc5ee5a10e691aba99072003147521c0f4d650888',
-        '05f2d153a862a6a38c4ff425997b8d9d554c2df481e6bd4e332a3dea813f25e1',
-        '58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7',
-        '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080',
-    ])
+    assert.deepEqual(
+        guardrails.hyperframes.nativeProjectSha256Allowlist,
+        TENANT_ALLOWLIST_SHA256,
+        'allowlist exata: hash novo, removido ou trocado exige revisao explicita',
+    )
+    assert.deepEqual(
+        TENANT_ALLOWLIST_AUDIT.map((entry) => entry.hash),
+        TENANT_ALLOWLIST_SHA256,
+        'o snapshot auditado mantem origem e veredito de cada um dos oito hashes',
+    )
     // HF-FIRST-02 (autorizacao expressa do titular para o render sintetico):
-    // a composicao ganhou narration-pt-br.txt (hash novo) e entrou na
-    // allowlist para a homologacao tecnica; o escopo segue internal-draft.
+    // a composicao base ganhou narration-pt-br.txt e entrou na allowlist; o
+    // escopo segue internal-draft.
     assert.ok(
         guardrails.hyperframes.nativeProjectSha256Allowlist.includes('8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080'),
         'hash revisado do preset pc-saas-product-showcase deve estar allowlisted',
+    )
+    // Identidade do V2: hash de conteudo 3620f778... (HTML LF + GSAP CRLF).
+    assert.ok(
+        guardrails.hyperframes.nativeProjectSha256Allowlist.includes('3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72'),
+        'hash do preset pc-saas-product-showcase-v2 deve estar allowlisted',
     )
 })
 
@@ -856,38 +946,46 @@ test('I.4: midia, parametros e deriva relidos que nao batem reprova', () => {
     )
 })
 
-test('I.4: manifesto do registro real confere contra a arvore real e a allowlist do tenant', () => {
+test('I.4: manifestos dos templates verificados conferem contra a arvore real e a allowlist do tenant', () => {
     const registry = parsePresetTemplateRegistry(JSON.parse(readFileSync(REGISTRY_FILE, 'utf8')))
     assert.ok(registry.ok)
     if (!registry.ok) throw new Error('unreachable')
-    const real = hashNativeProjectDirectory(path.join(NATIVE_BASE, 'pc-saas-product-showcase'))
-    assert.ok(real.ok)
-    if (!real.ok) throw new Error('unreachable')
     const guardrails = JSON.parse(readFileSync(TENANT_GUARDRAILS, 'utf8')) as {
         hyperframes: { nativeProjectScope: string; nativeProjectSha256Allowlist: string[] }
     }
-    const definition = acceptedDefinition({
-        id: 'pc-saas-product-showcase',
-        composition: { tenant: 'marca-salao', project: 'renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase' },
-    })
-    const instance = instanceWith({ presetId: 'pc-saas-product-showcase' })
-    const manifest = manifestOf(real.value, { definition, instance })
-    assert.equal(manifest.template.contentSha256, registry.value.entries[0]?.contentSha256, 'o registro descreve a arvore real desta estacao')
-    assert.equal(manifest.template.rawSha256, manifest.template.contentSha256, 'projeto com pin de linha: a estacao nao altera os bytes')
-    // HF-FIRST-02: com a autorizacao expressa do titular para o render
-    // sintetico, o hash revisado entrou na allowlist (escopo internal-draft)
-    // e a conferencia da instancia real passa; sem allowlist, recusaria.
-    const conferida = verifyPresetInstanceManifest(manifest, {
-        registry: registry.value,
-        templateInventory: real.value,
-        tenantPolicy: { scope: guardrails.hyperframes.nativeProjectScope, allowlist: guardrails.hyperframes.nativeProjectSha256Allowlist },
-    })
-    assert.ok(conferida.ok, `instancia real allowlisted deve conferir: ${conferida.ok ? '' : `${conferida.failureCode} ${conferida.message}`}`)
-    const barrada = rejected(manifest, {
-        registry: registry.value,
-        templateInventory: real.value,
-        tenantPolicy: { scope: guardrails.hyperframes.nativeProjectScope, allowlist: [] },
-    })
-    assert.equal(barrada.code, 'PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED', 'sem o hash na allowlist, a instancia continua bloqueada')
-    assert.match(barrada.message, /allowlist/)
+    for (const preset of VERIFIED_PRESETS) {
+        const real = hashNativeProjectDirectory(path.join(NATIVE_BASE, preset.presetId))
+        assert.ok(real.ok, `${preset.presetId} recusado: ${real.ok ? '' : real.message}`)
+        if (!real.ok) throw new Error('unreachable')
+        const registryEntry: PresetTemplateRegistry['entries'][number] | undefined = registry.value.entries.find(
+            (entry) => entry.presetId === preset.presetId && entry.presetVersion === preset.version,
+        )
+        assert.ok(registryEntry, `registro sem a entrada de ${preset.presetId}@${preset.version}`)
+        if (!registryEntry) throw new Error('unreachable')
+
+        const definition = acceptedDefinition({
+            id: preset.presetId,
+            composition: { tenant: 'marca-salao', project: preset.project },
+        })
+        const instance = instanceWith({ presetId: preset.presetId })
+        const manifest = manifestOf(real.value, { definition, instance })
+        assert.equal(manifest.template.contentSha256, registryEntry.contentSha256, 'o registro descreve a arvore real desta estacao')
+        assert.equal(manifest.template.contentSha256, preset.contentSha256)
+        assert.equal(manifest.template.rawSha256, manifest.template.contentSha256, 'projeto com pin de linha: a estacao nao altera os bytes')
+        // HF-FIRST-02 e V2: com os hashes na allowlist (escopo internal-draft),
+        // a conferencia da instancia real passa; sem allowlist, recusaria.
+        const conferida = verifyPresetInstanceManifest(manifest, {
+            registry: registry.value,
+            templateInventory: real.value,
+            tenantPolicy: { scope: guardrails.hyperframes.nativeProjectScope, allowlist: guardrails.hyperframes.nativeProjectSha256Allowlist },
+        })
+        assert.ok(conferida.ok, `${preset.presetId}: instancia real allowlisted deve conferir: ${conferida.ok ? '' : `${conferida.failureCode} ${conferida.message}`}`)
+        const barrada = rejected(manifest, {
+            registry: registry.value,
+            templateInventory: real.value,
+            tenantPolicy: { scope: guardrails.hyperframes.nativeProjectScope, allowlist: [] },
+        })
+        assert.equal(barrada.code, 'PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED', 'sem o hash na allowlist, a instancia continua bloqueada')
+        assert.match(barrada.message, /allowlist/)
+    }
 })
