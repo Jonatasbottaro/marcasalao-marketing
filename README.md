@@ -6,8 +6,9 @@ entrada central: [docs/README.md](docs/README.md).** Este README é apenas a apr
 curta do repositório.
 
 - Regras operacionais e autorizações: [AGENTS.md](AGENTS.md).
+- Retomada em qualquer IDE ou estação: [docs/contexto/CONTINUIDADE-ENTRE-IDES.md](docs/contexto/CONTINUIDADE-ENTRE-IDES.md).
 - Fluxo de marketing e política **VIDEO CLEAN** (vídeo limpo, narração separada): [WORKFLOW.md](WORKFLOW.md).
-- Estado técnico verificado, backlog e retomada: [docs/contexto/](docs/contexto/README.md).
+- Estado técnico verificado, backlog e retomada: [docs/contexto/](docs/contexto/README.md) e [docs/governanca/GESTAO-DE-MISSOES.md](docs/governanca/GESTAO-DE-MISSOES.md).
 - Inventário e manutenção documental: [docs/governanca/](docs/governanca/MAPA-DOCUMENTAL.md).
 
 ## As frentes do projeto
