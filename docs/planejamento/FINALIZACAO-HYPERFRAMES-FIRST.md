@@ -1,5 +1,12 @@
 # Plano de finalização — HyperFrames First
 
+> **Nota AUD-01.1 (22/12/2026):** plano datado de 08–09/12/2026, com base antiga
+> (`b8156c7b9e8bd73601ae3dae0cad398fd5b65f99`); a integração posterior (PR #79/#80, base
+> `fd9d228d`) mudou o estado. Este documento é registro de planejamento
+> **DESATUALIZADO**, não estado vigente nem autorização. Estado atual:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); inventário:
+> [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19.
+
 08/12/2026, base e comparações reconferidas em 09/12/2026. Base consultada: main `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61); comparação da R4.2: +50 commits exclusivos, 2 atrás. Fonte normativa: [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Estado abaixo é diagnóstico documental/remoto, não nova execução local.
 
 ## Estado da integração em 09/12/2026 (MKT-BACKUP-01B)

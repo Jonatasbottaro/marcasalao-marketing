@@ -1,5 +1,12 @@
 # Checklist de Decisões do Titular — Pré-Primeira Publicação
 
+> **Conferência AUD-01.1 (22/12/2026):** documento datado de 21/11/2026, mantido como
+> checklist operacional. A tabela "Registro de decisões" continua sem preenchimento e
+> D1–D3 seguem **ABERTAS**; qualquer decisão é do titular e não foi tomada nesta auditoria.
+> Estado vigente: [ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md) e
+> [GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). Classificação no inventário:
+> `PENDENTE_DE_REVISAO` (P-09/P-10).
+
 > **Versão:** 1.0 · **Data:** 2026-11-21 · **Responsável:** titular
 > **Status:** 3 decisões abertas. Enquanto qualquer uma estiver `ABERTA`, a publicação manual fica bloqueada.
 > **Escopo:** destravar a operação da fábrica sem alterar `autoPublish: false`, sem publicação automática e sem geração de áudio.

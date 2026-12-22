@@ -1,5 +1,13 @@
 # DRIVER R4.2 — automação local de seleção de trabalho
 
+> **Conferência AUD-01.1 (22/12/2026):** este contrato está versionado na `main`; a branch
+> `feat/r42-presets-comerciais` não foi integrada como um todo e a execução histórica do
+> driver não foi reexecutada nesta auditoria. O documento é registro de operação da fase,
+> não estado vigente nem autorização para iniciar runs. Aderência ao código atual e decisão
+> comercial sobre presets/allowlist seguem pendentes (P-09/P-10). Estado vigente:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+
 Contrato da automação Qoder "R4.2 — driver de presets comerciais" (execução local, intervalo fixo, uma fase por execução). Este arquivo é estado de execução em `.workspace/`; ao fechar a Fase A o run deve promover a versão canônica para `docs/planejamento/` na branch da missão.
 
 ## Identidade (não reinventar em cada run)

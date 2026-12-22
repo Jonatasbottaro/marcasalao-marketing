@@ -1,5 +1,15 @@
 # R4.2 Fase F — contrato do preset comercial
 
+> **Conferência AUD-01.1 (22/12/2026):** o código desta fase
+> (`platform/src/preset-contract.ts`, `platform/src/validate-preset.ts`, schemas, exemplos
+> e testes) está presente na `main` (o commit `08c5806b` é ancestral de `origin/main`), mas
+> a branch `feat/r42-presets-comerciais` não foi integrada como um todo. As menções "nada
+> foi mergeado" valem para a data de escrita; este documento é registro de fase, não estado
+> vigente nem autorização. Aderência integral ao código atual e a decisão comercial sobre
+> presets/allowlist seguem pendentes (P-09/P-10). Estado vigente:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+
 Registro da §10 da missão (`docs/planejamento/R42-MISSAO-presets-comerciais.md`, linhas
 607–718). Produto: **contrato formal versionado** de `PresetDefinition` v1 e
 `PresetInstance` v1 — schema declarativo, validador executável, CLI, testes de contrato e

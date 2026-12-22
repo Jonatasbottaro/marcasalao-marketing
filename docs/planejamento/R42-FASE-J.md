@@ -1,5 +1,15 @@
 # R4.2 Fase J — catálogo de presets
 
+> **Conferência AUD-01.1 (22/12/2026):** os artefatos desta fase (por exemplo,
+> `platform/src/preset-catalog.ts`) estão presentes na `main` (os commits `30ae7f1f` e
+> `dd8197d7` são ancestrais de `origin/main`), mas a branch
+> `feat/r42-presets-comerciais` não foi integrada como um todo. As menções "sem PR e sem
+> merge" valem para a data de escrita; este documento é registro de fase, não estado vigente
+> nem autorização. Aderência integral ao código atual e a decisão comercial sobre presets
+> seguem pendentes (P-09/P-10). Estado vigente:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+
 Registro da §14 da missão (`docs/planejamento/R42-MISSAO-presets-comerciais.md`, linhas
 1038–1080: catálogo com nove aspectos, localização pela convenção arquitetural, proibição de
 múltiplas fontes de verdade, e §14.1 com a expansão futura vedada como vitrine). Base: branch
