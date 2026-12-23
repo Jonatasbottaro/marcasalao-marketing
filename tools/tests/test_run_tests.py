@@ -706,6 +706,143 @@ class ReleaseCheckSmokeGateTest(unittest.TestCase):
         self.assertFalse(seen["smoke_tests"])
 
 
+class ExperimentalModuleLoadingTest(unittest.TestCase):
+    """Regressao AUD-02.4B-R1: o worker do runner deve carregar test_context_pilot."""
+
+    def test_context_pilot_loads_with_runner_sys_path(self) -> None:
+        tests_dir = os.path.join(REPO_ROOT, "tools", "tests")
+        code = (
+            "import sys, unittest\n"
+            f"sys.path.insert(0, {tests_dir!r})\n"
+            f"sys.path.insert(0, {TOOLS_DIR!r})\n"
+            "loader = unittest.TestLoader()\n"
+            "suite = loader.loadTestsFromNames(['test_context_pilot'])\n"
+            "print(len(loader.errors))\n"
+            "print((loader.errors or [''])[0][:400])\n"
+            "print(suite.countTestCases())\n"
+        )
+        env = {k: v for k, v in os.environ.items() if not k.startswith("AUD024B_") and k != "PYTHONPATH"}
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
+        lines = proc.stdout.splitlines()
+        self.assertEqual(lines[0].strip(), "0", proc.stdout)
+        self.assertEqual(lines[1].strip(), "", proc.stdout)
+        self.assertGreater(int(lines[2]), 0)
+
+
+class WorkerDiagnosticsTest(unittest.TestCase):
+    """DIAG-01..DIAG-10: diagnostico sanitizado de falhas do worker."""
+
+    def _worker_payload(self, modules: dict[str, str]) -> dict:
+        workdir = tempfile.mkdtemp(prefix="diag-", dir=TEST_TMP_ROOT)
+        for name, source in modules.items():
+            with open(os.path.join(workdir, name + ".py"), "w", encoding="utf-8") as fh:
+                fh.write(source)
+        code = (
+            "import sys\n"
+            f"sys.path.insert(0, {TOOLS_DIR!r})\n"
+            "import run_tests\n"
+            f"raise SystemExit(run_tests._worker({sorted(modules)!r}, {workdir!r}))\n"
+        )
+        env = {k: v for k, v in os.environ.items() if not k.startswith("AUD024B_") and k != "PYTHONPATH"}
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        lines = [line for line in proc.stdout.splitlines() if line.strip().startswith("{")]
+        self.assertTrue(lines, proc.stderr[-2000:])
+        return json.loads(lines[-1])
+
+    def test_diag_01_module_not_found(self) -> None:
+        payload = self._worker_payload({"diag_missing": "import definitely_missing_xyz\n"})
+        self.assertFalse(payload["ok"])
+        detail = payload["failureDetails"][0]
+        self.assertEqual(detail["phase"], "load")
+        self.assertEqual(detail["type"], "ModuleNotFoundError")
+
+    def test_diag_02_import_error(self) -> None:
+        payload = self._worker_payload({"diag_import": "raise ImportError('falha proposital de import')\n"})
+        detail = payload["failureDetails"][0]
+        self.assertEqual(detail["phase"], "load")
+        self.assertEqual(detail["type"], "ImportError")
+
+    def test_diag_03_assertion_error(self) -> None:
+        payload = self._worker_payload(
+            {"diag_assert": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertEqual(1, 2, 'valores diferentes')\n"}
+        )
+        detail = payload["failureDetails"][0]
+        self.assertEqual(detail["phase"], "run")
+        self.assertEqual(detail["type"], "AssertionError")
+
+    def test_diag_04_initialization_error(self) -> None:
+        payload = self._worker_payload({"diag_init": "raise RuntimeError('erro na inicializacao')\n"})
+        detail = payload["failureDetails"][0]
+        self.assertEqual(detail["phase"], "load")
+        self.assertEqual(detail["type"], "RuntimeError")
+
+    def test_diag_05_multiple_failures(self) -> None:
+        payload = self._worker_payload(
+            {
+                "diag_m1": "import definitely_missing_xyz\n",
+                "diag_m2": "raise ValueError('segunda falha')\n",
+            }
+        )
+        self.assertEqual(len(payload["failureDetails"]), 2)
+        self.assertEqual(len(payload["failureNames"]), 2)
+
+    def test_diag_06_long_message_truncated(self) -> None:
+        payload = self._worker_payload({"diag_long": "raise ValueError('x' * 10000)\n"})
+        detail = payload["failureDetails"][0]
+        self.assertLessEqual(len(detail["message"]), 300)
+        self.assertLessEqual(len(detail["tracebackTail"]), 1200)
+
+    def test_diag_07_sensitive_data_sanitized(self) -> None:
+        fake_token = "ghp_" + "ABCDEF1234567890"
+        payload = self._worker_payload(
+            {"diag_sensitive": f"raise ValueError('token={fake_token} em C:\\\\Users\\\\Fulano\\\\privado.txt')\n"}
+        )
+        detail = payload["failureDetails"][0]
+        self.assertNotIn("ghp_ABCDEF", detail["message"])
+        self.assertNotIn("Fulano", detail["message"])
+        self.assertIn("<redacted>", detail["message"])
+        self.assertIn("<path>", detail["message"])
+
+    def test_diag_08_json_contract_preserved(self) -> None:
+        payload = self._worker_payload({"diag_ok": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertTrue(True)\n"})
+        for key in ("total", "failed", "errors", "skipped", "durationSeconds", "ok", "failureNames", "failureDetails"):
+            self.assertIn(key, payload)
+
+    def test_diag_09_propagation_to_release_check(self) -> None:
+        payload = {
+            "results": [
+                {
+                    "group": "fast",
+                    "failureDetails": [
+                        {"phase": "load", "test": "test_context_pilot (unittest.loader._FailedTest.test_context_pilot)", "type": "ModuleNotFoundError", "message": "No module named 'tools'"}
+                    ],
+                }
+            ]
+        }
+        lines = release_check.failure_details_lines(payload)
+        self.assertEqual(len(lines), 1)
+        self.assertIn("ModuleNotFoundError", lines[0])
+        self.assertIn("[load]", lines[0])
+
+    def test_diag_10_success_has_no_details(self) -> None:
+        payload = self._worker_payload({"diag_pass": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertTrue(True)\n"})
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["failureDetails"], [])
+
+
 def setUpModule() -> None:
     os.makedirs(TEST_TMP_ROOT, exist_ok=True)
 

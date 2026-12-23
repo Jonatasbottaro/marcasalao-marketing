@@ -243,6 +243,18 @@ def gate_e2e(root: str) -> dict:
     return result
 
 
+def failure_details_lines(payload: dict | None) -> list[str]:
+    """Resume failureDetails do run_tests.py (fase, modulo, tipo e mensagem)."""
+    lines: list[str] = []
+    for grp in (payload or {}).get("results") or []:
+        for detail in grp.get("failureDetails") or []:
+            lines.append(
+                f"  - [{detail.get('phase', '?')}] {detail.get('test', '?')}: "
+                f"{detail.get('type', '?')}: {detail.get('message', '')}"
+            )
+    return lines
+
+
 def gate_unit_tests(root: str, full: bool = False, smoke: bool = False) -> dict:
     """Gate da suite Python: ``--fast`` por padrao, ``--smoke`` ou ``--all`` por flag."""
     group = "--all" if full else ("--smoke" if smoke else "--fast")
@@ -280,6 +292,7 @@ def gate_unit_tests(root: str, full: bool = False, smoke: bool = False) -> dict:
                 if names:
                     details.append(f"[{grp.get('group', '?')}] {len(names)} falha(s):")
                     details.extend(f"  - {name}" for name in names)
+            details.extend(failure_details_lines(payload))
         if not details:
             details = (proc.stdout + proc.stderr).strip().splitlines()[-8:]
         raise GateError("TESTES_FALHARAM", f"run_tests.py {group} reprovou", details)

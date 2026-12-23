@@ -49,6 +49,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -59,6 +60,50 @@ import archives_guard  # noqa: E402
 
 SCHEMA_VERSION = 1
 GENERATED_BY = "tools/run_tests.py"
+MAX_FAILURE_DETAILS = 10
+_DIAG_TEXT_LIMIT = 1200
+_DIAG_MESSAGE_LIMIT = 300
+_ABS_PATH_RE = re.compile(r"[A-Za-z]:[\\/][^\s:'\"]+")
+_SECRET_RES = (
+    re.compile(r"(?:ghp_|github_pat_|sk-|AKIA|xox[baprs]-)[A-Za-z0-9_\-]+"),
+    re.compile(r"(?i)(bearer)\s+[A-Za-z0-9._\-]+"),
+    re.compile(r"(?i)\b(token|senha|password|api[_-]?key|secret)\s*[:=]\s*\S+"),
+)
+_EXC_LINE_RE = re.compile(r"^([A-Za-z_][\w.]*(?:Error|Exception|Warning|Interrupt|Exit|Failure))(?::\s*(.*))?$")
+
+
+def _sanitize_diagnostic(text: str, limit: int = _DIAG_TEXT_LIMIT) -> str:
+    """Remove caminhos absolutos e segredos evidentes e limita o tamanho."""
+    text = _ABS_PATH_RE.sub("<path>", text or "")
+    for rx in _SECRET_RES:
+        text = rx.sub(lambda m: (m.group(1) + " <redacted>") if m.lastindex and m.group(1).lower() == "bearer" else "<redacted>", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+def _failure_detail(case, traceback_text: str) -> dict:
+    """Resume uma falha/erro do unittest para o payload JSON."""
+    detail = _detail_from_text(traceback_text)
+    detail["test"] = str(case)
+    detail["phase"] = "load" if case.__class__.__name__ == "_FailedTest" else "run"
+    return detail
+
+
+def _detail_from_text(traceback_text: str) -> dict:
+    """Extrai tipo e mensagem da ultima linha de um traceback, sanitizados."""
+    lines = [ln for ln in (traceback_text or "").splitlines() if ln.strip()]
+    last = lines[-1].strip() if lines else ""
+    match = _EXC_LINE_RE.match(last)
+    return {
+        "test": "?",
+        "phase": "load",
+        "type": (match.group(1) if match else "UnknownError"),
+        "message": _sanitize_diagnostic(match.group(2) if match and match.group(2) else last, _DIAG_MESSAGE_LIMIT),
+        "tracebackTail": _sanitize_diagnostic(" | ".join(lines[-8:])),
+    }
+
+
+
 TESTS_REL = ("tools", "tests")
 GROUPS = ("fast", "render")
 DEFAULT_GROUPS = ("fast",)
@@ -199,11 +244,38 @@ def resolve_groups(flags: dict) -> tuple[str, ...]:
 
 def _worker(names: list[str], directory: str) -> int:
     """Executa os modulos em processo filho e emite o resultado em JSON."""
+    import traceback
     import unittest
 
     sys.path.insert(0, directory)
     started = time.perf_counter()
-    suite = unittest.TestLoader().loadTestsFromNames(names)
+    loader = unittest.TestLoader()
+    try:
+        suite = loader.loadTestsFromNames(names)
+    except Exception as exc:  # import com excecao nao-ImportError derrubaria o worker
+        detail = {
+            "test": f"{exc.__class__.__name__} ao carregar {', '.join(names)}",
+            "phase": "load",
+            "type": exc.__class__.__name__,
+            "message": _sanitize_diagnostic(str(exc), _DIAG_MESSAGE_LIMIT),
+            "tracebackTail": _sanitize_diagnostic(traceback.format_exc()),
+        }
+        details = [_detail_from_text(err) for err in loader.errors] + [detail]
+        payload = {
+            "total": 0,
+            "failed": 0,
+            "errors": len(details),
+            "skipped": 0,
+            "expectedFailures": 0,
+            "unexpectedSuccesses": 0,
+            "durationSeconds": round(time.perf_counter() - started, 3),
+            "ok": False,
+            "failureNames": [d["test"] for d in details],
+            "failureDetails": details[:MAX_FAILURE_DETAILS],
+        }
+        sys.stdout.write(json.dumps(payload, ensure_ascii=False) + "\n")
+        sys.stdout.flush()
+        return 1
     result = unittest.TextTestRunner(stream=sys.stderr, verbosity=2).run(suite)
     payload = {
         "total": result.testsRun,
@@ -215,6 +287,7 @@ def _worker(names: list[str], directory: str) -> int:
         "durationSeconds": round(time.perf_counter() - started, 3),
         "ok": result.wasSuccessful(),
         "failureNames": [str(case) for case, _ in result.failures + result.errors],
+        "failureDetails": [_failure_detail(case, tb) for case, tb in (result.failures + result.errors)[:MAX_FAILURE_DETAILS]],
     }
     sys.stdout.write(json.dumps(payload, ensure_ascii=False) + "\n")
     sys.stdout.flush()
@@ -240,7 +313,9 @@ def _run_group(group: str, names: list[str], root: str) -> dict:
             except ValueError:
                 payload = {}
             break
+    tail = (proc.stderr or "").strip().splitlines()[-12:]
     if not payload:
+        detail = _sanitize_diagnostic(" | ".join(tail) or f"worker rc={proc.returncode}")
         payload = {
             "total": 0,
             "failed": 0,
@@ -249,8 +324,16 @@ def _run_group(group: str, names: list[str], root: str) -> dict:
             "durationSeconds": 0.0,
             "ok": False,
             "failureNames": [f"{group}: worker sem resultado (rc={proc.returncode})"],
+            "failureDetails": [
+                {
+                    "test": f"{group}: worker sem resultado (rc={proc.returncode})",
+                    "phase": "worker",
+                    "type": "WorkerCrash",
+                    "message": detail,
+                    "tracebackTail": detail,
+                }
+            ],
         }
-    tail = (proc.stderr or "").strip().splitlines()[-12:]
     return {
         "group": group,
         "modules": list(names),
