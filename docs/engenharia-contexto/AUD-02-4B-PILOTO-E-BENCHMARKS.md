@@ -5,6 +5,8 @@
 **Worktree:** `.workspace/worktrees/aud024b-pilot`.
 **Natureza:** experimento isolado, reversível e somente leitura sobre o projeto. Nenhuma chamada real de IA, nenhum render audiovisual, nenhuma publicação, nenhum deploy, nenhuma instalação global, nenhuma alteração permanente de IDE.
 
+> **Adendo AUD-02.4B-R1 (23/12/2026):** o retorno original desta missão registrou a falha de CI como ocorrida no passo “Instalar e compilar a ponte TypeScript” (`platform/npm ci/build/test`). Esse diagnóstico estava **incorreto**: a consulta autenticada aos logs do GitHub Actions (Step 11, `python tools/release_check.py --skip-ts --json`) mostrou que os testes TypeScript terminaram sem falhas e que a falha era `test_context_pilot (unittest.loader._FailedTest.test_context_pilot)` por `ModuleNotFoundError: No module named 'tools'`. O diagnóstico original fica preservado como histórico acima. A causa raiz, a correção e a regressão permanente estão em [AUD-02-4B-R1-CORRECAO-CI.md](AUD-02-4B-R1-CORRECAO-CI.md).
+
 ---
 
 ## 1. Objetivo
@@ -16,7 +18,7 @@ Medir, em condições controladas e reproduzíveis, se mecanismos locais de recu
 | Item | Valor |
 | --- | --- |
 | Sistema | Windows 10 (build 26200), `platform.platform()` registrado em `protocol.json` |
-| Python do projeto | 3.15.3 (`C:\Python315`) |
+| Python do projeto | 3.15.3 (instalação da estação; caminho omitido por portabilidade) |
 | Python do piloto | 3.13.18 (CPython gerenciado pelo `uv`, confinado em `.workspace/tools/aud024b-pilot/uv-python`) |
 | Git | 2.56.1.windows.2 |
 | SQLite | 3.53.4 (módulo `sqlite3` do Python 3.15.3, com FTS5 confirmado em banco temporário) |
