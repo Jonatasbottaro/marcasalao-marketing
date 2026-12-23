@@ -1,14 +1,15 @@
 # Estado atual do projeto
 
-**Base verificada (AUD-01.4, 22/12/2026):** `main` e `origin/main` @
-`4524f98a7430e2751dd91ff09292fe00d9cebdee` — merge da **PR #83**
-(contratos/integridade de presets, AUD-01.2/AUD-01.3), que inclui o merge da **PR #80**
-(`feat/hf-first-06f-creative-hyperframes`, 21/12/2026) em
-`fd9d228d341e0dafa9dfc53b024253245594cdee`; a **PR #79**
-(`feat/hf-first-06e-studio-operational`) foi mesclada antes em
-`dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. A entrega documental está na branch
-`docs/aud-01-documentation-governance`, worktree `.workspace/worktrees/aud01-docs`, com a
-**PR #82** aberta (Draft) e ainda **não mesclada**. Conferir sempre a ponta real no Git.
+**Base verificada (AUD-02.1, 23/12/2026):** `main` e `origin/main` @
+`4c009a6401d2603ef3c2b832949571db3e004ac6` — merge da **PR #82** (entrega documental
+AUD-01/AUD-01.1/AUD-01.4, 22/12/2026), que consolida a branch
+`docs/aud-01-documentation-governance`; inclui a **PR #83** (contratos/integridade de
+presets, AUD-01.2/AUD-01.3) em `4524f98a7430e2751dd91ff09292fe00d9cebdee`, o merge da
+**PR #80** (`feat/hf-first-06f-creative-hyperframes`, 21/12/2026) em
+`fd9d228d341e0dafa9dfc53b024253245594cdee` e a **PR #79**
+(`feat/hf-first-06e-studio-operational`) mesclada antes em
+`dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. Conferir sempre a ponta real no Git: afirmações
+absolutas sobre merges e PRs envelhecem a cada integração.
 
 **Este arquivo contém somente o estado vigente.** O histórico das rodadas anteriores foi
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
@@ -16,12 +17,17 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
 
 ## Situação vigente (22/12/2026)
 
-- **Missões:** `AUD-01 (MS-DOC-1001)`, `AUD-01.1 (MS-DOC-1002)`, `AUD-01.2 (MS-CI-1003)` e
-  `AUD-01.3 (MS-INTEGRITY-1004)` têm `AUDITORIA_CONCLUIDA` (AUD-01.2/AUD-01.3 integradas na
-  `main` via PR #83); `AUD-01.4 (MS-MERGE-1005)` está em fase de integração (integração
-  controlada das PRs #83 e #82); MASTER 03A e MASTER 03A.1 estão `ENCERRADA`; MASTER 04 está
+- **Missões:** o ciclo documental AUD-01 está **encerrado**: `AUD-01 (MS-DOC-1001)`,
+  `AUD-01.1 (MS-DOC-1002)`, `AUD-01.2 (MS-CI-1003)` e `AUD-01.3 (MS-INTEGRITY-1004)` têm
+  `AUDITORIA_CONCLUIDA` (AUD-01.2/AUD-01.3 integradas na `main` via PR #83); `AUD-01.4
+  (MS-MERGE-1005)` foi parcialmente concluída na execução original (a integração da PR #83
+  ocorreu nela; a PR #82 aguardou decisão humana); `AUD-01.5` foi concluída e integrada
+  (merge `4c009a64`). MASTER 03A e MASTER 03A.1 estão `ENCERRADA`; MASTER 04 está
   `PARCIAL_LOCAL`; MASTER 04-R está `VERIFICACAO_PARCIAL`; MASTER 04-R1 tem
-  `AUDITORIA_CONCLUIDA`; AUD-02 está `RECOMENDADA`, **não iniciada e sem autorização**.
+  `AUDITORIA_CONCLUIDA`; `AUD-02.1 (MS-CONTEXT-2001)` foi autorizada pelo titular (inventário
+  de engenharia de contexto; entrega documental na branch
+  `docs/aud-02-1-context-inventory`, conferir no Git); `AUD-02.2` está `RECOMENDADA`,
+  **não iniciada e sem autorização**.
   Fonte: [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
 - **Já integrado na `main` (PR #80):** preset `pc-saas-product-showcase-v2` e variante
   `pc-saas-product-showcase-v2-compact` v1.0.0 em `platform/registry/preset-templates.json`;
@@ -54,6 +60,16 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   templates alinhados ao VIDEO CLEAN (MKT-VIDEO-002), `CLAUDE.md` de templates convertidos
   em ponteiros e índices de campanhas dos tenants completados; decisões comerciais/editoriais
   restantes seguem registradas como pendentes.
+- **Engenharia de contexto (AUD-02.1, 23/12/2026):** inventário preliminar dos mecanismos de
+  contexto, memória, skills, MCP, `.ai-memory.toml` e Elephant/EGM registrado em
+  `docs/engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md`; entrega documental na branch
+  `docs/aud-02-1-context-inventory` (worktree `.workspace/worktrees/aud021-context`); conferir
+  no Git o estado da PR correspondente. Achados principais: o consumidor do ai-memory não
+  existe nesta estação (marcador operacionalmente inerte); "Elephant" é o Elephant-Goldfish
+  Model (EGM, `google/elephant-goldfish-model` v0.1.1, bundle verificado em
+  `.agents/plugins/egm/`); o checkout principal está em branch anterior à integração
+  documental, com 13 HTMLs preservados. Zero alteração de memória, skills, MCP, preset,
+  renderizador ou código funcional nesta missão.
 - **Trabalho local parcial preservado (não consolidado):**
   - MASTER 04: 13 HTML modificados no checkout principal e 11 HTML modificados no worktree
     `hf06f5`; 17 scripts e evidências em `.workspace/tmp/hf-master-04/`; diagnóstico em
@@ -66,9 +82,11 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
     sincroniza por Git.
 - **Pendências registradas:** HTMLs não consolidados do MASTER 04; ausência de F2/G2/H
   conforme auditoria anterior (`MS-AUDIT-7429`); defeitos audiovisuais conhecidos de F/G;
-  investigação HyperFrames futura; auditoria de worktrees (17 pré-existentes + `aud01-docs`;
-  checkout principal e `hf06f5` sujos); auditoria de engenharia de contexto (memória, skills,
-  MCP, `.ai-memory.toml`), candidata a AUD-02; ausência de relatório dedicado HF-FIRST-06F;
+  investigação HyperFrames futura; auditoria de worktrees (20 registros na estação em
+  23/12/2026, incluindo `aud021-context`; checkout principal e `hf06f5` sujos); engenharia de
+  contexto com inventário preliminar executado na AUD-02.1 (relatório em
+  `docs/engenharia-contexto/`), aprofundamento em AUD-02.2 (recomendada, não iniciada);
+  ausência de relatório dedicado HF-FIRST-06F;
   consolidação de documentos históricos/planejamento (P-09); decisões comerciais e
   editoriais do titular (P-10); decisão do titular sobre o órfão `c7c020a0` (PEND-GIT-02);
   revisão da descrição de `--skip-check` (PEND-AV-01) e registro de uso efetivo (PEND-AV-02);
@@ -80,7 +98,10 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   render/audiovisual. A prova documental simulada de retomada (12 perguntas e cenários
   A/B/C/D/E, sem execução em outra IDE real) está em
   [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).
-- **Próxima ação segura:** a AUD-01.4 (MS-MERGE-1005) conduz a integração controlada: a PR
-  #83 já está integrada na `main`; a branch da PR #82 foi atualizada com a main e está em
-  reconciliação documental. A PR #82 permanece **Draft** até decisão humana; não fazer merge
-  sem autorização. AUD-02 permanece recomendada, não iniciada e sem autorização.
+- **Próxima ação segura:** o ciclo documental AUD-01 está encerrado (PR #82 integrada na
+  `main` em `4c009a64`). A entrega da AUD-02.1 está na branch
+  `docs/aud-02-1-context-inventory`; conferir o estado da PR no Git. A próxima missão
+  recomendada é a AUD-02.2 (auditoria aprofundada de memória/Elephant/`.ai-memory.toml`),
+  não iniciada e sem autorização; não iniciar sem pedido explícito do titular. Não retomar
+  MASTER 03A nem outra missão encerrada por registro histórico ou
+  `execution-state.json` (registro operacional histórico).

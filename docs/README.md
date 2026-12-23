@@ -5,20 +5,22 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 22/12/2026 (AUD-01.4):** `main` @
-`4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da PR #83 — contratos/integridade de
-presets, AUD-01.2/AUD-01.3), que inclui o merge da PR #80 (HF-FIRST-06F) em
-`fd9d228d341e0dafa9dfc53b024253245594cdee`; conferida por `git fetch origin` nesta estação.
-A PR #79 (HF-FIRST-06E) foi mesclada antes, em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`.
-A entrega documental AUD-01/AUD-01.1/AUD-01.4 está na branch
-`docs/aud-01-documentation-governance` com a **PR #82** aberta (Draft) e ainda **não
-mesclada**. Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
+**Base verificada em 23/12/2026 (AUD-02.1):** `main` e `origin/main` @
+`4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da **PR #82** — entrega documental
+AUD-01/AUD-01.1/AUD-01.4), que inclui a PR #83 (contratos/integridade de presets,
+AUD-01.2/AUD-01.3) em `4524f98a7430e2751dd91ff09292fe00d9cebdee` e o merge da PR #80
+(HF-FIRST-06F) em `fd9d228d341e0dafa9dfc53b024253245594cdee`; conferida por
+`git fetch origin` nesta estação. A PR #79 (HF-FIRST-06E) foi mesclada antes, em
+`dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. O ciclo documental AUD-01 está encerrado
+(AUD-01.4 parcialmente concluída na execução original; AUD-01.5 concluída e integrada).
+Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
-classificado vigente (368 documentos) está em
+classificado vigente (369 documentos) está em
 [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) (§19 e Apêndice A); o registro
 histórico das consolidações anteriores foi preservado em
-[governanca/MAPA-DOCUMENTAL-HISTORICO.md](governanca/MAPA-DOCUMENTAL-HISTORICO.md).
+[governanca/MAPA-DOCUMENTAL-HISTORICO.md](governanca/MAPA-DOCUMENTAL-HISTORICO.md). Conferir
+sempre a ponta real no Git: afirmações absolutas sobre merges envelhecem a cada integração.
 
 ## 1. Ordem de leitura para retomar o trabalho
 
@@ -78,6 +80,7 @@ técnicas internas: contratos puros e piloto local, sem publicação e sem deplo
 | Handoff / retomada entre sessões | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
 | Inventário e classificação documental | [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) | Inventário único oficial, classes e histórico preservado |
 | Regras de manutenção documental | [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md) | Inclui o validador `tools/validate_docs.py` |
+| Engenharia de contexto (inventário preliminar) | [engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md](engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md) | Registro datado da AUD-02.1 (mecanismos de contexto, memória, skills, MCP, EGM); aprofundamento em AUD-02.2 |
 | CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | Mapa de workflows e checklist; estado de PRs é histórico |
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens do código da base indicada |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
@@ -120,6 +123,7 @@ classificação e links; paths com consumidores de código permanecem onde estã
 | `docs/governanca/` | Política documental, mapa classificado, gestão de missões, CI/PRs | Canônico |
 | `docs/decisoes/` | Decisões de marca, vídeo, plataforma e pipeline | Vigentes canônicas; antigas históricas |
 | `docs/designs/` | Especificações aprovadas EGM e sitemap | Canônico |
+| `docs/engenharia-contexto/` | Inventários e diagnósticos de engenharia de contexto (AUD-02.x) | Histórico (registro datado de auditoria) |
 | `docs/auditorias/` | Auditorias e consolidações datadas | Histórico |
 | `docs/migracao-hyperframes/` | Migração HF-001, contratos, runbook e HF-006 | Complementar/técnico e histórico |
 | `docs/hyperframes-criativo/` | Relatórios HF-004→06E, matrizes, contratos criativos e skills documentais | Histórico e referência técnica; README pendente de consolidação |

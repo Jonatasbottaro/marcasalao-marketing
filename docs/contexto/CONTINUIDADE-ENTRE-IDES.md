@@ -1,8 +1,8 @@
 # Continuidade entre IDEs e estações
 
-**Base desta versão:** `main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee` (22/12/2026,
-integração controlada AUD-01.4; consolidação AUD-01/AUD-01.1; entrega na branch
-`docs/aud-01-documentation-governance`, **PR #82** (Draft) ainda não mesclada). **Escopo:**
+**Base desta versão:** `main` e `origin/main` @ `4c009a6401d2603ef3c2b832949571db3e004ac6`
+(23/12/2026, reconciliação AUD-02.1 pós-merge da **PR #82**; ciclo documental AUD-01
+encerrado; PRs #79/#80/#82/#83 integradas). Conferir sempre a ponta real no Git. **Escopo:**
 protocolo operacional para qualquer IDE, agente ou estação
 retomar trabalho neste repositório sem depender da memória da sessão anterior. Este documento
 organiza a retomada; **não** substitui [AGENTS.md](../../AGENTS.md), **não** altera o escopo
@@ -148,7 +148,7 @@ Ao abrir o projeto em outra IDE, outra sessão ou outra máquina:
 
 O resultado esperado dessa troca é que duas IDEs diferentes, lendo apenas os documentos
 versionados e o Git, cheguem à mesma resposta para: projeto, raiz, fonte central, estado das
-PRs #79/#80/#83 mescladas e da PR #82 Draft, missões encerradas, trabalho parcial, temporários,
+PRs #79/#80/#82/#83 mescladas, missões encerradas, trabalho parcial, temporários,
 evidências, alterações locais preservadas, próxima auditoria recomendada, autorização e
 limites do agente. As simulações documentais A/B/C/D/E dessa troca estão em
 [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).

@@ -1,12 +1,11 @@
 # INÍCIO AQUI — Marca Salão Marketing
 
 Porta de entrada curta para Codex, Claude Code, OpenCode, Qoder, Antigravity e qualquer IDE.
-**Base verificada em 22/12/2026 (AUD-01.4):** `main` e `origin/main` @
-`4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da PR #83 — contratos/integridade de
-presets; inclui a PR #80 — HF-FIRST-06F, 21/12/2026; PR #79 mesclada antes em `dadd54cc…`).
-A entrega documental está na branch `docs/aud-01-documentation-governance` com a **PR #82**
-aberta (Draft) e ainda não mesclada. Conferir sempre a ponta real no Git; a `main` muda a
-cada merge.
+**Base verificada em 23/12/2026 (AUD-02.1):** `main` e `origin/main` @
+`4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da **PR #82** — entrega documental
+AUD-01/AUD-01.1/AUD-01.4; inclui a PR #83 — contratos/integridade de presets; PR #80 —
+HF-FIRST-06F, 21/12/2026; PR #79 mesclada antes em `dadd54cc…`). O ciclo documental AUD-01
+está encerrado. Conferir sempre a ponta real no Git; a `main` muda a cada merge.
 
 ## Leitura mínima (nesta ordem)
 
@@ -20,11 +19,11 @@ cada merge.
    `PROXIMOS-PASSOS-HISTORICO.md`.
 5. [GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md) — MASTER 03A/03A.1 encerradas;
    MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria
-   concluída; AUD-01, AUD-01.1, AUD-01.2 e AUD-01.3 com auditoria concluída (AUD-01.2/3
-   integradas via PR #83); AUD-01.4 em fase de integração (integração controlada das PRs
-   #83 e #82); AUD-02 recomendada e **não iniciada**.
+   concluída; ciclo documental AUD-01 encerrado (AUD-01.4 parcialmente concluída na execução
+   original; AUD-01.5 concluída e integrada); AUD-02.1 (MS-CONTEXT-2001) autorizada pelo
+   titular; AUD-02.2 recomendada e **não iniciada**.
 6. [MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) — inventário classificado vigente
-   (368 documentos; histórico em `MAPA-DOCUMENTAL-HISTORICO.md`);
+   (369 documentos; histórico em `MAPA-DOCUMENTAL-HISTORICO.md`);
    [DOCUMENTACAO.md](governanca/DOCUMENTACAO.md) — política e validador;
    [WORKFLOW.md](../WORKFLOW.md) — fluxo e VIDEO CLEAN.
 

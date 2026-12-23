@@ -7,23 +7,23 @@ retomada está em [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md).
 
 ## Estado vigente (fonte principal — ler primeiro)
 
-Verificado em 22/12/2026 (`main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee`, merge da
-PR #83 — contratos/integridade de presets; inclui PR #80 — HF-FIRST-06F, 21/12/2026; PR #79
-— HF-FIRST-06E mesclada antes em `dadd54cc…`; PRs #71–#80 e #83 integradas; entrega
-documental na branch `docs/aud-01-documentation-governance` com **PR #82** (Draft) ainda não
-mesclada):
+Verificado em 23/12/2026 (`main` e `origin/main` @ `4c009a6401d2603ef3c2b832949571db3e004ac6`,
+merge da **PR #82** — entrega documental AUD-01/AUD-01.1/AUD-01.4; inclui PR #83 —
+contratos/integridade de presets, `4524f98a`; PR #80 — HF-FIRST-06F, 21/12/2026, `fd9d228d`;
+PR #79 — HF-FIRST-06E mesclada antes em `dadd54cc…`; PRs #71–#83 integradas). Conferir sempre
+a ponta real no Git: afirmações absolutas sobre merges envelhecem a cada integração.
 
 | Assunto | Fonte de verdade |
 |---|---|
 | Estado atual do projeto / SHA de referência | **[ESTADO-ATUAL.md](ESTADO-ATUAL.md)** (arquivo vigente; histórico em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md)) |
 | Como retomar agora | **[HANDOFF.md](HANDOFF.md)** e [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md) (histórico em [HANDOFF-HISTORICO.md](HANDOFF-HISTORICO.md)) |
 | Próxima ação | **[PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md)** (histórico em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md)) |
-| Estados das missões | [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md): MASTER 03A e 03A.1 encerradas; MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria concluída; AUD-01, AUD-01.1, AUD-01.2 e AUD-01.3 auditoria concluída (AUD-01.2/3 integradas via PR #83); AUD-01.4 em fase de integração (integração controlada das PRs #83 e #82); AUD-02 recomendada (não iniciada) |
+| Estados das missões | [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md): MASTER 03A e 03A.1 encerradas; MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria concluída; ciclo documental AUD-01 **encerrado** (AUD-01/01.1/01.2/01.3 com auditoria concluída; AUD-01.4 parcialmente concluída na execução original; AUD-01.5 concluída e integrada); **AUD-02.1** (MS-CONTEXT-2001) autorizada pelo titular nesta estação, inventário de engenharia de contexto entregue em branch própria; **AUD-02.2** recomendada (não iniciada) |
 | Relatórios recentes da frente HyperFrames | [HF-FIRST-06E-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06E-RELATORIO.md), [HF-FIRST-06D-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06D-RELATORIO.md), [HF-FIRST-05H1R-ZOOM-B49.2.md](../hyperframes-criativo/HF-FIRST-05H1R-ZOOM-B49.2.md), [HF-FIRST-06B-RELATORIO.md](../hyperframes-criativo/HF-FIRST-06B-RELATORIO.md) e matriz em [HF-FIRST-05H-MATRIZ-DE-ACEITE.md](../hyperframes-criativo/HF-FIRST-05H-MATRIZ-DE-ACEITE.md); a HF-FIRST-06F (F/G e preset V2 Compact) está registrada no topo de `ESTADO-ATUAL.md` e na PR #80 mesclada, sem relatório dedicado na pasta |
 | Operação diária do Studio | [guia-painel-video-studio.md](../guia-painel-video-studio.md) (§ Operação profissional 05H/05H.1) |
 | Evidências locais não versionadas | `.workspace/creative-lab/hf06a/` (candidatos A/B e galeria), `.workspace/creative-lab/hf06b/` (C), `.workspace/creative-lab/hf06d/` (E), `.workspace/logs/hf05h1/` (zoom B49.2), `.workspace/logs/hf-night-consolidation/` (06E), `.workspace/logs/hf-master-04/` (diagnóstico), `.workspace/tmp/hf-master-04/` e `.workspace/tmp/hf-master-04r/` (scripts), `.workspace/archives/aud-01/20261222-0902/` (backup AUD-01 com manifesto e SHA-256) — **locais por estação, não sincronizam** |
-| Pendências registradas na AUD-01/AUD-01.1 | HTMLs não consolidados (MASTER 04); ausência de F2/G2/H conforme auditoria anterior; defeitos audiovisuais conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees; auditoria de engenharia de contexto (memória/skills/MCP/`.ai-memory.toml`, candidata a AUD-02); consolidação editorial de documentos históricos/planejamento e decisões do titular; conflitos de template e índices de campanha foram corrigidos (P-07); decisão do titular sobre o órfão `c7c020a0` (PEND-GIT-02); revisão e uso efetivo de `--skip-check` (PEND-AV-01/02); reconciliação de afirmações WCAG históricas (PEND-AV-03); avaliação de checks obrigatórios na `main` (PEND-GIT-01); ver [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4 |
-| Decisões ainda necessárias do titular | Autorizar (ou não) a AUD-02 e qualquer continuação da frente MASTER 04/HyperFrames; avaliação humana dos candidatos do lab (sem campanha iniciada); aprovação comercial para qualquer campanha; dispositivo físico para teste em aparelho real |
+| Pendências registradas na AUD-01/AUD-01.1 | HTMLs não consolidados (MASTER 04); ausência de F2/G2/H conforme auditoria anterior; defeitos audiovisuais conhecidos de F/G; investigação HyperFrames futura; auditoria de worktrees; engenharia de contexto com inventário preliminar executado na AUD-02.1 (relatório em `docs/engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md`), com aprofundamento de memória/`.ai-memory.toml` designado para AUD-02.2; consolidação editorial de documentos históricos/planejamento e decisões do titular; conflitos de template e índices de campanha foram corrigidos (P-07); decisão do titular sobre o órfão `c7c020a0` (PEND-GIT-02); revisão e uso efetivo de `--skip-check` (PEND-AV-01/02); reconciliação de afirmações WCAG históricas (PEND-AV-03); avaliação de checks obrigatórios na `main` (PEND-GIT-01); ver [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4 |
+| Decisões ainda necessárias do titular | Autorizar (ou não) a AUD-02.2 (próxima auditoria recomendada) e qualquer continuação da frente MASTER 04/HyperFrames; decidir o destino do ai-memory/PR #1 (o marcador `.ai-memory.toml` está sem consumidor comprovado nesta estação); avaliação humana dos candidatos do lab (sem campanha iniciada); aprovação comercial para qualquer campanha; dispositivo físico para teste em aparelho real |
 
 > `ESTADO-ATUAL.md`, `HANDOFF.md` e `PROXIMOS-PASSOS.md` contêm somente a zona vigente. O
 > registro histórico das rodadas anteriores foi preservado sem reescrita em
