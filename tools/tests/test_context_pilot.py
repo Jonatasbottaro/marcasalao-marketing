@@ -11,10 +11,18 @@ import json
 import os
 import pathlib
 import shutil
+import sys
 import tempfile
 import unittest
 
-from tools.experiments.context_pilot.indexer import (
+# Convencao do projeto (ver test_studio_creative.py e demais): o runner coloca
+# tools/ no sys.path e os testes importam os modulos de topo. Nao depender da
+# raiz do repositorio no sys.path, que o worker do run_tests.py nao adiciona.
+TOOLS_DIR = pathlib.Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from experiments.context_pilot.indexer import (  # noqa: E402
     ContextIndex,
     CorpusManifest,
     _is_excluded,
@@ -186,6 +194,36 @@ class IndexTest(FixtureCase):
             self.assertTrue(all(rows))
         finally:
             conn.close()
+
+    def test_manifest_path_outside_root_rejected(self):
+        outside = self.dir.parent / "outside-aud024b.md"
+        outside.write_text("# Fora\n\nconteudo externo\n", encoding="utf-8")
+        import hashlib
+        sha = hashlib.sha256(outside.read_bytes()).hexdigest()
+        m = CorpusManifest(corpus_id="t", source_sha="0" * 40, root=".", files=[{"path": "../outside-aud024b.md", "sha256": sha, "bytes": outside.stat().st_size}])
+        with ContextIndex(self.db) as idx:
+            counts = idx.build(self.dir, m)
+            self.assertEqual(counts["errors"], 1)
+            self.assertEqual(idx.stats()["documents"], 0)
+            self.assertEqual(len(idx.query("externo")), 0)
+
+    def test_manifest_excluded_path_rejected(self):
+        p = self.write(".env.md", "# Env\n\nsegredo ficticio\n")
+        import hashlib
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        m = CorpusManifest(corpus_id="t", source_sha="0" * 40, root=".", files=[{"path": ".env.md", "sha256": sha, "bytes": p.stat().st_size}])
+        with ContextIndex(self.db) as idx:
+            counts = idx.build(self.dir, m)
+            self.assertEqual(counts["errors"], 1)
+            self.assertEqual(idx.stats()["documents"], 0)
+
+    def test_manifest_tampered_hash_rejected(self):
+        self.write("a.md", "# A\n\nconteudo\n")
+        m = CorpusManifest(corpus_id="t", source_sha="0" * 40, root=".", files=[{"path": "a.md", "sha256": "0" * 64, "bytes": 10}])
+        with ContextIndex(self.db) as idx:
+            counts = idx.build(self.dir, m)
+            self.assertEqual(counts["errors"], 1)
+            self.assertEqual(idx.stats()["documents"], 0)
 
 
 class ClassificationTest(unittest.TestCase):

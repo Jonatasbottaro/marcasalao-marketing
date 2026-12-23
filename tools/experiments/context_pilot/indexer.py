@@ -322,7 +322,14 @@ class ContextIndex:
 
     def _index_file(self, root: Path, rel: str, sha: str, doc_class, status, counts: dict) -> None:
         assert self.conn is not None
-        p = root / rel
+        rel_norm = rel.replace("\\", "/")
+        if _is_excluded(rel_norm):
+            raise ValueError("caminho excluido pelo filtro do piloto")
+        root_resolved = Path(root).resolve()
+        target = (root_resolved / rel_norm).resolve()
+        if os.path.commonpath([str(root_resolved), str(target)]) != str(root_resolved):
+            raise ValueError("caminho fora da raiz autorizada")
+        p = target
         raw = p.read_bytes()
         if len(raw) > MAX_FILE_BYTES:
             raise ValueError(f"arquivo acima do limite: {len(raw)}")
