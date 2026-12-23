@@ -1,7 +1,7 @@
 # INÍCIO AQUI — Marca Salão Marketing
 
 Porta de entrada curta para Codex, Claude Code, OpenCode, Qoder, Antigravity e qualquer IDE.
-**Base verificada em 23/12/2026 (AUD-02.1 a AUD-02.3R):** `main` e `origin/main` @
+**Base verificada em 23/12/2026 (AUD-02.1 a AUD-02.4A):** `main` e `origin/main` @
 `4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da **PR #82** — entrega documental
 AUD-01/AUD-01.1/AUD-01.4; inclui a PR #83 — contratos/integridade de presets; PR #80 —
 HF-FIRST-06F, 21/12/2026; PR #79 mesclada antes em `dadd54cc…`). O ciclo documental AUD-01
@@ -21,10 +21,11 @@ está encerrado. Conferir sempre a ponta real no Git; a `main` muda a cada merge
    MASTER 04 parcial local; MASTER 04-R verificação parcial; MASTER 04-R1 auditoria
    concluída; ciclo documental AUD-01 encerrado (AUD-01.4 parcialmente concluída na execução
    original; AUD-01.5 concluída e integrada); AUD-02.1 (MS-CONTEXT-2001), AUD-02.2
-   (MS-MEMORY-2002), AUD-02.3 (MS-TOOLS-2003) e AUD-02.3R (MS-TOOLS-REVIEW-2004) com
-   **auditoria concluída**; AUD-02.4 apenas proposta e sem autorização.
+   (MS-MEMORY-2002), AUD-02.3 (MS-TOOLS-2003), AUD-02.3R (MS-TOOLS-REVIEW-2004) e AUD-02.4A
+   (MS-RESEARCH-2005) com **auditoria concluída**; AUD-02.4B apenas proposta e sem
+   autorização.
 6. [MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) — inventário classificado vigente
-   (372 documentos; histórico em `MAPA-DOCUMENTAL-HISTORICO.md`);
+   (373 documentos; histórico em `MAPA-DOCUMENTAL-HISTORICO.md`);
    [DOCUMENTACAO.md](governanca/DOCUMENTACAO.md) — política e validador;
    [WORKFLOW.md](../WORKFLOW.md) — fluxo e VIDEO CLEAN.
 

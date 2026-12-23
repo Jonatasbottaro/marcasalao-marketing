@@ -1,20 +1,20 @@
 # Próximos passos
 
-**Base verificada (AUD-02.1/AUD-02.2/AUD-02.3/AUD-02.3R, 23/12/2026):** `main` e `origin/main`
+**Base verificada (AUD-02.1 a AUD-02.4A, 23/12/2026):** `main` e `origin/main`
 @ `4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da **PR #82**; inclui PR #83, PR #80 e
-PR #79). O ciclo documental AUD-01 está encerrado e as auditorias AUD-02.1/AUD-02.2/AUD-02.3/
-AUD-02.3R foram concluídas; conferir sempre a ponta real no Git.
+PR #79). O ciclo documental AUD-01 está encerrado e as auditorias AUD-02.1 a AUD-02.4A
+foram concluídas; conferir sempre a ponta real no Git.
 **Este arquivo contém só a fila vigente**; o histórico das rodadas anteriores foi preservado
 em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
 
-## Fila vigente após AUD-02.3R (23/12/2026)
+## Fila vigente após AUD-02.4A (23/12/2026)
 
-1. **Revisão das entregas AUD-02.1 a AUD-02.3R:** conferir os relatórios
+1. **Revisão das entregas AUD-02.1 a AUD-02.4A:** conferir os relatórios
    `docs/engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md`,
-   `AUD-02-2-MEMORIA-E-EGM.md`, `AUD-02-3-MCPS-SKILLS-E-AGENTES.md` e
-   `AUD-02-3R-REVISAO-E-INTEGRIDADE.md` e o estado da branch
-   `docs/aud-02-1-context-inventory` no Git. Decidir D1–D11 (AUD-02.2), D12–D19 (AUD-02.3) e
-   D20–D26 (AUD-02.3R). Não fazer merge automático nem push na `main`.
+   `AUD-02-2-MEMORIA-E-EGM.md`, `AUD-02-3-MCPS-SKILLS-E-AGENTES.md`,
+   `AUD-02-3R-REVISAO-E-INTEGRIDADE.md` e `AUD-02-4A-PESQUISA-TECNOLOGICA.md` e o estado da branch
+   `docs/aud-02-1-context-inventory` no Git. Decidir D1–D11 (AUD-02.2), D12–D19 (AUD-02.3),
+   D20–D26 (AUD-02.3R) e D27–D34 (AUD-02.4A). Não fazer merge automático nem push na `main`.
 2. **PR Draft bloqueada:** não há cliente GitHub autenticado nesta estação (`gh` e tokens
    ausentes; nenhum conector/MCP GitHub; interface web não autenticada). O diagnóstico e as
    alternativas estão na seção 10 do relatório da AUD-02.3R; a criação manual está descrita na
@@ -25,9 +25,9 @@ em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
 4. **EGM no Antigravity:** plugin instalado divergente do bundle versionado (92 arquivos/
    601.140 B contra 87/374.753 B; 7 skills, sem `egm-lite`) e `unmatched`. Decidir se mantém,
    ignora ou remove; não atualizar nem reinstalar sem decisão.
-5. **AUD-02.4 — apenas proposta, não iniciada:** requisitos consolidados na seção 20 do
-   relatório da AUD-02.3R. Só começa com pedido explícito do titular e, quanto a AI Memory,
-   após decisão sobre D2/D6/D7 da AUD-02.2.
+5. **AUD-02.4A concluída; AUD-02.4B apenas proposta:** a pesquisa tecnológica está em
+   `docs/engenharia-contexto/AUD-02-4A-PESQUISA-TECNOLOGICA.md`. O piloto sugerido (Serena +
+   SQLite FTS5) está na seção 25 do relatório e só começa com pedido explícito do titular.
 6. **AI Memory e PR #1:** manter o cenário E com operação padrão A (não instalar agora, não
    mesclar a PR #1). Se o titular autorizar piloto local, exigir uma estação/um harness,
    versão fixada, `data_dir` em `<RAIZ>/.workspace/`, embeddings `none` ou locais, sem LLM
@@ -37,7 +37,7 @@ em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
    íntegro e verificado offline; não atualizar para v0.2.0, não instalar adapter OpenCode sem
    decisão; scratchpad em `<RAIZ>/.workspace/`.
 8. **Decisões do titular pendentes:** D1–D11 (item 14 da AUD-02.2), D12–D19 (seção 21.2 da
-   AUD-02.3) e D20–D26 (seção 16 da AUD-02.3R).
+   AUD-02.3), D20–D26 (seção 16 da AUD-02.3R) e D27–D34 (seção 24 da AUD-02.4A).
 9. **MASTER 04 — `PARCIAL_LOCAL`:** preservar os 13 HTML do checkout principal e 11 do
    worktree `hf06f5`, os 17 scripts de `.workspace/tmp/hf-master-04/` e o diagnóstico; só com
    autorização explícita. Backup AUD-01 em `.workspace/archives/aud-01/20261222-0902/`
