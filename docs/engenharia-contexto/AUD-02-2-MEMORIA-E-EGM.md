@@ -294,6 +294,8 @@ O EGM não persiste memória própria: grava artefatos onde o operador mandar. N
 
 Sem tokenizador local (`tiktoken` ausente), a medição é em bytes/linhas. O bundle inteiro tem 87 arquivos e 368.275 bytes versionados. Carregar todas as skills de uma vez seria caro; o desenho pressupõe carga sob demanda da skill pertinente. A v0.2.0 reduziria quase pela metade as duas skills mais pesadas (`egm-bootstrap` e `egm-review`), mas isso é uma possibilidade futura, não estado atual.
 
+> **Adendo AUD-02.3R (23/12/2026):** a coluna “Bytes” acima mistura bytes armazenados e caracteres (com e sem LF normalizado) e o total não é reproduzível. Valores corrigidos e método definido estão em [AUD-02-3R-REVISAO-E-INTEGRIDADE.md](AUD-02-3R-REVISAO-E-INTEGRIDADE.md) §7 (ex.: `egm-bootstrap` 24.522 B / 24.090 chars LF; `egm-review` 24.683 B / 24.216 chars LF; bundle 87 arquivos / 374.753 B em disco). Tabela original preservada sem reescrita.
+
 ### 8.7 Conclusão do estado real do EGM
 
 O EGM está **presente, versionado, íntegro e verificável offline**, com uso histórico documentado em gates de design, mas **não está operacionalizado em todos os harnesses** e não substitui memória. Deve ser mantido como ferramenta de engenharia sob demanda, com versão fixada e decisão explícita antes de atualizar; o bundle não deve ser confundido com o plugin instalado no Antigravity nem com o upstream v0.2.0/HEAD.

@@ -9,6 +9,11 @@
   `skills-lock.json` v2 (upstream `heygen-com/hyperframes` commit `cfaefdc` +
   hashes por skill). Atualização somente pelo procedimento oficial
   (`npx skills add heygen-com/hyperframes --all`), nunca por cópia manual.
+  O `computedHash` do lock v2 é o digest SHA-256 do **diretório** da skill no
+  formato documentado pelo gerador `vercel-labs/skills` (`npx skills`), não o
+  hash isolado do `SKILL.md`; a verificação reproduzível de 23/12/2026
+  (AUD-02.3R) conferiu as 9 entradas. Detalhes em
+  [../engenharia-contexto/AUD-02-3R-REVISAO-E-INTEGRIDADE.md](../engenharia-contexto/AUD-02-3R-REVISAO-E-INTEGRIDADE.md) §5.
 - Chrome de render é **pinado pelo CLI** (build específica, cache em
   `<RAIZ>/.workspace/tmp/hf001/puppeteer/`): existe para que o pixel de saída não
   deriva entre máquinas. Não trocar por Chrome do sistema.

@@ -619,6 +619,17 @@ python tools/ci_studio_mcp_proof.py --port 8810
 python -m unittest tools.tests.test_studio_mcp -v
 ```
 
+### Operação, permissões e ciclo de vida (AUD-02.3R)
+
+- **Quando usar:** apenas quando um agente MCP precisar consultar o briefing de um trabalho ou registrar uma proposta no Planejamento; não é serviço permanente.
+- **Como reconhecer que está disponível:** o cliente inicia `tools/studio_mcp_server.py` por stdio e o Studio está rodando na mesma porta (`--port`/`STUDIO_MCP_PORT`); `initialize` e `tools/list` respondem. Sem o Studio, as ferramentas devolvem `STUDIO_UNAVAILABLE` com a instrução de iniciar a instância local (`tools/studio_mcp_server.py`, `_start_instruction` e tratamento em `_handle_tool_call`).
+- **Permissões:** o processo roda com os privilégios do usuário; acessa apenas HTTP de loopback no Studio configurado; não usa credenciais, não abre arquivos por conta própria e não envia dados do Planejamento a terceiros. O Studio (mesmo usuário) é quem lê e grava os dados do Planejamento.
+- **Evitar inicialização desnecessária:** não registrar globalmente nem manter cliente/Studio abertos para tarefas que não usam o Planejamento; registrar por projeto somente quando for usar.
+- **Como encerrar:** fechar o cliente encerra o stdin e o processo MCP sai (“stdin encerrado; saindo”, `serve()` em `tools/studio_mcp_server.py`); encerrar o Studio torna as ferramentas indisponíveis.
+- **Separação entre instâncias/tenants:** o servidor MCP não envia `tenant_id`; opera no contexto do Studio em execução (tenant selecionado e diretório de dados daquela instância). Use uma instância de Studio por projeto/tenant e não reutilize a de outro projeto.
+- **Operações externas:** a interface termina no registro da proposta; incorporar/aplicar e publicar continuam ações do operador no Studio. O MCP não publica.
+- **Instalação × uso comprovado:** o arquivo existir não significa estar registrado; estar registrado não significa ter sido usado. Uso comprovado é o que a prova reproduzível (`python tools/ci_studio_mcp_proof.py --port 8810`) e a suíte exercitam.
+
 ## Verificação do pacote ZIP de entrega
 
 A verificação técnica do pacote ZIP (painel **Revisão & Entrega** e CLI) está

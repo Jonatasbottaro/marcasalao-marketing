@@ -36,7 +36,13 @@ política do projeto prevalece: VIDEO CLEAN, sem áudio e sem legendas narrativa
 
 Os executáveis estão em `.agents/skills/<nome>/`. Os espelhos em
 `docs/hyperframes-criativo/skills-proprias/<nome>/SKILL.md` são cópias documentais para
-consulta. Nesta tarefa, os seis pares foram comparados byte a byte: **6/6 idênticos**.
+consulta. Verificação AUD-02.3R (23/12/2026): os seis pares têm **blob Git idêntico** e
+**conteúdo textual equivalente** (6/6); na working tree Windows os bytes crus diferem apenas
+por final de linha (`.agents/` em CRLF por `core.autocrlf`, espelhos em LF pela regra
+`docs/**/*.md text eol=lf`) — não são arquivos fisicamente idênticos byte a byte no checkout.
+A redação original da HF-004 (“6/6 idênticos byte a byte”) descrevia o conteúdo, não os
+bytes do checkout; detalhes em
+[AUD-02-3R-REVISAO-E-INTEGRIDADE.md](../engenharia-contexto/AUD-02-3R-REVISAO-E-INTEGRIDADE.md) §6.
 
 ## 3. Compatibilidade operacional
 
