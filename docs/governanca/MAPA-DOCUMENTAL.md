@@ -4,14 +4,14 @@
 com a entrega documental na branch `docs/aud-01-documentation-governance`, integrada na
 `main` pela **PR #82** (merge `4c009a64`, 22/12/2026). Inventário atualizado na AUD-02.1
 (+1 documento), na AUD-02.2 (+1 documento, 23/12/2026), na AUD-02.3 (+1 documento,
-23/12/2026), na AUD-02.3R (+1 documento, 23/12/2026) e na AUD-02.4A (+1 documento,
-23/12/2026). Política de manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Hub oficial:
+23/12/2026), na AUD-02.3R (+1 documento, 23/12/2026) e na AUD-02.4A
+(+1 documento, 23/12/2026) e na AUD-02.4B (+1 documento, 23/12/2026). Política de manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Hub oficial:
 [../README.md](../README.md). Continuidade:
 [../contexto/CONTINUIDADE-ENTRE-IDES.md](../contexto/CONTINUIDADE-ENTRE-IDES.md). Missões:
 [GESTAO-DE-MISSOES.md](GESTAO-DE-MISSOES.md).
 
 > **Escopo deste arquivo:** inventário vigente (seção 19 e Apêndice A) de todos os `.md`
-> próprios versionados — **373 documentos**. O inventário e os adendos históricos das
+> próprios versionados — **374 documentos**. O inventário e os adendos históricos das
 > rodadas anteriores (seções 1–18 e 18-A, base 22/11/2026 até 14/12/2026) foram preservados
 > sem reescrita em [MAPA-DOCUMENTAL-HISTORICO.md](MAPA-DOCUMENTAL-HISTORICO.md); não são
 > inventário paralelo nem estado vigente. Nenhum arquivo foi movido ou apagado na
@@ -33,26 +33,26 @@ nenhum documento foi movido ou apagado. Histórico dos mapas anteriores:
 | --- | --- | --- |
 | `CANONICO` | 29 | Fonte de verdade vigente do assunto; prevalece sobre resumos. |
 | `COMPLEMENTAR` | 90 | Guia, template, registro editorial ou material de apoio que não contradiz a fonte canônica. |
-| `HISTORICO` | 206 | Registro datado de rodada/aceite/auditoria/decisão; preservado, não é estado vigente nem autorização. |
+| `HISTORICO` | 207 | Registro datado de rodada/aceite/auditoria/decisão; preservado, não é estado vigente nem autorização. |
 | `DESATUALIZADO` | 2 | Descreve estado/plano superado; mantido no caminho com aviso e pendente de consolidação. |
 | `DUPLICADO` | 0 | Conteúdo idêntico a outro documento (hash SHA-256 igual); não é fonte independente. |
 | `CONFLITANTE` | 0 | Contradiz regra ou índice vigente; preservado sem edição, registrado como pendência. |
 | `REFERENCIA_TECNICA` | 38 | Documentação técnica de módulo/runtime/contrato, consumida por código ou operação. |
 | `PENDENTE_DE_REVISAO` | 8 | Não é possível decidir com segurança se está vigente, obsoleto ou conflitante sem revisão futura. |
 
-### 19.2 Contagem por classe (373 documentos próprios)
+### 19.2 Contagem por classe (374 documentos próprios)
 
 | Classe | Documentos |
 | --- | --- |
 | `CANONICO` | 29 |
 | `COMPLEMENTAR` | 90 |
-| `HISTORICO` | 206 |
+| `HISTORICO` | 207 |
 | `DESATUALIZADO` | 2 |
 | `DUPLICADO` | 0 |
 | `CONFLITANTE` | 0 |
 | `REFERENCIA_TECNICA` | 38 |
 | `PENDENTE_DE_REVISAO` | 8 |
-| **Total** | **373** |
+| **Total** | **374** |
 
 Cobertura: 360 `.md` próprios herdados de `fd9d228d` (inclui 19 devlogs versionados em
 `.workspace/devlogs/`; sem eles, 341) + 3 criados na AUD-01 (`CONTINUIDADE-ENTRE-IDES.md`,
@@ -62,7 +62,8 @@ Cobertura: 360 `.md` próprios herdados de `fd9d228d` (inclui 19 devlogs version
 + 1 da AUD-02.1 (`AUD-02-1-INVENTARIO-CONTEXTO.md`) + 1 da AUD-02.2
 (`AUD-02-2-MEMORIA-E-EGM.md`) + 1 da AUD-02.3 (`AUD-02-3-MCPS-SKILLS-E-AGENTES.md`) + 1 da
 AUD-02.3R (`AUD-02-3R-REVISAO-E-INTEGRIDADE.md`) + 1 da AUD-02.4A
-(`AUD-02-4A-PESQUISA-TECNOLOGICA.md`) = **373**. Conferido pelo Apêndice A e por
+(`AUD-02-4A-PESQUISA-TECNOLOGICA.md`) + 1 da AUD-02.4B
+(`AUD-02-4B-PILOTO-E-BENCHMARKS.md`) = **374**. Conferido pelo Apêndice A e por
 `python tools/validate_docs.py` (que compara o inventário com os `.md` existentes).
 
 ### 19.3 Documentos problemáticos e destino (AUD-01.1)
@@ -141,7 +142,7 @@ tomada pela auditoria.
 
 Todos os `.md` próprios versionados considerados na base `fd9d228d` mais os documentos
 criados na AUD-01, os históricos extraídos na AUD-01.1, a proposta da AUD-01.3/PR #83 e os
-relatórios da AUD-02.1, da AUD-02.2, da AUD-02.3, da AUD-02.3R e da AUD-02.4A (**373 linhas**, uma por documento).
+relatórios da AUD-02.1, da AUD-02.2, da AUD-02.3, da AUD-02.3R, da AUD-02.4A e da AUD-02.4B (**374 linhas**, uma por documento).
 A coluna **Classe** usa exclusivamente as oito classes da seção 19.1; a coluna
 **Observação** registra dependência de caminho, geração, conflito, correção ou pendência
 quando aplicável.
@@ -279,8 +280,8 @@ quando aplicável.
 | `contexto_projeto.md` | HISTORICO | Devlog acumulativo; alvo padrão de tools/devlog_sync.py (não mover). |
 | `contexto_projeto_6.md` | HISTORICO | Snapshot v6 pós-Etapa 13.1; números da base `642f570`. |
 | `docs/ARQUIVAMENTO-DE-CAMPANHAS.md` | COMPLEMENTAR | Procedimento de arquivamento de campanhas. |
-| `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-02.4A; aponta protocolo de continuidade, missões e contagem vigente (373 documentos). |
-| `docs/README.md` | CANONICO | Hub oficial da documentação; links para AUD-02.1 a AUD-02.4A e contagem vigente do mapa (373 documentos), reconciliado na AUD-02.4A. |
+| `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-02.4B; aponta protocolo de continuidade, missões e contagem vigente (374 documentos). |
+| `docs/README.md` | CANONICO | Hub oficial da documentação; links para AUD-02.1 a AUD-02.4B e contagem vigente do mapa (374 documentos), reconciliado na AUD-02.4B. |
 | `docs/analytics-utm-playbook.md` | CANONICO | Playbook de analytics/UTM; consumidor de código depende do caminho (não mover). |
 | `docs/arquitetura-fabrica.md` | CANONICO | Arquitetura da fábrica; contagens na base indicada e trechos históricos sinalizados. |
 | `docs/auditorias/AUDITORIA-ARQUITETURA-E-DUPLICACOES-N001-2026-12-01.md` | HISTORICO | Auditoria/relatório datado; referência histórica, não prova automática do estado. |
@@ -311,7 +312,7 @@ quando aplicável.
 | `docs/contexto/PROVA-RETOMADA-AUD-01.md` | COMPLEMENTAR | Prova documental simulada em 22/12/2026 (12 perguntas e cenários A/B/C); não executada em outra IDE real. |
 | `docs/contexto/PROXIMOS-PASSOS-HISTORICO.md` | HISTORICO | Histórico extraído sem reescrita de PROXIMOS-PASSOS.md na AUD-01.1 (22/12/2026); preserva 1.329 linhas de filas anteriores. Não é fila vigente. |
 | `docs/contexto/PROXIMOS-PASSOS.md` | CANONICO | Zona vigente única da AUD-01.1; histórico preservado sem reescrita em PROXIMOS-PASSOS-HISTORICO.md. |
-| `docs/contexto/README.md` | CANONICO | Índice de contexto; estado vigente e histórico separados, com referência às missões AUD-02.1 a AUD-02.4A e à contagem de 373 documentos (reconciliado na AUD-02.4A). |
+| `docs/contexto/README.md` | CANONICO | Índice de contexto; estado vigente e histórico separados, com referência às missões AUD-02.1 a AUD-02.4B e à contagem de 374 documentos (reconciliado na AUD-02.4B). |
 | `docs/decisoes/MKT-BRAND-001-marca-salao-meu-salao-studio-bella.md` | CANONICO | Decisão vigente de marca, vídeo, plataforma ou direção do Studio. |
 | `docs/decisoes/MKT-PIPELINE-001-pipeline-criativo-modular.md` | HISTORICO | Decisão histórica; nota datada aponta para a fonte vigente (MKT-VIDEO-002/003 ou platform/README). |
 | `docs/decisoes/MKT-PLATFORM-001-plataforma-multiprojeto.md` | HISTORICO | Decisão histórica; nota datada aponta para a fonte vigente (MKT-VIDEO-002/003 ou platform/README). |
@@ -330,7 +331,7 @@ quando aplicável.
 | `docs/engenharia-contexto/AUD-02-4A-PESQUISA-TECNOLOGICA.md` | HISTORICO | Relatório datado da AUD-02.4A (MS-RESEARCH-2005): pesquisa comparativa de memória, indexação de código, engenharia de contexto, MCPs, skills, orquestração, IDEs, documentação, busca local e modelos locais; comparação ponderada, cenários A–F, finalistas e decisões D27–D34. |
 | `docs/governanca/CI-E-PRS.md` | CANONICO | Mapa de CI, gates locais e PRs; nota AUD-01/AUD-01.1 sobre o validador local e testes sintéticos; o validador não executa CI. |
 | `docs/governanca/DOCUMENTACAO.md` | CANONICO | Política de manutenção documental; §6 descreve o validador local somente leitura desacoplado de PR/SHA/missão fixos (AUD-01.1). |
-| `docs/governanca/GESTAO-DE-MISSOES.md` | CANONICO | Estados de missão, critérios e pendências P-01 a P-10; atualizado na AUD-02.4A com o ciclo AUD-02.1 a AUD-02.4A concluído e a AUD-02.4B apenas proposta. |
+| `docs/governanca/GESTAO-DE-MISSOES.md` | CANONICO | Estados de missão, critérios e pendências P-01 a P-10; atualizado na AUD-02.4B com o ciclo AUD-02.1 a AUD-02.4B concluído e a AUD-02.4C apenas proposta. |
 | `docs/governanca/MAPA-DOCUMENTAL-HISTORICO.md` | HISTORICO | Seções 1–18 e 18-A do mapa (inventário de 22/11/2026 e adendos até 14/12/2026) extraídas sem reescrita na AUD-01.1; mapa vigente em MAPA-DOCUMENTAL.md. |
 | `docs/governanca/MAPA-DOCUMENTAL.md` | CANONICO | Este inventário classificado vigente (seção 19 e Apêndice A); seções 1–18 e 18-A preservadas em MAPA-DOCUMENTAL-HISTORICO.md. |
 | `docs/guia-finalizacao-externa-capcut-canva.md` | COMPLEMENTAR | Guia operacional de finalização externa. |
@@ -521,3 +522,5 @@ quando aplicável.
 | `tools/produce/studio-work-backup.md` | REFERENCIA_TECNICA | Guia/contrato técnico do Video Studio; fonte técnica do módulo. |
 | `tools/render/README.md` | REFERENCIA_TECNICA | README técnico do render local e determinismo. |
 | `videos_brutos/README.md` | COMPLEMENTAR | Guia de pasta/formato editorial. |
+
+| `docs/engenharia-contexto/AUD-02-4B-PILOTO-E-BENCHMARKS.md` | HISTORICO | Relatório datado da AUD-02.4B (MS-PILOT-2006): piloto de recuperação de contexto com linha de base textual, índice SQLite FTS5, Serena e estratégia combinada; cenários B01–B12, testes S01–S20, estabilidade prolongada, precisão/recall, custo de contexto e recomendação arquitetural. |

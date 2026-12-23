@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Base verificada (AUD-02.1 a AUD-02.4A, 23/12/2026):** `main` e `origin/main` @
+**Base verificada (AUD-02.1 a AUD-02.4B, 23/12/2026):** `main` e `origin/main` @
 `4c009a6401d2603ef3c2b832949571db3e004ac6` — merge da **PR #82** (entrega documental
 AUD-01/AUD-01.1/AUD-01.4, 22/12/2026), que consolida a branch
 `docs/aud-01-documentation-governance`; inclui a **PR #83** (contratos/integridade de
@@ -29,7 +29,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   `docs/aud-02-1-context-inventory` (conferir no Git e no MAPA-DOCUMENTAL); `AUD-02.3
   (MS-TOOLS-2003)` também tem `AUDITORIA_CONCLUIDA` (23/12/2026), com relatório próprio na
   mesma branch, assim como sua revisão `AUD-02.3R (MS-TOOLS-REVIEW-2004)` e a pesquisa
-  tecnológica `AUD-02.4A (MS-RESEARCH-2005)`.
+  tecnológica `AUD-02.4A (MS-RESEARCH-2005)` e do piloto `AUD-02.4B (MS-PILOT-2006)`.
   Fonte: [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
 - **Já integrado na `main` (PR #80):** preset `pc-saas-product-showcase-v2` e variante
   `pc-saas-product-showcase-v2-compact` v1.0.0 em `platform/registry/preset-templates.json`;
@@ -50,7 +50,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
 - **Documentação centralizada (AUD-01/AUD-01.1):** hub oficial
   [docs/README.md](../README.md); protocolo
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md); inventário classificado
-  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19 e Apêndice A (373 documentos);
+  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19 e Apêndice A (374 documentos);
   validador somente leitura `tools/validate_docs.py` com testes sintéticos em
   `tools/tests/test_validate_docs.py`. Histórico separado em
   [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md),
@@ -98,7 +98,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   SQLite FTS5/ripgrep); memória local (AI Memory) somente após decisão e piloto; não adotar
   gateway MCP, banco vetorial ou framework de orquestração no porte atual; Obsidian apenas
   como leitor opcional. Nada foi instalado, baixado ou executado; decisões D27–D34 no
-  relatório. A AUD-02.4B (piloto) não foi iniciada.
+  relatório. A AUD-02.4B (piloto de indexação FTS5, Serena e benchmarks) foi executada em 23/12/2026, com relatório próprio `docs/engenharia-contexto/AUD-02-4B-PILOTO-E-BENCHMARKS.md`; a AUD-02.4C está apenas proposta.
 - **Trabalho local parcial preservado (não consolidado):**
   - MASTER 04: 13 HTML modificados no checkout principal e 11 HTML modificados no worktree
     `hf06f5`; 17 scripts e evidências em `.workspace/tmp/hf-master-04/`; diagnóstico em
@@ -117,7 +117,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
    agentes/compatibilidade na AUD-02.3
   (relatórios em `docs/engenharia-contexto/`); decisões do titular sobre AI Memory/PR #1/EGM
   (item 14 do relatório da AUD-02.2) e sobre os achados `CTX-TOOLS`/D12–D19 da AUD-02.3 e
-  D20–D26 da AUD-02.3R e D27–D34 da AUD-02.4A; ausência de relatório dedicado HF-FIRST-06F;
+  D20–D26 da AUD-02.3R e D27–D34 da AUD-02.4A e D35–D38 da AUD-02.4B; ausência de relatório dedicado HF-FIRST-06F;
   consolidação de documentos históricos/planejamento (P-09); decisões comerciais e
   editoriais do titular (P-10); decisão do titular sobre o órfão `c7c020a0` (PEND-GIT-02);
   revisão da descrição de `--skip-check` (PEND-AV-01) e registro de uso efetivo (PEND-AV-02);
@@ -130,9 +130,9 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   A/B/C/D/E, sem execução em outra IDE real) está em
   [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).
 - **Próxima ação segura:** o ciclo documental AUD-01 está encerrado (PR #82 integrada na
-  `main` em `4c009a64`). As entregas da AUD-02.1 a AUD-02.4A estão na
+  `main` em `4c009a64`). As entregas da AUD-02.1 a AUD-02.4A estão na branch documental e a da AUD-02.4B na branch `experiment/aud-02-4b-context-pilot` (worktree `.workspace/worktrees/aud024b-pilot`);
   branch `docs/aud-02-1-context-inventory`; conferir o estado da PR no Git (criação de PR
-  Draft bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.4B está apenas
-  proposta (seção 25 do relatório da AUD-02.4A); não iniciar sem pedido explícito do titular. Não
+  Draft bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.4B foi concluída; a AUD-02.4C está
+  apenas proposta (seção 26 do relatório da AUD-02.4B); não iniciar sem pedido explícito do titular. Não
   retomar MASTER 03A nem outra missão encerrada por registro histórico ou
   `execution-state.json` (registro operacional histórico).

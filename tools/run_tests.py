@@ -71,6 +71,7 @@ FAST_MODULES = (
     "test_bundle_attribution",
     "test_campaign_calendar",
     "test_ci_workflows",
+    "test_context_pilot",
     "test_delivery_verify",
     "test_tenant_scaffolder",
     "test_devlog_sync",
