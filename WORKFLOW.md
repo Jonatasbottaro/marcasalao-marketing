@@ -120,6 +120,8 @@ Este arquivo mantém as regras essenciais do fluxo de marketing; o detalhe opera
 nas fontes canônicas, indexadas em [docs/README.md](docs/README.md):
 
 - Regras de operação, autorizações e armazenamento: [AGENTS.md](AGENTS.md).
+- Retomada entre IDEs e estações (protocolo de 12 passos): [docs/contexto/CONTINUIDADE-ENTRE-IDES.md](docs/contexto/CONTINUIDADE-ENTRE-IDES.md).
+- Estados de missão (encerrada, parcial, atual, recomendada): [docs/governanca/GESTAO-DE-MISSOES.md](docs/governanca/GESTAO-DE-MISSOES.md).
 - Briefing → hooks → roteiro → legendas: [00-briefings/README.md](00-briefings/README.md),
   [02-hooks/README.md](02-hooks/README.md), [03-roteiros/README.md](03-roteiros/README.md).
 - Produção programática (fábrica multi-tenant): [docs/arquitetura-fabrica.md](docs/arquitetura-fabrica.md).

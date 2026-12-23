@@ -2,7 +2,7 @@
 
 ## Marca Salão: project-specific delivery policy
 
-Read the repository root `AGENTS.md` and `WORKFLOW.md` before production. Deliver captioned video without audio, a synchronized SRT, and a separate Portuguese narration script with scene timings for external audio generation. Do not preserve original audio or generate/add TTS, music, sound effects, or other audio. Generic audio workflows below are not applicable unless the user explicitly requests a policy change. Existing demo renders are tests, not approved final campaigns.
+Read the repository root `AGENTS.md` and `WORKFLOW.md` before production. Current policy (VIDEO CLEAN / MKT-VIDEO-002, 26/11/2026): deliver video without any audio track and without burned narrative captions; do not generate an SRT by default, and keep a separate Portuguese narration script (TXT, scenes and timings) for external use. Preserve editorial graphic text that is part of the composition (titles, highlights, chips, endcard CTA) inside platform safe areas. Do not preserve original audio or generate/add TTS, music, sound effects, or other audio. Generic audio and caption workflows below are not applicable unless the user explicitly requests a policy change. Existing demo renders are tests, not approved final campaigns; old campaigns that use burned captions/SRT remain historical and compatible.
 
 ## Skills — USE THESE FIRST
 
@@ -106,6 +106,6 @@ Fix all errors before presenting the result. Warnings should be reviewed before 
    Scene timelines manually added to this root must not be paused. A paused
    child does not advance when the root is seeked. The runtime activates
    registered composition siblings, not arbitrary nested scene timelines.
-4. Marca Salão exports are silent: all footage must be `muted`; do not add `<audio>` elements or enable source audio. Deliver narration text separately for external generation. Prefer an output with no audio stream (FFmpeg `-an`).
+4. Marca Salão exports follow VIDEO CLEAN: all footage must be `muted`; do not add `<audio>` elements, enable source audio, or add burned narrative captions/SRT by default. Deliver narration text separately for external generation. Prefer an output with no audio stream (FFmpeg `-an`).
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches

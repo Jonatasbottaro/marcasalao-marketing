@@ -1,5 +1,10 @@
 # Prompt de retomada — HyperFrames HF-004 (outra IDE)
 
+> **Registro histórico (nota AUD-01, 22/12/2026).** Prompt datado da HF-004
+> (`HISTORICO`); não usar como instrução vigente. Use o protocolo
+> [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md) e o topo de
+> [ESTADO-ATUAL.md](ESTADO-ATUAL.md). Este arquivo não autoriza trabalho.
+
 Copiar e colar na nova IDE. Ajustar apenas o item entre `<…>` se a estação for diferente.
 Este prompt **não** autoriza merge, deploy, publicação, instalação de dependências,
 atualização do HyperFrames nem mudança de código fora do escopo que o titular definir.

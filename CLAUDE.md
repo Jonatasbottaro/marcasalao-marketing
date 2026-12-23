@@ -3,9 +3,11 @@
 > **Entrada de IDE.** Este arquivo encaminha para as mesmas fontes canônicas carregadas por
 > outras IDEs; não mantém versão independente das regras. Contrato operacional completo:
 > [AGENTS.md](AGENTS.md). Índice central da documentação: [docs/README.md](docs/README.md).
-> Fluxo de marketing: [WORKFLOW.md](WORKFLOW.md). Estado técnico e retomada:
-> [docs/contexto/README.md](docs/contexto/README.md). As regras abaixo são um resumo
-> essencial; em caso de divergência, prevalece `AGENTS.md`.
+> Fluxo de marketing: [WORKFLOW.md](WORKFLOW.md). Retomada entre IDEs:
+> [docs/contexto/CONTINUIDADE-ENTRE-IDES.md](docs/contexto/CONTINUIDADE-ENTRE-IDES.md);
+> missões e estados: [docs/governanca/GESTAO-DE-MISSOES.md](docs/governanca/GESTAO-DE-MISSOES.md);
+> estado técnico e entrada de contexto: [docs/contexto/README.md](docs/contexto/README.md).
+> As regras abaixo são um resumo essencial; em caso de divergência, prevalece `AGENTS.md`.
 
 ## Regra de produção: VIDEO CLEAN / narração separada
 

@@ -1,5 +1,15 @@
 # R4.2 Fase I — hashes, allowlist e integridade
 
+> **Conferência AUD-01.1 (22/12/2026):** os artefatos desta fase (por exemplo,
+> `platform/src/preset-integrity.ts` e o registro de templates) estão presentes na `main`
+> (o commit `dd8197d7` é ancestral de `origin/main`), mas a branch
+> `feat/r42-presets-comerciais` não foi integrada como um todo. As menções "nada foi
+> mesclado na main" valem para a data de escrita; este documento é registro de fase, não
+> estado vigente nem autorização. Aderência integral ao código atual e a decisão comercial
+> sobre hashes/allowlist seguem pendentes (P-09/P-10). Estado vigente:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+
 Registro da §13 da missão (`docs/planejamento/R42-MISSAO-presets-comerciais.md`, linhas
 962–1039: I.1 separação de confiança, I.2 proveniência da instância, I.3 determinismo,
 I.4 bloqueio seguro). Base: branch `feat/r42-presets-comerciais`, worktree

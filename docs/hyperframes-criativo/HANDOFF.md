@@ -1,5 +1,10 @@
 # Handoff — HF-005.2 (HF-004.1 preservado)
 
+> **Registro histórico (nota AUD-01, 22/12/2026).** Handoff datado da HF-005.2
+> (`HISTORICO`). O estado vigente está no topo de
+> [../contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); o protocolo atual, em
+> [../contexto/CONTINUIDADE-ENTRE-IDES.md](../contexto/CONTINUIDADE-ENTRE-IDES.md).
+
 **Data:** 29/11/2026. Registro de estado da entrega técnica; não autoriza retomar
 comandos, publicar, agendar, commitar, enviar alterações ou integrar a `main`.
 

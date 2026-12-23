@@ -7,4 +7,6 @@
   - Superfície da gestão: `/gestor/turmas` (`manager-agenda`)
   - Sem superfície pública: nenhuma cena em `/aulas/[studioId]` (`public-booking`)
   - Instrutora em destaque: Clara Nogueira (`inst-ef-003`); aluna localizada na busca: Andréia Silveira (`turma-ef-004`)
-  - Legendas: todas as linhas do `.srt` com no máximo 48 caracteres
+  - Legendas (campanha legada, anterior ao VIDEO CLEAN): todas as linhas do `.srt` com no máximo 48 caracteres. Para novas produções prevalece MKT-VIDEO-002: sem legenda narrativa queimada e sem SRT por padrão.
+
+Índice conferido contra os dois JSONs desta pasta em 22/12/2026 (AUD-01.1).
