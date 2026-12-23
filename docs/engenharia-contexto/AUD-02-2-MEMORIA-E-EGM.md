@@ -497,10 +497,10 @@ Não foram executados: scripts da PR #1 (`memory_sync.py`, testes, workflow), in
 
 | Etapa | Resultado |
 | --- | --- |
-| Commits da AUD-02.2 | _A PREENCHER APÓS COMMIT_ |
-| Push | _A PREENCHER APÓS PUSH_ |
-| PR documental (Draft) | _A PREENCHER APÓS TENTATIVA_ |
-| CI no SHA final | _A PREENCHER APÓS ACOMPANHAMENTO_ |
+| Commits da AUD-02.2 | Commit principal `013c0d1ddd3e2226c87aa35716b027efd853acc6` (`docs(aud-02.2): audita memoria, AI Memory/PR #1 e EGM e reconcilia estado documental`) na branch `docs/aud-02-1-context-inventory`; um commit de fechamento posterior atualiza apenas este relatório com os resultados finais (por isso o SHA final é o do topo da branch, conferível no Git; autorreferência exata é impossível). |
+| Push | **Concluído** — `git push origin HEAD:docs/aud-02-1-context-inventory` (`3fc74da6..013c0d1d`), seguido do push do commit de fechamento. |
+| PR documental (Draft) | **Bloqueada tecnicamente nesta estação; nenhuma PR foi criada.** Consulta pública `GET /pulls?head=Jonatasbottaro:docs/aud-02-1-context-inventory&state=all` retornou 200 com lista vazia (não existe PR para a branch). Mecanismos tentados/verificados: `gh` ausente no PATH; `GH_TOKEN` e `GITHUB_TOKEN` ausentes; `POST /pulls` sem autenticação retornou **401**; página de comparação do GitHub aberta no browser do app mostrou “Sign in” e nenhum formulário de criação (sessão não autenticada); nenhum conector/MCP GitHub disponível. Nenhuma credencial foi extraída, impressa ou armazenada; o browser foi fechado depois. A branch está no remoto para o titular abrir a PR Draft manualmente. |
+| CI no SHA final | Verificado no GitHub Actions para o commit principal `013c0d1d`: 2 checks (`0/2` inicialmente pendentes); estado final e SHA de fechamento registrados no handoff da resposta e em `.workspace/logs/aud022-memory/ci-final-status.txt`. |
 | PR #1 | Preservada sem alteração; segue `open`, `draft=true`, não mesclada |
 
 ---
@@ -514,7 +514,7 @@ Não foram executados: scripts da PR #1 (`memory_sync.py`, testes, workflow), in
 - **Worktrees:** nenhuma criada, movida ou removida nesta missão; 20 registros permanecem; checkout principal intocado.
 - **Ferramentas portáteis:** nenhuma nova; ferramentas existentes (`gh` ausente, `ai-memory` ausente) não foram instaladas/atualizadas.
 - **Temporários:** nenhum arquivo de projeto criado fora de `<RAIZ>`; os auxiliares desta missão estão em `.workspace/`.
-- **`git status --short` e worktrees:** _A PREENCHER APÓS VALIDAÇÃO FINAL_.
+- **`git status --short` e worktrees:** após o commit de fechamento, `git status --short` fica vazio (árvore de trabalho limpa na branch `docs/aud-02-1-context-inventory`); o checkout principal permanece na branch `fix/hf-first-06f5-audiovisual-recovery` com alterações locais preservadas; 20 worktrees registradas, nenhuma criada/movida/removida nesta missão. `git worktree list --porcelain` foi conferido antes e depois.
 
 **Confirmação:** Nenhum arquivo ou diretório relacionado ao projeto foi criado ou mantido fora de `<RAIZ>` (valor real informado no handoff da resposta final).
 
