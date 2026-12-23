@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Base verificada (AUD-02.1/AUD-02.2, 23/12/2026):** `main` e `origin/main` @
+**Base verificada (AUD-02.1/AUD-02.2/AUD-02.3, 23/12/2026):** `main` e `origin/main` @
 `4c009a6401d2603ef3c2b832949571db3e004ac6` — merge da **PR #82** (entrega documental
 AUD-01/AUD-01.1/AUD-01.4, 22/12/2026), que consolida a branch
 `docs/aud-01-documentation-governance`; inclui a **PR #83** (contratos/integridade de
@@ -15,7 +15,7 @@ absolutas sobre merges e PRs envelhecem a cada integração.
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
 antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele registro.
 
-## Situação vigente (22/12/2026)
+## Situação vigente (23/12/2026, AUD-02.3)
 
 - **Missões:** o ciclo documental AUD-01 está **encerrado**: `AUD-01 (MS-DOC-1001)`,
   `AUD-01.1 (MS-DOC-1002)`, `AUD-01.2 (MS-CI-1003)` e `AUD-01.3 (MS-INTEGRITY-1004)` têm
@@ -26,8 +26,9 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   `PARCIAL_LOCAL`; MASTER 04-R está `VERIFICACAO_PARCIAL`; MASTER 04-R1 tem
   `AUDITORIA_CONCLUIDA`; `AUD-02.1 (MS-CONTEXT-2001)` e `AUD-02.2 (MS-MEMORY-2002)` têm
   `AUDITORIA_CONCLUIDA`, com entrega documental na branch
-  `docs/aud-02-1-context-inventory` (conferir no Git e no MAPA-DOCUMENTAL); `AUD-02.3`
-  (MCPs em profundidade) está `RECOMENDADA`, **não iniciada e sem autorização**.
+  `docs/aud-02-1-context-inventory` (conferir no Git e no MAPA-DOCUMENTAL); `AUD-02.3
+  (MS-TOOLS-2003)` também tem `AUDITORIA_CONCLUIDA` (23/12/2026), com relatório próprio na
+  mesma branch.
   Fonte: [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
 - **Já integrado na `main` (PR #80):** preset `pc-saas-product-showcase-v2` e variante
   `pc-saas-product-showcase-v2-compact` v1.0.0 em `platform/registry/preset-templates.json`;
@@ -48,7 +49,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
 - **Documentação centralizada (AUD-01/AUD-01.1):** hub oficial
   [docs/README.md](../README.md); protocolo
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md); inventário classificado
-  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19 e Apêndice A (370 documentos);
+  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19 e Apêndice A (371 documentos);
   validador somente leitura `tools/validate_docs.py` com testes sintéticos em
   `tools/tests/test_validate_docs.py`. Histórico separado em
   [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md),
@@ -60,9 +61,11 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   templates alinhados ao VIDEO CLEAN (MKT-VIDEO-002), `CLAUDE.md` de templates convertidos
   em ponteiros e índices de campanhas dos tenants completados; decisões comerciais/editoriais
   restantes seguem registradas como pendentes.
-- **Engenharia de contexto (AUD-02.1 e AUD-02.2, 23/12/2026):** inventário preliminar em
-  `docs/engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md` e auditoria aprofundada em
-  `docs/engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md`, na branch
+- **Engenharia de contexto (AUD-02.1, AUD-02.2 e AUD-02.3, 23/12/2026):** inventário
+  preliminar em `docs/engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md`, auditoria de
+  memória/AI Memory/EGM em `docs/engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md` e auditoria
+  de MCPs/skills/agentes/compatibilidade em
+  `docs/engenharia-contexto/AUD-02-3-MCPS-SKILLS-E-AGENTES.md`, na branch
   `docs/aud-02-1-context-inventory` (worktree `.workspace/worktrees/aud021-context`);
   conferir no Git o estado da PR correspondente. Achados da AUD-02.2: o AI Memory upstream é
   ativo (Rust, MIT, v3.8.x), mas não está instalado nem operacional nesta estação; o
@@ -72,9 +75,16 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   protocolo de engenharia (não memória), com bundle `0.1.1`/commit `70406c4d` verificado
   offline (87 arquivos), divergente do upstream v0.2.0 e sem uso recente comprovado; a
   recomendação preliminar é o cenário E com operação padrão A (não instalar agora), com
-  decisões do titular listadas no relatório. O checkout principal está em branch anterior à
-  integração documental, com 13 HTMLs preservados. Zero alteração de memória, skills, MCP,
-  plugin EGM, preset, renderizador ou código funcional nesta missão.
+  decisões do titular listadas no relatório. Achados da AUD-02.3: um único MCP de projeto
+  versionado (`tools/studio_mcp_server.py`, opcional, requer Studio local); MCP Postiz/Hermes
+  é externo/documentado (Servidor02, loopback 4007, chave em variável privada, 4 canais sem
+  barreira por canal); 31 skills de projeto (456.315 B/447.967 chars de `SKILL.md`), lock v2
+  com 9 entradas cujos hashes divergem 9/9 do SHA-256 local (cânone não documentado) e 22
+  skills fora do lock; bundle EGM versionado íntegro (87 arquivos/374.753 B, verificador OK)
+  e bundle Antigravity divergente/`unmatched` (92 arquivos/601.140 B); achados
+  `CTX-TOOLS-001+` e decisões D12–D19 no relatório. O checkout principal está em branch
+  anterior à integração documental, com 13 HTMLs preservados. Zero alteração de memória,
+  skills, MCP, plugin EGM, preset, renderizador ou código funcional nesta frente.
 - **Trabalho local parcial preservado (não consolidado):**
   - MASTER 04: 13 HTML modificados no checkout principal e 11 HTML modificados no worktree
     `hf06f5`; 17 scripts e evidências em `.workspace/tmp/hf-master-04/`; diagnóstico em
@@ -89,10 +99,11 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   conforme auditoria anterior (`MS-AUDIT-7429`); defeitos audiovisuais conhecidos de F/G;
   investigação HyperFrames futura; auditoria de worktrees (20 registros na estação em
   23/12/2026, incluindo `aud021-context`; checkout principal e `hf06f5` sujos); engenharia de
-  contexto com inventário executado na AUD-02.1 e aprofundamento concluído na AUD-02.2
-  (relatórios em `docs/engenharia-contexto/`); AUD-02.3 (MCPs em profundidade) recomendada e
-  não iniciada; decisões do titular sobre AI Memory/PR #1/EGM (item 14 do relatório da
-  AUD-02.2); ausência de relatório dedicado HF-FIRST-06F;
+  contexto com inventário na AUD-02.1, memória/AI Memory/EGM na AUD-02.2 e MCPs/skills/
+   agentes/compatibilidade na AUD-02.3
+  (relatórios em `docs/engenharia-contexto/`); decisões do titular sobre AI Memory/PR #1/EGM
+  (item 14 do relatório da AUD-02.2) e sobre os achados `CTX-TOOLS`/D12–D19 da AUD-02.3;
+  ausência de relatório dedicado HF-FIRST-06F;
   consolidação de documentos históricos/planejamento (P-09); decisões comerciais e
   editoriais do titular (P-10); decisão do titular sobre o órfão `c7c020a0` (PEND-GIT-02);
   revisão da descrição de `--skip-check` (PEND-AV-01) e registro de uso efetivo (PEND-AV-02);
@@ -105,9 +116,9 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   A/B/C/D/E, sem execução em outra IDE real) está em
   [PROVA-RETOMADA-AUD-01.md](PROVA-RETOMADA-AUD-01.md).
 - **Próxima ação segura:** o ciclo documental AUD-01 está encerrado (PR #82 integrada na
-  `main` em `4c009a64`). As entregas da AUD-02.1 e da AUD-02.2 estão na branch
+  `main` em `4c009a64`). As entregas da AUD-02.1, AUD-02.2 e AUD-02.3 estão na branch
   `docs/aud-02-1-context-inventory`; conferir o estado da PR no Git (criação de PR Draft
-  bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.3 (MCPs em
-  profundidade) é apenas recomendada, não iniciada e sem autorização; não iniciar sem pedido
-  explícito do titular. Não retomar MASTER 03A nem outra missão encerrada por registro
-  histórico ou `execution-state.json` (registro operacional histórico).
+  bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.4 está apenas proposta
+  (seção 23.3 do relatório da AUD-02.3); não iniciar sem pedido explícito do titular. Não
+  retomar MASTER 03A nem outra missão encerrada por registro histórico ou
+  `execution-state.json` (registro operacional histórico).

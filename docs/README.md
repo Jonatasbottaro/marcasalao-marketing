@@ -5,7 +5,7 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 23/12/2026 (AUD-02.1/AUD-02.2):** `main` e `origin/main` @
+**Base verificada em 23/12/2026 (AUD-02.1/AUD-02.2/AUD-02.3):** `main` e `origin/main` @
 `4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da **PR #82** — entrega documental
 AUD-01/AUD-01.1/AUD-01.4), que inclui a PR #83 (contratos/integridade de presets,
 AUD-01.2/AUD-01.3) em `4524f98a7430e2751dd91ff09292fe00d9cebdee` e o merge da PR #80
@@ -13,13 +13,13 @@ AUD-01.2/AUD-01.3) em `4524f98a7430e2751dd91ff09292fe00d9cebdee` e o merge da PR
 `git fetch origin` nesta estação. A PR #79 (HF-FIRST-06E) foi mesclada antes, em
 `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`. O ciclo documental AUD-01 está encerrado
 (AUD-01.4 parcialmente concluída na execução original; AUD-01.5 concluída e integrada).
-As auditorias **AUD-02.1 (MS-CONTEXT-2001)** e **AUD-02.2 (MS-MEMORY-2002)** foram
-concluídas em 23/12/2026 e entregues na branch `docs/aud-02-1-context-inventory`; revisão
-humana e PR seguem pendentes. Consolidação registrada em
+As auditorias **AUD-02.1 (MS-CONTEXT-2001)**, **AUD-02.2 (MS-MEMORY-2002)** e
+**AUD-02.3 (MS-TOOLS-2003)** foram concluídas em 23/12/2026 e entregues na branch
+`docs/aud-02-1-context-inventory`; revisão humana e PR seguem pendentes. Consolidação registrada em
 [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
-classificado vigente (370 documentos) está em
+classificado vigente (371 documentos) está em
 [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) (§19 e Apêndice A); o registro
 histórico das consolidações anteriores foi preservado em
 [governanca/MAPA-DOCUMENTAL-HISTORICO.md](governanca/MAPA-DOCUMENTAL-HISTORICO.md). Conferir
@@ -83,7 +83,7 @@ técnicas internas: contratos puros e piloto local, sem publicação e sem deplo
 | Handoff / retomada entre sessões | [contexto/HANDOFF.md](contexto/HANDOFF.md) | Handoff ≠ autorização |
 | Inventário e classificação documental | [governanca/MAPA-DOCUMENTAL.md](governanca/MAPA-DOCUMENTAL.md) | Inventário único oficial, classes e histórico preservado |
 | Regras de manutenção documental | [governanca/DOCUMENTACAO.md](governanca/DOCUMENTACAO.md) | Inclui o validador `tools/validate_docs.py` |
-| Engenharia de contexto (AUD-02.1 e AUD-02.2) | [engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md](engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md) e [engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md](engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md) | Registros datados: inventário de contexto/Elephant/EGM (AUD-02.1) e auditoria de memória, AI Memory/PR #1, `.ai-memory.toml`, EGM e cenários A–E (AUD-02.2); próxima AUD-02.3 (MCPs) apenas recomendada |
+| Engenharia de contexto (AUD-02.1 a AUD-02.3) | [engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md](engenharia-contexto/AUD-02-1-INVENTARIO-CONTEXTO.md), [engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md](engenharia-contexto/AUD-02-2-MEMORIA-E-EGM.md) e [engenharia-contexto/AUD-02-3-MCPS-SKILLS-E-AGENTES.md](engenharia-contexto/AUD-02-3-MCPS-SKILLS-E-AGENTES.md) | Registros datados: inventário de contexto/Elephant/EGM (AUD-02.1); memória, AI Memory/PR #1, `.ai-memory.toml`, EGM e cenários A–E (AUD-02.2); MCPs, skills, agentes, plugins, integrações, custo de contexto e compatibilidade entre IDEs (AUD-02.3); AUD-02.4 apenas proposta (seção 23.3 da AUD-02.3) |
 | CI, gates locais e padrão de PRs | [governanca/CI-E-PRS.md](governanca/CI-E-PRS.md) | Mapa de workflows e checklist; estado de PRs é histórico |
 | Arquitetura da fábrica, gates, lentes, manifests | [arquitetura-fabrica.md](arquitetura-fabrica.md) | Contagens do código da base indicada |
 | Rotina diária/semanal do titular | [guia-operacional-titular.md](guia-operacional-titular.md) | Aprovação, handoff, publicação manual, reparo |
