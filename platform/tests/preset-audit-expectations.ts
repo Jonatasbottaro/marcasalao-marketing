@@ -70,11 +70,11 @@ export const APPROVED_INSTALLED_PRESETS: readonly ApprovedPresetExpectation[] = 
         parameterCount: 14,
         mediaSlotCount: 5,
         profileIds: ['facebook-reels-video', 'instagram-reels-video'],
-        contentSha256: '3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72',
-        rawSha256: '3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72',
+        contentSha256: '1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69',
+        rawSha256: '1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69',
         files: 24,
-        registeredIn: 'dadd54cc68bbe31b279943f46a3a7336ea1e4c67',
-        evidence: 'HF-FIRST-06F.3 preset MS SaaS Showcase V2',
+        registeredIn: '40df2f685139d4e8f18bfe88f4ea4020970f8995',
+        evidence: 'HF-FIRST-06F.5 recuperacao audiovisual presets V2/V2 Compact',
         integrityState: 'verified',
     },
     {
@@ -89,11 +89,11 @@ export const APPROVED_INSTALLED_PRESETS: readonly ApprovedPresetExpectation[] = 
         parameterCount: 10,
         mediaSlotCount: 2,
         profileIds: ['facebook-reels-video', 'instagram-reels-video'],
-        contentSha256: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
-        rawSha256: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
+        contentSha256: 'c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0',
+        rawSha256: 'c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0',
         files: 18,
-        registeredIn: 'dadd54cc68bbe31b279943f46a3a7336ea1e4c67',
-        evidence: 'HF-FIRST-06F.4C preset MS SaaS Showcase V2 Compact',
+        registeredIn: '40df2f685139d4e8f18bfe88f4ea4020970f8995',
+        evidence: 'HF-FIRST-06F.5 recuperacao audiovisual presets V2/V2 Compact',
         integrityState: 'verified',
     },
 ]
@@ -137,8 +137,8 @@ export const TENANT_ALLOWLIST_AUDIT = [
     },
     {
         hash: '3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72',
-        origin: 'pc-saas-product-showcase-v2',
-        verdict: 'approved-current',
+        origin: 'pc-saas-product-showcase-v2 pre-hf06f5 (hash historico)',
+        verdict: 'historical-compat',
     },
     {
         hash: '37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637',
@@ -147,7 +147,17 @@ export const TENANT_ALLOWLIST_AUDIT = [
     },
     {
         hash: 'd4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd',
-        origin: 'pc-saas-product-showcase-v2-compact',
+        origin: 'pc-saas-product-showcase-v2-compact pre-hf06f5 (hash historico)',
+        verdict: 'historical-compat',
+    },
+    {
+        hash: '1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69',
+        origin: 'pc-saas-product-showcase-v2 (HF-FIRST-06F.5)',
+        verdict: 'approved-current',
+    },
+    {
+        hash: 'c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0',
+        origin: 'pc-saas-product-showcase-v2-compact (HF-FIRST-06F.5)',
         verdict: 'approved-current',
     },
 ] as const
