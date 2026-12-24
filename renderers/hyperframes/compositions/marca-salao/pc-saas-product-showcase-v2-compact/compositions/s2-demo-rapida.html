@@ -1,110 +1,103 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-compact-s2-demo-rapida"
   data-composition-duration="4"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "demo-titulo", "type": "string", "role": "content", "label": "Título da visualização", "default": "Visualize sua agenda.", "maxLength": 40 },
+    { "id": "demo-nota", "type": "string", "role": "content", "label": "Nota da visualização", "default": "Tela ilustrativa, dados fictícios.", "maxLength": 40 },
+    { "id": "captura-principal", "type": "string", "role": "content", "label": "Captura principal", "default": "assets/captura-placeholder.png" }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 Compact - Cena s2-demo-rapida</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 Compact - Cena s2-demo-rapida</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-compact-s2-demo-rapida" data-duration="4" data-fps="30">
         <style>
-          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
-          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 50% 42%, rgba(79,140,255,0.16), transparent 46%),
+              var(--bg);
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
-          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
-
-          .s2-titulo {{ position: absolute; left: 120px; top: 300px; font-size: 40px; font-weight: 700; }}
-          .s2-band {{ position: absolute; left: 60px; top: 420px; width: 960px; height: 540px; border: 1px solid rgba(181,192,210,0.22); border-radius: 24px; overflow: hidden; background: #222C40; box-shadow: 0 30px 70px rgba(0,0,0,.4); }}
-          .s2-band img {{ position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }}
-          .s2-note {{ position: absolute; left: 120px; top: 1020px; color: #B4C0D2; font-size: 28px; }}
-
-        
-  :root {
-    --bg: #121620;
-    --surface: #222C40;
-    --primary: #F5C107;
-    --secondary: #4F8CFF;
-    --text: #F5F7FA;
-    --muted: #B4C0D2;
-    --faint: #8E9DB4;
-  }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          .s-stage { position: absolute; inset: 0; }
+          .s2-titulo {
+            position: absolute; left: 96px; top: 310px; width: 888px;
+            font-size: 58px; font-weight: 700; line-height: 1.1; color: var(--text);
+          }
+          .s2-band {
+            position: absolute; left: 60px; top: 460px; width: 960px; height: 540px;
+            border: 1px solid rgba(180,192,210,0.26);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 32px 72px rgba(0,0,0,0.48);
+          }
+          .s2-zoom-outer { width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; }
+          .s2-zoom-inner { width: 100%; height: 100%; will-change: transform; }
+          .s2-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
+          .s2-note {
+            position: absolute; left: 96px; top: 1054px; width: 888px;
+            color: var(--muted); font-size: 30px;
+          }
         </style>
         <header class="s-header" id="s2-demo-rapida-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s2-demo-rapida-stage" class="s-stage">
-          <div class="s2-titulo" id="s2-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="demo-titulo">Visualize sua agenda.</div>
-          <div class="s2-band" id="s2-band" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <img id="s2-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura da agenda" />
+          <div class="s2-titulo" id="s2-titulo" data-layout-allow-safe-zone data-var-text="demo-titulo">Visualize sua agenda.</div>
+          <div class="s2-band" id="s2-band" data-layout-allow-safe-zone>
+            <div class="s2-zoom-outer" id="s2-zoom-outer">
+              <div class="s2-zoom-inner" id="s2-zoom-inner">
+                <img id="s2-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura da agenda" />
+              </div>
+            </div>
           </div>
-          <div class="s2-note" id="s2-note" data-layout-allow-safe-zone data-var-text="demo-nota">Tela ilustrativa - dados fictícios</div>
-</div>
+          <div class="s2-note" id="s2-note" data-layout-allow-safe-zone data-var-text="demo-nota">Tela ilustrativa, dados fictícios.</div>
+        </div>
         <script>
-          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 4 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-compact-s2-demo-rapida"] = tl; })();
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo
+            tl.set("#s2-titulo", { opacity: 1, y: 54 }, 0.05);
+            tl.to("#s2-titulo", { y: 0, duration: 0.18, ease: "power4.out" }, 0.05);
+            // Spring-pop entrance na captura e nota
+            tl.fromTo("#s2-band", { scale: 0.92, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.15);
+            tl.fromTo("#s2-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.4);
+            // Coordinate-target-zoom (nested outer scale + inner counter-translate)
+            tl.fromTo("#s2-zoom-outer", { scale: 1 }, { scale: 1.12, duration: 1.5, ease: "power3.inOut" }, 0.85);
+            tl.fromTo("#s2-zoom-inner", { x: 0, y: 0 }, { x: -30, y: -16, duration: 1.5, ease: "power3.inOut" }, 0.85);
+            tl.to("#s2-zoom-outer", { scale: 1.03, duration: 1.2, ease: "power2.inOut" }, 2.6);
+            tl.to("#s2-zoom-inner", { x: 0, y: 0, duration: 1.2, ease: "power2.inOut" }, 2.6);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-compact-s2-demo-rapida"] = tl;
+          })();
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>

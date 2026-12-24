@@ -1,107 +1,112 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-compact-s1-impacto"
   data-composition-duration="2.5"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "impacto-kicker", "type": "string", "role": "content", "label": "Kicker de impacto", "default": "QUAL É O SEU PRÓXIMO ATENDIMENTO?", "maxLength": 40 },
+    { "id": "impacto-titulo", "type": "string", "role": "content", "label": "Título de impacto", "default": "Seu próximo cliente já está esperando.", "maxLength": 40 },
+    { "id": "impacto-horario", "type": "string", "role": "content", "label": "Horário de destaque", "default": "10:30 - Coloração", "maxLength": 30 }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 Compact - Cena s1-impacto</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 Compact - Cena s1-impacto</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-compact-s1-impacto" data-duration="2.5" data-fps="30">
         <style>
-          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
-          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 76% 34%, rgba(79,140,255,0.18), transparent 40%),
+              radial-gradient(circle at 20% 76%, rgba(245,193,7,0.12), transparent 36%),
+              var(--bg);
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
-          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
-
-          .s1-kicker {{ position: absolute; left: 120px; top: 300px; color: #F5C107; font-size: 34px; font-weight: 700; letter-spacing: 0.06em; }}
-          .s1-titulo {{ position: absolute; left: 120px; top: 380px; font-size: 56px; font-weight: 700; line-height: 1.1; }}
-          .s1-horario {{ position: absolute; left: 120px; top: 500px; font-size: 30px; font-weight: 700; color: #4F8CFF; background: rgba(79,140,255,0.15); padding: 12px 24px; border-radius: 12px; }}
-
-        
-  :root {
-    --bg: #121620;
-    --surface: #222C40;
-    --primary: #F5C107;
-    --secondary: #4F8CFF;
-    --text: #F5F7FA;
-    --muted: #B4C0D2;
-    --faint: #8E9DB4;
-  }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          .s-stage { position: absolute; inset: 0; }
+          .s1-kicker {
+            position: absolute; left: 96px; top: 340px; width: 888px;
+            color: var(--primary); font-size: 32px; font-weight: 700; letter-spacing: 0.08em;
+          }
+          .s1-titulo {
+            position: absolute; left: 96px; top: 424px; width: 888px;
+            font-size: 72px; font-weight: 700; line-height: 1.1; color: var(--text);
+          }
+          .s1-card {
+            position: absolute; left: 96px; top: 760px; width: 888px; padding: 38px 42px;
+            border-radius: 24px; background: var(--surface);
+            border: 1px solid rgba(79,140,255,0.45);
+            box-shadow: 0 28px 66px rgba(0,0,0,0.46);
+            display: flex; flex-direction: column; gap: 18px;
+            transform-origin: 50% 50%;
+          }
+          .s1-card-meta { color: var(--muted); font-size: 26px; font-weight: 700; letter-spacing: 0.06em; }
+          .s1-horario {
+            display: inline-block; align-self: flex-start;
+            font-size: 42px; font-weight: 700; color: #121620;
+            background: var(--primary); padding: 14px 28px; border-radius: 14px;
+          }
+          .s1-bar {
+            position: absolute; left: 96px; top: 1060px; width: 260px; height: 10px;
+            border-radius: 5px; background: var(--primary); transform-origin: left center;
+          }
         </style>
-        <header class="s-header" id="s1-impacto-header" data-layout-allow-safe-zone>
+        <header class="s-header" id="s1-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s1-impacto-stage" class="s-stage">
-          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-kicker">QUAL É O SEU PRÓXIMO ATENDIMENTO?</div>
-          <div class="s1-titulo" id="s1-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-titulo">Seu próximo cliente já está esperando.</div>
-          <div class="s1-horario" id="s1-horario" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-horario">10:30 - Coloração</div>
-</div>
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-var-text="impacto-kicker">QUAL É O SEU PRÓXIMO ATENDIMENTO?</div>
+          <div class="s1-titulo" id="s1-titulo" data-layout-allow-safe-zone data-var-text="impacto-titulo">Seu próximo cliente já está esperando.</div>
+          <div class="s1-card" id="s1-card" data-layout-allow-safe-zone>
+            <div class="s1-card-meta">PRÓXIMO HORÁRIO NA AGENDA</div>
+            <div class="s1-horario" id="s1-horario" data-var-text="impacto-horario">10:30 - Coloração</div>
+          </div>
+          <div class="s1-bar" id="s1-bar"></div>
+        </div>
         <script>
-          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 2.5 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-compact-s1-impacto"] = tl; })();
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no kicker e titulo
+            tl.set("#s1-kicker", { opacity: 1, y: 36 }, 0.04);
+            tl.to("#s1-kicker", { y: 0, duration: 0.16, ease: "power4.out" }, 0.04);
+            tl.set("#s1-titulo", { opacity: 1, y: 64 }, 0.14);
+            tl.to("#s1-titulo", { y: 0, duration: 0.2, ease: "power4.out" }, 0.14);
+            // Spring-pop entrance no card de horario e barra
+            tl.fromTo("#s1-card", { scale: 0.9, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 0.2);
+            tl.fromTo("#s1-bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.32);
+            // Pulso sutil no chip de horario e barra durante a sustentacao
+            tl.to("#s1-horario", { scale: 1.04, duration: 0.6, ease: "sine.inOut" }, 0.9);
+            tl.to("#s1-horario", { scale: 1, duration: 0.6, ease: "sine.inOut" }, 1.5);
+            tl.to("#s1-bar", { scaleX: 0.72, duration: 0.7, ease: "sine.inOut" }, 1.0);
+            tl.to("#s1-bar", { scaleX: 1, duration: 0.7, ease: "sine.inOut" }, 1.7);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-compact-s1-impacto"] = tl;
+          })();
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>

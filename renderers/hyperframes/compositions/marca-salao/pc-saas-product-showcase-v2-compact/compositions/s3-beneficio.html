@@ -1,110 +1,99 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-compact-s3-beneficio"
   data-composition-duration="3.5"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "beneficio-titulo", "type": "string", "role": "content", "label": "Título do destaque", "default": "Organize seus horários em um só lugar.", "maxLength": 40 },
+    { "id": "beneficio-rotulo", "type": "string", "role": "content", "label": "Rótulo do destaque", "default": "Agenda unificada", "maxLength": 30 },
+    { "id": "beneficio-valor", "type": "string", "role": "content", "label": "Valor do destaque", "default": "100% controle", "maxLength": 30 }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 Compact - Cena s3-beneficio</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 Compact - Cena s3-beneficio</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-compact-s3-beneficio" data-duration="3.5" data-fps="30">
         <style>
-          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
-          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 50% 56%, rgba(245,193,7,0.13), transparent 44%),
+              var(--bg);
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
-          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
-
-          .s3-titulo {{ position: absolute; left: 120px; top: 300px; font-size: 40px; font-weight: 700; }}
-          .s3-card {{ position: absolute; left: 60px; top: 460px; width: 960px; height: 300px; border: 1px solid rgba(181,192,210,0.22); border-radius: 24px; background: #222C40; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }}
-          .s3-rotulo {{ color: #B4C0D2; font-size: 24px; margin-bottom: 10px; }}
-          .s3-valor {{ color: #F5C107; font-size: 48px; font-weight: 700; }}
-
-        
-  :root {
-    --bg: #121620;
-    --surface: #222C40;
-    --primary: #F5C107;
-    --secondary: #4F8CFF;
-    --text: #F5F7FA;
-    --muted: #B4C0D2;
-    --faint: #8E9DB4;
-  }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          .s-stage { position: absolute; inset: 0; }
+          .s3-titulo {
+            position: absolute; left: 96px; top: 320px; width: 888px;
+            font-size: 58px; font-weight: 700; line-height: 1.12; color: var(--text);
+          }
+          .s3-card {
+            position: absolute; left: 60px; top: 560px; width: 960px; height: 360px;
+            border: 1px solid rgba(245,193,7,0.34);
+            border-radius: 28px; background: var(--surface);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.46);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 40px; gap: 18px;
+            transform-origin: 50% 50%;
+          }
+          .s3-rotulo { color: var(--muted); font-size: 32px; font-weight: 700; letter-spacing: 0.04em; }
+          .s3-valor { color: var(--primary); font-size: 72px; font-weight: 700; line-height: 1.05; }
+          .s3-bar {
+            width: 240px; height: 8px; border-radius: 4px; background: var(--secondary);
+            transform-origin: center center;
+          }
         </style>
         <header class="s-header" id="s3-beneficio-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s3-beneficio-stage" class="s-stage">
-          <div class="s3-titulo" id="s3-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="beneficio-titulo">Organize seus horários em um só lugar.</div>
-          <div class="s3-card" id="s3-card" data-layout-allow-safe-zone data-layout-allow-overflow>
+          <div class="s3-titulo" id="s3-titulo" data-layout-allow-safe-zone data-var-text="beneficio-titulo">Organize seus horários em um só lugar.</div>
+          <div class="s3-card" id="s3-card" data-layout-allow-safe-zone>
             <div class="s3-rotulo" id="s3-rotulo" data-var-text="beneficio-rotulo">Agenda unificada</div>
             <div class="s3-valor" id="s3-valor" data-var-text="beneficio-valor">100% controle</div>
+            <div class="s3-bar" id="s3-bar"></div>
           </div>
-</div>
+        </div>
         <script>
-          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 3.5 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-compact-s3-beneficio"] = tl; })();
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo
+            tl.set("#s3-titulo", { opacity: 1, y: 54 }, 0.05);
+            tl.to("#s3-titulo", { y: 0, duration: 0.18, ease: "power4.out" }, 0.05);
+            // Spring-pop entrance no card e barra
+            tl.fromTo("#s3-card", { scale: 0.92, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 0.04);
+            tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.35);
+            // Pulso sutil de foco no valor durante a sustentacao
+            tl.to("#s3-valor", { scale: 1.05, duration: 0.85, ease: "sine.inOut" }, 1.1);
+            tl.to("#s3-valor", { scale: 1, duration: 0.85, ease: "sine.inOut" }, 1.95);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-compact-s3-beneficio"] = tl;
+          })();
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>

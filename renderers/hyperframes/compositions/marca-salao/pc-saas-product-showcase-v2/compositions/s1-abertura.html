@@ -1,21 +1,43 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-s1-abertura"
   data-composition-duration="3"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "hook-categoria", "type": "string", "role": "content", "label": "Categoria da abertura", "default": "ROTINA DA EQUIPE", "maxLength": 26 },
+    { "id": "hook-titulo", "type": "string", "role": "content", "label": "Título principal", "default": "Cada pessoa do time", "maxLength": 20 },
+    { "id": "hook-destaque", "type": "string", "role": "content", "label": "Texto de destaque", "default": "com a semana em dia", "maxLength": 20 },
+    { "id": "hook-subtitulo", "type": "string", "role": "content", "label": "Subtítulo", "default": "Abra a visão do dia.", "maxLength": 22 },
+    { "id": "midia-abertura", "type": "string", "role": "content", "label": "Mídia de abertura", "default": "assets/captura-placeholder.png" }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s1-abertura</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 - Cena s1-abertura</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-s1-abertura" data-duration="3" data-fps="30">
         <style>
           #root {
-            position: absolute; inset: 0; overflow: hidden;
-            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 80% 28%, rgba(79,140,255,0.16), transparent 38%),
+              radial-gradient(circle at 16% 80%, rgba(245,193,7,0.08), transparent 36%),
+              var(--bg);
           }
           .s-header {
             position: absolute; top: 0; left: 0; right: 0; height: 170px;
-            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
             padding: 0 48px;
           }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
@@ -23,44 +45,87 @@
             background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
             padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
           }
-
-          .s1-kicker { position: absolute; left: 120px; top: 288px; color: var(--primary); font-size: 30px; font-weight: 700; letter-spacing: .14em; }
-          .s1-mask { overflow: hidden; padding-bottom: 6px; }
-          .s1-mask span { display: inline-block; font-size: 76px; line-height: 1.08; font-weight: 700; letter-spacing: -.03em; color: var(--text); }
-          .s1-line-a { position: absolute; left: 120px; top: 348px; }
-          .s1-line-b { position: absolute; left: 120px; top: 452px; }
-          .s1-line-c { position: absolute; left: 120px; top: 556px; }
+          .s-stage { position: absolute; inset: 0; }
+          .s1-kicker {
+            position: absolute; left: 96px; top: 272px;
+            color: var(--primary); font-size: 30px; font-weight: 700; letter-spacing: 0.14em;
+          }
+          .s1-mask { overflow: hidden; padding-bottom: 8px; }
+          .s1-mask span {
+            display: inline-block;
+            font-size: 74px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em;
+            color: var(--text);
+          }
+          .s1-line-a { position: absolute; left: 96px; top: 332px; }
+          .s1-line-b { position: absolute; left: 96px; top: 432px; }
+          .s1-line-c { position: absolute; left: 96px; top: 532px; }
           .s1-hl { position: relative; display: inline-block; z-index: 0; color: var(--primary); }
-          .s1-hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 2px; background: var(--primary); transform: scaleX(var(--hf-highlight-scale, 0)); transform-origin: left center; }
-          .s1-bar { position: absolute; left: 120px; top: 700px; width: 220px; height: 10px; border-radius: 4px; background: var(--primary); transform: scaleX(0); transform-origin: left center; }
-          .s1-band { position: absolute; left: 60px; top: 760px; width: 960px; height: 540px; border: 1px solid rgba(181,192,210,.22); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+          .s1-hl::after {
+            content: "";
+            position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+            border-radius: 3px; background: var(--primary);
+            transform: scaleX(var(--hf-highlight-scale, 0));
+            transform-origin: left center;
+          }
+          .s1-bar {
+            position: absolute; left: 96px; top: 668px;
+            width: 240px; height: 10px; border-radius: 4px; background: var(--primary);
+            transform-origin: left center;
+          }
+          .s1-band {
+            position: absolute; left: 60px; top: 726px;
+            width: 960px; height: 540px;
+            border: 1px solid rgba(180,192,210,0.24);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+          }
+          .s1-band-zoom { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
           .s1-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
-          .s1-note { position: absolute; left: 120px; top: 1360px; color: var(--faint); font-size: 28px; letter-spacing: .02em; }
-          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; --faint: #8E9DB4; }}
-
+          .s1-note {
+            position: absolute; left: 96px; top: 1320px;
+            color: var(--muted); font-size: 28px; letter-spacing: 0.02em;
+          }
         </style>
-        <header class="s-header" id="s1-abertura-header" data-layout-allow-safe-zone>
+        <header class="s-header" id="s1-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
-        <div id="s1-abertura-stage" class="s-stage">
-
-          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="hook-categoria">ROTINA DA EQUIPE</div>
+        <div id="s1-abertura-stage" class="s-stage" data-layout-allow-overflow>
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-var-text="hook-categoria">ROTINA DA EQUIPE</div>
           <div class="s1-mask s1-line-a" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-a" data-var-text="hook-titulo">Cada pessoa do time</span></div>
           <div class="s1-mask s1-line-b" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-b"><span class="s1-hl" id="s1-hl" data-var-text="hook-destaque">com a semana em dia</span></span></div>
           <div class="s1-mask s1-line-c" data-layout-allow-safe-zone data-layout-allow-overflow><span id="s1-line-c" data-var-text="hook-subtitulo">Abra a visão do dia.</span></div>
           <div class="s1-bar" id="s1-bar"></div>
-          <div class="s1-band" id="s1-band" aria-label="Faixa de abertura" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <img id="s1-band-img" src="assets/captura-placeholder.png" data-var-src="midia-abertura" alt="Mídia de abertura" />
+          <div class="s1-band" id="s1-band" aria-label="Faixa de abertura" data-layout-allow-safe-zone>
+            <div class="s1-band-zoom" id="s1-band-zoom">
+              <img id="s1-band-img" src="assets/captura-placeholder.png" data-var-src="midia-abertura" alt="Mídia de abertura" />
+            </div>
           </div>
-          <div class="s1-note" id="s1-note" data-layout-allow-safe-zone>Ambiente de demonstração - dados fictícios</div>
-
+          <div class="s1-note" id="s1-note" data-layout-allow-safe-zone>Tela ilustrativa — dados fictícios</div>
         </div>
         <script>
           (function () {
             "use strict";
-            const tl = gsap.timeline({ paused: true });
-            tl.to({}, { duration: 3 });
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry: kicker + 3 linhas de titulo (todas visiveis antes de t=0.6s)
+            tl.set("#s1-kicker", { opacity: 1, y: 36 }, 0.05);
+            tl.to("#s1-kicker", { y: 0, duration: 0.16, ease: "power4.out" }, 0.05);
+            tl.set("#s1-line-a", { opacity: 1, y: 68 }, 0.12);
+            tl.to("#s1-line-a", { y: 0, duration: 0.2, ease: "power4.out" }, 0.12);
+            tl.set("#s1-line-b", { opacity: 1, y: 60 }, 0.24);
+            tl.to("#s1-line-b", { y: 0, duration: 0.18, ease: "power4.out" }, 0.24);
+            tl.set("#s1-line-c", { opacity: 1, y: 52 }, 0.34);
+            tl.to("#s1-line-c", { y: 0, duration: 0.18, ease: "power4.out" }, 0.34);
+            // Spring-pop entrance para a faixa visual e barra de destaque
+            tl.fromTo("#s1-band", { scale: 0.92, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.18);
+            tl.fromTo("#s1-bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.38);
+            tl.fromTo("#s1-hl", { "--hf-highlight-scale": 0 }, { "--hf-highlight-scale": 1, duration: 0.45, ease: "power3.out" }, 0.55);
+            tl.fromTo("#s1-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.45);
+            // Focus push-in suave na captura durante a sustentacao
+            tl.fromTo("#s1-band-zoom", { scale: 1, x: 0, y: 0 }, { scale: 1.05, x: -12, y: -8, duration: 2.2, ease: "sine.inOut" }, 0.65);
+            tl.to("#s1-bar", { scaleX: 0.78, duration: 0.9, ease: "sine.inOut" }, 1.2);
+            tl.to("#s1-bar", { scaleX: 1, duration: 0.85, ease: "sine.inOut" }, 2.1);
             tl.seek(0);
             window.__timelines = window.__timelines || {};
             window.__timelines["pc-saas-showcase-v2-s1-abertura"] = tl;
@@ -68,65 +133,5 @@
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>

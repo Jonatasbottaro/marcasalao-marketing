@@ -1,21 +1,40 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-s6-valor"
   data-composition-duration="3"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "beneficio-titulo", "type": "string", "role": "content", "label": "Título do destaque", "default": "O que muda no dia", "maxLength": 30 },
+    { "id": "beneficio-a-rotulo", "type": "string", "role": "content", "label": "Rótulo do elemento A", "default": "Visão por pessoa", "maxLength": 18 },
+    { "id": "beneficio-a-valor", "type": "string", "role": "content", "label": "Valor do elemento A", "default": "1 tela", "maxLength": 16 }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s6-valor</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 - Cena s6-valor</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-s6-valor" data-duration="3" data-fps="30">
         <style>
           #root {
-            position: absolute; inset: 0; overflow: hidden;
-            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 50% 58%, rgba(245,193,7,0.12), transparent 44%),
+              var(--bg);
           }
           .s-header {
             position: absolute; top: 0; left: 0; right: 0; height: 170px;
-            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
             padding: 0 48px;
           }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
@@ -23,38 +42,55 @@
             background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
             padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
           }
-
-          .s6-titulo { position: absolute; left: 120px; top: 330px; font-size: 40px; font-weight: 700; }
-          .s6-card { position: absolute; width: 440px; height: 300px; border: 1px solid rgba(181,192,210,.22); border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-          .s6-rotulo { color: var(--muted); font-size: 24px; margin-bottom: 10px; }
-          .s6-valor { color: {PRIMARY}; font-size: 48px; font-weight: 700; }
-          #s6-card-a {{ left: 60px; top: 640px; }}
-          #s6-card-b {{ left: 580px; top: 640px; }}
-          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; }}
-
+          .s-stage { position: absolute; inset: 0; }
+          .s6-titulo {
+            position: absolute; left: 96px; top: 310px; width: 888px;
+            font-size: 58px; font-weight: 700; line-height: 1.1; color: var(--text);
+          }
+          .s6-card {
+            position: absolute; width: 452px; height: 340px;
+            border: 1px solid rgba(180,192,210,0.26);
+            border-radius: 24px; background: var(--surface);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 32px;
+            box-shadow: 0 26px 60px rgba(0,0,0,0.42);
+            transform-origin: 50% 50%;
+          }
+          .s6-rotulo { color: var(--muted); font-size: 28px; margin-bottom: 16px; font-weight: 700; }
+          .s6-valor { color: var(--primary); font-size: 58px; font-weight: 700; line-height: 1.05; }
+          #s6-card-a { left: 60px; top: 560px; }
+          #s6-card-b { left: 568px; top: 560px; }
         </style>
-        <header class="s-header" id="s6-valor-header" data-layout-allow-safe-zone>
+        <header class="s-header" id="s6-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s6-valor-stage" class="s-stage">
-
-          <div class="s6-titulo" id="s6-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="beneficio-titulo">O que muda no dia</div>
-          <div class="s6-card" id="s6-card-a" data-layout-allow-safe-zone data-layout-allow-overflow>
+          <div class="s6-titulo" id="s6-titulo" data-layout-allow-safe-zone data-var-text="beneficio-titulo">O que muda no dia</div>
+          <div class="s6-card" id="s6-card-a" data-layout-allow-safe-zone>
             <div class="s6-rotulo" id="s6-rotulo-a" data-var-text="beneficio-a-rotulo">Visão por pessoa</div>
             <div class="s6-valor" id="s6-valor-a" data-var-text="beneficio-a-valor">1 tela</div>
           </div>
-          <div class="s6-card" id="s6-card-b" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <div class="s6-rotulo" id="s6-rotulo-b" data-var-text="beneficio-b-rotulo">Mudança de status</div>
-            <div class="s6-valor" id="s6-valor-b" data-var-text="beneficio-b-valor">3 cliques</div>
+          <div class="s6-card" id="s6-card-b" data-layout-allow-safe-zone>
+            <div class="s6-rotulo" id="s6-rotulo-b">Mudança de status</div>
+            <div class="s6-valor" id="s6-valor-b">3 cliques</div>
           </div>
-
         </div>
         <script>
           (function () {
             "use strict";
-            const tl = gsap.timeline({ paused: true });
-            tl.to({}, { duration: 3 });
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo
+            tl.set("#s6-titulo", { opacity: 1, y: 54 }, 0.05);
+            tl.to("#s6-titulo", { y: 0, duration: 0.18, ease: "power4.out" }, 0.05);
+            // Spring-pop entrance nos cards de valor
+            tl.fromTo("#s6-card-a", { scale: 0.88, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.16);
+            tl.fromTo("#s6-card-b", { scale: 0.88, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.26);
+            // Pulso sutil de leitura nos valores
+            tl.to("#s6-valor-a", { scale: 1.06, duration: 0.5, ease: "sine.inOut" }, 0.95);
+            tl.to("#s6-valor-a", { scale: 1, duration: 0.5, ease: "sine.inOut" }, 1.45);
+            tl.to("#s6-valor-b", { scale: 1.06, duration: 0.5, ease: "sine.inOut" }, 1.75);
+            tl.to("#s6-valor-b", { scale: 1, duration: 0.5, ease: "sine.inOut" }, 2.25);
             tl.seek(0);
             window.__timelines = window.__timelines || {};
             window.__timelines["pc-saas-showcase-v2-s6-valor"] = tl;
@@ -62,65 +98,5 @@
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>

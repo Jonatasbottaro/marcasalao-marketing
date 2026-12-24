@@ -1,21 +1,40 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-s4-demonstracao"
   data-composition-duration="4"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "demo-titulo", "type": "string", "role": "content", "label": "Título da visualização", "default": "A rotina em uma tela", "maxLength": 30 },
+    { "id": "demo-subtitulo", "type": "string", "role": "content", "label": "Subtítulo da visualização", "default": "Filtre por período e veja o atendimento.", "maxLength": 46 },
+    { "id": "captura-principal", "type": "string", "role": "content", "label": "Captura principal", "default": "assets/captura-placeholder.png" }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s4-demonstracao</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 - Cena s4-demonstracao</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-s4-demonstracao" data-duration="4" data-fps="30">
         <style>
           #root {
-            position: absolute; inset: 0; overflow: hidden;
-            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 50% 42%, rgba(79,140,255,0.16), transparent 46%),
+              var(--bg);
           }
           .s-header {
             position: absolute; top: 0; left: 0; right: 0; height: 170px;
-            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
             padding: 0 48px;
           }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
@@ -23,34 +42,64 @@
             background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
             padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
           }
-
-          .s4-titulo { position: absolute; left: 120px; top: 330px; font-size: 44px; font-weight: 700; line-height: 1.1; }
-          .s4-sub { position: absolute; left: 120px; top: 450px; font-size: 26px; color: var(--muted); max-width: 840px; line-height: 1.35; }
-          .s4-band { position: absolute; left: 60px; top: 620px; width: 960px; height: 540px; border: 1px solid rgba(181,192,210,.22); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+          .s-stage { position: absolute; inset: 0; }
+          .s4-titulo {
+            position: absolute; left: 96px; top: 296px; width: 888px;
+            font-size: 58px; font-weight: 700; line-height: 1.1; color: var(--text);
+          }
+          .s4-sub {
+            position: absolute; left: 96px; top: 400px; width: 888px;
+            font-size: 32px; color: var(--muted); line-height: 1.35;
+          }
+          .s4-band {
+            position: absolute; left: 60px; top: 550px;
+            width: 960px; height: 540px;
+            border: 1px solid rgba(180,192,210,0.26);
+            border-radius: 24px; overflow: hidden;
+            background: var(--surface);
+            box-shadow: 0 32px 72px rgba(0,0,0,0.48);
+          }
+          .s4-zoom-outer { width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; }
+          .s4-zoom-inner { width: 100%; height: 100%; will-change: transform; }
           .s4-band img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; object-fit: cover; }
-          .s4-note { position: absolute; left: 120px; top: 1240px; color: var(--faint); font-size: 28px; letter-spacing: .02em; }
-          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; --faint: #8E9DB4; }}
-
+          .s4-note {
+            position: absolute; left: 96px; top: 1146px;
+            color: var(--muted); font-size: 28px; letter-spacing: 0.02em;
+          }
         </style>
-        <header class="s-header" id="s4-demonstracao-header" data-layout-allow-safe-zone>
+        <header class="s-header" id="s4-header" data-layout-allow-safe-zone>
           <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s4-demonstracao-stage" class="s-stage">
-
-          <div class="s4-titulo" id="s4-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="demo-titulo">A rotina em uma tela</div>
-          <div class="s4-sub" id="s4-sub" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="demo-subtitulo">Filtre por período e veja o atendimento.</div>
-          <div class="s4-band" id="s4-band" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <img id="s4-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura principal da demonstracao" />
+          <div class="s4-titulo" id="s4-titulo" data-layout-allow-safe-zone data-var-text="demo-titulo">A rotina em uma tela</div>
+          <div class="s4-sub" id="s4-sub" data-layout-allow-safe-zone data-var-text="demo-subtitulo">Filtre por período e veja o atendimento.</div>
+          <div class="s4-band" id="s4-band" data-layout-allow-safe-zone>
+            <div class="s4-zoom-outer" id="s4-zoom-outer">
+              <div class="s4-zoom-inner" id="s4-zoom-inner">
+                <img id="s4-capture" src="assets/captura-placeholder.png" data-var-src="captura-principal" alt="Captura da tela de agenda" />
+              </div>
+            </div>
           </div>
-          <div class="s4-note" id="s4-note" data-layout-allow-safe-zone data-var-text="demo-texto">Ambiente de demonstração - dados fictícios</div>
-
+          <div class="s4-note" id="s4-note" data-layout-allow-safe-zone>Tela ilustrativa — dados fictícios</div>
         </div>
         <script>
           (function () {
             "use strict";
-            const tl = gsap.timeline({ paused: true });
-            tl.to({}, { duration: 4 });
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo e subtitulo
+            tl.set("#s4-titulo", { opacity: 1, y: 54 }, 0.06);
+            tl.to("#s4-titulo", { y: 0, duration: 0.18, ease: "power4.out" }, 0.06);
+            tl.set("#s4-sub", { opacity: 1, y: 38 }, 0.18);
+            tl.to("#s4-sub", { y: 0, duration: 0.16, ease: "power4.out" }, 0.18);
+            // Spring-pop entrance na captura
+            tl.fromTo("#s4-band", { scale: 0.92, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.16);
+            tl.fromTo("#s4-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.42);
+            // Coordinate-target-zoom (nested outer scale + inner counter-translate)
+            tl.fromTo("#s4-zoom-outer", { scale: 1 }, { scale: 1.12, duration: 1.5, ease: "power3.inOut" }, 0.85);
+            tl.fromTo("#s4-zoom-inner", { x: 0, y: 0 }, { x: -32, y: -18, duration: 1.5, ease: "power3.inOut" }, 0.85);
+            tl.to("#s4-zoom-outer", { scale: 1.03, duration: 1.2, ease: "power2.inOut" }, 2.6);
+            tl.to("#s4-zoom-inner", { x: 0, y: 0, duration: 1.2, ease: "power2.inOut" }, 2.6);
             tl.seek(0);
             window.__timelines = window.__timelines || {};
             window.__timelines["pc-saas-showcase-v2-s4-demonstracao"] = tl;
@@ -58,65 +107,5 @@
         </script>
       </div>
     </template>
-  
-        <script>
-          (function() {
-            // Substituir variáveis de texto (data-var-text) pelos valores definidos
-            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            var varsMap = {};
-            vars.forEach(function(v) {
-              varsMap[v.id] = v.default;
-            });
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            // Substituir variáveis de src (data-var-src)
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        
-        <script>
-          (function() {
-            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
-            document.querySelectorAll('[data-var-text]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-text');
-              if (varsMap[varId]) {
-                el.textContent = varsMap[varId];
-              }
-            });
-            document.querySelectorAll('[data-var-src]').forEach(function(el) {
-              var varId = el.getAttribute('data-var-src');
-              if (varsMap[varId]) {
-                el.src = varsMap[varId];
-              }
-            });
-          })();
-        </script>
-        </body>
+  </body>
 </html>
