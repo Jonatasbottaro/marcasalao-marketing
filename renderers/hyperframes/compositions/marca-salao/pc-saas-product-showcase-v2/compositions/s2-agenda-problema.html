@@ -17,14 +17,24 @@
           .s-agenda { position: absolute; left: 60px; top: 420px; width: 960px; }
           .s-agenda svg { overflow: visible; }
           .s-agenda-note { position: absolute; left: 120px; top: 1020px; color: #B4C0D2; font-size: 28px; }
+        
+  :root {
+    --bg: #121620;
+    --surface: #222C40;
+    --primary: #F5C107;
+    --secondary: #4F8CFF;
+    --text: #F5F7FA;
+    --muted: #B4C0D2;
+    --faint: #8E9DB4;
+  }
         </style>
         <header class="s-header" id="s2-agenda-problema-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s2-agenda-problema-stage" class="s-stage">
           <div class="s-agenda" id="s2-agenda-problema-agenda" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <div class="s-agenda-title" id="s2-agenda-problema-titulo" data-layout-allow-safe-zone data-layout-allow-overflow>HORÁRIOS ESPALHADOS</div>
+            <div class="s-agenda-title" id="s2-agenda-problema-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="agenda-problema-titulo">HORÁRIOS ESPALHADOS</div>
             <svg id="s2-agenda-problema-svg" width="960" height="540" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"
                  data-layout-allow-safe-zone data-layout-allow-overflow>
               <rect x="60" y="120" width="840" height="370" rx="24" fill="#222C40" stroke="rgba(180,192,210,0.22)" stroke-width="1"/>
