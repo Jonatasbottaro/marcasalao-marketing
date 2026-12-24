@@ -7,6 +7,27 @@ foram concluídas; conferir sempre a ponta real no Git.
 **Este arquivo contém só a fila vigente**; o histórico das rodadas anteriores foi preservado
 em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
 
+## Fila vigente após AUD-02.4C (24/12/2026)
+
+1. **Aprovação da proposta arquitetural (D38/D41):** revisar
+   [AUD-02-4C-ARQUITETURA.md](../engenharia-contexto/AUD-02-4C-ARQUITETURA.md),
+   [DECISOES-CONTEXTO.md](../engenharia-contexto/DECISOES-CONTEXTO.md) e
+   [CTX-ADR-001-ENGENHARIA-CONTEXTO.md](../decisoes/CTX-ADR-001-ENGENHARIA-CONTEXTO.md).
+   Nenhuma adoção definitiva sem deliberação expressa do titular.
+2. **Via GitHub autenticada (G06):** regularizar uma via por estação para criar as duas PRs Draft
+   (documental e experimental) e consultar logs de CI autenticados; sem extrair ou versionar
+   credenciais. Enquanto bloqueado, usar os arquivos locais em
+   `.workspace/logs/aud024c-architecture/pr-*.md`.
+3. **Decisões consolidadas (17 itens ativos):** G01–G11 e G13–G18 da matriz D1–D41; em particular
+   PR #1, AI Memory, identidade canônica, EGM/Antigravity, skills fora do lock, trusts, FTS5 sob
+   demanda, Serena opcional e `failureDetails`.
+4. **Integração controlada (somente após aprovação):** planejar em missão própria a incorporação
+   da documentação e dos módulos experimentais à `main`, com validação e CI; **não** executar
+   merge/squash/rebase/force-push nesta missão.
+5. **Não iniciar:** AUD-02.5, AUD-02.6, AUD-03, missões audiovisuais, instalações globais ou
+   alterações de produção/presets/HTMLs/credenciais. Itens anteriores preservados abaixo como
+   registro vigente remanescente.
+
 ## Fila vigente após AUD-02.4B-R1 (23/12/2026)
 
 1. **Revisão das entregas AUD-02.1 a AUD-02.4B-R1:** conferir os relatórios

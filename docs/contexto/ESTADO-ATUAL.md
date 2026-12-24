@@ -15,6 +15,19 @@ absolutas sobre merges e PRs envelhecem a cada integração.
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
 antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele registro.
 
+**Adendo AUD-02.4C (24/12/2026, `MS-ARCH-CONTEXT-2008`):** consolidação arquitetural concluída
+**na branch experimental** `experiment/aud-02-4b-context-pilot` (worktree `.workspace/worktrees/aud024b-pilot`),
+**não integrada à `main`** (`4c009a64`). Entregas:
+[AUD-02-4C-ARQUITETURA.md](../engenharia-contexto/AUD-02-4C-ARQUITETURA.md),
+[DECISOES-CONTEXTO.md](../engenharia-contexto/DECISOES-CONTEXTO.md) (D1–D41 → 20 itens) e
+[CTX-ADR-001-ENGENHARIA-CONTEXTO.md](../decisoes/CTX-ADR-001-ENGENHARIA-CONTEXTO.md)
+(`PROPOSTA_PARA_APROVACAO`). Resultados: FTS5 sob demanda com recall mediano 1,000 no mesmo
+corpus, recuperação de continuidade TIPO A + TIPO B cobrindo 100% dos obrigatórios em B05/B08/B11,
+tokens medidos com `tiktoken` local, concorrência S11/S12, regressão S21–S40, 4.100 consultas de
+estabilidade sem falha e portabilidade determinística em segundo ambiente limpo na mesma estação.
+PR Draft permanece bloqueada por ausência de cliente GitHub autenticado; nenhuma aprovação de
+arquitetura, merge, instalação permanente ou início de AUD-03.
+
 ## Situação vigente (23/12/2026, AUD-02.3)
 
 - **Missões:** o ciclo documental AUD-01 está **encerrado**: `AUD-01 (MS-DOC-1001)`,
@@ -132,7 +145,6 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
 - **Próxima ação segura:** o ciclo documental AUD-01 está encerrado (PR #82 integrada na
   `main` em `4c009a64`). As entregas da AUD-02.1 a AUD-02.4A estão na branch documental e a da AUD-02.4B/AUD-02.4B-R1 na branch `experiment/aud-02-4b-context-pilot` (worktree `.workspace/worktrees/aud024b-pilot`);
   branch `docs/aud-02-1-context-inventory`; conferir o estado da PR no Git (criação de PR
-  Draft bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.4B e sua correção AUD-02.4B-R1 foram concluídas; a AUD-02.4C está
-  apenas proposta (seção 26 do relatório da AUD-02.4B); não iniciar sem pedido explícito do titular. Não
+  Draft bloqueada nesta estação por ausência de `gh`/credencial). A AUD-02.4B, sua correção AUD-02.4B-R1 e a AUD-02.4C foram concluídas na branch experimental; a proposta arquitetural aguarda aprovação do titular e não autoriza integração automática. Não
   retomar MASTER 03A nem outra missão encerrada por registro histórico ou
   `execution-state.json` (registro operacional histórico).

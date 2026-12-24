@@ -1,6 +1,37 @@
 # Handoff: retomar o projeto
 
-## AUD-02.4B-R1 — handoff vigente (23/12/2026)
+## AUD-02.4C — handoff vigente (24/12/2026)
+
+- **Ler primeiro:** [docs/README.md](../README.md), [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),
+  [ESTADO-ATUAL.md](ESTADO-ATUAL.md), [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md),
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md),
+  [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19/Apêndice A e
+  [DECISOES-CONTEXTO.md](../engenharia-contexto/DECISOES-CONTEXTO.md). Seção anterior
+  (AUD-02.4B-R1) preservada abaixo como histórico.
+- **Base verificada:** `main`/`origin/main` @ `4c009a6401d2603ef3c2b832949571db3e004ac6`;
+  branch documental @ `6accc831` (não integrada); branch de trabalho
+  `experiment/aud-02-4b-context-pilot`, worktree `.workspace/worktrees/aud024b-pilot`.
+  Checkout principal em `fix/hf-first-06f5-audiovisual-recovery` @ `fd9d228d`, com 13 HTMLs e
+  `.abacusai/` intocados; worktree `hf06f5` com 11 HTMLs preservada.
+- **Entrega (MS-ARCH-CONTEXT-2008):** [AUD-02-4C-ARQUITETURA.md](../engenharia-contexto/AUD-02-4C-ARQUITETURA.md),
+  [DECISOES-CONTEXTO.md](../engenharia-contexto/DECISOES-CONTEXTO.md) e
+  [CTX-ADR-001-ENGENHARIA-CONTEXTO.md](../decisoes/CTX-ADR-001-ENGENHARIA-CONTEXTO.md)
+  (`PROPOSTA_PARA_APROVACAO`), além de `retrieval.py`, `continuity.py`, `profiles.py`,
+  `serena_strategy.py` e três módulos de teste. Evidências locais em
+  `.workspace/{benchmarks,logs,tmp,tools}/aud024c-architecture/` (não sincronizam).
+- **Resultado técnico:** arquitetura mínima = Git + docs canônicas + TIPO A determinístico +
+  FTS5/grep sob demanda + Serena opcional; FTS5 recall mediano 1,000 (antes 0,500) e F1 0,462
+  (antes 0,364) no mesmo corpus; B05/B08/B11 com 100% dos obrigatórios em TIPO A + TIPO B;
+  tokens `cl100k_base` medidos localmente; S11/S12 e S21–S40 aprovados; 4.100 consultas sem
+  falha; portabilidade 18/18 determinística em segundo ambiente limpo na mesma estação.
+- **Pendências do titular:** 17 decisões ativas (G01–G11, G13–G18), em especial via GitHub
+  autenticada (D10/D18/D23/D30), aprovação da ADR (D38/D41), FTS5/Serena (D36/D37) e
+  `failureDetails` (D39). PRs Draft não criadas sem cliente autenticado.
+- **Próxima ação segura:** revisar a ADR e a matriz D1–D41; decidir sobre integração controlada em
+  missão própria. **Não** fazer merge, push na `main`, instalar AI Memory/vetores/modelos,
+  alterar IDEs ou iniciar AUD-03.
+
+## AUD-02.4B-R1 — handoff histórico (23/12/2026)
 
 - **Ler primeiro:** [docs/README.md](../README.md),
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),

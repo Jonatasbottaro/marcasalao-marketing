@@ -5,7 +5,7 @@ com a entrega documental na branch `docs/aud-01-documentation-governance`, integ
 `main` pela **PR #82** (merge `4c009a64`, 22/12/2026). Inventário atualizado na AUD-02.1
 (+1 documento), na AUD-02.2 (+1 documento, 23/12/2026), na AUD-02.3 (+1 documento,
 23/12/2026), na AUD-02.3R (+1 documento, 23/12/2026) e na AUD-02.4A
-(+1 documento, 23/12/2026) na AUD-02.4B (+1 documento, 23/12/2026) e na AUD-02.4B-R1 (+1 documento, 23/12/2026). Política de manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Hub oficial:
+(+1 documento, 23/12/2026), na AUD-02.4B (+1 documento, 23/12/2026), na AUD-02.4B-R1 (+1 documento, 23/12/2026) e na AUD-02.4C (+3 documentos, 24/12/2026, branch experimental; n?o integrados ? main). Política de manutenção: [DOCUMENTACAO.md](DOCUMENTACAO.md). Hub oficial:
 [../README.md](../README.md). Continuidade:
 [../contexto/CONTINUIDADE-ENTRE-IDES.md](../contexto/CONTINUIDADE-ENTRE-IDES.md). Missões:
 [GESTAO-DE-MISSOES.md](GESTAO-DE-MISSOES.md).
@@ -32,8 +32,8 @@ nenhum documento foi movido ou apagado. Histórico dos mapas anteriores:
 | Classe | Qtd. | Definição |
 | --- | --- | --- |
 | `CANONICO` | 29 | Fonte de verdade vigente do assunto; prevalece sobre resumos. |
-| `COMPLEMENTAR` | 90 | Guia, template, registro editorial ou material de apoio que não contradiz a fonte canônica. |
-| `HISTORICO` | 208 | Registro datado de rodada/aceite/auditoria/decisão; preservado, não é estado vigente nem autorização. |
+| `COMPLEMENTAR` | 91 | Guia, template, registro editorial ou material de apoio que não contradiz a fonte canônica. |
+| `HISTORICO` | 209 | Registro datado de rodada/aceite/auditoria/decisão; preservado, não é estado vigente nem autorização. |
 | `DESATUALIZADO` | 2 | Descreve estado/plano superado; mantido no caminho com aviso e pendente de consolidação. |
 | `DUPLICADO` | 0 | Conteúdo idêntico a outro documento (hash SHA-256 igual); não é fonte independente. |
 | `CONFLITANTE` | 0 | Contradiz regra ou índice vigente; preservado sem edição, registrado como pendência. |
@@ -45,14 +45,14 @@ nenhum documento foi movido ou apagado. Histórico dos mapas anteriores:
 | Classe | Documentos |
 | --- | --- |
 | `CANONICO` | 29 |
-| `COMPLEMENTAR` | 90 |
-| `HISTORICO` | 208 |
+| `COMPLEMENTAR` | 91 |
+| `HISTORICO` | 209 |
 | `DESATUALIZADO` | 2 |
 | `DUPLICADO` | 0 |
 | `CONFLITANTE` | 0 |
 | `REFERENCIA_TECNICA` | 38 |
-| `PENDENTE_DE_REVISAO` | 8 |
-| **Total** | **375** |
+| `PENDENTE_DE_REVISAO` | 9 |
+| **Total** | **378** |
 
 Cobertura: 360 `.md` próprios herdados de `fd9d228d` (inclui 19 devlogs versionados em
 `.workspace/devlogs/`; sem eles, 341) + 3 criados na AUD-01 (`CONTINUIDADE-ENTRE-IDES.md`,
@@ -281,7 +281,7 @@ quando aplicável.
 | `contexto_projeto.md` | HISTORICO | Devlog acumulativo; alvo padrão de tools/devlog_sync.py (não mover). |
 | `contexto_projeto_6.md` | HISTORICO | Snapshot v6 pós-Etapa 13.1; números da base `642f570`. |
 | `docs/ARQUIVAMENTO-DE-CAMPANHAS.md` | COMPLEMENTAR | Procedimento de arquivamento de campanhas. |
-| `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-02.4B-R1; aponta protocolo de continuidade, missões e contagem vigente (375 documentos). |
+| `docs/INICIO-AQUI.md` | COMPLEMENTAR | Porta de entrada curta reconciliada na AUD-02.4B-R1; aponta protocolo de continuidade, missões e contagem vigente (378 documentos). |
 | `docs/README.md` | CANONICO | Hub oficial da documentação; links para AUD-02.1 a AUD-02.4B-R1 e contagem vigente do mapa (375 documentos), reconciliado na AUD-02.4B-R1. |
 | `docs/analytics-utm-playbook.md` | CANONICO | Playbook de analytics/UTM; consumidor de código depende do caminho (não mover). |
 | `docs/arquitetura-fabrica.md` | CANONICO | Arquitetura da fábrica; contagens na base indicada e trechos históricos sinalizados. |
@@ -526,3 +526,6 @@ quando aplicável.
 
 | `docs/engenharia-contexto/AUD-02-4B-PILOTO-E-BENCHMARKS.md` | HISTORICO | Relatório datado da AUD-02.4B (MS-PILOT-2006): piloto de recuperação de contexto com linha de base textual, índice SQLite FTS5, Serena e estratégia combinada; cenários B01–B12, testes S01–S20, estabilidade prolongada, precisão/recall, custo de contexto e recomendação arquitetural. |
 | `docs/engenharia-contexto/AUD-02-4B-R1-CORRECAO-CI.md` | HISTORICO | Relatório datado da AUD-02.4B-R1 (MS-PILOT-CI-2007): causa raiz da falha de CI do piloto (importação de teste sob o runner), correção, regressões permanentes, diagnóstico sanitizado no runner/release_check, revisão do indexador/Serena/métricas e prova de portabilidade. |
+| `docs/engenharia-contexto/AUD-02-4C-ARQUITETURA.md` | HISTORICO | Relat?rio central da AUD-02.4C (MS-ARCH-CONTEXT-2008, 24/12/2026): consolida??o das auditorias AUD-01 a AUD-02.4B-R1, revis?o D1?D41, benchmarks pareados, tokens medidos, concorr?ncia S11/S12, regress?o S21?S40, estabilidade, portabilidade e proposta arquitetural; branch experimental, n?o integrada ? main. |
+| `docs/engenharia-contexto/DECISOES-CONTEXTO.md` | COMPLEMENTAR | Matriz consolidada D1?D41 em 20 itens (17 decis?es ativas do titular + 3 ratifica??es), com classifica??es, evid?ncias, benef?cio/risco/custo/alternativa/aceite; recomenda??es t?cnicas sem aprova??o formal. |
+| `docs/decisoes/CTX-ADR-001-ENGENHARIA-CONTEXTO.md` | PENDENTE_DE_REVISAO | ADR proposta para a arquitetura de engenharia de contexto e continuidade entre IDEs; estado `PROPOSTA_PARA_APROVACAO`, aguarda delibera??o do titular e n?o autoriza integra??o autom?tica. |

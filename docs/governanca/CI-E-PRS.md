@@ -40,6 +40,15 @@ declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido pas
 | `python tools/workspace_doctor.py --check` | Saúde do checkout: FFmpeg, integridade SHA-256/FFprobe de `.workspace/archives`, worktrees, higiene de tmp | `--repair` é dry-run por padrão |
 | `python tools/release_audit.py --strict --json` | 8 domínios de prontidão | Domínio 8 sem bundles = `ok` (informativo) |
 
+**Pré-requisito local documentado (AUD-02.4C / D40, 24/12/2026):** as suítes amplas
+(`release_check.py --smoke-tests/--full-tests` e `run_tests.py --smoke/--fast` quando exercitam
+contratos que invocam a ponte TypeScript) exigem o build prévio da `platform`, conforme o
+procedimento oficial do CI (`npm ci && npm run build` em `platform/`, sem alterar lockfile).
+Sem esse build, a ausência de `platform/dist` deve ser comunicada como pré-requisito não
+atendido — não como defeito do código Python nem como aprovação por ausência de erro.
+Módulos unitários puros (incluindo `tools/tests/test_context_*.py` e `test_validate_docs.py`)
+executam sem build; o build **não** é imposto a testes que comprovadamente não dependem dele.
+
 ## 3. Padrão de Pull Requests
 
 1. **Toda mudança abre PR a partir de branch técnica isolada** (worktree em
