@@ -539,8 +539,11 @@ class SmokePartitionTest(unittest.TestCase):
         # AUD-02.4B (23/12/2026): test_context_pilot entrou leve (indexador FTS5 local,
         # fixtures sinteticas em .workspace/tmp, sem rede/servidor/IA), entao
         # fast 47->48 e smoke 43->44.
-        self.assertEqual(len(self.partition["fast"]), 48, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 44, "smoke deve ter 44 modulos")
+        # AUD-02.4C (24/12/2026): test_context_retrieval, test_context_concurrency e
+        # test_context_regression entraram leves (fixtures sinteticas em .workspace/tmp,
+        # sem rede/servidor/IA/render), entao fast 48->51 e smoke 44->47.
+        self.assertEqual(len(self.partition["fast"]), 51, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 47, "smoke deve ter 47 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))
