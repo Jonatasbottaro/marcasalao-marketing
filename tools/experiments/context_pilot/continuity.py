@@ -48,6 +48,7 @@ SECRET_RE = re.compile(r"(?i)(bearer\s+[A-Za-z0-9._\-]+|ghp_[A-Za-z0-9]+|api[_-]
 MISSION_ROW_RE = re.compile(r"^\|\s*\*\*(.+?)\*\*\s*\|\s*`([A-Z_]+)`\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$")
 STATUS_BLOCKED = {"ENCERRADA", "SUBSTITUIDA"}
 STATUS_NON_AUTHORIZING = {"RECOMENDADA", "BLOQUEADA", "VERIFICACAO_PARCIAL", "PARCIAL_LOCAL", "AUDITORIA_CONCLUIDA"}
+VALID_STATUSES = {"EM_EXECUCAO", "PARCIAL_LOCAL", "VERIFICACAO_PARCIAL", "AUDITORIA_CONCLUIDA", "ENCERRADA", "RECOMENDADA", "BLOQUEADA", "SUBSTITUIDA"}
 
 
 def _git(root: Path, *args: str) -> str:
@@ -115,6 +116,46 @@ def mission_registry(root: Path) -> dict[str, dict]:
     return out
 
 
+def _resolve_mission(registry: dict[str, dict], mission_id: str) -> dict:
+    """Resolve um identificador de missão de forma conservadora.
+
+    Regras:
+    - Correspondência exata vence sempre.
+    - Sem fallback automático por substring, prefixo ou busca aproximada.
+    - Quando há múltiplos candidatos por prefixo, retorna ambiguidade explícita
+      com lista limitada de candidatos, sem selecionar nenhum.
+    - Não autoriza operações por conta própria.
+    """
+    exact = registry.get(mission_id)
+    if exact is not None:
+        return {
+            "hit": exact,
+            "matched_id": mission_id,
+            "ambiguity": {"type": "exact", "requested": mission_id, "normalized": mission_id, "candidates": []},
+        }
+
+    # Candidatos por correspondência de prefixo (apenas para relatar ambiguidade,
+    # nunca para seleção automática).
+    candidates = [key for key in registry if key.startswith(mission_id)]
+    if candidates:
+        return {
+            "hit": None,
+            "matched_id": None,
+            "ambiguity": {
+                "type": "ambiguous",
+                "requested": mission_id,
+                "normalized": mission_id,
+                "candidates": sorted(candidates)[:10],
+            },
+        }
+
+    return {
+        "hit": None,
+        "matched_id": None,
+        "ambiguity": {"type": "unknown", "requested": mission_id, "normalized": mission_id, "candidates": []},
+    }
+
+
 def index_status(db_path: Path, current_sha: str | None = None) -> dict:
     """Compara metadados do índice com o SHA atual, sem abrir o banco para escrita."""
     db = Path(db_path)
@@ -164,27 +205,39 @@ def build_context(root: Path, mission_id: str | None = None, index_db: Path | No
 
     mission_status = "NAO_IDENTIFICADA"
     allowed: list[str] = []
+    ambiguity: dict = {"type": "none", "requested": mission_id, "normalized": mission_id, "candidates": []}
     if mission_id:
-        hit = registry.get(mission_id)
-        if hit is None:
-            # tentar casamento por código entre parênteses ou prefixo
-            for key, val in registry.items():
-                if mission_id in key or key.startswith(mission_id):
-                    hit = val
-                    mission_id = key
-                    break
-        if hit:
-            mission_status = hit["status"]
-            if mission_status in STATUS_BLOCKED:
-                allowed = []
-                warnings.append(f"missão {mission_id} está {mission_status}: não retomar sem nova autorização explícita")
-            elif mission_status in STATUS_NON_AUTHORIZING:
-                allowed = []
-                warnings.append(f"missão {mission_id} está {mission_status}: registro não constitui autorização de execução")
-            else:
-                allowed = ["confirmar escopo no pedido atual do titular antes de executar"]
+        normalized = (mission_id or "").strip()
+        # Normalizações seguras (não são busca aproximada): remove espaços,
+        # parênteses envolventes e normaliza caixa para o formato canônico.
+        normalized = normalized.strip("() ").strip().upper()
+        ambiguity["normalized"] = normalized
+        if not normalized:
+            ambiguity["type"] = "invalid"
+            warnings.append("identificador de missão vazio; não autorizar operação")
         else:
-            warnings.append(f"missão {mission_id} não encontrada no registro vigente; não inferir estado")
+            resolution = _resolve_mission(registry, normalized)
+            ambiguity = resolution["ambiguity"]
+            hit = resolution["hit"]
+            mission_id = resolution["matched_id"]
+            if hit is None:
+                if ambiguity["type"] == "ambiguous":
+                    cand = ", ".join(ambiguity["candidates"][:5])
+                    warnings.append(f"identificador de missão ambíguo '{normalized}' — candidatos: {cand}; não selecionar automaticamente")
+                elif ambiguity["type"] == "unknown":
+                    warnings.append(f"missão {normalized} não encontrada no registro vigente; não inferir estado")
+                elif ambiguity["type"] == "invalid":
+                    warnings.append(f"identificador de missão inválido '{normalized}'; não autorizar operação")
+            else:
+                mission_status = hit["status"]
+                if mission_status in STATUS_BLOCKED:
+                    allowed = []
+                    warnings.append(f"missão {mission_id} está {mission_status}: não retomar sem nova autorização explícita")
+                elif mission_status in STATUS_NON_AUTHORIZING:
+                    allowed = []
+                    warnings.append(f"missão {mission_id} está {mission_status}: registro não constitui autorização de execução")
+                else:
+                    allowed = ["confirmar escopo no pedido atual do titular antes de executar"]
 
     estado = _read_live_zone(root / "docs/contexto/ESTADO-ATUAL.md")
     handoff = _read_live_zone(root / "docs/contexto/HANDOFF.md")
@@ -240,6 +293,7 @@ def build_context(root: Path, mission_id: str | None = None, index_db: Path | No
         "officialSourceOfTruth": "Git + documentação canônica versionada",
         "missionRegistryCount": len(registry),
         "indexStatus": index_info,
+        "ambiguity": ambiguity,
     }
     return _sanitize(out)
 
