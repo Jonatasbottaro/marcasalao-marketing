@@ -1,5 +1,11 @@
 # Continuidade HF-004 para outra IDE
 
+> **Registro histórico (nota AUD-01, 22/12/2026).** Este documento descreve a retomada da
+> HF-004 em 28/11/2026 e foi preservado como histórico (`HISTORICO`). O protocolo vigente
+> para qualquer IDE/estação está em [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md);
+> o estado atual está no topo de [ESTADO-ATUAL.md](ESTADO-ATUAL.md). Este arquivo não é
+> instrução de retomada nem autorização.
+
 Documento mestre de retomada. **Escopo:** permitir que outra estação ou IDE continue a
 Operação HyperFrames (HF-001 → HF-004.2) sem depender da memória da sessão que o escreveu.
 Este arquivo **não** autoriza retomar comandos, publicar, agendar, fazer deploy, merge ou

@@ -2,9 +2,9 @@
  * Catalogo de presets comerciais (R4.2, Fase J — secao 14 da missao).
  *
  * Duas frentes, como nas fases F e I:
- *   - o checkout real deste repositorio, lido sem escrever, precisa listar exatamente a preset
- *     instalada em `presets/`, com os nove aspectos da secao 14 preenchidos a partir das fontes
- *     versionadas e nenhum nome futuro da secao 14.1 exposto;
+ *   - o checkout real deste repositorio, lido sem escrever, precisa listar exatamente o
+ *     inventario aprovado de presets instaladas em `presets/`, com os nove aspectos da secao 14
+ *     preenchidos a partir das fontes versionadas e nenhum nome futuro da secao 14.1 exposto;
  *   - definicoes sinteticas injetadas exercitam ordem, `latest`, cada codigo de falha e de aviso
  *     e a expansao prevista em 14.1 — acrescentar preset e acrescentar arquivo, sem tocar em
  *     uma linha de codigo.
@@ -36,16 +36,12 @@ import {
 } from '../src/preset-catalog.js'
 import { PRESET_INTEGRITY_SCHEMA_VERSION, PRESET_REGISTRY_KIND } from '../src/preset-integrity.js'
 import { validatePresetDefinition } from '../src/validate-preset.js'
+import { APPROVED_INSTALLED_PRESETS } from './preset-audit-expectations.js'
 
 const REPO_ROOT = path.resolve(process.cwd(), '..')
 const TEMP_ROOT = mkdtempSync(path.join(process.cwd(), 'dist', '.preset-catalog-tmp-'))
 
-const REAL_ID = 'pc-saas-product-showcase'
-const REAL_VERSION = '1.0.0'
-const REAL_DEFINITION_PATH = `${PRESET_CATALOG_DIRECTORY}/${REAL_ID}/${REAL_VERSION}.json`
 const REAL_TENANT = 'marca-salao'
-const REAL_PROJECT = `renderers/hyperframes/compositions/${REAL_TENANT}/${REAL_ID}`
-const REAL_CONTENT_SHA = '8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080'
 
 /** Nomes listados em 14.1 como expansao futura: nao podem aparecer no catalogo de hoje. */
 const FUTURE_NAMES = [
@@ -192,92 +188,129 @@ function realCatalog() {
 
 /* ---------------------------------------------------------------- checkout real (secao 14) */
 
-test('J.1: o checkout lista exatamente a preset com definicao versionada', () => {
+test('J.1: o checkout lista exatamente o inventario aprovado de presets', () => {
     const catalog = realCatalog()
 
     assert.equal(catalog.summary.directory, PRESET_CATALOG_DIRECTORY)
-    assert.equal(catalog.entries.length, 1, 'a R4.2 tem exatamente uma preset instalada')
-    assert.equal(catalog.summary.installedDefinitions, 1)
-    assert.equal(catalog.summary.distinctPresetIds, 1)
-    assert.equal(catalog.summary.registryEntries, 1)
+    assert.deepEqual(
+        catalog.entries.map((entry) => `${entry.presetId}@${entry.version}`),
+        APPROVED_INSTALLED_PRESETS.map((preset) => `${preset.presetId}@${preset.version}`),
+        'o catalogo real precisa listar exatamente o inventario aprovado, na ordem de id/semver',
+    )
+    assert.equal(catalog.summary.installedDefinitions, APPROVED_INSTALLED_PRESETS.length)
+    assert.equal(catalog.summary.distinctPresetIds, APPROVED_INSTALLED_PRESETS.length)
+    assert.equal(catalog.summary.registryEntries, APPROVED_INSTALLED_PRESETS.length)
 
-    const entry = entryOf(catalog)
-    assert.equal(entry.presetId, REAL_ID)
-    assert.equal(entry.version, REAL_VERSION)
-    assert.equal(entry.latest, true)
-    assert.equal(entry.definitionPath, REAL_DEFINITION_PATH)
-    assert.equal(entry.status, 'experimental')
-    assert.equal(entry.category, 'demonstracao-produto-saas')
-    assert.ok(entry.name.trim().length > 0)
-    assert.ok(entry.description.trim().length > 0)
+    for (const [index, expected] of APPROVED_INSTALLED_PRESETS.entries()) {
+        const entry = entryOf(catalog, index)
+        assert.equal(entry.presetId, expected.presetId)
+        assert.equal(entry.version, expected.version)
+        assert.equal(entry.latest, true)
+        assert.equal(entry.definitionPath, expected.definitionPath)
+        assert.equal(entry.status, expected.status)
+        assert.equal(entry.category, expected.category)
+        assert.ok(entry.name.trim().length > 0)
+        assert.ok(entry.description.trim().length > 0)
 
-    // Os nove aspectos da secao 14, cada um vindo da sua fonte.
-    assert.equal(entry.engine.renderer, 'hyperframes')
-    assert.equal(entry.engine.pinnedEngineVersion, PRESET_PINNED_ENGINE_VERSION)
-    assert.ok(entry.engine.capabilities.length > 0, 'motor: capacidades declaradas')
-    assert.ok(entry.structure.sceneCount > 0, 'estrutura: cenas')
-    assert.equal(entry.formats.length, 3, 'formatos: os tres perfis pinados da Fase G')
-    assert.ok(entry.formats.every((format) => format.resolved), 'todo formato do checkout resolve no catalogo de saida')
-    assert.ok(entry.formats.every((format) => format.width !== null && format.height !== null))
-    assert.equal(entry.fields.length, 23, 'campos configuraveis: os 23 da definicao')
-    assert.equal(entry.media.length, 5, 'midias: os cinco slots da definicao')
-    assert.equal(entry.preview.stillCapabilityDeclared, true, 'preview: capacidade declarada pela definicao')
-    assert.ok(codesOf(entry).length > 0, 'limitacoes: derivadas, nunca vazias no estado atual')
+        // Os nove aspectos da secao 14, cada um vindo da sua fonte.
+        assert.equal(entry.engine.renderer, 'hyperframes')
+        assert.equal(entry.engine.pinnedEngineVersion, PRESET_PINNED_ENGINE_VERSION)
+        assert.ok(entry.engine.capabilities.length > 0, 'motor: capacidades declaradas')
+        assert.equal(entry.structure.sceneCount, expected.sceneCount)
+        assert.equal(entry.structure.totalDurationMs, expected.totalDurationMs)
+        assert.deepEqual(entry.formats.map((format) => format.profileId), expected.profileIds)
+        assert.ok(entry.formats.every((format) => format.resolved), 'todo formato do checkout resolve no catalogo de saida')
+        assert.ok(entry.formats.every((format) => format.width !== null && format.height !== null))
+        assert.equal(entry.fields.length, expected.parameterCount)
+        assert.equal(entry.media.length, expected.mediaSlotCount)
+        assert.equal(entry.preview.stillCapabilityDeclared, true, 'preview: capacidade declarada pela definicao')
+        assert.equal(entry.preview.projectDirectoryPresent, true)
+        assert.equal(entry.preview.compositionEntryPresent, true)
+        assert.equal(entry.preview.compositionEntryPath, `${expected.project}/index.html`)
+        assert.equal(entry.integrity.templateSha256, expected.contentSha256)
+        assert.equal(entry.integrity.localDerivationSha256, expected.rawSha256)
+        assert.equal(entry.integrity.nativeProjectFileCount, expected.files)
+        assert.equal(entry.integrity.registeredIn, expected.registeredIn)
+        assert.equal(entry.integrity.evidence, expected.evidence)
+        assert.equal(entry.integrity.authorization, 'allowlisted')
+        assert.ok(!codesOf(entry).includes('TEMPLATE_NOT_ALLOWLISTED'))
+        assert.ok(codesOf(entry).length > 0, 'limitacoes: derivadas, nunca vazias no estado atual')
+    }
 })
 
 test('J.1: cada campo projeta a definicao, o registro e o guardrails, sem valor inventado', () => {
-    const parsed = validatePresetDefinition(JSON.parse(readFileSync(path.join(REPO_ROOT, ...REAL_DEFINITION_PATH.split('/')), 'utf8')))
-    assert.ok(parsed.ok, 'a definicao versionada precisa continuar valida')
-    if (!parsed.ok) throw new Error('unreachable')
-    const definition: PresetDefinition = parsed.preset
-
-    const registryEntry = (JSON.parse(readFileSync(path.join(REPO_ROOT, 'platform', 'registry', 'preset-templates.json'), 'utf8')) as {
-        entries: { presetId: string; contentSha256: string; rawSha256: string | null; files: number; registeredIn: string; evidence: string; engineVersion: string }[]
-    }).entries.find((candidate) => candidate.presetId === REAL_ID)
-    assert.ok(registryEntry, 'o registro da Fase I precisa ter a entrada do template')
+    const registryEntries = (JSON.parse(readFileSync(path.join(REPO_ROOT, 'platform', 'registry', 'preset-templates.json'), 'utf8')) as {
+        entries: {
+            presetId: string
+            presetVersion: string
+            tenant: string
+            project: string
+            contentSha256: string
+            rawSha256: string | null
+            files: number
+            registeredIn: string
+            evidence: string
+            engineVersion: string
+        }[]
+    }).entries
 
     const guardrails = JSON.parse(readFileSync(path.join(REPO_ROOT, 'tenants', REAL_TENANT, 'guardrails.json'), 'utf8')) as {
         hyperframes: { nativeProjectScope: string; nativeProjectSha256Allowlist: string[] }
     }
 
-    const entry = entryOf(realCatalog())
-    assert.equal(entry.name, definition.name)
-    assert.equal(entry.category, definition.category)
-    assert.equal(entry.status, definition.status)
-    assert.equal(entry.structure.sceneCount, definition.scenes.length)
-    assert.deepEqual(entry.structure.scenes.map((scene) => scene.id), definition.scenes.map((scene) => scene.id))
-    assert.equal(entry.structure.totalDurationMs, definition.scenes.reduce((total, scene) => total + scene.durationMs, 0))
-    assert.deepEqual(entry.structure.scenes.map((scene) => scene.durationMs), definition.scenes.map((scene) => scene.durationMs))
-    assert.equal(entry.fields.length, definition.parameters.length)
-    assert.deepEqual(entry.fields.map((field) => field.id), definition.parameters.map((parameter) => parameter.id))
-    assert.deepEqual(entry.media.map((slot) => slot.slotId), definition.mediaSlots.map((slot) => slot.id))
-    assert.deepEqual(entry.formats.map((format) => format.profileId), definition.compatibility.outputProfiles.map((profile) => profile.profileId))
+    const catalog = realCatalog()
+    for (const [index, expected] of APPROVED_INSTALLED_PRESETS.entries()) {
+        const parsed = validatePresetDefinition(JSON.parse(readFileSync(path.join(REPO_ROOT, ...expected.definitionPath.split('/')), 'utf8')))
+        assert.ok(parsed.ok, `${expected.definitionPath}: a definicao versionada precisa continuar valida`)
+        if (!parsed.ok) throw new Error('unreachable')
+        const definition: PresetDefinition = parsed.preset
 
-    assert.equal(entry.integrity.templateSha256, registryEntry.contentSha256)
-    assert.equal(entry.integrity.templateSha256, REAL_CONTENT_SHA)
-    assert.equal(entry.integrity.localDerivationSha256, registryEntry.rawSha256)
-    assert.equal(entry.integrity.nativeProjectFileCount, registryEntry.files)
-    assert.equal(entry.integrity.registeredIn, registryEntry.registeredIn)
-    assert.equal(entry.integrity.evidence, registryEntry.evidence)
-    assert.equal(entry.engine.registryEngineVersion, registryEntry.engineVersion)
+        const registryEntry = registryEntries.find((candidate) => candidate.presetId === expected.presetId && candidate.presetVersion === expected.version)
+        assert.ok(registryEntry, `o registro precisa ter a entrada de ${expected.presetId}@${expected.version}`)
 
-    assert.equal(entry.integrity.tenant, REAL_TENANT)
-    assert.equal(entry.integrity.project, REAL_PROJECT)
-    assert.equal(entry.integrity.nativeProjectScope, guardrails.hyperframes.nativeProjectScope)
-    assert.equal(guardrails.hyperframes.nativeProjectSha256Allowlist.includes(REAL_CONTENT_SHA), true, 'premissa HF-FIRST-02: hash revisado do preset esta allowlisted para a homologacao tecnica')
-    assert.equal(entry.integrity.authorization, 'allowlisted', 'o catalogo reporta a autorizacao vigente')
-    assert.ok(!codesOf(entry).includes('TEMPLATE_NOT_ALLOWLISTED'))
+        const entry = entryOf(catalog, index)
+        assert.equal(entry.presetId, definition.id)
+        assert.equal(entry.version, definition.version)
+        assert.equal(entry.name, definition.name)
+        assert.equal(entry.category, definition.category)
+        assert.equal(entry.status, definition.status)
+        assert.equal(entry.structure.sceneCount, definition.scenes.length)
+        assert.deepEqual(entry.structure.scenes.map((scene) => scene.id), definition.scenes.map((scene) => scene.id))
+        assert.equal(entry.structure.totalDurationMs, definition.scenes.reduce((total, scene) => total + scene.durationMs, 0))
+        assert.deepEqual(entry.structure.scenes.map((scene) => scene.durationMs), definition.scenes.map((scene) => scene.durationMs))
+        assert.equal(entry.fields.length, definition.parameters.length)
+        assert.deepEqual(entry.fields.map((field) => field.id), definition.parameters.map((parameter) => parameter.id))
+        assert.deepEqual(entry.media.map((slot) => slot.slotId), definition.mediaSlots.map((slot) => slot.id))
+        assert.deepEqual(entry.formats.map((format) => format.profileId), definition.compatibility.outputProfiles.map((profile) => profile.profileId))
 
-    assert.equal(entry.preview.projectDirectoryPresent, true, 'arvore sondada com leitura, nao presumida')
-    assert.equal(entry.preview.compositionEntryPresent, true)
-    assert.equal(entry.preview.compositionEntryPath, `${REAL_PROJECT}/index.html`)
-    assert.equal(entry.preview.pregeneratedStillPath, null, 'nenhum still de vitrine fica versionado no catalogo')
+        assert.equal(entry.integrity.templateSha256, registryEntry.contentSha256)
+        assert.equal(entry.integrity.templateSha256, expected.contentSha256)
+        assert.equal(entry.integrity.localDerivationSha256, registryEntry.rawSha256)
+        assert.equal(entry.integrity.nativeProjectFileCount, registryEntry.files)
+        assert.equal(entry.integrity.registeredIn, registryEntry.registeredIn)
+        assert.equal(entry.integrity.evidence, registryEntry.evidence)
+        assert.equal(entry.engine.registryEngineVersion, registryEntry.engineVersion)
+        assert.equal(registryEntry.tenant, REAL_TENANT)
+        assert.equal(registryEntry.project, expected.project)
+
+        assert.equal(entry.integrity.tenant, REAL_TENANT)
+        assert.equal(entry.integrity.project, expected.project)
+        assert.equal(entry.integrity.nativeProjectScope, guardrails.hyperframes.nativeProjectScope)
+        assert.equal(
+            guardrails.hyperframes.nativeProjectSha256Allowlist.includes(expected.contentSha256),
+            true,
+            `${expected.presetId}: hash registrado precisa estar no snapshot da allowlist do tenant`,
+        )
+        assert.equal(entry.integrity.authorization, 'allowlisted', 'o catalogo reporta a autorizacao vigente')
+        assert.ok(!codesOf(entry).includes('TEMPLATE_NOT_ALLOWLISTED'))
+        assert.equal(entry.preview.pregeneratedStillPath, null, 'nenhum still de vitrine fica versionado no catalogo')
+    }
 
     // Fase I pendencia 1: uma coluna de hash na saida humana, a derivacao so em maquina.
     const cliSource = readFileSync(path.join(process.cwd(), 'src', 'preset-catalog-cli.ts'), 'utf8')
     assert.match(cliSource, /integrity\.templateSha256/, 'a saida humana mostra a identidade estavel')
     assert.ok(!/console\.log\([^)]*localDerivationSha256/.test(cliSource), 'a derivacao local nao vira segunda coluna humana')
-    const json = JSON.stringify(realCatalog())
+    const json = JSON.stringify(catalog)
     assert.ok(json.includes('"localDerivationSha256"'), 'em --json a derivacao continua disponivel')
 })
 
@@ -296,7 +329,9 @@ test('J.1: nenhuma preset futura da secao 14.1 nem material de contrato de outra
 
 test('J.1: a fonte de verdade e a arvore rastreada, nao uma lista no codigo', () => {
     const source = readFileSync(path.join(process.cwd(), 'src', 'preset-catalog.ts'), 'utf8').toLowerCase()
-    assert.ok(!source.includes(REAL_ID), 'o modulo nao pode citar o id de nenhuma preset instalada')
+    for (const preset of APPROVED_INSTALLED_PRESETS) {
+        assert.ok(!source.includes(preset.presetId.toLowerCase()), `o modulo nao pode citar o id de preset instalada: ${preset.presetId}`)
+    }
     assert.ok(!source.includes('pc-agenda'), 'idem para a fixture de contrato')
     for (const name of FUTURE_NAMES) {
         assert.ok(!source.includes(name), `nome futuro fixado no codigo: ${name}`)

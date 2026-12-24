@@ -1,5 +1,13 @@
 # Backlog — HF-004
 
+> **Conferência AUD-01.1 (22/12/2026):** backlog datado da HF-004 (29/11/2026), com
+> atualizações até a HF-005.9 (30/11/2026); não é estado vigente nem autoriza retomada.
+> Este documento não reflete automaticamente as rodadas HF-FIRST posteriores. As aprovações
+> humanas (B04/B05/B06) e a decisão de licenças (B20) permanecem abertas. Estado atual:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md). Classificação:
+> `PENDENTE_DE_REVISAO` (P-09).
+
 **Data:** 29/11/2026. Itens são ordens de trabalho, não autorização automática de
 publicação, commit ou push. Prioridade P0 bloqueia liberação; P1 bloqueia robustez ou
 rastreabilidade; P2 é evolução opcional.

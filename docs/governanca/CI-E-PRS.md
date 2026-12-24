@@ -51,8 +51,8 @@ declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido pas
    evidências literais de verificação e handoff.
 3. **Documentação acompanha código no mesmo PR**: qualquer alteração de contrato, CLI,
    schema, workflow, contagem ou comando atualiza a fonte canônica correspondente
-   ([MAPA-DOCUMENTAL.md](MAPA-DOCUMENTAL.md) §1) e o `docs/contexto/ESTADO-ATUAL.md` quando o
-   estado técnico muda.
+   ([docs/README.md](../README.md) e [MAPA-DOCUMENTAL.md](MAPA-DOCUMENTAL.md) §19/Apêndice A)
+   e o `docs/contexto/ESTADO-ATUAL.md` quando o estado técnico muda.
 4. **CI verde no SHA do PR não substitui revisão humana** de regras editoriais e de
    autorização; e revisão humana não substitui os gates.
 5. **Merge somente com autorização do titular** para frentes que a exigem (produção de
@@ -143,8 +143,11 @@ declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido pas
   `permissions:` explícito (`contents: read` + `actions: write`) e `timeout-minutes: 15`. O gatilho
   continua só em `release` e em `.mp4` rastreado — que o gate de higiene proíbe —, então o "não
   dispara em push" é **intencional**, não lacuna; ver seção 1.
-- Não há verificação documental automatizada no CI (proposta em
-  [DOCUMENTACAO.md](DOCUMENTACAO.md) §6, pendente de decisão).
+- **Nota AUD-01/AUD-01.1 (22/12/2026):** existe o validador documental local somente leitura
+  `tools/validate_docs.py` ([DOCUMENTACAO.md](DOCUMENTACAO.md) §6), desacoplado na AUD-01.1
+  de PR/SHA/data/missão/contagem fixos e acompanhado pelos testes sintéticos em
+  `tools/tests/test_validate_docs.py`; executado manualmente, **não** há workflow de CI que
+  o execute (integração futura depende de decisão do titular).
 - `.workspace/devlogs/*.md` são **versionados de propósito** (consolidação via
   `tools/devlog_sync.py`), exceção documentada à regra de que `.workspace/` não sincroniza;
   o restante de `.workspace/` é ignorado por `.git/info/exclude`, local por estação.

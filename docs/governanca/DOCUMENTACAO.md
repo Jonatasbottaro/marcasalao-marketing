@@ -10,8 +10,11 @@ continua em [AGENTS.md](../../AGENTS.md); esta política trata apenas de documen
 | --- | --- | --- |
 | Regras de operação, autorização, armazenamento | `AGENTS.md` | resumos em `README.md`, `WORKFLOW.md`, `CLAUDE.md`, templates |
 | Comportamento executável | código + schemas + testes do commit consultado | guias e READMEs técnicos |
-| Estado técnico consolidado | `docs/contexto/ESTADO-ATUAL.md` | `contexto_projeto*.md`, devlogs, aceites |
-| Prioridades e aceite | `docs/contexto/PROXIMOS-PASSOS.md` | checklists operacionais |
+| Retomada entre IDEs e estações | `docs/contexto/CONTINUIDADE-ENTRE-IDES.md` | `docs/INICIO-AQUI.md`, entradas de IDE (`CLAUDE.md`, etc.) |
+| Estado técnico consolidado | `docs/contexto/ESTADO-ATUAL.md` (arquivo vigente; histórico em `ESTADO-ATUAL-HISTORICO.md`) | `contexto_projeto*.md`, devlogs, aceites |
+| Prioridades e aceite | `docs/contexto/PROXIMOS-PASSOS.md` (arquivo vigente; histórico em `PROXIMOS-PASSOS-HISTORICO.md`) | checklists operacionais |
+| Estados das missões | `docs/governanca/GESTAO-DE-MISSOES.md` | `docs/contexto/HANDOFF.md` e documentos de contexto |
+| Inventário documental | `docs/governanca/MAPA-DOCUMENTAL.md` (§19 e Apêndice A da AUD-01/AUD-01.1; histórico em `MAPA-DOCUMENTAL-HISTORICO.md`) | este documento |
 | Arquitetura da fábrica | `docs/arquitetura-fabrica.md` | `README.md` raiz, guia do titular |
 | Operação do Studio | `tools/produce/README.md` | `README.md` raiz |
 | Conteúdo editorial de campanha | documentos da própria campanha (`00-briefings/`, `02-hooks/`, `03-roteiros/`, `04-legendas/`) | nenhum resumo externo substitui o registro da campanha |
@@ -57,13 +60,20 @@ valor verificado, ou marca explicitamente a divergência como pendência.
    pendências, próxima ação segura).
 4. Conferir links relativos e contagens dos documentos tocados; conferir que nenhum caminho
    absoluto de máquina foi introduzido (usar `<RAIZ>` ou formulação estrutural).
-5. Não afirmar integração de PR/branch antes de verificá-la no Git (ancestralidade ou merge
+5. Rodar `python tools/validate_docs.py` (somente leitura), `python tools/tests/test_validate_docs.py`
+   e `git diff --check`.
+6. Não afirmar integração de PR/branch antes de verificá-la no Git (ancestralidade ou merge
    observado); referência local de `origin/main` pode estar desatualizada.
-6. Cumprir o handoff de armazenamento de `AGENTS.md`, incluindo a confirmação textual de
+7. Cumprir o handoff de armazenamento de `AGENTS.md`, incluindo a confirmação textual de
    contenção em `<RAIZ>`.
 
 ## 5. Histórico, duplicação e aposentadoria
 
+- **Classificação oficial:** todo `.md` próprio versionado tem classe no Apêndice A do
+  [MAPA-DOCUMENTAL.md](MAPA-DOCUMENTAL.md): `CANONICO`, `COMPLEMENTAR`, `HISTORICO`,
+  `DESATUALIZADO`, `DUPLICADO`, `CONFLITANTE`, `REFERENCIA_TECNICA` ou
+  `PENDENTE_DE_REVISAO`. Documento duvidoso não é apagado nem declarado canônico por
+  suposição: fica marcado como pendência.
 - **Não apagar** documentos históricos. Marcar como histórico no cabeçalho, indicar período
   / branch / commit a que se referem e apontar para a fonte vigente.
 - Resultados históricos (contagens de testes, runs de CI, aceites) permanecem com sua data
@@ -80,13 +90,57 @@ valor verificado, ou marca explicitamente a divergência como pendência.
   manifests de entrega) só mudam pelo seu gerador; editar à mão cria divergência de hash.
 - Bundles de terceiros em `.agents/` não são reorganizados por tarefas de documentação.
 
-## 6. Verificação documental contínua (proposta, não implementada)
+## 6. Verificação documental contínua (validador local AUD-01, desacoplado na AUD-01.1)
 
-Proposta para decisão futura do titular: um gate de CI somente leitura que verifique links
-relativos dos documentos próprios, ausência de caminhos de máquina e de segredos, e
-coerência das contagens publicadas (tenants, campanhas, módulos por faixa, gates, domínios,
-lentes) contra o código. **Nenhum script ou workflow foi criado nesta consolidação.**
-Enquanto não existir, a verificação é manual, conforme a seção 4.
+A AUD-01 (22/12/2026) implementou e a AUD-01.1 desacoplou o verificador **somente leitura**
+[`tools/validate_docs.py`](../../tools/validate_docs.py), executável por
+`python tools/validate_docs.py` (opcionalmente `--json` e `--root <caminho>`). Ele verifica
+regras permanentes, sem depender de número de PR, SHA, data, ID de missão, documento
+específico de auditoria ou contagem fixa:
+
+- links Markdown relativos de todos os documentos próprios versionados e referências
+  operacionais a arquivos com caminho (`caminho/arquivo`) nos documentos canônicos e pontos
+  de entrada, ignorando URLs externas, âncoras e bundles de terceiros (`.agents/`,
+  `node_modules/`); exemplos ilustrativos de guias complementares e páginas geradas ficam
+  fora dessa checagem de caminho, mas seus links Markdown continuam validados;
+- existência e conteúdo mínimo dos pontos de entrada obrigatórios (`AGENTS.md`, `CLAUDE.md`,
+  `README.md`, `WORKFLOW.md`, `docs/README.md`, `docs/INICIO-AQUI.md`,
+  `docs/contexto/{README,ESTADO-ATUAL,HANDOFF,PROXIMOS-PASSOS,CONTINUIDADE-ENTRE-IDES}.md`,
+  `docs/governanca/{DOCUMENTACAO,MAPA-DOCUMENTAL,GESTAO-DE-MISSOES,CI-E-PRS}.md`,
+  `docs/designs/{README,SITEMAP,GUIA-EGM}.md`) e referência ao protocolo de continuidade a
+  partir das entradas de IDE e hubs;
+- integridade do inventário: toda seção numerada do mapa é única, todas as classes
+  obrigatórias aparecem, as contagens da seção 19.2 batem com o Apêndice A e todo `.md`
+  próprio versionado aparece exatamente uma vez no Apêndice A com classe válida — divergência
+  entre inventário e arquivos reais (documento novo não inventariado ou linha para arquivo
+  inexistente) reprova;
+- ausência de autorreferência e de ciclo no grafo fonte → derivado declarado na seção 1 de
+  `DOCUMENTACAO.md`;
+- ausência de caminho absoluto de máquina nas zonas vivas dos pontos de entrada/estado
+  (`AGENTS.md` é isento por documentar exemplos históricos da própria regra), de segredos
+  óbvios nos documentos vivos e de retomada por `execution-state.json` (que não é aceito
+  como ponto de partida);
+- coerência do registro de missões de `GESTAO-DE-MISSOES.md` §3: estados válidos, sem linhas
+  duplicadas conflitantes e sem missão que não esteja `EM_EXECUCAO` sendo apresentada como
+  ativa/em execução nos documentos vivos. Novas missões, mudanças legítimas de estado, novos
+  PRs, novos SHAs e novas datas são aceitos sem alteração do validador;
+- isenção histórica por classe (`HISTORICO`, `DESATUALIZADO`, `CONFLITANTE`, `DUPLICADO`) ou
+  por um marcador genérico opcional `<!-- FIM-DO-ESTADO-VIGENTE -->` (qualquer comentário
+  HTML que contenha `FIM-DO-ESTADO-VIGENTE`); o marcador não é obrigatório e os arquivos
+  vivos atuais já contêm apenas a zona vigente.
+
+Os testes sintéticos em [`tools/tests/test_validate_docs.py`](../../tools/tests/test_validate_docs.py)
+cobrem dez cenários (documento vivo válido, documento obrigatório ausente, link quebrado,
+missão encerrada mostrada como ativa, referência histórica legítima, mudança legítima de
+missão, atualização legítima de SHA, PR novo após os existentes, documento novo
+inventariado e divergência inventário × arquivos reais). Rodar:
+`python tools/tests/test_validate_docs.py`.
+
+O validador **não** faz parte de workflow de CI (decisão futura do titular), **não**
+reproduz/executa render, suíte audiovisual ou chamada externa, e **não** grava hashes
+próprios nem altera arquivos. A verificação de formatação (`git diff --check`) continua
+obrigatória. Contagens publicadas (tenants, campanhas, módulos, gates) continuam conferidas
+manualmente contra o código na base indicada, conforme a seção 4.
 
 ## 7. Estações e sincronização
 

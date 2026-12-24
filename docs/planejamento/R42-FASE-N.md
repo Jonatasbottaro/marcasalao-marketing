@@ -1,5 +1,15 @@
 # R4.2 Fase N — homologação da reutilização
 
+> **Conferência AUD-01.1 (22/12/2026):** os artefatos N.1–N.3 citados (incluindo
+> `tools/ci_studio_preset_reuse_proof.py`) estão presentes na `main` (os commits
+> `af8fd7ce` e `e891f7be` são ancestrais de `origin/main`); N.4/N.5 não foram reverificados
+> nesta auditoria. A branch `feat/r42-presets-comerciais` não foi integrada como um todo e as
+> menções "sem PR, sem merge" valem para a data de escrita. Este documento é registro de
+> fase, não estado vigente nem autorização. Aderência integral ao código atual e a decisão
+> comercial sobre presets/allowlist seguem pendentes (P-09/P-10). Estado vigente:
+> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); missões:
+> [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+
 Registro da §18 da missão (`docs/planejamento/R42-MISSAO-presets-comerciais.md`, linhas
 1343–1440: N.1 cenário de referência, N.2 segunda instância independente, N.3 restrições do
 segundo cenário, N.4 teste operacional, N.5 testes negativos). Base: branch

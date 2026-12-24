@@ -99,9 +99,26 @@ class RunTestsPartitionTest(unittest.TestCase):
             "test_workspace_doctor_repair",
             "test_executive_summary",
             "test_run_tests",
+            "test_validate_docs",
         ):
             self.assertIn(name, run_tests.FAST_MODULES, f"{name} deveria estar em fast")
             self.assertNotIn(name, partition["render"])
+
+    def test_03b_validate_docs_esta_na_faixa_rapida(self) -> None:
+        # AUD-01.5: test_validate_docs (validador documental somente leitura,
+        # fixtures locais em .workspace/tmp, sem render/navegador/servidor/IA)
+        # pertence a fast e, por derivacao (nao e pesado), a smoke. Regressao do
+        # bloqueio da PR #82: modulo novo em tools/tests/ sem classificacao no
+        # runner central reprova o gate de release.
+        self.assertIn("test_validate_docs", run_tests.FAST_MODULES)
+        self.assertIn("test_validate_docs", run_tests.SMOKE_MODULES)
+        self.assertNotIn("test_validate_docs", run_tests.RENDER_MODULES)
+        self.assertNotIn("test_validate_docs", run_tests.HEAVY_CONTRACT_MODULES)
+        partition = run_tests.partition_modules(REPO_ROOT)
+        self.assertIn("test_validate_docs", partition["fast"])
+        self.assertIn("test_validate_docs", partition["smoke"])
+        self.assertNotIn("test_validate_docs", partition["render"])
+        self.assertNotIn("test_validate_docs", partition["unclassified"])
 
     def test_04_group_resolution_defaults_to_fast(self) -> None:
         self.assertEqual(run_tests.resolve_groups({}), ("fast",))
@@ -516,8 +533,11 @@ class SmokePartitionTest(unittest.TestCase):
         # HF-FIRST-06E (21/12/2026): test_studio_header_layout_06e entrou leve
         # (contrato CSS/marcacao estatico, sem navegador), entao fast 45->46 e
         # smoke 41->42.
-        self.assertEqual(len(self.partition["fast"]), 46, "fast deve manter os modulos classificados")
-        self.assertEqual(len(self.partition["smoke"]), 42, "smoke deve ter 42 modulos")
+        # AUD-01.5 (22/12/2026): test_validate_docs entrou leve (validador documental
+        # somente leitura, fixtures locais em .workspace/tmp, sem render/navegador/
+        # servidor/IA), entao fast 46->47 e smoke 42->43.
+        self.assertEqual(len(self.partition["fast"]), 47, "fast deve manter os modulos classificados")
+        self.assertEqual(len(self.partition["smoke"]), 43, "smoke deve ter 43 modulos")
 
     def test_32_resolve_groups_smoke(self) -> None:
         self.assertEqual(run_tests.resolve_groups({"smoke": True}), ("smoke",))

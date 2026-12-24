@@ -1,5 +1,11 @@
 # TEMPORAL-02 — validação de Composition v1 contra ProjectManifest
 
+> **Conferência AUD-01.1 (22/12/2026):** o PRD permanece registro de planejamento em
+> revisão; a existência de fatias específicas já integradas não aprova o PRD completo nem
+> autoriza nova fatia. Estado vigente: [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md);
+> missões e pendências: [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md).
+> Classificação no inventário: `PENDENTE_DE_REVISAO` (P-09/P-10).
+
 - Status: PRD em revisão
 - Implementação: não iniciada
 

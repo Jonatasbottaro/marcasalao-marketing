@@ -18,6 +18,12 @@ A partição é fechada: um modulo ``test_*.py`` novo e nao classificado reprova
 runner com erro de uso, em vez de cair silenciosamente em um grupo padrao.
 ``smoke`` e derivado de ``fast``, portanto nunca diverge da classificacao.
 
+Regra documental (AUD-01.5): sempre que uma missao adicionar um modulo em
+``tools/tests/``, classifique-o explicitamente em ``FAST_MODULES`` (unitario/contrato
+sem render) ou ``RENDER_MODULES`` (renderiza midia via FFmpeg) no runner central
+antes do push. Nao ha classificacao automatica: a revisao explicita e o mecanismo
+de seguranca que reprova modulos orfaos em vez de os executar silenciosamente.
+
 Blindagem de ``.workspace/archives/``: toda execucao — em qualquer faixa — roda
 dentro de ``archives_guard.ArchivesGuard``, que fotografa os SHA-256 dos masters
 antes do run e restaura qualquer arquivo alterado ao final. Assim, mesmo um
@@ -103,6 +109,7 @@ FAST_MODULES = (
     "test_tenant_hyperframes_ready",
     "test_utm_report_importer",
     "test_utm_simulator",
+    "test_validate_docs",
     "test_workspace_doctor",
     "test_workspace_doctor_repair",
 )
@@ -264,6 +271,9 @@ def run_tests(root: str = ".", groups: tuple[str, ...] = DEFAULT_GROUPS) -> dict
         raise RunTestsError(
             "modulos sem classificacao em FAST_MODULES/RENDER_MODULES: "
             + ", ".join(partition["unclassified"])
+            + ". Cadastre cada modulo em tools/run_tests.py: FAST_MODULES (unitario/"
+            "contrato, sem render via FFmpeg) ou RENDER_MODULES (renderiza midia). "
+            "smoke e derivado de fast; nao classifique o mesmo modulo nas duas listas."
         )
 
     started = time.perf_counter()

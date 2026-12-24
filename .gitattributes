@@ -49,6 +49,17 @@ renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/vendor/*
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.html text eol=lf
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.json text eol=lf
 renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase/**/*.txt text eol=lf
+# AUD-01.2: os presets V2 e V2 Compact registraram contentSha256/rawSha256 sobre o GSAP em CRLF
+# (como o checkout Windows original) e HTML em LF. O blob versionado do GSAP e LF; `eol=crlf`
+# fixa o checkout CRLF em qualquer estacao, sem alterar o blob nem o hash de conteudo.
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2/vendor/*.js text eol=crlf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2/**/*.html text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2/**/*.json text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2/**/*.txt text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact/vendor/*.js text eol=crlf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact/**/*.html text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact/**/*.json text eol=lf
+renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact/**/*.txt text eol=lf
 
 # R4.2 Fase I: o registro de templates e a identidade canonica das presets lida em qualquer estacao; LF incondicional fixa os bytes do arquivo.
 platform/registry/*.json text eol=lf
