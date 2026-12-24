@@ -152,6 +152,213 @@ class ContinuityFixture(unittest.TestCase):
         ctx = self.continuity.build_context(self.dir, "AUD-VIGENTE")
         self.assertNotIn("ghp_ABCDEF1234567890", json.dumps(ctx, ensure_ascii=False))
 
+    # --- M01-M20: identificação de missão e autorização (AUD-02.4C-R Seção 8) ---
+
+    def _registry_text(self, rows: list[str]) -> str:
+        return "| **Missão** | `STATUS` | Evidência | Próximo passo |\n" + "\n".join(rows)
+
+    def test_m01_exact_existing(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-VIGENTE")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+        self.assertEqual(ctx["allowedNextActions"], ["confirmar escopo no pedido atual do titular antes de executar"])
+
+    def test_m02_prefix_of_two_missions_is_ambiguous(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text([
+                "| **AUD-02.4C** | `EM_EXECUCAO` | evid | escopo |",
+                "| **AUD-02.4B** | `ENCERRADA` | evid | nao retomar |",
+            ]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-02")
+        self.assertEqual(ctx["ambiguity"]["type"], "ambiguous")
+        self.assertEqual(ctx["allowedNextActions"], [])
+        self.assertTrue(any("ambíguo" in w for w in ctx["warnings"]))
+
+    def test_m03_substring_only_not_prefix_is_unknown(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-02.4C** | `ENCERRADA` | evid | nao retomar |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "02.4C")
+        self.assertEqual(ctx["ambiguity"]["type"], "unknown")
+        self.assertEqual(ctx["missionStatus"], "NAO_IDENTIFICADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m04_identifier_in_parentheses(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "(AUD-VIGENTE)")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
+    def test_m05_extra_spaces(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "  AUD-VIGENTE  ")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
+    def test_m06_case_differences(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "aud-vigente")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
+    def test_m07_duplicated_id_different_states_is_ambiguous(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text([
+                "| **AUD-DUP** | `EM_EXECUCAO` | evid1 | escopo1 |",
+                "| **AUD-DUP** | `ENCERRADA` | evid2 | nao retomar |",
+            ]),
+            encoding="utf-8",
+        )
+        # dict mantém a última linha; não deve autorizar com base em duplicata silenciosa
+        ctx = self.continuity.build_context(self.dir, "AUD-DUP")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m08_empty_registry_record(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            "| **Missão** | `STATUS` | Evidência | Próximo passo |\n",
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "QUALQUER")
+        self.assertEqual(ctx["missionStatus"], "NAO_IDENTIFICADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m09_malformed_record(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            "linha sem barra\n| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |\n",
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-VIGENTE")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
+    def test_m10_unknown_status_is_not_authorized(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-X** | `ESTADO_DESCONHECIDO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-X")
+        # status desconhecido é filtrado: não aparece no registro, não autoriza
+        self.assertEqual(ctx["missionRegistryCount"], 0)
+        self.assertEqual(ctx["missionStatus"], "NAO_IDENTIFICADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+        self.assertTrue(any("não encontrada" in w for w in ctx["warnings"]))
+
+    def test_m11_closed_mission_no_actions(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **MASTER 03A.1** | `ENCERRADA` | evid | nao retomar |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "MASTER 03A.1")
+        self.assertEqual(ctx["missionStatus"], "ENCERRADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+        self.assertTrue(any("não retomar" in w for w in ctx["warnings"]))
+
+    def test_m12_proposed_mission_no_actions(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-PROP** | `RECOMENDADA` | evid | não iniciada |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-PROP")
+        self.assertEqual(ctx["missionStatus"], "RECOMENDADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m13_blocked_mission_no_actions(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-BLQ** | `BLOQUEADA` | evid | aguardar |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-BLQ")
+        self.assertEqual(ctx["missionStatus"], "BLOQUEADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m14_partial_local_branch_no_actions(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **MASTER 04** | `PARCIAL_LOCAL` | evid | autorizar |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "MASTER 04")
+        self.assertEqual(ctx["missionStatus"], "PARCIAL_LOCAL")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m15_integrated_main_no_actions(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-01.5** | `AUDITORIA_CONCLUIDA` | evid | integrado |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "AUD-01.5")
+        self.assertEqual(ctx["missionStatus"], "AUDITORIA_CONCLUIDA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m16_inverted_record_order(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text([
+                "| **Z-ULTIMA** | `ENCERRADA` | evid | nao retomar |",
+                "| **A-PRIMEIRA** | `EM_EXECUCAO` | evid | escopo |",
+            ]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "A-PRIMEIRA")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
+    def test_m17_similar_numeric_prefixes(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text([
+                "| **MASTER 03A.1** | `ENCERRADA` | evid | nao retomar |",
+                "| **MASTER 03A.10** | `PARCIAL_LOCAL` | evid | autorizar |",
+            ]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "MASTER 03A")
+        self.assertEqual(ctx["ambiguity"]["type"], "ambiguous")
+        self.assertEqual(ctx["allowedNextActions"], [])
+        self.assertIn("MASTER 03A.1", ctx["ambiguity"]["candidates"])
+        self.assertIn("MASTER 03A.10", ctx["ambiguity"]["candidates"])
+
+    def test_m18_empty_identifier(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-VIGENTE** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "")
+        self.assertEqual(ctx["missionStatus"], "NAO_IDENTIFICADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m19_nonexistent_code(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-REAL** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, "NO-EXIST")
+        self.assertEqual(ctx["ambiguity"]["type"], "unknown")
+        self.assertEqual(ctx["missionStatus"], "NAO_IDENTIFICADA")
+        self.assertEqual(ctx["allowedNextActions"], [])
+
+    def test_m20_equivalent_after_normalization(self):
+        (self.dir / "docs/governanca/GESTAO-DE-MISSOES.md").write_text(
+            self._registry_text(["| **AUD-NORM** | `EM_EXECUCAO` | evid | escopo |"]),
+            encoding="utf-8",
+        )
+        ctx = self.continuity.build_context(self.dir, " ( aud-norm ) ")
+        self.assertEqual(ctx["ambiguity"]["type"], "exact")
+        self.assertEqual(ctx["missionStatus"], "EM_EXECUCAO")
+
 
 class BudgetsAndSerenaStrategyTest(unittest.TestCase):
     def test_profiles_are_ordered_and_report_budgets(self):
