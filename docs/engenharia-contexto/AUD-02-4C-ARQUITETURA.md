@@ -417,24 +417,38 @@ Executados na worktree do piloto com `TEMP`/`TMP`/`TMPDIR`/`PYTHONPYCACHEPREFIX`
 `tools.tests.test_context_regression`, `python -B tools/run_tests.py --smoke --json` e
 `--fast --json`, `git diff --check`, varredura de segredos e verificação de encoding.
 Classificação: 3 novos módulos adicionados a `FAST_MODULES` → **51 fast / 47 smoke**, derivados
-sem duplicidade nem módulo órfão, conforme `test_run_tests.py:498-543`. Resultados exatos e
-contagens de smoke/fast: ver §30/ registro de validação ao final desta branch.
+sem duplicidade nem módulo órfão, conforme `test_run_tests.py:498-543`. Resultados (evidências em
+`.workspace/logs/aud024c-architecture/{smoke,fast}.json`):
+`validate_docs.py` **24/24 PASS**; 122 testes dirigidos **OK**; `--smoke` **717 testes, 714
+aprovados, 0 falhas, 0 erros, 3 skips pré-existentes** (532,37 s); `--fast` **786 testes, 783
+aprovados, 0 falhas, 0 erros, 3 skips pré-existentes** (1.690,34 s); `git diff --check` sem
+erros de whitespace (apenas avisos de normalização EOL conforme `.gitattributes`); varredura de
+segredos e encoding UTF-8 dos 20 arquivos alterados/criados **PASS**. Os 3 skips são os mesmos
+registrados na AUD-02.4B-R1 (679/748 → 717/786 com +38 casos), não foram criados para ocultar
+falhas.
 
 ## 30. Commits e push
 
-Commits organizados por responsabilidade (testes pareados, recuperação/continuidade, concorrência
-e regressão, documentação consolidada), sem `git add` indiscriminado e sem bancos/dependências/
-logs privados/credenciais/evidências audiovisuais. SHA final e confirmação remota: ver
-`.workspace/logs/aud024c-architecture/final-state.json` (atualizado antes do encerramento).
+Commits organizados por responsabilidade, sem `git add` indiscriminado e sem bancos,
+dependências, logs privados, credenciais ou evidências audiovisuais:
+1. `5d406c47` — `feat(context): add progressive retrieval and deterministic continuity selection` (4 módulos).
+2. `2bd0f988` — `test(context): add paired regression, concurrency and retrieval tests` (5 arquivos).
+3. `32c42a3f` — `docs(context): consolidate D1-D41 and propose architecture for AUD-02.4C` (11 arquivos).
+4. Commit final de registro das validações `--smoke`/`--fast` e do acompanhamento do CI.
+
+**SHA final local = remoto** e run IDs do CI: conferidos em
+`.workspace/logs/aud024c-architecture/final-state.json` (evidência local, fora do Git).
 **Nenhum commit na `main`.**
 
 ## 31. CI
 
-Monitoramento do SHA exato enviado, distinguindo evento `push` de `pull_request`. O CI anterior
-`ad1fa123` (run `51444703051`) foi **verde em Ubuntu e Windows**. O CI do SHA final desta missão
-e seus run/job IDs são registrados em `.workspace/logs/aud024c-architecture/final-state.json`
-após o push; falhas, se houver, serão diagnosticadas pelo passo real e `failureDetails`, sem
-reruns cegos.
+Evento `push` (não há PR, portanto não há checks `pull_request`); workflow
+`Validar render local de prova`, matriz `ubuntu-latest · render real` e `windows-latest · render real`.
+O CI anterior `ad1fa123` (run `51444703051`) foi **verde em Ubuntu e Windows**. O run do SHA
+intermediário `32c42a3f` foi `51608940476` (jobs `159516056960` e `159516057400`); o run do SHA
+final, seu status, passos e duração são registrados em `final-state.json` e
+`ci-timeline.json` (linha do tempo por API pública). Logs completos exigem autenticação.
+Se houver falha, o diagnóstico usará o passo real e `failureDetails`, sem reruns cegos.
 
 ## 32. PRs
 
