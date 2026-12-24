@@ -40,7 +40,7 @@
 
         </style>
         <header class="s-header" id="s1-abertura-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s1-abertura-stage" class="s-stage">
@@ -68,5 +68,65 @@
         </script>
       </div>
     </template>
-  </body>
+  
+        <script>
+          (function() {
+            // Substituir variáveis de texto (data-var-text) pelos valores definidos
+            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            var varsMap = {};
+            vars.forEach(function(v) {
+              varsMap[v.id] = v.default;
+            });
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            // Substituir variáveis de src (data-var-src)
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        </body>
 </html>

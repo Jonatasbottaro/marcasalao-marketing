@@ -18,13 +18,23 @@
           .s4-cta {{ position: absolute; left: 120px; top: 500px; font-size: 36px; font-weight: 700; color: #F5C107; }}
           .s4-dominio {{ position: absolute; left: 120px; top: 580px; font-size: 28px; color: #F5F7FA; }}
 
+        
+  :root {
+    --bg: #121620;
+    --surface: #222C40;
+    --primary: #F5C107;
+    --secondary: #4F8CFF;
+    --text: #F5F7FA;
+    --muted: #B4C0D2;
+    --faint: #8E9DB4;
+  }
         </style>
         <header class="s-header" id="s4-cta-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s4-cta-stage" class="s-stage">
-          <div class="s4-marca" id="s4-marca" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="marca-exibicao">Marca Sal�o</div>
+          <div class="s4-marca" id="s4-marca" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="marca-exibicao">Marca Salão</div>
           <div class="s4-cta" id="s4-cta" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="cta-encerramento">Conheça o sistema</div>
           <div class="s4-dominio" id="s4-dominio" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="dominio">marcasalao.com.br</div>
 </div>
@@ -33,5 +43,65 @@
         </script>
       </div>
     </template>
-  </body>
+  
+        <script>
+          (function() {
+            // Substituir variáveis de texto (data-var-text) pelos valores definidos
+            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            var varsMap = {};
+            vars.forEach(function(v) {
+              varsMap[v.id] = v.default;
+            });
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            // Substituir variáveis de src (data-var-src)
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        </body>
 </html>

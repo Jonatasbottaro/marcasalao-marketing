@@ -17,9 +17,19 @@
           .s-agenda { position: absolute; left: 60px; top: 420px; width: 960px; }
           .s-agenda svg { overflow: visible; }
           .s-agenda-note { position: absolute; left: 120px; top: 1020px; color: #B4C0D2; font-size: 28px; }
+        
+  :root {
+    --bg: #121620;
+    --surface: #222C40;
+    --primary: #F5C107;
+    --secondary: #4F8CFF;
+    --text: #F5F7FA;
+    --muted: #B4C0D2;
+    --faint: #8E9DB4;
+  }
         </style>
         <header class="s-header" id="s2-agenda-problema-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s2-agenda-problema-stage" class="s-stage">
@@ -39,5 +49,65 @@
         </script>
       </div>
     </template>
-  </body>
+  
+        <script>
+          (function() {
+            // Substituir variáveis de texto (data-var-text) pelos valores definidos
+            var vars = [{"id":"agenda-problema-titulo","type":"string","role":"content","label":"Titulo da agenda problema","default":"HORÁRIOS ESPALHADOS","maxLength":26},{"id":"agenda-problema-nota","type":"string","role":"content","label":"Nota da agenda problema","default":"Tela ilustrativa: horários fora de ordem e sem confirmação. Sem dados reais.","maxLength":60}];
+            var varsMap = {};
+            vars.forEach(function(v) {
+              varsMap[v.id] = v.default;
+            });
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            // Substituir variáveis de src (data-var-src)
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"agenda-problema-titulo","type":"string","role":"content","label":"Titulo da agenda problema","default":"HORÁRIOS ESPALHADOS","maxLength":26},{"id":"agenda-problema-nota","type":"string","role":"content","label":"Nota da agenda problema","default":"Tela ilustrativa: horários fora de ordem e sem confirmação. Sem dados reais.","maxLength":60}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"agenda-problema-titulo","type":"string","role":"content","label":"Titulo da agenda problema","default":"HORÁRIOS ESPALHADOS","maxLength":26},{"id":"agenda-problema-nota","type":"string","role":"content","label":"Nota da agenda problema","default":"Tela ilustrativa: horários fora de ordem e sem confirmação. Sem dados reais.","maxLength":60}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        </body>
 </html>

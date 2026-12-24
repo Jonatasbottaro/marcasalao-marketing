@@ -18,14 +18,24 @@
           .s1-titulo {{ position: absolute; left: 120px; top: 380px; font-size: 56px; font-weight: 700; line-height: 1.1; }}
           .s1-horario {{ position: absolute; left: 120px; top: 500px; font-size: 30px; font-weight: 700; color: #4F8CFF; background: rgba(79,140,255,0.15); padding: 12px 24px; border-radius: 12px; }}
 
+        
+  :root {
+    --bg: #121620;
+    --surface: #222C40;
+    --primary: #F5C107;
+    --secondary: #4F8CFF;
+    --text: #F5F7FA;
+    --muted: #B4C0D2;
+    --faint: #8E9DB4;
+  }
         </style>
         <header class="s-header" id="s1-impacto-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s1-impacto-stage" class="s-stage">
-          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-kicker">QUAL E O SEU PROXIMO ATENDIMENTO?</div>
-          <div class="s1-titulo" id="s1-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-titulo">Seu proximo cliente ja esta esperando.</div>
+          <div class="s1-kicker" id="s1-kicker" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-kicker">QUAL É O SEU PRÓXIMO ATENDIMENTO?</div>
+          <div class="s1-titulo" id="s1-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-titulo">Seu próximo cliente já está esperando.</div>
           <div class="s1-horario" id="s1-horario" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="impacto-horario">10:30 - Coloração</div>
 </div>
         <script>
@@ -33,5 +43,65 @@
         </script>
       </div>
     </template>
-  </body>
+  
+        <script>
+          (function() {
+            // Substituir variáveis de texto (data-var-text) pelos valores definidos
+            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            var varsMap = {};
+            vars.forEach(function(v) {
+              varsMap[v.id] = v.default;
+            });
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            // Substituir variáveis de src (data-var-src)
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        </body>
 </html>

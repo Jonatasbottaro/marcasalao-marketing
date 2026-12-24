@@ -19,13 +19,23 @@
           .s3-rotulo {{ color: #B4C0D2; font-size: 24px; margin-bottom: 10px; }}
           .s3-valor {{ color: #F5C107; font-size: 48px; font-weight: 700; }}
 
+        
+  :root {
+    --bg: #121620;
+    --surface: #222C40;
+    --primary: #F5C107;
+    --secondary: #4F8CFF;
+    --text: #F5F7FA;
+    --muted: #B4C0D2;
+    --faint: #8E9DB4;
+  }
         </style>
         <header class="s-header" id="s3-beneficio-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s3-beneficio-stage" class="s-stage">
-          <div class="s3-titulo" id="s3-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="beneficio-titulo">Organize seus horarios em um so lugar.</div>
+          <div class="s3-titulo" id="s3-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="beneficio-titulo">Organize seus horários em um só lugar.</div>
           <div class="s3-card" id="s3-card" data-layout-allow-safe-zone data-layout-allow-overflow>
             <div class="s3-rotulo" id="s3-rotulo" data-var-text="beneficio-rotulo">Agenda unificada</div>
             <div class="s3-valor" id="s3-valor" data-var-text="beneficio-valor">100% controle</div>
@@ -36,5 +46,65 @@
         </script>
       </div>
     </template>
-  </body>
+  
+        <script>
+          (function() {
+            // Substituir variáveis de texto (data-var-text) pelos valores definidos
+            var vars = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            var varsMap = {};
+            vars.forEach(function(v) {
+              varsMap[v.id] = v.default;
+            });
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            // Substituir variáveis de src (data-var-src)
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        
+        <script>
+          (function() {
+            var varsMap = [{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}];
+            document.querySelectorAll('[data-var-text]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-text');
+              if (varsMap[varId]) {
+                el.textContent = varsMap[varId];
+              }
+            });
+            document.querySelectorAll('[data-var-src]').forEach(function(el) {
+              var varId = el.getAttribute('data-var-src');
+              if (varsMap[varId]) {
+                el.src = varsMap[varId];
+              }
+            });
+          })();
+        </script>
+        </body>
 </html>
