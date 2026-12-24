@@ -32,8 +32,9 @@
   não integrada; AI Memory não instalado; EGM não é memória.
 - **Ambiente experimental preservado:** `.workspace/tools/aud024b-pilot/` (uv, Python 3.13,
   Serena e caches), a worktree do piloto, o índice FTS5 e os benchmarks. Nada foi removido.
-- **Pendências:** PR Draft bloqueada (sem cliente GitHub autenticado); CI do SHA final deve ser
-  conferido no GitHub Actions; decisões D1–D11, D12–D19, D20–D26, D27–D34, D35–D38 e D39–D41;
+- **Pendências:** PR Draft bloqueada (sem cliente GitHub autenticado); CI do SHA final
+  `ad1fa123` **verde** nos dois jobs (run `51444703051`, evento `push`); decisões D1–D11,
+  D12–D19, D20–D26, D27–D34, D35–D38 e D39–D41;
   concorrência real (S11/S12); contagem real de tokens; plugin EGM do Antigravity; trusts das
   IDEs; Postiz por canal; HTMLs não consolidados; F2/G2/H; defeitos audiovisuais de F/G.
 - **Validações executadas:** `validate_docs.py` (PASS 24), `test_validate_docs` (OK),

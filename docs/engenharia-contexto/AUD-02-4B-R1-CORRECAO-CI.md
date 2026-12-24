@@ -213,7 +213,7 @@ Executada em dois ambientes: (1) worktree do piloto, com ambiente já existente;
 | C09 Diretório temporário isolado | **PASS** (11,49 s) | **PASS** (10,10 s) | `TEMP`/`TMP` próprios |
 | C10 Smoke pelo runner | **PASS** (679 testes, 676 aprovados, 3 skips, 419 s) | NÃO_EXECUTADO | exige build da platform; feito no ambiente do piloto |
 | C11 Fast pelo runner | **PASS** (748 testes, 745 aprovados, 3 skips, 1.346,5 s) | NÃO_EXECUTADO | idem |
-| C12 Ubuntu e Windows no GitHub Actions | **EM ACOMPANHAMENTO** | — | depende do push do SHA final |
+| C12 Ubuntu e Windows no GitHub Actions | **PASS** | — | run `51444703051`, ambos `success` (Ubuntu 22:34:55Z; Windows 22:45:14Z de 23/12/2026) |
 
 - O tempo de indexação do corpus completo variou entre 261,46 s (AUD-02.4B) e 70,42 s (reconstrução R1), ambos reais; a diferença é ambiental (cache de disco/CPU), não uma correção de medida.
 - Evidências: `.workspace/logs/aud024b-r1/portability.json` e `clean-proof.json`.
@@ -236,9 +236,9 @@ O smoke/fast foram executados após `npm ci` e `npm run build` na platform, o pr
 ## 17. CI
 
 - **SHA anterior (`4a18386d`):** run `51430803003`, ambos os jobs `failure` no Step 11 (`release_check.py`), por `_FailedTest` de `test_context_pilot`.
-- **SHA final:** run identificado após o push desta correção; resultado registrado no handoff da resposta final e em `.workspace/logs/aud024b-r1/ci-final-status.json`.
-- **Distinção:** evento `push` (este caso; não há PR). Não há checks `pull_request` enquanto a PR Draft não existir.
-- **Nenhuma aprovação é declarada antes do verde nos dois jobs.**
+- **SHA final (`ad1fa123`):** run `51444703051`, evento `push` — `ubuntu-latest · render real` **success** (21:41:29Z → 22:34:55Z) e `windows-latest · render real` **success** (21:41:26Z → 22:45:14Z). O `release_check.py` (Step 11) executou a suíte fast sem a falha anterior; nenhum gate foi desativado.
+- **Distinção:** evento `push` (não há PR, portanto não há checks `pull_request`).
+- **Evidência local:** `.workspace/logs/aud024b-r1/ci-final-status.json` e `github-state-final.json` (não versionados).
 
 ## 18. Limitações
 
@@ -270,7 +270,7 @@ O smoke/fast foram executados após `npm ci` e `npm run build` na platform, o pr
 - **Regressões:** permanentes, incluindo a reprodução exata do `sys.path` do worker.
 - **Diagnóstico:** melhorado de forma aditiva e sanitizada, com propagação ao `release_check`.
 - **Validações locais:** validador documental, testes dirigidos, smoke e fast aprovados.
-- **CI:** acompanhado no SHA final; o parecer técnico integral fica condicionado ao verde em Ubuntu e Windows, conforme os critérios de aceite da missão.
+- **CI:** **verde nos dois jobs** no SHA final `ad1fa123` (run `51444703051`, evento `push`), com o mesmo mecanismo que reproduziu a falha anterior.
 - **PR:** bloqueada por autenticação, registrada separadamente do resultado técnico.
 
 MS-PILOT-CI-2007 — AUD-02.4B-R1 ENCERRADA
