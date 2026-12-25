@@ -3,7 +3,7 @@ name: Validar motor HyperFrames
 # Gate HyperFrames da HF-001 (F14): pull_request para a revisao formal e
 # workflow_dispatch para execucao manual. O gate nao publica, nao faz deploy,
 # nao usa segredos e nao toca servicos pagos: render local com o runtime pinado
-# 0.9.103. A matriz Windows/Ubuntu valida o mesmo HEAD; a concorrencia cancela
+# 0.10.70. A matriz Windows/Ubuntu valida o mesmo HEAD; a concorrencia cancela
 # execucoes superadas do mesmo PR.
 
 on:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   hyperframes:
-    name: ${{ matrix.os }} · HyperFrames 0.9.103
+    name: ${{ matrix.os }} · HyperFrames 0.10.70
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -62,7 +62,7 @@ jobs:
           node --version
           python --version
 
-      - name: Instalar runtime pinado (0.9.103)
+      - name: Instalar runtime pinado (0.10.70)
         working-directory: renderers/hyperframes
         run: |
           npm ci

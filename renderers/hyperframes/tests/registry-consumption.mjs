@@ -333,11 +333,11 @@ function proveProvenance() {
   const hyperframesPackage = JSON.parse(read("node_modules/hyperframes/package.json"));
   const linkedomPackage = JSON.parse(read("node_modules/linkedom/package.json"));
 
-  assert.equal(packageJson.dependencies.hyperframes, "0.9.103");
-  assert.equal(packageJson.dependencies["@hyperframes/producer"], "0.9.103");
-  assert.equal(packageLock.packages["node_modules/hyperframes"].version, "0.9.103");
-  assert.equal(packageLock.packages["node_modules/@hyperframes/producer"].version, "0.9.103");
-  assert.equal(hyperframesPackage.version, "0.9.103");
+  assert.equal(packageJson.dependencies.hyperframes, "0.10.70");
+  assert.equal(packageJson.dependencies["@hyperframes/producer"], "0.10.70");
+  assert.equal(packageLock.packages["node_modules/hyperframes"].version, "0.10.70");
+  assert.equal(packageLock.packages["node_modules/@hyperframes/producer"].version, "0.10.70");
+  assert.equal(hyperframesPackage.version, "0.10.70");
   assert.equal(hyperframesPackage.license, "Apache-2.0");
   assert.equal(linkedomPackage.version, packageLock.packages["node_modules/linkedom"].version);
   assert.equal(linkedomPackage.license, "ISC");
@@ -378,7 +378,7 @@ function proveProvenance() {
 
   pass(
     "provenance and lock",
-    `HyperFrames/producer 0.9.103; GSAP 3.15.0 SHA-256 verified; ${verifiedEntries.length} available lock entries verified; ${localOnlyAssets.length} asset entries reserved for local-only provenance; linkedom ${linkedomPackage.version} already locked`,
+    `HyperFrames/producer 0.10.70; GSAP 3.15.0 SHA-256 verified; ${verifiedEntries.length} available lock entries verified; ${localOnlyAssets.length} asset entries reserved for local-only provenance; linkedom ${linkedomPackage.version} already locked`,
   );
   limitation(
     "registry assets are local-only",

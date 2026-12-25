@@ -97,7 +97,7 @@ def main(argv=None):
         })
         assert renderer_res['work']['renderer']['adapter'] == 'hyperframes', renderer_res
         readiness = _http_json(f'{base}/api/hyperframes/readiness')
-        assert readiness['ok'] is True and readiness['version'] == '0.9.103', readiness
+        assert readiness['ok'] is True and readiness['version'] == '0.10.70', readiness
 
         # 2. Plano da fila expoe a modalidade hyperframes
         plan = post_json(f'{base}/api/queue/plan', {'workIds': [work_id]})
