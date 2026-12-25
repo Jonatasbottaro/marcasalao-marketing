@@ -17,14 +17,18 @@ curta do repositório.
    briefing, hooks, roteiro, legendas, aprovação e mensuração.
 2. **Fábrica multi-tenant** (`tenants/` + `tools/` + `schemas/`): contratos → render →
    pacotes → calendário → portal → gates, para N marcas sem alterar o motor.
-3. **Motor audiovisual HyperFrames** (`renderers/hyperframes/`): motor principal desde a
-   decisão MKT-VIDEO-003, com adaptador, composições, config e testes próprios; a fábrica
-   permanece como orquestração e o FFmpeg como fallback. Migração documentada em
+3. **Motor audiovisual HyperFrames** (`renderers/hyperframes/`, versão pinada `0.10.70`):
+   motor principal desde a decisão MKT-VIDEO-003, com adaptador, composições (incluindo
+   presets V2 e V2 Compact sob governança R4.2), binding seguro de variáveis e slots de
+   mídia, config e testes próprios; a fábrica permanece como orquestração e o FFmpeg como
+   fallback. Migração documentada em
    [docs/migracao-hyperframes/](docs/migracao-hyperframes/README.md).
 4. **Núcleo reutilizável** (`platform/`): contratos puros, validação e CLIs internas em
    TypeScript; e **orquestração experimental** (`orchestration/temporal/`), piloto local.
 5. **Video Studio local** (`tools/video_studio.py` + `tools/studio/`): criação, revisão e
-   entrega interativas, com biblioteca de mídia, seleção de renderer e fila de produção.
+   entrega interativas com frontend Astryx (`Vite 8.4.4`, `@astryxdesign/core` e
+   `@astryxdesign/theme-neutral` `0.7.29`), biblioteca de mídia, seleção de renderer e fila
+   de produção persistente com binding dinâmico de mídia e logo (`studio_queue.py`).
 
 As integrações de marca (ComfyUI/Postiz/Hermes) são uma camada à parte, com escopo e
 estação próprios: [docs/hermes/README.md](docs/hermes/README.md). Mapa completo e fontes
@@ -49,14 +53,12 @@ canônicas por assunto: [docs/README.md](docs/README.md).
 ## Fábrica de vídeo multi-tenant
 
 Pipeline programático que transforma contratos JSON versionados em pacotes de vídeo para
-publicação **manual**, para N marcas sem alterar o motor de render. Estado reconfirmado por
-leitura de código em 01/12/2026 na base `origin/main` @ `f07c1c9a` (sem execução de testes):
-**5 tenants, 14 campanhas**, calendário de 7 semanas / 56 slots com
-`statusEditorial: "aguardando_aprovacao_titular"`, suíte Python em **4 faixas** com união de
-**55 módulos** (`smoke` 27, `fast` 31, `render` 24), **9 gates** no `release_check`,
-**8 domínios** no `release_audit` e **7 lentes** no `editorial_qa`.
-Nesta branch de consolidação, `test_studio_readiness` entra classificado em `fast`: as faixas ficam
-**28/32/24** (união 56). A contagem é contrato verificado em `tools/tests/test_run_tests.py`.
+publicação **manual**, para N marcas sem alterar o motor de render. Estrutura multi-tenant
+com **5 tenants e 14 campanhas**, calendário de 7 semanas / 56 slots com
+`statusEditorial: "aguardando_aprovacao_titular"`, **9 gates** no `release_check`,
+**8 domínios** no `release_audit`, **7 lentes** no `editorial_qa` e contrato da suíte Python
+verificado em `tools/tests/test_run_tests.py` (estado e números correntes em
+[docs/contexto/ESTADO-ATUAL.md](docs/contexto/ESTADO-ATUAL.md)).
 Cada campanha entrega MP4 1080×1920@30 (sem faixa de áudio quando o tenant proíbe), narração
 TXT e, quando solicitada, legenda; storyboard, `manifest.json` com SHA-256 e
 `derivatives.json`; o pacote social sai com `autoPublish: false`. **Nenhuma ferramenta da
@@ -134,6 +136,23 @@ preservados: não são legendas narrativas. Não preservar o áudio original nem
 editor. Campanhas antigas com legenda queimada e SRT continuam válidas e não são excluídas; o
 caminho legado da fábrica mantém esse comportamento. Vídeos de teste não são campanhas finais
 aprovadas. Regra completa e verificações: [WORKFLOW.md](WORKFLOW.md).
+
+## CI, proteção da `main` e estado atual
+
+- **Proteção da `main` ativa** (`PEND-GIT-01`): `required_status_checks.strict: true` com os
+  checks obrigatórios `ubuntu-latest · HyperFrames 0.10.70` e
+  `windows-latest · HyperFrames 0.10.70`, `enforce_admins: false`, preservação de merges
+  `--no-ff` e bloqueio de `force push` e exclusão da branch.
+- **Workflows auxiliares:** `temporal-pilot-ci.yml` executa como
+  `ubuntu-latest · Temporal Pilot Node 22` e `windows-latest · Temporal Pilot Node 22` (sem
+  colisão com `platform-validation.yml`); `studio-frontend-ci.yml` cobre o frontend Astryx e
+  `tools/studio/style.css` (incluindo alvo de toque responsivo). Mapa completo de CI e padrão
+  de PRs: [docs/governanca/CI-E-PRS.md](docs/governanca/CI-E-PRS.md).
+- **Foco atual:** base técnica, governança R4.2 e proteção da `main` concluídas; foco na
+  produção da primeira campanha comercial do Marca Salão no Video Studio local
+  (`autoPublish: false`, política **VIDEO CLEAN**). Acompanhamento:
+  [docs/contexto/ESTADO-ATUAL.md](docs/contexto/ESTADO-ATUAL.md) e
+  [docs/contexto/PROXIMOS-PASSOS.md](docs/contexto/PROXIMOS-PASSOS.md).
 
 ## Releases e contribuição
 
