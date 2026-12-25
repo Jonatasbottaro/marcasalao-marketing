@@ -8,6 +8,13 @@
 
 ---
 
+## Registro histórico — rodada AUD-01.4 (22/12/2026, base `4524f98a`, PR #83 mesclada / PR #82 em integração)
+
+- **Base da rodada:** `main` e `origin/main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da PR #83 — contratos/integridade de presets, AUD-01.2/AUD-01.3); PR #82 (`docs/aud-01-documentation-governance`) aberta em Draft e posteriormente integrada em `4c009a64`.
+- **Situação registrada naquela data:** AUD-01/01.1/01.2/01.3 concluídas; MASTER 04 em `PARCIAL_LOCAL` (13 HTML no checkout principal + 11 no worktree `hf06f5`); MASTER 04-R em `VERIFICACAO_PARCIAL`; backup local AUD-01 em `.workspace/archives/aud-01/20261222-0902/`; pendências P-01..P-10 e PEND-AV-01..04 abertas. Superada pela consolidação audiovisual `HF-FIRST-06F.5` e pela higiene de 24/12/2026.
+
+---
+
 **Registro histórico preservado (abaixo).** As seções seguintes foram escritas nas rodadas
 anteriores (bases indicadas no topo antigo: `dadd54cc…` PR #79 e anteriores) e não descrevem
 necessariamente o estado atual. “PR #80 (Draft)”, “PR Draft #79” e “próxima ação em

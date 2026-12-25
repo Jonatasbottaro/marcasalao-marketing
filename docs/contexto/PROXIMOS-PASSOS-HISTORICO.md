@@ -8,6 +8,13 @@
 
 ---
 
+## Registro histórico — fila vigente após AUD-01.4 (22/12/2026, base `4524f98a`)
+
+- **Base da rodada:** `main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee` (PR #83 mesclada; PR #82 Draft antes do merge em `4c009a64`).
+- **Itens então abertos:** revisão/merge da PR #82 (concluído em `4c009a64`), consolidação dos HTMLs de MASTER 04 (resolvida na `HF-FIRST-06F.5`), geração/validação de F2 e G2 (resolvida na `HF-FIRST-06F.5`), auditoria/faxina de worktrees (resolvida na higiene de 24/12/2026), investigação HyperFrames futura, AUD-02 (`RECOMENDADA`), P-09 e P-10.
+
+---
+
 **Registro histórico preservado (abaixo).** As seções seguintes descrevem as rodadas até
 21/12/2026, com as bases então vigentes (`dadd54cc…` PR #79 e anteriores). A fila **BK-002**,
 a **I-016F** e as filas por rodada permanecem como registro; onde contradisserem o topo
