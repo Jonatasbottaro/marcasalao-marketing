@@ -207,6 +207,8 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
     ]
     if getattr(args, 'native_project', None):
         cmd.extend(['--native-project', args.native_project])
+    if getattr(args, 'variables_file', None):
+        cmd.extend(['--variables-file', args.variables_file])
     if getattr(args, 'still', False):
         cmd.append('--still')
     if out_path:
@@ -410,9 +412,12 @@ def main(argv=None):
     parser.add_argument('--workdir', default=None, help='Diretorio de trabalho do adaptador')
     parser.add_argument('--native-project', default=None,
                         help='Projeto HyperFrames nativo; preserva HTML, assets e sidecars sem recompor')
+    parser.add_argument('--variables-file', default=None,
+                        help='Arquivo JSON de variaveis dinamicas repassado ao hyperframes render')
     parser.add_argument('--out', default=None, help='MP4 de saida')
     parser.add_argument('--skip-render', action='store_true', help='Compoe e roda o check sem renderizar')
-    parser.add_argument('--skip-check', action='store_true', help='Pula a verificacao do HyperFrames (usa quando o navegador nao pode acessar rede externa)')
+    parser.add_argument('--skip-check', action='store_true',
+                        help='Opt-in explicito (padrao desligado, sem fallback automatico): pula toda a bateria nativa hyperframes check (lint, runtime, layout, movimento, contraste, craft, audio); mantem guardrails, allowlist e VIDEO CLEAN')
     parser.add_argument('--still', action='store_true',
                         help='Captura um quadro PNG (F10) em vez de renderizar MP4; exige --out *.png')
     parser.add_argument('--output-dir', default=None,
