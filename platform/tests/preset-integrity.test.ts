@@ -665,33 +665,36 @@ test('AUD-01.3: preset ausente, entrada inesperada e hash errado nao viram proce
     assert.equal(unexpectedResult.code, 'PRESET_INTEGRITY_TEMPLATE_NOT_ALLOWLISTED')
 })
 
-test('AUD-01.3: hashes historicos e orfao sao detectaveis e nao autorizam o conteudo atual', () => {
+test('AUD-01.3 / PEND-GIT-02: hashes historicos permanecem detectaveis e orfao c7c020a0 foi removido', () => {
     const guardrails = JSON.parse(readFileSync(TENANT_GUARDRAILS, 'utf8')) as {
         hyperframes: { nativeProjectScope: string; nativeProjectSha256Allowlist: string[] }
     }
     const allowlist = guardrails.hyperframes.nativeProjectSha256Allowlist
     const historicalCompact = '37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637'
-    const orphan = 'c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a'
-    for (const [hash, verdict] of [
-        [historicalCompact, 'historical-compat'],
-        [orphan, 'blocked-orphan-retain'],
-    ] as const) {
-        const auditEntry = TENANT_ALLOWLIST_AUDIT.find((entry) => entry.hash === hash)
-        assert.ok(auditEntry, `snapshot de auditoria sem o hash ${hash}`)
-        assert.equal(auditEntry.verdict, verdict)
-        assert.equal(allowlist.includes(hash), true)
-    }
+    const removedOrphan = 'c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a'
+
+    const historicalEntry = TENANT_ALLOWLIST_AUDIT.find((entry) => entry.hash === historicalCompact)
+    assert.ok(historicalEntry, `snapshot de auditoria sem o hash ${historicalCompact}`)
+    assert.equal(historicalEntry.verdict, 'historical-compat')
+    assert.equal(allowlist.includes(historicalCompact), true)
+
+    assert.equal(allowlist.includes(removedOrphan), false, 'orfao c7c020a0 removido por decisao do titular (PEND-GIT-02)')
+    assert.equal(
+        TENANT_ALLOWLIST_AUDIT.filter((entry) => (entry.verdict as string) === 'blocked-orphan-retain').length,
+        0,
+        'nao ha orfaos retidos no registro ativo',
+    )
 
     const registry = parsePresetTemplateRegistry(JSON.parse(readFileSync(REGISTRY_FILE, 'utf8')))
     assert.ok(registry.ok)
     if (!registry.ok) throw new Error('unreachable')
     for (const entry of registry.value.entries) {
         assert.notEqual(entry.contentSha256, historicalCompact)
-        assert.notEqual(entry.contentSha256, orphan)
+        assert.notEqual(entry.contentSha256, removedOrphan)
     }
     for (const preset of VERIFIED_PRESETS) {
         assert.notEqual(preset.contentSha256, historicalCompact)
-        assert.notEqual(preset.contentSha256, orphan)
+        assert.notEqual(preset.contentSha256, removedOrphan)
     }
     assert.equal(
         allowlist.includes('d4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd'),
@@ -822,9 +825,14 @@ test('I.4: a allowlist do tenant coincide com o snapshot auditado e preserva os 
         'hash historico do Compact permanece allowlisted como historical-compat',
     )
     const orphanEntry = TENANT_ALLOWLIST_AUDIT.find(
-        (entry) => entry.hash === 'c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a',
+        (entry) => (entry.hash as string) === 'c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a',
     )
-    assert.equal(orphanEntry?.verdict, 'blocked-orphan-retain', 'orfao permanece visivel na auditoria ate decisao do titular')
+    assert.equal(orphanEntry, undefined, 'orfao c7c020a0 removido por decisao explicita do titular (PEND-GIT-02)')
+    assert.equal(
+        guardrails.hyperframes.nativeProjectSha256Allowlist.includes('c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a'),
+        false,
+        'orfao c7c020a0 nao deve mais constar na allowlist do tenant',
+    )
 })
 
 /* ------------------------------------------------------------------------ I.2: o registro */
