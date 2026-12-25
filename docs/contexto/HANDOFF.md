@@ -1,6 +1,6 @@
 # Handoff: retomar o projeto
 
-## HF-FIRST-06F.5 + Upgrade HyperFrames 0.10.70 — handoff vigente (24/12/2026)
+## HF-FIRST-06F.6 (Hardening pós-upgrade 0.10.70) — handoff vigente (25/12/2026)
 
 - **Ler primeiro:** [docs/README.md](../README.md),
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),
@@ -12,38 +12,29 @@
   [HANDOFF-HISTORICO.md](HANDOFF-HISTORICO.md),
   [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md) e
   [MAPA-DOCUMENTAL-HISTORICO.md](../governanca/MAPA-DOCUMENTAL-HISTORICO.md).
-- **Base consolidada:** `origin/main` @ `5b7423e5db2fadf7387e640fe17231e1616d88f8` (merge da
-  `HF-FIRST-06F.5` + higiene versionada; inclui PR #82 em `4c009a64`, PR #83 em `4524f98a` e
-  PR #80 em `fd9d228d`), atualizada com o upgrade controlado do HyperFrames (`0.9.103` →
-  `0.10.70`, `dd0ea2da`) e esta documentação pronta para merge autorizado na `main`.
-- **Resumo das entregas concluídas em 24/12/2026:**
-  - **Recuperação audiovisual (`HF-FIRST-06F.5`):** 13 HTMLs de V2 e V2 Compact corrigidos
-    (UTF-8/PT-BR, CSS/variáveis sem vazamentos, SVGs corrigidos, GSAP seek-safe), aprovados
-    em `hyperframes check --json` sem `--skip-check` (`0` erros).
-  - **Validador independente (`PEND-AV-04`):** `tools/validate_hyperframes_visual.py` +
-    `tools/tests/test_validate_hyperframes_visual.py` (`11/11` pass, em `FAST_MODULES`).
-  - **Reconciliação R4.2:** novos hashes de V2 (`1424b2e4...`) e V2 Compact (`c1c9915b...`)
-    registrados em `preset-templates.json`, `guardrails.json`, `preset-audit-expectations.ts`
-    e `test_tenant_contracts.py`, preservando todos os hashes históricos e o órfão `c7c020a0`.
-  - **Candidatas F2 e G2:** renderizadas em VIDEO CLEAN (`0` áudio), validadas (7/7 e 4/4
-    cenas PASS) e **aprovadas visualmente pelo titular** (preservadas localmente em
-    `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`). Aprovação visual não autoriza publicação.
-  - **Upgrade HyperFrames (`0.9.103` → `0.10.70`):** `hyperframes` e `@hyperframes/producer`
-    pinados em `0.10.70` (`puppeteer-core 25.19.0`, `chrome-headless-shell@158.0.8127.88`
-    mantido no Ubuntu CI), com aprovação visual de F2/G2 pelo titular e todos os gates
-    locais validados (`smoke.sh`, `adapter-smoke.sh`, `determinism.sh`, stills PNG,
-    `ci_hyperframes_queue_proof.py`, `network-guard`, `security`).
-  - **Higiene da estação:** `<RAIZ>/.workspace/` reduzido de ~8,89 GB para ~318 MB,
-    worktrees/branches/caches obsoletos removidos, checkout limpo (`git status --short`
-    vazio).
-- **Estados:** `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `MASTER 04` e `MASTER 04-R`
-  `SUBSTITUIDA`; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
-- **Validações executadas:** `python tools/validate_docs.py` (`24/24` PASS),
-  `python tools/tests/test_validate_docs.py`, `npm --prefix platform test`
-  (`1.136 pass / 0 fail`), `python tools/run_tests.py --fast` (`732/733`, `0` falhas),
-  `python tools/tenant_validator.py --all --json` (`5/5` OK) e `git diff --check`.
-- **Próxima ação segura:** validar os previews instanciados dos presets V2 e V2 Compact com
-  capturas reais do produto Marca Salão em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`
-  (`preview-real-v2.mp4` e `preview-real-v2-compact.mp4`), aguardar decisões pendentes do
-  titular (`c7c020a0`, `PEND-GIT-01`, P-10) e não iniciar `AUD-02` nem atualização das
-  skills upstream (`.agents/skills/`) sem autorização explícita.
+- **Base consolidada:** `origin/main` @ `dd317c1e2c04fd339d4f012548dac7fce85477f2`
+  (HyperFrames `0.10.70`), atualizada pela branch `feat/hf-06f6-overnight-hardening`
+  (`897a1b2c`..`fd2b4d6a`) e pronta para integração na `main`.
+- **Resumo das entregas concluídas em 25/12/2026 (`HF-FIRST-06F.6`):**
+  - **Propagação de variáveis V2/V2 Compact (`897a1b2c`):** 11 cenas corrigidas para aplicar
+    `window.__hfVariables` via `--variables-file`; reconciliação R4.2 atualizada
+    (`5f550861...` e `f39e04d5...`, preservando todos os hashes históricos e o órfão
+    `c7c020a0`); novos previews reais com capturas limpas (`ns001-hf-v11/assets/*.png`)
+    gerados em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/preview-real-v2.mp4` e
+    `preview-real-v2-compact.mp4` (`VIDEO CLEAN`, `0` áudio).
+  - **Paridade Windows/LF (`9d7aaf91`):** `registry-consumption.mjs` verde 100% no Windows
+    (`13 checks passed; 0 fail`).
+  - **Skills upstream (`9e7cbe05`):** 9 skills `heygen-com/hyperframes` atualizadas de
+    `cfaefdc5` → `e81d4bad` com `validate_docs.py` em `24/24 PASS`.
+  - **Video Studio E2E (`02b55739`):** `--variables-file` propagado pela Fila de Produção
+    até `hyperframes render` e comprovado visualmente via HTTP (`127.0.0.1:8879`,
+    `pc-saas-product-showcase-v2-compact`, `13.0s`, `0` áudio).
+  - **Pendências fechadas (`fd2b4d6a`):** `PEND-AV-01`, `PEND-AV-03`, `P-09` (notas em
+    `docs/hyperframes-criativo/README.md` e `FINALIZACAO-HYPERFRAMES-FIRST.md`) e
+    `CI-E-PRS.md` atualizado para `HyperFrames 0.10.70`.
+- **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `MASTER 04` e
+  `MASTER 04-R` `SUBSTITUIDA`; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
+- **Próxima ação segura:** revisar visualmente `preview-real-v2.mp4` e
+  `preview-real-v2-compact.mp4` em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`, decidir
+  sobre `PEND-GIT-01` (checks obrigatórios na `main`), `PEND-GIT-02` (órfão `c7c020a0`) e
+  `P-10` (decisões comerciais/editoriais). Não iniciar `AUD-02` sem autorização explícita.
