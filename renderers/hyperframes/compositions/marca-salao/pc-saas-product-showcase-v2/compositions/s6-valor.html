@@ -79,6 +79,25 @@
         <script>
           (function () {
             "use strict";
+            // Propaga overrides globais (--variables / --variables-file -> window.__hfVariables)
+            // para a sub-composicao, evitando que window.__hfVariablesByComp (apenas defaults) sombreie a instancia.
+            (function (compId) {
+              var overrides = (typeof window !== "undefined" && window.__hfVariables && typeof window.__hfVariables === "object") ? window.__hfVariables : null;
+              var scope = document.querySelector('[data-composition-id="' + compId + '"]');
+              if (!scope || !overrides) return;
+              scope.querySelectorAll("[data-var-text]").forEach(function (el) {
+                var k = el.getAttribute("data-var-text");
+                if (k && Object.prototype.hasOwnProperty.call(overrides, k) && typeof overrides[k] === "string" && overrides[k] !== "") {
+                  el.textContent = overrides[k];
+                }
+              });
+              scope.querySelectorAll("img[data-var-src]").forEach(function (el) {
+                var k = el.getAttribute("data-var-src");
+                if (k && Object.prototype.hasOwnProperty.call(overrides, k) && typeof overrides[k] === "string" && overrides[k] !== "" && !/^\s*(javascript|data|vbscript|file):/i.test(overrides[k])) {
+                  el.setAttribute("src", overrides[k]);
+                }
+              });
+            })("pc-saas-showcase-v2-s6-valor");
             var tl = gsap.timeline({ paused: true });
             // Waterfall entry no titulo
             tl.set("#s6-titulo", { opacity: 1, y: 54 }, 0.05);

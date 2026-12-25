@@ -209,5 +209,38 @@ class TestValidateHyperframesVisualPostRender(unittest.TestCase):
         self.assertIn("CONSECUTIVE_SCENE_COLLAPSE", codes)
 
 
+class TestRealPresetsVariablePropagation(unittest.TestCase):
+    """Garante que V2 e V2 Compact propagam window.__hfVariables para todas as cenas."""
+
+    REPO_ROOT = Path(__file__).resolve().parents[2]
+
+    def _assert_preset_propagation(self, preset_id: str) -> None:
+        preset_json = self.REPO_ROOT / "presets" / preset_id / "1.0.0.json"
+        project_dir = self.REPO_ROOT / "renderers" / "hyperframes" / "compositions" / "marca-salao" / preset_id
+        guardrails = self.REPO_ROOT / "tenants" / "marca-salao" / "guardrails.json"
+        res = vhv.audit_project_static(project_dir, preset_json_path=preset_json, guardrails_path=guardrails)
+        self.assertTrue(res["ok"], f"{preset_id}: {res['issues']}")
+
+        pdata = json.loads(preset_json.read_text(encoding="utf-8"))
+        all_html = ""
+        for scene_file in sorted((project_dir / "compositions").glob("*.html")):
+            txt = scene_file.read_text(encoding="utf-8")
+            self.assertIn("window.__hfVariables", txt, f"{scene_file.name} sem propagacao de window.__hfVariables")
+            all_html += "\n" + txt
+
+        for param in pdata.get("parameters", []):
+            pid = param["id"]
+            self.assertIn(f'data-var-text="{pid}"', all_html, f"{preset_id}: parametro {pid} sem binding data-var-text")
+        for slot in pdata.get("mediaSlots", []):
+            sid = slot["id"]
+            self.assertIn(f'data-var-src="{sid}"', all_html, f"{preset_id}: slot {sid} sem binding data-var-src")
+
+    def test_v2_propagates_all_variables_and_passes_static_audit(self) -> None:
+        self._assert_preset_propagation("pc-saas-product-showcase-v2")
+
+    def test_v2_compact_propagates_all_variables_and_passes_static_audit(self) -> None:
+        self._assert_preset_propagation("pc-saas-product-showcase-v2-compact")
+
+
 if __name__ == "__main__":
     unittest.main()

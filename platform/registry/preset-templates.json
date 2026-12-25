@@ -20,11 +20,11 @@
       "tenant": "marca-salao",
       "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2",
       "engineVersion": "0.10.70",
-      "contentSha256": "1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69",
-      "rawSha256": "1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69",
+      "contentSha256": "5f550861c7d33717380e0b43b2211f904bba1ea641e49787ce997f13b198657f",
+      "rawSha256": "5f550861c7d33717380e0b43b2211f904bba1ea641e49787ce997f13b198657f",
       "files": 24,
       "registeredIn": "40df2f685139d4e8f18bfe88f4ea4020970f8995",
-      "evidence": "HF-FIRST-06F.5 recuperacao audiovisual presets V2/V2 Compact"
+      "evidence": "HF-FIRST-06F.6 propagacao de variaveis dinamicas (__hfVariables) V2/V2 Compact"
     },
     {
       "presetId": "pc-saas-product-showcase-v2-compact",
@@ -32,11 +32,11 @@
       "tenant": "marca-salao",
       "project": "renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compact",
       "engineVersion": "0.10.70",
-      "contentSha256": "c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0",
-      "rawSha256": "c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0",
+      "contentSha256": "f39e04d528513f15bc78aa899d2cab990ece1c73691d269ad5b237007c38f166",
+      "rawSha256": "f39e04d528513f15bc78aa899d2cab990ece1c73691d269ad5b237007c38f166",
       "files": 18,
       "registeredIn": "40df2f685139d4e8f18bfe88f4ea4020970f8995",
-      "evidence": "HF-FIRST-06F.5 recuperacao audiovisual presets V2/V2 Compact"
+      "evidence": "HF-FIRST-06F.6 propagacao de variaveis dinamicas (__hfVariables) V2/V2 Compact"
     }
   ]
 }
