@@ -307,7 +307,7 @@ function timeline(environment, key, expectedDuration) {
 }
 
 function styleValue(element, property) {
-  return element.style.getPropertyValue(property);
+  return element.style.getPropertyValue(property) ?? "";
 }
 
 function typewriterRecipe(environment, selector = ".hf-catalog-typewriter", startTime = 0) {

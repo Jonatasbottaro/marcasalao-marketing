@@ -63,3 +63,10 @@ renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2-compa
 
 # R4.2 Fase I: o registro de templates e a identidade canonica das presets lida em qualquer estacao; LF incondicional fixa os bytes do arquivo.
 platform/registry/*.json text eol=lf
+
+# HF-06F.6: paridade Windows/Linux para o registry lock do HyperFrames (hyperframes.lock.json).
+renderers/hyperframes/TEMPLATE.md text eol=lf
+renderers/hyperframes/compositions/ai-chat-reveal.html text eol=lf
+renderers/hyperframes/compositions/carousel-circle-4.html text eol=lf
+renderers/hyperframes/compositions/marca-salao/carousel-circle-4.html text eol=lf
+renderers/hyperframes/compositions/components/*.html text eol=lf
