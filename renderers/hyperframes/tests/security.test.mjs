@@ -4,13 +4,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { assertInsideRealRoot, isContained, realRoot, realTarget } from '../adapter/paths.mjs'
 import { classifyReference, hashNativeProject, validateReference } from '../adapter/native-project.mjs'
+import { stageNativeProjectWithMedia, validateMediaBindings } from '../adapter/media-binding.mjs'
 import { stageAssets } from '../adapter/compose.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -271,4 +272,90 @@ test('HF-006 G7: vendor JS do NS-001 tem bytes canonicos no Git (sem conversao d
     const rel = 'renderers/hyperframes/compositions/marca-salao/ns001-hf-v1/vendor/gsap.min.js'
     const out = execFileSync('git', ['check-attr', 'text', '--', rel], { cwd: ROOT, encoding: 'utf8' })
     assert.match(out, /text: unset/, `vendor JS sujeito a conversao de EOL: ${out.trim()}`)
+})
+
+test('MEDIA-BINDING: staging multi-slot preserva projeto original e limpa staging ao final', () => {
+    const dir = fixture('media-binding-ok')
+    const imgA = path.join(dir, 'a.png')
+    const imgB = path.join(dir, 'b.png')
+    const imgC = path.join(dir, 'c.png')
+    const imgD = path.join(dir, 'selo.png')
+    writeFileSync(imgA, png())
+    writeFileSync(imgB, png())
+    writeFileSync(imgC, png())
+    writeFileSync(imgD, png())
+    const varsIn = path.join(dir, 'vars.json')
+    writeFileSync(varsIn, JSON.stringify({ 'demo-titulo': 'Agenda em 1 tela' }), 'utf8')
+
+    const v2Dir = path.join(ROOT, 'renderers', 'hyperframes', 'compositions', 'marca-salao', 'pc-saas-product-showcase-v2')
+    const hashBefore = hashNativeProject(v2Dir).sha256
+
+    const staged = stageNativeProjectWithMedia({
+        nativeProjectDir: v2Dir,
+        root: ROOT,
+        variablesFile: varsIn,
+        bindings: [
+            { slotId: 'captura-principal', path: path.relative(ROOT, imgA), required: true },
+            { slotId: 'captura-recurso-a', path: path.relative(ROOT, imgB), required: true },
+            { slotId: 'captura-recurso-b', path: path.relative(ROOT, imgC), required: true },
+            { slotId: 'selo-encerramento', path: path.relative(ROOT, imgD), required: false },
+            { slotId: 'midia-abertura', path: '.workspace/tmp/inexistente-opcional.png', required: false },
+        ],
+    })
+    try {
+        assert.equal(staged.staged, true)
+        assert.equal(staged.boundSlots.length, 4)
+        assert.ok(existsSync(path.join(staged.stageDir, 'assets', 'slot-captura-principal.png')))
+        assert.ok(existsSync(path.join(staged.stageDir, 'assets', 'slot-captura-recurso-a.png')))
+        assert.ok(existsSync(path.join(staged.stageDir, 'assets', 'slot-captura-recurso-b.png')))
+        assert.ok(existsSync(path.join(staged.stageDir, 'assets', 'slot-selo-encerramento.png')))
+        const s4Html = readFileSync(path.join(staged.stageDir, 'compositions', 's4-demonstracao.html'), 'utf8')
+        assert.ok(s4Html.includes('src="assets/slot-captura-principal.png"'))
+        assert.ok(s4Html.includes('"default":"assets/slot-captura-principal.png"'))
+        const s5Html = readFileSync(path.join(staged.stageDir, 'compositions', 's5-recursos.html'), 'utf8')
+        assert.ok(s5Html.includes('src="assets/slot-captura-recurso-a.png"'))
+        assert.ok(s5Html.includes('src="assets/slot-captura-recurso-b.png"'))
+        const s1Html = readFileSync(path.join(staged.stageDir, 'compositions', 's1-abertura.html'), 'utf8')
+        assert.ok(s1Html.includes('src="assets/captura-placeholder.png"'), 'slot opcional ausente preserva fallback')
+        const mergedVars = JSON.parse(readFileSync(staged.variablesFile, 'utf8'))
+        assert.equal(mergedVars['demo-titulo'], 'Agenda em 1 tela')
+        assert.equal(mergedVars['captura-principal'], 'assets/slot-captura-principal.png')
+    } finally {
+        staged.cleanup()
+    }
+    assert.equal(existsSync(staged.stageDir), false, 'staging efemero deve ser removido no cleanup')
+    assert.equal(hashNativeProject(v2Dir).sha256, hashBefore, 'projeto nativo original nao pode ser mutado')
+})
+
+test('MEDIA-BINDING: bloqueia traversal, fora da raiz, URL remota, extensao proibida e obrigatorio ausente', () => {
+    const dir = fixture('media-binding-sec')
+    const badSvg = path.join(dir, 'evil.svg')
+    const badHtml = path.join(dir, 'evil.html')
+    const badExe = path.join(dir, 'evil.exe')
+    writeFileSync(badSvg, '<svg></svg>')
+    writeFileSync(badHtml, '<html></html>')
+    writeFileSync(badExe, 'MZ')
+
+    assert.throws(
+        () => validateMediaBindings({ root: ROOT, bindings: [{ slotId: 'captura-principal', path: '../fora.png' }] }),
+        /MEDIA_BINDING_TRAVERSAL/,
+    )
+    assert.throws(
+        () => validateMediaBindings({ root: ROOT, bindings: [{ slotId: 'captura-principal', path: path.resolve(ROOT, '..', 'fora.png') }] }),
+        /MEDIA_BINDING_OUTSIDE_ROOT/,
+    )
+    assert.throws(
+        () => validateMediaBindings({ root: ROOT, bindings: [{ slotId: 'captura-principal', path: 'https://example.com/a.png' }] }),
+        /MEDIA_BINDING_FORBIDDEN_URI/,
+    )
+    for (const bad of [badSvg, badHtml, badExe]) {
+        assert.throws(
+            () => validateMediaBindings({ root: ROOT, bindings: [{ slotId: 'captura-principal', path: path.relative(ROOT, bad) }] }),
+            /MEDIA_BINDING_FORBIDDEN_EXT/,
+        )
+    }
+    assert.throws(
+        () => validateMediaBindings({ root: ROOT, bindings: [{ slotId: 'captura-principal', path: '.workspace/tmp/nao-existe.png', required: true }] }),
+        /MEDIA_BINDING_MISSING/,
+    )
 })

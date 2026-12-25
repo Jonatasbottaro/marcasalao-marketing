@@ -209,6 +209,8 @@ def run_adapter(root, args, profile_path, workdir, out_path, tenant):
         cmd.extend(['--native-project', args.native_project])
     if getattr(args, 'variables_file', None):
         cmd.extend(['--variables-file', args.variables_file])
+    if getattr(args, 'media_bindings', None):
+        cmd.extend(['--media-bindings', args.media_bindings])
     if getattr(args, 'still', False):
         cmd.append('--still')
     if out_path:
@@ -414,6 +416,8 @@ def main(argv=None):
                         help='Projeto HyperFrames nativo; preserva HTML, assets e sidecars sem recompor')
     parser.add_argument('--variables-file', default=None,
                         help='Arquivo JSON de variaveis dinamicas repassado ao hyperframes render')
+    parser.add_argument('--media-bindings', default=None,
+                        help='Arquivo JSON de bindings de slots de midia para staging efemero seguro')
     parser.add_argument('--out', default=None, help='MP4 de saida')
     parser.add_argument('--skip-render', action='store_true', help='Compoe e roda o check sem renderizar')
     parser.add_argument('--skip-check', action='store_true',
