@@ -1,11 +1,12 @@
 # Plano de finalização — HyperFrames First
 
-> **Nota AUD-01.1 (22/12/2026):** plano datado de 08–09/12/2026, com base antiga
-> (`b8156c7b9e8bd73601ae3dae0cad398fd5b65f99`); a integração posterior (PR #79/#80, base
-> `fd9d228d`) mudou o estado. Este documento é registro de planejamento
-> **DESATUALIZADO**, não estado vigente nem autorização. Estado atual:
-> [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md); inventário:
-> [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19.
+> **Nota de consolidação (P-09, 25/12/2026):** plano histórico datado de 08–09/12/2026;
+> a evolução posterior (HyperFrames `0.10.70`, recuperação audiovisual `HF-FIRST-06F.5`,
+> validador independente `tools/validate_hyperframes_visual.py` e propagação de variáveis
+> dinâmicas nos presets V2/V2 Compact via CLI e Fila do Studio) consolidou o estado vigente.
+> Este documento permanece como registro de planejamento **DESATUALIZADO**, não estado
+> vigente nem autorização. Estado atual: [ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md);
+> inventário: [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19.
 
 08/12/2026, base e comparações reconferidas em 09/12/2026. Base consultada: main `b8156c7b9e8bd73601ae3dae0cad398fd5b65f99` (merge da PR #61); comparação da R4.2: +50 commits exclusivos, 2 atrás. Fonte normativa: [MKT-VIDEO-004](../decisoes/MKT-VIDEO-004-hyperframes-first-video-studio.md). Estado abaixo é diagnóstico documental/remoto, não nova execução local.
 
