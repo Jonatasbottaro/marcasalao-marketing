@@ -1,14 +1,13 @@
 # Estado atual do projeto
 
-**Base verificada (HF-FIRST-06F.5, 24/12/2026):** `origin/main` @
-`4c009a6401d2603ef3c2b832949571db3e004ac6` — merge da **PR #82**
-(`docs/aud-01-documentation-governance`, AUD-01/AUD-01.1/AUD-01.4), que inclui o merge da
-**PR #83** (`4524f98a7430e2751dd91ff09292fe00d9cebdee`, contratos/integridade de presets,
-AUD-01.2/AUD-01.3) e o merge da **PR #80** (`fd9d228d341e0dafa9dfc53b024253245594cdee`,
-HF-FIRST-06F). A consolidação audiovisual **HF-FIRST-06F.5**, a higiene versionada e esta
-atualização documental estão na branch `fix/hf-first-06f5-audiovisual-recovery` (SHA de
-código `374b24ee405dda1c0c831a4025756e81d026078b`), autorizada pelo titular para integração
-na `main`. Conferir sempre a ponta real no Git.
+**Base verificada (Upgrade HyperFrames 0.10.70, 24/12/2026):** `origin/main` @
+`5b7423e5db2fadf7387e640fe17231e1616d88f8` — merge da **HF-FIRST-06F.5** (recuperação
+audiovisual dos presets V2/V2 Compact, `validate_hyperframes_visual.py`, reconciliação R4.2
+e higiene versionada), que inclui a **PR #82** (`4c009a64`), a **PR #83** (`4524f98a`) e a
+**PR #80** (`fd9d228d`). O upgrade controlado do motor HyperFrames (`0.9.103` → `0.10.70`) e
+esta atualização documental estão na branch `chore/hyperframes-upgrade` (SHA de código
+`dd0ea2da27dc90d6cbdf8408452b99e98e718b1e`), autorizada pelo titular para integração na
+`main`. Conferir sempre a ponta real no Git.
 
 **Este arquivo contém somente o estado vigente.** O histórico das rodadas anteriores foi
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
@@ -33,10 +32,16 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
     correção dos SVGs da agenda (`s2-agenda-problema` e `s3-agenda-solucao`), remoção do
     fallback `Arimo` sem `@font-face` e coreografia GSAP seek-safe (`waterfall-entry`,
     `spring-pop-entrance` e `coordinate-target-zoom`), com EOL `LF` consistente.
-  - **Gate nativo HyperFrames sem `--skip-check`:** `hyperframes check --json` aprovado em
-    ambos os projetos (`exit 0`, `ok: true`, `0` erros em `lint`/`runtime`/`layout`/`motion`/
-    `contrast`/`craft`/`audio`; V2 `motion.samples=300`, `craft.samples=184`; V2 Compact
-    `motion.samples=261`, `craft.samples=104`). Versão do HyperFrames mantida em `0.9.103`.
+  - **Motor HyperFrames atualizado (`0.9.103` → `0.10.70`, 24/12/2026):** `hyperframes` e
+    `@hyperframes/producer` pinados em `0.10.70` (`puppeteer-core 25.19.0`,
+    `chrome-headless-shell@158.0.8127.88` mantido no Ubuntu CI). Todos os gates locais
+    passaram com `0` falhas (`smoke.sh`, `adapter-smoke.sh`, `determinism.sh` bit-a-bit
+    idêntico, stills PNG post + carrossel, `ci_hyperframes_queue_proof.py`,
+    `network-guard`, `security`, `hyperframes check --json` sem `--skip-check` em V2/Compact
+    e `validate_hyperframes_visual.py` em F2/G2). Candidatas F2 e G2 na versão `0.10.70`
+    aprovadas visualmente pelo titular; hashes R4.2 dos presets preservados intactos.
+    Atualização das skills upstream `.agents/skills/` (`cfaefdc5` → `f1670404`) registrada
+    como etapa separada futura.
   - **Validador audiovisual independente (`PEND-AV-04`):** implementado e versionado em
     `tools/validate_hyperframes_visual.py`, com 11 testes unitários sintéticos em
     `tools/tests/test_validate_hyperframes_visual.py` classificados em `FAST_MODULES` no
@@ -82,11 +87,12 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) (368 documentos) e validador
   `tools/validate_docs.py` (`24/24` checks PASS).
 - **Pendências remanescentes abertas:** decisão do titular sobre o hash órfão `c7c020a0`
-  (`PEND-GIT-02`), avaliação de checks obrigatórios na `main` (`PEND-GIT-01`), investigação
-  e upgrade controlado futuro do HyperFrames (`0.9.103`, P-04), `AUD-02` (`RECOMENDADA`,
-  P-06), relatório dedicado HF-FIRST-06F (P-08), consolidação documental remanescente
-  (P-09), decisões comerciais/editoriais do titular (P-10) e ajustes menores `PEND-AV-01`..`03`.
-  Lista completa em [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
+  (`PEND-GIT-02`), avaliação de checks obrigatórios na `main` (`PEND-GIT-01`), atualização
+  futura separada das skills upstream `.agents/skills/` (`cfaefdc5` → `f1670404`, parte
+  remanescente de P-04), `AUD-02` (`RECOMENDADA`, P-06), relatório dedicado HF-FIRST-06F
+  (P-08), consolidação documental remanescente (P-09), decisões comerciais/editoriais do
+  titular (P-10) e ajustes menores `PEND-AV-01`..`03`. Lista completa em
+  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
 - **Validação completa no SHA da entrega:** `npm --prefix platform test` (`1.136 pass / 0 fail`),
   `python tools/run_tests.py --fast` (`732/733`, `0` falhas, `48` módulos),
   `python tools/validate_docs.py` (`24/24` PASS), `python tools/tests/test_validate_docs.py`,

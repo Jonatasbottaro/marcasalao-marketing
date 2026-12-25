@@ -215,7 +215,7 @@ test('F.5: namespace, versao e vocabulario de topo sao exatos', () => {
 
 test('F.2: motor, pino do runtime e perfis fora da v1 sao recusados com codigo proprio', () => {
     assert.equal(rejectedDefinition(definitionWith({ compatibility: compatibilityWith({ renderer: 'remotion' }) })), 'PRESET_RENDERER_UNSUPPORTED')
-    assert.equal(rejectedDefinition(definitionWith({ compatibility: compatibilityWith({ minEngineVersion: '0.9.104' }) })), 'PRESET_ENGINE_VERSION_ABOVE_PIN')
+    assert.equal(rejectedDefinition(definitionWith({ compatibility: compatibilityWith({ minEngineVersion: '0.10.71' }) })), 'PRESET_ENGINE_VERSION_ABOVE_PIN')
     assert.equal(rejectedDefinition(definitionWith({
         compatibility: compatibilityWith({
             outputProfiles: [

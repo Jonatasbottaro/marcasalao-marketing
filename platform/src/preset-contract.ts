@@ -49,7 +49,7 @@ export const PRESET_RENDERER = 'hyperframes'
  * (`dependencies.hyperframes`). Conferida contra o arquivo no build do repositorio;
  * a preset nao pode exigir motor mais novo que o pinado no checkout.
  */
-export const PRESET_PINNED_ENGINE_VERSION = '0.9.103'
+export const PRESET_PINNED_ENGINE_VERSION = '0.10.70'
 
 /**
  * Formatos realmente validados na v1: video vertical 9:16 dos perfis Reels e

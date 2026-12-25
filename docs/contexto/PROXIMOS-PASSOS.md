@@ -1,10 +1,10 @@
 # Próximos passos
 
-**Base verificada (HF-FIRST-06F.5, 24/12/2026):** `origin/main` @
-`4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da PR #82 — governança documental; inclui
-PR #83 em `4524f98a` e PR #80 em `fd9d228d`), com a entrega `HF-FIRST-06F.5` (`374b24ee`),
-higiene versionada e esta atualização documental prontas para integração autorizada na
-`main`.
+**Base verificada (Upgrade HyperFrames 0.10.70, 24/12/2026):** `origin/main` @
+`5b7423e5db2fadf7387e640fe17231e1616d88f8` (merge da HF-FIRST-06F.5; inclui PR #82 em
+`4c009a64`, PR #83 em `4524f98a` e PR #80 em `fd9d228d`), com o upgrade do motor
+HyperFrames (`0.9.103` → `0.10.70`, `dd0ea2da`) e esta atualização documental prontos para
+integração autorizada na `main`.
 **Este arquivo contém só a fila vigente**; o histórico das rodadas anteriores foi preservado
 em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
 
@@ -24,9 +24,10 @@ em [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md).
      [checklist-decisoes-titular.md](../checklist-decisoes-titular.md), aprovação de
      campanhas reais e teste em dispositivo físico). Nada disso autoriza publicação ou
      agendamento automático.
-3. **Investigação e upgrade controlado futuro do HyperFrames (P-04):** avaliar migração de
-   `0.9.103` para versão mais recente apenas em branch isolada e com autorização explícita
-   do titular.
+3. **Atualização futura das skills upstream do HyperFrames (parte remanescente de P-04):**
+   o motor já foi atualizado e validado em `0.10.70` (`24/12/2026`); avaliar em etapa
+   separada a atualização das skills em `.agents/skills/` (`heygen-com/hyperframes`,
+   `cfaefdc5` → `f1670404`) somente com autorização explícita.
 4. **AUD-02 (`RECOMENDADA`, não iniciada e sem autorização):** auditoria de engenharia de
    contexto — memória, skills, MCP e `.ai-memory.toml` (P-06 / `PEND-CONTEXT-01`).
 5. **Consolidação documental remanescente (P-09) e acompanhamento de CI:** revisar aderência

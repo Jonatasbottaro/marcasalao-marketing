@@ -199,7 +199,7 @@ def build(output, variant):
         "purpose": "HF-004.1 Fase 5: render proof of installed registry components with parameter variants",
         "variant": variant,
         "variables": values,
-        "runtime": {"hyperframes": "0.9.103", "gsap": "3.15.0", "gsapSha256": gsap_hash},
+        "runtime": {"hyperframes": "0.10.70", "gsap": "3.15.0", "gsapSha256": gsap_hash},
         "transformations": transformations,
         "networkPolicy": "local assets only; PRODUCER_RESTRICT_PAGE_NETWORK=1",
         "humanApproval": False,

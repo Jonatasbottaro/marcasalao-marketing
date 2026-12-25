@@ -9,8 +9,8 @@ HyperFrames que ela passa a acionar.
 
 | Pacote | Versão exata | Papel |
 | --- | --- | --- |
-| `hyperframes` | 0.9.103 | CLI: init, lint, check, preview, snapshot, render |
-| `@hyperframes/producer` | 0.9.103 | API programática de jobs de render (fila) |
+| `hyperframes` | 0.10.70 | CLI: init, lint, check, preview, snapshot, render |
+| `@hyperframes/producer` | 0.10.70 | API programática de jobs de render (fila) |
 
 - Data da instalação: 27/11/2026.
 - Origem: registry npm (`registry.npmjs.org`); repositório `heygen-com/hyperframes`;
@@ -60,7 +60,7 @@ bash renderers/hyperframes/scripts/hf-project.sh <dir-do-projeto> render --quali
 ```
 
 Projetos de composição vivem em `compositions/<tenant>/<campanha>/` (scaffold via
-`hf.sh init`, scripts pinando `hyperframes@0.9.103`). O adaptador da fábrica fica em
+`hf.sh init`, scripts pinando `hyperframes@0.10.70`). O adaptador da fábrica fica em
 `adapter/` (contratos `platform/` → projeto HyperFrames → render → veredito JSON).
 
 ## Adaptador (F6)
