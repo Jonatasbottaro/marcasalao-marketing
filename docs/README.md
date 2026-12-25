@@ -5,11 +5,10 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 25/12/2026 (Binding de Mídia na Fila + PEND-GIT-02):** `origin/main` @
-`32bd6799ddfcc80365db737cddbf02a80d4721cb` (HyperFrames `0.10.70`), atualizada pela branch
-`feat/hf-studio-media-binding-and-orphan-cleanup` (binding seguro de slots de mídia em
-staging efêmero na Fila do Studio + remoção do hash órfão `c7c020a0`). Consolidação
-registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
+**Base verificada em 25/12/2026 (Fechamento `PEND-GIT-01` + PRs #86/#87/#81/#30):**
+`origin/main` @ `eeeb4363213a4fa73f1c4f0ffdfebbfcf5177760` (`HyperFrames 0.10.70`, Branch
+Protection ativa na `main`, `0` PRs abertas). Consolidação registrada em
+[contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
 classificado vigente (368 documentos) está em

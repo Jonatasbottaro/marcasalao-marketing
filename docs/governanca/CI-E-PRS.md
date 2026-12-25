@@ -25,8 +25,8 @@ após o merge está em §7 deste arquivo.
 | `platform-validation.yml` | push/PR em `platform/**` e no próprio arquivo; `workflow_dispatch` | 1 job, matriz Ubuntu+Windows × Node 22/24, `fail-fast:false`, `timeout-minutes: 30`, `permissions: contents: read`; `npm ci` → `clean` → `typecheck` → `npm test` via `platform/scripts/gate-step.sh` (preserva exit code), com auto-prova de falha (exit 7) e artifact em falha | Gate do núcleo TS; não toca fábrica Python |
 | `local-render-validation.yml` | push/PR em `tools/**`, `platform/**`, `schemas/**`, `tenants/**`, deliveries, pacotes, calendário, matriz UTM, portal, `docs/**`, `tests/e2e/**` e no próprio arquivo; dispatch | Ubuntu+Windows, Node 22 + Python 3.12 + FFmpeg (ação oficial), `timeout-minutes: 120` (era 45 até `3002bca`, que **cancelou** o job no head `ebc07da`; `6e8c125`
 declarou 90 e a reconciliação I-012 elevou a 120 porque o pior caso medido passou a 75,3 min — ver §7.10); `npm ci && build && test`; **`python tools/release_check.py --skip-ts --json`**; `tenant_validator --all`; `factory_cli list/pipeline --skip-render`; `utm_simulator`; lista explícita de módulos unittest; `release_audit --strict`; `discover -s tests/e2e`; laço `REQUIRE_RENDER=1` sobre **todos** `tools/tests/test*.py` em lotes (split antes de `test_studio_work_backup.py`); ~15 provas reais de render/HTTP (`ci_*_proof.py`, Studio, carrossel, Motion, cortes, multiformato, ZIP); invariante final: nenhum `.mp4`/`.wav` fora de `.workspace/` | É o gate mais pesado (44,9–75,3 min no Windows, §7.10); o laço com `REQUIRE_RENDER=1` ignora as faixas do runner e roda a união das bandas |
-| `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows, `timeout-minutes: 20`; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel; a Etapa 10 do gate cobre a matriz de 7 larguras × 3 abas |
-| `temporal-pilot-ci.yml` | push/PR em `orchestration/temporal/**`, `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` e no próprio arquivo; dispatch | Ubuntu+Windows × Node 22, `timeout-minutes: 15`; build da `platform`; `npm ci/clean/build/typecheck/test` do pacote Temporal | Piloto local; não implica produção |
+| `studio-frontend-ci.yml` | push/PR em `tools/studio/frontend/**`, `tools/studio/index.html`, `tools/studio/style.css`, `app.js`, `video_studio.py`, testes de frontend e no próprio arquivo; dispatch | Ubuntu+Windows, `timeout-minutes: 20`; build da `platform`; `npm ci && npm run build` do frontend + presença de `dist/.vite/manifest.json`; `PYTHONPATH=tools python -m unittest tools/tests/test_studio_astryx_frontend.py`; Playwright + `tools/tests/ci_studio_astryx_browser.py` | Prova de navegador do painel; a Etapa 10 cobre 7 larguras × 3 abas. `tools/studio/style.css` adicionado em 25/12/2026 (PR #87, `85bc2417`) |
+| `temporal-pilot-ci.yml` | push/PR em `orchestration/temporal/**`, `docs/planejamento/TEMPORAL-01-piloto-de-orquestracao.md` e no próprio arquivo; dispatch | 1 job (`${{ matrix.os }} · Temporal Pilot Node ${{ matrix.node-version }}`), Ubuntu+Windows × Node 22, `timeout-minutes: 15`; build da `platform`; `npm ci/clean/build/typecheck/test` do pacote Temporal | Piloto local; não implica produção. Job renomeado na PR #86 (`a2c3ff96`, 25/12/2026) para eliminar colisão com `platform-validation.yml` |
 | `video-preview.yml` | push em `02-reels-shorts/*.mp4` e `02-reels-shorts/*/*.mp4`; `release: [created]` | Ubuntu, `timeout-minutes: 15`; `permissions: contents: read` + `actions: write` (mínimo para checkout e artifact); miniaturas FFmpeg em `previews/` + artifact | **Efetivamente morto em push**: o gate de higiene proíbe `.mp4` rastreado, então o filtro de path nunca casa; só dispara em release. Era o único workflow sem `permissions:`; recebeu o bloco e o teto de tempo em 02/12/2026 (N-003), sem mudar gatilhos nem passos |
 
 ## 2. Gates locais (antes de abrir PR)
@@ -496,3 +496,32 @@ cada um dos cinco commits só-documentais (`1e03673`, `07ff395`, `ccc91cd`, `44e
 número de requisições da janela anterior não foi azar: ele foi consumido por `poll` de monitor.
 Cinco SHAs lidos uma única vez custaram cinco requisições e devolveram o que a hora anterior não
 devolveu. Consulta pontual por SHA é barata; laço de espera é caro.
+
+### 7.13 Branch Protection ativa na `main` e higiene de CI/PRs (`PEND-GIT-01`, 25/12/2026)
+
+Em 25/12/2026, após a prova viva da PR `#86` (`a2c3ff961ddd67d3856c7e7637478f7577c1caf5`,
+`run 51803055988` verde em Ubuntu e Windows; runs anteriores `cancelled` apenas por
+`concurrency: cancel-in-progress: true`), a proteção da branch `main` (`PEND-GIT-01`) foi
+ativada e verificada por readback literal da API (evidência local não versionada em
+`<RAIZ>/.workspace/logs/pr86-audit/branch-protection-readback.json`):
+
+- `required_status_checks.strict`: `true`
+- `required_status_checks.checks` (`app_id: 15368`, único workflow sem filtro `paths:`):
+  - `ubuntu-latest · HyperFrames 0.10.70`
+  - `windows-latest · HyperFrames 0.10.70`
+- `enforce_admins`: `false` (operação individual; não trava emergência do titular)
+- `required_pull_request_reviews`: `null` (repositório individual)
+- `required_linear_history`: `false` (preserva merges `--no-ff`)
+- `allow_force_pushes`: `false` · `allow_deletions`: `false`
+
+Workflows com filtro `paths:` (`local-render-validation.yml`, `platform-validation.yml`,
+`studio-frontend-ci.yml`, `temporal-pilot-ci.yml`) **não** entram em `required_status_checks`
+para não travar PRs que não tocam aquelas pastas. Na mesma janela: PR `#86` (`a2c3ff96`)
+renomeou o job do piloto Temporal para `${{ matrix.os }} · Temporal Pilot Node ${{ matrix.node-version }}`;
+PR `#87` (`85bc2417`) corrigiu o alvo de toque `#work-renderer-select` / `.native-project-input`
+(`min-height: 28px`) e incluiu `tools/studio/style.css` no `studio-frontend-ci.yml`; PR `#81`
+(`feb39f19`) atualizou `vite` `8.3.8 → 8.4.4`; PR `#30` (`eeeb4363`) atualizou
+`@astryxdesign/{core,theme-neutral}` `0.7.16 → 0.7.29` (após rerun do `run 51815266883`, que
+havia apresentado corrida transitória `ERR_CONNECTION_REFUSED` no servidor local Windows —
+monitorar caso recorra); 11 PRs obsoletas foram fechadas preservando branches remotas (`0` PRs
+abertas).

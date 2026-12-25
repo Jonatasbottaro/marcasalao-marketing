@@ -1,12 +1,14 @@
 # Estado atual do projeto
 
-**Base verificada (Binding de Mídia na Fila + PEND-GIT-02, 25/12/2026):** `origin/main` @
-`32bd6799ddfcc80365db737cddbf02a80d4721cb` (HyperFrames `0.10.70`, merge da `HF-FIRST-06F.6`),
-atualizada na branch `feat/hf-studio-media-binding-and-orphan-cleanup` com: binding seguro de
-slots de mídia em staging efêmero na Fila de Produção do Video Studio (`0b37e239`, preservando
-os hashes R4.2 de V2 `5f550861...` e V2 Compact `f39e04d5...` intactos) e remoção definitiva do
-hash órfão `c7c020a0...` da allowlist e expectativas ativas (`47542e2b`, encerrando
-`PEND-GIT-02`). Conferir sempre a ponta real no Git.
+**Base verificada (Fechamento `PEND-GIT-01` + PRs #86/#87/#81/#30, 25/12/2026):**
+`origin/main` @ `eeeb4363213a4fa73f1c4f0ffdfebbfcf5177760` (`HyperFrames 0.10.70`, Branch
+Protection ativa na `main`, `0` PRs abertas; o merge desta PR documental avançará a ponta da
+`main` em seguida). Inclui: binding seguro de slots de mídia na Fila do Studio + remoção do
+órfão `c7c020a0` (`fb5d3fcd`), rename do check do piloto Temporal sem colisão (PR #86,
+`a2c3ff96`), correção do alvo de toque `#work-renderer-select` no Studio (PR #87, `85bc2417`),
+atualização de `vite` `8.3.8 → 8.4.4` (PR #81, `feb39f19`) e `@astryxdesign/{core,theme-neutral}`
+`0.7.16 → 0.7.29` (PR #30, `eeeb4363`), além do fechamento de 11 PRs obsoletas preservando
+branches remotas. Conferir sempre a ponta real no Git.
 
 **Este arquivo contém somente o estado vigente.** O histórico das rodadas anteriores foi
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
@@ -125,15 +127,35 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md), inventário classificado
   [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) (368 documentos) e validador
   `tools/validate_docs.py` (`24/24` checks PASS).
-- **Pendências remanescentes abertas:** avaliação de checks obrigatórios na `main`
-  (`PEND-GIT-01`), `AUD-02` (`RECOMENDADA`, P-06), relatório dedicado HF-FIRST-06F (P-08),
-  decisões comerciais/editoriais do titular (P-10) e persistência automática de argv em
-  manifestos (`PEND-AV-02`). Lista completa em
+- **Governança de CI, Branch Protection (`PEND-GIT-01`) e higiene de PRs (25/12/2026):**
+  - Branch Protection ativa e verificada na `main` (`strict: true`, checks obrigatórios
+    `ubuntu-latest · HyperFrames 0.10.70` e `windows-latest · HyperFrames 0.10.70` com
+    `app_id: 15368`, `enforce_admins: false`, `required_pull_request_reviews: null`,
+    `required_linear_history: false`, `allow_force_pushes: false`, `allow_deletions: false`;
+    evidência local em `<RAIZ>/.workspace/logs/pr86-audit/branch-protection-readback.json`).
+  - PR `#86` (`a2c3ff96`): renomeou o job de `temporal-pilot-ci.yml` para
+    `${{ matrix.os }} · Temporal Pilot Node ${{ matrix.node-version }}` (sem colisão com
+    `platform-validation.yml`) e provou `HyperFrames 0.10.70` verde em Ubuntu/Windows
+    (`run 51803055988`).
+  - PR `#87` (`85bc2417`): corrigiu o alvo de toque `#work-renderer-select` /
+    `.native-project-input` (`min-height: 28px; padding: 4px 8px;` em `tools/studio/style.css`,
+    eliminando as 21 ocorrências em `ci_studio_astryx_browser.py`) e incluiu
+    `tools/studio/style.css` em `studio-frontend-ci.yml`.
+  - PR `#81` (`feb39f19`) e PR `#30` (`eeeb4363`): atualizaram `tools/studio/frontend` para
+    `vite 8.4.4` e `@astryxdesign/{core,theme-neutral} 0.7.29` (PR `#30` passou após rerun do
+    `run 51815266883`, que teve corrida transitória `ERR_CONNECTION_REFUSED` no Windows —
+    acompanhar se voltar a ocorrer).
+  - Backlog limpo: 11 PRs obsoletas fechadas (`#85`, `#35`, `#34`, `#31`, `#59`, `#58`, `#51`,
+    `#45`, `#44`, `#43`, `#1`, com `#1` preservada na branch remota como referência histórica
+    para `AUD-02`) e **`0` PRs abertas**.
+- **Pendências remanescentes abertas:** `AUD-02` (`RECOMENDADA`, P-06), relatório dedicado
+  HF-FIRST-06F (P-08), decisões comerciais/editoriais do titular (P-10) e persistência
+  automática de argv em manifestos (`PEND-AV-02`). Lista completa em
   [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
 - **Validação completa no SHA da entrega:** `npm --prefix platform test` (`1.136 pass / 0 fail`),
   `python tools/run_tests.py --fast` (`732/733`, `0` falhas, `48` módulos),
   `python tools/validate_docs.py` (`24/24` PASS), `python tools/tests/test_validate_docs.py`,
   `python tools/tenant_validator.py --all --json` (`5/5` OK) e `git diff --check`.
-- **Próxima ação segura:** gerar preview instanciado dos presets V2 e V2 Compact com
-  capturas reais do produto Marca Salão (em `<RAIZ>/.workspace/`) para validar o
-  `coordinate-target-zoom` sobre a interface real antes de qualquer uso em campanha.
+- **Próxima ação segura:** iniciar a produção da primeira campanha comercial do Marca Salão no
+  Video Studio utilizando os presets V2/V2 Compact com binding de mídia e capturas reais, sem
+  publicação automática (`autoPublish: false`).

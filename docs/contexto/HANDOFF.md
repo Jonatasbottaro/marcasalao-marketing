@@ -1,6 +1,6 @@
 # Handoff: retomar o projeto
 
-## Binding de Mídia na Fila do Studio + PEND-GIT-02 — handoff vigente (25/12/2026)
+## Fechamento `PEND-GIT-01` + PRs #86/#87/#81/#30 — handoff vigente (25/12/2026)
 
 - **Ler primeiro:** [docs/README.md](../README.md),
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),
@@ -12,25 +12,27 @@
   [HANDOFF-HISTORICO.md](HANDOFF-HISTORICO.md),
   [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md) e
   [MAPA-DOCUMENTAL-HISTORICO.md](../governanca/MAPA-DOCUMENTAL-HISTORICO.md).
-- **Base consolidada:** `origin/main` @ `32bd6799ddfcc80365db737cddbf02a80d4721cb`
-  (HyperFrames `0.10.70`, `HF-FIRST-06F.6`), atualizada pela branch
-  `feat/hf-studio-media-binding-and-orphan-cleanup` (`0b37e239` + `47542e2b`) e pronta para
-  integração na `main`.
+- **Base consolidada:** `origin/main` @ `eeeb4363213a4fa73f1c4f0ffdfebbfcf5177760`
+  (`HyperFrames 0.10.70`, `0` PRs abertas; o merge desta PR documental avançará a ponta da
+  `main` em seguida).
 - **Resumo das entregas concluídas em 25/12/2026:**
-  - **Binding completo de slots de mídia na Fila (`0b37e239`):** módulo
-    `renderers/hyperframes/adapter/media-binding.mjs` + integração `--media-bindings` em
-    `studio_queue.py`, `render_hyperframes.py` e `hf_adapter.mjs`, mantendo a allowlist R4.2
-    sobre o projeto original (hashes V2 `5f550861...` e V2 Compact `f39e04d5...` intocados),
-    confinamento RIP-01/RIP-03 e staging efêmero sob `<RAIZ>/.workspace/tmp/`. Prova E2E HTTP
-    real via Fila produziu `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/studio-e2e-v2.mp4` (`23.0s`,
-    7/7 cenas PASS, `0` áudio) e `studio-e2e-v2-compact.mp4` (`13.0s`, 4/4 cenas PASS, `0` áudio)
-    com copy personalizada + capturas reais distintas + logo oficial `MS` confirmados visualmente.
-  - **Remoção do hash órfão `c7c020a0` (`47542e2b`, `PEND-GIT-02`):** removido da allowlist do
-    tenant `marca-salao` e das expectativas de auditoria ativas (`0` órfãos retidos; todos os
-    hashes `approved-current` e `historical-compat` legítimos preservados).
-- **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `PEND-GIT-02`
-  concluída; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
-- **Próxima ação segura:** revisar visualmente `studio-e2e-v2.mp4` e
-  `studio-e2e-v2-compact.mp4` em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`, decidir sobre
-  `PEND-GIT-01` (checks obrigatórios na `main`) e `P-10` (decisões comerciais/editoriais). Não
+  - **Binding de mídia na Fila + `PEND-GIT-02` (`fb5d3fcd`):** staging efêmero seguro
+    (`media-binding.mjs`, hashes R4.2 de V2 `5f550861...` e V2 Compact `f39e04d5...` intocados)
+    e remoção definitiva do hash órfão `c7c020a0` (`0` órfãos retidos).
+  - **Branch Protection `PEND-GIT-01` + PR `#86` (`a2c3ff96`):** proteção ativa e verificada na
+    `main` (`strict: true`, `ubuntu-latest · HyperFrames 0.10.70` e
+    `windows-latest · HyperFrames 0.10.70` com `app_id: 15368`, `enforce_admins: false`,
+    `required_pull_request_reviews: null`, `required_linear_history: false`,
+    `allow_force_pushes: false`, `allow_deletions: false`); job de `temporal-pilot-ci.yml`
+    renomeado sem colisão com `platform-validation.yml`.
+  - **Estabilização do Studio e Dependabot (`#87`, `#81`, `#30`):** alvo de toque
+    `#work-renderer-select` corrigido (`85bc2417`), `vite 8.3.8 → 8.4.4` (`feb39f19`),
+    `@astryxdesign/{core,theme-neutral} 0.7.16 → 0.7.29` (`eeeb4363`, observar corrida
+    transitória `ERR_CONNECTION_REFUSED` no Windows se recorrer) e 11 PRs obsoletas fechadas
+    preservando branches remotas (`0` PRs abertas).
+- **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `PEND-GIT-01` e
+  `PEND-GIT-02` concluídas; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
+- **Próxima ação segura:** produzir a primeira campanha comercial do Marca Salão no Video
+  Studio (presets V2/V2 Compact com binding de mídia e capturas reais, mantendo
+  `autoPublish: false` e VIDEO CLEAN) e aguardar decisões comerciais/editoriais `P-10`. Não
   iniciar `AUD-02` sem autorização explícita.
