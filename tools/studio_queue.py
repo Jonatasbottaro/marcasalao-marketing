@@ -1937,6 +1937,19 @@ class StudioQueue:
                     cmd.extend(['--tenant', str(snap['tenantId'])])
                 if item_row['modality'] == 'hyperframes' and native_project_stage:
                     cmd.extend(['--native-project', native_project_stage])
+                    preset_inst_abs = os.path.join(self.studio.works_dir, item_row['work_id'], 'preset-instance.json')
+                    if os.path.isfile(render_local.fs_path(preset_inst_abs)):
+                        try:
+                            with open(render_local.fs_path(preset_inst_abs), 'r', encoding='utf-8') as inst_h:
+                                inst_doc = json.load(inst_h)
+                            inst_values = inst_doc.get('values') if isinstance(inst_doc, dict) else None
+                            if isinstance(inst_values, dict) and inst_values:
+                                vars_path = os.path.join(staging_dir, 'preset-variables.json')
+                                with open(vars_path, 'w', encoding='utf-8', newline='\n') as vars_h:
+                                    json.dump(inst_values, vars_h, ensure_ascii=False, indent=2)
+                                cmd.extend(['--variables-file', vars_path])
+                        except (OSError, ValueError):
+                            pass
                 if item_row['modality'] == 'motion' and snap.get('motionPlan'):
                     plan_path = os.path.join(staging_dir, 'motion.plan.json')
                     with open(plan_path, 'w', encoding='utf-8', newline='\n') as handle:

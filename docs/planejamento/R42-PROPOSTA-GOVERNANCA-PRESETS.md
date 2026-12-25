@@ -239,10 +239,14 @@ Tipo: <conteúdo semântico | formatação/EOL | nova versão | registro/allowli
 ## 7. Limites de `--skip-check` (não substitui a governança de presets)
 
 `tools/render_hyperframes.py --skip-check` é opt-in explícito, padrão desligado e não possui
-fallback automático. No HyperFrames 0.9.103, `hyperframes check` reúne lint (HTML, timeline,
-mídia/recursos), runtime, layout, movimento, contraste WCAG, craft, áudio e HDR; portanto
-`--skip-check` não é um bypass apenas de conectividade, ele remove toda essa bateria de
-verificação. Mesmo quando usado, continuam obrigatórios os guardrails do tenant, a
+fallback automático. No HyperFrames (`0.9.103` e `0.10.70`), `hyperframes check` reúne lint
+(HTML, timeline, mídia/recursos), runtime, layout, movimento, amostragem automatizada de
+contraste (`contrast.samples`, heurística que não substitui auditoria manual completa de
+acessibilidade WCAG AA), craft, áudio e HDR; portanto `--skip-check` não é um bypass apenas
+de conectividade, ele remove toda essa bateria de verificação. Desde `HF-FIRST-06F.5`
+(24/12/2026) e no HyperFrames `0.10.70`, os presets `pc-saas-product-showcase-v2` e
+`pc-saas-product-showcase-v2-compact` passam integralmente em `hyperframes check --json`
+**sem** `--skip-check` (`0` erros). Mesmo quando usado, continuam obrigatórios os guardrails do tenant, a
 conferência do hash nativo contra a allowlist, a guarda de rede (salvo quando check e render
 são pulados juntos), a verificação de projeto nativo inalterado e as checagens de saída
 VIDEO CLEAN/geometria/duração do adaptador. `--skip-check` não altera registro, allowlist,

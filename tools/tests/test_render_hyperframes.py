@@ -348,6 +348,18 @@ class SkipCheckPropagationTest(unittest.TestCase):
         self.assertNotIn('--skip-check', export_block, 'helper de exportacao/entrega nao injeta skip-check')
         self.assertNotIn('skip_check', export_block)
 
+    def test_propagacao_explicita_de_variables_file(self):
+        result = SimpleNamespace(returncode=0, stdout='{"ok":true}', stderr='')
+        vars_path = os.path.join(self.temp.name, 'vars.json')
+        with open(vars_path, 'w', encoding='utf-8') as handle:
+            json.dump({'demo-titulo': 'Agenda organizada'}, handle)
+        rc, output, run_mock = self._run_main(
+            self._main_argv('--variables-file', vars_path, '--skip-render'), result)
+        self.assertEqual(rc, 0, output)
+        cmd = run_mock.call_args.args[0]
+        self.assertIn('--variables-file', cmd)
+        self.assertEqual(cmd[cmd.index('--variables-file') + 1], vars_path)
+
 
 if __name__ == '__main__':
     unittest.main()

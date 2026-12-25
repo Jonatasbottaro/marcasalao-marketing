@@ -108,6 +108,7 @@ function parseArgs(argv) {
         tenant: null,
         workdir: null,
         nativeProject: null,
+        variablesFile: null,
         out: null,
         quality: 'draft',
         skipRender: false,
@@ -121,6 +122,7 @@ function parseArgs(argv) {
         else if (arg === '--tenant' && i + 1 < argv.length) args.tenant = argv[++i]
         else if (arg === '--workdir' && i + 1 < argv.length) args.workdir = argv[++i]
         else if (arg === '--native-project' && i + 1 < argv.length) args.nativeProject = argv[++i]
+        else if (arg === '--variables-file' && i + 1 < argv.length) args.variablesFile = argv[++i]
         else if (arg === '--out' && i + 1 < argv.length) args.out = argv[++i]
         else if (arg === '--quality' && i + 1 < argv.length) args.quality = argv[++i]
         else if (arg === '--skip-render') args.skipRender = true
@@ -481,8 +483,11 @@ if (args.still) {
 }
 
 const videoOut = insideRoot(rootAbs, outAbs, 'out')
+const varsAbs = args.variablesFile ? insideRoot(rootAbs, args.variablesFile, 'variables file') : null
+const renderArgs = ['render', '--quality', args.quality, '--output', videoOut]
+if (varsAbs) renderArgs.push('--variables-file', varsAbs)
 diag('RENDER_STARTED')
-const render = runCommand(HF_CLI, ['render', '--quality', args.quality, '--output', videoOut], workdirAbs)
+const render = runCommand(HF_CLI, renderArgs, workdirAbs)
 diag('RENDER_COMPLETED:' + String(render.status))
 if (render.status !== 0) {
     emit({

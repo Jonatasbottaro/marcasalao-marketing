@@ -1,28 +1,62 @@
 # Estado atual do projeto
 
-**Base verificada (Upgrade HyperFrames 0.10.70, 24/12/2026):** `origin/main` @
-`5b7423e5db2fadf7387e640fe17231e1616d88f8` — merge da **HF-FIRST-06F.5** (recuperação
-audiovisual dos presets V2/V2 Compact, `validate_hyperframes_visual.py`, reconciliação R4.2
-e higiene versionada), que inclui a **PR #82** (`4c009a64`), a **PR #83** (`4524f98a`) e a
-**PR #80** (`fd9d228d`). O upgrade controlado do motor HyperFrames (`0.9.103` → `0.10.70`) e
-esta atualização documental estão na branch `chore/hyperframes-upgrade` (SHA de código
-`dd0ea2da27dc90d6cbdf8408452b99e98e718b1e`), autorizada pelo titular para integração na
-`main`. Conferir sempre a ponta real no Git.
+**Base verificada (HF-FIRST-06F.6 / Hardening 25/12/2026):** `origin/main` @
+`dd317c1e2c04fd339d4f012548dac7fce85477f2` (HyperFrames `0.10.70`, merge da `HF-FIRST-06F.5`
+e upgrade do motor), atualizada na branch `feat/hf-06f6-overnight-hardening` com: correção
+da propagação de variáveis dinâmicas (`--variables-file`) nas sub-composições de V2/V2
+Compact + reconciliação R4.2 (`897a1b2c`), paridade Windows/LF do `registry-consumption.mjs`
+(`9d7aaf91`), atualização das 9 skills upstream `heygen-com/hyperframes` (`9e7cbe05`,
+`cfaefdc5` → `e81d4bad`), propagação de `--variables-file` na Fila do Video Studio + prova
+E2E HTTP (`02b55739`) e fechamento documental seguro (`fd2b4d6a`). Conferir sempre a ponta
+real no Git.
 
 **Este arquivo contém somente o estado vigente.** O histórico das rodadas anteriores foi
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
 antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele registro.
 
-## Situação vigente (24/12/2026)
+## Situação vigente (25/12/2026)
 
-- **Missões:** `AUD-01.4 (MS-MERGE-1005)` e **`HF-FIRST-06F.5`** estão `ENCERRADA` (PR #82
-  integrada em `origin/main` @ `4c009a64`; `HF-FIRST-06F.5` validada em `374b24ee` e
-  autorizada para merge na `main`). `AUD-01`, `AUD-01.1`, `AUD-01.2`, `AUD-01.3` e
-  `MASTER 04-R1` mantêm `AUDITORIA_CONCLUIDA`; `MASTER 03A` e `MASTER 03A.1` seguem
-  `ENCERRADA`; `MASTER 04` e `MASTER 04-R` foram transicionadas para `SUBSTITUIDA`
-  (consolidadas e superadas pela `HF-FIRST-06F.5`). `AUD-02` permanece `RECOMENDADA`,
-  **não iniciada e sem autorização**. Fonte:
-  [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
+- **Missões:** `AUD-01.4 (MS-MERGE-1005)`, `HF-FIRST-06F.5` e **`HF-FIRST-06F.6`** estão
+  `ENCERRADA`. `AUD-01`, `AUD-01.1`, `AUD-01.2`, `AUD-01.3` e `MASTER 04-R1` mantêm
+  `AUDITORIA_CONCLUIDA`; `MASTER 03A` e `MASTER 03A.1` seguem `ENCERRADA`; `MASTER 04` e
+  `MASTER 04-R` seguem `SUBSTITUIDA`. `AUD-02` permanece `RECOMENDADA`, **não iniciada e
+  sem autorização**. Fonte: [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §3.
+- **Hardening pós-upgrade (`HF-FIRST-06F.6`, 25/12/2026):**
+  - **Propagação de variáveis dinâmicas em V2/V2 Compact (`897a1b2c`):** corrigido o
+    sombreamento de `window.__hfVariables` por `window.__hfVariablesByComp` no
+    `@hyperframes/core@0.10.70` em todas as 11 cenas (`s1..s7` de V2 e `s1..s4` de V2
+    Compact), permitindo substituição real dos 14/10 parâmetros via `--variables-file` sem
+    quebrar defaults nem `hyperframes check --json` (V2 `310` samples, Compact `270`
+    samples, `0` erros, sem `--skip-check`). Previews reais re-renderizados com capturas
+    limpas (`ns001-hf-v11/assets/*.png` + `marcasalao-logo.png`, sem `e2e-*` ou `"A pagar"`)
+    em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/preview-real-v2.mp4` (`23.0s`, 7/7 PASS,
+    `audioStreams: 0`) e `preview-real-v2-compact.mp4` (`13.0s`, 4/4 PASS,
+    `audioStreams: 0`), com copy personalizada confirmada visualmente nos frames.
+  - **Reconciliação R4.2 atualizada (`897a1b2c`):**
+    - `pc-saas-product-showcase-v2` (24 arquivos): `contentSha256 === rawSha256 === 5f550861c7d33717380e0b43b2211f904bba1ea641e49787ce997f13b198657f`
+    - `pc-saas-product-showcase-v2-compact` (18 arquivos): `contentSha256 === rawSha256 === f39e04d528513f15bc78aa899d2cab990ece1c73691d269ad5b237007c38f166`
+    - Hashes anteriores (`1424b2e4...`, `c1c9915b...`, `3620f778...`, `d4bf9ad9...`)
+      preservados como `historical-compat`; órfão `c7c020a0...` mantido como
+      `blocked-orphan-retain`.
+  - **Paridade Windows/LF (`9d7aaf91`):** regras cirúrgicas `eol=lf` em `.gitattributes`
+    para os arquivos do `hyperframes.lock.json` e ajuste `?? ""` em `styleValue` de
+    `registry-consumption.mjs` para `linkedom 0.18.12`; `registry-consumption.mjs` passa
+    100% no Windows (`13 checks passed; 0 fail`).
+  - **Skills upstream (`9e7cbe05`):** 9 skills travadas de `heygen-com/hyperframes`
+    atualizadas de `cfaefdc5` para `e81d4bad` via `npx skills update -p -y`, com
+    `validate_docs.py` mantido em `24/24 PASS` (368 documentos).
+  - **Prova E2E HTTP do Video Studio (`02b55739`):** adicionada propagação de
+    `--variables-file` a partir de `preset-instance.json` em `tools/studio_queue.py`,
+    `tools/render_hyperframes.py` e `renderers/hyperframes/adapter/hf_adapter.mjs` (+ teste
+    unitário em `test_render_hyperframes.py`). Prova E2E em `127.0.0.1:8879` com
+    `pc-saas-product-showcase-v2-compact` validou MP4 `1080x1920`, `13.0s`, `0` áudio,
+    narração TXT separada, reabertura sem re-render e copy personalizada confirmada
+    visualmente nos frames (substituição de slots de mídia via Fila permanece como evolução
+    futura para preservar `verifyNativeProjectUnchanged`).
+  - **Pendências fechadas (`fd2b4d6a`):** `PEND-AV-01` (help de `--skip-check`),
+    `PEND-AV-03` (qualificação WCAG vs `contrast.samples`), `P-09` (notas de consolidação
+    em `docs/hyperframes-criativo/README.md` e `FINALIZACAO-HYPERFRAMES-FIRST.md`) e
+    `CI-E-PRS.md` alinhado ao `HyperFrames 0.10.70`.
 - **Recuperação audiovisual concluída (`HF-FIRST-06F.5`, 24/12/2026):**
   - **13 HTMLs consolidados** em `renderers/hyperframes/compositions/marca-salao/pc-saas-product-showcase-v2/`
     (`index.html` + 7 cenas) e `pc-saas-product-showcase-v2-compact/` (`index.html` + 4 cenas):

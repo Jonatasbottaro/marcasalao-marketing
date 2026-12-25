@@ -5,11 +5,11 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 24/12/2026 (Upgrade HyperFrames 0.10.70):** `origin/main` @
-`5b7423e5db2fadf7387e640fe17231e1616d88f8` (merge da HF-FIRST-06F.5 + higiene versionada;
-inclui PR #82 em `4c009a64`, PR #83 em `4524f98a` e PR #80 em `fd9d228d`), atualizada com o
-upgrade controlado do motor HyperFrames (`0.9.103` → `0.10.70`, `dd0ea2da`) pronto para
-integração na `main`. Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
+**Base verificada em 25/12/2026 (HF-FIRST-06F.6):** `origin/main` @
+`dd317c1e2c04fd339d4f012548dac7fce85477f2` (HyperFrames `0.10.70`), atualizada pela branch
+`feat/hf-06f6-overnight-hardening` (propagação de variáveis V2/V2 Compact, paridade
+Windows/LF, skills upstream, prova E2E do Studio e fechamento documental). Consolidação
+registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
 classificado vigente (368 documentos) está em

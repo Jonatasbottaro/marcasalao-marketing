@@ -1,12 +1,14 @@
 # Documentação Criativa HyperFrames — Marca Salão Marketing (HF-004)
 
-> **Nota AUD-01 (22/12/2026):** este índice e a tabela “Estado atual” abaixo são um snapshot
-> histórico da HF-005.2 (30/11/2026) e **não** descrevem o estado vigente. Para o estado
-> atual (HF-FIRST-06F.4, PR #80 mesclada em `fd9d228d`, candidatas F/G e preset V2 Compact),
-> consulte a zona vigente de [../contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) e
+> **Nota de consolidação (P-09, 25/12/2026):** este índice e a tabela “Estado atual” abaixo
+> são um snapshot histórico da HF-005.2 (30/11/2026) e **não** descrevem o estado vigente.
+> Para o estado atual (HyperFrames `0.10.70`, `HF-FIRST-06F.5` encerrada, propagação de
+> variáveis dinâmicas V2/V2 Compact corrigida e validada sem `--skip-check`, candidatas
+> F2/G2 e previews reais em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`), consulte a zona
+> vigente de [../contexto/ESTADO-ATUAL.md](../contexto/ESTADO-ATUAL.md) e
 > [../governanca/MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) §19.
-> **Classificação:** `DESATUALIZADO` no Apêndice A do mapa, com consolidação pendente
-> (P-09); conteúdo preservado sem reescrita.
+> **Classificação:** `DESATUALIZADO` no Apêndice A do mapa; conteúdo histórico preservado
+> sem reescrita.
 
 Esta pasta registra a direção, os contratos visuais, os templates, os testes e o handoff
 da Operação Master HF-004. A fonte normativa de marca continua em
