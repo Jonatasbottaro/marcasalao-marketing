@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/studio/frontend/**'
       - 'tools/studio/index.html'
+      - 'tools/studio/style.css'
       - 'tools/studio/app.js'
       - 'tools/video_studio.py'
       - 'tools/tests/test_studio_astryx_frontend.py'
@@ -14,6 +15,7 @@ on:
     paths:
       - 'tools/studio/frontend/**'
       - 'tools/studio/index.html'
+      - 'tools/studio/style.css'
       - 'tools/studio/app.js'
       - 'tools/video_studio.py'
       - 'tools/tests/test_studio_astryx_frontend.py'
