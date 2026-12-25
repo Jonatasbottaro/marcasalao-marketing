@@ -1,6 +1,6 @@
 # Handoff: retomar o projeto
 
-## HF-FIRST-06F.6 (Hardening pós-upgrade 0.10.70) — handoff vigente (25/12/2026)
+## Binding de Mídia na Fila do Studio + PEND-GIT-02 — handoff vigente (25/12/2026)
 
 - **Ler primeiro:** [docs/README.md](../README.md),
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md),
@@ -12,29 +12,25 @@
   [HANDOFF-HISTORICO.md](HANDOFF-HISTORICO.md),
   [PROXIMOS-PASSOS-HISTORICO.md](PROXIMOS-PASSOS-HISTORICO.md) e
   [MAPA-DOCUMENTAL-HISTORICO.md](../governanca/MAPA-DOCUMENTAL-HISTORICO.md).
-- **Base consolidada:** `origin/main` @ `dd317c1e2c04fd339d4f012548dac7fce85477f2`
-  (HyperFrames `0.10.70`), atualizada pela branch `feat/hf-06f6-overnight-hardening`
-  (`897a1b2c`..`fd2b4d6a`) e pronta para integração na `main`.
-- **Resumo das entregas concluídas em 25/12/2026 (`HF-FIRST-06F.6`):**
-  - **Propagação de variáveis V2/V2 Compact (`897a1b2c`):** 11 cenas corrigidas para aplicar
-    `window.__hfVariables` via `--variables-file`; reconciliação R4.2 atualizada
-    (`5f550861...` e `f39e04d5...`, preservando todos os hashes históricos e o órfão
-    `c7c020a0`); novos previews reais com capturas limpas (`ns001-hf-v11/assets/*.png`)
-    gerados em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/preview-real-v2.mp4` e
-    `preview-real-v2-compact.mp4` (`VIDEO CLEAN`, `0` áudio).
-  - **Paridade Windows/LF (`9d7aaf91`):** `registry-consumption.mjs` verde 100% no Windows
-    (`13 checks passed; 0 fail`).
-  - **Skills upstream (`9e7cbe05`):** 9 skills `heygen-com/hyperframes` atualizadas de
-    `cfaefdc5` → `e81d4bad` com `validate_docs.py` em `24/24 PASS`.
-  - **Video Studio E2E (`02b55739`):** `--variables-file` propagado pela Fila de Produção
-    até `hyperframes render` e comprovado visualmente via HTTP (`127.0.0.1:8879`,
-    `pc-saas-product-showcase-v2-compact`, `13.0s`, `0` áudio).
-  - **Pendências fechadas (`fd2b4d6a`):** `PEND-AV-01`, `PEND-AV-03`, `P-09` (notas em
-    `docs/hyperframes-criativo/README.md` e `FINALIZACAO-HYPERFRAMES-FIRST.md`) e
-    `CI-E-PRS.md` atualizado para `HyperFrames 0.10.70`.
-- **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `MASTER 04` e
-  `MASTER 04-R` `SUBSTITUIDA`; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
-- **Próxima ação segura:** revisar visualmente `preview-real-v2.mp4` e
-  `preview-real-v2-compact.mp4` em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`, decidir
-  sobre `PEND-GIT-01` (checks obrigatórios na `main`), `PEND-GIT-02` (órfão `c7c020a0`) e
-  `P-10` (decisões comerciais/editoriais). Não iniciar `AUD-02` sem autorização explícita.
+- **Base consolidada:** `origin/main` @ `32bd6799ddfcc80365db737cddbf02a80d4721cb`
+  (HyperFrames `0.10.70`, `HF-FIRST-06F.6`), atualizada pela branch
+  `feat/hf-studio-media-binding-and-orphan-cleanup` (`0b37e239` + `47542e2b`) e pronta para
+  integração na `main`.
+- **Resumo das entregas concluídas em 25/12/2026:**
+  - **Binding completo de slots de mídia na Fila (`0b37e239`):** módulo
+    `renderers/hyperframes/adapter/media-binding.mjs` + integração `--media-bindings` em
+    `studio_queue.py`, `render_hyperframes.py` e `hf_adapter.mjs`, mantendo a allowlist R4.2
+    sobre o projeto original (hashes V2 `5f550861...` e V2 Compact `f39e04d5...` intocados),
+    confinamento RIP-01/RIP-03 e staging efêmero sob `<RAIZ>/.workspace/tmp/`. Prova E2E HTTP
+    real via Fila produziu `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/studio-e2e-v2.mp4` (`23.0s`,
+    7/7 cenas PASS, `0` áudio) e `studio-e2e-v2-compact.mp4` (`13.0s`, 4/4 cenas PASS, `0` áudio)
+    com copy personalizada + capturas reais distintas + logo oficial `MS` confirmados visualmente.
+  - **Remoção do hash órfão `c7c020a0` (`47542e2b`, `PEND-GIT-02`):** removido da allowlist do
+    tenant `marca-salao` e das expectativas de auditoria ativas (`0` órfãos retidos; todos os
+    hashes `approved-current` e `historical-compat` legítimos preservados).
+- **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `PEND-GIT-02`
+  concluída; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
+- **Próxima ação segura:** revisar visualmente `studio-e2e-v2.mp4` e
+  `studio-e2e-v2-compact.mp4` em `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/`, decidir sobre
+  `PEND-GIT-01` (checks obrigatórios na `main`) e `P-10` (decisões comerciais/editoriais). Não
+  iniciar `AUD-02` sem autorização explícita.

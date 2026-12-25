@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { loadTenant, resolveVideoTokens, validateGuardrails, validateNativeProjectHash } from './tenant.mjs'
 import { composeProject } from './compose.mjs'
 import { hashNativeProject, prepareNativeProject } from './native-project.mjs'
+import { stageNativeProjectWithMedia } from './media-binding.mjs'
 import { assertInsideRealRoot, realRoot } from './paths.mjs'
 
 const RUNTIME_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -109,6 +110,7 @@ function parseArgs(argv) {
         workdir: null,
         nativeProject: null,
         variablesFile: null,
+        mediaBindings: null,
         out: null,
         quality: 'draft',
         skipRender: false,
@@ -123,6 +125,7 @@ function parseArgs(argv) {
         else if (arg === '--workdir' && i + 1 < argv.length) args.workdir = argv[++i]
         else if (arg === '--native-project' && i + 1 < argv.length) args.nativeProject = argv[++i]
         else if (arg === '--variables-file' && i + 1 < argv.length) args.variablesFile = argv[++i]
+        else if (arg === '--media-bindings' && i + 1 < argv.length) args.mediaBindings = argv[++i]
         else if (arg === '--out' && i + 1 < argv.length) args.out = argv[++i]
         else if (arg === '--quality' && i + 1 < argv.length) args.quality = argv[++i]
         else if (arg === '--skip-render') args.skipRender = true
@@ -369,13 +372,47 @@ if (composed.nativeProject && !validateNativeProjectHash(tenant, composed.projec
     process.exit(3)
 }
 
+let activeWorkdir = workdirAbs
+let activeVarsAbs = args.variablesFile ? insideRoot(rootAbs, args.variablesFile, 'variables file') : null
+let boundSlots = []
+let cleanupMediaStage = () => {}
+
+if (composed.nativeProject && args.mediaBindings) {
+    let bindingsPayload
+    try {
+        const bindingsPath = insideRoot(rootAbs, args.mediaBindings, 'media-bindings')
+        bindingsPayload = JSON.parse(readFileSync(bindingsPath, 'utf8'))
+    } catch (error) {
+        emit({ ok: false, failureCode: 'MEDIA_BINDING_INVALID', detail: String(error.message ?? error) }, 3)
+        process.exit(3)
+    }
+    try {
+        const staged = stageNativeProjectWithMedia({
+            nativeProjectDir: nativeProjectAbs,
+            root: rootAbs,
+            bindings: bindingsPayload,
+            variablesFile: activeVarsAbs,
+        })
+        activeWorkdir = staged.stageDir
+        activeVarsAbs = staged.variablesFile
+        boundSlots = staged.boundSlots
+        cleanupMediaStage = staged.cleanup
+        process.on('exit', () => cleanupMediaStage())
+    } catch (error) {
+        const msg = String(error.message ?? error)
+        emit({ ok: false, failureCode: msg.split(':')[0] || 'MEDIA_BINDING_FAILED', detail: msg }, 3)
+        process.exit(3)
+    }
+}
+
+try {
 if (!args.skipCheck) {
     if (!existsSync(HF_CLI)) {
         emit({ ok: false, failureCode: 'HF_BINARY_MISSING', path: HF_CLI }, 4)
         process.exit(4)
     }
     diag('CHECK_STARTED')
-    const check = runCommand(HF_CLI, ['check'], workdirAbs)
+    const check = runCommand(HF_CLI, ['check'], activeWorkdir)
     diag('CHECK_COMPLETED:' + String(check.status))
     if (check.status !== 0) {
         emit({
@@ -421,7 +458,7 @@ if (args.still) {
         '--keep',
         '--output', snapDir,
         '--json',
-    ], workdirAbs)
+    ], activeWorkdir)
     if (snapshot.status !== 0) {
         emit({
             ok: false,
@@ -483,11 +520,10 @@ if (args.still) {
 }
 
 const videoOut = insideRoot(rootAbs, outAbs, 'out')
-const varsAbs = args.variablesFile ? insideRoot(rootAbs, args.variablesFile, 'variables file') : null
 const renderArgs = ['render', '--quality', args.quality, '--output', videoOut]
-if (varsAbs) renderArgs.push('--variables-file', varsAbs)
+if (activeVarsAbs) renderArgs.push('--variables-file', activeVarsAbs)
 diag('RENDER_STARTED')
-const render = runCommand(HF_CLI, renderArgs, workdirAbs)
+const render = runCommand(HF_CLI, renderArgs, activeWorkdir)
 diag('RENDER_COMPLETED:' + String(render.status))
 if (render.status !== 0) {
     emit({
@@ -551,6 +587,10 @@ emit({
     workdir: workdirAbs,
     narrationFile: composed.narrationFile ?? path.join(workdirAbs, 'narracao.txt'),
     beats: composed.beats,
+    boundSlots,
     ...nativeMetadata(composed),
 }, 0)
+} finally {
+    cleanupMediaStage()
+}
 process.exit(0)

@@ -360,6 +360,18 @@ class SkipCheckPropagationTest(unittest.TestCase):
         self.assertIn('--variables-file', cmd)
         self.assertEqual(cmd[cmd.index('--variables-file') + 1], vars_path)
 
+    def test_propagacao_explicita_de_media_bindings(self):
+        result = SimpleNamespace(returncode=0, stdout='{"ok":true}', stderr='')
+        bindings_path = os.path.join(self.temp.name, 'bindings.json')
+        with open(bindings_path, 'w', encoding='utf-8') as handle:
+            json.dump([{'slotId': 'captura-principal', 'path': '.workspace/tmp/a.png', 'required': True}], handle)
+        rc, output, run_mock = self._run_main(
+            self._main_argv('--media-bindings', bindings_path, '--skip-render'), result)
+        self.assertEqual(rc, 0, output)
+        cmd = run_mock.call_args.args[0]
+        self.assertIn('--media-bindings', cmd)
+        self.assertEqual(cmd[cmd.index('--media-bindings') + 1], bindings_path)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -131,11 +131,6 @@ export const TENANT_ALLOWLIST_AUDIT = [
         verdict: 'approved-current',
     },
     {
-        hash: 'c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a',
-        origin: 'pc-saas-product-showcase-v2 pre-e245a08d (sem arquivo atual)',
-        verdict: 'blocked-orphan-retain',
-    },
-    {
         hash: '3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72',
         origin: 'pc-saas-product-showcase-v2 pre-hf06f5 (hash historico)',
         verdict: 'historical-compat',

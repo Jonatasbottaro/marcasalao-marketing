@@ -1948,6 +1948,22 @@ class StudioQueue:
                                 with open(vars_path, 'w', encoding='utf-8', newline='\n') as vars_h:
                                     json.dump(inst_values, vars_h, ensure_ascii=False, indent=2)
                                 cmd.extend(['--variables-file', vars_path])
+                            inst_media = inst_doc.get('media') if isinstance(inst_doc, dict) else None
+                            if isinstance(inst_media, list) and inst_media:
+                                bindings = [
+                                    {
+                                        'slotId': m.get('slotId'),
+                                        'path': m.get('path'),
+                                        'required': True,
+                                    }
+                                    for m in inst_media
+                                    if isinstance(m, dict) and m.get('slotId') and m.get('path')
+                                ]
+                                if bindings:
+                                    bindings_path = os.path.join(staging_dir, 'preset-media-bindings.json')
+                                    with open(bindings_path, 'w', encoding='utf-8', newline='\n') as bind_h:
+                                        json.dump(bindings, bind_h, ensure_ascii=False, indent=2)
+                                    cmd.extend(['--media-bindings', bindings_path])
                         except (OSError, ValueError):
                             pass
                 if item_row['modality'] == 'motion' and snap.get('motionPlan'):

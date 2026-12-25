@@ -1,14 +1,12 @@
 # Estado atual do projeto
 
-**Base verificada (HF-FIRST-06F.6 / Hardening 25/12/2026):** `origin/main` @
-`dd317c1e2c04fd339d4f012548dac7fce85477f2` (HyperFrames `0.10.70`, merge da `HF-FIRST-06F.5`
-e upgrade do motor), atualizada na branch `feat/hf-06f6-overnight-hardening` com: correção
-da propagação de variáveis dinâmicas (`--variables-file`) nas sub-composições de V2/V2
-Compact + reconciliação R4.2 (`897a1b2c`), paridade Windows/LF do `registry-consumption.mjs`
-(`9d7aaf91`), atualização das 9 skills upstream `heygen-com/hyperframes` (`9e7cbe05`,
-`cfaefdc5` → `e81d4bad`), propagação de `--variables-file` na Fila do Video Studio + prova
-E2E HTTP (`02b55739`) e fechamento documental seguro (`fd2b4d6a`). Conferir sempre a ponta
-real no Git.
+**Base verificada (Binding de Mídia na Fila + PEND-GIT-02, 25/12/2026):** `origin/main` @
+`32bd6799ddfcc80365db737cddbf02a80d4721cb` (HyperFrames `0.10.70`, merge da `HF-FIRST-06F.6`),
+atualizada na branch `feat/hf-studio-media-binding-and-orphan-cleanup` com: binding seguro de
+slots de mídia em staging efêmero na Fila de Produção do Video Studio (`0b37e239`, preservando
+os hashes R4.2 de V2 `5f550861...` e V2 Compact `f39e04d5...` intactos) e remoção definitiva do
+hash órfão `c7c020a0...` da allowlist e expectativas ativas (`47542e2b`, encerrando
+`PEND-GIT-02`). Conferir sempre a ponta real no Git.
 
 **Este arquivo contém somente o estado vigente.** O histórico das rodadas anteriores foi
 preservado sem reescrita em [ESTADO-ATUAL-HISTORICO.md](ESTADO-ATUAL-HISTORICO.md); menções
@@ -36,8 +34,9 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
     - `pc-saas-product-showcase-v2` (24 arquivos): `contentSha256 === rawSha256 === 5f550861c7d33717380e0b43b2211f904bba1ea641e49787ce997f13b198657f`
     - `pc-saas-product-showcase-v2-compact` (18 arquivos): `contentSha256 === rawSha256 === f39e04d528513f15bc78aa899d2cab990ece1c73691d269ad5b237007c38f166`
     - Hashes anteriores (`1424b2e4...`, `c1c9915b...`, `3620f778...`, `d4bf9ad9...`)
-      preservados como `historical-compat`; órfão `c7c020a0...` mantido como
-      `blocked-orphan-retain`.
+      preservados como `historical-compat`; órfão `c7c020a0...` **removido definitivamente**
+      da allowlist e expectativas ativas por autorização expressa do titular (`47542e2b`,
+      `PEND-GIT-02` encerrada; `0` órfãos retidos).
   - **Paridade Windows/LF (`9d7aaf91`):** regras cirúrgicas `eol=lf` em `.gitattributes`
     para os arquivos do `hyperframes.lock.json` e ajuste `?? ""` em `styleValue` de
     `registry-consumption.mjs` para `linkedom 0.18.12`; `registry-consumption.mjs` passa
@@ -45,14 +44,20 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   - **Skills upstream (`9e7cbe05`):** 9 skills travadas de `heygen-com/hyperframes`
     atualizadas de `cfaefdc5` para `e81d4bad` via `npx skills update -p -y`, com
     `validate_docs.py` mantido em `24/24 PASS` (368 documentos).
-  - **Prova E2E HTTP do Video Studio (`02b55739`):** adicionada propagação de
-    `--variables-file` a partir de `preset-instance.json` em `tools/studio_queue.py`,
-    `tools/render_hyperframes.py` e `renderers/hyperframes/adapter/hf_adapter.mjs` (+ teste
-    unitário em `test_render_hyperframes.py`). Prova E2E em `127.0.0.1:8879` com
-    `pc-saas-product-showcase-v2-compact` validou MP4 `1080x1920`, `13.0s`, `0` áudio,
-    narração TXT separada, reabertura sem re-render e copy personalizada confirmada
-    visualmente nos frames (substituição de slots de mídia via Fila permanece como evolução
-    futura para preservar `verifyNativeProjectUnchanged`).
+  - **Binding completo de slots de mídia na Fila do Video Studio (`0b37e239`, 25/12/2026):**
+    implementado `renderers/hyperframes/adapter/media-binding.mjs` e integração `--media-bindings`
+    em `tools/studio_queue.py`, `tools/render_hyperframes.py` e `hf_adapter.mjs`. O adaptador
+    valida primeiro o projeto nativo original contra a allowlist R4.2, valida todos os slots
+    contra RIP-01/RIP-03 (bloqueando traversal, symlinks externos, URLs remotas e extensões fora
+    de `.png/.jpg/.jpeg/.webp`), cria cópia de staging efêmera sob `<RAIZ>/.workspace/tmp/`,
+    injeta cada slot com nome distinto (`assets/slot-<slotId><ext>`), atualiza `src` estático,
+    `default` em `data-composition-variables` e `--variables-file`, limpa o staging no encerramento
+    e confirma `verifyNativeProjectUnchanged` no projeto original. Prova E2E HTTP (`127.0.0.1:8881`)
+    em `pc-saas-product-showcase-v2` (`23.0s`, 7/7 cenas PASS, `audioStreams: 0`,
+    `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/studio-e2e-v2.mp4`) e
+    `pc-saas-product-showcase-v2-compact` (`13.0s`, 4/4 cenas PASS, `audioStreams: 0`,
+    `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/studio-e2e-v2-compact.mp4`) confirmou visualmente
+    copy personalizada + capturas reais distintas + logo oficial `MS` renderizados 100% pela Fila.
   - **Pendências fechadas (`fd2b4d6a`):** `PEND-AV-01` (help de `--skip-check`),
     `PEND-AV-03` (qualificação WCAG vs `contrast.samples`), `P-09` (notas de consolidação
     em `docs/hyperframes-criativo/README.md` e `FINALIZACAO-HYPERFRAMES-FIRST.md`) e
@@ -120,12 +125,10 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   [CONTINUIDADE-ENTRE-IDES.md](CONTINUIDADE-ENTRE-IDES.md), inventário classificado
   [MAPA-DOCUMENTAL.md](../governanca/MAPA-DOCUMENTAL.md) (368 documentos) e validador
   `tools/validate_docs.py` (`24/24` checks PASS).
-- **Pendências remanescentes abertas:** decisão do titular sobre o hash órfão `c7c020a0`
-  (`PEND-GIT-02`), avaliação de checks obrigatórios na `main` (`PEND-GIT-01`), atualização
-  futura separada das skills upstream `.agents/skills/` (`cfaefdc5` → `f1670404`, parte
-  remanescente de P-04), `AUD-02` (`RECOMENDADA`, P-06), relatório dedicado HF-FIRST-06F
-  (P-08), consolidação documental remanescente (P-09), decisões comerciais/editoriais do
-  titular (P-10) e ajustes menores `PEND-AV-01`..`03`. Lista completa em
+- **Pendências remanescentes abertas:** avaliação de checks obrigatórios na `main`
+  (`PEND-GIT-01`), `AUD-02` (`RECOMENDADA`, P-06), relatório dedicado HF-FIRST-06F (P-08),
+  decisões comerciais/editoriais do titular (P-10) e persistência automática de argv em
+  manifestos (`PEND-AV-02`). Lista completa em
   [GESTAO-DE-MISSOES.md](../governanca/GESTAO-DE-MISSOES.md) §4.
 - **Validação completa no SHA da entrega:** `npm --prefix platform test` (`1.136 pass / 0 fail`),
   `python tools/run_tests.py --fast` (`732/733`, `0` falhas, `48` módulos),
