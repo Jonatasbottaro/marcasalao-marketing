@@ -1,10 +1,10 @@
 # Gestão de missões
 
-**Base:** `origin/main` @ `4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da PR #82 —
-governança documental AUD-01/AUD-01.1/AUD-01.4, que inclui PR #83 em `4524f98a` e PR #80 em
-`fd9d228d`), atualizada em **24/12/2026** com o fechamento da **HF-FIRST-06F.5**
-(`fix/hf-first-06f5-audiovisual-recovery` @ `374b24ee405dda1c0c831a4025756e81d026078b`,
-autorizada para merge na `main`).
+**Base:** `origin/main` @ `5b7423e5db2fadf7387e640fe17231e1616d88f8` (merge da
+HF-FIRST-06F.5, 24/12/2026; inclui PR #82 em `4c009a64`, PR #83 em `4524f98a` e PR #80 em
+`fd9d228d`), atualizada em **24/12/2026** com o upgrade controlado do HyperFrames
+(`0.9.103` → `0.10.70`, `chore/hyperframes-upgrade` @ `dd0ea2da`, autorizada para merge na
+`main`).
 **Escopo:** registrar estados de missão, distinguir o que está encerrado do que é parcial,
 atual ou apenas recomendado, e impedir que registro histórico seja lido como ordem de
 retomada. Complementa [DOCUMENTACAO.md](DOCUMENTACAO.md),
@@ -67,7 +67,7 @@ retomada. Complementa [DOCUMENTACAO.md](DOCUMENTACAO.md),
 | P-01 | HTMLs não consolidados do MASTER 04 | **Resolvida na `HF-FIRST-06F.5` (24/12/2026):** os 13 HTMLs de V2 e V2 Compact foram consolidados, validados sem `--skip-check` e reconciliados na R4.2 (`40df2f68` / `374b24ee`). | `docs/contexto/ESTADO-ATUAL.md` |
 | P-02 | Ausência de F2/G2 conforme auditoria anterior | **Resolvida na `HF-FIRST-06F.5` (24/12/2026):** candidatas F2 (`23.0s`, 7/7 cenas PASS, 0 áudio) e G2 (`13.0s`, 4/4 cenas PASS, 0 áudio) renderizadas, auditadas por `validate_hyperframes_visual.py` e aprovadas visualmente pelo titular. | `<RAIZ>/.workspace/VIDEOS-PARA-AVALIACAO/` e `docs/contexto/ESTADO-ATUAL.md` |
 | P-03 | Defeitos audiovisuais conhecidos de F/G | **Resolvida na `HF-FIRST-06F.5` (24/12/2026):** UTF-8/PT-BR, chaves duplas `{{ }}`, tokens `{PRIMARY}`/`{BG}`, variáveis `placeholder`, SVGs da agenda e coreografia GSAP corrigidos nos 13 HTMLs. | `docs/contexto/ESTADO-ATUAL.md` |
-| P-04 | Investigação e upgrade controlado futuro do HyperFrames (`0.9.103`) | **Aberta:** não iniciada; versão `0.9.103` mantida por decisão do titular. Escopo e autorização futura dependem do titular. | `docs/contexto/PROXIMOS-PASSOS.md` |
+| P-04 | Upgrade controlado do HyperFrames (`0.9.103` → `0.10.70`) e skills upstream | **Upgrade do motor concluído (24/12/2026):** `hyperframes` e `@hyperframes/producer` atualizados para `0.10.70` (`puppeteer-core 25.19.0`, `chrome-headless-shell@158.0.8127.88` mantido no Ubuntu CI), com todos os gates locais aprovados (`dd0ea2da`) e F2/G2 aprovadas visualmente pelo titular. **Remanescente aberto:** atualização das skills upstream `.agents/skills/` (`cfaefdc5` → `f1670404`) em etapa separada futura. | `docs/contexto/ESTADO-ATUAL.md` e `docs/contexto/PROXIMOS-PASSOS.md` |
 | P-05 | Auditoria e limpeza de worktrees | **Resolvida na higiene de 24/12/2026:** 21 worktrees antigas e 19 branches locais já sincronizadas/mescladas foram removidas com segurança; `<RAIZ>/.workspace/` reduzido de ~8,89 GB para ~418 MB; checkout principal 100% limpo. | `docs/contexto/ESTADO-ATUAL.md` e `docs/contexto/HANDOFF.md` |
 | P-06 | Auditoria de engenharia de contexto | **Aberta:** memória, skills, MCP e `.ai-memory.toml` não foram alterados; candidata a `AUD-02` (`RECOMENDADA`). | Candidata a `AUD-02` |
 | P-07 | Conflito de instruções em templates e índices de campanha | **Resolvida na AUD-01.1 (22/12/2026):** integrada na `main` via PR #82 (`4c009a64`). | `MAPA-DOCUMENTAL.md` §19 e Apêndice A |
