@@ -1,21 +1,43 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-s5-recursos"
   data-composition-duration="3"
-  data-composition-variables='[{"id":"placeholder","type":"string","role":"content","label":"parametro","default":""}]'
+  data-composition-variables='[
+    { "id": "recursos-titulo", "type": "string", "role": "content", "label": "Título dos recursos", "default": "Dois pontos da tela", "maxLength": 30 },
+    { "id": "recurso-a-rotulo", "type": "string", "role": "content", "label": "Rótulo do recurso A", "default": "Filtro rápido", "maxLength": 18 },
+    { "id": "recurso-b-rotulo", "type": "string", "role": "content", "label": "Rótulo do recurso B", "default": "Detalhe do card", "maxLength": 18 },
+    { "id": "captura-recurso-a", "type": "string", "role": "content", "label": "Captura do recurso A", "default": "assets/captura-placeholder.png" },
+    { "id": "captura-recurso-b", "type": "string", "role": "content", "label": "Captura do recurso B", "default": "assets/captura-placeholder-b.png" }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s5-recursos</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 - Cena s5-recursos</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-s5-recursos" data-duration="3" data-fps="30">
         <style>
           #root {
-            position: absolute; inset: 0; overflow: hidden;
-            font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620;
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 24% 68%, rgba(79,140,255,0.14), transparent 38%),
+              radial-gradient(circle at 82% 26%, rgba(245,193,7,0.09), transparent 36%),
+              var(--bg);
           }
           .s-header {
             position: absolute; top: 0; left: 0; right: 0; height: 170px;
-            background: #0E121C; display: flex; align-items: center; justify-content: space-between;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
             padding: 0 48px;
           }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
@@ -23,40 +45,71 @@
             background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
             padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
           }
-
-          .s5-titulo { position: absolute; left: 120px; top: 330px; font-size: 40px; font-weight: 700; }
-          .s5-sub { position: absolute; left: 120px; top: 430px; font-size: 26px; color: var(--muted); max-width: 840px; line-height: 1.35; }
-          .s5-card { position: absolute; width: 440px; height: 300px; border: 1px solid rgba(181,192,210,.22); border-radius: 20px; background: var(--surface); overflow: hidden; }
+          .s-stage { position: absolute; inset: 0; }
+          .s5-titulo {
+            position: absolute; left: 96px; top: 296px; width: 888px;
+            font-size: 56px; font-weight: 700; line-height: 1.1; color: var(--text);
+          }
+          .s5-sub {
+            position: absolute; left: 96px; top: 396px; width: 888px;
+            font-size: 30px; color: var(--muted); line-height: 1.35;
+          }
+          .s5-card {
+            position: absolute; width: 452px; height: 420px;
+            border: 1px solid rgba(180,192,210,0.26);
+            border-radius: 22px; background: var(--surface);
+            overflow: hidden;
+            box-shadow: 0 26px 60px rgba(0,0,0,0.42);
+            transform-origin: 50% 50%;
+          }
           .s5-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-          .s5-chip { position: absolute; left: 18px; bottom: 18px; background: {PRIMARY}; color: {BG}; font-weight: 700; font-size: 24px; padding: 8px 16px; border-radius: 8px; }
-          #s5-card-a {{ left: 60px; top: 560px; }}
-          #s5-card-b {{ left: 580px; top: 560px; }}
-          :root {{ --bg: {BG}; --surface: {SURFACE}; --primary: {PRIMARY}; --secondary: {SECONDARY}; --text: {TEXT}; --muted: {MUTED}; }}
-
+          .s5-card-scrim {
+            position: absolute; left: 0; right: 0; bottom: 0; height: 112px;
+            background: linear-gradient(to top, rgba(14,18,28,0.88), transparent);
+          }
+          .s5-chip {
+            position: absolute; left: 20px; bottom: 20px;
+            background: var(--primary); color: var(--bg);
+            font-weight: 700; font-size: 26px; padding: 10px 18px; border-radius: 10px;
+          }
+          #s5-card-a { left: 60px; top: 540px; }
+          #s5-card-b { left: 568px; top: 540px; }
         </style>
-        <header class="s-header" id="s5-recursos-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+        <header class="s-header" id="s5-header" data-layout-allow-safe-zone>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s5-recursos-stage" class="s-stage">
-
-          <div class="s5-titulo" id="s5-titulo" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="recursos-titulo">Dois pontos da tela</div>
-          <div class="s5-sub" id="s5-sub" data-layout-allow-safe-zone data-layout-allow-overflow data-var-text="recursos-texto">Mostre o fluxo sem esconder o detalhe.</div>
-          <div class="s5-card" id="s5-card-a" data-layout-allow-safe-zone data-layout-allow-overflow>
+          <div class="s5-titulo" id="s5-titulo" data-layout-allow-safe-zone data-var-text="recursos-titulo">Dois pontos da tela</div>
+          <div class="s5-sub" id="s5-sub" data-layout-allow-safe-zone>Acompanhe cada etapa sem perder o contexto.</div>
+          <div class="s5-card" id="s5-card-a" data-layout-allow-safe-zone>
             <img id="s5-img-a" src="assets/captura-placeholder.png" data-var-src="captura-recurso-a" alt="Recurso A" />
+            <div class="s5-card-scrim"></div>
             <div class="s5-chip" id="s5-rotulo-a" data-var-text="recurso-a-rotulo">Filtro rápido</div>
           </div>
-          <div class="s5-card" id="s5-card-b" data-layout-allow-safe-zone data-layout-allow-overflow>
+          <div class="s5-card" id="s5-card-b" data-layout-allow-safe-zone>
             <img id="s5-img-b" src="assets/captura-placeholder-b.png" data-var-src="captura-recurso-b" alt="Recurso B" />
+            <div class="s5-card-scrim"></div>
             <div class="s5-chip" id="s5-rotulo-b" data-var-text="recurso-b-rotulo">Detalhe do card</div>
           </div>
-
         </div>
         <script>
           (function () {
             "use strict";
-            const tl = gsap.timeline({ paused: true });
-            tl.to({}, { duration: 3 });
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo e subtitulo
+            tl.set("#s5-titulo", { opacity: 1, y: 54 }, 0.05);
+            tl.to("#s5-titulo", { y: 0, duration: 0.18, ease: "power4.out" }, 0.05);
+            tl.set("#s5-sub", { opacity: 1, y: 36 }, 0.16);
+            tl.to("#s5-sub", { y: 0, duration: 0.16, ease: "power4.out" }, 0.16);
+            // Spring-pop entrance escalonado nos dois cards
+            tl.fromTo("#s5-card-a", { scale: 0.9, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.18);
+            tl.fromTo("#s5-card-b", { scale: 0.9, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.28);
+            // Alternancia sutil de foco entre card A e card B
+            tl.to("#s5-card-a", { scale: 1.03, duration: 0.55, ease: "sine.inOut" }, 0.95);
+            tl.to("#s5-card-a", { scale: 1, duration: 0.55, ease: "sine.inOut" }, 1.5);
+            tl.to("#s5-card-b", { scale: 1.03, duration: 0.55, ease: "sine.inOut" }, 1.65);
+            tl.to("#s5-card-b", { scale: 1, duration: 0.55, ease: "sine.inOut" }, 2.2);
             tl.seek(0);
             window.__timelines = window.__timelines || {};
             window.__timelines["pc-saas-showcase-v2-s5-recursos"] = tl;

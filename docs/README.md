@@ -5,14 +5,13 @@ qualquer IDE, agente ou estação. Ele não substitui as fontes canônicas: orga
 e aponta para elas. Regras operacionais continuam em [AGENTS.md](../AGENTS.md); o fluxo de
 produção e a política VIDEO CLEAN, em [WORKFLOW.md](../WORKFLOW.md).
 
-**Base verificada em 22/12/2026 (AUD-01.4):** `main` @
-`4524f98a7430e2751dd91ff09292fe00d9cebdee` (merge da PR #83 — contratos/integridade de
-presets, AUD-01.2/AUD-01.3), que inclui o merge da PR #80 (HF-FIRST-06F) em
-`fd9d228d341e0dafa9dfc53b024253245594cdee`; conferida por `git fetch origin` nesta estação.
-A PR #79 (HF-FIRST-06E) foi mesclada antes, em `dadd54cc68bbe31b279943f46a3a7336ea1e4c67`.
-A entrega documental AUD-01/AUD-01.1/AUD-01.4 está na branch
-`docs/aud-01-documentation-governance` com a **PR #82** aberta (Draft) e ainda **não
-mesclada**. Consolidação registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
+**Base verificada em 24/12/2026 (HF-FIRST-06F.5):** `origin/main` @
+`4c009a6401d2603ef3c2b832949571db3e004ac6` (merge da PR #82 — governança documental
+AUD-01/AUD-01.1/AUD-01.4, que inclui a PR #83 em `4524f98a7430e2751dd91ff09292fe00d9cebdee`
+e a PR #80 em `fd9d228d341e0dafa9dfc53b024253245594cdee`), atualizada com a recuperação
+audiovisual `HF-FIRST-06F.5` (`374b24ee405dda1c0c831a4025756e81d026078b`), higiene
+versionada e consolidação documental pronta para integração na `main`. Consolidação
+registrada em [contexto/ESTADO-ATUAL.md](contexto/ESTADO-ATUAL.md),
 [contexto/HANDOFF.md](contexto/HANDOFF.md), [contexto/PROXIMOS-PASSOS.md](contexto/PROXIMOS-PASSOS.md)
 e [governanca/GESTAO-DE-MISSOES.md](governanca/GESTAO-DE-MISSOES.md). O inventário
 classificado vigente (368 documentos) está em

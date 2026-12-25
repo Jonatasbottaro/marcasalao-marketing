@@ -17,13 +17,22 @@
         font-weight: 700;
         font-display: block;
       }
+      :root {
+        --bg: #121620;
+        --surface: #222C40;
+        --primary: #F5C107;
+        --secondary: #4F8CFF;
+        --text: #F5F7FA;
+        --muted: #B4C0D2;
+        --faint: #9AA8BD;
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: #121620;
-        font-family: "Marca Salão Sans", Arimo, sans-serif;
+        background: var(--bg);
+        font-family: "Marca Salão Sans", sans-serif;
       }
       #root { position: relative; width: 100%; height: 100%; }
       .clip { position: absolute; inset: 0; }

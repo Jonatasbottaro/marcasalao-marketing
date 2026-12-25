@@ -31,9 +31,11 @@ MARCA_SALAO_NATIVE_PROJECT_ALLOWLIST_AUDIT = (
     ("58e3930171ed67c1565552fa29352fc61ccfe65ab816754f216e7015ae57afd7", "ns001-hf-v11", "historical-compat"),
     ("8bf0e9dcca176b21a37afea850c56e3c69d0c6bfc693f0595544dcab470c1080", "pc-saas-product-showcase", "approved-current"),
     ("c7c020a063b2f24200b814ba3b5909f0930bbc0f98e0e827cef6b07bd606b60a", "pc-saas-product-showcase-v2 pre-e245a08d", "blocked-orphan-retain"),
-    ("3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72", "pc-saas-product-showcase-v2", "approved-current"),
+    ("3620f77806f9d88e54f2df51ffbe89acc98cf0bdf5ee1ffc8265cb116f1d3d72", "pc-saas-product-showcase-v2 pre-hf06f5 (hash historico)", "historical-compat"),
     ("37b3921c9d603fcb4afc1cc1fdc82371355b6f6abfbf3f32c7b64e15a49d6637", "pc-saas-product-showcase-v2-compact pre-ae44bc21 (hash historico)", "historical-compat"),
-    ("d4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd", "pc-saas-product-showcase-v2-compact", "approved-current"),
+    ("d4bf9ad9076eaab8a178c7a1c968a41f5876fb937c7b5a7e4b30b51c73d6f8cd", "pc-saas-product-showcase-v2-compact pre-hf06f5 (hash historico)", "historical-compat"),
+    ("1424b2e435e24a3c7ff24537715a0ec3474e25d4872cf655d0fdd74027748a69", "pc-saas-product-showcase-v2 (HF-FIRST-06F.5)", "approved-current"),
+    ("c1c9915bb348fb13651e06fd0bf8120d647fb22710eb60110c827672b82d17a0", "pc-saas-product-showcase-v2-compact (HF-FIRST-06F.5)", "approved-current"),
 )
 
 

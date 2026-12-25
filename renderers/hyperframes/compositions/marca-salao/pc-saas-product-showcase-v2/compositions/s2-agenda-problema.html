@@ -1,41 +1,136 @@
 <!doctype html>
-<html lang="pt-BR"
+<html
+  lang="pt-BR"
   data-composition-id="pc-saas-showcase-v2-s2-agenda-problema"
   data-composition-duration="3"
-  data-composition-variables='[{"id":"agenda-problema-titulo","type":"string","role":"content","label":"Titulo da agenda problema","default":"HORÁRIOS ESPALHADOS","maxLength":26},{"id":"agenda-problema-nota","type":"string","role":"content","label":"Nota da agenda problema","default":"Tela ilustrativa: horários fora de ordem e sem confirmação. Sem dados reais.","maxLength":60}]'
+  data-composition-variables='[
+    { "id": "agenda-problema-titulo", "type": "string", "role": "content", "label": "Título da agenda desorganizada", "default": "HORÁRIOS ESPALHADOS", "maxLength": 26 },
+    { "id": "agenda-problema-nota", "type": "string", "role": "content", "label": "Nota da agenda desorganizada", "default": "Horários fora de ordem e sem confirmação clara.", "maxLength": 60 }
+  ]'
 >
-  <head><meta charset="UTF-8"><title>PC SaaS Showcase V2 - Cena s2-agenda-problema</title></head>
+  <head><meta charset="UTF-8" /><title>PC SaaS Showcase V2 - Cena s2-agenda-problema</title></head>
   <body>
     <template>
       <div id="root" data-composition-id="pc-saas-showcase-v2-s2-agenda-problema" data-duration="3" data-fps="30">
         <style>
-          #root { position: absolute; inset: 0; overflow: hidden; font-family: "Marca Salão Sans", Arimo, sans-serif; color: #F5F7FA; background: #121620; }
-          .s-header { position: absolute; top: 0; left: 0; right: 0; height: 170px; background: #0E121C; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+          #root {
+            --bg: #121620;
+            --surface: #222C40;
+            --primary: #F5C107;
+            --secondary: #4F8CFF;
+            --text: #F5F7FA;
+            --muted: #B4C0D2;
+            --faint: #9AA8BD;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            font-family: "Marca Salão Sans", sans-serif;
+            color: var(--text);
+            background:
+              radial-gradient(circle at 22% 30%, rgba(245,193,7,0.12), transparent 36%),
+              radial-gradient(circle at 82% 76%, rgba(79,140,255,0.1), transparent 36%),
+              var(--bg);
+          }
+          .s-header {
+            position: absolute; top: 0; left: 0; right: 0; height: 170px;
+            background: #0E121C;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px;
+          }
           .s-header-label { color: #F5F7FA; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
-          .s-header-badge { background: #F5C107; color: #121620; font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em; }
-          .s-agenda-title { position: absolute; left: 120px; top: 300px; color: #F5C107; font-size: 34px; font-weight: 700; letter-spacing: 0.06em; }
-          .s-agenda { position: absolute; left: 60px; top: 420px; width: 960px; }
-          .s-agenda svg { overflow: visible; }
-          .s-agenda-note { position: absolute; left: 120px; top: 1020px; color: #B4C0D2; font-size: 28px; }
+          .s-header-badge {
+            background: #F5C107; color: #121620; font-weight: 700; font-size: 30px;
+            padding: 10px 22px; border-radius: 999px; letter-spacing: 0.06em;
+          }
+          .s-stage { position: absolute; inset: 0; }
+          .s-agenda-kicker {
+            position: absolute; left: 96px; top: 280px;
+            color: var(--primary); font-size: 32px; font-weight: 700; letter-spacing: 0.1em;
+          }
+          .s-agenda-heading {
+            position: absolute; left: 96px; top: 336px; width: 888px;
+            color: var(--text); font-size: 56px; font-weight: 700; line-height: 1.12;
+          }
+          .s-agenda-card {
+            position: absolute; left: 60px; top: 510px; width: 960px; height: 620px;
+            border-radius: 28px; overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+          }
+          .s-agenda-note {
+            position: absolute; left: 96px; top: 1188px; width: 888px;
+            color: var(--muted); font-size: 30px; line-height: 1.35;
+          }
         </style>
         <header class="s-header" id="s2-agenda-problema-header" data-layout-allow-safe-zone>
-          <span class="s-header-label">MARCA SAL�O</span>
+          <span class="s-header-label">MARCA SALÃO</span>
           <span class="s-header-badge">AGENDAMENTO ONLINE</span>
         </header>
         <div id="s2-agenda-problema-stage" class="s-stage">
-          <div class="s-agenda" id="s2-agenda-problema-agenda" data-layout-allow-safe-zone data-layout-allow-overflow>
-            <div class="s-agenda-title" id="s2-agenda-problema-titulo" data-layout-allow-safe-zone data-layout-allow-overflow>HORÁRIOS ESPALHADOS</div>
-            <svg id="s2-agenda-problema-svg" width="960" height="540" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"
-                 data-layout-allow-safe-zone data-layout-allow-overflow>
-              <rect x="60" y="120" width="840" height="370" rx="24" fill="#222C40" stroke="rgba(180,192,210,0.22)" stroke-width="1"/>
-              <text x="100" y="160" fill="#B4C0D2" font-family="Marca Salão Sans", Arimo, sans-serif font-size="28" font-weight="700">Horários</text>
-              <g transform="translate(60, 200)"><rect x="0" y="0" width="260" height="110" rx="12" fill="#222C40" stroke="rgba(180,192,210,0.25)" stroke-width="1"/><text x="18" y="230" fill="#B4C0D2" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">11:00</text><text x="150" y="230" fill="#F5F7FA" font-family="Marca Salão Sans", Arimo, sans-serif font-weight="700" font-size="26">Corte</text><text x="700" y="230" fill="#F5C107" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">a confirmar</text></g><g transform="translate(60, 330)"><rect x="0" y="0" width="260" height="110" rx="12" fill="#222C40" stroke="rgba(180,192,210,0.25)" stroke-width="1"/><text x="18" y="360" fill="#B4C0D2" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">09:00</text><text x="150" y="360" fill="#F5F7FA" font-family="Marca Salão Sans", Arimo, sans-serif font-weight="700" font-size="26">-</text><text x="700" y="360" fill="#F5C107" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">sem horário</text></g><g transform="translate(60, 460)"><rect x="0" y="0" width="260" height="110" rx="12" fill="#222C40" stroke="rgba(180,192,210,0.25)" stroke-width="1"/><text x="18" y="490" fill="#B4C0D2" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">10:30</text><text x="150" y="490" fill="#F5F7FA" font-family="Marca Salão Sans", Arimo, sans-serif font-weight="700" font-size="26">-</text><text x="700" y="490" fill="#F5C107" font-family="Marca Salão Sans", Arimo, sans-serif font-size="26">a confirmar</text></g>
+          <div class="s-agenda-kicker" id="s2-agenda-problema-titulo" data-layout-allow-safe-zone data-var-text="agenda-problema-titulo">HORÁRIOS ESPALHADOS</div>
+          <div class="s-agenda-heading" id="s2-heading" data-layout-allow-safe-zone>Quando o dia fica difícil de acompanhar</div>
+          <div class="s-agenda-card" id="s2-agenda-problema-agenda" data-layout-allow-safe-zone>
+            <svg id="s2-agenda-problema-svg" width="960" height="620" viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="960" height="620" rx="28" fill="#1C2436" stroke="rgba(180,192,210,0.28)" stroke-width="2" />
+              <rect x="0" y="0" width="960" height="88" rx="28" fill="#222C40" />
+              <rect x="0" y="60" width="960" height="28" fill="#222C40" />
+              <text x="44" y="56" fill="#F5F7FA" font-family="'Marca Salão Sans', sans-serif" font-size="30" font-weight="700">Agenda sem padrão</text>
+              <rect x="690" y="24" width="226" height="42" rx="21" fill="rgba(245,193,7,0.18)" stroke="#F5C107" stroke-width="1.5" />
+              <text x="803" y="52" text-anchor="middle" fill="#F5C107" font-family="'Marca Salão Sans', sans-serif" font-size="22" font-weight="700">3 pendências</text>
+
+              <g transform="translate(44, 126)"><g id="s2-row-1">
+                <rect x="0" y="0" width="872" height="128" rx="18" fill="#222C40" stroke="rgba(245,193,7,0.4)" stroke-width="2" />
+                <text x="32" y="74" fill="#F5C107" font-family="'Marca Salão Sans', sans-serif" font-size="34" font-weight="700">11:00</text>
+                <text x="176" y="62" fill="#F5F7FA" font-family="'Marca Salão Sans', sans-serif" font-size="32" font-weight="700">Corte feminino</text>
+                <text x="176" y="98" fill="#B4C0D2" font-family="'Marca Salão Sans', sans-serif" font-size="24">Profissional indefinido</text>
+                <rect x="640" y="40" width="200" height="48" rx="12" fill="rgba(245,193,7,0.16)" />
+                <text x="740" y="72" text-anchor="middle" fill="#F5C107" font-family="'Marca Salão Sans', sans-serif" font-size="24" font-weight="700">a confirmar</text>
+              </g></g>
+
+              <g transform="translate(44, 282)"><g id="s2-row-2">
+                <rect x="0" y="0" width="872" height="128" rx="18" fill="#222C40" stroke="rgba(180,192,210,0.28)" stroke-width="2" />
+                <text x="32" y="74" fill="#B4C0D2" font-family="'Marca Salão Sans', sans-serif" font-size="34" font-weight="700">09:00</text>
+                <text x="176" y="62" fill="#F5F7FA" font-family="'Marca Salão Sans', sans-serif" font-size="32" font-weight="700">Encaixe anotado</text>
+                <text x="176" y="98" fill="#B4C0D2" font-family="'Marca Salão Sans', sans-serif" font-size="24">Fora de ordem no caderno</text>
+                <rect x="640" y="40" width="200" height="48" rx="12" fill="rgba(245,193,7,0.16)" />
+                <text x="740" y="72" text-anchor="middle" fill="#F5C107" font-family="'Marca Salão Sans', sans-serif" font-size="24" font-weight="700">sem horário</text>
+              </g></g>
+
+              <g transform="translate(44, 438)"><g id="s2-row-3">
+                <rect x="0" y="0" width="872" height="128" rx="18" fill="#222C40" stroke="rgba(180,192,210,0.28)" stroke-width="2" />
+                <text x="32" y="74" fill="#B4C0D2" font-family="'Marca Salão Sans', sans-serif" font-size="34" font-weight="700">10:30</text>
+                <text x="176" y="62" fill="#F5F7FA" font-family="'Marca Salão Sans', sans-serif" font-size="32" font-weight="700">Coloração</text>
+                <text x="176" y="98" fill="#B4C0D2" font-family="'Marca Salão Sans', sans-serif" font-size="24">Conflito com outro turno</text>
+                <rect x="640" y="40" width="200" height="48" rx="12" fill="rgba(245,193,7,0.16)" />
+                <text x="740" y="72" text-anchor="middle" fill="#F5C107" font-family="'Marca Salão Sans', sans-serif" font-size="24" font-weight="700">a confirmar</text>
+              </g></g>
             </svg>
-            <div class="s-agenda-note" id="s2-agenda-problema-note" data-layout-allow-safe-zone>Tela ilustrativa: horários fora de ordem e sem confirmação. Sem dados reais.</div>
           </div>
+          <div class="s-agenda-note" id="s2-agenda-problema-note" data-layout-allow-safe-zone data-var-text="agenda-problema-nota">Horários fora de ordem e sem confirmação clara.</div>
         </div>
         <script>
-          (function () { "use strict"; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 3 }); tl.seek(0); window.__timelines = window.__timelines || {}; window.__timelines["pc-saas-showcase-v2-s2-agenda-problema"] = tl; })();
+          (function () {
+            "use strict";
+            var tl = gsap.timeline({ paused: true });
+            // Waterfall entry no titulo
+            tl.set("#s2-agenda-problema-titulo", { opacity: 1, y: 36 }, 0.05);
+            tl.to("#s2-agenda-problema-titulo", { y: 0, duration: 0.16, ease: "power4.out" }, 0.05);
+            tl.set("#s2-heading", { opacity: 1, y: 54 }, 0.14);
+            tl.to("#s2-heading", { y: 0, duration: 0.2, ease: "power4.out" }, 0.14);
+            // Spring-pop entrance no card e linhas SVG em cascata
+            tl.fromTo("#s2-agenda-problema-agenda", { scale: 0.93, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.16);
+            tl.fromTo("#s2-row-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 0.24);
+            tl.fromTo("#s2-row-2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 0.34);
+            tl.fromTo("#s2-row-3", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 0.44);
+            tl.fromTo("#s2-agenda-problema-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.48);
+            // Movimento sutil de desalinhamento durante a sustentacao
+            tl.to("#s2-row-1", { x: 10, duration: 0.9, ease: "sine.inOut" }, 0.9);
+            tl.to("#s2-row-2", { x: -10, duration: 0.9, ease: "sine.inOut" }, 1.1);
+            tl.to("#s2-row-1", { x: 0, duration: 0.9, ease: "sine.inOut" }, 1.9);
+            tl.to("#s2-row-2", { x: 0, duration: 0.9, ease: "sine.inOut" }, 2.0);
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["pc-saas-showcase-v2-s2-agenda-problema"] = tl;
+          })();
         </script>
       </div>
     </template>

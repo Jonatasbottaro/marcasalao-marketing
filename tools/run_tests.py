@@ -110,6 +110,7 @@ FAST_MODULES = (
     "test_utm_report_importer",
     "test_utm_simulator",
     "test_validate_docs",
+    "test_validate_hyperframes_visual",
     "test_workspace_doctor",
     "test_workspace_doctor_repair",
 )

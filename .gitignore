@@ -7,3 +7,10 @@ scratch/
 
 # Configuracao MCP privada deste computador
 /.codex/config.toml
+
+# Caches e residuos locais de ferramentas/agentes
+.abacusai/
+**/__pycache__/
+*.pyc
+**/.hyperframes/cache/
+**/.hyperframes/artifacts/

@@ -8,6 +8,13 @@
 
 ---
 
+## AUD-01.4 — handoff histórico (22/12/2026)
+
+- **Base da rodada:** `main` @ `4524f98a7430e2751dd91ff09292fe00d9cebdee` (PR #83 mesclada; PR #82 Draft em `docs/aud-01-documentation-governance`, depois mesclada em `4c009a64`).
+- **Resumo daquela rodada:** consolidação documental AUD-01/AUD-01.1/AUD-01.4 pronta para revisão; trabalho local MASTER 04/04-R ainda não consolidado; checkout principal mantido sujo de propósito até decisão. Superada pela `HF-FIRST-06F.5` e higiene de 24/12/2026.
+
+---
+
 **Registro histórico preservado (abaixo).** Títulos como “estado vigente” referem-se à data
 da rodada indicada (máximo 21/12/2026, antes do merge da PR #80). Não são instrução atual.
 
