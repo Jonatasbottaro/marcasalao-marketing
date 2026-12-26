@@ -157,5 +157,7 @@ antigas a PRs em Draft, bases superadas ou missões encerradas pertencem àquele
   `python tools/validate_docs.py` (`24/24` PASS), `python tools/tests/test_validate_docs.py`,
   `python tools/tenant_validator.py --all --json` (`5/5` OK) e `git diff --check`.
 - **Próxima ação segura:** iniciar a produção da primeira campanha comercial do Marca Salão no
-  Video Studio utilizando os presets V2/V2 Compact com binding de mídia e capturas reais, sem
-  publicação automática (`autoPublish: false`).
+  Video Studio utilizando os presets V2/V2 Compact com binding de mídia e capturas reais
+  (`1920×1080`, `16:9`) geradas via repositório irmão `../Salao02` + Playwright conforme o padrão
+  multi-plataforma documentado em [WORKFLOW.md](../../WORKFLOW.md), sem publicação automática
+  (`autoPublish: false`).

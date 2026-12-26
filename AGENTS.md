@@ -204,3 +204,7 @@ O pacote completo de runtime do **Elephant-Goldfish Model (EGM)** (`google/eleph
 - **Especificações aprovadas:** versionar em `docs/designs/` (indexadas em `docs/designs/SITEMAP.md`).
 - **Isolamento obrigatório Goldfish:** revisões Goldfish (`egm-brainstorm`, `egm-review`, `egm-review-loop`) exigem subagentes em contexto limpo, sem histórico da conversa principal (`invoke_subagent` no Antigravity, `spawn_agent` com `fork_context: false` / `fork_turns: "none"` no Codex, `Agent` no Claude Code ou ferramenta equivalente no harness ativo). Se o harness não puder garantir subagente isolado, interromper a revisão e reportar a limitação — nunca simular Goldfish na conversa principal.
 - **Guia e verificação offline:** consultar `docs/designs/GUIA-EGM.md` e validar com `python tools/verify_egm_install.py`.
+
+## Captura automática de tela (`screen-capture`) — padrão multi-plataforma
+
+O repositório `marcasalao-marketing` não embute o app capturado nem um capturador avulso: `screen-capture` é uma origem de slot de mídia atendida pelo par **[app em modo demo fictício] + [Playwright/Chromium]** no repositório irmão da plataforma alvo. Para o tenant `marca-salao`, a origem canônica é o repositório irmão `../Salao02` (`Studio Bella – Demonstração`, `demo:start:emulator` + `demo:start:app` em `http://localhost:5000`, `@playwright/test`), com PNGs salvos exclusivamente em `<RAIZ>/.workspace/media/<campanha>/` após auditoria de guardrails. Checklist completo e ficha do tenant em [WORKFLOW.md](WORKFLOW.md).

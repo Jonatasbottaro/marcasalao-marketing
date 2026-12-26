@@ -69,6 +69,67 @@ Detalhes operacionais, comandos e gates: [docs/arquitetura-fabrica.md](docs/arqu
 [docs/guia-operacional-titular.md](docs/guia-operacional-titular.md) e
 [docs/governanca/CI-E-PRS.md](docs/governanca/CI-E-PRS.md).
 
+## Captura automática de tela (`screen-capture`) — Padrão multi-plataforma
+
+O repositório `marcasalao-marketing` **não** embute o aplicativo capturado nem um programa avulso
+de prints. Nos contratos de presets (`presets/*/1.0.0.json`), `screen-capture` é uma **origem
+de slot de mídia** atendida pelo par **[aplicação em modo demo isolado] + [automação
+Playwright/Chromium]**, normalmente hospedado em um repositório irmão (`../<repo-da-plataforma>`).
+
+### Checklist obrigatório para qualquer nova plataforma ou tenant
+
+1. **Aplicação alvo e origem:** definir o repositório irmão (`../<repo-da-plataforma>`) ou a URL
+   de staging/demo formalmente autorizada para captura.
+2. **Modo de demonstração fictício:** usar conta de teste e seed/massa exportada 100% fictícia,
+   sem dados reais de clientes e com integrações externas pagas ou transacionais desativadas
+   (Stripe, WhatsApp, SMS, e-mail real).
+3. **Automação de navegador:** usar `@playwright/test` + Chromium (ou equivalente) com viewport
+   alinhado ao preset de destino (`1920×1080`, `16:9`, PNG para `pc-saas-product-showcase-v2` e
+   `pc-saas-product-showcase-v2-compact`; quando necessário, ocultar badges de dev do framework
+   apenas em memória via CSS na sessão de captura, sem editar o app).
+4. **Preservação da massa:** não sobrescrever snapshots/exports locais ao encerrar emuladores
+   (evitar `--export-on-exit` sobre fixtures prontas) e finalizar os processos pelos PIDs
+   iniciados na sessão.
+5. **Auditoria de guardrails antes do vídeo:** conferir o texto visível (`innerText`) e o quadro
+   final de cada imagem contra os termos e elementos proibidos do tenant (`tenants/<id>/guardrails.json`,
+   como pagamento, cobrança, checkout, dados reais ou promessas não comprovadas).
+6. **Entrada no Video Studio:** salvar os PNGs somente em `<RAIZ>/.workspace/media/<campanha>/`,
+   importar na biblioteca de mídia do trabalho e vincular aos slots (`captura-principal`,
+   `captura-recurso-a`, `captura-recurso-b`, `selo-encerramento`), preservando `autoPublish: false`
+   e a política **VIDEO CLEAN**.
+
+### Ficha de referência do tenant `marca-salao` (`../Salao02`)
+
+- **Repositório irmão e stack:** `../Salao02` (`package.json` `"name": "meu-salao"`, Next.js
+  `^15.5.29`).
+- **Modo demo fictício:** **Studio Bella – Demonstração** (`demoSeedId: showcase-studio-bella-v1`),
+  documentado em `../Salao02/docs/runbooks/demo-salon-showcase.md`, seed em
+  `../Salao02/scripts/seed-demo-salon.ts` e massa exportada em `../Salao02/.firebase-demo-data/`.
+- **Pré-requisitos e comandos locais no `../Salao02`:**
+  - Java `OpenJDK 21` no `PATH` (exigido pelo Firebase Auth/Firestore Emulator).
+  - Emulador: `npm run demo:start:emulator` (`../Salao02/scripts/run-demo-salon-emulator.js --start`,
+    portas `8080`/`9099`, projeto `demo-meu-salao-showcase`). **Atenção:** o script passa
+    `--export-on-exit .firebase-demo-data` — ao rodar sessões de captura somente leitura sobre a
+    massa pronta, evite sobrescrever `.firebase-demo-data/` (iniciar sem `--export-on-exit` ou
+    não alterar dados durante a sessão).
+  - App local: `npm run demo:start:app` (`../Salao02/scripts/start-demo-salon-app.js`, Next.js em
+    `http://localhost:5000`).
+  - Conta fictícia de acesso local no Emulator: `demo.gestor@example.com` (senha fornecida apenas
+    via variável de ambiente `DEMO_ACCOUNT_PASSWORD`, nunca registrada em arquivos versionados).
+- **Automação Playwright disponível no `../Salao02`:** `@playwright/test` (`^1.54.2`) + Chromium
+  instalado; referência de seletores e jornada em `../Salao02/e2e/pages/AgendaPage.ts` e
+  `../Salao02/e2e/tests/agenda.spec.ts` (não há script avulso dedicado de screenshot fora do
+  Playwright).
+- **Capturas antigas vs. padrão atual (`v2` / `v2-compact`):**
+  - `../Salao02/screenshots/*.png` (`900×600`), `02-reels-shorts/hf-piloto-001-organizacao-agenda/fontes/CAP-01..CAP-10`
+    (`1080×1920`, `9:16`) e `00-briefings/campanhas/NS-001/capturas/2026-11-05/*.png` (fixture
+    técnica `"Meu Salão E2E"`, `1440×900` e `390×844`) **não** atendem os slots `16:9`
+    (`1920×1080`) de `v2` e `v2-compact`.
+  - O documento histórico [INVENTARIO-CAPTURAS-E-PLANO-GRAVACAO.md](00-briefings/campanhas/NS-001/INVENTARIO-CAPTURAS-E-PLANO-GRAVACAO.md)
+    descreve o plano antigo em `9:16` e permanece congelado como registro histórico; para novas
+    campanhas em `v2`/`v2-compact`, capturar `/gestor/agenda` em `1920×1080` (`16:9`) mantendo
+    fora de quadro qualquer bloco de pagamento, cobrança ou checkout.
+
 ### Caminho manual legado (CapCut / Drift / FFmpeg)
 
 #### 1. Captura
