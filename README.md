@@ -86,7 +86,10 @@ python tools/release_check.py --json     # relatório JSON no stdout
 
 Painel HTTP somente em `127.0.0.1` para criar, revisar, retomar e exportar Vídeo, Carrossel
 e Motion, com biblioteca de mídia por trabalho, fila de produção persistente, revisão
-editorial por versão e pacote ZIP verificado por SHA-256. Guia canônico (CLI, painel,
+editorial por versão e pacote ZIP verificado por SHA-256. Capturas de tela (`screen-capture`)
+para os slots de presets vêm do app em modo demo no repositório irmão (ex.: `../Salao02` +
+Playwright para `marca-salao`), conforme o padrão multi-plataforma em [WORKFLOW.md](WORKFLOW.md).
+Guia canônico (CLI, painel,
 multiformato, cortes, Motion, biblioteca, ZIP, adaptadores e configuração Gemini):
 [tools/produce/README.md](tools/produce/README.md). Render local e limites de determinismo:
 [tools/render/README.md](tools/render/README.md).

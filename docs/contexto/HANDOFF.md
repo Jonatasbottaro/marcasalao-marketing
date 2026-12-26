@@ -33,6 +33,7 @@
 - **Estados:** `HF-FIRST-06F.6`, `HF-FIRST-06F.5` e `AUD-01.4` `ENCERRADA`; `PEND-GIT-01` e
   `PEND-GIT-02` concluídas; `AUD-02` `RECOMENDADA` (não iniciada e sem autorização).
 - **Próxima ação segura:** produzir a primeira campanha comercial do Marca Salão no Video
-  Studio (presets V2/V2 Compact com binding de mídia e capturas reais, mantendo
-  `autoPublish: false` e VIDEO CLEAN) e aguardar decisões comerciais/editoriais `P-10`. Não
-  iniciar `AUD-02` sem autorização explícita.
+  Studio (presets V2/V2 Compact com binding de mídia e capturas reais `1920×1080` obtidas via
+  `../Salao02` + Playwright — padrão `screen-capture` em [WORKFLOW.md](../../WORKFLOW.md) —
+  mantendo `autoPublish: false` e VIDEO CLEAN) e aguardar decisões comerciais/editoriais `P-10`.
+  Não iniciar `AUD-02` sem autorização explícita.
